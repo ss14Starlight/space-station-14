@@ -1,19 +1,17 @@
 using Robust.Server.GameObjects;
-using Content.Shared.FarHorizons.Tools.HandheldRadio.Components;
-using Content.Shared.FarHorizons.Tools.HandheldRadio;
+using Content.Shared._FarHorizons.Tools.HandheldRadio;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Examine;
 using Content.Shared.Speech;
 using Content.Server.Interaction;
 using Content.Shared.Speech.Components;
-using Content.Shared._Starlight.Language;
 using Content.Shared.Chat;
 using Content.Server._Starlight.Language;
 using Content.Server.Chat.Systems;
 using Content.Shared.Verbs;
 using Content.Server.Popups;
 
-namespace Content.Server.FarHorizons.Tools.HandheldRadio.Systems;
+namespace Content.Server._FarHorizons.Tools.HandheldRadio;
 
 public sealed partial class HandheldRadioSystem : EntitySystem
 {
@@ -22,10 +20,11 @@ public sealed partial class HandheldRadioSystem : EntitySystem
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
-    private Dictionary<float, HashSet<HandheldRadioComponent>> frequencyCache = new();
+    private readonly Dictionary<float, HashSet<Entity<HandheldRadioComponent>>> _frequencyCache = [];
 
-    private HashSet<(float, EntityUid, string)> _recentlySent = new();
+    private readonly HashSet<(float, EntityUid, string)> _recentlySent = [];
 
     public override void Initialize()
     {
@@ -38,9 +37,9 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         SubscribeLocalEvent<HandheldRadioComponent, ListenEvent>(OnListen);
         SubscribeLocalEvent<HandheldRadioComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerb);
 
-        foreach (HandheldRadioComponent radio in EntityManager.EntityQuery<HandheldRadioComponent>()){
-            AddFrequencyCache(radio);
-        }
+        var query = EntityQueryEnumerator<HandheldRadioComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+            AddFrequencyCache((uid, comp));
     }
 
     public override void Update(float frameTime)
@@ -49,22 +48,22 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         _recentlySent.Clear();
     }
 
-    private void OnGetAlternativeVerb(Entity<HandheldRadioComponent> uid, ref GetVerbsEvent<AlternativeVerb> args){
+    private void OnGetAlternativeVerb(Entity<HandheldRadioComponent> ent, ref GetVerbsEvent<AlternativeVerb> args){
         AlternativeVerb microphoneSwitch = new()
         {
             Act = () =>
             {
-                var ev = new HandheldRadioStateChange(HandheldRadioState.Microphone, !uid.Comp.MicEnabled);
-                OnStateChange(uid, ref ev);
-                var state = Loc.GetString(uid.Comp.MicEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
+                var ev = new HandheldRadioStateChange(HandheldRadioState.Microphone, !ent.Comp.MicEnabled);
+                OnStateChange(ent, ref ev);
+                var state = Loc.GetString(ent.Comp.MicEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
                 var message = Loc.GetString("handheld-radio-verb-mic-switched", ("state", state));
-                _popup.PopupEntity(message, uid);
+                _popup.PopupEntity(message, ent);
 
-                if (!TryComp(uid, out UserInterfaceComponent? ui_comp) || 
-                    !_uiSystem.HasUi(uid, HandheldRadioUiKey.Key))
+                if (!TryComp(ent, out UserInterfaceComponent? ui_comp) ||
+                    !_uiSystem.HasUi(ent, HandheldRadioUiKey.Key))
                     return;
-                
-                _uiSystem.ServerSendUiMessage((uid, ui_comp), HandheldRadioUiKey.Key, ev);
+
+                _uiSystem.ServerSendUiMessage((ent, ui_comp), HandheldRadioUiKey.Key, ev);
             },
             Category = VerbCategory.Switch,
             Text = Loc.GetString("handheld-radio-verb-mic"),
@@ -75,17 +74,17 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         {
             Act = () =>
             {
-                var ev = new HandheldRadioStateChange(HandheldRadioState.Speaker, !uid.Comp.SpeakerEnabled);
-                OnStateChange(uid, ref ev);
-                var state = Loc.GetString(uid.Comp.SpeakerEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
+                var ev = new HandheldRadioStateChange(HandheldRadioState.Speaker, !ent.Comp.SpeakerEnabled);
+                OnStateChange(ent, ref ev);
+                var state = Loc.GetString(ent.Comp.SpeakerEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
                 var message = Loc.GetString("handheld-radio-verb-speaker-switched", ("state", state));
-                _popup.PopupEntity(message, uid);
+                _popup.PopupEntity(message, ent);
 
-                if (!TryComp(uid, out UserInterfaceComponent? ui_comp) || 
-                    !_uiSystem.HasUi(uid, HandheldRadioUiKey.Key))
+                if (!TryComp(ent, out UserInterfaceComponent? ui_comp) ||
+                    !_uiSystem.HasUi(ent, HandheldRadioUiKey.Key))
                     return;
-                
-                _uiSystem.ServerSendUiMessage((uid, ui_comp), HandheldRadioUiKey.Key, ev);
+
+                _uiSystem.ServerSendUiMessage((ent, ui_comp), HandheldRadioUiKey.Key, ev);
             },
             Category = VerbCategory.Switch,
             Text = Loc.GetString("handheld-radio-verb-speaker"),
@@ -96,62 +95,64 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         args.Verbs.Add(speakerSwitch);
     }
 
-    private void OnFrequencyChange(Entity<HandheldRadioComponent> uid, ref HandheldRadioFrequencyChange args){
-        if (uid.Comp.CurrentFrequency == args.Frequency)
+    private void OnFrequencyChange(Entity<HandheldRadioComponent> ent, ref HandheldRadioFrequencyChange args){
+        if (ent.Comp.CurrentFrequency == args.Frequency)
             return;
 
-        RemoveFrequencyCache(uid);
+        RemoveFrequencyCache(ent);
 
-        uid.Comp.CurrentFrequency = args.Frequency;
-        Dirty(uid, uid.Comp);
+        ent.Comp.CurrentFrequency = args.Frequency;
+        Dirty(ent);
 
-        if (uid.Comp.SpeakerEnabled)
-            AddFrequencyCache(uid);
+        if (ent.Comp.SpeakerEnabled)
+            AddFrequencyCache(ent);
     }
 
-    private void OnStateChange(Entity<HandheldRadioComponent> uid, ref HandheldRadioStateChange args){
+    private void OnStateChange(Entity<HandheldRadioComponent> ent, ref HandheldRadioStateChange args){
         switch(args.State){
             case HandheldRadioState.Microphone:
-                if(!uid.Comp.MicEnabled && args.value)
-                    EnsureComp<ActiveListenerComponent>(uid).Range = uid.Comp.MicListeningRange;
+                if(!ent.Comp.MicEnabled && args.value)
+                    EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.MicListeningRange;
 
-                if(uid.Comp.MicEnabled && !args.value)
-                    RemCompDeferred<ActiveListenerComponent>(uid);
+                if(ent.Comp.MicEnabled && !args.value)
+                    RemCompDeferred<ActiveListenerComponent>(ent);
 
-                uid.Comp.MicEnabled = args.value;
+                ent.Comp.MicEnabled = args.value;
+                _appearance.SetData(ent, HandheldRadioVisuals.Microphone, args.value);
                 break;
             case HandheldRadioState.Speaker:
-                if (!uid.Comp.SpeakerEnabled && args.value)
-                    AddFrequencyCache(uid.Comp, true);
-                
-                if (uid.Comp.SpeakerEnabled && !args.value)
-                    RemoveFrequencyCache(uid.Comp);
-                
-                uid.Comp.SpeakerEnabled = args.value;
+                if (!ent.Comp.SpeakerEnabled && args.value)
+                    AddFrequencyCache(ent, true);
+
+                if (ent.Comp.SpeakerEnabled && !args.value)
+                    RemoveFrequencyCache(ent);
+
+                ent.Comp.SpeakerEnabled = args.value;
+                _appearance.SetData(ent, HandheldRadioVisuals.Speaker, args.value);
                 break;
         }
-        Dirty(uid, uid.Comp);
+        Dirty(ent);
     }
 
-    private void OnDropped(Entity<HandheldRadioComponent> uid, ref DroppedEvent args)
+    private void OnDropped(Entity<HandheldRadioComponent> ent, ref DroppedEvent args)
     {
-        if (!TryComp(uid, out UserInterfaceComponent? ui_comp) || 
-            !_uiSystem.HasUi(uid, HandheldRadioUiKey.Key))
+        if (!TryComp(ent, out UserInterfaceComponent? ui_comp) ||
+            !_uiSystem.HasUi(ent, HandheldRadioUiKey.Key))
             return;
 
-        _uiSystem.CloseUi((uid, ui_comp), HandheldRadioUiKey.Key);
+        _uiSystem.CloseUi((ent, ui_comp), HandheldRadioUiKey.Key);
     }
 
-    private void OnExamine(Entity<HandheldRadioComponent> uid, ref ExaminedEvent args)
+    private void OnExamine(Entity<HandheldRadioComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
             return;
 
         using (args.PushGroup(nameof(HandheldRadioComponent)))
         {
-            string freq = uid.Comp.CurrentFrequency.ToString("0.0");
-            string mic = uid.Comp.MicEnabled ? "on" : "off";
-            string speaker = uid.Comp.SpeakerEnabled ? "on" : "off";
+            var freq = ent.Comp.CurrentFrequency.ToString("0.0");
+            var mic = ent.Comp.MicEnabled ? "on" : "off";
+            var speaker = ent.Comp.SpeakerEnabled ? "on" : "off";
 
             args.PushMarkup(Loc.GetString("handheld-radio-ui-examine-frequency", ("frequency", freq)));
             args.PushMarkup(Loc.GetString("handheld-radio-ui-examine-mic", ("mic", mic)));
@@ -159,59 +160,58 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         }
     }
 
-    private void OnAttemptListen(Entity<HandheldRadioComponent> uid, ref ListenAttemptEvent args)
+    private void OnAttemptListen(Entity<HandheldRadioComponent> ent, ref ListenAttemptEvent args)
     {
-        if (!uid.Comp.MicEnabled ||
+        if (!ent.Comp.MicEnabled ||
             HasComp<HandheldRadioComponent>(args.Source) ||
             !TryComp(args.Source, out TransformComponent? source_tf) ||
-            !TryComp(uid, out TransformComponent? target_tf) ||
-            !_interaction.InRangeUnobstructed((args.Source, source_tf), (uid, target_tf), uid.Comp.MicListeningRange))
+            !TryComp(ent, out TransformComponent? target_tf) ||
+            !_interaction.InRangeUnobstructed((args.Source, source_tf), (ent, target_tf), ent.Comp.MicListeningRange))
                 args.Cancel();
     }
 
-    private void OnListen(Entity<HandheldRadioComponent> uid, ref ListenEvent args)
+    private void OnListen(Entity<HandheldRadioComponent> ent, ref ListenEvent args)
     {
-        if (_recentlySent.Add((uid.Comp.CurrentFrequency, args.Source, args.Message)))
-            RelayMessage(uid.Comp.CurrentFrequency, args.Source, uid, args.Message);
+        if (_recentlySent.Add((ent.Comp.CurrentFrequency, args.Source, args.Message)))
+            RelayMessage(ent.Comp.CurrentFrequency, args.Source, ent, args.Message);
     }
 
     private void RelayMessage(float frequency, EntityUid source, Entity<HandheldRadioComponent> sender, string message){
-        if (!frequencyCache.ContainsKey(frequency) || frequencyCache[frequency] is null)
+        if (!_frequencyCache.TryGetValue(frequency, out var freq) || freq is null || !TryComp(sender, out TransformComponent? senderTransform) )
             return;
 
-        foreach (HandheldRadioComponent radio in frequencyCache[frequency]){
+        foreach (var radio in freq)
+        {
             if (radio.Owner == sender.Owner)
                 continue;
 
-            if (Transform(sender).MapID != Transform(radio.Owner).MapID && !radio.RecievesFromAnyMap)
+            if (TryComp(radio.Owner, out TransformComponent? ownerTransform) && senderTransform.MapID != ownerTransform.MapID && !radio.Comp.RecievesFromAnyMap)
                 continue;
 
             var name = Loc.GetString("speech-name-relay", ("speaker", Name(radio.Owner)), ("originalName", Name(source)));
-            LanguagePrototype language = _language.GetLanguage(source);
+            var language = _language.GetLanguage(source);
             _chat.TrySendInGameICMessage(radio.Owner, message, InGameICChatType.Whisper, ChatTransmitRange.GhostRangeLimit, nameOverride: name, checkRadioPrefix: false, languageOverride: language);
         }
     }
 
-    private void AddFrequencyCache(HandheldRadioComponent radio, bool force = false){
-        if (!radio.SpeakerEnabled && !force)
+    private void AddFrequencyCache(Entity<HandheldRadioComponent> radio, bool force = false){
+        if (!radio.Comp.SpeakerEnabled && !force)
             return;
 
-        if (!frequencyCache.ContainsKey(radio.CurrentFrequency) || frequencyCache[radio.CurrentFrequency] is null)
-            frequencyCache[radio.CurrentFrequency] = new HashSet<HandheldRadioComponent>();
-        
-        if (!frequencyCache[radio.CurrentFrequency].Contains(radio))
-            frequencyCache[radio.CurrentFrequency].Add(radio);
+        if (!_frequencyCache.TryGetValue(radio.Comp.CurrentFrequency, out var value) || value is null)
+            _frequencyCache[radio.Comp.CurrentFrequency] = [];
+
+        _frequencyCache[radio.Comp.CurrentFrequency].Add(radio);
     }
 
-    private void RemoveFrequencyCache(HandheldRadioComponent radio){
-        if (!frequencyCache.ContainsKey(radio.CurrentFrequency) || frequencyCache[radio.CurrentFrequency] is null ||
-            !frequencyCache[radio.CurrentFrequency].Contains(radio))
+    private void RemoveFrequencyCache(Entity<HandheldRadioComponent> radio){
+        if (!_frequencyCache.TryGetValue(radio.Comp.CurrentFrequency, out var freq) || freq is null ||
+            !freq.Contains(radio))
             return;
+        freq.Remove(radio);
 
-        frequencyCache[radio.CurrentFrequency].Remove(radio);
-
-        if (frequencyCache[radio.CurrentFrequency].Count == 0)
-            frequencyCache.Remove(radio.CurrentFrequency);
+        if (freq.Count == 0)
+            _frequencyCache.Remove(radio.Comp.CurrentFrequency);
     }
 
 }
