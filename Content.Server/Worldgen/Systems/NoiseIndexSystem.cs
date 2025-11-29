@@ -1,10 +1,9 @@
 ﻿using System.Numerics;
-using Content.Server.GameTicking;
 using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Prototypes;
-using Robust.Server.GameObjects;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 
 namespace Content.Server.Worldgen.Systems;
 
@@ -14,10 +13,8 @@ namespace Content.Server.Worldgen.Systems;
 public sealed partial class NoiseIndexSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly MapSystem _mapManager = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!; // Starlight
 
     /// <summary>
     ///     Gets a particular noise channel from the index on the given entity.
@@ -27,13 +24,12 @@ public sealed partial class NoiseIndexSystem : EntitySystem
     /// <returns>An initialized noise generator</returns>
     public NoiseGenerator Get(EntityUid holder, string protoId)
     {
-        var worldGenSettings = EnsureComp<PersistenceWorldGenComponent>(_mapManager.GetMap(_gameTicker.DefaultMap));
 
         var idx = EnsureComp<NoiseIndexComponent>(holder);
         if (idx.Generators.TryGetValue(protoId, out var generator))
             return generator;
         var proto = _prototype.Index<NoiseChannelPrototype>(protoId);
-        var gen = new NoiseGenerator(proto, worldGenSettings != null ? worldGenSettings.Seed : _random.Next());
+        var gen = new NoiseGenerator(proto, _configurationManager.GetCVar(CCVars.WorldgenSeed)); // Starlight
         idx.Generators[protoId] = gen;
         return gen;
     }
