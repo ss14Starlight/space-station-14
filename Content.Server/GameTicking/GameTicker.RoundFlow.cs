@@ -10,6 +10,7 @@ using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
+using Content.Shared.Movement.Components;
 using Content.Shared.Players;
 using Content.Shared.Roles.Components;
 using JetBrains.Annotations;
@@ -141,6 +142,10 @@ namespace Content.Server.GameTicking
             {
                 _map.CreateMap(out var mapId, runMapInit: false);
                 DefaultMap = mapId;
+                // Starlight - start
+                var mapEntity = _map.GetMap(mapId);
+                EnsureComp<MapBoundsComponent>(mapEntity);
+                // Starlight - end
                 return;
             }
 
@@ -151,6 +156,10 @@ namespace Content.Server.GameTicking
 
                 if (i == 0)
                     DefaultMap = mapId;
+                // Starlight - start
+                var mapEntity = _map.GetMap(mapId);
+                EnsureComp<MapBoundsComponent>(mapEntity);
+                // Starlight - end
             }
         }
 
