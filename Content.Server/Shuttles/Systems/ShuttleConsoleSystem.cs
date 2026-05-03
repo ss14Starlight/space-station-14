@@ -352,7 +352,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         }
         else
         {
-            navState = new NavInterfaceState(0f, null, null); // Starlight: -dict
+            navState = WithSectorWeather(new NavInterfaceState(0f, null, null)); // Starlight
             mapState = new ShuttleMapInterfaceState(
                 FTLState.Invalid,
                 default,
@@ -521,7 +521,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public NavInterfaceState GetNavState(Entity<RadarConsoleComponent?, TransformComponent?> entity) // Starlight: -docks
     {
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null);  // Starlight: -docks
+            return WithSectorWeather(new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null)); // Starlight
 
         return GetNavState(
             entity,
@@ -535,12 +535,15 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         Angle angle)
     {
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, GetNetCoordinates(coordinates), angle); // Starlight: -docks
+            return WithSectorWeather(new NavInterfaceState(
+                SharedRadarConsoleSystem.DefaultMaxRange,
+                GetNetCoordinates(coordinates),
+                angle)); // Starlight
 
-        return new NavInterfaceState(
+        return WithSectorWeather(new NavInterfaceState(
             entity.Comp1.MaxRange,
             GetNetCoordinates(coordinates),
-            angle); // Starlight: -docks
+            angle)); // Starlight
     }
 
     public DockingPortStates GetDockingPortStates() => new(GetAllDocks()); // Starlight

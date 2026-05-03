@@ -11,12 +11,32 @@ shuttle-console-display-label = Display
 
 shuttle-console-position = Position:
 shuttle-console-position-value = {$X}, {$Y}
+shuttle-console-sector = Current Sector:
+shuttle-console-sector-value = {$sector}
 shuttle-console-orientation = Orientation:
 shuttle-console-orientation-value  = {$angle}
 shuttle-console-linear-velocity = Linear velocity:
 shuttle-console-linear-velocity-value = {$X}, {$Y}
 shuttle-console-angular-velocity = Angular velocity:
 shuttle-console-angular-velocity-value = {$angularVelocity}
+sector-center = Center
+sector-north = North
+sector-northeast = NorthEast
+sector-east = East
+sector-southeast = SouthEast
+sector-south = South
+sector-southwest = SouthWest
+sector-west = West
+sector-northwest = NorthWest
+shuttle-console-damping-label = Damping
+shuttle-console-damping-cruise = Cruise
+shuttle-console-damping-normal = Normal
+shuttle-console-damping-anchor = Anchor
+
+shuttle-console-sort-label = Filter
+shuttle-console-sort-none = None
+shuttle-console-sort-ship = Ship
+shuttle-console-sort-station = Station
 
 shuttle-console-unknown = Unknown
 shuttle-console-iff-label = {$name} ({$distance}m)

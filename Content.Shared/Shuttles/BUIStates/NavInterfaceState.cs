@@ -9,7 +9,7 @@ using Content.Shared.Shuttles.Components;
 namespace Content.Shared.Shuttles.BUIStates;
 
 [Serializable, NetSerializable]
-public sealed class NavInterfaceState
+public sealed partial class NavInterfaceState // Starlight
 {
     public float MaxRange;
 
