@@ -14,7 +14,7 @@ public sealed partial class ShuttleConsoleSystem
 
     private NavInterfaceState WithSectorWeather(NavInterfaceState state)
     {
-        state.SectorWeatherEvents = _sectorWeather.GetWeatherSnapshot();
+        state.SectorWeatherEvents = _sectorWeather.GetHazardWeatherSnapshot();
         return state;
     }
 }

@@ -120,3 +120,8 @@
   id: HeatBlur
   kind: source
   path: "/Textures/Shaders/heatBlur.swsl"
+
+- type: shader
+  id: SectorEventTint
+  kind: source
+  path: "/Textures/Shaders/sector_event_tint.swsl"
