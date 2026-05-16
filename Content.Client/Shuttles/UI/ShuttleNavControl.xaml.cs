@@ -143,6 +143,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         _blips = state.Blips; // Starlight
         _lasers = state.Lasers; // Starlight
         _sectorWeatherEvents = state.SectorWeatherEvents; // Starlight
+        _trackedEntities = state.TrackedEntities; // Starlight
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -380,6 +381,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 handle.DrawCircle(p, 5, Color.ToSrgb(Color.Cyan), true);
             }
         }
+
+        DrawTrackedEntities(handle, worldToView, xform.MapID); // Starlight
 
     }
 

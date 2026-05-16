@@ -37,7 +37,16 @@ public partial class RadiationSystem
 
         UpdatePositions(); // Starlight-edit: Update positions if out of sync.
 
-        var sourcesCount = _sourceDataMap.Count;
+        // Starlight - start
+        _activeSourceDataMap.Clear();
+        foreach (var (uid, source) in _sourceDataMap)
+        {
+            if (ShouldProcessSourceThisTick(uid, source.Entity.Comp1))
+                _activeSourceDataMap.Add(uid, source);
+        }
+        // Starlight - end
+
+        var sourcesCount = _activeSourceDataMap.Count; // Starlight
         if (_activeReceivers.Count == 0 || sourcesCount == 0)
         {
             // Starlight start
@@ -59,7 +68,7 @@ public partial class RadiationSystem
         {
             System = this,
             SourceTree = _sourceTree,
-            SourceDataMap = _sourceDataMap,
+            SourceDataMap = _activeSourceDataMap, // Starlight
             Destinations = _activeReceivers,
             Results = results,
             DebugRays = debugRays,
@@ -86,6 +95,39 @@ public partial class RadiationSystem
 
         RaiseLocalEvent(new RadiationSystemUpdatedEvent());
     }
+
+    #region Starlight
+    private bool ShouldProcessSourceThisTick(EntityUid uid, RadiationSourceComponent source)
+    {
+        var interval = source.UpdateInterval;
+        if (interval <= 0f || interval <= GridcastUpdateRate)
+            return true;
+
+        var now = (float)_gameTiming.CurTime.TotalSeconds;
+
+        if (!source.UpdateScheduleInitialized)
+        {
+            source.UpdateScheduleInitialized = true;
+
+            if (source.StaggerUpdates)
+            {
+                var phase = (uint) uid.Id % 1024u;
+                var offset = interval * (phase / 1024f);
+                source.NextUpdateTime = now + offset;
+            }
+            else
+            {
+                source.NextUpdateTime = now;
+            }
+        }
+
+        if (now < source.NextUpdateTime)
+            return false;
+
+        source.NextUpdateTime = now + interval;
+        return true;
+    }
+    #endregion Starlight
 
     private RadiationRay? Irradiate(SourceData source,
         EntityUid destUid,

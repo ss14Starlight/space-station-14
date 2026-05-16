@@ -41,7 +41,6 @@ public abstract partial class SharedSingularitySystem : EntitySystem
     /// </summary>
     public const float DistortionContainerScaling = 4f;
 
-
     public override void Initialize()
     {
         base.Initialize();
@@ -169,7 +168,7 @@ public abstract partial class SharedSingularitySystem : EntitySystem
         if(!Resolve(uid, ref singularity, logMissing: false))
             return;
 
-        _radiation.SetIntensity(uid, singularity.Level * singularity.RadsPerLevel);
+        _radiation.SetIntensity(uid, singularity.Level * singularity.RadsPerLevel * SingularityRadiationScale); // Starlight
     }
 
 #endregion Getters/Setters
@@ -313,7 +312,7 @@ public abstract partial class SharedSingularitySystem : EntitySystem
         }
 
         comp.FalloffPower = newFalloffPower;
-        comp.Intensity = newIntensity;
+        comp.Intensity = comp.InvertDistortion ? -newIntensity : newIntensity; // Starlight
         Dirty(uid, comp);
     }
 

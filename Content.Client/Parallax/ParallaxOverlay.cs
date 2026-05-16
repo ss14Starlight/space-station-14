@@ -68,11 +68,53 @@ public sealed partial class ParallaxOverlay : Overlay
         _unlit = _configurationManager.GetCVar(StarlightCCVars.UnlitSpace)
             && !_entManager.HasComponent<MapLightComponent>(_mapSystem.GetMapOrInvalid(args.MapId));
         // Starlight-end
-        var layers = _parallax.GetParallaxLayers(args.MapId);
         var realTime = (float)_timing.RealTime.TotalSeconds;
 
+        // Get current parallax name
+        var currentParallax = _parallax.GetParallax(args.MapId);
+        var layers = _parallax.GetParallaxLayers(args.MapId);
+
+        // Detect parallax change and start fade
+        if (_lastParallax != null && _lastParallax != currentParallax && !_fading)
+        {
+            _fading = true;
+            _fadeTimer = 0f;
+            _lastFadeStartTime = realTime;
+        }
+
+        // If fading, draw both old and new
+        if (_fading && _lastParallax != null && _lastParallax != currentParallax)
+        {
+            var oldLayers = _parallax.GetParallaxLayersByName(_lastParallax);
+            _fadeTimer = realTime - _lastFadeStartTime;
+            float t = MathF.Min(_fadeTimer / FadeDuration, 1f);
+
+            // Draw old parallax (fade out)
+            DrawParallaxLayers(args, oldLayers, position, worldHandle, realTime, 1f - t);
+            // Draw new parallax (fade in)
+            DrawParallaxLayers(args, layers, position, worldHandle, realTime, t);
+
+            if (t >= 1f)
+            {
+                _fading = false;
+                _lastParallax = currentParallax;
+            }
+        }
+        else
+        {
+            // Not fading, just draw normally
+            DrawParallaxLayers(args, layers, position, worldHandle, realTime, 1f);
+            _lastParallax = currentParallax;
+        }
+
+        worldHandle.UseShader(null);
+    }
+
+    private void DrawParallaxLayers(in OverlayDrawArgs args, ParallaxLayerPrepared[] layers, Vector2 position, DrawingHandleWorld worldHandle, float realTime, float alpha)
+    {
+        Color? fadeModulate = alpha < 1f ? Color.White.WithAlpha(alpha) : null;
         foreach (var layer in layers)
-            Render(position, worldHandle, layer, realTime, args);
+            Render(position, worldHandle, layer, realTime, args, fadeModulate);
 
         // Starlight - Start
         var mapUid = _mapSystem.GetMapOrInvalid(args.MapId);
@@ -80,9 +122,9 @@ public sealed partial class ParallaxOverlay : Overlay
         {
             foreach (var (uid, parallax, status) in _parallaxSet)
             {
-                var alpha = _weather.GetWeatherPercent((uid, status));
+                var weatherAlpha = _weather.GetWeatherPercent((uid, status)) * alpha;
                 foreach (var layer in GetVisibleParallaxLayers(uid, parallax.Parallax))
-                    Render(position, worldHandle, layer, realTime, args, Color.White.WithAlpha(alpha));
+                    Render(position, worldHandle, layer, realTime, args, Color.White.WithAlpha(weatherAlpha));
             }
         }
         // Starlight - End

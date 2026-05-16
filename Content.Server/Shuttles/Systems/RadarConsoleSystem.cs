@@ -45,6 +45,9 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
     private static readonly TimeSpan _idleUpdateInterval = TimeSpan.FromSeconds(10);
     #endregion
 
+    private float _refreshTimer;
+    private const float RefreshInterval = 1f;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -167,6 +170,26 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
             }
 
             _uiSystem.SetUiState(uid, RadarConsoleUiKey.Key, new NavBoundUserInterfaceState(state, docks)); // Starlight: +docks
+        }
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        _refreshTimer += frameTime;
+        if (_refreshTimer < RefreshInterval)
+            return;
+
+        _refreshTimer -= RefreshInterval;
+
+        var query = EntityQueryEnumerator<RadarConsoleComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (!_uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key))
+                continue;
+
+            UpdateState(uid, component);
         }
     }
 }

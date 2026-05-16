@@ -535,15 +535,19 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         Angle angle)
     {
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return WithSectorWeather(new NavInterfaceState(
-                SharedRadarConsoleSystem.DefaultMaxRange,
-                GetNetCoordinates(coordinates),
-                angle)); // Starlight
+            return WithSectorWeather(
+                new NavInterfaceState(
+                    SharedRadarConsoleSystem.DefaultMaxRange,
+                    GetNetCoordinates(coordinates),
+                    angle),
+                coordinates); // Starlight
 
-        return WithSectorWeather(new NavInterfaceState(
-            entity.Comp1.MaxRange,
-            GetNetCoordinates(coordinates),
-            angle)); // Starlight
+        return WithSectorWeather(
+            new NavInterfaceState(
+                entity.Comp1.MaxRange,
+                GetNetCoordinates(coordinates),
+                angle),
+            coordinates); // Starlight
     }
 
     public DockingPortStates GetDockingPortStates() => new(GetAllDocks()); // Starlight
