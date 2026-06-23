@@ -134,8 +134,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         // Starlight - end
         _blips = state.Blips; // Starlight
         _lasers = state.Lasers; // Starlight
-        _sectorWeatherEvents = state.SectorWeatherEvents; // Starlight
         _trackedEntities = state.TrackedEntities; // Starlight
+        SectorWeatherEvents = state.SectorWeatherEvents;
     }
 
     protected override void Draw(DrawingHandleScreen handle)
