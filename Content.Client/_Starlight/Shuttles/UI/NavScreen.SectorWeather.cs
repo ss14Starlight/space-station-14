@@ -1,5 +1,6 @@
 using Content.Shared.Sectors;
 using Content.Shared.Sectors.Prototypes;
+using Content.Shared.Shuttles.Components;
 using Robust.Shared.Prototypes;
 
 // ReSharper disable CheckNamespace
@@ -8,6 +9,7 @@ namespace Content.Client.Shuttles.UI;
 public sealed partial class NavScreen
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
+    public Action<ShuttleDampingMode>? OnDampingModeChanged;
     private SharedSectorSystem _sectorSystem = default!;
     private Dictionary<SpaceSector, string> _sectorHazards = new();
 

@@ -11,6 +11,7 @@ public sealed partial class NavInterfaceState
 {
     public Dictionary<SpaceSector, string> SectorWeatherEvents = new();
     public List<NavTrackedEntityState> TrackedEntities = new();
+    public ShuttleDampingMode DampingMode = ShuttleDampingMode.Normal;
 }
 
 [Serializable, NetSerializable]

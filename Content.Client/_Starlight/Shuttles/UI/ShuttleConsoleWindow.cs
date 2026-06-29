@@ -1,6 +1,7 @@
 // ReSharper disable CheckNamespace
 
 using Content.Shared.Shuttles.BUIStates;
+using Content.Shared.Shuttles.Components;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 
@@ -16,6 +17,7 @@ public sealed partial class ShuttleConsoleWindow
     partial void InitializeStarlight()
     {
         NavContainer.OnRadarClick += OnRadarClick;
+        NavContainer.OnDampingModeChanged += mode => DampingModeChanged?.Invoke(mode);
 
         _surfaceModeButton = new Button
         {

@@ -16,12 +16,17 @@ public sealed partial class ShuttleConsoleSystem
     [SubscribeLocalEvent]
     private void OnSectorWeatherChanged(SectorWeatherChangedEvent ev) => RefreshShuttleConsoles();
 
-    private NavInterfaceState WithSectorWeather(NavInterfaceState state, EntityCoordinates? coordinates = null)
+    private NavInterfaceState WithSectorWeather(
+        NavInterfaceState state,
+        EntityCoordinates? coordinates = null,
+        EntityUid? shuttleUid = null)
     {
         state.SectorWeatherEvents = _sectorWeather.GetHazardWeatherSnapshot();
         state.TrackedEntities = coordinates is { } radarCoordinates
             ? GetTrackedEntities(radarCoordinates)
             : new List<NavTrackedEntityState>();
+        if (shuttleUid is { } gridUid && TryComp(gridUid, out ShuttleComponent? shuttle))
+            state.DampingMode = shuttle.DampingMode;
         return state;
     }
 

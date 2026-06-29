@@ -94,6 +94,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
+            subs.Event<ShuttleConsoleDampingMessage>(OnDampingMessage); // Starlight
             subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
@@ -540,14 +541,16 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                     SharedRadarConsoleSystem.DefaultMaxRange,
                     GetNetCoordinates(coordinates),
                     angle),
-                coordinates); // Starlight
+                coordinates,
+                entity.Comp2?.GridUid); // Starlight
 
         return WithSectorWeather(
             new NavInterfaceState(
                 entity.Comp1.MaxRange,
                 GetNetCoordinates(coordinates),
                 angle),
-            coordinates); // Starlight
+            coordinates,
+            entity.Comp2.GridUid); // Starlight
     }
 
     public DockingPortStates GetDockingPortStates() => new(GetAllDocks()); // Starlight

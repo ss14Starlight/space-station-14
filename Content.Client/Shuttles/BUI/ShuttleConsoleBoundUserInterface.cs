@@ -1,6 +1,7 @@
 using Content.Client.Shuttles.UI;
 using Content.Client._Starlight.UserInterface;
 using Content.Shared.Shuttles.BUIStates;
+using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
@@ -27,6 +28,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window = this.CreatePopOutableWindow<ShuttleConsoleWindow>(EntMan); // Starlight: popout support
         _window.RadarClicked += OnRadarClicked; // Starlight
         _window.SurfaceReturnRequested += OnSurfaceReturnRequested; // Starlight
+        _window.DampingModeChanged += OnDampingModeChanged; // Starlight
 
         _window.RequestFTL += OnFTLRequest;
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
@@ -77,6 +79,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         {
             _window?.RadarClicked -= OnRadarClicked; // Starlight
             _window?.SurfaceReturnRequested -= OnSurfaceReturnRequested; // Starlight
+            _window?.DampingModeChanged -= OnDampingModeChanged; // Starlight
             _window?.DisposePopOut(); // Starlight: close the popout if exists
         }
     }
@@ -92,6 +95,8 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
     // Starlight - start
     private void OnSurfaceReturnRequested() => SendMessage(new ShuttleConsoleSurfaceReturnMessage());
     // Starlight - end
+    private void OnDampingModeChanged(ShuttleDampingMode mode)
+        => SendMessage(new ShuttleConsoleDampingMessage { DampingMode = mode });
     #endregion
 
     protected override void UpdateState(BoundUserInterfaceState state)
