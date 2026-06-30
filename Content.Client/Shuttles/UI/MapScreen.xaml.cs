@@ -94,10 +94,13 @@ public sealed partial class MapScreen : BoxContainer
             RequestBeaconFTL?.Invoke(ent, angle);
         };
 
-        MapBeaconsButton.OnToggled += args =>
-        {
-            MapRadar.ShowBeacons = args.Pressed;
-        };
+        FilterStation.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Station);
+        FilterShip.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Ship);
+        FilterOther.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Other);
+
+        FilterStation.OnToggled += _ => SetSortModeFlags();
+        FilterShip.OnToggled += _ => SetSortModeFlags();
+        FilterOther.OnToggled += _ => SetSortModeFlags();
     }
 
     public void UpdateState(ShuttleMapInterfaceState state)
@@ -156,6 +159,14 @@ public sealed partial class MapScreen : BoxContainer
             MapRebuildButton.Disabled = true;
             ClearMapObjects();
         }
+    }
+
+    private void SetSortModeFlags()
+    {
+        MapRadar.SortMode =
+            (FilterStation.Pressed ? IFFSortMode.Station : 0)
+            | (FilterShip.Pressed ? IFFSortMode.Ship : 0)
+            | (FilterOther.Pressed ? IFFSortMode.Other : 0);
     }
 
     private void SetFTLAllowed(bool value)

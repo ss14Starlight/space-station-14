@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Shuttles.Components;
 using JetBrains.Annotations;
 
@@ -84,5 +85,24 @@ public abstract partial class SharedShuttleSystem
         component.Flags &= ~flags;
         Dirty(gridUid, component);
         UpdateIFFInterfaces(gridUid, component);
+    }
+
+    public bool MatchesSortTags(IFFComponent? component, IFFSortMode sortMode)
+    {
+        if (sortMode == IFFSortMode.None)
+            return false;
+
+        if (component == null)
+            return sortMode.HasFlag(IFFSortMode.Other);
+
+        var tags = component.GetSortTags();
+
+        if (tags.Contains(IFFComponent.SortTagStation))
+            return sortMode.HasFlag(IFFSortMode.Station);
+
+        if (tags.Contains(IFFComponent.SortTagShip))
+            return sortMode.HasFlag(IFFSortMode.Ship);
+
+        return sortMode.HasFlag(IFFSortMode.Other);
     }
 }

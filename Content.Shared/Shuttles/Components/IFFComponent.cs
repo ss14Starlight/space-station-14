@@ -25,6 +25,47 @@ public sealed partial class IFFComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField]
     public Color Color = IFFColor;
+
+    public static Color NormalizeSignatureColor(Color color)
+    {
+        var hsv = Color.ToHsv(color);
+        var fallbackHue = Color.ToHsv(IFFColor).X;
+
+        if (hsv.Y < MinSignatureSaturation)
+        {
+            hsv.X = fallbackHue;
+            hsv.Y = MinSignatureSaturation;
+        }
+
+        hsv.Y = Math.Clamp(hsv.Y, MinSignatureSaturation, 1f);
+        hsv.Z = Math.Clamp(hsv.Z, MinSignatureValue, MaxSignatureValue);
+        hsv.W = SignatureAlpha;
+
+        return Color.FromHsv(hsv);
+    }
+
+    public IReadOnlyList<ProtoId<TagPrototype>> GetSortTags()
+    {
+        if (SortTags.Count > 0)
+            return SortTags;
+
+        return Designation == IFFDesignation.Station ? StationSortTags : ShipSortTags;
+    }
+}
+
+public enum IFFDesignation : byte
+{
+    Ship,
+    Station,
+}
+
+[Flags]
+public enum IFFSortMode : byte
+{
+    None = 0,
+    Other = 1,
+    Ship = 2,
+    Station = 4,
 }
 
 [Flags]
