@@ -240,6 +240,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             // Color.FromHex("#FFC000FF")
             // Hostile default: Color.Firebrick
             var labelName = _shuttles.GetIFFLabel(grid, self: false, iff);
+            var designation = iff?.Designation ?? IFFDesignation.Other; // Starlight
+            var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f; // Starlight
 
             if (ShowIFF &&
                  labelName != null)
@@ -256,8 +258,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 var mapCoords = _transform.GetWorldPosition(gUid);
                 var coordsText = $"({mapCoords.X:0.0}, {mapCoords.Y:0.0})";
 
-                // yes 1.0 scale is intended here.
-                var labelDimensions = handle.GetDimensions(Font, labelText, 1f);
+                var labelDimensions = handle.GetDimensions(Font, labelText, labelScale); // Starlight
                 var coordsDimensions = handle.GetDimensions(Font, coordsText, 0.7f);
 
                 // y-offset the control to always render below the grid (vertically)
@@ -286,7 +287,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 labelUiPosition = Vector2.Clamp(labelUiPosition, Vector2.Zero, controlExtents);
 
                 // draw IFF label
-                handle.DrawString(Font, labelUiPosition, labelText, labelColor);
+                handle.DrawString(Font, labelUiPosition, labelText, labelScale, labelColor); // Starlight
 
                 // only draw coords label if close enough
                 if (offsetMax < 1)

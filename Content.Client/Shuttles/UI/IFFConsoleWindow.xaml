@@ -9,6 +9,9 @@
                 <Button Name="ShowIFFOnButton" Text="{Loc 'iff-console-on'}" StyleClasses="OpenRight" />
                 <Button Name="ShowIFFOffButton" Text="{Loc 'iff-console-off'}" StyleClasses="OpenLeft" />
             </BoxContainer>
+            <!-- Starlight -->
+            <Label Text="{Loc 'iff-console-designation-label'}" HorizontalExpand="True" StyleClasses="highlight" />
+            <OptionButton Name="DesignationOptionButton" MinWidth="120" />
         </GridContainer>
     </BoxContainer>
 </controls:FancyWindow>

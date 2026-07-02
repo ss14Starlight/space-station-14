@@ -1,5 +1,6 @@
 using Content.Client.Shuttles.UI;
 using Content.Shared.Shuttles.BUIStates;
+using Content.Shared.Shuttles.Components; // Starlight
 using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -22,6 +23,7 @@ public sealed class IFFConsoleBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindowCenteredLeft<IFFConsoleWindow>();
         _window.ShowIFF += SendIFFMessage;
+        _window.SetDesignation += SendDesignationMessage; // Starlight
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -41,6 +43,16 @@ public sealed class IFFConsoleBoundUserInterface : BoundUserInterface
             Show = obj,
         });
     }
+
+    // Starlight - start
+    private void SendDesignationMessage(IFFDesignation designation)
+    {
+        SendMessage(new IFFSetDesignationMessage
+        {
+            Designation = designation,
+        });
+    }
+    // Starlight - end
 
     protected override void Dispose(bool disposing)
     {

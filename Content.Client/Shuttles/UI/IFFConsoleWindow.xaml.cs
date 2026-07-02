@@ -14,6 +14,10 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
 {
     private readonly ButtonGroup _showIFFButtonGroup = new();
     public event Action<bool>? ShowIFF;
+    // Starlight - start
+    partial void InitializeIFFDesignation();
+    partial void UpdateIFFDesignationState(IFFConsoleBoundUserInterfaceState state);
+    // Starlight - end
 
     public IFFConsoleWindow()
     {
@@ -22,6 +26,7 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
         ShowIFFOnButton.Group = _showIFFButtonGroup;
         ShowIFFOnButton.OnPressed += args => ShowIFFPressed(true);
         ShowIFFOffButton.OnPressed += args => ShowIFFPressed(false);
+        InitializeIFFDesignation(); // Starlight
     }
 
     private void ShowIFFPressed(bool pressed)
@@ -50,5 +55,6 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
             ShowIFFOffButton.Disabled = true;
             ShowIFFOnButton.Disabled = true;
         }
+        UpdateIFFDesignationState(state); // Starlight
     }
 }

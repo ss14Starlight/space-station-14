@@ -70,7 +70,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly List<IMapObject> _mapObjects = new();
     private readonly Dictionary<Color, List<Vector2>> _verts = new();
     private readonly Dictionary<Color, List<Vector2>> _edges = new();
-    private readonly Dictionary<Color, List<(Vector2, string)>> _strings = new();
+    private readonly Dictionary<Color, List<(Vector2 Position, string Text, float Scale)>> _strings = new(); // Starlight
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
 
     public ShuttleMapControl() : base(256f, 4096f, 4096f)
@@ -352,7 +352,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 _beacons.Add(mapO);
 
                 var existingStrings = _strings.GetOrNew(beaconColor);
-                existingStrings.Add((beaconUiPos, beaconName));
+                existingStrings.Add((beaconUiPos, beaconName, 1f)); // Starlight
             }
         }
 
@@ -409,8 +409,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             if (string.IsNullOrEmpty(iffText))
                 continue;
 
+            var designation = iffComp?.Designation ?? IFFDesignation.Other;
+            var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f; // Starlight
             var existingStrings = _strings.GetOrNew(gridColor);
-            existingStrings.Add((gridUiPos, iffText));
+            existingStrings.Add((gridUiPos, iffText, labelScale)); // Starlight
         }
 
         // Batch the colors whoopie
@@ -429,10 +431,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         {
             var adjustedColor = Color.FromSrgb(color);
 
-            foreach (var (gridUiPos, iffText) in sendStrings)
+            foreach (var (gridUiPos, iffText, labelScale) in sendStrings) // Starlight
             {
-                var textWidth = handle.GetDimensions(_font, iffText, 1f);
-                handle.DrawString(_font, gridUiPos + textWidth with { X = -textWidth.X / 2f, Y = textWidth.Y * UIScale }, iffText, adjustedColor);
+                var textWidth = handle.GetDimensions(_font, iffText, labelScale); // Starlight
+                handle.DrawString(_font, gridUiPos + textWidth with { X = -textWidth.X / 2f, Y = textWidth.Y * UIScale }, iffText, labelScale, adjustedColor); // Starlight
             }
         }
 
