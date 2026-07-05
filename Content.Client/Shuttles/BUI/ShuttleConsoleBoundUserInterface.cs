@@ -20,6 +20,8 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
     [ViewVariables]
     private ShuttleConsoleWindow? _window;
 
+    partial void InitializeWaypoint(); // Starlight
+
     public ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) => IoCManager.InjectDependencies(this); // Starlight
 
     protected override void Open()
@@ -34,6 +36,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
         _window.DockRequest += OnDockRequest;
         _window.UndockRequest += OnUndockRequest;
+        InitializeWaypoint(); // Starlight
     }
 
     private void OnUndockRequest(NetEntity entity)

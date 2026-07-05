@@ -1,4 +1,3 @@
-using System.Numerics;
 using Content.Client._Starlight.UserInterface;
 using Content.Client.Computer;
 using Content.Shared._Starlight.Shuttles.BUIStates;
@@ -20,6 +19,7 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
     protected override Control Control => RootContainer; // Starlight: popout support
 
     partial void InitializeStarlight(); // Starlight
+    partial void InitializeWaypoint(); // Starlight
 
     private ShuttleConsoleMode _mode = ShuttleConsoleMode.Nav;
 
@@ -53,6 +53,7 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
         SetupMode(_mode);
 
         InitializeStarlight(); // Starlight
+        InitializeWaypoint(); // Starlight
 
         MapContainer.RequestFTL += (coords, angle) =>
         {

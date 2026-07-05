@@ -96,6 +96,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
             subs.Event<ShuttleConsoleDampingMessage>(OnDampingMessage); // Starlight
             subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
+            subs.Event<ShuttleConsoleWaypointMessage>(OnWaypointMessage); // Starlight
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
 
@@ -343,6 +344,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             navState = GetNavState(entity.Value); // Starlight: -dockState.Docks
             mapState = GetMapState(shuttleGridUid.Value);
+            mapState.Waypoint = component.Waypoint; // Starlight
             // Starlight - start
             if (consoleXform?.MapUid is { } mapUid && TryComp<SalvageExpeditionComponent>(mapUid, out _))
             {

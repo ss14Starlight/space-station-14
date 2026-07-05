@@ -63,6 +63,12 @@ public sealed partial class MapScreen : BoxContainer
 
     private List<Control> _sortChildren = new();
 
+    // Starlight - start
+    partial void InitializeWaypoint();
+    partial void SetWaypoint(Vector2? coordinates);
+    partial void UpdateWaypointDisplay();
+    // Starlight - end
+
     public MapScreen()
     {
         RobustXamlLoader.Load(this);
@@ -113,6 +119,10 @@ public sealed partial class MapScreen : BoxContainer
             FilterMapObjects();
         };
 
+        // Starlight - start
+        InitializeWaypoint(); // Starlight
+        // Starlight - end
+
         SearchBar.OnTextChanged += _ => FilterMapObjects();
     }
 
@@ -125,6 +135,7 @@ public sealed partial class MapScreen : BoxContainer
         _state = state.FTLState;
         _ftlTime = state.FTLTime;
         MapRadar.InFtl = true;
+        MapRadar.WaypointCoords = state.Waypoint; // Starlight
         MapFTLState.Text = Loc.GetString($"shuttle-console-ftl-state-{_state.ToString()}");
 
         switch (_state)
@@ -377,9 +388,7 @@ public sealed partial class MapScreen : BoxContainer
             return;
 
         var coordinates = _shuttles.GetMapCoordinates(mapObject);
-
-        // If it's our map then scroll, otherwise just set position there.
-        MapRadar.SetMap(coordinates.MapId, recentering: true);
+        SetWaypoint(coordinates.Position); // Starlight
     }
 
     public void SetMap(MapId mapId)
@@ -487,6 +496,8 @@ public sealed partial class MapScreen : BoxContainer
     protected override void Draw(DrawingHandleScreen handle)
     {
         MapRadar.SetMapObjects(_mapObjects);
+        UpdateWaypointDisplay(); // Starlight
+
         base.Draw(handle);
     }
 
