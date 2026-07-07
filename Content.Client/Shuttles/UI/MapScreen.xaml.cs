@@ -449,11 +449,6 @@ public sealed partial class MapScreen : BoxContainer
 
         _sortChildren.RemoveAll(child => toRemove.Contains(child));
 
-        /*_sortChildren.RemoveAll(child =>
-            _mapObjectControls[child] is GridMapObject grid
-            && _entManager.TryGetComponent(grid.Entity, out IFFComponent? iffComp)
-            && _shuttles.MatchesSortTags(iffComp, MapRadar.SortMode));*/
-
         if (_sortChildren.Count > 1)
         {
             _sortChildren.Sort((x, y) =>

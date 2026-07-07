@@ -10,6 +10,7 @@ using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
@@ -33,6 +34,8 @@ public partial class BaseShuttleControl : MapGridControl
     [Dependency] private ITileDefinitionManager _tileDef = default!; // Monolith
     [Dependency] private IConfigurationManager _configuration = default!; // Starlight
     [Dependency] private IPrototypeManager _prototypes = default!; // Starlight
+
+    partial void InitializeWaypoint(); // Starlight
 
     protected readonly SharedMapSystem Maps;
 
@@ -63,6 +66,7 @@ public partial class BaseShuttleControl : MapGridControl
     {
         RobustXamlLoader.Load(this);
         Maps = EntManager.System<SharedMapSystem>();
+        InitializeWaypoint(); // Starlight
         Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
 
         _drawJob = new GridDrawJob()

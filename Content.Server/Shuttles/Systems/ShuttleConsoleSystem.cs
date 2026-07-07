@@ -523,8 +523,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public NavInterfaceState GetNavState(Entity<RadarConsoleComponent?, TransformComponent?> entity) // Starlight: -docks
     {
+        // Starlight - start
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return WithSectorWeather(new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null)); // Starlight
+            return WithWaypoint(
+                WithSectorWeather(new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null)),
+                entity.Owner); // Starlight
+        // Starlight - end
 
         return GetNavState(
             entity,
@@ -537,22 +541,28 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         EntityCoordinates coordinates,
         Angle angle)
     {
+        // Starlight - start
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return WithSectorWeather(
+            return WithWaypoint(
+                WithSectorWeather(
+                    new NavInterfaceState(
+                        SharedRadarConsoleSystem.DefaultMaxRange,
+                        GetNetCoordinates(coordinates),
+                        angle),
+                    coordinates,
+                    entity.Comp2?.GridUid),
+                entity.Owner); // Starlight
+
+        return WithWaypoint(
+            WithSectorWeather(
                 new NavInterfaceState(
-                    SharedRadarConsoleSystem.DefaultMaxRange,
+                    entity.Comp1.MaxRange,
                     GetNetCoordinates(coordinates),
                     angle),
                 coordinates,
-                entity.Comp2?.GridUid); // Starlight
-
-        return WithSectorWeather(
-            new NavInterfaceState(
-                entity.Comp1.MaxRange,
-                GetNetCoordinates(coordinates),
-                angle),
-            coordinates,
-            entity.Comp2.GridUid); // Starlight
+                entity.Comp2.GridUid),
+            entity.Owner); // Starlight
+        // Starlight - end
     }
 
     public DockingPortStates GetDockingPortStates() => new(GetAllDocks()); // Starlight

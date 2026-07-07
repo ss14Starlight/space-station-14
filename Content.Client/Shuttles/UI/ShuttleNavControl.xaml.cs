@@ -46,6 +46,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     public bool ShowDocks { get; set; } = true;
     public bool RotateWithEntity { get; set; } = true;
     public IFFSortMode SortMode { get; set; } = IFFSortMode.Station | IFFSortMode.Ship | IFFSortMode.Other;
+    partial void SetWaypoint(Vector2? coordinates); // Starlight
 
     private const float SortFadeMultiplier = 0.1f;
 
@@ -138,6 +139,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         _blips = state.Blips; // Starlight
         _lasers = state.Lasers; // Starlight
         _trackedEntities = state.TrackedEntities; // Starlight
+        SetWaypoint(state.Waypoint); // Starlight
         SectorWeatherEvents = state.SectorWeatherEvents;
     }
 
@@ -366,6 +368,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         DrawTrackedEntities(handle, worldToView, xform.MapID); // Starlight
 
+        DrawWaypoint(handle, worldToView, WaypointCoords, ourGridId); // Starlight
     }
 
     private void DrawTrackedEntities(DrawingHandleScreen handle, Matrix3x2 worldToView, MapId mapId)

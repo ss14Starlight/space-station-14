@@ -503,7 +503,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             }
         }
 
-        DrawWaypoint(handle, worldToView, realTime); // Starlight
+        DrawWaypoint(handle, worldToView, WaypointCoords, _shuttleEntity); // Starlight
 
         // Draw the coordinates
         var mapOffset = MidPointVector;
