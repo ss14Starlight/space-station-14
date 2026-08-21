@@ -24,14 +24,21 @@ public sealed partial class MapScreen
             if (!_updatingWaypointText)
                 _waypointInputEditing = true;
         };
-        WaypointCoordsX.OnTextEntered += args => SetWaypointFromText(args.Text, true);
-        WaypointCoordsY.OnTextEntered += args => SetWaypointFromText(args.Text, false);
+        WaypointCoordsX.OnTextEntered += _ => UpdateWaypointEdits();
+        WaypointCoordsY.OnTextEntered += _ => UpdateWaypointEdits();
         WaypointButton.OnPressed += _ => SetWaypoint(null);
         UpdateWaypointDisplay();
     }
 
     partial void SetWaypoint(Vector2? coordinates)
     {
+        if (MapRadar.WaypointCoords == coordinates)
+        {
+            _waypointInputEditing = false;
+            UpdateWaypointDisplay();
+            return;
+        }
+
         MapRadar.WaypointCoords = coordinates;
         _waypointInputEditing = false;
         _waypointPendingSync = true;
@@ -75,23 +82,15 @@ public sealed partial class MapScreen
         _updatingWaypointText = false;
     }
 
-    private void SetWaypointFromText(string text, bool updateX)
+    private void UpdateWaypointEdits()
     {
-        if (!float.TryParse(text, out var value) || !float.IsFinite(value))
-            return;
-
         var current = MapRadar.WaypointCoords ?? Vector2.Zero;
-        var otherText = updateX ? WaypointCoordsY.Text : WaypointCoordsX.Text;
-        var otherValue = updateX ? current.Y : current.X;
-        if (!string.IsNullOrWhiteSpace(otherText) &&
-            (!float.TryParse(otherText, out otherValue) || !float.IsFinite(otherValue)))
-        {
-            return;
-        }
-
-        var coordinates = updateX
-            ? new Vector2(value, otherValue)
-            : new Vector2(otherValue, value);
-        SetWaypoint(coordinates);
+        var x = float.TryParse(WaypointCoordsX.Text, out var xValue) && float.IsFinite(xValue)
+            ? xValue
+            : current.X;
+        var y = float.TryParse(WaypointCoordsY.Text, out var yValue) && float.IsFinite(yValue)
+            ? yValue
+            : current.Y;
+        SetWaypoint(new Vector2(x, y));
     }
 }
