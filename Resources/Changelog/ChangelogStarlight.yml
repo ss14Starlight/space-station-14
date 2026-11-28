@@ -1,11 +1,4 @@
 Entries:
-- author: neomoth
-  changes:
-  - message: Potentially fix some sprite layering issues that occur on reconnect without relaunching the game.
-    type: Fix
-  id: 410503
-  time: '2026-11-16T07:53:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7277
 - author: Johnny
   changes:
   - message: Added pre-filled variants of shipping containers.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410902
   time: '2026-11-28T21:23:54.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7604
+- author: Pastres
+  changes:
+  - message: Added Vox sprites for gunnery sergeant hardsuit.
+    type: Add
+  id: 410903
+  time: '2026-11-28T22:07:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7455
 Order: -1
