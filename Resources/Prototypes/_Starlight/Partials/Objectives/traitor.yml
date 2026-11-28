@@ -88,3 +88,12 @@
       blacklist:
         components:
         - TeachALessonCondition
+
+- type: !PartialOnly entity
+  id: HijackTradeStationObjective
+  components: !Clear
+  - type: Objective
+    difficulty: 4.5
+    icon:
+      sprite: Objects/Tools/hijack_beacon.rsi
+      state: extraction_point
