@@ -1820,25 +1820,34 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         MainHotbarButtons.RemoveAllChildren();
 
         var bodySlots = slots.Where(slot => slot.Group == "Default").ToArray();
-        var maxColumns = bodySlots.Length == 0 ? 3 : bodySlots.Max(slot => slot.ButtonOffset.X) + 1;
+        var minX = bodySlots.Length == 0 ? 0 : Math.Min(0, bodySlots.Min(slot => slot.ButtonOffset.X));
+        var minY = bodySlots.Length == 0 ? 0 : Math.Min(0, bodySlots.Min(slot => slot.ButtonOffset.Y));
+        var maxColumns = bodySlots.Length == 0
+            ? 3
+            : bodySlots.Max(slot => slot.ButtonOffset.X) - minX + 1;
         var bodySlotGroups = bodySlots
-            .GroupBy(slot => (slot.ButtonOffset.Y * maxColumns) + slot.ButtonOffset.X)
+            .GroupBy(slot => ((slot.ButtonOffset.Y - minY) * maxColumns) + slot.ButtonOffset.X - minX)
             .ToArray();
         var bodySlotsByIndex = bodySlotGroups.ToDictionary(group => group.Key, group => group.First());
         var additionalSlots = slots.Where(slot => slot.Group is not "Default" and not "MainHotbar" and not "SecondHotbar").ToList();
-        additionalSlots.AddRange(bodySlotGroups.SelectMany(group => group.Skip(1)));
 
         InventoryButtons.MaxColumns = maxColumns;
         InventoryButtons.Columns = maxColumns;
         var bodyGridLength = bodySlotsByIndex.Count == 0 ? 1 : bodySlotsByIndex.Keys.Max() + 1;
+        var placedBodySlots = new HashSet<string>();
         for (var index = 0; index < bodyGridLength; index++)
         {
             if (bodySlotsByIndex.TryGetValue(index, out var slot))
-                InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]);
+            {
+                if (InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]))
+                    placedBodySlots.Add(slot.Name);
+            }
             else
                 InventoryButtons.AddChild(new Control { MinSize = new Vector2(64, 64) });
         }
 
+        additionalSlots.AddRange(bodySlotGroups.SelectMany(group =>
+            group.Where(slot => !placedBodySlots.Contains(slot.Name))));
         foreach (var slot in additionalSlots)
         {
             InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]);
