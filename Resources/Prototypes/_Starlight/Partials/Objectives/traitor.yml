@@ -49,6 +49,12 @@
       weightHighValue: true
 
 - type: !PartialOnly entity
+  id: HijackTradeStationObjective
+  components:
+  - type: Objective
+    difficulty: 4.5
+
+- type: !PartialOnly entity
   id: RandomTraitorAliveObjective
   components:
   - type: Objective
@@ -82,12 +88,3 @@
       blacklist:
         components:
         - TeachALessonCondition
-
-- type: !PartialOnly entity
-  id: HijackTradeStationObjective
-  components:
-  - type: Objective
-    difficulty: 4.5
-    icon:
-      sprite: Objects/Tools/hijack_beacon.rsi
-      state: extraction_point
