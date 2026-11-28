@@ -103,6 +103,7 @@
 
 - type: wireLayout
   id: Firelock
+  dummyWires: 2
   wires:
     - !type:PowerWireAction
     - !type:PowerWireAction
