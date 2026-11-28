@@ -1,18 +1,4 @@
 Entries:
-- author: SevenShades
-  changes:
-  - message: Removed Emag immunity on MedTak silicons.
-    type: Remove
-  id: 410501
-  time: '2026-11-16T07:29:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7275
-- author: SevenShades
-  changes:
-  - message: The MedTak hypospray can be used on Reptilians again.
-    type: Tweak
-  id: 410502
-  time: '2026-11-16T07:29:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7275
 - author: neomoth
   changes:
   - message: Potentially fix some sprite layering issues that occur on reconnect without relaunching the game.
@@ -2799,4 +2785,18 @@ Entries:
   id: 410900
   time: '2026-11-28T20:25:41.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7600
+- author: wonderfulnewworld
+  changes:
+  - message: Firelocks no longer crush you.
+    type: Remove
+  id: 410901
+  time: '2026-11-28T21:23:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7604
+- author: wonderfulnewworld
+  changes:
+  - message: Shortened firelock wire names.
+    type: Tweak
+  id: 410902
+  time: '2026-11-28T21:23:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7604
 Order: -1
