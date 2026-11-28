@@ -31,6 +31,7 @@
                         <CheckBox Name="CensorNudityCheckBox" Text="{Loc 'ui-options-censor-nudity'}" />
                         <CheckBox Name="ArachnophobiaCheckBox" Text="{Loc 'ui-options-arachnophobia'}" /> <!-- Starlight -->
                         <CheckBox Name="DisableJobIconAnimationCheckBox" Text="{Loc 'ui-options-disable-job-icon-animation'}" /> <!-- Starlight -->
+                        <CheckBox Name="ShowCutscenesCheckBox" Text="{Loc 'ui-options-show-cutscenes'}" ToolTip="{Loc 'ui-options-show-cutscenes-tooltip'}" /> <!-- Starlight -->
                     </BoxContainer>
                 </PanelContainer>
             </BoxContainer>

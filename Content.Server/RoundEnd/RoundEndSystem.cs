@@ -322,6 +322,7 @@ namespace Content.Server.RoundEnd
         public void EndRound(TimeSpan? countdownTime = null)
         {
             if (_gameTicker.RunLevel != GameRunLevel.InRound) return;
+            if (_cutscene.TryDeferRoundEnd(countdownTime)) return; // Starlight-edit
             LastCountdownStart = null;
             ExpectedCountdownEnd = null;
             RaiseLocalEvent(RoundEndSystemChangedEvent.Default);

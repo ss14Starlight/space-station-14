@@ -23,6 +23,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared._Starlight.Cutscenes;
 
 namespace Content.Shared.Actions;
 
@@ -306,6 +307,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
     {
         if (!_actionsQuery.TryComp(user, out var component))
             return false;
+
+        // Starlight-start
+        if (HasComp<CutsceneFrozenComponent>(user))
+            return false;
+        // Starlight-end
 
         var actionEnt = GetEntity(ev.Action);
 

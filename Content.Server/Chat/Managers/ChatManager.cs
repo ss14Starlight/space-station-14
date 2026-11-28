@@ -266,6 +266,14 @@ internal sealed partial class ChatManager : IChatManager
         {
             return;
         }
+
+        if (type == OOCChatType.OOC &&
+            !_adminManager.IsAdmin(player) &&
+            _entityManager.System<Content.Server._Starlight.Cutscenes.CutsceneSystem>().IsPlaying)
+        {
+            DispatchServerMessage(player, Loc.GetString("cutscene-ooc-blocked"));
+            return;
+        }
         // Starlight-End
 
         switch (type)

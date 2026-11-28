@@ -1,0 +1,19 @@
+- type: cutscene
+  id: NukeStationDestroyed
+  segments:
+  - video: /Videos/_Starlight/StationExplosion/intro_nuke.slv
+  - video: /Videos/_Starlight/StationExplosion/station_intact.slv
+    hold: 0.4
+  - video: /Videos/_Starlight/StationExplosion/station_explode_fade_red.slv
+    sound: /Audio/_Starlight/Cutscenes/explosion_distant.ogg
+  - video: /Videos/_Starlight/StationExplosion/summary_nukewin.slv
+
+- type: cutscene
+  id: NukeStationMissed
+  segments:
+  - video: /Videos/_Starlight/StationExplosion/intro_nuke.slv
+  - video: /Videos/_Starlight/StationExplosion/station_intact.slv
+    hold: 0.4
+  - video: /Videos/_Starlight/StationExplosion/station_intact_fade_red.slv
+    sound: /Audio/_Starlight/Cutscenes/explosion_distant.ogg
+  - video: /Videos/_Starlight/StationExplosion/summary_nukefail.slv

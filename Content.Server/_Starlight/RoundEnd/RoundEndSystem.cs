@@ -1,6 +1,7 @@
 // ReSharper disable CheckNamespace
 
 using System.Threading;
+using Content.Server._Starlight.Cutscenes;
 using Content.Server.GameTicking;
 using Content.Server.Voting;
 using Content.Server.Voting.Managers;
@@ -15,6 +16,8 @@ namespace Content.Server.RoundEnd;
 
 public sealed partial class RoundEndSystem
 {
+    [Dependency] private CutsceneSystem _cutscene = default!;
+
     public float AutoCallTime;
 
     public void CancelRoundRestartTimer(ICommonSession? canceller = null)
