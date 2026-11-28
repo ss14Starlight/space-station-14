@@ -1,6 +1,8 @@
+using Content.Client.Instruments;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.Cutscenes;
 using Robust.Client.Audio;
+using Robust.Client.Audio.Midi;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Audio;
@@ -10,6 +12,7 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Starlight.Cutscenes;
 
@@ -20,6 +23,7 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AudioSystem _audio = default!;
 
     private static readonly TimeSpan _stopTimeoutGrace = TimeSpan.FromSeconds(10);
@@ -30,6 +34,7 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
     private bool _muting;
 
     private readonly HashSet<EntityUid> _cutsceneSounds = [];
+    private readonly HashSet<IMidiRenderer> _mutedRenderers = [];
 
     public bool IsPlaying => _control != null;
 
@@ -56,8 +61,13 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
         if (_player != null)
         {
             _player.Update(frameTime);
-            _control.Frame = _player.Texture;
+            _control.Frame = _player.Frame;
+            _control.NextFrame = _player.NextFrame;
+            _control.Blend = _player.Blend;
         }
+
+        // Instruments can start playing mid-cutscene, so new renderers are muted as they appear.
+        MuteInstruments();
 
         if (_control.GetPositionInParent() != _ui.RootControl.ChildCount - 1)
             _control.SetPositionLast();
@@ -74,20 +84,30 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
             return;
         }
 
+        // Late joiners start where everyone else is.
+        var offset = _timing.CurTime - ev.StartTime;
+        if (offset < TimeSpan.Zero)
+            offset = TimeSpan.Zero;
+
+        if (offset >= ev.Duration)
+            return;
+
         var showVideo = _cfg.GetCVar(StarlightCCVars.CutscenesEnabled);
-        _timeout = ev.Duration + _stopTimeoutGrace;
+        _timeout = ev.Duration - offset + _stopTimeoutGrace;
         _control = new CutsceneControl(showVideo);
         _ui.RootControl.AddChild(_control);
         _control.SetPositionLast();
 
         if (showVideo)
-            _player = new CutscenePlayer(cutscene, _resources, _clyde, Log, PlaySound);
+            _player = new CutscenePlayer(cutscene, _resources, _clyde, Log, PlaySound, offset);
 
         if (!_muting)
         {
             _audio.ProcessStreamOverride += ProcessStream;
             _muting = true;
         }
+
+        MuteInstruments();
     }
 
     [SubscribeNetworkEvent]
@@ -112,11 +132,46 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
             _audio.Stop(sound);
 
         _cutsceneSounds.Clear();
+
+        foreach (var renderer in _mutedRenderers)
+        {
+            if (!renderer.Disposed)
+                renderer.VelocityOverride = null;
+        }
+
+        _mutedRenderers.Clear();
     }
 
-    private void PlaySound(SoundSpecifier sound)
+    /// <summary>
+    /// MIDI does not go through audio entities, so <see cref="ProcessStream"/> can't reach it. A zero velocity
+    /// override makes every new note silent and the notes already held are stopped.
+    /// </summary>
+    private void MuteInstruments()
     {
-        if (_audio.PlayGlobal(sound, Filter.Local(), false) is { } played)
+        var query = EntityQueryEnumerator<InstrumentComponent>();
+        while (query.MoveNext(out var instrument))
+        {
+            if (instrument.Renderer is not { Disposed: false } renderer || !_mutedRenderers.Add(renderer))
+                continue;
+
+            renderer.VelocityOverride = 0;
+            renderer.StopAllNotes();
+        }
+    }
+
+    private void PlaySound(SoundSpecifier sound, TimeSpan offset)
+    {
+        var resolved = _audio.ResolveSound(sound);
+        var audioParams = sound.Params;
+        if (offset > TimeSpan.Zero)
+        {
+            if (offset >= _audio.GetAudioLength(resolved))
+                return;
+
+            audioParams = audioParams.WithPlayOffset((float) offset.TotalSeconds);
+        }
+
+        if (_audio.PlayGlobal(resolved, Filter.Local(), false, audioParams) is { } played)
             _cutsceneSounds.Add(played.Entity);
     }
 

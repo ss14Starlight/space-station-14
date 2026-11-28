@@ -6,7 +6,9 @@ using Content.Server.Nuke;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.Cutscenes;
 using Content.Shared.GameTicking;
+using Robust.Client.Console;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using ClientCutsceneSystem = Content.Client._Starlight.Cutscenes.CutsceneSystem;
@@ -91,5 +93,41 @@ public sealed class CutsceneTest : GameTest
             Assert.That(clientCutscenes.IsPlaying, Is.False, "Client did not close the cutscene.");
             Assert.That(SEntMan.HasComponent<CutsceneFrozenComponent>(mob), Is.False, "Player stayed frozen.");
         });
+    }
+
+    [Test]
+    public async Task PlayerJoiningMidCutsceneSeesIt()
+    {
+        var cutscenes = Server.System<ServerCutsceneSystem>();
+        var clientCutscenes = Client.System<ClientCutsceneSystem>();
+        var host = Client.ResolveDependency<IClientConsoleHost>();
+        var net = Client.ResolveDependency<IClientNetManager>();
+        var players = Server.ResolveDependency<ISharedPlayerManager>();
+
+        await Server.WaitPost(() => Assert.That(cutscenes.Play("NukeStationMissed")));
+        await RunSeconds(1f);
+        Assert.That(clientCutscenes.IsPlaying);
+
+        var name = players.Sessions.Single().Name;
+        await Client.WaitPost(() => host.ExecuteCommand("disconnect"));
+        await RunTicksSync(5);
+        Assert.That(clientCutscenes.IsPlaying, Is.False, "Disconnecting should close the cutscene.");
+
+        await RunSeconds(1f);
+        Client.SetConnectTarget(Server);
+        await Client.WaitPost(() => net.ClientConnect(null!, 0, name));
+        await RunSeconds(1f);
+
+        // Entity systems are recreated on reconnect.
+        clientCutscenes = Client.System<ClientCutsceneSystem>();
+        Assert.Multiple(() =>
+        {
+            Assert.That(cutscenes.IsPlaying, "The cutscene ended too early for this test.");
+            Assert.That(clientCutscenes.IsPlaying, "A player who joined mid-cutscene does not see it.");
+        });
+
+        await Server.WaitPost(() => cutscenes.Stop());
+        await RunTicksSync(5);
+        Assert.That(clientCutscenes.IsPlaying, Is.False);
     }
 }

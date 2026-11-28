@@ -11,6 +11,7 @@ using Content.Shared._Starlight.Cutscenes;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Robust.Shared.Configuration;
+using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -25,6 +26,7 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private StationSystem _station = default!;
+    [Dependency] private ISharedPlayerManager _players = default!;
 
     private static readonly ProtoId<CutscenePrototype> _nukeStationDestroyed = "NukeStationDestroyed";
     private static readonly ProtoId<CutscenePrototype> _nukeStationMissed = "NukeStationMissed";
@@ -35,6 +37,7 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
     private TimeSpan _queuedStart;
 
     private ProtoId<CutscenePrototype>? _active;
+    private TimeSpan _activeStart;
     private TimeSpan _activeEnd;
 
     private bool _roundEndDeferred;
@@ -45,6 +48,18 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
     /// True while a cutscene is waiting to start or is on screen.
     /// </summary>
     public bool IsPlaying => _active != null || _queued != null;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        _players.PlayerStatusChanged += OnPlayerStatusChanged;
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _players.PlayerStatusChanged -= OnPlayerStatusChanged;
+    }
 
     public override void Update(float frameTime)
     {
@@ -74,13 +89,14 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
 
         var duration = GetDuration(cutscene) + TimeSpan.FromSeconds(_cfg.GetCVar(StarlightCCVars.CutsceneEndHold));
         _active = id;
-        _activeEnd = _timing.CurTime + duration;
+        _activeStart = _timing.CurTime;
+        _activeEnd = _activeStart + duration;
 
         var query = EntityQueryEnumerator<ActorComponent>();
         while (query.MoveNext(out var uid, out _))
             EnsureComp<CutsceneFrozenComponent>(uid);
 
-        RaiseNetworkEvent(new PlayCutsceneEvent(id, duration), Filter.Broadcast());
+        RaiseNetworkEvent(new PlayCutsceneEvent(id, _activeStart, duration), Filter.Broadcast());
         _adminLog.Add(LogType.EventStarted, LogImpact.Medium, $"Cutscene {id} started, it will last {duration.TotalSeconds:F1} seconds.");
         return true;
     }
@@ -181,6 +197,14 @@ public sealed partial class CutsceneSystem : SharedCutsceneSystem
         }
 
         return HasComp<StationJobsComponent>(station);
+    }
+
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
+    {
+        if (args.NewStatus != SessionStatus.InGame || _active is not { } active)
+            return;
+
+        RaiseNetworkEvent(new PlayCutsceneEvent(active, _activeStart, _activeEnd - _activeStart), args.Session);
     }
 
     [SubscribeLocalEvent]

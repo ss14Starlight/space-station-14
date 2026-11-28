@@ -38,4 +38,11 @@ public sealed partial class CutsceneSegment
     /// </summary>
     [DataField]
     public SoundSpecifier? Sound;
+
+    /// <summary>
+    /// Slow frames crossfade into the next one instead of switching at once. Meant for fades drawn with few frames,
+    /// not for animations where a hard switch matters, like a countdown.
+    /// </summary>
+    [DataField]
+    public bool Interpolate;
 }
