@@ -1,11 +1,4 @@
 Entries:
-- author: neomoth
-  changes:
-  - message: You can now pin basically every window in the game. This will prevent it from being closed with the escape key until unpinned.
-    type: Add
-  id: 410496
-  time: '2026-11-16T05:05:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7221
 - author: SevenShades
   changes:
   - message: Added admin logging to taser knockdowns.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410895
   time: '2026-11-28T11:32:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7502
+- author: baltdev
+  changes:
+  - message: Increased ATS hijack difficulty to 4.5 to reflect recent changes.
+    type: Tweak
+  id: 410896
+  time: '2026-11-28T20:01:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7602
 Order: -1
