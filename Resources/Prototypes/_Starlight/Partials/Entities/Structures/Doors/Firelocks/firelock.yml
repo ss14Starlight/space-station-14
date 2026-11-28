@@ -10,3 +10,5 @@
         gamma: *sec
         delta: *sec
         psi: *sec
+    - type: Wires
+      layoutId: Firelock

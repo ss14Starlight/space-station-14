@@ -369,6 +369,19 @@
 
 - type: entity
   parent: WireCut
+  id: WireCutFirelock
+  components:
+  - type: StationEvent
+    weight: 4
+  - type: WireCutRule
+    whitelist:
+      components:
+      - Firelock
+    minWires: 5
+    maxWires: 15
+
+- type: entity
+  parent: WireCut
   id: WireCutPoweredLocker
   components:
     - type: StationEvent
@@ -414,6 +427,7 @@
   table: !type:AllSelector
     children:
     - id: WireCutAirlock
+    - id: WireCutFirelock
     - id: WireCutPoweredLocker
     - id: WireCutVendingMachine
     - id: WireCutAirAlarm
