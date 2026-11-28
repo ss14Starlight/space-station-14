@@ -1,11 +1,4 @@
 Entries:
-- author: Johnny
-  changes:
-  - message: Added pre-filled variants of shipping containers.
-    type: Add
-  id: 410504
-  time: '2026-11-16T11:07:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7278
 - author: SevenShades
   changes:
   - message: Added injector ports, a hand implant that allows Reptilians to use hyposprays, and speeds up injections.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410903
   time: '2026-11-28T22:07:05.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7455
+- author: GooeySuuey
+  changes:
+  - message: Reworked KesslerSyndrome into KesslerCascade. Periodically spawning escalating series of supercrit anoms alongside meteor storms.
+    type: Add
+  id: 410904
+  time: '2026-11-28T22:35:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7578
 Order: -1
