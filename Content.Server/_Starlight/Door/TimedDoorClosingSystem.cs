@@ -8,7 +8,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
-namespace Content.Server._Starlight.Doors;
+namespace Content.Server._Starlight.Door;
 
 public sealed partial class TimedDoorClosingSystem : EntitySystem
 {
