@@ -28,3 +28,5 @@ reagent-desc-stellibininsyrup = Worse as a medicine, but when added to food, can
 reagent-name-xenoegg = Xeno Egg Yolk
 reagent-desc-xenoegg = A viscous slime, the smell burns your nose.
 
+reagent-name-menthol = menthol
+reagent-desc-menthol = A cool substance derived from mint. They say mixing this with capsaicin will cancel both out.
