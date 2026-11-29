@@ -1,39 +1,4 @@
 Entries:
-- author: SevenShades
-  changes:
-  - message: Added injector ports, a hand implant that allows Reptilians to use hyposprays, and speeds up injections.
-    type: Add
-  id: 410505
-  time: '2026-11-16T12:43:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7282
-- author: SevenShades
-  changes:
-  - message: Added armoured assault cleanbots for MedTak.
-    type: Add
-  id: 410506
-  time: '2026-11-16T13:18:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7253
-- author: Infiniteb1u3
-  changes:
-  - message: New keybind option - Interact with other hand, pressing it has your active hand interact with your inactive hand, (Unbound by default).
-    type: Add
-  id: 410507
-  time: '2026-11-16T13:18:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7259
-- author: wonderfulnewworld
-  changes:
-  - message: Added prescription skills glasses, prescription administration glasses, and diagnostic goggles.
-    type: Add
-  id: 410508
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: HoP can now choose their eyewear.
-    type: Add
-  id: 410509
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
 - author: wonderfulnewworld
   changes:
   - message: Removed musician shades.
@@ -2799,4 +2764,39 @@ Entries:
   id: 410904
   time: '2026-11-28T22:35:54.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7578
+- author: Rinary
+  changes:
+  - message: Added station goals. Now station command can vote and pick up to 2 station goals at once, station can complete them for reward. After completing goal you can pick another one.
+    type: Add
+  id: 410905
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Added BSA(Bluespace artillery).
+    type: Add
+  id: 410906
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Added Meteor shield satellites, alternatives of point defense but for station, will protect from meteors. Requires active goal to appear in cargo market.
+    type: Add
+  id: 410907
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Changed Bluespace Harvester sprite to better one.
+    type: Tweak
+  id: 410908
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Changed Bluespace Harvester User Interface to look better and work better with UI rework.
+    type: Tweak
+  id: 410909
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
 Order: -1
