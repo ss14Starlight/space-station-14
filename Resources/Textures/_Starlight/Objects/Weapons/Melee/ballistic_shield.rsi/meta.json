@@ -1,19 +1,35 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/Citadel-Station-13/Citadel-Station-13/commit/84223c65f5caf667a84f3c0f49bc2a41cdc6c4e3, edited by Hanz5579",
+  "copyright": "State based copyright.",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
+      "name": "riot_bullet-icon",
+      "copyright": "Made by Littlemen/Romero."
+    },
+    {
+      "name": "riot_bullet-inhand-left",
+      "directions": 4,
+      "copyright": "Made by Littlemen/Romero."
+    },
+    {
+      "name": "riot_bullet-inhand-right",
+      "directions": 4,
+      "copyright": "Made by Littlemen/Romero."
+    },
+    {
       "name": "equipped-BACKPACK",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Littlemen/Romero."
     },
     {
       "name": "equipped-SUITSTORAGE",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Littlemen/Romero."
     }
   ]
 }
