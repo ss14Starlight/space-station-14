@@ -13,22 +13,22 @@ using Robust.Shared.Random;
 namespace Content.Server._Starlight.NPC.HTN.PrimitiveTasks.Operators;
 
 /// <summary>
-/// Finds the nearest reachable entity tagged XenoHealer and pathfinds to it.
-/// Writes the healer and its coordinates to the blackboard; follow with a MoveToOperator.
+/// Finds the nearest reachable tag and pathfinds to it.
+/// Writes the tag and its coordinates to the blackboard; follow with a MoveToOperator.
 /// </summary>
-public sealed partial class PathToXenoHealerOperator : HTNOperator
+public sealed partial class PathToTagOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
     private PathfindingSystem _pathfinding = default!;
 
-    [DataField("tag")]
-    public ProtoId<TagPrototype> Tag = "XenoHealer";
+    [DataField("tag", required: true)]
+    public ProtoId<TagPrototype> Tag;
 
-    [DataField("targetKey")]
-    public string TargetKey = "HealerTarget";
+    [DataField("targetKey", required: true)]
+    public string TargetKey = string.Empty;
 
-    [DataField("targetCoordinates")]
-    public string TargetCoordinates = "HealerCoordinates";
+    [DataField("targetCoordinates", required: true)]
+    public string TargetCoordinates = string.Empty;
 
     [DataField("pathfindKey")]
     public string PathfindKey = NPCBlackboard.PathfindKey;
@@ -36,9 +36,9 @@ public sealed partial class PathToXenoHealerOperator : HTNOperator
     [DataField("rangeKey")]
     public string RangeKey = "MovementRange";
 
-    /// <summary>How many of the nearest healers to try pathfinding to.</summary>
-    [DataField("candidates")]
-    public int Candidates = 3;
+    /// <summary>How many of the nearest tag to try pathfinding to.</summary>
+    [DataField("candidates", required: true)]
+    public int Candidates;
 
     public override void Initialize(IEntitySystemManager sysManager)
     {

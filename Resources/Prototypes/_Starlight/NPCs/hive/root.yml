@@ -10,7 +10,7 @@
           task: DragCritTargetCompound
     - tasks:
         - !type:HTNCompoundTask
-          task: MoveBarricadeCompound
+          task: BreakBarricadeCompound
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound

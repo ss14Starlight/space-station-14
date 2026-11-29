@@ -34,11 +34,17 @@
         - !type:HTNPrimitiveTask
           operator: !type:StopPullingOperator
         - !type:HTNPrimitiveTask
-          operator: !type:PathToXenoHealerOperator
+          operator: !type:PathToTagOperator
+            tag: XenoHealer
+            targetKey: HealerTarget
+            targetCoordinates: HealerCoordinates
+            pathfindKey: MovementPathfind
+            rangeKey: MovementRange
+            candidates: 1
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: HealerCoordinates
-            pathfindInPlanning: false
+            pathfindInPlanning: true
 
 - type: htnCompound
   id: DragCritSequenceCompound
@@ -57,14 +63,18 @@
           operator: !type:PullTargetOperator
             targetKey: DragTarget
         - !type:HTNPrimitiveTask
-          operator: !type:PathToXenoHealerOperator
+          operator: !type:PathToTagOperator
+            tag: XenoHealer
+            targetKey: HealerTarget
             targetCoordinates: DragDestination
             pathfindKey: DragPathfind
+            rangeKey: MovementRange
+            candidates: 1
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: DragDestination
             pathfindKey: DragPathfind
-            pathfindInPlanning: false
+            pathfindInPlanning: true
         - !type:HTNPrimitiveTask
           operator: !type:StopPullingOperator
 
@@ -140,11 +150,16 @@
         - !type:PulledPrecondition
           isPulled: false
       tasks:
-        # Let go of anyone mid-drag when the Xeno crosses threshold
         - !type:HTNPrimitiveTask
           operator: !type:StopPullingOperator
         - !type:HTNPrimitiveTask
-          operator: !type:PathToXenoHealerOperator
+          operator: !type:PathToTagOperator
+            tag: XenoHealer
+            targetKey: HealerTarget
+            targetCoordinates: HealerCoordinates
+            pathfindKey: MovementPathfind
+            rangeKey: MovementRange
+            candidates: 1
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: HealerCoordinates
