@@ -1,39 +1,4 @@
 Entries:
-- author: Caws
-  changes:
-  - message: (Hotel) The station beacon in Mining now says 'Mining' instead of 'Savlage'.
-    type: Fix
-  id: 410561
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Those lockers you hate in the Bridge Hallway are now wall lockers instead of floor lockers.
-    type: Fix
-  id: 410562
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Conflee
-  changes:
-  - message: (Box) Added Door Mats and the Breaking News Console.
-    type: Add
-  id: 410563
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Moved AI Core to a new proper Satellite on the south-east side of the station. Much larger, more isolated but also very secure still.
-    type: Tweak
-  id: 410564
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Converted the old AI Core in the middle of the station into the new Gravity Generator and Station Anchor room, and moved EVA to the south junction giving it more space for more Suit Storage.
-    type: Tweak
-  id: 410565
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
 - author: Conflee
   changes:
   - message: (Box) Converted the old EVA room into the new AI Upload room, with 2 AI Upload Consoles, 2 AI Restoration Consoles, an AI Law Boards crate, etc.
@@ -2799,4 +2764,39 @@ Entries:
   id: 410960
   time: '2026-11-29T22:01:55.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7516
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: The janicart is now a proper vehicle, customizable and repairable like the others. Unlike the other fuel powered vehicles, it uses *water* as its power source (totally not* because it also needs water for the floor buffer...).
+    type: Tweak
+  id: 410961
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Vehicles, cyborgs, and mechs now leave footprints, or rather, tire tracks. (Well, mechs just leave normal prints.). The janitor cyborg and janicart are excluded from this.
+    type: Tweak
+  id: 410962
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: You now take damage from crashing into a wall too quickly (while holding Shift) on the janicart, motorcycle, atv, and ntv.
+    type: Tweak
+  id: 410963
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: The NTV now has an advanced engine and LED headlights.
+    type: Tweak
+  id: 410964
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: You can now buy motorcycles, janicarts, and unicycles at cargo.
+    type: Tweak
+  id: 410965
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
 Order: -1
