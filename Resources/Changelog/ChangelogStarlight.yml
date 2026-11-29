@@ -1,11 +1,4 @@
 Entries:
-- author: efzapa
-  changes:
-  - message: Added recipes for empty medkits and chem bottle kits to the MedTak Lathe.
-    type: Add
-  id: 410524
-  time: '2026-11-16T14:17:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7229
 - author: Reestock
   changes:
   - message: Syndicate visors now use the modular HUDs system.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410923
   time: '2026-11-29T13:18:59.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: Rhapsody
+  changes:
+  - message: The lathe UI now properly reflects whether an item is craftable when new materials are inserted and removed.
+    type: Fix
+  id: 410924
+  time: '2026-11-29T13:41:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7531
 Order: -1
