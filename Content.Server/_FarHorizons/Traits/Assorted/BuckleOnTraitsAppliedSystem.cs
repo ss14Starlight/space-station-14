@@ -17,7 +17,7 @@ public sealed partial class BuckleOnTraitsAppliedSystem : EntitySystem
         if (_buckleSystem.IsBuckled(ent) || TerminatingOrDeleted(ent))
             return;
 
-        var buckle = Spawn(prototype, Transform(ent).Coordinates);
+        var buckle = SpawnAttachedTo(prototype, Transform(ent).Coordinates);
         if (!_buckleSystem.TryBuckle(ent, ent, buckle))
             QueueDel(buckle);
         #endregion
