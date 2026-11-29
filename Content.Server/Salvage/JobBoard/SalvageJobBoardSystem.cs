@@ -52,9 +52,12 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
 
         foreach (var sold in args.Sold)
         {
-            if (!FulfillsSalvageJob(sold, (args.Station, salvageJobsData), out var jobId))
-                continue;
-            TryCompleteSalvageJob((args.Station, salvageJobsData), jobId.Value, sold); // Starlight-edit
+            // Starlight start
+            foreach (var jobId in GetFulfilledSalvageJobs(sold, (args.Station, salvageJobsData)))
+            {
+                TryCompleteSalvageJob((args.Station, salvageJobsData), jobId, sold);
+            }
+            // Starlight end
         }
     }
 
@@ -207,40 +210,6 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
         {
             UpdateUi((consoleUid, console), ent);
         }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Checks if a given entity fulfills a bounty for the station.
-    /// </summary>
-    public bool FulfillsSalvageJob(EntityUid uid, Entity<SalvageJobsDataComponent>? station, [NotNullWhen(true)] out ProtoId<CargoBountyPrototype>? job)
-    {
-        job = null;
-
-        if (!_label.TryGetLabel<JobBoardLabelComponent>(uid, out var labelEnt))
-            return false;
-
-        if (labelEnt.Value.Comp.JobId is not { } jobId)
-            return false;
-
-        job = jobId;
-
-        if (station is null)
-        {
-            if (_station.GetItgStation(uid) is not { } stationUid || // Starlight
-                !TryComp<SalvageJobsDataComponent>(stationUid, out var stationComp))
-                return false;
-
-            station = (stationUid, stationComp);
-        }
-
-        if (!GetAvailableJobs((station.Value, station.Value.Comp)).Contains(job.Value))
-            return false;
-
-
-        if (!_cargo.IsBountyComplete(uid, job))
-            return false;
 
         return true;
     }
