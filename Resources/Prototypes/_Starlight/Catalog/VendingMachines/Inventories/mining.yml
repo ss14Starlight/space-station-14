@@ -27,7 +27,7 @@
 #  id: VendorMiningGClothingMaskGasExplorer # Moved to salvage only
 #  productEntity: ClothingMaskGasExplorer
 #  cost:
-#    SalvageTicket: 100
+#    MiningTicket: 100
 #  categories:
 #  - MiningEquipment
 #  conditions:
@@ -183,7 +183,7 @@
   id: VendorMiningWeaponMechIndustrialKineticAccelerator
   productEntity: WeaponMechIndustrialKineticAccelerator
   cost:
-    SalvageTicket: 400
+    MiningTicket: 400
   categories:
   - MiningEquipment
   conditions:
