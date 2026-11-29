@@ -332,6 +332,15 @@
 
 
 - type: entity
+  id: DisposalRouterMining
+  parent: DisposalRouter
+  suffix: Mining
+  components:
+  - type: DisposalRouter
+    tags: ["Mining"]
+
+
+- type: entity
   id: DisposalRouterEngineering
   parent: DisposalRouter
   suffix: Engineering

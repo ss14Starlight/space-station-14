@@ -332,6 +332,15 @@
 
 
 - type: entity
+  id: DisposalTaggerMining
+  parent: DisposalTagger
+  suffix: Mining
+  components:
+  - type: DisposalTagger
+    tag: Mining
+
+
+- type: entity
   id: DisposalTaggerEngineering
   parent: DisposalTagger
   suffix: Engineering
