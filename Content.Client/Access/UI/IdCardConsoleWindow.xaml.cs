@@ -54,6 +54,8 @@ namespace Content.Client.Access.UI
         private string? _lastTargetIdName = null;
         private HashSet<ProtoId<AccessLevelPrototype>> _allowedAccessLevels = new();
 
+        private HashSet<ProtoId<AccessLevelPrototype>> _writableAccessLevels = new();
+
         private bool _pendingAccessOverride = false;
 
         public IdCardConsoleWindow()
@@ -127,10 +129,11 @@ namespace Content.Client.Access.UI
             }
         }
 
-        public void Initialize(IdCardConsoleBoundUserInterface owner, HashSet<ProtoId<TagPrototype>> requiredTags)
+        public void Initialize(IdCardConsoleBoundUserInterface owner, HashSet<ProtoId<TagPrototype>> requiredTags, HashSet<ProtoId<AccessLevelPrototype>> writableAccessLevels)
         {
             _owner = owner;
             _requiredTags = requiredTags;
+            _writableAccessLevels = writableAccessLevels;
 
             OnGroupSelected += group => _owner.OnGroupSelected(group);
             // Starlight-edit: End
@@ -180,18 +183,10 @@ namespace Content.Client.Access.UI
                     allJobAccess.UnionWith(groupPrototype.Tags);
             }
 
-            // Get all tags from all groups in AccessGroups
-            var allConsoleGroupTags = new HashSet<ProtoId<AccessLevelPrototype>>();
-            foreach (var group in _accessGroups.ButtonsList.Keys)
-            {
-                if (_prototypeManager.TryIndex(group, out AccessGroupPrototype? groupProto))
-                    allConsoleGroupTags.UnionWith(groupProto.Tags);
-            }
-            // Only allow access levels that are both allowed and present in the console's groups
             var allowedJobAccess = allJobAccess
-                .Where(x => _allowedAccessLevels.Contains(x) && allConsoleGroupTags.Contains(x))
+                .Where(_allowedAccessLevels.Contains)
                 .ToHashSet();
-            _pendingPressedAccessLevels.ExceptWith(_allowedAccessLevels.Where(allConsoleGroupTags.Contains));
+            _pendingPressedAccessLevels.ExceptWith(_allowedAccessLevels);
             _pendingPressedAccessLevels.UnionWith(allowedJobAccess);
 
             _pendingAccessOverride = true;
@@ -255,7 +250,7 @@ namespace Content.Client.Access.UI
             AccessLevelControlContainer.RemoveAllChildren();
 
             var allowedAccess = state.AllowedModifyAccessList != null
-                ? state.AllowedModifyAccessList.ToList()
+                ? state.AllowedModifyAccessList.Where(_writableAccessLevels.Contains).ToList()
                 : new List<ProtoId<AccessLevelPrototype>>();
 
             // Track allowed access for filtering on submit
