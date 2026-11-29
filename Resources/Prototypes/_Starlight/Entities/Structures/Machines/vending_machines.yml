@@ -300,6 +300,7 @@
         - SLSecret
       currencyWhitelist:
         - MiningTicket # Different currency as salvage vendor to discourage salvage spending all round on vgroid
+        - SalvageTicket # Needs to be able to accept salvage tickets for two-way currency conversion. Do not use SalvageTicket when adding new items to the mining ticket vendor catalog.
 
 - type: entity
   parent: VendingMachine

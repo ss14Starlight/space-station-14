@@ -298,10 +298,20 @@
     - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorMiningSalvageTicket
+  id: VendorMiningToSalvageTicket
   productEntity: SalvageTicket10
   cost:
     MiningTicket: 100
+  categories:
+    - MiningConsumeables
+  conditions:
+    - !type:BuyerAccessCondition
+
+- type: listing
+  id: VendorSalvageToMiningTicket
+  productEntity: MiningTicket100
+  cost:
+    SalvageTicket: 10
   categories:
     - MiningConsumeables
   conditions:
