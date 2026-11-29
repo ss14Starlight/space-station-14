@@ -15,6 +15,7 @@
   rules:
     - SpaceTrafficControlEventScheduler
     - XenoDemocracy
+    - ResonanceCascadeScheduler
 
 - type: !PartialOnly gamePreset
   id: AllAtOnce
@@ -66,6 +67,7 @@
     - Devil
     - XenoDemocracy
     - WireCutScheduler
+    - ResonanceCascadeScheduler
 
 - type: !PartialOnly gamePreset
   id: Extended
