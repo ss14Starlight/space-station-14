@@ -1,8 +1,10 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Starlight.Medical.CrewMonitoring;
 
-public sealed record AllowedTrackingImplant(string Id, string Loc);
+[Serializable, NetSerializable, DataRecord]
+public sealed partial record AllowedTrackingImplant(string Id, string Loc);
 
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState]
