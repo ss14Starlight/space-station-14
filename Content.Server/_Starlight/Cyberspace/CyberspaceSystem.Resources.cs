@@ -46,6 +46,9 @@ public sealed partial class CyberspaceSystem
     {
         args.Handled = true;
 
+        if (TryGetEye(args.Performer, out var eye))
+            SendIntrusionPing(eye, eye.Comp.Faction, TryGetRig(args.Performer, out var rig) && IsExposed(rig.Value));
+
         if (!TryComp<CyberActionCostComponent>(args.Action, out var cost))
             return;
 
@@ -70,6 +73,7 @@ public sealed partial class CyberspaceSystem
         {
             ent.Comp.Overheated = true;
             PopupCyber(ent, Loc.GetString("cyberspace-overheat-start"));
+            PlayPersonalSound(OverheatSound, ent);
         }
 
         Dirty(ent);
@@ -96,7 +100,11 @@ public sealed partial class CyberspaceSystem
             heat.NextTick = now + ResourceInterval;
 
             var cooling = IsInRig(uid) ? heat.RigCooling : heat.PassiveCooling;
-            var gain = TryGetEye(uid, out var eye) && HasComp<CyberHackingComponent>(eye) ? heat.HackHeatPerSecond : 0f;
+            var gain = 0f;
+            if (TryGetEye(uid, out var eye)
+                && TryComp<CyberHackingComponent>(eye, out var hacking)
+                && _proto.TryIndex(hacking.Hack, out var hack))
+                gain = hack.HeatPerSecond;
             AddHeat((uid, heat), (gain - cooling) * seconds);
 
             if (heat.Overheated)
@@ -115,10 +123,14 @@ public sealed partial class CyberspaceSystem
         var computeQuery = EntityQueryEnumerator<CyberComputeComponent>();
         while (computeQuery.MoveNext(out var uid, out var compute))
         {
-            if (now < compute.NextTick || compute.Compute >= compute.MaxCompute)
+            if (now < compute.NextTick)
                 continue;
 
             compute.NextTick = now + ResourceInterval;
+            SyncAiEyeUpgrades((uid, compute));
+
+            if (compute.Compute >= compute.MaxCompute)
+                continue;
 
             var covered = TryGetEye(uid, out var eye) && !_aiVision.IsOutsideCameraViewCached(eye);
             var regen = covered ? compute.CoveredRegen : compute.UncoveredRegen;

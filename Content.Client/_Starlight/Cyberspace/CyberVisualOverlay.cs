@@ -69,7 +69,7 @@ public sealed partial class CyberVisualOverlay : Robust.Client.Graphics.Overlay
 
             var progress = visual.Lifetime > 0f
                 ? Math.Clamp((float) (now - state.Start).TotalSeconds / visual.Lifetime, 0f, 1f)
-                : 0f;
+                : 0.5f; // No lifetime means a steady visual, so the shader gets a mid-life progress.
 
             state.Shader.SetParameter("color", visual.Color);
             state.Shader.SetParameter("progress", progress);

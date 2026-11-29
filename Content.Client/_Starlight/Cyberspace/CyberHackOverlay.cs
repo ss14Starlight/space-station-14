@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Starlight.Cyberspace.Components;
 using Content.Shared._Starlight.Cyberspace.Hacking;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -25,6 +26,11 @@ public sealed partial class CyberHackOverlay : Robust.Client.Graphics.Overlay
 
     private readonly SharedTransformSystem _xform;
     private readonly Dictionary<EntityUid, (ShaderInstance Link, ShaderInstance Progress)> _shaders = new();
+    private readonly Dictionary<EntityUid, ShaderInstance> _beamShaders = new();
+
+    private static readonly Color AttackBeamColor = Color.FromHex("#3ad0ff");
+    private static readonly Color TraceBeamColor = Color.FromHex("#ffe070");
+    private const float BeamWidth = 0.5f;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -35,7 +41,10 @@ public sealed partial class CyberHackOverlay : Robust.Client.Graphics.Overlay
     }
 
     public void Forget(EntityUid uid)
-        => _shaders.Remove(uid);
+    {
+        _shaders.Remove(uid);
+        _beamShaders.Remove(uid);
+    }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -88,6 +97,46 @@ public sealed partial class CyberHackOverlay : Robust.Client.Graphics.Overlay
             handle.SetTransform(Matrix3x2.Multiply(Matrix3Helpers.CreateRotation(-eyeRotation), Matrix3Helpers.CreateTranslation(to)));
             handle.UseShader(shaders.Progress);
             handle.DrawTextureRect(Texture.White, new Box2(-ProgressSize / 2f, -ProgressSize / 2f, ProgressSize / 2f, ProgressSize / 2f));
+        }
+
+        DrawBeams(handle, args.MapId);
+
+        handle.UseShader(null);
+        handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    /// <summary>
+    /// AI beams use the same link shader, solid and fully charged, in their own colour.
+    /// </summary>
+    private void DrawBeams(DrawingHandleWorld handle, Robust.Shared.Map.MapId map)
+    {
+        var query = _entityManager.EntityQueryEnumerator<CyberBeamComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var beam, out var xform))
+        {
+            if (xform.MapID != map || !_entityManager.TryGetComponent<TransformComponent>(beam.Target, out var targetXform))
+                continue;
+
+            var from = _xform.GetWorldPosition(xform);
+            var offset = _xform.GetWorldPosition(targetXform) - from;
+            var length = offset.Length();
+            if (length < 0.05f)
+                continue;
+
+            if (!_beamShaders.TryGetValue(uid, out var shader))
+            {
+                shader = _prototypeManager.Index(LinkShader).InstanceUnique();
+                _beamShaders[uid] = shader;
+            }
+
+            shader.SetParameter("color", beam.Kind == CyberBeamKind.Trace ? TraceBeamColor : AttackBeamColor);
+            shader.SetParameter("progress", 1f);
+            shader.SetParameter("seed", (float) (uid.Id % 89));
+            shader.SetParameter("aspect", length / BeamWidth);
+            shader.SetParameter("mode", 1f);
+
+            handle.SetTransform(Matrix3x2.Multiply(Matrix3Helpers.CreateRotation(offset.ToWorldAngle()), Matrix3Helpers.CreateTranslation(from + offset / 2f)));
+            handle.UseShader(shader);
+            handle.DrawTextureRect(Texture.White, new Box2(-BeamWidth / 2f, -length / 2f, BeamWidth / 2f, length / 2f));
         }
 
         handle.UseShader(null);

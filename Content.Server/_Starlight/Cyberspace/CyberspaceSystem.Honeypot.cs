@@ -30,6 +30,19 @@ public sealed partial class CyberspaceSystem
                 if (!AreHostile(zone.Faction, eye.Comp.Faction))
                     continue;
 
+                if (zone.Snared.Add(eye.Owner))
+                {
+                    var rooted = EnsureComp<CyberRootedComponent>(eye);
+                    var until = now + zone.SnareDuration;
+                    if (rooted.EndTime < until)
+                    {
+                        rooted.EndTime = until;
+                        Dirty(eye.Owner, rooted);
+                    }
+
+                    PlayCyberSound(QuarantineSound, eye);
+                }
+
                 // A honeypot shows everyone who walks into it.
                 if (TryComp<CyberCloakComponent>(eye, out var cloak))
                     RemoveCloak((eye, cloak));

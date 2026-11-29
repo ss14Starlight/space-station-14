@@ -22,7 +22,7 @@
     action: ActionCyberHackerOverload
   raiseProductEventOnUser: true
   cost:
-    CyberData: 40
+    CyberData: 50
   categories:
   - CyberRigUpgrades
   conditions:
@@ -40,7 +40,7 @@
     integrityBonus: 25
   raiseProductEventOnUser: true
   cost:
-    CyberData: 30
+    CyberData: 35
   categories:
   - CyberRigUpgrades
   conditions:
@@ -58,7 +58,7 @@
     regenBonus: 2
   raiseProductEventOnUser: true
   cost:
-    CyberData: 25
+    CyberData: 30
   categories:
   - CyberRigUpgrades
   conditions:
@@ -76,9 +76,243 @@
     hackSpeedBonus: 0.2
   raiseProductEventOnUser: true
   cost:
-    CyberData: 35
+    CyberData: 45
   categories:
   - CyberRigUpgrades
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 3
+
+- type: listing
+  id: CyberRigLogicBomb
+  name: cyber-rig-listing-logic-bomb-name
+  description: cyber-rig-listing-logic-bomb-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: gib
+  productEvent: !type:CyberRigUpgradeEvent
+    action: ActionCyberHackerLogicBomb
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 45
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+# Exploits: hacks that have to be bought before they can be used.
+
+- type: storeCategory
+  id: CyberRigExploits
+  name: store-category-cyber-exploits
+
+- type: listing
+  id: CyberRigExploitAirAlarm
+  name: cyber-rig-listing-air-alarm-name
+  description: cyber-rig-listing-air-alarm-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: emergency_off
+  productEvent: !type:CyberRigUpgradeEvent
+    hack: CyberHackAirAlarm
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 20
+  categories:
+  - CyberRigExploits
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberRigExploitVendor
+  name: cyber-rig-listing-vendor-name
+  description: cyber-rig-listing-vendor-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: knock
+  productEvent: !type:CyberRigUpgradeEvent
+    hack: CyberHackVendorFree
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 15
+  categories:
+  - CyberRigExploits
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberRigExploitCargo
+  name: cyber-rig-listing-cargo-name
+  description: cyber-rig-listing-cargo-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: comms_console
+  productEvent: !type:CyberRigUpgradeEvent
+    hack: CyberHackCargoAccount
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 40
+  categories:
+  - CyberRigExploits
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberRigExploitWarrant
+  name: cyber-rig-listing-warrant-name
+  description: cyber-rig-listing-warrant-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: station_records
+  productEvent: !type:CyberRigUpgradeEvent
+    hack: CyberHackWarrant
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 35
+  categories:
+  - CyberRigExploits
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+# Station AI store, paid with clearance earned by fighting intruders.
+
+- type: currency
+  id: CyberClearance
+  displayName: store-currency-display-cyber-clearance
+  canWithdraw: false
+
+- type: storeCategory
+  id: CyberAiUpgrades
+  name: store-category-cyber-ai
+
+- type: listing
+  id: CyberAiQuarantine
+  name: cyber-ai-listing-quarantine-name
+  description: cyber-ai-listing-quarantine-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: bolt_door
+  productEvent: !type:CyberAiUpgradeEvent
+    action: ActionCyberAiQuarantine
+  raiseProductEventOnUser: true
+  cost:
+    CyberClearance: 15
+  categories:
+  - CyberAiUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberAiTrace
+  name: cyber-ai-listing-trace-name
+  description: cyber-ai-listing-trace-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: mass_scanner
+  productEvent: !type:CyberAiUpgradeEvent
+    action: ActionCyberAiTrace
+  raiseProductEventOnUser: true
+  cost:
+    CyberClearance: 30
+  categories:
+  - CyberAiUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberAiIntegrity
+  name: cyber-ai-listing-integrity-name
+  description: cyber-ai-listing-integrity-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: shield
+  productEvent: !type:CyberAiUpgradeEvent
+    integrityBonus: 30
+  raiseProductEventOnUser: true
+  cost:
+    CyberClearance: 15
+  categories:
+  - CyberAiUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+
+- type: listing
+  id: CyberAiCompute
+  name: cyber-ai-listing-compute-name
+  description: cyber-ai-listing-compute-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: spell_default
+  productEvent: !type:CyberAiUpgradeEvent
+    computeBonus: 30
+    computeRegenBonus: 1
+  raiseProductEventOnUser: true
+  cost:
+    CyberClearance: 20
+  categories:
+  - CyberAiUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+
+- type: listing
+  id: CyberRigBotnet
+  name: cyber-rig-listing-botnet-name
+  description: cyber-rig-listing-botnet-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: jaunt
+  productEvent: !type:CyberRigUpgradeEvent
+    extraNodes: 2
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 40
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 2
+
+- type: listing
+  id: CyberRigWorm
+  name: cyber-rig-listing-worm-name
+  description: cyber-rig-listing-worm-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: jaunt
+  productEvent: !type:CyberRigUpgradeEvent
+    action: ActionCyberHackerWorm
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 60
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberAiSentry
+  name: cyber-ai-listing-sentry-name
+  description: cyber-ai-listing-sentry-desc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: camera_light
+  productEvent: !type:CyberAiUpgradeEvent
+    action: ActionCyberAiSentry
+  raiseProductEventOnUser: true
+  cost:
+    CyberClearance: 25
+  categories:
+  - CyberAiUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1

@@ -54,3 +54,8 @@
   params:
     intensity: 0
     overheated: 0
+
+- type: shader
+  id: CyberBar
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_bar.swsl"

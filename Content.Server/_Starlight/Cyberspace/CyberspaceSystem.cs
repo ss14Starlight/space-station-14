@@ -33,7 +33,7 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
     /// <summary>
     /// Deals integrity damage to an eye. Disconnects it when integrity runs out.
     /// </summary>
-    public void Damage(Entity<CyberIntegrityComponent> eye, float amount)
+    public void Damage(Entity<CyberIntegrityComponent> eye, float amount, EntityUid? source = null)
     {
         if (amount <= 0f || eye.Comp.Integrity <= 0f)
             return;
@@ -47,10 +47,14 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
         Dirty(eye);
 
         SpawnEffect(eye.Comp.HitEffect, eye);
-        CancelHack(eye, "cyberspace-hack-interrupted");
+        PlayCyberSound(HitSound, eye);
+        if (CancelHack(eye, "cyberspace-hack-interrupted"))
+            RewardDefender(source, eye, ClearanceForInterrupt);
 
         if (eye.Comp.Integrity <= 0f)
         {
+            RewardDefender(source, eye, ClearanceForDisconnect);
+            CountIntruderKill(source, eye);
             Disconnect(eye, eye.Comp.LockoutDuration, shock: true);
             return;
         }
@@ -66,11 +70,12 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
     public void Disconnect(Entity<CyberIntegrityComponent> eye, TimeSpan lockout, bool shock)
     {
         SpawnEffect(eye.Comp.DisconnectEffect, eye, attach: false);
+        PlayCyberSound(DisconnectSound, eye);
 
         if (!TryGetController(eye, out var controllerUid))
         {
-            // An abandoned remote eye has nobody to throw out, so it just breaks.
-            if (HasComp<RemoteEyeSourceContainerComponent>(eye))
+            // An abandoned remote eye or an autonomous program has nobody to throw out, so it just breaks.
+            if (HasComp<RemoteEyeSourceContainerComponent>(eye) || HasComp<CyberProgramComponent>(eye))
                 QueueDel(eye);
             return;
         }
@@ -127,6 +132,12 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
         UpdateHoneypots(now);
         UpdateHacking(now);
         UpdateResources(now);
+        UpdateHoming(frameTime);
+        UpdateBeams(now);
+        UpdateLogicBombs(now);
+        UpdateNodes(now);
+        UpdatePrograms(now);
+        UpdateContracts(now);
 
         var integrityQuery = EntityQueryEnumerator<CyberIntegrityComponent>();
         while (integrityQuery.MoveNext(out var uid, out var comp))
@@ -155,7 +166,7 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
                 continue;
 
             overload.NextTick = now + TimeSpan.FromSeconds(1);
-            Damage((uid, integrity), overload.DamagePerSecond);
+            Damage((uid, integrity), overload.DamagePerSecond, overload.Source);
         }
 
         var lockoutQuery = EntityQueryEnumerator<CyberLockoutComponent>();

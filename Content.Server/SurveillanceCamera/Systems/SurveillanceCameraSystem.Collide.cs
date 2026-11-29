@@ -49,7 +49,7 @@ public partial class SurveillanceCameraSystem
     // At the moment there's no easy way to do collision whitelists based on components.
     private void OnPreventCollide(Entity<CameraActiveOnCollideColliderComponent> ent, ref PreventCollideEvent args)
     {
-        if (!_cameraQuery.HasComp(args.OtherEntity))
+        if (!_cameraQuery.HasComp(args.OtherEntity) && !IsCyberspaceCollider(args.OtherEntity)) // Starlight-edit
         {
             args.Cancelled = true;
         }

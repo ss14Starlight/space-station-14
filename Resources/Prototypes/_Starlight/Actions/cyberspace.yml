@@ -27,20 +27,20 @@
 - type: entity
   parent: BaseCyberTargetAction
   id: ActionCyberHackerShoot
-  name: Packet burst
-  description: Fire a packet of malicious code at a hostile eye.
+  name: Packet swarm
+  description: Release a fan of packets that home onto the hostile eye nearest your cursor.
   components:
   - type: CyberActionCost
-    heat: 6
+    heat: 12
   - type: Action
     priority: -30
-    useDelay: 0.8
+    useDelay: 2.5
     icon:
       sprite: Objects/Magic/magicactions.rsi
       state: magicmissile
   - type: WorldTargetAction
-    event: !type:CyberShootActionEvent
-      projectile: CyberProjectileHacker
+    event: !type:CyberSwarmActionEvent
+      projectile: CyberProjectileHackerSwarm
 
 - type: entity
   parent: BaseCyberTargetAction
@@ -85,20 +85,21 @@
 - type: entity
   parent: BaseCyberTargetAction
   id: ActionCyberAiShoot
-  name: Antivirus bolt
-  description: Fire a signature-matching bolt at an intruder's eye.
+  name: Antivirus beam
+  description: Lock a beam onto an intruder's eye. It burns integrity while it holds and drains compute every second.
   components:
   - type: CyberActionCost
-    compute: 8
+    compute: 10
   - type: Action
     priority: -8
-    useDelay: 1
+    useDelay: 4
     icon:
       sprite: Objects/Magic/magicactions.rsi
       state: magicmissile
   - type: WorldTargetAction
-    event: !type:CyberShootActionEvent
-      projectile: CyberProjectileAi
+    event: !type:CyberBeamActionEvent
+      range: 8
+      pickRadius: 1.5
 
 - type: entity
   parent: BaseCyberAction
@@ -193,8 +194,6 @@
   name: Hack
   description: Break into a device or a crew record near your eye. Taking damage or moving too far breaks the hack.
   components:
-  - type: CyberActionCost
-    heat: 10
   - type: Action
     priority: -31
     useDelay: 1
@@ -219,3 +218,146 @@
       state: station_records
   - type: InstantAction
     event: !type:CyberOpenRigStoreActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerLogicBomb
+  name: Logic bomb
+  description: Hide a mine in the net. It bursts on the first hostile eye that comes close, damaging and pinning everything around.
+  components:
+  - type: CyberActionCost
+    heat: 20
+  - type: Action
+    priority: -27
+    useDelay: 20
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: gib
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberLogicBombActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAiRestore
+  name: Restore node
+  description: Undo a hack on a device near your eye. Stolen money and forged records cannot be undone.
+  components:
+  - type: CyberActionCost
+    compute: 20
+  - type: Action
+    priority: -5
+    useDelay: 8
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: unbolt_door
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberRestoreActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAiTrace
+  name: Counter-hack
+  description: Hold a beam on a syndicate eye. If it holds, you steal part of the rig's data and expose the hacker for 2 minutes.
+  components:
+  - type: CyberActionCost
+    compute: 40
+  - type: Action
+    priority: -4
+    useDelay: 60
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: mass_scanner
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberTraceActionEvent
+      targetFactions:
+      - Syndicate
+
+- type: entity
+  parent: ActionIntrinsicStore
+  id: ActionCyberAiShop
+  name: Security clearance
+  description: Spend the clearance you earned fighting intruders on new tools and upgrades.
+  components:
+  - type: Action
+    priority: -3
+    itemIconStyle: BigAction
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: station_records
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberHackerContracts
+  name: Contracts
+  description: See the contracts your rig is offering and how far along you are.
+  components:
+  - type: Action
+    priority: -22
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: manifest
+  - type: InstantAction
+    event: !type:CyberOpenContractsActionEvent
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberHackerNodeJump
+  name: Jump to node
+  description: Move your eye to the next infected node of your botnet.
+  components:
+  - type: CyberActionCost
+    heat: 8
+  - type: Action
+    priority: -30
+    useDelay: 4
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: warp
+  - type: InstantAction
+    event: !type:CyberNodeJumpActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerWorm
+  name: Release worm
+  description: Release a worm into the net. It hunts the AI eye and infects devices on its own while it lives.
+  components:
+  - type: CyberActionCost
+    heat: 25
+  - type: Action
+    priority: -26
+    useDelay: 90
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: jaunt
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberDeployProgramActionEvent
+      program: CyberProgramWorm
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAiSentry
+  name: Antivirus sentry
+  description: Deploy a stationary sentry that shoots intruders around it for a while.
+  components:
+  - type: CyberActionCost
+    compute: 40
+  - type: Action
+    priority: -2
+    useDelay: 60
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: camera_light
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberDeployProgramActionEvent
+      program: CyberProgramSentry

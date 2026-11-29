@@ -101,7 +101,7 @@
   - type: CyberBarrier
   - type: CyberHoneypot
     radius: 2.5
-    speedMultiplier: 0.2
+    speedMultiplier: 0.15
 
 # Effects
 
@@ -240,3 +240,171 @@
     lifetime: 0.6
   - type: TimedDespawn
     lifetime: 0.6
+
+# Small homing packet of the hacker swarm. Four of them make one cast.
+- type: entity
+  parent: CyberProjectileBase
+  id: CyberProjectileHackerSwarm
+  components:
+  - type: CyberVisual
+    shader: CyberPacket
+    size: 0.25, 0.7
+    rotate: true
+    color: "#ff2a4a"
+  - type: CyberTrail
+    color: "#ff2a4a"
+    size: 0.16
+    lifetime: 0.35
+  - type: TimedDespawn
+    lifetime: 1.8
+  - type: CyberProjectile
+    damage: 4
+    impactEffect: CyberEffectImpactHacker
+
+# Logic bomb: barely visible while it waits, so it works as a trap.
+- type: entity
+  parent: BaseCyberspaceEntity
+  id: CyberLogicBomb
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 0.7, 0.7
+    color: "#ff2a4a60"
+    lifetime: 0
+    mode: 1
+  - type: TimedDespawn
+    lifetime: 90
+  - type: CyberLogicBomb
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectLogicBombBlast
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 5, 5
+    color: "#ff2a4a"
+    lifetime: 0.5
+    mode: 2
+  - type: TimedDespawn
+    lifetime: 0.5
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectRestore
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 2, 2
+    color: "#3ad0ff"
+    lifetime: 0.6
+    mode: 1
+  - type: TimedDespawn
+    lifetime: 0.6
+
+# Marker on an infected device, so the AI can spot botnet nodes.
+- type: entity
+  parent: BaseCyberspaceEntity
+  id: CyberInfectionMarker
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 1.1, 1.1
+    color: "#ff2a4ab0"
+    lifetime: 0
+    mode: 1
+
+# Autonomous programs. They are hit like eyes and break when their integrity runs out.
+
+- type: entity
+  abstract: true
+  parent: BaseCyberspaceEntity
+  id: CyberProgramBase
+  components:
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0
+    angularDamping: 0
+    fixedRotation: true
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: Fixtures
+    fixtures:
+      cyberspace:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: false
+        layer:
+        - CyberEye
+
+- type: entity
+  parent: CyberProgramBase
+  id: CyberProgramWorm
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 0.9, 0.9
+    color: "#ff2a4a"
+    lifetime: 0
+    mode: 1
+  - type: CyberTrail
+    color: "#ff2a4a"
+    size: 0.2
+    lifetime: 0.6
+    interval: 0.05
+  - type: CyberIntegrity
+    faction: Syndicate
+    maxIntegrity: 35
+    integrity: 35
+    regenPerSecond: 0
+    disconnectEffect: CyberEffectDisconnect
+  - type: CyberProgram
+    range: 7
+    projectile: CyberProjectileHackerSwarm
+    fireInterval: 1.4
+    moveSpeed: 3.5
+    keepDistance: 3
+    infectsDevices: true
+  - type: TimedDespawn
+    lifetime: 120
+
+- type: entity
+  parent: CyberProgramBase
+  id: CyberProgramSentry
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 1.4, 1.4
+    color: "#3ad0ff"
+    lifetime: 0
+  - type: CyberIntegrity
+    faction: Station
+    maxIntegrity: 60
+    integrity: 60
+    regenPerSecond: 0
+  - type: CyberProgram
+    range: 6
+    projectile: CyberProjectileAiSentry
+    fireInterval: 1.8
+  - type: TimedDespawn
+    lifetime: 90
+
+- type: entity
+  parent: CyberProjectileBase
+  id: CyberProjectileAiSentry
+  components:
+  - type: CyberVisual
+    shader: CyberPacket
+    size: 0.25, 0.7
+    rotate: true
+    color: "#3ad0ff"
+  - type: CyberTrail
+    color: "#3ad0ff"
+    size: 0.16
+    lifetime: 0.35
+  - type: TimedDespawn
+    lifetime: 1.8
+  - type: CyberProjectile
+    damage: 5
+    impactEffect: CyberEffectImpactAi

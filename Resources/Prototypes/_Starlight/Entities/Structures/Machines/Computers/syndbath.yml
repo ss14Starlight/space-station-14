@@ -60,7 +60,9 @@
     actions:
     - SyntrunnerActionExitConsole
     - ActionCyberHackerShop
+    - ActionCyberHackerContracts
     - ActionCyberHackerHack
+    - ActionCyberHackerNodeJump
     - ActionCyberHackerShoot
     - ActionCyberHackerHoneypot
   - type: UserInterface
@@ -69,12 +71,16 @@
         type: RemoteEyeConsoleBui
      enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
+     enum.CyberContractsUiKey.Key:
+        type: CyberContractsBoundUserInterface
   # The rig keeps the data and the upgrades bought with it.
   - type: CyberRig
+  - type: CyberContracts
   - type: Store
     name: store-preset-name-cyber-rig
     categories:
     - CyberRigUpgrades
+    - CyberRigExploits
     currencyWhitelist:
     - CyberData
   - type: ActivateUiOnStrapped

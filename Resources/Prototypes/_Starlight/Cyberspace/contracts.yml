@@ -1,0 +1,93 @@
+# Contracts the hacker rig offers. Three are active at once, a finished one is replaced after 90 seconds.
+
+- type: cyberContract
+  id: CyberContractBlackout
+  name: cyber-contract-blackout-name
+  description: cyber-contract-blackout-desc
+  reward: 20
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackApc ]
+    count: 3
+
+- type: cyberContract
+  id: CyberContractLockdown
+  name: cyber-contract-lockdown-name
+  description: cyber-contract-lockdown-desc
+  reward: 20
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackAirlockBolts, CyberHackAirlockJam, CyberHackFirelock ]
+    count: 5
+
+- type: cyberContract
+  id: CyberContractBreakout
+  name: cyber-contract-breakout-name
+  description: cyber-contract-breakout-desc
+  reward: 15
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackApcRestore ]
+    count: 2
+
+- type: cyberContract
+  id: CyberContractVendorRiot
+  name: cyber-contract-vendor-name
+  description: cyber-contract-vendor-desc
+  reward: 15
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackVendorShoot ]
+    count: 4
+
+- type: cyberContract
+  id: CyberContractAtmos
+  name: cyber-contract-atmos-name
+  description: cyber-contract-atmos-desc
+  reward: 30
+  weight: 0.7
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackAirAlarm ]
+    count: 2
+
+- type: cyberContract
+  id: CyberContractFrame
+  name: cyber-contract-frame-name
+  description: cyber-contract-frame-desc
+  reward: 35
+  weight: 0.6
+  objective: !type:CyberContractHackObjective
+    hacks: [ CyberHackWarrant ]
+    count: 2
+
+- type: cyberContract
+  id: CyberContractHeist
+  name: cyber-contract-heist-name
+  description: cyber-contract-heist-desc
+  reward: 40
+  weight: 0.6
+  objective: !type:CyberContractStealObjective
+    amount: 3000
+
+- type: cyberContract
+  id: CyberContractBotnet
+  name: cyber-contract-botnet-name
+  description: cyber-contract-botnet-desc
+  reward: 40
+  objective: !type:CyberContractNodesObjective
+    count: 3
+    duration: 180
+
+- type: cyberContract
+  id: CyberContractBotnetLarge
+  name: cyber-contract-botnet-large-name
+  description: cyber-contract-botnet-large-desc
+  reward: 70
+  weight: 0.4
+  objective: !type:CyberContractNodesObjective
+    count: 5
+    duration: 240
+
+- type: cyberContract
+  id: CyberContractAiHunt
+  name: cyber-contract-ai-hunt-name
+  description: cyber-contract-ai-hunt-desc
+  reward: 45
+  objective: !type:CyberContractDisconnectObjective
+    count: 2

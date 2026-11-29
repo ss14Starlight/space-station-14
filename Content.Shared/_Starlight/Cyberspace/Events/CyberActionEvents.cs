@@ -134,3 +134,93 @@ public sealed partial class CyberShieldActionEvent : InstantActionEvent
     [DataField]
     public EntProtoId? Effect = "CyberEffectShield";
 }
+
+/// <summary>
+/// Hacker basic attack: a fan of small packets that home onto the hostile eye nearest the click.
+/// </summary>
+public sealed partial class CyberSwarmActionEvent : WorldTargetActionEvent
+{
+    [DataField(required: true)]
+    public EntProtoId Projectile;
+
+    [DataField]
+    public int Count = 4;
+
+    /// <summary>
+    /// Total fan angle in degrees.
+    /// </summary>
+    [DataField]
+    public float Spread = 70f;
+
+    [DataField]
+    public float Speed = 9f;
+
+    /// <summary>
+    /// How far from the click a hostile eye may be to become the homing target.
+    /// </summary>
+    [DataField]
+    public float LockRadius = 2.5f;
+}
+
+/// <summary>
+/// AI basic attack: a channeled beam locked onto a hostile eye. Drains compute while it holds.
+/// </summary>
+public sealed partial class CyberBeamActionEvent : CyberTargetedActionEvent
+{
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public float DamagePerSecond = 9f;
+
+    [DataField]
+    public float ComputePerSecond = 5f;
+}
+
+/// <summary>
+/// AI ability: undo a hack on a device near the click.
+/// </summary>
+public sealed partial class CyberRestoreActionEvent : WorldTargetActionEvent
+{
+    [DataField]
+    public float Range = 3f;
+
+    [DataField]
+    public float PickRadius = 0.8f;
+
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(4);
+}
+
+/// <summary>
+/// AI ability: trace a syndicate eye back to its rig and report the rig location to security.
+/// </summary>
+public sealed partial class CyberTraceActionEvent : CyberTargetedActionEvent
+{
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(8);
+}
+
+/// <summary>
+/// Hacker ability: a hidden mine that bursts when a hostile eye comes close.
+/// </summary>
+public sealed partial class CyberLogicBombActionEvent : WorldTargetActionEvent
+{
+    [DataField]
+    public EntProtoId Bomb = "CyberLogicBomb";
+
+    [DataField]
+    public float Range = 6f;
+}
+
+/// <summary>
+/// Deploys an autonomous program (worm or sentry) at the target point.
+/// </summary>
+public sealed partial class CyberDeployProgramActionEvent : WorldTargetActionEvent
+{
+    [DataField(required: true)]
+    public EntProtoId Program;
+
+    [DataField]
+    public float Range = 4f;
+}

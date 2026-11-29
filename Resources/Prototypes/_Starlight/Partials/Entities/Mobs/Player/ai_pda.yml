@@ -16,6 +16,14 @@
   components:
   # Shunt return state must survive removal of the temporary AiHeld component set.
   - type: StationAIShuntable
+  # Cyberspace combat: compute and the clearance store live on the brain, so they survive core and card transfers.
+  - type: CyberCompute
+  - type: Store
+    name: store-preset-name-cyber-ai
+    categories:
+    - CyberAiUpgrades
+    currencyWhitelist:
+    - CyberClearance
   # The brain outlives its temporary core/card bundles, so the PDA and NanoChat identity live here.
   - type: Pda
     id: StationAiIDCard
@@ -43,6 +51,9 @@
     interfaces:
       enum.PdaUiKey.Key:
         type: PdaBoundUserInterface
+      # Cyberspace combat: clearance store.
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
 
 # The AI core adds the PDA action, but its ID and cartridges stay on the persistent brain entity.
 - type: !PartialOnly entity

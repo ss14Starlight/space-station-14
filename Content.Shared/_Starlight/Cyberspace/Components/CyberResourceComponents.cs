@@ -35,19 +35,13 @@ public sealed partial class CyberHeatComponent : Component
     /// Heat lost per second while strapped into a rig.
     /// </summary>
     [DataField]
-    public float RigCooling = 6f;
+    public float RigCooling = 2f;
 
     /// <summary>
     /// Heat lost per second anywhere else.
     /// </summary>
     [DataField]
-    public float PassiveCooling = 1f;
-
-    /// <summary>
-    /// Heat gained per second while a hack is running.
-    /// </summary>
-    [DataField]
-    public float HackHeatPerSecond = 2f;
+    public float PassiveCooling = 0.3f;
 
     /// <summary>
     /// Damage dealt to the body every second while overheated.
@@ -75,10 +69,10 @@ public sealed partial class CyberComputeComponent : Component
     public float MaxCompute = 100f;
 
     [DataField]
-    public float CoveredRegen = 8f;
+    public float CoveredRegen = 3f;
 
     [DataField]
-    public float UncoveredRegen = 2f;
+    public float UncoveredRegen = 0.75f;
 
     [DataField, AutoPausedField]
     public TimeSpan NextTick;

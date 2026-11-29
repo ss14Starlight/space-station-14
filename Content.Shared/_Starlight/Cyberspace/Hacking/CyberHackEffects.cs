@@ -70,3 +70,25 @@ public sealed partial class CyberHackSecurityStatusEffect : CyberHackEffect
     [DataField]
     public LocId Reason = "cyberspace-hack-wanted-reason";
 }
+
+/// <summary>
+/// Makes a vending machine free for everyone: no prices and no access check.
+/// </summary>
+public sealed partial class CyberHackVendorFreeEffect : CyberHackEffect;
+
+/// <summary>
+/// Spits a free item out of a vending machine, thrown hard at the nearest person if there is one.
+/// </summary>
+public sealed partial class CyberHackVendorShootEffect : CyberHackEffect
+{
+    [DataField]
+    public float Range = 5f;
+
+    [DataField]
+    public float ThrowSpeed = 18f;
+}
+
+/// <summary>
+/// Plants persistent malware: the device becomes a node of the rig's botnet until the AI cleans it.
+/// </summary>
+public sealed partial class CyberHackInfectEffect : CyberHackEffect;

@@ -13,7 +13,16 @@ public sealed partial class CyberHoneypotComponent : Component
     public float Radius = 2.5f;
 
     [DataField]
-    public float SpeedMultiplier = 0.2f;
+    public float SpeedMultiplier = 0.15f;
+
+    /// <summary>
+    /// A hostile eye entering the zone for the first time is stuck in place this long.
+    /// </summary>
+    [DataField]
+    public TimeSpan SnareDuration = TimeSpan.FromSeconds(1.5);
+
+    [ViewVariables]
+    public HashSet<EntityUid> Snared = new();
 
     [DataField]
     public CyberFaction Faction = CyberFaction.Neutral;

@@ -59,8 +59,8 @@
     actions:
     - ActionCyberAiShoot
     - ActionCyberAiPulse
-    - ActionCyberAiQuarantine
-  - type: CyberCompute
+    - ActionCyberAiRestore
+    - ActionCyberAiShop
 
 - type: !PartialOnly entity
   id: StationAiHolo

@@ -1,4 +1,14 @@
 using System.Linq;
+using Content.Server.VendingMachines;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.Humanoid;
+using Content.Shared.Store.Components;
+using Content.Shared.Throwing;
+using Content.Shared.VendingMachines;
+using Content.Shared._Starlight.Cyberspace.Components;
+using Robust.Shared.Player;
+using Robust.Shared.Random;
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.Atmos.Monitor.Systems;
 using Content.Server.Cargo.Systems;
@@ -9,7 +19,7 @@ using Content.Server.Station.Systems;
 using Content.Server.StationRecords.Systems;
 using Content.Server.Store.Systems;
 using Content.Shared._Starlight.Computers.RemoteEye.Components;
-using Content.Shared._Starlight.Cyberspace.Components;
+using Content.Shared._Starlight.Cyberspace.Contracts;
 using Content.Shared._Starlight.Cyberspace.Hacking;
 using Content.Shared.Cargo.Components;
 using Content.Shared.CriminalRecords;
@@ -38,6 +48,10 @@ public sealed partial class CyberspaceSystem
     [Dependency] private CriminalRecordsSystem _criminalRecords = default!;
     [Dependency] private StoreSystem _store = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private VendingMachineSystem _vending = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private static readonly EntProtoId HackCompleteEffect = "CyberEffectHackComplete";
 
@@ -53,14 +67,22 @@ public sealed partial class CyberspaceSystem
             return;
         }
 
+        if (TryComp<CyberHackCooldownComponent>(args.Performer, out var cooldown) && _timing.CurTime < cooldown.EndTime)
+        {
+            var left = (int) Math.Ceiling((cooldown.EndTime - _timing.CurTime).TotalSeconds);
+            PopupCyber(args.Performer, Loc.GetString("cyberspace-hack-recharging", ("seconds", left)));
+            return;
+        }
+
         var eyePos = _xform.GetMapCoordinates(eye);
         var click = _xform.ToMapCoordinates(args.Target);
         if (eyePos.MapId != click.MapId)
             return;
 
-        var hacks = _proto.EnumeratePrototypes<CyberHackPrototype>().OrderByDescending(h => h.Priority).ToList();
+        TryGetRig(args.Performer, out var rig);
+
         EntityUid? best = null;
-        CyberHackPrototype? bestHack = null;
+        List<CyberHackPrototype>? bestHacks = null;
         var bestDistance = float.MaxValue;
         var sawCooldown = false;
 
@@ -79,8 +101,8 @@ public sealed partial class CyberspaceSystem
                 continue;
             }
 
-            var hack = hacks.FirstOrDefault(h => _whitelist.IsWhitelistPass(h.Whitelist, candidate) && CanApplyHack(h.Effect, candidate));
-            if (hack == null)
+            var hacks = GetAvailableHacks(candidate, rig);
+            if (hacks.Count == 0)
                 continue;
 
             var distance = (position - click.Position).LengthSquared();
@@ -89,32 +111,131 @@ public sealed partial class CyberspaceSystem
 
             bestDistance = distance;
             best = candidate;
-            bestHack = hack;
+            bestHacks = hacks;
         }
 
-        if (best is not { } target || bestHack == null)
+        if (best is not { } target || bestHacks == null)
         {
             var message = sawCooldown ? "cyberspace-hack-cooldown" : "cyberspace-hack-no-target";
             PopupCyber(args.Performer, Loc.GetString(message));
             return;
         }
 
-        var duration = bestHack.Duration;
-        if (TryGetRig(args.Performer, out var rig))
+        args.Handled = true;
+
+        if (bestHacks.Count == 1)
+        {
+            TryStartHack(args.Performer, eye, target, bestHacks[0], args.Range, args.HackCooldown);
+            return;
+        }
+
+        // Several hacks fit this target, the player picks one from a radial menu.
+        if (!TryComp<ActorComponent>(args.Performer, out var actor))
+            return;
+
+        _pendingHackChoices[args.Performer] = (target, args.Range, args.HackCooldown);
+        RaiseNetworkEvent(new CyberHackChoiceRequestEvent(GetNetEntity(target), bestHacks.Select(h => h.ID).ToList()), actor.PlayerSession);
+    }
+
+    /// <summary>
+    /// Choices the server is waiting for, so a client can only pick a hack for the target it was offered.
+    /// </summary>
+    private readonly Dictionary<EntityUid, (EntityUid Target, float Range, TimeSpan Cooldown)> _pendingHackChoices = new();
+
+    [SubscribeNetworkEvent]
+    private void OnHackChoice(CyberHackChoiceMessage msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } performer
+            || !_pendingHackChoices.Remove(performer, out var pending)
+            || pending.Target != GetEntity(msg.Target)
+            || !TryGetEye(performer, out var eye)
+            || IsLockedOut(performer)
+            || !_proto.TryIndex<CyberHackPrototype>(msg.Hack, out var hack))
+            return;
+
+        TryGetRig(performer, out var rig);
+        if (!GetAvailableHacks(pending.Target, rig).Contains(hack)
+            || !_xform.InRange(eye.Owner, pending.Target, pending.Range))
+        {
+            PopupCyber(performer, Loc.GetString("cyberspace-hack-no-target"));
+            return;
+        }
+
+        TryStartHack(performer, eye, pending.Target, hack, pending.Range, pending.Cooldown);
+    }
+
+    private List<CyberHackPrototype> GetAvailableHacks(EntityUid target, Entity<CyberRigComponent>? rig)
+    {
+        var result = new List<CyberHackPrototype>();
+        foreach (var hack in _proto.EnumeratePrototypes<CyberHackPrototype>().OrderByDescending(h => h.Priority))
+        {
+            if (hack.RequiresUnlock && (rig == null || !rig.Value.Comp.UnlockedHacks.Contains(hack.ID)))
+                continue;
+
+            if (_whitelist.IsWhitelistPass(hack.Whitelist, target) && CanApplyHack(hack.Effect, target))
+                result.Add(hack);
+        }
+
+        return result;
+    }
+
+    private bool TryStartHack(EntityUid performer, Entity<CyberIntegrityComponent> eye, EntityUid target, CyberHackPrototype hack, float range, TimeSpan cooldown)
+    {
+        if (TryComp<CyberHeatComponent>(performer, out var heat) && heat.Overheated)
+        {
+            PopupCyber(performer, Loc.GetString("cyberspace-overheated"));
+            return false;
+        }
+
+        TryGetRig(performer, out var rig);
+
+        if (hack.Effect is CyberHackInfectEffect && (rig == null || CountNodes(rig.Value) >= rig.Value.Comp.MaxNodes))
+        {
+            PopupCyber(performer, Loc.GetString("cyberspace-node-limit", ("max", rig?.Comp.MaxNodes ?? 0)));
+            return false;
+        }
+
+        if (hack.DataCost > 0)
+        {
+            if (rig == null
+                || !TryComp<StoreComponent>(rig.Value, out var store)
+                || !store.Balance.TryGetValue(rig.Value.Comp.Currency, out var balance)
+                || balance < hack.DataCost)
+            {
+                PopupCyber(performer, Loc.GetString("cyberspace-hack-no-data", ("cost", hack.DataCost)));
+                return false;
+            }
+
+            store.Balance[rig.Value.Comp.Currency] = balance - hack.DataCost;
+            _store.UpdateUserInterface(performer, rig.Value, store);
+        }
+
+        var duration = hack.Duration;
+        if (rig != null)
+        {
             duration *= Math.Clamp(1f - rig.Value.Comp.HackSpeedBonus, 0.2f, 1f);
+            if (IsExposed(rig.Value))
+                duration *= ExposedHackSlowdown;
+        }
 
         BreakCloak(eye);
 
+        if (heat != null)
+            AddHeat((performer, heat), hack.Heat);
+
         var hacking = EnsureComp<CyberHackingComponent>(eye);
         hacking.Target = target;
-        hacking.Hack = bestHack.ID;
+        hacking.Hack = hack.ID;
         hacking.StartTime = _timing.CurTime;
         hacking.EndTime = _timing.CurTime + duration;
-        hacking.MaxRange = args.Range + 1f;
+        hacking.MaxRange = range + 1f;
+        hacking.Cooldown = cooldown;
         Dirty(eye.Owner, hacking);
 
-        PopupCyber(args.Performer, Loc.GetString("cyberspace-hack-started", ("hack", Loc.GetString(bestHack.Name)), ("target", target)));
-        Succeed(args);
+        PopupCyber(performer, Loc.GetString("cyberspace-hack-started", ("hack", Loc.GetString(hack.Name)), ("target", target)));
+        PlayCyberSound(HackStartSound, target);
+        SendIntrusionPing(target, eye.Comp.Faction, rig != null && IsExposed(rig.Value));
+        return true;
     }
 
     private void UpdateHacking(TimeSpan now)
@@ -151,13 +272,27 @@ public sealed partial class CyberspaceSystem
     /// <summary>
     /// Stops a running hack, for example because the eye took damage.
     /// </summary>
-    private void CancelHack(EntityUid eye, LocId reason)
+    private bool CancelHack(EntityUid eye, LocId reason)
     {
-        if (!RemComp<CyberHackingComponent>(eye))
-            return;
+        if (!TryComp<CyberHackingComponent>(eye, out var hacking))
+            return false;
 
-        if (TryGetController(eye, out var controller))
-            PopupCyber(controller.Value, Loc.GetString(reason));
+        var cooldown = hacking.Cooldown;
+        RemComp<CyberHackingComponent>(eye);
+
+        if (!TryGetController(eye, out var controller))
+            return true;
+
+        StartHackCooldown(controller.Value, cooldown);
+        PopupCyber(controller.Value, Loc.GetString(reason));
+        PlayCyberSound(HackFailSound, eye);
+        return true;
+    }
+
+    private void StartHackCooldown(EntityUid controller, TimeSpan cooldown)
+    {
+        if (cooldown > TimeSpan.Zero)
+            EnsureComp<CyberHackCooldownComponent>(controller).EndTime = _timing.CurTime + cooldown;
     }
 
     private void CompleteHack(Entity<CyberHackingComponent> eye)
@@ -166,18 +301,25 @@ public sealed partial class CyberspaceSystem
         RemComp<CyberHackingComponent>(eye);
 
         TryGetController(eye, out var controller);
+        if (controller != null)
+            StartHackCooldown(controller.Value, eye.Comp.Cooldown);
 
         if (!_proto.TryIndex(eye.Comp.Hack, out var hack)
             || !CanApplyHack(hack.Effect, target)
-            || !ApplyHack(hack.Effect, target, out var bonus))
+            || !ApplyHack(hack.Effect, target, controller, out var bonus))
         {
             if (controller != null)
                 PopupCyber(controller.Value, Loc.GetString("cyberspace-hack-failed"));
+            PlayCyberSound(HackFailSound, target);
             return;
         }
 
-        EnsureComp<CyberHackedComponent>(target).EndTime = _timing.CurTime + hack.TargetCooldown;
+        var hacked = EnsureComp<CyberHackedComponent>(target);
+        hacked.EndTime = _timing.CurTime + hack.TargetCooldown;
+        hacked.Hack = hack.ID;
+        hacked.Active = true;
         Spawn(HackCompleteEffect, _xform.GetMapCoordinates(target));
+        PlayCyberSound(HackCompleteSound, target);
 
         if (controller == null)
             return;
@@ -186,6 +328,17 @@ public sealed partial class CyberspaceSystem
         if (TryGetRig(controller.Value, out var rig) && reward > 0)
         {
             _store.TryAddCurrency(new Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> { { rig.Value.Comp.Currency, reward } }, rig.Value);
+        }
+
+        if (rig != null)
+        {
+            var stolen = _lastStolen;
+            AdvanceContracts(rig.Value, objective => objective switch
+            {
+                CyberContractHackObjective h when h.Hacks.Contains(hack.ID) => 1f,
+                CyberContractStealObjective when stolen > 0 => stolen,
+                _ => 0f,
+            });
         }
 
         PopupCyber(controller.Value, Loc.GetString("cyberspace-hack-complete", ("hack", Loc.GetString(hack.Name)), ("data", reward)));
@@ -232,14 +385,29 @@ public sealed partial class CyberspaceSystem
                 return TryGetRecordKey(target, out var key)
                        && _records.TryGetRecord<CriminalRecord>(key, out var record)
                        && record.Status != status.Status;
+
+            case CyberHackInfectEffect:
+                return !HasComp<CyberInfectedComponent>(target);
+
+            case CyberHackVendorFreeEffect:
+                return TryComp<VendingMachineComponent>(target, out var freeVend) && freeVend.ShowPrices;
+
+            case CyberHackVendorShootEffect:
+                return HasComp<VendingMachineComponent>(target) && _vending.GetAvailableInventory(target).Count > 0;
         }
 
         return false;
     }
 
-    private bool ApplyHack(CyberHackEffect effect, EntityUid target, out int bonus)
+    /// <summary>
+    /// Spesos moved by the last drain hack, read by contracts right after the hack lands.
+    /// </summary>
+    private int _lastStolen;
+
+    private bool ApplyHack(CyberHackEffect effect, EntityUid target, EntityUid? controller, out int bonus)
     {
         bonus = 0;
+        _lastStolen = 0;
         switch (effect)
         {
             case CyberHackApcBreakerEffect:
@@ -281,6 +449,8 @@ public sealed partial class CyberspaceSystem
                 if (amount <= 0 || !_cargo.TryAdjustBankAccount(station, console.Account, -amount))
                     return false;
 
+                _lastStolen = amount;
+
                 bonus = drain.SpesosPerData > 0 ? amount / drain.SpesosPerData : 0;
                 return true;
             }
@@ -288,6 +458,24 @@ public sealed partial class CyberspaceSystem
             case CyberHackSecurityStatusEffect status:
                 return TryGetRecordKey(target, out var key)
                        && _criminalRecords.TryChangeStatus(key, status.Status, Loc.GetString(status.Reason), Loc.GetString("cyberspace-hack-wanted-initiator"));
+
+            case CyberHackVendorFreeEffect:
+            {
+                if (!TryComp<VendingMachineComponent>(target, out var vend))
+                    return false;
+
+                vend.ShowPrices = false;
+                Dirty(target, vend);
+                if (TryComp<AccessReaderComponent>(target, out var reader))
+                    _accessReader.SetActive((target, reader), false);
+                return true;
+            }
+
+            case CyberHackVendorShootEffect shoot:
+                return ShootVendorItem(target, shoot);
+
+            case CyberHackInfectEffect:
+                return controller != null && TryGetRig(controller.Value, out var rig) && Infect(rig.Value, target);
         }
 
         return false;
@@ -301,6 +489,40 @@ public sealed partial class CyberspaceSystem
             return false;
 
         key = new StationRecordKey(id, station);
+        return true;
+    }
+
+    /// <summary>
+    /// Spawns a random item from the vendor for free and throws it at the nearest person, or just drops it.
+    /// </summary>
+    private bool ShootVendorItem(EntityUid vendor, CyberHackVendorShootEffect effect)
+    {
+        var stock = _vending.GetAvailableInventory(vendor);
+        if (stock.Count == 0)
+            return false;
+
+        var entry = _random.Pick(stock);
+        entry.Amount--;
+        Dirty(vendor, Comp<VendingMachineComponent>(vendor));
+
+        var item = Spawn(entry.ID, _xform.GetMapCoordinates(vendor));
+
+        EntityUid? victim = null;
+        var closest = float.MaxValue;
+        var origin = _xform.GetWorldPosition(vendor);
+        foreach (var person in _lookup.GetEntitiesInRange<HumanoidAppearanceComponent>(_xform.GetMapCoordinates(vendor), effect.Range))
+        {
+            var distance = (_xform.GetWorldPosition(person) - origin).LengthSquared();
+            if (distance >= closest)
+                continue;
+
+            closest = distance;
+            victim = person;
+        }
+
+        if (victim != null)
+            _throwing.TryThrow(item, Transform(victim.Value).Coordinates, effect.ThrowSpeed);
+
         return true;
     }
 }

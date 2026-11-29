@@ -54,6 +54,7 @@ public sealed partial class CyberspaceSystem
 
         BreakCloak(eye);
         SpawnEffect(args.Effect, eye, attach: false);
+        PlayCyberSound(PulseSound, eye);
 
         var center = _xform.GetMapCoordinates(eye);
         foreach (var target in _lookup.GetEntitiesInRange<CyberIntegrityComponent>(center, args.Radius))
@@ -68,7 +69,7 @@ public sealed partial class CyberspaceSystem
                     PopupCyber(controller.Value, Loc.GetString("cyberspace-cloak-revealed"));
             }
 
-            Damage(target, args.Damage);
+            Damage(target, args.Damage, eye);
         }
 
         Succeed(args);
@@ -90,6 +91,7 @@ public sealed partial class CyberspaceSystem
             Dirty(target.Owner, rooted);
         }
 
+        PlayCyberSound(QuarantineSound, target);
         SpawnEffect(args.Effect, target);
         Succeed(args);
     }
@@ -111,6 +113,7 @@ public sealed partial class CyberspaceSystem
         Dirty(target.Owner, overload);
 
         SpawnEffect(args.Effect, target);
+        PlayCyberSound(OverloadSound, target);
         Succeed(args);
     }
 
@@ -145,6 +148,7 @@ public sealed partial class CyberspaceSystem
         var zone = Spawn(args.Zone, new MapCoordinates(from.Position + offset, from.MapId));
         EnsureComp<CyberBarrierComponent>(zone).Faction = eye.Comp.Faction;
         EnsureComp<CyberHoneypotComponent>(zone).Faction = eye.Comp.Faction;
+        PlayCyberSound(HoneypotSound, zone);
 
         Succeed(args);
     }
@@ -157,6 +161,7 @@ public sealed partial class CyberspaceSystem
 
         if (!TryComp<CyberCloakComponent>(eye, out var cloak))
         {
+            PlayCyberSound(CloakSound, eye);
             SpawnEffect(args.Effect, eye, attach: false);
             cloak = AddComp<CyberCloakComponent>(eye);
             cloak.OriginalLayer = visibility.Layer;
@@ -184,6 +189,7 @@ public sealed partial class CyberspaceSystem
         shield.EndTime = _timing.CurTime + args.Duration;
         Dirty(eye.Owner, shield);
         SpawnEffect(args.Effect, eye);
+        PlayCyberSound(ShieldSound, eye);
 
         Succeed(args);
     }

@@ -22,8 +22,11 @@ void fragment() {
 
     // The beam wobbles sideways in steps, like a noisy signal.
     highp float segment = floor(along * aspect * 4.0);
-    highp float jitter = (hash(vec2(segment, floor(TIME * 15.0) + seed)) - 0.5) * 0.5;
-    highp float core = 1.0 - smoothstep(0.0, 0.18, abs(x - jitter * 0.6));
+    // mode 1 is a solid weapon beam: steadier and thicker than a hack link.
+    highp float solid = step(0.5, mode);
+    highp float jitter = (hash(vec2(segment, floor(TIME * 15.0) + seed)) - 0.5) * mix(0.5, 0.15, solid);
+    highp float core = 1.0 - smoothstep(0.0, mix(0.18, 0.3, solid), abs(x - jitter * 0.6));
+    core += solid * (1.0 - smoothstep(0.0, 0.08, abs(x))) * 0.8;
     highp float halo = (1.0 - smoothstep(0.0, 0.9, abs(x))) * 0.25;
 
     // Packets running from the eye to the target, more of them as the hack progresses.

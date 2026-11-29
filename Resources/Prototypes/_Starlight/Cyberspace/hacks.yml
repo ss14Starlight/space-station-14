@@ -1,48 +1,58 @@
 # Remote hacks for the hacker eye. Numbers are starting values for balancing.
+# Every hack ends with a 20 second hack cooldown (CyberHackActionEvent.hackCooldown), success or not.
+# requiresUnlock hacks have to be bought in the rig market first.
+
+# Power
 
 - type: cyberHack
   id: CyberHackApc
   name: cyberspace-hack-apc
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: emergency_off
   whitelist:
     components:
     - Apc
-  duration: 6
-  reward: 10
+  duration: 14
+  heat: 15
+  heatPerSecond: 3
+  reward: 4
   effect: !type:CyberHackApcBreakerEffect
 
 # Lets the hacker undo a blackout, for example to free an agent the AI locked in a dark room.
 - type: cyberHack
   id: CyberHackApcRestore
   name: cyberspace-hack-apc-restore
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: emergency_on
   whitelist:
     components:
     - Apc
-  duration: 6
-  reward: 5
+  duration: 10
+  heat: 10
+  heatPerSecond: 3
+  reward: 2
   effect: !type:CyberHackApcBreakerEffect
     enable: true
 
-- type: cyberHack
-  id: CyberHackAirAlarm
-  name: cyberspace-hack-air-alarm
-  whitelist:
-    components:
-    - AirAlarm
-  duration: 8
-  reward: 10
-  effect: !type:CyberHackAirAlarmEffect
-    mode: Panic
+# Doors
 
-# Firelocks are doors too, so the firelock hack is tried before the generic airlock one.
+# Firelocks are doors too, so the firelock hack is tried before the generic airlock ones.
 - type: cyberHack
   id: CyberHackFirelock
   name: cyberspace-hack-firelock
   priority: 10
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: bolt_door
   whitelist:
     components:
     - Firelock
-  duration: 4
-  reward: 5
+  duration: 8
+  heat: 10
+  heatPerSecond: 3
+  reward: 2
   effect: !type:CyberHackJamDoorEffect
     duration: 60
 
@@ -50,43 +60,145 @@
   id: CyberHackAirlockBolts
   name: cyberspace-hack-airlock-bolts
   priority: 5
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: bolt_door
   whitelist:
     components:
     - Airlock
-  duration: 4
-  reward: 5
+  duration: 8
+  heat: 10
+  heatPerSecond: 3
+  reward: 2
   effect: !type:CyberHackBoltEffect
 
 - type: cyberHack
   id: CyberHackAirlockJam
   name: cyberspace-hack-airlock-jam
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: door_overcharge_on
   whitelist:
     components:
     - Airlock
-  duration: 5
-  reward: 5
+  duration: 10
+  heat: 12
+  heatPerSecond: 3
+  reward: 3
   effect: !type:CyberHackJamDoorEffect
     duration: 45
+
+# Atmos
+
+- type: cyberHack
+  id: CyberHackAirAlarm
+  name: cyberspace-hack-air-alarm
+  requiresUnlock: true
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: emergency_off
+  whitelist:
+    components:
+    - AirAlarm
+  duration: 16
+  heat: 20
+  heatPerSecond: 4
+  reward: 5
+  effect: !type:CyberHackAirAlarmEffect
+    mode: Panic
+
+# Vending machines
+
+- type: cyberHack
+  id: CyberHackVendorShoot
+  name: cyberspace-hack-vendor-shoot
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: magicmissile
+  whitelist:
+    components:
+    - VendingMachine
+  duration: 6
+  heat: 10
+  heatPerSecond: 3
+  reward: 1
+  targetCooldown: 60
+  effect: !type:CyberHackVendorShootEffect
+
+- type: cyberHack
+  id: CyberHackVendorFree
+  name: cyberspace-hack-vendor-free
+  requiresUnlock: true
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: knock
+  whitelist:
+    components:
+    - VendingMachine
+  duration: 18
+  heat: 20
+  heatPerSecond: 4
+  dataCost: 10
+  reward: 0
+  targetCooldown: 600
+  effect: !type:CyberHackVendorFreeEffect
+
+# Money and records
 
 - type: cyberHack
   id: CyberHackCargoAccount
   name: cyberspace-hack-cargo-account
+  requiresUnlock: true
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: comms_console
   whitelist:
     components:
     - CargoOrderConsole
-  duration: 15
-  reward: 15
-  targetCooldown: 600
+  duration: 30
+  heat: 30
+  heatPerSecond: 5
+  reward: 6
+  targetCooldown: 900
   effect: !type:CyberHackDrainAccountEffect
+    spesosPerData: 250
 
 - type: cyberHack
   id: CyberHackWarrant
   name: cyberspace-hack-warrant
+  requiresUnlock: true
+  icon:
+    sprite: Interface/Actions/actions_ai.rsi
+    state: station_records
   whitelist:
     components:
     - HumanoidAppearance
-  duration: 10
-  reward: 15
-  targetCooldown: 600
+  duration: 20
+  heat: 25
+  heatPerSecond: 4
+  reward: 6
+  targetCooldown: 900
   effect: !type:CyberHackSecurityStatusEffect
     status: Wanted
+
+# Botnet
+
+- type: cyberHack
+  id: CyberHackInfect
+  name: cyberspace-hack-infect
+  priority: -10
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: jaunt
+  whitelist:
+    components:
+    - Apc
+    - SurveillanceCamera
+    - AirAlarm
+    - VendingMachine
+  duration: 20
+  heat: 20
+  heatPerSecond: 4
+  reward: 2
+  targetCooldown: 30
+  effect: !type:CyberHackInfectEffect

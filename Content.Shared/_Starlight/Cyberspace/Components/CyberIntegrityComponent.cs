@@ -34,6 +34,12 @@ public sealed partial class CyberIntegrityComponent : Component
     public TimeSpan NextRegen;
 
     /// <summary>
+    /// Integrity already added on top of the prototype by AI store upgrades.
+    /// </summary>
+    [DataField]
+    public float UpgradeBonus;
+
+    /// <summary>
     /// How long the controller cannot enter cyberspace (or move the eye, for the AI) after a disconnect.
     /// </summary>
     [DataField]

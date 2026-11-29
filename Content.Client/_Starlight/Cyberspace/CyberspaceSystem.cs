@@ -63,6 +63,7 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
         _overlays.AddOverlay(_screenOverlay);
         _overlays.AddOverlay(_visualOverlay);
         _overlays.AddOverlay(_integrityOverlay);
+        InitializePings();
     }
 
     public override void Shutdown()
@@ -74,6 +75,7 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
         _overlays.RemoveOverlay(_visualOverlay);
         _overlays.RemoveOverlay(_trailOverlay);
         _overlays.RemoveOverlay(_hackOverlay);
+        ShutdownPings();
         _overlays.RemoveOverlay(_heatOverlay);
     }
 
@@ -89,6 +91,10 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
 
     [SubscribeLocalEvent]
     private void OnHackingShutdown(Entity<CyberHackingComponent> ent, ref ComponentShutdown args)
+        => _hackOverlay.Forget(ent);
+
+    [SubscribeLocalEvent]
+    private void OnBeamShutdown(Entity<CyberBeamComponent> ent, ref ComponentShutdown args)
         => _hackOverlay.Forget(ent);
 
     [SubscribeLocalEvent]
@@ -116,7 +122,10 @@ public sealed partial class CyberspaceSystem : SharedCyberspaceSystem
 
     [SubscribeLocalEvent]
     private void OnIntegrityShutdown(Entity<CyberIntegrityComponent> ent, ref ComponentShutdown args)
-        => _glitched.Remove(ent);
+    {
+        _glitched.Remove(ent);
+        _integrityOverlay.Forget(ent);
+    }
 
     public override void FrameUpdate(float frameTime)
     {

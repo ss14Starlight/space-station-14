@@ -36,13 +36,14 @@ public sealed partial class CyberspaceSystem
             _xform.SetWorldRotation(ent, velocity.ToWorldAngle());
             ent.Comp.Shooter = other;
             ent.Comp.Faction = integrity.Faction;
+            PlayCyberSound(ReflectSound, other);
             SpawnEffect(ent.Comp.ImpactEffect, other, attach: false);
             return;
         }
 
         // The impact uses the shooter colour, so it is clear who hit whom.
         SpawnEffect(ent.Comp.ImpactEffect, other, attach: false);
-        Damage((other, integrity), ent.Comp.Damage);
+        Damage((other, integrity), ent.Comp.Damage, ent.Comp.Shooter);
         QueueDel(ent);
     }
 

@@ -48,6 +48,11 @@ public sealed partial class CyberspaceSystem
         comp.RegenBonus += args.RegenBonus;
         comp.HackSpeedBonus += args.HackSpeedBonus;
 
+        if (args.Hack is { } hack)
+            comp.UnlockedHacks.Add(hack);
+
+        comp.MaxNodes += args.ExtraNodes;
+
         if (args.Action is { } action && !comp.UnlockedActions.Contains(action))
         {
             comp.UnlockedActions.Add(action);

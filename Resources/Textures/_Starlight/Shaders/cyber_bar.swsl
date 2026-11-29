@@ -1,0 +1,60 @@
+// Starlight - cyberspace status bars under eyes.
+// mode 0: integrity, glowing segments in the faction colour, the edge segment flickers.
+// mode 1: heat, a hot gradient with flickering flames at the fill edge, pulses when close to overheat.
+// mode 2: compute, flowing data dots.
+// progress is the fill, 0..1. aspect is width / height of the bar.
+
+light_mode unshaded;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float aspect;
+uniform highp float mode;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 uv = vec2(UV.x, 1.0 - UV.y);
+    highp float fill = clamp(progress, 0.0, 1.0);
+
+    // Frame: a thin border, slightly brighter at the corners.
+    highp vec2 px = vec2(1.0 / (aspect * 10.0), 1.0 / 10.0);
+    highp float border = step(uv.x, px.x) + step(1.0 - px.x, uv.x) + step(uv.y, px.y * 1.5) + step(1.0 - px.y * 1.5, uv.y);
+    border = clamp(border, 0.0, 1.0);
+
+    highp vec3 col = vec3(0.02, 0.03, 0.05);
+    highp float alpha = 0.7;
+
+    highp float inside = step(uv.x, fill);
+
+    if (mode < 0.5) {
+        highp float segments = 10.0;
+        highp float cell = fract(uv.x * segments);
+        highp float gap = step(0.12, cell) * step(cell, 0.92);
+        highp float index = floor(uv.x * segments);
+        highp float edge = step(index, floor(fill * segments)) * step(floor(fill * segments), index);
+        highp float flicker = mix(1.0, 0.4 + 0.6 * step(0.5, hash(vec2(floor(TIME * 12.0), seed))), edge);
+        highp float shine = 0.75 + 0.25 * (1.0 - abs(uv.y - 0.6) * 2.0);
+        col = mix(col, color.rgb * shine * flicker, inside * gap);
+    } else if (mode < 1.5) {
+        highp vec3 cool = vec3(1.0, 0.55, 0.1);
+        highp vec3 hot = vec3(1.0, 0.1, 0.02);
+        highp vec3 heat = mix(cool, hot, uv.x);
+        highp float flame = hash(vec2(floor(uv.x * aspect * 6.0), floor(TIME * 14.0) + seed));
+        highp float tip = smoothstep(fill - 0.08, fill, uv.x) * step(uv.x, fill + 0.04 * flame);
+        highp float pulse = mix(1.0, 0.7 + 0.3 * sin(TIME * 12.0), step(0.7, fill));
+        col = mix(col, heat * pulse, max(inside, tip));
+        col += vec3(1.0, 0.8, 0.5) * tip * 0.5;
+    } else {
+        highp float flow = fract(uv.x * aspect * 3.0 - TIME * 1.5);
+        highp float dots = step(0.55, flow) * step(0.3, uv.y) * step(uv.y, 0.7);
+        highp vec3 base = color.rgb * 0.55;
+        col = mix(col, base + color.rgb * dots * 0.6, inside);
+    }
+
+    col = mix(col, vec3(0.75, 0.85, 0.95), border * 0.6);
+    COLOR = vec4(col, alpha + border * 0.3);
+}

@@ -1,5 +1,6 @@
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Cyberspace.Hacking;
 
@@ -45,6 +46,36 @@ public sealed partial class CyberHackPrototype : IPrototype
     /// </summary>
     [DataField]
     public TimeSpan TargetCooldown = TimeSpan.FromMinutes(3);
+
+    /// <summary>
+    /// Icon in the radial menu when one target has several hacks.
+    /// </summary>
+    [DataField]
+    public SpriteSpecifier? Icon;
+
+    /// <summary>
+    /// The hack must be bought in the rig market before it can be used.
+    /// </summary>
+    [DataField]
+    public bool RequiresUnlock;
+
+    /// <summary>
+    /// Data paid from the rig to start the hack.
+    /// </summary>
+    [DataField]
+    public int DataCost;
+
+    /// <summary>
+    /// Body heat added when the hack starts.
+    /// </summary>
+    [DataField]
+    public float Heat = 10f;
+
+    /// <summary>
+    /// Body heat added every second while the hack runs.
+    /// </summary>
+    [DataField]
+    public float HeatPerSecond = 3f;
 
     [DataField(required: true)]
     public CyberHackEffect Effect = default!;
