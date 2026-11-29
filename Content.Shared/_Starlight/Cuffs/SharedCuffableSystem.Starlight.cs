@@ -28,9 +28,10 @@ public abstract partial class SharedCuffableSystem
                 hand.Value.Location == HandLocation.Functional)
                 continue;
 
-            var freeable = !_hands.TryGetHeldItem((target, hands), handId, out var held) ||
-                           (!HasComp<UnremoveableComponent>(held) &&
-                            _hands.CanDropHeld(target, handId, checkActionBlocker: false));
+            var freeable =
+                !_hands.TryGetHeldItem((target, hands), handId, out var held) ||
+                (!HasComp<UnremoveableComponent>(held) &&
+                    _hands.CanDropHeld(target, handId, checkActionBlocker: false));
             if (freeable)
                 freeHands++;
 
