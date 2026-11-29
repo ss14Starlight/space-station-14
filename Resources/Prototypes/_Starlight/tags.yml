@@ -244,7 +244,7 @@
 
 - type: Tag
   id: DarkWizard
-  
+
 - type: Tag
   id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
 
