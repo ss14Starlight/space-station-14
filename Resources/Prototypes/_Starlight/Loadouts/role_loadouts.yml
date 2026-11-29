@@ -363,6 +363,7 @@
 
 - type: roleLoadout
   id: AntagWizard
+  canCustomizeName: true
   groups:
   - NeocyteCybernetics
   - SurvivalExtended
@@ -371,6 +372,7 @@
 
 - type: roleLoadout
   id: AntagWizardDuelist
+  canCustomizeName: true
   groups:
   - NeocyteCybernetics
   - SurvivalExtended
@@ -380,6 +382,7 @@
 # Wizard duelist from Moff Station. Placed here instead of in Moff's files since they're not a free agent here.
 - type: roleLoadout
   id: RoleSurvivalWizardDuelist
+  canCustomizeName: true
   groups:
   - SurvivalExtended
   - GroupSpeciesBreathTool
