@@ -386,7 +386,7 @@
 
 - type: entity
   name: cold case
-  parent: [ BaseContrabandTier3, BaseWeaponSniper, BaseSecurityContraband ]
+  parent: [ BaseContrabandTier3, BaseWeaponSniper, BaseGunWieldable, BaseSecurityContraband ]
   id: WeaponPistolColdCase
   description: An antiquated design of a pistol, truly a stylish choice.
   components:
