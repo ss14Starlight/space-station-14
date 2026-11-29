@@ -243,6 +243,9 @@
   id: DamagedShadekinCore
 
 - type: Tag
+  id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
+
+- type: Tag
   id: DeificEncounterTraitBackground
 
 - type: Tag
@@ -412,6 +415,9 @@
 
 - type: Tag
   id: HandheldEngineeringMonitor #CE's handheld monitor
+
+- type: Tag
+  id: HardsuitMining
 
 - type: Tag
   id: Heart
@@ -919,6 +925,9 @@
 
 - type: Tag
   id: Xeno
+
+- type: Tag
+  id: XenoBorgCrusher
 
 - type: Tag
   id: XenoEmotes
