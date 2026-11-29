@@ -6,7 +6,7 @@ using Content.Server.NPC.HTN.Preconditions;
 using Content.Server.NPC.HTN.PrimitiveTasks;
 using Content.Server.NPC.HTN;
 
-namespace Content._Starlight.Server.NPC.HTN.Preconditions;
+namespace Content.Server._Starlight.NPC.HTN.Preconditions;
 
 /// <summary>
 /// Is any entity with the given tag within range of the owner.

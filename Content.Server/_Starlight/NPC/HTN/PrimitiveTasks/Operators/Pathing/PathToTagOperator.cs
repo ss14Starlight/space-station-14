@@ -10,7 +10,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
-namespace Content.Server._Starlight.NPC.HTN.PrimitiveTasks.Operators;
+namespace Content.Server._Starlight.NPC.HTN.PrimitiveTasks.Operators.Pathing;
 
 /// <summary>
 /// Finds the nearest reachable tag and pathfinds to it.

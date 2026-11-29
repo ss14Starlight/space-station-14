@@ -6,7 +6,7 @@ using Content.Server.NPC.HTN.PrimitiveTasks;
 using Content.Server._Starlight.XenoHive;
 using Content.Server._Starlight.XenoHive.Components;
 
-namespace Content.Server._Starlight.NPC.HTN.PrimitiveTasks.Operators;
+namespace Content.Server._Starlight.NPC.HTN.PrimitiveTasks.Operators.Pathing;
 
 /// <summary>
 /// Starts feeding on the entity in the target key and waits for it to finish.
