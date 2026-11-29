@@ -244,6 +244,9 @@
 
 - type: Tag
   id: DarkWizard
+  
+- type: Tag
+  id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
 
 - type: Tag
   id: DeificEncounterTraitBackground
@@ -415,6 +418,9 @@
 
 - type: Tag
   id: HandheldEngineeringMonitor #CE's handheld monitor
+
+- type: Tag
+  id: HardsuitMining
 
 - type: Tag
   id: Heart
@@ -652,6 +658,9 @@
   id: MimeMask #used in the security mime mask crafting graph
 
 - type: Tag
+  id: MiningTicket
+
+- type: Tag
   id: ModularBarrel
 
 - type: Tag
@@ -775,6 +784,9 @@
 
 - type: Tag
   id: SalvageTicket
+
+- type: Tag
+  id: JobIconSalvage
 
 - type: Tag
   id: Sausage # MetamorphRecipe: FoodSausageBun
@@ -916,6 +928,9 @@
 
 - type: Tag
   id: Xeno
+
+- type: Tag
+  id: XenoBorgCrusher
 
 - type: Tag
   id: XenoEmotes
