@@ -41,6 +41,7 @@ public sealed partial class CrewMonitoringConsoleSystem : EntitySystem
         return false;
     }
 
+    [SubscribeLocalEvent]
     private void OnFilterRequest(EntityUid uid, CrewMonitoringConsoleComponent component, ref CrewMonitoringUpdateFilterRequestMessage args)
     {
         if (args.Actor is not { Valid: true } actor)
