@@ -1,0 +1,76 @@
+- type: startingGear
+  id: NTNCHardsuitGearMedic
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNC
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortiumMedic
+    id: NTNCCSPDA
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasSecurity
+    belt: ClothingBeltNTNCRigFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponSubMachineGunWt550
+    pocket1: MindShieldImplanter
+    pocket2: DeathRattleImplanterCentcomm
+  inhand:
+    - RadioImplanterCentcomm
+
+- type: startingGear
+  id: NTNCHardsuitGearFTL
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNC
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    id: NTNCCSPDA
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasSecurity
+    belt: ClothingBeltNTNCRigFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponSubMachineGunWt550
+    pocket1: MindShieldImplanter
+    pocket2: DeathRattleImplanterCentcomm
+  inhand:
+    - RadioImplanterCentcomm
+
+- type: startingGear
+  id: NTNCHardsuitGearSL
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNC
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    id: NTNCCSPDA
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasSecurity
+    belt: ClothingBeltNTNCRigFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponSubMachineGunWt550
+    pocket1: MindShieldImplanter
+    pocket2: DeathRattleImplanterCentcomm
+  inhand:
+    - RadioImplanterCentcomm
+
+- type: startingGear
+  id: NTNCHardsuitGearOfficer
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNC
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    id: NTNCCSPDA
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasSecurity
+    belt: ClothingBeltNTNCRigFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponSubMachineGunWt550
+    pocket1: MindShieldImplanter
+    pocket2: DeathRattleImplanterCentcomm
+  inhand:
+    - RadioImplanterCentcomm
+

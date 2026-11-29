@@ -29,7 +29,7 @@
   roleType: CorporateAligned
   name: job-name-ntncblueshield-medic
   description: job-description-ntncblueshield-medic
-  playTimeTracker: JobConsortiumBlueShield
+  playTimeTracker: JobConsortiumBlueShieldMedic
   requirements:
     - !type:RoleTimeRequirement
       role: JobBrigmedic
@@ -38,7 +38,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGear
+  startingGear: NTNCHardsuitGearMedic
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
@@ -56,7 +56,7 @@
   roleType: CorporateAligned
   name: job-name-ntncblueshield-ftl
   description: job-description-ntncblueshield-ftl
-  playTimeTracker: JobConsortiumBlueShield
+  playTimeTracker: JobConsortiumBlueShieldFTL
   requirements:
     - !type:RoleTimeRequirement
       role: JobGunnerySergeant
@@ -65,7 +65,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGear
+  startingGear: NTNCHardsuitGearFTL
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
@@ -83,7 +83,7 @@
   roleType: CorporateAligned
   name: job-name-ntncblueshield-sl
   description: job-description-ntncblueshield-sl
-  playTimeTracker: JobConsortiumBlueShield
+  playTimeTracker: JobConsortiumBlueShieldSL
   requirements:
     - !type:RoleTimeRequirement
       role: JobGunnerySergeant
@@ -95,7 +95,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGear
+  startingGear: NTNCHardsuitGearSL
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
@@ -113,7 +113,7 @@
   roleType: CorporateAligned
   name: job-name-ntncblueshield-officer
   description: job-description-ntncblueshield-officer
-  playTimeTracker: JobConsortiumBlueShield
+  playTimeTracker: JobConsortiumBlueShieldOfficer
   requirements:
     - !type:RoleTimeRequirement
       role: JobHeadOfSecurity
@@ -130,7 +130,7 @@
     - !type:RolesRequirement
       proto: ExtRolesReq
   setPreference: false
-  startingGear: NTNCHardsuitGear
+  startingGear: NTNCHardsuitGearOfficer
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
