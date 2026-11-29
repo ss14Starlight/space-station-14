@@ -67,11 +67,7 @@ public sealed partial class GhostSystem
         args.Handled = true;
         return true;
     }
-    partial void InitializeStarlight()
-    {
-        SubscribeLocalEvent<ToggleAGhostAdminOverlayEvent>(OnToggleAGhostAdminOverlay);
-    }
-
+    [SubscribeLocalEvent]
     private void OnToggleAGhostAdminOverlay(ToggleAGhostAdminOverlayEvent args) // Toggles admin hud as a aghost action.
     {
         if (args.Handled ||
