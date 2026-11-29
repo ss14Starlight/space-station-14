@@ -1,25 +1,4 @@
 Entries:
-- author: Citrea
-  changes:
-  - message: Moths can now eat wall flags.
-    type: Tweak
-  id: 410532
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat web buildings and items.
-    type: Tweak
-  id: 410533
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can no longer eat insulated gloves and rubber boots.
-    type: Tweak
-  id: 410534
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
 - author: Swonki
   changes:
   - message: ITG no longer cuts all crew pay, only security and command.
@@ -2799,4 +2778,25 @@ Entries:
   id: 410931
   time: '2026-11-29T17:33:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: Talirson
+  changes:
+  - message: The ITG digi-board now prints bounty papers directly into the user's other hand if it is free.
+    type: Tweak
+  id: 410932
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
+- author: Talirson
+  changes:
+  - message: The job board rank-up notification now occurs over expedition channel, since salvage no longer use the supply channel.
+    type: Tweak
+  id: 410933
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
+- author: Talirson
+  changes:
+  - message: Nested containers are now checked to see if they satisfy any bounties, instead of only the outermost container; and multiple labelled bounties in separate containers that are nested within the same parent container will correctly give rewards for all bounties sold.
+    type: Tweak
+  id: 410934
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
 Order: -1
