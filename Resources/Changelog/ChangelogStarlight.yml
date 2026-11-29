@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Removed musician shades.
-    type: Remove
-  id: 410510
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
   - message: All jobs that spawned with sunglasses/cheap sunglasses before now spawn with modular ones.
     type: Tweak
   id: 410511
@@ -2799,4 +2792,11 @@ Entries:
   id: 410909
   time: '2026-11-29T00:47:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the Monument not being able to be activated if it had finished corrupting the surrounded area... this meant that if you waited too long to activate it, it would never work, and that re-arms after disarming it would most likely fail.
+    type: Fix
+  id: 410910
+  time: '2026-11-29T01:08:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7601
 Order: -1
