@@ -1,60 +1,4 @@
 Entries:
-- author: Vincolan
-  changes:
-  - message: Returns Camera to the Base Reporter Loadout so Reporter can choose between PDA app and normal camera.
-    type: Add
-  id: 410516
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
-  - message: Changed Reporter Holopin from Neck slot to misc slot.
-    type: Fix
-  id: 410517
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
-  - message: Changed Reporter SOP. Reporter now has tools guide inside his SOP and work guidelines.
-    type: Tweak
-  id: 410518
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: adroithill
-  changes:
-  - message: Added portable MedTak camera monitor
-    type: Add
-  id: 410519
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added MedTak Camera monitor
-    type: Add
-  id: 410520
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added cameras to MedTak hardsuits
-    type: Tweak
-  id: 410521
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added cameras to MedTak sillicons
-    type: Tweak
-  id: 410522
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added portable MedTak camera monitor to MedTak dispatcher's backpack
-    type: Tweak
-  id: 410523
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
 - author: efzapa
   changes:
   - message: Added recipes for empty medkits and chem bottle kits to the MedTak Lathe.
@@ -2799,4 +2743,60 @@ Entries:
   id: 410915
   time: '2026-11-29T11:36:28.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7609
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Added wheelchairs and the janicart. Coming to a station near you!
+    type: Add
+  id: 410916
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: You can now ride around in office chairs.
+    type: Add
+  id: 410917
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Wheelchairs can now be made in the Medical Techfab.
+    type: Add
+  id: 410918
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Fix not moving in the direction you were walking after slipping.
+    type: Fix
+  id: 410919
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Fixed camera rotation desyncing while movement is blocked.
+    type: Fix
+  id: 410920
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: The cardboard box no longer slides.
+    type: Fix
+  id: 410921
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Mechs can no longer be entered if they break while someone is entering them.
+    type: Fix
+  id: 410922
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Mech pilot removal alerts are no longer shown when the removal attempt fails to start.
+    type: Fix
+  id: 410923
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
 Order: -1
