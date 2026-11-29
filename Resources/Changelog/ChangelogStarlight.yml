@@ -1,13 +1,6 @@
 Entries:
 - author: Citrea
   changes:
-  - message: Carpetium now feeds and hydrates moths.
-    type: Tweak
-  id: 410528
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
   - message: Moths can now eat carpets.
     type: Tweak
   id: 410529
@@ -2799,4 +2792,11 @@ Entries:
   id: 410927
   time: '2026-11-29T17:33:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7597
+- author: Ohelig
+  changes:
+  - message: Added tools for mappers for replacing some Salvage devices with Mining (Holopad, Mailing Unit, Disposal Routers).
+    type: Add
+  id: 410928
+  time: '2026-11-29T17:33:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7614
 Order: -1
