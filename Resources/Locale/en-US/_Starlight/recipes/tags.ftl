@@ -21,3 +21,4 @@ drone-construction-guide-string = Insert a left and right cyborg arm into the dr
 
 construction-recipe-inline-heat-exchanger = inline radiator
 construction-recipe-inline-heat-exchanger-bend = inline radiator bend
+construction-graph-tag-mining-hardsuit = a mining hardsuit
