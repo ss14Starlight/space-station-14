@@ -2,3 +2,7 @@
   id: ScienceBoards
   recipes:
   - RemoteControlConsoleCircuitboard
+  - BluespaceArtilleryComputerCircuitboard
+  - BluespaceArtilleryGeneratorMachineCircuitboard
+  - BluespaceArtilleryFusorMachineCircuitboard
+  - BluespaceArtilleryBoreMachineCircuitboard

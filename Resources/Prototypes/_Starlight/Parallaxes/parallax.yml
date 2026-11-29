@@ -1,5 +1,6 @@
 - type: parallax
   id: AstroParallax
+  starlightColor: "#6e839b"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -31,6 +32,7 @@
 
 - type: parallax
   id: AxiomaParallax
+  starlightColor: "#84719e"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -59,6 +61,7 @@
 
 - type: parallax
   id: DonutsStation
+  starlightColor: "#ac4646ef"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -95,6 +98,7 @@
 
 - type: parallax
   id: EclipseParallax
+  starlightColor: "#525268"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -227,6 +231,7 @@
 
 - type: parallax
   id: DeltaStation
+  starlightColor: "#51515a"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -263,6 +268,7 @@
 
 - type: parallax
   id: Dark
+  starlightColor: "#000000"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -273,6 +279,7 @@
 
 - type: parallax
   id: LandArid
+  starlightColor: "#ffe2ab"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -287,6 +294,7 @@
 
 - type: parallax
   id: Colony
+  starlightColor: "#7c6e62"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -326,6 +334,7 @@
 
 - type: parallax
   id: CosmicParallax
+  starlightColor: "#a174ce"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -363,6 +372,7 @@
 
 - type: parallax
   id: CosmicFinaleParallax
+  starlightColor: "#6b3f8f"
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -375,3 +385,75 @@
       slowness: 0.998046875
       scale: "1.7, 1.7"
       tiled: false
+
+# Cosmic Cult End
+
+- type: parallax
+  id: RedStar
+  starlightColor: "#ffcc89"
+  layers:
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Starlight/Parallaxes/AxiomaBackground_space.png"
+      scale: "1, 1"
+      slowness: 0.9929
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: "hq_wizard_stars"
+        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
+      slowness: 0.9929
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: "hq_wizard_stars_dim"
+        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
+      slowness: 0.9929
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: "hq_wizard_stars_faster"
+        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
+      slowness: 0.9929
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: "hq_wizard_stars_dim_faster"
+        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
+      slowness: 0.9929
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Starlight/Parallaxes/DeltaParallaxNeb.png"
+      scale: "1, 1"
+      tiled: false
+      slowness: 0.9929
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Starlight/Parallaxes/star01.png"
+      slowness: 0.9929
+      scale: "0.8, 0.8"
+      worldHomePosition: "200, -300"
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/Parallaxes/Asteroids.png"
+      slowness: 0.95046875
+      scale: "0.8, 0.8"
+      scrolling: "0.05, 0.02"
+  layersLQ:
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Starlight/Parallaxes/DeltaParallaxNeb.png"
+      scale: "1, 1"
+      tiled: false
+      slowness: 0.9929
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Starlight/Parallaxes/star01.png"
+      slowness: 0.9929
+      scale: "0.8, 0.8"
+      worldHomePosition: "200, -300"
+      tiled: false
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/Parallaxes/Asteroids.png"
+      slowness: 0.95046875
+      scale: "0.8, 0.8"
+      scrolling: "0.05, 0.02"
+  layersLQUseHQ: false
