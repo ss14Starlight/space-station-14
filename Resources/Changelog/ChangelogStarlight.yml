@@ -1,53 +1,4 @@
 Entries:
-- author: Reestock
-  changes:
-  - message: Syndicate visors now use the modular HUDs system.
-    type: Tweak
-  id: 410525
-  time: '2026-11-16T15:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7271
-- author: Reestock
-  changes:
-  - message: Blank syndicate visors can now be purchased from uplinks and printed at most fabricators when emagged.
-    type: Add
-  id: 410526
-  time: '2026-11-16T15:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7271
-- author: WNP78
-  changes:
-  - message: Fix client hang with plumbing smart dispensers.
-    type: Fix
-  id: 410527
-  time: '2026-11-16T19:20:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7284
-- author: Citrea
-  changes:
-  - message: Carpetium now feeds and hydrates moths.
-    type: Tweak
-  id: 410528
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat carpets.
-    type: Tweak
-  id: 410529
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat curtains.
-    type: Tweak
-  id: 410530
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat posters.
-    type: Tweak
-  id: 410531
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
 - author: Citrea
   changes:
   - message: Moths can now eat wall flags.
@@ -2799,4 +2750,53 @@ Entries:
   id: 410924
   time: '2026-11-29T13:41:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7531
+- author: Romero/Littlemen
+  changes:
+  - message: Cold case can now be wielded.
+    type: Tweak
+  id: 410925
+  time: '2026-11-29T17:04:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7611
+- author: Infiniteb1u3
+  changes:
+  - message: AGhost Action to toggle admin overlay.
+    type: Add
+  id: 410926
+  time: '2026-11-29T17:33:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7597
+- author: Infiniteb1u3
+  changes:
+  - message: Changed Observer TogglePlayerInfo icon.
+    type: Tweak
+  id: 410927
+  time: '2026-11-29T17:33:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7597
+- author: Ohelig
+  changes:
+  - message: Added tools for mappers for replacing some Salvage devices with Mining (Holopad, Mailing Unit, Disposal Routers).
+    type: Add
+  id: 410928
+  time: '2026-11-29T17:33:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7614
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: new sprites for the ballistic shield.
+    type: Tweak
+  id: 410929
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: slightly touched the sprite for the plate helmet.
+    type: Tweak
+  id: 410930
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: Fixed sprites issue with the Verdict.
+    type: Tweak
+  id: 410931
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
 Order: -1
