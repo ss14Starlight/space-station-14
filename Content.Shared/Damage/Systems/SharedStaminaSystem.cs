@@ -199,9 +199,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     }
 
     private void OnProjectileHit(EntityUid uid, StaminaDamageOnCollideComponent component, ref ProjectileHitEvent args)
-    {
-        OnCollide(uid, component, _rideVehicles.GetExposedOperatorOrSelf(args.Target)); // Starlight
-    }
+        => OnCollide(uid, component, _rideVehicles.GetExposedOperatorOrSelf(args.Target)); // Starlight
 
     private void OnProjectileEmbed(EntityUid uid, StaminaDamageOnEmbedComponent component, ref EmbedEvent args)
     {

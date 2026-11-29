@@ -75,7 +75,7 @@ public sealed partial class VehicleCollisionSystem : EntitySystem
             return;
 
         _audio.PlayPvs(impact, ent);
-        var damage = new DamageSpecifier(_prototypes.Index(Blunt), Math.Clamp(10 + 5 * speed / crashSpeed, 10, 20));
+        var damage = new DamageSpecifier(_prototypes.Index(Blunt), Math.Clamp(10 + (5 * speed / crashSpeed), 10, 20));
         _damageable.TryChangeDamage(args.OtherEntity, damage, origin: driver);
         _movement.TryAddMovementSpeedModDuration(ent.Owner, CollisionSlowdown, TimeSpan.FromSeconds(2), 0.25f);
         _logs.Add(LogType.Damaged, LogImpact.High,

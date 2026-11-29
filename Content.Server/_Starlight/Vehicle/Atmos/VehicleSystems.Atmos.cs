@@ -15,7 +15,7 @@ namespace Content.Server._Starlight.Vehicle.Atmos;
 /// <summary>
 /// Handles atmospheric systems for mechs including air circulation, fans, and life support.
 /// </summary>
-public sealed class VehicleAtmosphereSystem : EntitySystem
+public sealed partial class VehicleAtmosphereSystem : EntitySystem
 {
     [Dependency] private VehicleSystem _vehicles = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
@@ -96,11 +96,9 @@ public sealed class VehicleAtmosphereSystem : EntitySystem
         args.Handled = true;
     }
 
-    private EntityUid? GetCabinVehicle(EntityUid occupant)
-    {
-        return _vehicles.GetOccupiedVehicle(occupant) is { } vehicle &&
-            HasComp<VehiclePassengerSeatsComponent>(vehicle) ? vehicle : null;
-    }
+    private EntityUid? GetCabinVehicle(EntityUid occupant) =>
+        _vehicles.GetOccupiedVehicle(occupant) is { } vehicle &&
+        HasComp<VehiclePassengerSeatsComponent>(vehicle) ? vehicle : null;
 
     private GasMixture? GetBreathMixture(EntityUid vehicle, bool excite = true)
         => CompOrNull<VehicleCabinAirComponent>(vehicle)?.Air ?? _atmosphere.GetContainingMixture(vehicle, excite: excite);
@@ -205,7 +203,6 @@ public sealed class VehicleAtmosphereSystem : EntitySystem
             // Return filtered gases to external environment.
             _atmosphere.Merge(external, filtered);
         }
-
 
         // Add remaining gas to internal tank (either unfiltered, or post-scrub remainder).
         _atmosphere.Merge(tankAir, removed);

@@ -61,7 +61,7 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
 
         foreach (var proto in ent.Comp.StartingEquipment)
         {
-            var item = Spawn(proto, Transform(ent).Coordinates);
+            var item = SpawnAttachedTo(proto, Transform(ent).Coordinates);
             if (!TryComp<VehicleEquipmentComponent>(item, out var part) || !TryInstall(ent, (item, part)))
                 QueueDel(item);
         }
@@ -106,11 +106,10 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
         args.Handled = TryInstall(ent, (uid, part));
     }
 
-    private static bool CanInstall(Entity<VehicleModsComponent> vehicle, VehicleEquipmentComponent part)
-    {
-        return (vehicle.Comp.VehicleType & part.AllowedVehicles) != 0 &&
-            vehicle.Comp.Equipment.TryGetValue(part.Slot, out var existing) && existing == null;
-    }
+    private static bool CanInstall(Entity<VehicleModsComponent> vehicle, VehicleEquipmentComponent part) =>
+        (vehicle.Comp.VehicleType & part.AllowedVehicles) != 0 &&
+        vehicle.Comp.Equipment.TryGetValue(part.Slot, out var existing) &&
+        existing == null;
 
     private bool TryInstall(Entity<VehicleModsComponent> ent, Entity<VehicleEquipmentComponent> part)
     {
@@ -264,11 +263,10 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
         _movement.RefreshWeightlessModifiers(ent);
     }
 
-    private EntityUid? WorkingPart(Entity<VehicleModsComponent> vehicle, EquipmentType slot)
-    {
-        return vehicle.Comp.Equipment.TryGetValue(slot, out var part) &&
-            TryComp<VehicleEquipmentComponent>(part, out var component) && !component.Broken ? part : null;
-    }
+    private EntityUid? WorkingPart(Entity<VehicleModsComponent> vehicle, EquipmentType slot) =>
+        vehicle.Comp.Equipment.TryGetValue(slot, out var part) &&
+        TryComp<VehicleEquipmentComponent>(part, out var component) &&
+        !component.Broken ? part : null;
 
     [SubscribeLocalEvent]
     private void OnWeightless(Entity<VehicleModsComponent> ent, ref RefreshWeightlessModifiersEvent args)
