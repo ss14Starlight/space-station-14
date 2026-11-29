@@ -295,6 +295,14 @@
     tag: Salvage
 
 - type: entity
+  id: MailingUnitMining
+  parent: MailingUnit
+  suffix: Mining
+  components:
+  - type: MailingUnit
+    tag: Mining
+
+- type: entity
   id: MailingUnitEngineering
   parent: MailingUnit
   suffix: Engineering
