@@ -1,13 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Hotel) Fixed the tinting windows in Radio Host's break room.
-    type: Fix
-  id: 410559
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
   - message: (Hotel) Ian has been found and returned to HOP after having a very long vacation away from Hotel.
     type: Fix
   id: 410560
@@ -2799,4 +2792,11 @@ Entries:
   id: 410958
   time: '2026-11-29T19:46:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: Rinary
+  changes:
+  - message: Added Heat and Cold sensitive traits. Heat sensitive makes it so you get 15% more heat damage, cold one same but with cold.
+    type: Add
+  id: 410959
+  time: '2026-11-29T21:38:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7507
 Order: -1
