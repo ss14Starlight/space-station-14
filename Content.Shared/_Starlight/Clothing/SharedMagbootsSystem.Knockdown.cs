@@ -1,6 +1,7 @@
 using Content.Shared.Inventory;
 using Content.Shared.Stunnable;
 
+// ReSharper disable CheckNamespace
 namespace Content.Shared.Clothing;
 
 public sealed partial class SharedMagbootsSystem

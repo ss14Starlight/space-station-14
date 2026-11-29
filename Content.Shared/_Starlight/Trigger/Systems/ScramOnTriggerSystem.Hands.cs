@@ -2,6 +2,7 @@ using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Shared.Containers;
 
+// ReSharper disable CheckNamespace
 namespace Content.Shared.Trigger.Systems;
 
 public sealed partial class ScramOnTriggerSystem
