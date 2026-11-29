@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 11/29/2026 21:28:19
-  entityCount: 10260
+  time: 11/29/2026 22:21:14
+  entityCount: 10263
 maps:
 - 1
 grids:
@@ -3903,6 +3903,7 @@ entities:
       - 2
     - type: ZoneGrid
       shapes: []
+    - type: GridSplitNode
   - uid: 8521
     components:
     - type: MetaData
@@ -6316,6 +6317,7 @@ entities:
     - type: GridAccess
       accessibleGrids:
       - 8521
+    - type: GridSplitNode
   - uid: 9924
     components:
     - type: MetaData
@@ -6437,6 +6439,7 @@ entities:
     - type: GridAccess
       accessibleGrids:
       - 9924
+    - type: GridSplitNode
   - uid: 10252
     components:
     - type: MetaData
@@ -6490,6 +6493,7 @@ entities:
     - type: GridAccess
       accessibleGrids:
       - 10252
+    - type: GridSplitNode
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 3
@@ -10210,11 +10214,11 @@ entities:
       pos: -12.5,0.5
 - proto: BarrelChemFilledLube
   entities:
-  - uid: 330
+  - uid: 10262
     components:
     - type: Transform
       parent: 2
-      pos: -22.5,1.5
+      pos: -22.5,0.5
 - proto: Barricade
   entities:
   - uid: 331
@@ -11427,6 +11431,11 @@ entities:
       pos: 26.5,-10.5
 - proto: CableApcExtension
   entities:
+  - uid: 330
+    components:
+    - type: Transform
+      parent: 2
+      pos: 40.5,-13.5
   - uid: 490
     components:
     - type: Transform
@@ -16217,6 +16226,11 @@ entities:
     - type: Transform
       parent: 9924
       pos: -0.5,-1.5
+  - uid: 10263
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,-13.5
 - proto: CableApcStack10
   entities:
   - uid: 8733
@@ -21305,11 +21319,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -23.5,-1.5
-  - uid: 2077
+  - uid: 10261
     components:
     - type: Transform
       parent: 2
-      pos: -22.5,1.5
+      pos: -22.5,0.5
 - proto: CarpetChapel
   entities:
   - uid: 2078
@@ -49697,7 +49711,7 @@ entities:
       pos: 6.5,21.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -40847.676
+      secondsUntilStateChange: -41284.516
   - uid: 5712
     components:
     - type: Transform
@@ -60769,6 +60783,14 @@ entities:
     - type: Transform
       parent: 2
       pos: -7.5,19.5
+- proto: SpawnVehicleJanicart
+  entities:
+  - uid: 2077
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -22.5,1.5
 - proto: SpoonPlastic
   entities:
   - uid: 7133
