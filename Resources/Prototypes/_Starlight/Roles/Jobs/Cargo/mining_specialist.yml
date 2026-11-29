@@ -27,9 +27,6 @@
   equipment:
     ears: ClothingHeadsetCargo
     belt: OreBag
-  storage:
-    back:
-    - SalvageTicketStarting
 
 - type: chameleonOutfit
   id: MiningSpecialistChameleonOutfit
