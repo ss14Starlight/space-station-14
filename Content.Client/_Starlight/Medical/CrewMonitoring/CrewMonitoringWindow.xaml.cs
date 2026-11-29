@@ -54,11 +54,9 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow
         }
     }
 
-    private void OnNavMapClicked(EntityCoordinates coordinates)
-    {
-        MapClicked?.Invoke(coordinates);
-    }
+    private void OnNavMapClicked(EntityCoordinates coordinates) => MapClicked?.Invoke(coordinates);
 
+    [Obsolete]
     protected override void Dispose(bool disposing)
     {
         if (disposing)

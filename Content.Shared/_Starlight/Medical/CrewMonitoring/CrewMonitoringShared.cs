@@ -17,10 +17,7 @@ public sealed partial class CrewMonitoringWarpRequestMessage : BoundUserInterfac
 {
     public NetCoordinates Coordinates;
 
-    public CrewMonitoringWarpRequestMessage(NetCoordinates coordinates)
-    {
-        Coordinates = coordinates;
-    }
+    public CrewMonitoringWarpRequestMessage(NetCoordinates coordinates) => Coordinates = coordinates;
 }
 
 [Serializable, NetSerializable]
