@@ -29,9 +29,9 @@ public sealed partial class CrewMonitoringConsoleSystem : EntitySystem
         }
         else if (filter.ShownTrackingImplant == "AllTrackers")
         {
-            foreach (string[] TrackerType in filter.AllowedTrackingImplants)
+            foreach (AllowedTrackingImplant TrackerType in filter.AllowedTrackingImplants)
             {
-                if (TrackerType[0] != TrackerPrototypeID)
+                if (TrackerType.Id != TrackerPrototypeID)
                     continue;
 
                 return true;
@@ -59,9 +59,9 @@ public sealed partial class CrewMonitoringConsoleSystem : EntitySystem
         {
             bool ValidRequest = false;
 
-            foreach (string[] TrackerType in filter.AllowedTrackingImplants)
+            foreach (AllowedTrackingImplant TrackerType in filter.AllowedTrackingImplants)
             {
-                if (args.TrackingImplant == TrackerType[0])
+                if (args.TrackingImplant == TrackerType.Id)
                 {
                     ValidRequest = true;
                     break;

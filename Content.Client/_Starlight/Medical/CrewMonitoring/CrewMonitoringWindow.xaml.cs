@@ -4,6 +4,8 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Content.Client._Starlight.UserInterface;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring;
+using Robust.Shared.Map;
 
 namespace Content.Client.Medical.CrewMonitoring;
 
@@ -16,7 +18,7 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow
     /// <summary>
     /// <param name="allowedTrackers"> The given list of trackers allowed in the monitor, organised into lists, where [0] is the prototype ID, and where [1] is the localisation label.</param>
     /// /// <param name="initialTracker"> The tracker filter to be selected by default, should be taken from ShownTrackingImplant in CrewMonitoringFilterComponent.</param>
-    public void PopulateTrackingFilters(List<string[]> allowedTrackers, string? initialTracker)
+    public void PopulateTrackingFilters(List<AllowedTrackingImplant> allowedTrackers, string? initialTracker)
     {
         if (allowedTrackers.Count == 0)
             return;
@@ -24,12 +26,12 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow
         int InitialIndex = 0;
 
         AddTrackerFilter("AllTrackers", "tracking-implant-filter-label-all");
-        foreach (string[] TrackerType in allowedTrackers)
+        foreach (AllowedTrackingImplant TrackerType in allowedTrackers)
         {
-            if (TrackerType[0] == initialTracker)
+            if (TrackerType.Id == initialTracker)
                 InitialIndex = TrackingFilter.ItemCount;
 
-            AddTrackerFilter(TrackerType[0], TrackerType[1]);
+            AddTrackerFilter(TrackerType.Id, TrackerType.Loc);
         }
 
         TrackingFilter.Visible = true;
@@ -50,5 +52,21 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow
         {
             FilterSelected?.Invoke(TrackingImplant);
         }
+    }
+
+    private void OnNavMapClicked(EntityCoordinates coordinates)
+    {
+        MapClicked?.Invoke(coordinates);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            NavMap.TrackedEntitySelectedAction -= SetTrackedEntityFromNavMap;
+            NavMap.MapClicked -= OnNavMapClicked;
+        }
+
+        base.Dispose(disposing);
     }
 }

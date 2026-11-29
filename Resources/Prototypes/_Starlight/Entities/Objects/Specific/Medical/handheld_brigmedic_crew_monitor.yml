@@ -49,10 +49,10 @@
     shownTrackingImplant: TrackingImplant
     alwaysShowTrackingImplants: true
     allowedTrackingImplants:
-      - - CommandTrackingImplant
-        - tracking-implant-filter-label-command
-      - - TrackingImplant
-        - tracking-implant-filter-label-security
+      - id: CommandTrackingImplant
+        loc: tracking-implant-filter-label-command
+      - id: TrackingImplant
+        loc: tracking-implant-filter-label-security
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: CrewMonitor

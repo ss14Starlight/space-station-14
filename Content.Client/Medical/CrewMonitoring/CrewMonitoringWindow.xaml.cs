@@ -398,24 +398,6 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow // Starligh
         UpdateSensorsTable(_trackedEntity, prevTrackedEntity);
     }
 
-    //Starlight Start
-    private void OnNavMapClicked(EntityCoordinates coordinates)
-    {
-        MapClicked?.Invoke(coordinates);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            NavMap.TrackedEntitySelectedAction -= SetTrackedEntityFromNavMap;
-            NavMap.MapClicked -= OnNavMapClicked;
-        }
-
-        base.Dispose(disposing);
-    }
-    //Starlight End
-
     private void UpdateSensorsTable(NetEntity? currTrackedEntity, NetEntity? prevTrackedEntity)
     {
         foreach (var sensor in SensorsTable.Children)

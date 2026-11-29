@@ -2,6 +2,8 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Starlight.Medical.CrewMonitoring;
 
+public sealed record AllowedTrackingImplant(string Id, string Loc);
+
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState]
 public sealed partial class CrewMonitoringFilterComponent : Component
@@ -30,7 +32,7 @@ public sealed partial class CrewMonitoringFilterComponent : Component
     ///  </summary>
     [DataField("allowedTrackingImplants"), ViewVariables(VVAccess.ReadWrite)]
     [AutoNetworkedField]
-    public List<string[]> AllowedTrackingImplants = new() {};
+    public List<AllowedTrackingImplant> AllowedTrackingImplants = new() {};
 
     /// <summary>
     ///     Only show crew who are wounded or dead.

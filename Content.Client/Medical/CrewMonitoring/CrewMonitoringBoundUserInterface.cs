@@ -1,7 +1,6 @@
 using Content.Shared.Medical.CrewMonitoring;
 
 #region Starlight
-
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -67,33 +66,4 @@ public sealed partial class CrewMonitoringBoundUserInterface : BoundUserInterfac
                 break;
         }
     }
-
-    #region "Starlight"
-    private void OnMapClicked(EntityCoordinates coordinates)
-    {
-        var local = _playerManager.LocalEntity;
-
-        if (local is null || !EntMan.HasComponent<StationAiHeldComponent>(local.Value))
-            return;
-
-        var netCoordinates = EntMan.GetNetCoordinates(coordinates);
-        SendMessage(new CrewMonitoringWarpRequestMessage(netCoordinates));
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            if (_menu != null)
-            {
-                _menu.MapClicked -= OnMapClicked;
-                _menu.FilterSelected -= OnFilterSelected;
-                _menu.DisposePopOut(); // Starlight: close the popout
-                _menu = null;
-            }
-        }
-
-        base.Dispose(disposing);
-    }
-    #endregion
 }
