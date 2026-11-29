@@ -140,15 +140,15 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.70
-        Slash: 0.90
+        Blunt: 0.80
+        Slash: 0.80
         Piercing: 0.65
-        Heat: 0.95
-        Cold: 0.75
+        Heat: 0.90
+        Cold: 0.70
   - type: ExplosionResistance
     damageCoefficient: 1
   - type: ZombificationResistance
-    zombificationResistanceCoefficient: 0.85
+    zombificationResistanceCoefficient: 0.80
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot { }
