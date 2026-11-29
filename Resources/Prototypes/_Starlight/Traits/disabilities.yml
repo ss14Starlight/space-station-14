@@ -253,6 +253,7 @@
             coefficients:
               Heat: 1.15
           heatTemperatureMultiplier: 1.15
+          heatThresholdShift: 10
   whitelist:
     components:
       - Damageable
@@ -273,6 +274,7 @@
             coefficients:
               Cold: 1.15
           coldTemperatureMultiplier: 1.15
+          coldThresholdShift: 20
   whitelist:
     components:
       - Damageable

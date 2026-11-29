@@ -29,6 +29,18 @@ public sealed partial class TemperatureSensitiveComponent : Component
     public float ColdTemperatureMultiplier = 1f;
 
     /// <summary>
+    /// How far the heat damage threshold is lowered, in kelvin.
+    /// </summary>
+    [DataField]
+    public float HeatThresholdShift;
+
+    /// <summary>
+    /// How far the cold damage threshold is raised, in kelvin.
+    /// </summary>
+    [DataField]
+    public float ColdThresholdShift;
+
+    /// <summary>
     /// The temperature damage the entity had before the multipliers were applied, restored when this component is removed.
     /// </summary>
     [ViewVariables]
@@ -36,4 +48,13 @@ public sealed partial class TemperatureSensitiveComponent : Component
 
     [ViewVariables]
     public DamageSpecifier? OriginalColdDamage;
+
+    /// <summary>
+    /// The damage thresholds the entity had before the shift, restored when this component is removed.
+    /// </summary>
+    [ViewVariables]
+    public float? OriginalHeatThreshold;
+
+    [ViewVariables]
+    public float? OriginalColdThreshold;
 }

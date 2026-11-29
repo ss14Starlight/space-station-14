@@ -16,6 +16,22 @@ public sealed partial class TemperatureSensitiveSystem : EntitySystem
         ent.Comp.OriginalColdDamage = new DamageSpecifier(temp.ColdDamage);
         temp.HeatDamage *= ent.Comp.HeatTemperatureMultiplier;
         temp.ColdDamage *= ent.Comp.ColdTemperatureMultiplier;
+
+        ent.Comp.OriginalHeatThreshold = temp.HeatDamageThreshold;
+        ent.Comp.OriginalColdThreshold = temp.ColdDamageThreshold;
+
+        // Keeps a small gap so the shifted thresholds never cross each other.
+        var heat = temp.HeatDamageThreshold - ent.Comp.HeatThresholdShift;
+        var cold = temp.ColdDamageThreshold + ent.Comp.ColdThresholdShift;
+        if (cold >= heat - 1f)
+        {
+            var middle = (temp.HeatDamageThreshold + temp.ColdDamageThreshold) / 2f;
+            heat = MathF.Max(heat, middle + 0.5f);
+            cold = MathF.Min(cold, middle - 0.5f);
+        }
+
+        temp.HeatDamageThreshold = heat;
+        temp.ColdDamageThreshold = cold;
     }
 
     [SubscribeLocalEvent]
@@ -29,6 +45,12 @@ public sealed partial class TemperatureSensitiveSystem : EntitySystem
 
         if (ent.Comp.OriginalColdDamage != null)
             temp.ColdDamage = ent.Comp.OriginalColdDamage;
+
+        if (ent.Comp.OriginalHeatThreshold != null)
+            temp.HeatDamageThreshold = ent.Comp.OriginalHeatThreshold.Value;
+
+        if (ent.Comp.OriginalColdThreshold != null)
+            temp.ColdDamageThreshold = ent.Comp.OriginalColdThreshold.Value;
     }
 
     [SubscribeLocalEvent]
