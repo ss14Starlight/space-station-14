@@ -322,6 +322,7 @@
 
 - type: roleLoadout
   id: AntagBrighteye
+  canCustomizeName: true
   groups:
   - BrighteyeJumpsuit
   - BrighteyeNeck
