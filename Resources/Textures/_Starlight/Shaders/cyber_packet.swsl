@@ -1,0 +1,43 @@
+// Starlight - cyberspace projectile: a bright packet head with a tail that breaks up into data blocks.
+// Local space: x across, y along the flight direction (+y is forward).
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float aspect;
+uniform highp float mode;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 p = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y * 2.0);
+
+    // Head: a stretched hot core near the front.
+    highp float hx = p.x * 3.0;
+    highp float hy = (p.y - 0.62) * 4.0;
+    highp float head = exp(-(hx * hx + hy * hy) * 2.0);
+
+    // Tail: narrows and fades backwards, chopped into flickering blocks.
+    highp float back = clamp((0.62 - p.y) / 1.62, 0.0, 1.0);
+    highp float width = mix(0.55, 0.05, back);
+    highp float tail = (1.0 - smoothstep(width * 0.4, width, abs(p.x))) * (1.0 - back) * step(p.y, 0.62);
+    highp float block = floor(p.y * 10.0 + TIME * 30.0);
+    highp float keep = step(back * 0.85, hash(vec2(block, seed)));
+    tail *= mix(1.0, keep, 0.75);
+
+    // Thin scanline through the whole packet.
+    highp float spine = (1.0 - smoothstep(0.0, 0.08, abs(p.x))) * (1.0 - back * 0.7) * step(p.y, 0.8);
+
+    highp float glow = head * 1.8 + tail * 0.7 + spine * 0.5;
+    highp vec3 col = mix(color.rgb, vec3(1.0), clamp(head * 1.4 - 0.4, 0.0, 1.0));
+    highp float a = clamp(glow, 0.0, 1.0) * color.a;
+    if (a < 0.01)
+        discard;
+
+    COLOR = vec4(col, a);
+}

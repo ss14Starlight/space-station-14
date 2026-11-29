@@ -1,0 +1,221 @@
+# Cyberspace combat actions. Numbers are starting values for balancing.
+
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseCyberAction
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    checkConsciousness: false
+    checkCanInteract: false
+
+- type: entity
+  abstract: true
+  parent: BaseCyberAction
+  id: BaseCyberTargetAction
+  components:
+  - type: TargetAction
+    # The performer sits far away from its eye, so range and map checks are done against the eye in code.
+    range: 0
+    checkCanAccess: false
+    checkMap: false
+    repeat: true
+
+# Syndicate hacker
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerShoot
+  name: Packet burst
+  description: Fire a packet of malicious code at a hostile eye.
+  components:
+  - type: CyberActionCost
+    heat: 6
+  - type: Action
+    priority: -30
+    useDelay: 0.8
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: magicmissile
+  - type: WorldTargetAction
+    event: !type:CyberShootActionEvent
+      projectile: CyberProjectileHacker
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerOverload
+  name: DDoS
+  description: Flood a hostile eye with requests. It slows down and loses integrity for a while.
+  components:
+  - type: CyberActionCost
+    heat: 20
+  - type: Action
+    priority: -29
+    useDelay: 20
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: fireball
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberOverloadActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerHoneypot
+  name: Honeypot
+  description: Deploy a trap zone. Hostile eyes inside are slowed and exposed, hostile packets are absorbed.
+  components:
+  - type: CyberActionCost
+    heat: 25
+  - type: Action
+    priority: -28
+    useDelay: 25
+    icon:
+      sprite: Effects/electricity.rsi
+      state: electrified
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberHoneypotActionEvent
+
+# Station AI
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAiShoot
+  name: Antivirus bolt
+  description: Fire a signature-matching bolt at an intruder's eye.
+  components:
+  - type: CyberActionCost
+    compute: 8
+  - type: Action
+    priority: -8
+    useDelay: 1
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: magicmissile
+  - type: WorldTargetAction
+    event: !type:CyberShootActionEvent
+      projectile: CyberProjectileAi
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberAiPulse
+  name: Network scan
+  description: Sweep the network around your eye. Damages intruders and reveals hidden ones.
+  components:
+  - type: CyberActionCost
+    compute: 35
+  - type: Action
+    priority: -7
+    useDelay: 15
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: repulse
+  - type: InstantAction
+    event: !type:CyberPulseActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAiQuarantine
+  name: Quarantine
+  description: Lock an intruder's eye in place for a few seconds.
+  components:
+  - type: CyberActionCost
+    compute: 30
+  - type: Action
+    priority: -6
+    useDelay: 20
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: bolt_door
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberQuarantineActionEvent
+
+# Abductors
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberAbductorCloak
+  name: Mask signal
+  description: Hide your eye from everyone in the network except other abductors. Any other ability breaks the mask.
+  components:
+  - type: Action
+    priority: -19
+    useDelay: 30
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_shadekin.rsi
+      state: phase
+  - type: InstantAction
+    event: !type:CyberCloakActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberAbductorDisconnect
+  name: Sever link
+  description: Cut the station AI's eye off the network for a few seconds. Deals no damage.
+  components:
+  - type: Action
+    priority: -18
+    useDelay: 60
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_shunt.rsi
+      state: icon-unshunt
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberDisconnectActionEvent
+      targetFactions:
+      - Station
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberAbductorShield
+  name: Reflective barrier
+  description: Bounce incoming packets back at whoever fired them.
+  components:
+  - type: Action
+    priority: -17
+    useDelay: 15
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: shield
+  - type: InstantAction
+    event: !type:CyberShieldActionEvent
+
+- type: entity
+  parent: BaseCyberTargetAction
+  id: ActionCyberHackerHack
+  name: Hack
+  description: Break into a device or a crew record near your eye. Taking damage or moving too far breaks the hack.
+  components:
+  - type: CyberActionCost
+    heat: 10
+  - type: Action
+    priority: -31
+    useDelay: 1
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: door_overcharge_on
+  - type: TargetAction
+    repeat: false
+  - type: WorldTargetAction
+    event: !type:CyberHackActionEvent
+
+- type: entity
+  parent: BaseCyberAction
+  id: ActionCyberHackerShop
+  name: Rig market
+  description: Spend stolen data on new tools and rig upgrades.
+  components:
+  - type: Action
+    priority: -21
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: station_records
+  - type: InstantAction
+    event: !type:CyberOpenRigStoreActionEvent

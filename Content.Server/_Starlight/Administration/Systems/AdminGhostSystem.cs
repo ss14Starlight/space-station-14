@@ -69,7 +69,7 @@ public sealed partial class AdminGhostSystem : EntitySystem
     private void OnGhostVis(Entity<AdminGhostComponent> entity, ref GetVisMaskEvent args)
     {
         if (entity.Comp.LifeStage <= ComponentLifeStage.Running)
-            args.VisibilityMask |= (int)VisibilityFlags.Ghost | (int)VisibilityFlags.Net |
+            args.VisibilityMask |= (int)VisibilityFlags.Ghost | (int)VisibilityFlags.Net | (int)VisibilityFlags.NetCloak |
                                    (int)VisibilityFlags.NullSpace | (int)VisibilityFlags.Admin;
     }
 }

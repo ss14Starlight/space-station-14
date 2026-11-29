@@ -1,0 +1,242 @@
+# Everything here lives only in cyberspace: it is on the Net visibility layer and collides only with cyber layers.
+# Visuals are drawn procedurally by shaders through CyberVisual, no sprites needed.
+
+- type: entity
+  abstract: true
+  id: BaseCyberspaceEntity
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Visibility
+    layer: 32768
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# Projectiles
+
+- type: entity
+  abstract: true
+  parent: BaseCyberspaceEntity
+  id: CyberProjectileBase
+  components:
+  - type: CyberVisual
+    shader: CyberPacket
+    size: 0.35, 1.0
+    rotate: true
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0
+    angularDamping: 0
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.3"
+        hard: false
+        mask:
+        - CyberEye
+        - CyberBarrier
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: CyberProjectile
+
+- type: entity
+  parent: CyberProjectileBase
+  id: CyberProjectileHacker
+  components:
+  - type: CyberVisual
+    shader: CyberPacket
+    size: 0.35, 1.0
+    rotate: true
+    color: "#ff2a4a"
+  - type: CyberTrail
+    color: "#ff2a4a"
+  - type: CyberProjectile
+    damage: 12
+    impactEffect: CyberEffectImpactHacker
+
+- type: entity
+  parent: CyberProjectileBase
+  id: CyberProjectileAi
+  components:
+  - type: CyberVisual
+    shader: CyberPacket
+    size: 0.35, 1.0
+    rotate: true
+    color: "#3ad0ff"
+  - type: CyberTrail
+    color: "#3ad0ff"
+  - type: CyberProjectile
+    damage: 10
+    impactEffect: CyberEffectImpactAi
+
+# Honeypot: a 5x5 trap zone. The non-hard fixture only exists to catch hostile packets.
+
+- type: entity
+  parent: BaseCyberspaceEntity
+  id: CyberHoneypotZone
+  components:
+  - type: CyberVisual
+    shader: CyberHoneypot
+    size: 5, 5
+    color: "#ff2a4a"
+    lifetime: 8
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      zone:
+        shape:
+          !type:PhysShapeCircle
+          radius: 2.5
+        hard: false
+        layer:
+        - CyberBarrier
+  - type: TimedDespawn
+    lifetime: 8
+  - type: CyberBarrier
+  - type: CyberHoneypot
+    radius: 2.5
+    speedMultiplier: 0.2
+
+# Effects
+
+- type: entity
+  abstract: true
+  parent: BaseCyberspaceEntity
+  id: CyberEffectBase
+  components:
+  - type: TimedDespawn
+    lifetime: 0.4
+
+# Burst on an eye that took damage. Mode 2 = rays with a small ring.
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectHit
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 1.4, 1.4
+    color: "#e0f8ff"
+    lifetime: 0.4
+    mode: 2
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectImpactHacker
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 0.9, 0.9
+    color: "#ff2a4a"
+    lifetime: 0.3
+  - type: TimedDespawn
+    lifetime: 0.3
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectImpactAi
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 0.9, 0.9
+    color: "#3ad0ff"
+    lifetime: 0.3
+  - type: TimedDespawn
+    lifetime: 0.3
+
+# The eye collapses into a point. Mode 1 = collapsing ring with a flash.
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectDisconnect
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 2.5, 2.5
+    color: "#ffffff"
+    lifetime: 0.8
+    mode: 1
+  - type: TimedDespawn
+    lifetime: 0.8
+
+# Network scan, sized to the default 4 tile radius.
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectPulse
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 8, 8
+    color: "#3ad0ff"
+    lifetime: 0.6
+  - type: TimedDespawn
+    lifetime: 0.6
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectQuarantine
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 1.6, 1.6
+    color: "#3ad0ff"
+    lifetime: 3
+  - type: TimedDespawn
+    lifetime: 3
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectOverload
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 1.6, 1.6
+    color: "#ff2a4a"
+    lifetime: 5
+    mode: 1
+  - type: TimedDespawn
+    lifetime: 5
+
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectShield
+  components:
+  - type: CyberVisual
+    shader: CyberAura
+    size: 1.5, 1.5
+    color: "#d060ff"
+    lifetime: 3
+    mode: 2
+  - type: TimedDespawn
+    lifetime: 3
+
+# Left behind where an abductor eye vanished into its mask.
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectCloak
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 1.6, 1.6
+    color: "#d060ff"
+    lifetime: 0.6
+    mode: 1
+  - type: TimedDespawn
+    lifetime: 0.6
+
+# Shown on a device the moment a hack lands, visible to everyone in cyberspace.
+- type: entity
+  parent: CyberEffectBase
+  id: CyberEffectHackComplete
+  components:
+  - type: CyberVisual
+    shader: CyberRing
+    size: 2, 2
+    color: "#ff2a4a"
+    lifetime: 0.6
+  - type: TimedDespawn
+    lifetime: 0.6

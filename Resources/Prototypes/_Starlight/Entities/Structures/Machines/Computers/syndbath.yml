@@ -56,14 +56,30 @@
   - type: RemoteEyeConsole
     remoteEntityProto: SyndicateConsoleEye
     color: "#650000"
+    hideHud: true
     actions:
     - SyntrunnerActionExitConsole
+    - ActionCyberHackerShop
+    - ActionCyberHackerHack
+    - ActionCyberHackerShoot
+    - ActionCyberHackerHoneypot
   - type: UserInterface
     interfaces:
      enum.RemoteEyeUIKey.Key:
         type: RemoteEyeConsoleBui
+     enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  # The rig keeps the data and the upgrades bought with it.
+  - type: CyberRig
+  - type: Store
+    name: store-preset-name-cyber-rig
+    categories:
+    - CyberRigUpgrades
+    currencyWhitelist:
+    - CyberData
   - type: ActivateUiOnStrapped
     key: enum.RemoteEyeUIKey.Key
+    action: ActionJackIn
   - type: ChildEntities
     childPrototypes:
       - prototype: SyndBathOverlay
@@ -123,3 +139,16 @@
   - type: Tag
     tags:
     - CantInteract
+  - type: Fixtures
+    fixtures:
+      cyberspace:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: true
+        layer:
+        - CyberEye
+        mask:
+        - CyberBarrier
+  - type: CyberIntegrity
+    faction: Syndicate

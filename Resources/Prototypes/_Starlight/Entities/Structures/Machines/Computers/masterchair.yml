@@ -46,6 +46,7 @@
         type: RemoteEyeConsoleBui
   - type: ActivateUiOnStrapped
     key: enum.RemoteEyeUIKey.Key
+    action: ActionJackIn
   - type: ChildEntities
     childPrototypes:
       - prototype: MasterchairOverlay

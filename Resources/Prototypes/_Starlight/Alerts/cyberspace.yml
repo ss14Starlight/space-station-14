@@ -1,0 +1,8 @@
+# Placeholder icon until the cyberspace art is drawn.
+- type: alert
+  id: CyberLockout
+  icons:
+  - sprite: /Textures/_Starlight/Interface/Actions/actions_shunt.rsi
+    state: icon-unshunt
+  name: alerts-cyber-lockout-name
+  description: alerts-cyber-lockout-desc

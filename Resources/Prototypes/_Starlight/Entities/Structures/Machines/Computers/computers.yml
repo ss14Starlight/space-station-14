@@ -137,6 +137,9 @@
     - ActionExitConsole
     - ActionSendYourself
     - ActionGizmoMark
+    - ActionCyberAbductorCloak
+    - ActionCyberAbductorDisconnect
+    - ActionCyberAbductorShield
   - type: ActivatableUI
     key: enum.RemoteEyeUIKey.Key
   - type: UserInterface
@@ -189,6 +192,24 @@
   - type: Tag
     tags:
     - CantInteract
+  - type: Fixtures
+    fixtures:
+      cyberspace:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: true
+        layer:
+        - CyberEye
+        mask:
+        - CyberBarrier
+  - type: CyberIntegrity
+    faction: Abductor
+    maxIntegrity: 80
+    integrity: 80
+    lockoutDuration: 20
+    shockDamage: 0
+    shockStunDuration: 3
 
 # Base enemy Eye for Admin uses.
 - type: entity

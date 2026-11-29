@@ -1,0 +1,38 @@
+// Starlight - hack progress around the target: a segmented arc that fills clockwise, with a rotating outer ring.
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float aspect;
+uniform highp float mode;
+
+const highp float TAU = 6.2831853;
+
+void fragment() {
+    highp vec2 p = UV * 2.0 - 1.0;
+    highp float r = length(p);
+    highp float t = clamp(progress, 0.0, 1.0);
+
+    // 0 at the top, growing clockwise.
+    highp float ang = fract(atan(p.x, -p.y) / TAU + 1.0);
+
+    highp float band = (1.0 - smoothstep(0.0, 0.05, abs(r - 0.78)));
+    highp float segments = step(0.18, fract(ang * 24.0));
+    highp float filled = step(ang, t);
+    highp float arc = band * segments * mix(0.18, 1.0, filled);
+
+    // Leading edge flares.
+    highp float head = band * (1.0 - smoothstep(0.0, 0.03, abs(ang - t))) * 1.5;
+
+    highp float outer = (1.0 - smoothstep(0.0, 0.02, abs(r - 0.95))) * step(0.5, fract(ang * 8.0 + TIME * 0.5)) * 0.5;
+
+    highp float glow = arc + head + outer;
+    highp float a = clamp(glow, 0.0, 1.0) * color.a;
+    if (a < 0.01)
+        discard;
+
+    COLOR = vec4(mix(color.rgb, vec3(1.0), clamp(glow - 1.0, 0.0, 1.0)), a);
+}

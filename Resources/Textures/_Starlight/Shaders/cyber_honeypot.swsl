@@ -1,0 +1,62 @@
+// Starlight - honeypot trap zone: a hex lattice disc with a rotating dashed rim and inward pulses.
+// Grows in at the start and dissolves into cells at the end of its lifetime.
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float aspect;
+uniform highp float mode;
+
+const highp float TAU = 6.2831853;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 p = UV * 2.0 - 1.0;
+    highp float r = length(p);
+    highp float t = clamp(progress, 0.0, 1.0);
+
+    highp float grow = smoothstep(0.0, 0.08, t);
+    highp float radius = 0.95 * (1.0 - pow(1.0 - grow, 3.0));
+    if (r > radius + 0.05)
+        discard;
+
+    highp float ang = atan(p.y, p.x) / TAU + 0.5;
+
+    // Rotating dashed rim, two counter rotating rings.
+    highp float rimA = (1.0 - smoothstep(0.0, 0.025, abs(r - radius))) * step(0.4, fract(ang * 24.0 + TIME * 0.3));
+    highp float rimB = (1.0 - smoothstep(0.0, 0.015, abs(r - radius * 0.9))) * step(0.6, fract(ang * 40.0 - TIME * 0.5 + seed));
+
+    // Hex lattice that brightens towards the rim.
+    highp vec2 h = p * 7.0;
+    h.x *= 1.1547;
+    h.y += mod(floor(h.x), 2.0) * 0.5;
+    highp vec2 cell = abs(fract(h) - 0.5);
+    highp float hexEdge = 1.0 - smoothstep(0.0, 0.07, abs(max(cell.x * 1.5 + cell.y, cell.y * 2.0) - 1.0));
+    highp float lattice = hexEdge * (0.12 + 0.25 * smoothstep(0.2, 1.0, r / max(radius, 0.001)));
+
+    // Pulses running inwards, like the zone is pulling things in.
+    highp float pulse = 1.0 - smoothstep(0.0, 0.05, abs(fract(r * 1.5 + TIME * 0.7) - 0.5));
+    pulse *= 0.25 * (1.0 - r);
+
+    // Random cells flash, the zone is "listening".
+    highp vec2 cellId = floor(h);
+    highp float flash = step(0.97, hash(cellId + floor(TIME * 6.0) + seed)) * 0.6;
+
+    highp float glow = rimA * 1.2 + rimB * 0.7 + lattice + pulse + flash * hexEdge;
+
+    // Dissolve cell by cell near the end.
+    highp float dissolve = step(smoothstep(0.85, 1.0, t), hash(cellId + seed));
+    glow *= dissolve;
+
+    highp float alpha = clamp(glow, 0.0, 1.0) * color.a;
+    if (alpha < 0.01)
+        discard;
+
+    COLOR = vec4(mix(color.rgb, vec3(1.0), clamp(glow - 1.0, 0.0, 1.0)), alpha);
+}

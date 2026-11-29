@@ -54,3 +54,34 @@
       enum.SecureCommandTerminalUiKey.Key:
         type: SecureCommandTerminalBui
   - type: SecureCommandTerminalConsole
+  # Cyberspace combat
+  - type: ActionGrant
+    actions:
+    - ActionCyberAiShoot
+    - ActionCyberAiPulse
+    - ActionCyberAiQuarantine
+  - type: CyberCompute
+
+- type: !PartialOnly entity
+  id: StationAiHolo
+  components:
+  # Cyberspace combat: the eye can be hit by cyber projectiles and is blocked by firewalls.
+  - type: Fixtures
+    fixtures:
+      cyberspace:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: true
+        layer:
+        - CyberEye
+        mask:
+        - CyberBarrier
+  - type: CyberIntegrity
+    faction: Station
+    maxIntegrity: 120
+    integrity: 120
+    regenPerSecond: 5
+    lockoutDuration: 20
+    shockDamage: 0
+    shockStunDuration: 0

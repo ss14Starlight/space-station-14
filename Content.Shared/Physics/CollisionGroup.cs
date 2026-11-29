@@ -25,6 +25,10 @@ public enum CollisionGroup
     // Y dis door passable when all the others impassable / collision.
     DoorPassable       = 1 << 8, // 256 Allows door to close over top, Like blast doors over conveyors for disposals rooms/cargo.
     SpiderlingImpassable = 1 << 9, // Starlight-edit: Terror Spiders
+    // Starlight-start: cyberspace combat
+    CyberEye           = 1 << 10, // 1024 Cyberspace eyes, hit by cyber projectiles
+    CyberBarrier       = 1 << 11, // 2048 Cyberspace firewalls, block cyber eyes and projectiles
+    // Starlight-end
 
     MapGrid = MapGridHelpers.CollisionGroup, // Map grids, like shuttles. This is the actual grid itself, not the walls or other entities connected to the grid.
 

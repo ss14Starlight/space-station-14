@@ -1,0 +1,43 @@
+// Starlight - hack link from an eye to its target: a jittering data beam with packets running towards the target.
+// Local space: x across, y along the link, the eye is at the bottom and the target at the top.
+// progress is the hack progress; the beam grows denser as the hack nears completion.
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float aspect;
+uniform highp float mode;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp float along = 1.0 - UV.y;
+    highp float x = UV.x * 2.0 - 1.0;
+    highp float t = clamp(progress, 0.0, 1.0);
+
+    // The beam wobbles sideways in steps, like a noisy signal.
+    highp float segment = floor(along * aspect * 4.0);
+    highp float jitter = (hash(vec2(segment, floor(TIME * 15.0) + seed)) - 0.5) * 0.5;
+    highp float core = 1.0 - smoothstep(0.0, 0.18, abs(x - jitter * 0.6));
+    highp float halo = (1.0 - smoothstep(0.0, 0.9, abs(x))) * 0.25;
+
+    // Packets running from the eye to the target, more of them as the hack progresses.
+    highp float runs = fract(along * aspect * 1.5 - TIME * 3.0);
+    highp float packets = (1.0 - smoothstep(0.0, 0.12, runs)) * (1.0 - smoothstep(0.0, 0.35, abs(x)));
+    packets *= step(1.0 - (0.35 + 0.65 * t), hash(vec2(floor(along * aspect * 1.5 - TIME * 3.0), seed)));
+
+    // Fade near both ends so the beam does not cut through the eye and target sprites.
+    highp float ends = smoothstep(0.0, 0.08, along) * (1.0 - smoothstep(0.92, 1.0, along));
+
+    highp float glow = (core * (0.45 + 0.4 * t) + halo + packets * 1.3) * ends;
+    highp float a = clamp(glow, 0.0, 1.0) * color.a;
+    if (a < 0.01)
+        discard;
+
+    COLOR = vec4(mix(color.rgb, vec3(1.0), clamp(glow - 1.0, 0.0, 1.0)), a);
+}

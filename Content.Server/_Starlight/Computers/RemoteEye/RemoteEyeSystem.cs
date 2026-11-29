@@ -69,6 +69,7 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
         remoteEyeActor.VirtualItem = null;
 
         RemComp<StationAiOverlayComponent>(actor);
+        RemComp<RemoteEyeHideHudComponent>(actor);
 
         _eye.SetTarget(actor, null);
         _eye.RefreshVisibilityMask(actor);
@@ -112,6 +113,9 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
     private void OnBeaconChosenBuiMsg(Entity<RemoteEyeConsoleComponent> ent, ref BeaconChosenBuiMsg args)
     {
         var viewer = args.Actor;
+        if (IsCyberLockedOut(viewer))
+            return;
+
         CameraExit(viewer);
 
         var beacon = _entityManager.GetEntity(args.Beacon.NetEnt);
@@ -170,6 +174,9 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
         }
 
         AddActions(ent, (viewer, remoteEyeActor));
+        _cyberspace.ApplyRigBonuses(ent.Owner, viewer, eye);
+        if (ent.Comp.HideHud)
+            EnsureComp<RemoteEyeHideHudComponent>(viewer);
         Dirty(ent);
 
         _mover.SetRelay(viewer, eye);
@@ -190,6 +197,9 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
         {
             args.Handled = true;
             var viewer = args.User;
+            if (IsCyberLockedOut(viewer))
+                return;
+
             CameraExit(viewer);
 
             var eye = SpawnAtPosition(ent.Comp.RemoteEntityProto, Transform(ent).Coordinates);
@@ -208,7 +218,7 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
             || !TryComp<VisibilityComponent>(eye, out var visibility))
             return;
 
-        args.VisibilityMask |= visibility.Layer;
+        args.VisibilityMask |= visibility.Layer | GetCyberVisMask(eye);
     }
 
     private void OnExit(ExitConsoleEvent ev) => CameraExit(ev.Performer);
@@ -220,6 +230,8 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
         performer.Comp.ActionsEntities = new EntityUid?[ent.Comp.Actions.Length];
         for (var i = 0; i < ent.Comp.Actions.Length; i++)
             _actions.AddAction(performer, ref performer.Comp.ActionsEntities[i], ent.Comp.Actions[i]);
+
+        AddRigActions(ent, performer);
     }
 
     private void RemoveActions(EntityUid actor, out RemoteEyeActorComponent comp)

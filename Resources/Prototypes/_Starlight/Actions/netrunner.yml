@@ -13,3 +13,20 @@
       state: exit
   - type: InstantAction
     event: !type:ExitConsoleEvent
+
+# Given while strapped into a netrunner bath or a masterchair, so you can reconnect without getting up.
+- type: entity
+  id: ActionJackIn
+  name: Jack in
+  description: Connect to the network again.
+  components:
+  - type: Action
+    priority: -20
+    itemIconStyle: BigAction
+    checkConsciousness: false
+    checkCanInteract: false
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: warp
+  - type: InstantAction
+    event: !type:OpenStrapUiActionEvent

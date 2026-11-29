@@ -1,0 +1,56 @@
+- type: shader
+  id: CyberGlitch
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_glitch.swsl"
+  params:
+    intensity: 0
+
+- type: shader
+  id: CyberScreenGlitch
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_screen_glitch.swsl"
+  params:
+    intensity: 0
+
+- type: shader
+  id: CyberPacket
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_packet.swsl"
+
+- type: shader
+  id: CyberRing
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_ring.swsl"
+
+- type: shader
+  id: CyberHoneypot
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_honeypot.swsl"
+
+- type: shader
+  id: CyberAura
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_aura.swsl"
+
+- type: shader
+  id: CyberTrail
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_trail.swsl"
+
+- type: shader
+  id: CyberLink
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_link.swsl"
+
+- type: shader
+  id: CyberHackProgress
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_hack_progress.swsl"
+
+- type: shader
+  id: CyberHeatVignette
+  kind: source
+  path: "/Textures/_Starlight/Shaders/cyber_heat_vignette.swsl"
+  params:
+    intensity: 0
+    overheated: 0

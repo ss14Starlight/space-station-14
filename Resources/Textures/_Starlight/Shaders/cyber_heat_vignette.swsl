@@ -1,0 +1,20 @@
+// Starlight - red heat haze at the screen edges for an overheating hacker.
+// intensity 0..1 grows from the throttle heat to max heat, overheat makes it pulse.
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float intensity;
+uniform highp float overheated;
+
+void fragment() {
+    highp vec4 base = zTextureSpec(SCREEN_TEXTURE, Pos);
+
+    highp vec2 p = Pos * 2.0 - 1.0;
+    highp float edge = smoothstep(0.45, 1.35, length(p * vec2(1.0, 1.2)));
+
+    highp float pulse = mix(1.0, 0.75 + 0.25 * sin(TIME * 8.0), overheated);
+    highp float amount = clamp(edge * intensity * pulse, 0.0, 0.85);
+
+    // Heat shimmer: slight warm desaturation over the whole screen.
+    highp vec3 warm = mix(base.rgb, base.rgb * vec3(1.15, 0.85, 0.75), intensity * 0.35);
+    COLOR = vec4(mix(warm, vec3(0.85, 0.08, 0.02), amount), 1.0);
+}

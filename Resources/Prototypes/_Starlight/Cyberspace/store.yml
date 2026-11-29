@@ -1,0 +1,84 @@
+# Hacking rig store. Data is earned by remote hacks and stays in the rig.
+
+- type: currency
+  id: CyberData
+  displayName: store-currency-display-cyber-data
+  canWithdraw: false
+
+- type: storeCategory
+  id: CyberRigUpgrades
+  name: store-category-cyber-rig
+
+# Icons are placeholders until the cyberspace art is drawn.
+
+- type: listing
+  id: CyberRigDdos
+  name: cyber-rig-listing-ddos-name
+  description: cyber-rig-listing-ddos-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: fireball
+  productEvent: !type:CyberRigUpgradeEvent
+    action: ActionCyberHackerOverload
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 40
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: CyberRigIntegrity
+  name: cyber-rig-listing-integrity-name
+  description: cyber-rig-listing-integrity-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: shield
+  productEvent: !type:CyberRigUpgradeEvent
+    integrityBonus: 25
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 30
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+
+- type: listing
+  id: CyberRigRegen
+  name: cyber-rig-listing-regen-name
+  description: cyber-rig-listing-regen-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: spell_default
+  productEvent: !type:CyberRigUpgradeEvent
+    regenBonus: 2
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 25
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 2
+
+- type: listing
+  id: CyberRigHackSpeed
+  name: cyber-rig-listing-speed-name
+  description: cyber-rig-listing-speed-desc
+  icon:
+    sprite: Objects/Magic/magicactions.rsi
+    state: knock
+  productEvent: !type:CyberRigUpgradeEvent
+    hackSpeedBonus: 0.2
+  raiseProductEventOnUser: true
+  cost:
+    CyberData: 35
+  categories:
+  - CyberRigUpgrades
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3

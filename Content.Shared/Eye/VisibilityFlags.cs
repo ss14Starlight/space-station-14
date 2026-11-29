@@ -14,5 +14,6 @@ namespace Content.Shared.Eye
         NullSpace = 1 << 5, // 🌟Starlight🌟 - Nullspace Ents, Brighteyes, Revenants, Cosmic Cult.
         Scent = 1 << 6, // 🌟Starlight🌟 - Scent trails, scent system
         Net = 1 << 15, // 32768 🌟Starlight🌟
+        NetCloak = 1 << 14, // 16384 Starlight-edit: cloaked cyberspace eyes, hidden from other cyber factions
     }
 }

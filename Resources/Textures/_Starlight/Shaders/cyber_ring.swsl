@@ -1,0 +1,71 @@
+// Starlight - cyberspace ring effects.
+// mode 0: dashed ring expanding from the center (network scan, impact).
+// mode 1: ring collapsing into the center and flashing (eye disconnect).
+// mode 2: short burst of rays with a small ring (hit on an eye).
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float mode;
+uniform highp float aspect;
+
+const highp float TAU = 6.2831853;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+highp float ring(highp float r, highp float radius, highp float thickness) {
+    return 1.0 - smoothstep(0.0, thickness, abs(r - radius));
+}
+
+void fragment() {
+    highp vec2 p = UV * 2.0 - 1.0;
+    highp float r = length(p);
+    highp float ang = atan(p.y, p.x) / TAU + 0.5;
+    highp float t = clamp(progress, 0.0, 1.0);
+    highp float glow = 0.0;
+
+    if (mode < 0.5) {
+        highp float radius = 1.0 - pow(1.0 - t, 3.0);
+        highp float dashes = step(0.35, fract(ang * 32.0 + seed + t * 2.0));
+        glow += ring(r, radius * 0.95, 0.06 + 0.08 * (1.0 - t)) * mix(0.6, 1.0, dashes);
+        glow += ring(r, radius * 0.75, 0.025) * 0.5 * dashes;
+
+        // Faint pin grid swept by the ring.
+        highp vec2 cell = fract(p * 8.0) - 0.5;
+        highp float pin = 1.0 - smoothstep(0.05, 0.12, length(cell));
+        glow += pin * step(r, radius) * 0.35 * (1.0 - smoothstep(0.0, 0.3, radius - r));
+
+        glow *= 1.0 - t;
+    } else if (mode < 1.5) {
+        highp float radius = 1.0 - t;
+        highp float dashes = step(0.5, fract(ang * 16.0 - t * 4.0 + seed));
+        glow += ring(r, radius * 0.9, 0.08) * mix(0.5, 1.0, dashes);
+
+        // Data shards pulled into the center.
+        highp float shard = step(0.92, hash(vec2(floor(ang * 48.0), seed)));
+        glow += shard * step(r, radius + 0.15) * step(radius - 0.35, r) * 0.8;
+
+        // Bright flash when the ring closes.
+        highp float flash = smoothstep(0.7, 1.0, t) * (1.0 - smoothstep(0.0, 0.35 + 0.3 * t, r));
+        glow += flash * 2.0;
+        glow *= 1.0 - smoothstep(0.9, 1.0, t);
+    } else {
+        highp float rays = pow(abs(sin(ang * TAU * 3.0 + seed * 10.0)), 24.0);
+        glow += rays * (1.0 - smoothstep(0.0, 0.3 + 0.7 * t, r)) * 1.2;
+        glow += ring(r, 0.25 + 0.6 * t, 0.06) * 0.8;
+        glow += (1.0 - smoothstep(0.0, 0.25, r)) * (1.0 - t) * 1.5;
+        glow *= 1.0 - t;
+    }
+
+    highp vec3 col = mix(color.rgb, vec3(1.0), clamp(glow - 1.0, 0.0, 1.0));
+    highp float a = clamp(glow, 0.0, 1.0) * color.a;
+    if (a < 0.01)
+        discard;
+
+    COLOR = vec4(col, a);
+}

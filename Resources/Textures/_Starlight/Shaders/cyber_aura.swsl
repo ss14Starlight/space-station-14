@@ -1,0 +1,78 @@
+// Starlight - status auras on a cyberspace eye.
+// mode 0: quarantine cage, four rotating brackets closing in around the eye.
+// mode 1: DDoS overload, a ring of noisy static and jagged sparks.
+// mode 2: reflective shield, a shimmering hex bubble.
+
+light_mode unshaded;
+blend_mode add;
+
+uniform highp vec4 color;
+uniform highp float progress;
+uniform highp float seed;
+uniform highp float mode;
+uniform highp float aspect;
+
+const highp float TAU = 6.2831853;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 p = UV * 2.0 - 1.0;
+    highp float r = length(p);
+    highp float t = clamp(progress, 0.0, 1.0);
+    highp float fadeIn = smoothstep(0.0, 0.1, t);
+    highp float fadeOut = 1.0 - smoothstep(0.85, 1.0, t);
+    highp float glow = 0.0;
+
+    if (mode < 0.5) {
+        // Brackets snap in from outside, then slowly rotate.
+        highp float closeIn = mix(1.4, 0.8, smoothstep(0.0, 0.12, t));
+        highp float rot = TIME * 0.6;
+        highp vec2 q = vec2(p.x * cos(rot) - p.y * sin(rot), p.x * sin(rot) + p.y * cos(rot));
+        highp vec2 a = abs(q);
+        highp float square = max(a.x, a.y);
+        highp float edge = 1.0 - smoothstep(0.0, 0.05, abs(square - closeIn * 0.75));
+        // Keep only the corners so the frame reads as brackets.
+        highp float corner = step(closeIn * 0.4, min(a.x, a.y));
+        glow += edge * corner * 1.3;
+
+        // Inner lock grid.
+        highp vec2 cell = abs(fract(q * 5.0) - 0.5);
+        highp float grid = (1.0 - smoothstep(0.0, 0.04, min(cell.x, cell.y))) * step(square, closeIn * 0.7);
+        glow += grid * 0.25 * (0.6 + 0.4 * sin(TIME * 12.0));
+    } else if (mode < 1.5) {
+        highp float ang = atan(p.y, p.x) / TAU + 0.5;
+        highp float tick = floor(TIME * 24.0);
+        highp float noise = hash(vec2(floor(ang * 64.0), tick + seed));
+        highp float radius = 0.65 + 0.15 * noise;
+        glow += (1.0 - smoothstep(0.0, 0.06, abs(r - radius))) * step(0.4, noise) * 1.1;
+
+        // Static speckle over the eye.
+        highp float speck = step(0.93, hash(floor(p * 18.0) + tick));
+        glow += speck * (1.0 - smoothstep(0.5, 0.8, r)) * 0.9;
+
+        // Jagged sparks shooting outwards now and then.
+        highp float spark = step(0.97, hash(vec2(floor(ang * 20.0), floor(TIME * 10.0) + seed)));
+        glow += spark * step(0.6, r) * (1.0 - smoothstep(0.6, 1.0, r)) * 1.2;
+    } else {
+        // Reflective bubble: a hex lattice that shimmers, brighter at the rim.
+        highp vec2 h = p * 5.0;
+        h.x *= 1.1547;
+        h.y += mod(floor(h.x), 2.0) * 0.5;
+        highp vec2 cell = abs(fract(h) - 0.5);
+        highp float hexEdge = 1.0 - smoothstep(0.0, 0.06, abs(max(cell.x * 1.5 + cell.y, cell.y * 2.0) - 1.0));
+        highp float bubble = 1.0 - smoothstep(0.88, 0.95, r);
+        highp float rim = smoothstep(0.7, 0.92, r) * bubble;
+        highp float shimmer = 0.5 + 0.5 * sin(TIME * 6.0 + p.y * 8.0 + seed * 10.0);
+        glow += (hexEdge * 0.45 * shimmer + rim * 0.9) * bubble;
+    }
+
+    glow *= fadeIn * fadeOut;
+    highp float alpha = clamp(glow, 0.0, 1.0) * color.a;
+    if (alpha < 0.01)
+        discard;
+
+    COLOR = vec4(mix(color.rgb, vec3(1.0), clamp(glow - 1.0, 0.0, 1.0)), alpha);
+}

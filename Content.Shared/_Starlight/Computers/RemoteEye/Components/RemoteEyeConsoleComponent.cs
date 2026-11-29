@@ -30,6 +30,12 @@ public sealed partial class RemoteEyeConsoleComponent : Component
     public bool ViewOnConsolePosition = false;
 
     /// <summary>
+    /// Hide the hands and inventory HUD while the viewer is in the eye. Their body is out of reach anyway.
+    /// </summary>
+    [DataField(readOnly: true)]
+    public bool HideHud;
+
+    /// <summary>
     /// Set of users currently using the console.
     /// </summary>
     [ViewVariables]

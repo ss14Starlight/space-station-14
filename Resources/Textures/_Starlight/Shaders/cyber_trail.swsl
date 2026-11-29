@@ -1,0 +1,17 @@
+// Starlight - one pixel of a cyberspace projectile trail: a soft glowing square.
+// Colour and fade come from the draw modulate, so a single instance serves every pixel.
+
+light_mode unshaded;
+blend_mode add;
+
+void fragment() {
+    highp vec2 p = abs(UV * 2.0 - 1.0);
+    highp float box = max(p.x, p.y);
+    highp float core = 1.0 - smoothstep(0.35, 0.6, box);
+    highp float halo = (1.0 - smoothstep(0.6, 1.0, box)) * 0.35;
+    highp float a = core + halo;
+    if (a < 0.01)
+        discard;
+
+    COLOR = vec4(mix(vec3(1.0), vec3(1.6), core), a);
+}

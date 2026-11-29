@@ -1,0 +1,32 @@
+// Starlight - screen glitch for the controller of a cyberspace eye that was hit or disconnected.
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float intensity;
+
+highp float hash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp float t = floor(TIME * 24.0);
+    highp float band = floor(Pos.y * 40.0);
+
+    // Random horizontal tearing on some bands.
+    highp float tear = step(1.0 - intensity * 0.7, hash(vec2(band * 1.7, t)));
+    highp float shift = (hash(vec2(band, t)) - 0.5) * 0.04 * intensity * tear;
+    highp vec2 p = Pos + vec2(shift, 0.0);
+
+    // Chromatic aberration.
+    highp float ca = 0.006 * intensity;
+    highp float r = zTextureSpec(SCREEN_TEXTURE, p + vec2(ca, 0.0)).r;
+    highp float g = zTextureSpec(SCREEN_TEXTURE, p).g;
+    highp float b = zTextureSpec(SCREEN_TEXTURE, p - vec2(ca, 0.0)).b;
+    highp vec3 col = vec3(r, g, b);
+
+    highp float noise = hash(Pos * 512.0 + t);
+    col = mix(col, vec3(noise), 0.15 * intensity);
+    col *= 1.0 - 0.2 * intensity * step(0.5, fract(Pos.y * 200.0));
+    col = mix(col, col * vec3(1.2, 0.6, 0.7), 0.3 * intensity);
+
+    COLOR = vec4(col, 1.0);
+}
