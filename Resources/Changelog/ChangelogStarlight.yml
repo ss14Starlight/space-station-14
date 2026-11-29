@@ -1,13 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Hotel) Ian has been found and returned to HOP after having a very long vacation away from Hotel.
-    type: Fix
-  id: 410560
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
   - message: (Hotel) The station beacon in Mining now says 'Mining' instead of 'Savlage'.
     type: Fix
   id: 410561
@@ -2799,4 +2792,11 @@ Entries:
   id: 410959
   time: '2026-11-29T21:38:30.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7507
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't use Grant All on ID computer or when ID computer can drop the whole access operation because you don't have access to add only one access from this operation.
+    type: Fix
+  id: 410960
+  time: '2026-11-29T22:01:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7516
 Order: -1
