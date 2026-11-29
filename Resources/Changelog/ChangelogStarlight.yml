@@ -1,32 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: All jobs that spawned with sunglasses/cheap sunglasses before now spawn with modular ones.
-    type: Tweak
-  id: 410511
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: All jobs now either have a prescription option or have access to at least 1 frame that supports the prescription module, for the short-sighted trait.
-    type: Tweak
-  id: 410512
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: The black and white module now overwrites hud color apperance, like the noir and blue noir ones.
-    type: Tweak
-  id: 410513
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: Generic modular sunglasses no longer count towards the misc glasses steal objective.
-    type: Fix
-  id: 410514
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
 - author: Vincolan
   changes:
   - message: Breaking news console.
@@ -2799,4 +2771,32 @@ Entries:
   id: 410910
   time: '2026-11-29T01:08:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7601
+- author: Reestock
+  changes:
+  - message: Mining specialists no longer use assets from salvage where cargo themed replacements are available.
+    type: Tweak
+  id: 410911
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: Expedition radios are no longer available to mining specialists.
+    type: Tweak
+  id: 410912
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: PKA modkits now cost fewer materials to fabricate.
+    type: Tweak
+  id: 410913
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: Goliath hardsuits are now made from mining hardsuits instead of spationaut hardsuits.
+    type: Tweak
+  id: 410914
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
 Order: -1
