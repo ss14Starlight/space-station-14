@@ -1,13 +1,6 @@
 Entries:
 - author: Vincolan
   changes:
-  - message: Breaking news console.
-    type: Add
-  id: 410515
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
   - message: Returns Camera to the Base Reporter Loadout so Reporter can choose between PDA app and normal camera.
     type: Add
   id: 410516
@@ -2799,4 +2792,11 @@ Entries:
   id: 410914
   time: '2026-11-29T08:13:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Teddiousbear, Rose Willowbee
+  changes:
+  - message: Salvage /Lead headsets!!.
+    type: Add
+  id: 410915
+  time: '2026-11-29T11:36:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7609
 Order: -1
