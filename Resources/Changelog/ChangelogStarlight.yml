@@ -1,13 +1,6 @@
 Entries:
 - author: Conflee
   changes:
-  - message: (Box) Converted the old EVA room into the new AI Upload room, with 2 AI Upload Consoles, 2 AI Restoration Consoles, an AI Law Boards crate, etc.
-    type: Tweak
-  id: 410566
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
   - message: (Box) Expanded the Mining Shuttle Dock so that the Mining and Cargo Shuttles can both dock at the same time now.
     type: Tweak
   id: 410567
@@ -2799,4 +2792,11 @@ Entries:
   id: 410965
   time: '2026-11-29T23:00:51.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: TheDollHouse
+  changes:
+  - message: Added Neo avali lungs.
+    type: Add
+  id: 410966
+  time: '2026-11-30T06:08:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7619
 Order: -1
