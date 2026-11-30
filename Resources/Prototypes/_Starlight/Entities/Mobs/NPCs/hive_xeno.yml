@@ -272,7 +272,7 @@
     rootTask:
       task: LarvaRootCompound
     blackboard:
-      NavSmash: !type:Bool
+      NavClimb: !type:Bool
         true
       VisionRadius: !type:Single
         20

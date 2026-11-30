@@ -13,6 +13,8 @@ namespace Content.Server._Starlight.XenoHive.Components;
 [RegisterComponent]
 public sealed partial class LarvaFeedComponent : Component
 {
+    /// <summary>basically a system to replicate all changeling feeding impacts, but for NPC's.</summary>
+
     /// <summary>How long the feed takes in seconds.</summary>
     [DataField]
     public TimeSpan FeedTime = TimeSpan.FromSeconds(10);
