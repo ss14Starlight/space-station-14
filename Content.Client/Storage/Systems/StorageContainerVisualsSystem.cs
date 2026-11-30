@@ -1,4 +1,5 @@
 ﻿using Content.Client.Storage.Components;
+using Content.Shared._Starlight.VentCrawl.Components;
 using Content.Shared.Rounding;
 using Content.Shared.Storage;
 using Robust.Client.GameObjects;
@@ -26,8 +27,14 @@ public sealed class StorageContainerVisualsSystem : VisualizerSystem<StorageCont
 
         var closestFillSprite = Math.Min(ContentHelpers.RoundToNearestLevels(fraction, 1, component.MaxFillLevels + 1),
             component.MaxFillLevels);
-
-        if (closestFillSprite > 0)
+        
+        if (component.exact && used > 0)
+        {
+            SpriteSystem.LayerSetVisible((uid, args.Sprite), fillLayer, true);
+            var stateName = component.FillBaseName + used;
+            SpriteSystem.LayerSetRsiState((uid, args.Sprite), fillLayer, stateName);
+        }
+        else if (closestFillSprite > 0)
         {
             if (component.FillBaseName == null)
                 return;

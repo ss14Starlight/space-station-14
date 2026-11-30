@@ -7,7 +7,7 @@ namespace Content.Client.Storage.Components;
 ///     Depending on the fraction of storage that's filled, will change the sprite at <see cref="FillLayer"/> to the nearest
 ///     fill level, up to <see cref="MaxFillLevels"/>.
 ///     -Mildoverlayed start
-///     If exact is true, uses the exact number of stored items to determine fill level. 
+///     If exact is true, uses the exact number of stored items to determine fill level. If using exact maxFillLevels still needs to be 1 or greater to prevent a execption
 ///     -Mildoverlayed end
 /// </summary>
 [RegisterComponent]

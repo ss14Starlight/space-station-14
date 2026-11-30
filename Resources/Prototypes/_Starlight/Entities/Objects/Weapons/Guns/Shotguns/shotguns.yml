@@ -89,6 +89,7 @@
   - type: Appearance
   - type: StorageContainerVisuals
     exact: true
+    maxFillLevels: 1
     fillBaseName: fill-
 
 - type: entity
