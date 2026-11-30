@@ -77,6 +77,6 @@ public sealed class DropdownButton : Button
 
         var pos = GlobalPosition + new Vector2(0, Height);
         pos.X = Math.Min(pos.X, root.Width - size.X);
-        _popup.Open(UIBox2.FromDimensions(pos, size));
+        _popup.Open(UIBox2.FromDimensions(pos, size), altPosUp: new Vector2(pos.X, GlobalPosition.Y));
     }
 }

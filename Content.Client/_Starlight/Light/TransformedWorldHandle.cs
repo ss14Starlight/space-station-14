@@ -15,12 +15,17 @@ public sealed class TransformedWorldHandle : DrawingHandleWorld
     private readonly DrawingHandleWorld _inner;
     private readonly Matrix3x2 _outer;
     private Matrix3x2 _local = Matrix3x2.Identity;
+    private readonly ShaderInstance? _fixedShader;
 
-    public TransformedWorldHandle(DrawingHandleWorld inner, Matrix3x2 outer) : base(Texture.White)
+    public TransformedWorldHandle(DrawingHandleWorld inner, Matrix3x2 outer, ShaderInstance? fixedShader = null)
+        : base(Texture.White)
     {
         _inner = inner;
         _outer = outer;
+        _fixedShader = fixedShader;
         _inner.SetTransform(_outer);
+        if (fixedShader != null)
+            _inner.UseShader(fixedShader);
     }
 
     public override void SetTransform(in Matrix3x2 matrix)
@@ -31,7 +36,7 @@ public sealed class TransformedWorldHandle : DrawingHandleWorld
 
     public override Matrix3x2 GetTransform() => _local;
 
-    public override void UseShader(ShaderInstance? shader) => _inner.UseShader(shader);
+    public override void UseShader(ShaderInstance? shader) => _inner.UseShader(_fixedShader ?? shader);
 
     public override ShaderInstance? GetShader() => _inner.GetShader();
 
