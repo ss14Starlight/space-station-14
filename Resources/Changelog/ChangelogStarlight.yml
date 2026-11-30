@@ -1,13 +1,6 @@
 Entries:
 - author: SirLutz
   changes:
-  - message: Cleanup of my own code, following points.
-    type: Fix
-  id: 410581
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
   - message: Dragonrifts now dont spawn random colours anymore, and hopefully sharks also dont get odd colours.
     type: Fix
   id: 410582
@@ -2799,4 +2792,11 @@ Entries:
   id: 410980
   time: '2026-11-30T09:47:30.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7626
+- author: TheDollHouse
+  changes:
+  - message: Re-added Star Backpack and Star Satchel to Mining Specialist loadouts.
+    type: Fix
+  id: 410981
+  time: '2026-11-30T10:13:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7617
 Order: -1
