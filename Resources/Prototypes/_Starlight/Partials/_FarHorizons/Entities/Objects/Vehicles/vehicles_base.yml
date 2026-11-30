@@ -25,6 +25,14 @@
   id: BaseVehicleRideableDamageable
   components:
   - type: VehicleHull
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 450
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
   - type: GenericVisualizer
     visuals:
       enum.VehicleHullVisuals.Broken:
@@ -62,3 +70,6 @@
       path: /Audio/_FarHorizons/Vehicles/bicyclebell.ogg
   - type: Strap
     modifyBuckleDrawDepth: false
+  - type: FootprintOwner
+    printState: Tire
+    alternateStepOffset: 0

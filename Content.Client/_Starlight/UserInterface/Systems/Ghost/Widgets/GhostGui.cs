@@ -1,11 +1,17 @@
 // ReSharper disable CheckNamespace
+using Content.Client.GameTicking.Managers;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Timing;
 
 namespace Content.Client.UserInterface.Systems.Ghost.Widgets;
 
 public sealed partial class GhostGui
 {
     private Button? _roundSummaryButton;
+
+    private int _lastShownMinutes = -1;
+    private IEntityManager? _entityManager;
+    private IGameTiming? _timing;
 
     public void SetReplayMode(bool replay, Action onRoundSummaryPressed)
     {
@@ -20,10 +26,30 @@ public sealed partial class GhostGui
 
         _roundSummaryButton?.Visible = replay;
 
-        NewLifeButton.Visible = !replay;
-        CharacterEditorButton.Visible = !replay;
-        GhostThemeButton.Visible = !replay;
+        RespawnButton.Visible = !replay;
         ReturnToBodyButton.Visible = !replay;
         GhostRolesButton.Visible = !replay;
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        if (!Visible)
+            return;
+
+        _entityManager ??= IoCManager.Resolve<IEntityManager>();
+        _timing ??= IoCManager.Resolve<IGameTiming>();
+
+        var shiftTime = _timing.CurTime - _entityManager.System<ClientGameTicker>().RoundStartTimeSpan;
+        var minutes = (int) shiftTime.TotalMinutes;
+
+        if (minutes == _lastShownMinutes)
+            return;
+
+        _lastShownMinutes = minutes;
+        ShiftTimeLabel.Text = Loc.GetString("ghost-gui-shift-time",
+            ("hours", (int) shiftTime.TotalHours),
+            ("minutes", shiftTime.Minutes));
     }
 }

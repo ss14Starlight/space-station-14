@@ -1,5 +1,7 @@
+ghost-gui-respawn-button = Respawn
 ghost-gui-new-life-button = New Life
 ghost-gui-character-editor-button = Character Editor
+ghost-gui-shift-time = Shift time: {$hours}h {$minutes}m
 ghost-new-life-window-title = New life ({$remainingLives} out of {$maxLives} spawns remaining)
 ghost-new-life-window-title-cooldown = New life (On Cooldown! {$time} remaining)
 ghost-new-life-unavailable = lost
