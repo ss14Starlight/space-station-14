@@ -20,4 +20,4 @@
   - type: Armor
     modifiers:
       coefficients:
-        Cold: 0.85 # winter clothing protects from cold
+        Cold: 0.85
