@@ -132,7 +132,7 @@ public abstract partial class SootOverlay : Robust.Client.Graphics.Overlay
     private bool FillTile(Entity<MapGridComponent> grid, Vector2i tile, byte amount, TileField field)
     {
         byte wall = 0;
-        var anchored = _map.GetAnchoredEntitiesEnumerator(grid, grid.Comp, tile);
+        var anchored = _map.GetAnchoredEntities(grid, grid.Comp, tile);
         while (anchored.MoveNext(out var ent))
         {
             if (_tags.HasTag(ent.Value, WallTag))

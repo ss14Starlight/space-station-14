@@ -35,7 +35,7 @@ public sealed class TileField : IDisposable
         var center = localArea.Center;
         var width = Math.Min(Size, (int) MathF.Ceiling(localArea.Width) + 2);
         var height = Math.Min(Size, (int) MathF.Ceiling(localArea.Height) + 2);
-        var bottomLeft = new Vector2i((int) MathF.Floor(center.X - width / 2f), (int) MathF.Floor(center.Y - height / 2f));
+        var bottomLeft = new Vector2i((int) MathF.Floor(center.X - (width / 2f)), (int) MathF.Floor(center.Y - (height / 2f)));
         Region = new Box2i(bottomLeft, bottomLeft + new Vector2i(width, height));
         Array.Clear(_pixels);
     }

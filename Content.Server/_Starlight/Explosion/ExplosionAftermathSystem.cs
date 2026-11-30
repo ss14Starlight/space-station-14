@@ -41,7 +41,7 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
             if (iteration >= intensity.Count)
                 continue;
 
-            var strength = Math.Clamp(0.2f + intensity[iteration] / FullIntensity, 0f, 1f);
+            var strength = Math.Clamp(0.2f + (intensity[iteration] / FullIntensity), 0f, 1f);
             foreach (var tile in tiles)
             {
                 var add = (byte) Math.Clamp(strength * _random.NextFloat(150f, 255f), 1f, 255f);

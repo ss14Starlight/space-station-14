@@ -86,7 +86,7 @@ public sealed partial class SootSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, tile);
         while (anchored.MoveNext(out var ent))
         {
             if (_tags.HasTag(ent.Value, WallTag) || _tags.HasTag(ent.Value, WindowTag))
