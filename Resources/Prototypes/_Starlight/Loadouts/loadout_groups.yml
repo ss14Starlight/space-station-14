@@ -746,7 +746,6 @@
   - LeatherSatchel
   - StarBackpack
   - StarSatchel
-
 - type: loadoutGroup
   id: MiningSpecialistPDA
   name: loadout-group-mining-id
