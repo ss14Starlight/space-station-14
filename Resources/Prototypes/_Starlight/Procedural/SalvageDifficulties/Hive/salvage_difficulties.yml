@@ -4,7 +4,7 @@
   id: Hive
   lootPrototype: "SalvageLootHiveXeno"
   lootBudget: 40
-  mobBudget: 199
+  mobBudget: 180
   modifierBudget: 3
   color: "#DE3A3A96"
   recommendedPlayers: 6
