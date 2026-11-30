@@ -262,7 +262,7 @@
   parent: BaseSign
   id: SignClothing
   name: clothing room sign
-  description: A sign indicating where the clothing vendors is.
+  description: A sign indicating where the clothing vendors are.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Wallmounts/signs.rsi
@@ -282,7 +282,7 @@
   parent: BaseSign
   id: SignTransitTube
   name: transit tube room sign
-  description: A sign indicating where transit tube station is located.
+  description: A sign indicating where the transit tube station is located.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Wallmounts/signs.rsi
