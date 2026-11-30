@@ -1,11 +1,4 @@
 Entries:
-- author: CrazyPhantom
-  changes:
-  - message: Fixed some issues with Chat Stacking.
-    type: Fix
-  id: 410576
-  time: '2026-11-18T08:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7294
 - author: W0lsZcZ4n
   changes:
   - message: Added ID/PDA replacement form to the document printer.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410975
   time: '2026-11-30T07:55:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7033
+- author: Hot Mic
+  changes:
+  - message: 'Added 3 new generic signs: Clothing, Garage, and Transit Tube. Sprite work by Conf.'
+    type: Add
+  id: 410976
+  time: '2026-11-30T09:25:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7627
 Order: -1
