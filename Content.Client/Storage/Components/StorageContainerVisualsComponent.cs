@@ -6,9 +6,9 @@ namespace Content.Client.Storage.Components;
 ///     Essentially a version of <see cref="SolutionContainerVisualsComponent"/> fill level handling but for item storage.
 ///     Depending on the fraction of storage that's filled, will change the sprite at <see cref="FillLayer"/> to the nearest
 ///     fill level, up to <see cref="MaxFillLevels"/>.
-///     -Mildoverlayed start
+///     Starlight-start
 ///     If exact is true, uses the exact number of stored items to determine fill level. If using exact maxFillLevels still needs to be 1 or greater to prevent a execption
-///     -Mildoverlayed end
+///     Starlight-end
 /// </summary>
 [RegisterComponent]
 public sealed partial class StorageContainerVisualsComponent : Component
@@ -24,9 +24,10 @@ public sealed partial class StorageContainerVisualsComponent : Component
 
     [DataField("layer")]
     public StorageContainerVisualLayers FillLayer = StorageContainerVisualLayers.Fill;
-
+    ///Starlight-start
     [DataField("exact")]
     public bool exact = false;
+    ///Starlight-end
 }
 
 public enum StorageContainerVisualLayers : byte

@@ -27,7 +27,7 @@ public sealed class StorageContainerVisualsSystem : VisualizerSystem<StorageCont
 
         var closestFillSprite = Math.Min(ContentHelpers.RoundToNearestLevels(fraction, 1, component.MaxFillLevels + 1),
             component.MaxFillLevels);
-        
+        ///Starlight-start
         if (component.exact && used > 0)
         {
             SpriteSystem.LayerSetVisible((uid, args.Sprite), fillLayer, true);
@@ -35,6 +35,7 @@ public sealed class StorageContainerVisualsSystem : VisualizerSystem<StorageCont
             SpriteSystem.LayerSetRsiState((uid, args.Sprite), fillLayer, stateName);
         }
         else if (closestFillSprite > 0)
+        ///Starlight-end
         {
             if (component.FillBaseName == null)
                 return;
