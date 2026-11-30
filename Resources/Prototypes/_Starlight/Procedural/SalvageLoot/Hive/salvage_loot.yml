@@ -17,7 +17,7 @@
           prob: 0.25
         - proto: C4Worn
           cost: 1
-          prob: 0.75
+          prob: 0.25
         - proto: ClothingOuterHardsuitMaxim
           cost: 1
           prob: 0.1
