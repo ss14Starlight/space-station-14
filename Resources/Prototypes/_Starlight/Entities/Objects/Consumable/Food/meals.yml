@@ -411,9 +411,9 @@
     - type: Edible
       transferAmount: 3
     - type: Sprite
-      sprite: _Starlight/Objects/Consumable/Food/crab_rangoons.rsi
+      sprite: _Starlight/Objects/Consumable/Food/xeno_omelette.rsi
       layers:
-        - state: crab_rangoons
+        - state: Xeno_Omelette
     - type: Solution
       id: food
       solution:
