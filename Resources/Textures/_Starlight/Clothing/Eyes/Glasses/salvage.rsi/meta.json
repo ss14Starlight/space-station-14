@@ -115,6 +115,21 @@
       "name": "equipped-EYES-lens-accent-minor-moth",
       "directions": 4,
       "copyright": "Layer sprite by Centronias"
+    },
+    {
+      "name": "equipped-EYES-specular",
+      "directions": 4,
+      "copyright": "Layer sprite by Centronias"
+    },
+    {
+      "name": "equipped-EYES-specular-arachnid",
+      "directions": 4,
+      "copyright": "Layer sprite by Centronias"
+    },
+    {
+      "name": "equipped-EYES-specular-moth",
+      "directions": 4,
+      "copyright": "Layer sprite by Centronias"
     }
   ]
 }
