@@ -4,7 +4,7 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 11/30/2026 20:50:20
+  time: 11/30/2026 21:18:14
   entityCount: 57859
 maps:
 - 1
@@ -1871,6 +1871,7 @@ entities:
           decals:
             7058: -51,17
             7059: -51,22
+            8783: -48,16
         - node:
             id: BrickTileSteelLineW
             color: '#80C71FFF'
@@ -27389,7 +27390,7 @@ entities:
       pos: -16.5,123.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -320585.53
+      secondsUntilStateChange: -322252.06
     - type: DeviceLinkSource
       linkedPorts:
         40783:
