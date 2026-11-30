@@ -13,7 +13,7 @@ public sealed partial class RCDSystem
     {
         if (prototype == null
             || !_protoManager.TryIndex<EntityPrototype>(prototype, out var proto)
-            || !proto.TryGetComponent<TransitTubeComponent>(out var tube, _entityManager.ComponentFactory))
+            || !proto.TryComp<TransitTubeComponent>(out var tube, _entityManager.ComponentFactory))
             return null;
 
         return tube.Level;

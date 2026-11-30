@@ -11,16 +11,8 @@ namespace Content.Server._Starlight.TransitTube;
 
 public sealed partial class TransitTubeSystem
 {
-    /// <summary>
-    /// How many (tube, direction) states a route search may look at before it gives up.
-    /// </summary>
     private const int MaxRouteSearch = 4096;
 
-    /// <summary>
-    /// What leaving the way a plain junction sends pods by default costs a planned route, in tubes.
-    /// Bigger than any search, so a pod keeps to the line its builders laid out whenever that gets
-    /// it there, and only takes other branches when it has to.
-    /// </summary>
     private const int DetourCost = MaxRouteSearch * 4;
 
     private readonly record struct RouteState(EntityUid Tube, Direction Travel, string? Tag);
@@ -37,7 +29,6 @@ public sealed partial class TransitTubeSystem
     /// <summary>
     /// Plans the trip of a pod about to leave a station: to its target, or to the nearest free station.
     /// </summary>
-    /// <returns>False if there is no way there; a pod with a target then forgets it and runs as usual.</returns>
     private bool TryPlanTrip(Entity<TransitPodComponent> pod, Entity<TransitTubeStationComponent> station)
     {
         if (pod.Comp.Target is { } target)
@@ -106,13 +97,6 @@ public sealed partial class TransitTubeSystem
     /// way by themselves (switches, side branches, routers, one-way tubes) are followed as they are set
     /// now, and plain junctions are left only when the way they send pods by default doesn't get there.
     /// </summary>
-    /// <param name="pod">The pod to plan for: its tags steer routers. Null plans for a pod without tags.</param>
-    /// <param name="length">How many tubes the found route runs through.</param>
-    /// <param name="start">For a pod on the move: the tube it is heading into and its direction of travel.
-    /// The search then only goes on from there, the way the pod already goes. Null searches every way out of
-    /// <paramref name="origin"/>, like a pod leaving a station.</param>
-    /// <param name="writePlan">Give the found route to <paramref name="pod"/> as its plan.
-    /// False only checks that there is one.</param>
     private bool TryFindRoute(EntityUid origin, Entity<TransitPodComponent>? pod, Func<EntityUid, bool> isGoal, out EntityUid goal, out int length,
         (EntityUid Tube, Direction Travel)? start = null, bool writePlan = true)
     {
@@ -545,7 +529,7 @@ public sealed partial class TransitTubeSystem
 
     private void SelectOnTheWay(Entity<TransitPodComponent> pod, EntityUid actor, EntityUid? target, bool anyFree)
     {
-        if (target != null && !HasComp<TransitTubeStationComponent>(target)
+        if ((target != null && !HasComp<TransitTubeStationComponent>(target))
             || pod.Comp.State != TransitPodState.Moving
             || !TryGetRouteStart(pod, out var origin, out var start))
         {

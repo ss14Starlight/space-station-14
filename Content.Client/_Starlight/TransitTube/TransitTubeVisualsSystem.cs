@@ -244,7 +244,7 @@ public sealed partial class TransitTubeVisualsSystem : EntitySystem
     {
         // Glass and its frame, like the pieces themselves, under the piece's own layers.
         var glass = SetLayer(sprite, CornerKey(corner), state, offset, corner * 2);
-        SetLayer(sprite, CornerDetailsKey(corner), state + "_details", offset, corner * 2 + 1);
+        SetLayer(sprite, CornerDetailsKey(corner), state + "_details", offset, (corner * 2) + 1);
         _sprite.LayerSetColor(sprite, glass, GetGlassColor(sprite.Owner));
     }
 

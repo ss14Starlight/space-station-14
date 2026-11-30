@@ -661,10 +661,7 @@ public sealed partial class TransitPodPullOutDoAfterEvent : DoAfterEvent
 {
     public NetEntity Passenger;
 
-    public TransitPodPullOutDoAfterEvent(NetEntity passenger)
-    {
-        Passenger = passenger;
-    }
+    public TransitPodPullOutDoAfterEvent(NetEntity passenger) => Passenger = passenger;
 
     public override DoAfterEvent Clone() => this;
 }

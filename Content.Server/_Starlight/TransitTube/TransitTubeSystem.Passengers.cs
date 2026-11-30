@@ -82,7 +82,7 @@ public sealed partial class TransitTubeSystem
             || !pod.Cargo
             || !TryComp<PullerComponent>(user, out var puller)
             || puller.Pulling is not { } pulled
-            || !HasComp<ItemComponent>(pulled) && !HasComp<EntityStorageComponent>(pulled))
+            || (!HasComp<ItemComponent>(pulled) && !HasComp<EntityStorageComponent>(pulled)))
             return false;
 
         if (!CanBoard(station, user, popup: true) || !CheckPlatformSide(station, pulled, user))
