@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Client.SubFloor;
 using Content.Shared._Starlight.TransitTube;
+using Content.Shared.Disposal.Unit;
 using Content.Shared.Disposal.Tube;
 using Robust.Client.GameObjects;
 using Robust.Shared.Map;
@@ -93,12 +95,32 @@ public sealed partial class TransitTubeVisualsSystem : EntitySystem
         };
 
         _sprite.SetDrawDepth((ent, sprite), (int)depth);
-        _sprite.SetVisible((ent, sprite), !hidden);
+        _sprite.SetVisible((ent, sprite), !hidden || IsTrayRevealed(ent));
+    }
+
+    private bool IsTrayRevealed(EntityUid pod)
+        => TryComp<DisposalHolderComponent>(pod, out var holder)
+        && (HasComp<TrayRevealedComponent>(holder.CurrentTube) || HasComp<TrayRevealedComponent>(holder.NextTube));
+
+    private void UpdateHiddenPods()
+    {
+        var query = EntityQueryEnumerator<TransitPodComponent, AppearanceComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out _, out var appearance, out var sprite))
+        {
+            if (!_appearance.TryGetData<bool>(uid, TransitPodVisuals.Hidden, out var hidden, appearance) || !hidden)
+                continue;
+
+            var visible = IsTrayRevealed(uid);
+            if (sprite.Visible != visible)
+                _sprite.SetVisible((uid, sprite), visible);
+        }
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        UpdateHiddenPods();
 
         if (_dirty.Count == 0)
             return;

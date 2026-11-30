@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Disposal.Components;
@@ -365,7 +366,13 @@ public abstract partial class SharedTransitTubeSystem : EntitySystem
         if (HasComp<MobStateComponent>(uid))
             return !pod.Cargo;
 
-        return pod.Cargo && (HasComp<ItemComponent>(uid) || HasComp<EntityStorageComponent>(uid));
+        if (!pod.Cargo)
+            return false;
+
+        if (TryComp<EntityStorageComponent>(uid, out var storage))
+            return !storage.Contents.ContainedEntities.Any(HasComp<MobStateComponent>);
+
+        return HasComp<ItemComponent>(uid);
     }
 
     [SubscribeLocalEvent]

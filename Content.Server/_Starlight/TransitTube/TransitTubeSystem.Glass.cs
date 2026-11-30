@@ -32,6 +32,9 @@ public sealed partial class TransitTubeSystem
             return;
         }
 
+        if (_proto.Resolve(ent.Comp.Material, out var old) && old.Shard is { } shard)
+            SpawnAtPosition(shard, Transform(ent).Coordinates);
+
         ent.Comp.Material = material.ID;
         Dirty(ent);
         _popup.PopupEntity(Loc.GetString("transit-tube-glass-reglazed", ("material", Loc.GetString(material.Name))), ent, args.User);

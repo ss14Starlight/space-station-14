@@ -17,6 +17,7 @@ transit-pod-brake-pulling = You reach for the emergency brake...
 transit-pod-braked = The emergency brake screeches and the pod grinds to a halt. Climb out while you can!
 transit-station-stop-requested = You press the button. The next pod will stop here.
 transit-pod-cargo-only = This pod only takes cargo.
+transit-pod-cannot-load = That does not go in a cargo pod.
 transit-pod-passengers-only = This pod only takes passengers.
 transit-pod-no-route = The pod finds no way to its destination and runs its usual route.
 transit-pod-destination-set = The pod will go to {$destination}.

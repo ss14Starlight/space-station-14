@@ -6,9 +6,11 @@ using Content.Shared.Disposal.Tube;
 using Content.Shared.DoAfter;
 using Content.Shared.Emag.Components;
 using Content.Shared.Stacks;
+using Content.Shared.Storage.Components;
 using Content.Shared.Tools.Components;
 using Content.Shared.DragDrop;
 using Content.Shared.Interaction;
+using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
@@ -50,6 +52,12 @@ public sealed partial class TransitTubeSystem
         if (!CanBoard(ent, args.User, popup: true) || !CheckPlatformSide(ent, args.User, args.User))
             return;
 
+        if (!CanCarry(pod, args.Used))
+        {
+            _popup.PopupEntity(Loc.GetString("transit-pod-cannot-load"), ent, args.User);
+            return;
+        }
+
         // Load what is in hand straight into a cargo pod.
         if (_hands.TryDrop(args.User, args.Used) && TryInsertPassenger((podUid, pod), args.Used))
             UpdateDestinations(ent);
@@ -74,11 +82,17 @@ public sealed partial class TransitTubeSystem
             || !pod.Cargo
             || !TryComp<PullerComponent>(user, out var puller)
             || puller.Pulling is not { } pulled
-            || !CanCarry(pod, pulled))
+            || !HasComp<ItemComponent>(pulled) && !HasComp<EntityStorageComponent>(pulled))
             return false;
 
         if (!CanBoard(station, user, popup: true) || !CheckPlatformSide(station, pulled, user))
             return true;
+
+        if (!CanCarry(pod, pulled))
+        {
+            _popup.PopupEntity(Loc.GetString("transit-pod-cannot-load"), station, user);
+            return true;
+        }
 
         if (TryInsertPassenger((podUid, pod), pulled))
             UpdateDestinations(station);

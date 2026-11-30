@@ -59,6 +59,12 @@ public sealed partial class TransitTubeSystem
             ? _disposalTube.GetTubeInDirection((tube, tubeComp), next)
             : null;
 
+        if (pod.Comp.Bounced
+            && tubeComp != null
+            && travel != Direction.Invalid
+            && CountWaysOn(tube, tubeComp, travel) >= 2)
+            pod.Comp.Bounced = false;
+
         UpdatePodLevel(pod, tube);
 
         if (pod.Comp.Cargo)
