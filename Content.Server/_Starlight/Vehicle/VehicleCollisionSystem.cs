@@ -14,6 +14,8 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 
@@ -52,6 +54,9 @@ public sealed partial class VehicleCollisionSystem : EntitySystem
 
         if (args.OtherFixture.Hard)
         {
+            if (args.OtherBody.BodyType == BodyType.Dynamic && !HasComp<MapGridComponent>(args.OtherEntity)) // this thing can be pushed
+                return;
+
             _audio.PlayPvs(impact, ent);
             if (ent.Comp.EjectOnCrash && _buckle.TryUnbuckle(driver, null, popup: false))
             {
