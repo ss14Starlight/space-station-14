@@ -1,53 +1,4 @@
 Entries:
-- author: Conflee
-  changes:
-  - message: (Box) Expanded the Mining Shuttle Dock so that the Mining and Cargo Shuttles can both dock at the same time now.
-    type: Tweak
-  id: 410567
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Reorganized the Medical Bay Exam Room to be less cramped and claustrophobic. Should be easier to work in now.
-    type: Tweak
-  id: 410568
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Made the maints between Atmos and Medical 2 wide in some areas to be less cramped for fighting in.
-    type: Tweak
-  id: 410569
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Labeled many APCs and Substations that were missing labels.
-    type: Tweak
-  id: 410570
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Fixed various AI blind spots that were not intentional.
-    type: Tweak
-  id: 410571
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Caws
-  changes:
-  - message: The brightness of some lights during mapping and during a live round sometimes did not match (for LEDs, for Exterior Lights). This has been fixed.
-    type: Fix
-  id: 410572
-  time: '2026-11-18T07:43:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7235
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Dark Passage and Shadow Anchor (umbrae vampire), Blink (wizard) and fultons no longer teleport you to an unexpected location if you teleport with them while dragging something or someone.
-    type: Fix
-  id: 410573
-  time: '2026-11-18T08:09:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7233
 - author: DrSmugleaf, stinkiestdog, AraiMaia.
   changes:
   - message: Chat Stacking.
@@ -2799,4 +2750,53 @@ Entries:
   id: 410966
   time: '2026-11-30T06:08:59.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7619
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a Station Goals console to Bridge (had to remove the ID console, use the one in HOP).
+    type: Add
+  id: 410967
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a Janicart. Vroom vroom.
+    type: Add
+  id: 410968
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a holopad to the Mining Bay.
+    type: Add
+  id: 410969
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Changed a wall in Radio Host to make it easier to see if your server's microphone is on.
+    type: Fix
+  id: 410970
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Fixed EVA door to be locked.
+    type: Fix
+  id: 410971
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Anchored the backup generator in AI so it doesn't shake.
+    type: Fix
+  id: 410972
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Powered an unpowered holopad outside AI Core.
+    type: Fix
+  id: 410973
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
 Order: -1
