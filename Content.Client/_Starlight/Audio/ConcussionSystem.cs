@@ -82,8 +82,11 @@ public sealed partial class ConcussionSystem : EntitySystem
     /// <summary>
     /// Concusses the local player when they stand inside or right next to the given blast.
     /// </summary>
-    public void OnExplosion(Entity<ExplosionVisualsComponent> ent)
+    public void OnExplosion(Entity<ExplosionVisualsComponent?> ent)
     {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
         if (_player.LocalEntity is not { } local || !CanHear(local))
             return;
 

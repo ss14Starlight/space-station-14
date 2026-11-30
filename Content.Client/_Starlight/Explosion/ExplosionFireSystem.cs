@@ -62,8 +62,11 @@ public sealed partial class ExplosionFireSystem : EntitySystem
     /// <summary>
     /// Starts fireball, sparks and debris of a new explosion.
     /// </summary>
-    public void StartBlast(Entity<ExplosionVisualsComponent> ent)
+    public void StartBlast(Entity<ExplosionVisualsComponent?> ent)
     {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
         var comp = ent.Comp;
         var count = comp.Intensity.Count;
         if (count == 0 || comp.Epicenter.MapId == MapId.Nullspace)

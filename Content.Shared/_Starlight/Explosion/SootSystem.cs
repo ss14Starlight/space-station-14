@@ -1,5 +1,7 @@
 using Content.Shared._Starlight.Explosion.Components;
+using Content.Shared.Maps;
 using Content.Shared.Tag;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
@@ -12,6 +14,7 @@ public sealed partial class SootSystem : EntitySystem
 
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private ITileDefinitionManager _tileDefs = default!;
 
     /// <summary>
     /// Returns true when the tile or a wall right next to it has soot.
@@ -92,4 +95,21 @@ public sealed partial class SootSystem : EntitySystem
 
         return false;
     }
+
+    [SubscribeLocalEvent]
+    private void OnTileChanged(Entity<SootGridComponent> ent, ref TileChangedEvent args)
+    {
+        var changed = false;
+        foreach (var change in args.Changes)
+        {
+            if (change.NewTile.IsEmpty || IsSubFloor(change.OldTile) && !IsSubFloor(change.NewTile))
+                changed |= ent.Comp.Tiles.Remove(change.GridIndices);
+        }
+
+        if (changed)
+            Dirty(ent);
+    }
+
+    private bool IsSubFloor(Tile tile)
+        => _tileDefs[tile.TypeId] is ContentTileDefinition { IsSubFloor: true };
 }

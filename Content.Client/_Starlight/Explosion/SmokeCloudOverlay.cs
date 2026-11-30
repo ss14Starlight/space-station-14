@@ -34,7 +34,7 @@ public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
-        => _smoke.Grids.Count > 0 || _fields.Count > 0;
+        => _smoke.Smoke.Grids.Count > 0 || _fields.Count > 0;
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -43,7 +43,7 @@ public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
         var eye = args.Viewport.Eye?.Position.Position ?? args.WorldBounds.Center;
         var blockSight = args.Viewport.Eye?.DrawFov ?? true;
 
-        foreach (var (grid, cells) in _smoke.Grids)
+        foreach (var (grid, cells) in _smoke.Smoke.Grids)
         {
             if (!_entMan.TryGetComponent<MapGridComponent>(grid, out var gridComp)
                 || !_entMan.TryGetComponent<TransformComponent>(grid, out var gridXform)

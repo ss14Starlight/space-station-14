@@ -1,8 +1,6 @@
 using Content.Server.Atmos.Components;
 using Content.Shared._Starlight.Explosion;
 using Content.Shared._Starlight.Explosion.Components;
-using Content.Shared.Maps;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -14,7 +12,6 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private ITileDefinitionManager _tileDefs = default!;
     [Dependency] private SootSystem _soot = default!;
 
     private static readonly EntProtoId SmokePrototype = "ExplosionSmoke";
@@ -112,9 +109,6 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
         }
     }
 
-    private bool IsSubFloor(Tile tile)
-        => _tileDefs[tile.TypeId] is ContentTileDefinition { IsSubFloor: true };
-
     private bool IsWallTile(EntityUid gridUid, Vector2i tile)
     {
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
@@ -128,19 +122,5 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
         }
 
         return false;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnTileChanged(Entity<SootGridComponent> ent, ref TileChangedEvent args)
-    {
-        var changed = false;
-        foreach (var change in args.Changes)
-        {
-            if (change.NewTile.IsEmpty || IsSubFloor(change.OldTile) && !IsSubFloor(change.NewTile))
-                changed |= ent.Comp.Tiles.Remove(change.GridIndices);
-        }
-
-        if (changed)
-            Dirty(ent);
     }
 }

@@ -140,8 +140,8 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnExplosionStartup(Entity<ExplosionVisualsComponent> ent, ref ComponentStartup args)
     {
-        _explosionFire.StartBlast(ent);
-        _concussion.OnExplosion(ent);
+        _explosionFire.StartBlast(ent.AsNullable());
+        _concussion.OnExplosion(ent.AsNullable());
 
         if (!_enabled)
             return;

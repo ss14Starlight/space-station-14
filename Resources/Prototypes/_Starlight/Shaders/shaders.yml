@@ -287,3 +287,8 @@
   id: ExplosionSoot
   kind: source
   path: "/Textures/_Starlight/Shaders/soot.swsl"
+
+- type: shader
+  id: ChemicalFoam
+  kind: source
+  path: "/Textures/_Starlight/Shaders/chemical_foam.swsl"

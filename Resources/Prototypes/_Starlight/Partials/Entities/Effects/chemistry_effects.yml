@@ -20,3 +20,10 @@
   components:
   - type: SmokeCloud
     color: "#e8e8e8"
+
+- type: !PartialOnly entity
+  id: Foam
+  components:
+  - type: Sprite
+    visible: false
+  - type: FoamCloud
