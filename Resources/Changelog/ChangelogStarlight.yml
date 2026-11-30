@@ -1,11 +1,4 @@
 Entries:
-- author: DrSmugleaf, stinkiestdog, AraiMaia.
-  changes:
-  - message: Chat Stacking.
-    type: Add
-  id: 410574
-  time: '2026-11-18T08:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7294
 - author: CrazyPhantom
   changes:
   - message: Added Chat stacking Settings.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410973
   time: '2026-11-30T06:09:04.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: cloudzvv
+  changes:
+  - message: 'tider mantle now has the same resistances as the base scarves](tweak: tider mantle now has the same resistances as the base scarves.'
+    type: Tweak
+  id: 410974
+  time: '2026-11-30T06:46:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7622
 Order: -1
