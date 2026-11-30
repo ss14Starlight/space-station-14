@@ -1,18 +1,4 @@
 Entries:
-- author: SirLutz
-  changes:
-  - message: MaligantTileHealing is now called HealFromTiles.
-    type: Remove
-  id: 410583
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
-  - message: HealFromTiles component is now an more modular version so admins/devs can do funny stuff with it.
-    type: Add
-  id: 410584
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
 - author: Howdyth
   changes:
   - message: Added new hairstyles for Humanoids, Thaven, and Felinoids!
@@ -2799,4 +2785,18 @@ Entries:
   id: 410982
   time: '2026-11-30T18:37:54.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7635
+- author: Rinary
+  changes:
+  - message: Added label with current shift time for ghosts above ghost buttons.
+    type: Add
+  id: 410983
+  time: '2026-11-30T18:37:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7633
+- author: Rinary
+  changes:
+  - message: Changed ghosts button row, New Life, Character Editor and Ghost Themes button hidden under new Dropdown button called Respawn, so buttons length will much more smaller and it will look better.
+    type: Tweak
+  id: 410984
+  time: '2026-11-30T18:37:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7633
 Order: -1
