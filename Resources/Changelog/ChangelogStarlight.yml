@@ -1,27 +1,6 @@
 Entries:
 - author: SirLutz
   changes:
-  - message: Antagscaling; Gunnery now counts as 1.5 Security officers, HoS as 1.5->2, Detective 0.75->1.
-    type: Tweak
-  id: 410578
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
-  - message: Carps attack now simplehostile, simplehostile like orecrabs attacked carps but they didnt fight back.
-    type: Add
-  id: 410579
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
-  - message: Increased threshhold for randomriftSharks, from one shark needing 8 crew to 12.
-    type: Tweak
-  id: 410580
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
   - message: Cleanup of my own code, following points.
     type: Fix
   id: 410581
@@ -2799,4 +2778,25 @@ Entries:
   id: 410977
   time: '2026-11-30T09:47:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7628
+- author: wonderfulnewworld
+  changes:
+  - message: Vehicles moving at crash speed will now flip flippable structures.
+    type: Add
+  id: 410978
+  time: '2026-11-30T09:47:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7626
+- author: wonderfulnewworld
+  changes:
+  - message: Fixed vehicle misprediction around unanchored objects.
+    type: Fix
+  id: 410979
+  time: '2026-11-30T09:47:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7626
+- author: wonderfulnewworld
+  changes:
+  - message: People with the Wheelchair User trait will no longer spawn in cryopods.
+    type: Fix
+  id: 410980
+  time: '2026-11-30T09:47:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7626
 Order: -1
