@@ -4,6 +4,7 @@
   # Tracker rattle
   - type: TriggerOnMobstateChange
     mobState:
+    - SoftCritical
     - Critical
     - Dead
   - type: RattleOnTrigger
@@ -19,12 +20,21 @@
 - type: !PartialOnly entity
   id: DeathRattleImplant
   components:
+  - type: TriggerOnMobstateChange
+    mobState:
+    - SoftCritical
+    - Critical
+    - Dead
   - type: RattleOnTrigger
     radioChannel: [Syndicate] # syndicate isn't default rattle channel anymore
 
 - type: !PartialOnly entity
   id: MindShieldImplant
   description: This implant will ensure loyalty to NanoTrasen and prevent mind control devices.
+  components:
+  - type: Tag
+    tags:
+    - FragileImplant
 
 - type: !PartialOnly entity
   id: RadioImplantCentcomm
@@ -35,3 +45,10 @@
   components:
   - type: RattleOnTrigger
     radioChannel: [CentCom] # List
+
+- type: !PartialOnly entity
+  id: FreedomImplant
+  description: This implant lets the user break out of hand restraints and bolas up to three times before ceasing to function anymore.
+  components:
+  - type: RemoveBolaOnTrigger
+    targetUser: true

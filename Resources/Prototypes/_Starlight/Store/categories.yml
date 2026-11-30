@@ -194,6 +194,12 @@
   id: CantripsStandard
   name: store-category-cantrips-standard
 
+# Xeno Evolutions
+
+- type: storeCategory
+  id: EvolutionsStandard
+  name: store-category-evolutions-standard
+
 # Languages
 - type: storeCategory
   id: Languages
@@ -230,3 +236,7 @@
   id: ChangelingAbilityUtility
   name: store-ling-category-utility
   priority: 2
+
+- type: storeCategory
+  id: PollenPerks
+  name: pollen-perks-category-name

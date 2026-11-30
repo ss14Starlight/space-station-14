@@ -4,6 +4,7 @@ using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Components;
 using Content.Shared.Chat;
 using Content.Shared.Chemistry.Components;
@@ -26,6 +27,7 @@ using Content.Shared._Starlight.Medical.Body.Events;
 using Content.Shared._Starlight.Medical.Body.Prototypes;
 using Content.Shared._Starlight.Medical.Body.Systems;
 using Content.Shared._Starlight.Actions.Components;
+using Content.Shared._Starlight.CosmicCult.Components;
 
 namespace Content.Server._Starlight.Medical.Body.Systems;
 
@@ -47,6 +49,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     [Dependency] private MetabolizerSystem _metabolizerSystem = default!;
 
     private static readonly ProtoId<MetabolismStagePrototype> RespirationStage = new("Respiration");
+    private const float SleepingBreathNeedMultiplier = 1f / 3f;
 
     public override void Initialize()
     {
@@ -70,6 +73,9 @@ public sealed partial class RespiratorSystem : EntitySystem
         ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.AdjustedUpdateInterval;
     }
 
+    private float GetBreathNeedMultiplier(EntityUid uid) =>
+        HasComp<SleepingComponent>(uid) ? SleepingBreathNeedMultiplier : 1f;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -85,7 +91,8 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsDead(uid))
                 continue;
 
-            UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds, respirator);
+            var breathNeedMultiplier = GetBreathNeedMultiplier(uid);
+            UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds * breathNeedMultiplier, respirator);
 
             if (!(_mobState.IsIncapacitated(uid) || _mobState.IsSoftCritical(uid) // cannot breathe in crit.
                 || HasComp<HeldBreathComponent>(uid) // Starlight Edit - hold your breath
@@ -106,6 +113,13 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             if (respirator.Saturation < respirator.SuffocationThreshold)
             {
+                if (TryComp<CosmicCultComponent>(uid, out var cultComp) && !cultComp.Respiration && !_mobState.IsIncapacitated(uid))
+                {
+                    StopSuffocation((uid, respirator));
+                    respirator.SuffocationCycles = 0;
+                    continue;
+                }
+
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
                 {
                     respirator.LastGaspEmoteTime = _gameTiming.CurTime;
@@ -143,7 +157,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (ev.Gas is null)
             return;
 
-        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume);
+        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume * GetBreathNeedMultiplier(entity.Owner));
 
         var inhaleEv = new InhaledGasEvent(gas);
         RaiseLocalEvent(entity, ref inhaleEv);

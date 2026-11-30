@@ -43,6 +43,8 @@
   name: soviet encryption key
   description: Priyom. Priyom.
   components:
+  - type: Contraband # Blimpuf
+    tier: Tier3
   - type: EncryptionKey
     channels:
     - Soviet
@@ -55,11 +57,13 @@
       state: soviet_label
 
 - type: entity
-  parent: [ EncryptionKey, BaseCargoContraband ]
+  parent: [ EncryptionKey, BaseSalvageContraband ]
   id: EncryptionKeyExpedition
   name: expedition encryption key
   description: An encryption key used by daring explorers.
   components:
+  - type: Contraband # Blimpuf
+    tier: Tier3
   - type: EncryptionKey
     channels:
     - Expedition
@@ -72,7 +76,7 @@
       state: expedition_label
 
 - type: entity
-  parent: [ EncryptionKey, BaseSalvageMiningContraband ]
+  parent: [ EncryptionKey, BaseSalvageContraband, BaseMiningContraband ]
   id: EncryptionKeySalvage
   name: salvage encryption key
   description: A dual encryption key used by box-loving explorers.

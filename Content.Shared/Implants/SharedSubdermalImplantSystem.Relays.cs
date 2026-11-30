@@ -1,9 +1,11 @@
+using Content.Shared._Starlight.Radio;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
+using Content.Shared.Store;
 
 namespace Content.Shared.Implants;
 
@@ -12,11 +14,15 @@ public abstract partial class SharedSubdermalImplantSystem
     public void InitializeRelay()
     {
         SubscribeLocalEvent<ImplantedComponent, MobStateChangedEvent>(RelayToImplantEvent);
-        SubscribeLocalEvent<ImplantedComponent, AfterInteractUsingEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, SuicideEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, TransformSpeakerNameEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, TransformSpeechEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, SeeIdentityAttemptEvent>(RelayToImplantEvent);
+        SubscribeLocalEvent<ImplantedComponent, GetRadioJobIconEvent>(RelayToImplantEvent); // Starlight-edit
+
+        // Ref relays, so implants can write back into the event.
+        SubscribeLocalEvent<ImplantedComponent, CurrencyInsertAttemptEvent>(RefRelayToImplantEvent);
+        SubscribeLocalEvent<ImplantedComponent, GetStoreEvent>(RefRelayToImplantEvent);
     }
 
     /// <summary>
@@ -36,6 +42,26 @@ public abstract partial class SharedSubdermalImplantSystem
             RaiseLocalEvent(implant, relayEv);
         }
     }
+
+    /// <summary>
+    /// Relays events from the implanted entity to each implant, then copies the event back.
+    /// </summary>
+    private void RefRelayToImplantEvent<T>(Entity<ImplantedComponent> entity, ref T args) where T : notnull
+    {
+        if (!_container.TryGetContainer(entity, ImplanterComponent.ImplantSlotId, out var implantContainer))
+            return;
+
+        var relayEv = new ImplantRelayEvent<T>(args, entity);
+        foreach (var implant in implantContainer.ContainedEntities)
+        {
+            if (args is HandledEntityEventArgs { Handled: true })
+                return;
+
+            RaiseLocalEvent(implant, relayEv);
+        }
+
+        args = relayEv.Args;
+    }
 }
 
 /// <summary>
@@ -43,13 +69,13 @@ public abstract partial class SharedSubdermalImplantSystem
 /// </summary>
 public sealed class ImplantRelayEvent<T> where T : notnull
 {
-    public readonly T Event;
+    public T Args;
 
     public readonly EntityUid ImplantedEntity;
 
     public ImplantRelayEvent(T ev, EntityUid implantedEntity)
     {
-        Event = ev;
+        Args = ev;
         ImplantedEntity = implantedEntity;
     }
 }

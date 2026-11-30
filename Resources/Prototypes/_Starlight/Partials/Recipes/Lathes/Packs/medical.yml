@@ -1,0 +1,10 @@
+- type: !PartialOnly latheRecipePack
+  id: ChemistryStatic
+  recipes:
+  - !Remove 'ClothingEyesGlassesChemical'
+
+- type: !PartialOnly latheRecipePack
+  id: MedicalStatic
+  recipes:
+  - VehicleWheelchairBlueFolded
+  - VehicleWheelchairRedFolded

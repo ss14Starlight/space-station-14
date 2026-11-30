@@ -30,6 +30,9 @@
   id: Arachnid
 
 - type: Tag
+  id: AtmosFireHelmet # ConstructionGraph: AtmosianHelmet
+
+- type: Tag
   id: AutoMender
 
 - type: Tag
@@ -144,6 +147,12 @@
   id: CasinoChip
 
 - type: Tag
+  id: CD
+
+- type: Tag
+  id: CDCase
+
+- type: Tag
   id: CentcommVibroblade
 
 - type: Tag
@@ -186,6 +195,9 @@
   id: Citrus # Artifact citrus trigger
 
 - type: Tag
+  id: Cloning # BountySalvageCloning
+
+- type: Tag
   id: CluwneBeastWearable
 
 - type: Tag
@@ -193,6 +205,12 @@
 
 - type: Tag
   id: CombatRemote # Tag: used on the RemoteSignallerCombat
+
+- type: Tag
+  id: CommieBasicWeapon # BountySalvageCommieWeapons
+
+- type: Tag
+  id: CommieAdvancedWeapon # BountySalvageAKMS
 
 - type: Tag
   id: CommieID # BountySalvageCommieID
@@ -225,6 +243,9 @@
   id: DamagedShadekinCore
 
 - type: Tag
+  id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
+
+- type: Tag
   id: DeificEncounterTraitBackground
 
 - type: Tag
@@ -247,6 +268,9 @@
 
 - type: Tag
   id: DogEmotes
+
+- type: Tag
+  id: DragonMeat # BountySalvageDragon
 
 - type: Tag
   id: Drone
@@ -327,6 +351,9 @@
   id: FringeTraitBackground
 
 - type: Tag
+  id: FragileImplant # Implant disintegrates on extraction
+
+- type: Tag
   id: FrontierTraitBackground
 
 - type: Tag
@@ -349,6 +376,15 @@
 
 - type: Tag
   id: GrenadeLessLethal #Ammo for the peacekeeper
+
+- type: Tag
+  id: GunUpgradeDamageExp
+
+- type: Tag
+  id: GunUpgradeRangeExp
+
+- type: Tag
+  id: GunUpgradeReloadSpeedExp
 
 - type: Tag
   id: GygaxArmor
@@ -379,6 +415,12 @@
 
 - type: Tag
   id: HandheldEngineeringMonitor #CE's handheld monitor
+
+- type: Tag
+  id: HardsuitMining
+
+- type: Tag
+  id: Heart
 
 - type: Tag
   id: HighTierCell #Blacklist for stunprod, used by the hyper and microreactor.
@@ -456,6 +498,9 @@
   id: K9Wearable
 
 - type: Tag
+  id: Keg # BountySalvageKeg
+
+- type: Tag
   id: L6Saw
 
 - type: Tag
@@ -490,6 +535,9 @@
 
 - type: Tag
   id: MagazineBoxBoltRifle
+
+- type: Tag
+  id: MetalHydrogenHelmet # ConstructionGraph: AtmosianHelmet
 
 - type: Tag
   id: CartridgeImpactBolt
@@ -582,6 +630,9 @@
   id: MechReactor
 
 - type: Tag
+  id: MechReactorExpedition # BountySalvageReactor
+
+- type: Tag
   id: MechThruster
 
 - type: Tag
@@ -604,7 +655,19 @@
   id: MimeMask #used in the security mime mask crafting graph
 
 - type: Tag
+  id: MiningTicket
+
+- type: Tag
   id: ModularBarrel
+
+- type: Tag
+  id: ModularHudGoggles
+
+- type: Tag
+  id: ModularHudSingleEye
+
+- type: Tag
+  id: ModularHudSyndicate
 
 - type: Tag
   id: ModuleBlacklistXenoborgEngiWeapon
@@ -640,6 +703,9 @@
   id: OmniCyberEyes
 
 - type: Tag
+  id: Outbreak
+
+- type: Tag
   id: OvenMachineBoard
 
 - type: Tag
@@ -673,6 +739,9 @@
   id: PowerCellTiny
 
 - type: Tag
+  id: Protolathe # BountyProtolatheMachineBoard
+
+- type: Tag
   id: PrototypeJawsOfLife
 
 - type: Tag
@@ -680,9 +749,6 @@
 
 - type: Tag
   id: RemoteSignallerAdvanced # Crafting whitelist: Advanced Deadman remote trigger
-
-- type: Tag
-  id: RequiredForLmgTag
 
 - type: Tag
   id: Resomi
@@ -711,7 +777,13 @@
   id: Salad # BountySalad
 
 - type: Tag
+  id: SalvageExperimentStar
+
+- type: Tag
   id: SalvageTicket
+
+- type: Tag
+  id: JobIconSalvage
 
 - type: Tag
   id: Sausage # MetamorphRecipe: FoodSausageBun
@@ -819,13 +891,13 @@
   id: TiderAnvilParts
 
 - type: Tag
-  id: TrashBagBlue
-
-- type: Tag
   id: UnDissolvable
 
 - type: Tag
   id: USSPTraitBackground
+
+- type: Tag
+  id: Vodkizine # BountySalvageVodkizine
 
 - type: Tag
   id: Vial
@@ -834,7 +906,13 @@
   id: VinylSleeve # Storage whitelist: RecordMilkCrate, SyndicateMilkCrate
 
 - type: Tag
+  id: VinylSleeveFit
+
+- type: Tag
   id: WallmountMassScannerElectronics
+
+- type: Tag
+  id: WhitelistChameleonCollar # Chameleon key for chameleon collars
 
 - type: Tag
   id: Wizard
@@ -846,7 +924,22 @@
   id: RawXenoMeat #BountySalvageRawXenoMeat
 
 - type: Tag
+  id: Xeno
+
+- type: Tag
+  id: XenoBorgCrusher
+
+- type: Tag
+  id: XenoEmotes
+
+- type: Tag
   id: XenomoproachWearable # Allows xenomoproach to wear it, really only used for headsets. No system in place to use differing displacements for something with a given prefix/suffix, so this is needed for now.
 
 - type: Tag
   id: XenosDisasterSurvivorTraitBackground
+
+- type: Tag
+  id: StationRadioCircuitboard
+
+- type: Tag
+  id: AirlockCyclerElectronics # ConstructionGraph: AirlockCycler

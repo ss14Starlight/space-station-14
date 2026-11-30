@@ -1,7 +1,7 @@
 - type: entity
   name: SPKA
   id: WeaponSPKA
-  parent: [WeaponProtoKineticAcceleratorBase, BaseSalvageContraband]
+  parent: [ BaseContrabandTier2, WeaponProtoKineticAcceleratorBase, BaseSalvageContraband ]
   description: Fires a barrage of low-damage kinetic bolts at a short range.
   components:
   - type: Sprite
@@ -58,7 +58,7 @@
 - type: entity
   name: Regulator
   id: WeaponRegulator
-  parent: [WeaponProtoKineticAcceleratorBase, BaseSalvageContraband]
+  parent: [ BaseContrabandTier2, WeaponProtoKineticAcceleratorBase, BaseSalvageContraband ]
   description: Vulkan Industries competitor to the standard Appraisal tool, better used on more durable products.
   components:
   - type: Sprite
@@ -87,10 +87,10 @@
   - type: Gun
     fireRate: 1
     selectedMode: SemiAuto
-    angleDecay: 45
-    minAngle: 21
-    maxAngle: 32
     angleIncrease: 5
+    minAngle: 1
+    maxAngle: 20
+    angleDecay: 9
     projectileSpeed: 20
     availableModes:
     - SemiAuto
@@ -123,7 +123,7 @@
 - type: entity
   name: Chain Accelerator
   id: WeaponChainAccelerator
-  parent: [WeaponProtoKineticAcceleratorBase, BaseSalvageContraband]
+  parent: [ BaseContrabandTier2, WeaponProtoKineticAcceleratorBase, BaseSalvageContraband ]
   description: Fires a steady stream of low-damage kinetic bolts at a short range.
   components:
   - type: Sprite
@@ -187,3 +187,72 @@
   - type: GunRequiresWield
   - type: UseDelay
     delay: 1
+
+- type: entity
+  name: VM97
+  id: Weaponpkashotgun
+  parent: [ BaseContrabandTier2, WeaponProtoKineticAcceleratorBase, BaseSalvageContraband ]
+  description: The Vulcan Model 2497 "Wreck Sweeper", modified with a duct taped crusher dagger for stabbing and prying.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Basic/vm97.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _Starlight/Objects/Weapons/Guns/Basic/vm97.rsi
+    size: Large
+    shape:
+    - 0,0,4,0
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Guns/Basic/vm97.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Belt
+  - type: UpgradeableGun
+    whitelist:
+      tags:
+      - PKAUpgrade
+  - type: ContainerContainer
+    containers:
+      upgrades: !type:Container
+  - type: BasicEntityAmmoProvider
+    proto: BulletKineticSpread
+    capacity: 2
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1.5
+    damage:
+      types:
+        Piercing: 12
+        Structural: 15
+    animation: WeaponArcThrust
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 3.75
+    rechargeSound:
+      path: /Audio/Weapons/Guns/Bolt/lmg_bolt_closed.ogg
+      params:
+        pitch: 1.1
+        variation: 0.08
+  - type: Gun
+    projectileSpeed: 20
+    fireRate: 1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/kinetic_accel.ogg
+      params:
+        pitch: 1.1
+        variation: 0.12
+  - type: Tool
+    qualities:
+      - Prying
+    useSound:
+      path: /Audio/Items/crowbar.ogg
+  - type: Prying
+    useSoundOnDoafter: /Audio/_Starlight/Machines/airlock_pry.ogg
+    playSoundOnDoafter: true
+  - type: GunRequiresWield
+  - type: UseDelay
+    delay: 1
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -25
