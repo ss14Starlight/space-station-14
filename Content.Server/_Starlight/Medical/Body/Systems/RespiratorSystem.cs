@@ -26,6 +26,7 @@ using Content.Shared._Starlight.Medical.Body.Components;
 using Content.Shared._Starlight.Medical.Body.Events;
 using Content.Shared._Starlight.Medical.Body.Prototypes;
 using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared._Starlight.Medical.Cpr;
 using Content.Shared._Starlight.Actions.Components;
 using Content.Shared._Starlight.CosmicCult.Components;
 
@@ -94,21 +95,12 @@ public sealed partial class RespiratorSystem : EntitySystem
             var breathNeedMultiplier = GetBreathNeedMultiplier(uid);
             UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds * breathNeedMultiplier, respirator);
 
-            if (!(_mobState.IsIncapacitated(uid) || _mobState.IsSoftCritical(uid) // cannot breathe in crit.
-                || HasComp<HeldBreathComponent>(uid) // Starlight Edit - hold your breath
-                || HasComp<WrappedComponent>(uid))) // Starlight Edit - cannot breathe while wrapped in a web
+            var cannotBreathe = _mobState.IsIncapacitated(uid) || _mobState.IsSoftCritical(uid);
+            if (!cannotBreathe
+                && !HasComp<HeldBreathComponent>(uid) // Starlight Edit - hold your breath
+                && !HasComp<WrappedComponent>(uid)) // Starlight Edit - cannot breathe while wrapped in a web
             {
-                switch (respirator.Status)
-                {
-                    case RespiratorStatus.Inhaling:
-                        Inhale((uid, respirator));
-                        respirator.Status = RespiratorStatus.Exhaling;
-                        break;
-                    case RespiratorStatus.Exhaling:
-                        Exhale((uid, respirator));
-                        respirator.Status = RespiratorStatus.Inhaling;
-                        break;
-                }
+                AdvanceBreath((uid, respirator));
             }
 
             if (respirator.Saturation < respirator.SuffocationThreshold)
@@ -141,9 +133,36 @@ public sealed partial class RespiratorSystem : EntitySystem
     }
 
     public void Inhale(Entity<RespiratorComponent?> entity)
+        => TryInhale(entity);
+
+    [SubscribeLocalEvent]
+    private void OnCprCompression(Entity<RespiratorComponent> ent, ref CprCompressionEvent args)
+    {
+        if (HasComp<HeldBreathComponent>(ent.Owner) || HasComp<WrappedComponent>(ent.Owner))
+            return;
+
+        AdvanceBreath(ent);
+    }
+
+    private void AdvanceBreath(Entity<RespiratorComponent> ent)
+    {
+        switch (ent.Comp.Status)
+        {
+            case RespiratorStatus.Inhaling:
+                Inhale(new Entity<RespiratorComponent?>(ent.Owner, ent.Comp));
+                ent.Comp.Status = RespiratorStatus.Exhaling;
+                break;
+            case RespiratorStatus.Exhaling:
+                Exhale(ent);
+                ent.Comp.Status = RespiratorStatus.Inhaling;
+                break;
+        }
+    }
+
+    private bool TryInhale(Entity<RespiratorComponent?> entity)
     {
         if (!Resolve(entity, ref entity.Comp, logMissing: false))
-            return;
+            return false;
 
         // Inhale gas
         var ev = new InhaleLocationEvent
@@ -155,7 +174,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         ev.Gas ??= _atmosSys.GetContainingMixture(entity.Owner, excite: true);
 
         if (ev.Gas is null)
-            return;
+            return false;
 
         var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume * GetBreathNeedMultiplier(entity.Owner));
 
@@ -163,10 +182,11 @@ public sealed partial class RespiratorSystem : EntitySystem
         RaiseLocalEvent(entity, ref inhaleEv);
 
         if (inhaleEv.Handled && inhaleEv.Succeeded)
-            return;
+            return true;
 
         // If nothing could inhale the gas give it back.
         _atmosSys.Merge(ev.Gas, gas);
+        return false;
     }
 
     public void Exhale(Entity<RespiratorComponent> entity)
@@ -225,6 +245,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         var ev = new InhaleLocationEvent
         {
             Respirator = ent.Comp,
+            CheckOnly = true,
         };
         RaiseLocalEvent(ent, ref ev);
 
@@ -470,7 +491,10 @@ public sealed partial class RespiratorSystem : EntitySystem
 /// <param name="Gas">The gas that gets returned, null if there is none.</param>
 /// <param name="Respirator">The Respirator component of the entity attempting to inhale</param>
 [ByRefEvent]
-public record struct InhaleLocationEvent(GasMixture? Gas, RespiratorComponent Respirator);
+public record struct InhaleLocationEvent(GasMixture? Gas, RespiratorComponent Respirator)
+{
+    public bool CheckOnly;
+}
 
 /// <summary>
 /// Event raised when an entity first tries to exhale a gas, determines where the gas they're exhaling will be sent.

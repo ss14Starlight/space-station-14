@@ -1,0 +1,8 @@
+- type: alert
+  id: Cpr
+  clickEvent: !type:CprStopAlertEvent
+  icons:
+  - sprite: /Textures/Objects/Specific/Medical/defib.rsi
+    state: icon
+  name: cpr-alert-name
+  description: cpr-alert-description

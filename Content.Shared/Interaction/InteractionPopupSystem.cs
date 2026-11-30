@@ -57,6 +57,11 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         if (args.Handled || user == target)
             return;
 
+        // Starlight - start
+        if (TryHandleCprInteraction(component, args, target, user))
+            return;
+        // Starlight - end
+
         //Handling does nothing and this thing annoyingly plays way too often.
         // HUH? What does this comment even mean?
 
