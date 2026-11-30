@@ -1,844 +1,4 @@
 Entries:
-- author: Makeshift
-  changes:
-  - message: (Downpour) Removed the duplicate air alarm outside of library.
-    type: Fix
-  id: 410456
-  time: '2026-11-14T21:44:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7230
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added missing vacuum markers to the outside of the station.
-    type: Fix
-  id: 410457
-  time: '2026-11-14T21:44:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7230
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added more missing tiles under doors.
-    type: Fix
-  id: 410458
-  time: '2026-11-14T21:44:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7230
-- author: Makeshift
-  changes:
-  - message: (Downpour) Removed collision on some platforms in CMO and RD's bedroom, to allow dragging a locker up them.
-    type: Fix
-  id: 410459
-  time: '2026-11-14T21:44:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7230
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Added new radio host equipment.
-    type: Add
-  id: 410460
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Added a few lights to adjust to new lighting changes.
-    type: Add
-  id: 410461
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Added a hatchet to gen pop island.
-    type: Add
-  id: 410462
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added a few maints locker to maints cargo.
-    type: Add
-  id: 410463
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added potential room. A new blank room with the potential to be whatever you want it to be.
-    type: Add
-  id: 410464
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added a few hardhats to roboticist.
-    type: Add
-  id: 410465
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added a few lights around the map.
-    type: Add
-  id: 410466
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added a few ushankas in arrivals maints.
-    type: Add
-  id: 410467
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Fixed a glass window blocking gravity rooms door.
-    type: Fix
-  id: 410468
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: Cvlancer
-  changes:
-  - message: (Manor) Fixed shuttle construction bay vendomat being empty.
-    type: Fix
-  id: 410469
-  time: '2026-11-14T22:08:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7232
-- author: wonderfulnewworld
-  changes:
-  - message: Moproach and cleanbot won't repetitively clean water puddles after footprints.
-    type: Fix
-  id: 410470
-  time: '2026-11-15T00:26:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7244
-- author: wonderfulnewworld
-  changes:
-  - message: Administrative HUDs no longer see access reader settings.
-    type: Remove
-  id: 410471
-  time: '2026-11-15T10:04:26.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7243
-- author: wonderfulnewworld
-  changes:
-  - message: Increase cost of most modular hud modules a little.
-    type: Tweak
-  id: 410472
-  time: '2026-11-15T10:04:26.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7243
-- author: wonderfulnewworld
-  changes:
-  - message: Moved mindshield module to t2.
-    type: Tweak
-  id: 410473
-  time: '2026-11-15T10:04:26.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7243
-- author: wonderfulnewworld
-  changes:
-  - message: Skills and Administrative HUDs can see ID accesses again.
-    type: Fix
-  id: 410474
-  time: '2026-11-15T10:04:26.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7243
-- author: redmushie
-  changes:
-  - message: Stray rads.
-    type: Fix
-  id: 410475
-  time: '2026-11-15T10:31:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7254
-- author: redmushie
-  changes:
-  - message: Disabled remote cyborg control pending some bugfixes. Coming soon!
-    type: Remove
-  id: 410476
-  time: '2026-11-15T10:59:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7252
-- author: Rinary
-  changes:
-  - message: Fixed exploit when you can latejoin and bypass any role checks(including playime, whitelist, role ban).
-    type: Fix
-  id: 410477
-  time: '2026-11-15T13:14:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7255
-- author: to01
-  changes:
-  - message: Added more weh plushies to the trinkets menu
-    type: Add
-  id: 410478
-  time: '2026-11-15T14:12:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7184
-- author: SevenShades
-  changes:
-  - message: Added admin logging for supermatter deleting entities.
-    type: Add
-  id: 410479
-  time: '2026-11-15T14:37:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7251
-- author: Teddiousbear
-  changes:
-  - message: NTNC Marine Hardsuit Armor values.
-    type: Tweak
-  id: 410480
-  time: '2026-11-15T14:57:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7227
-- author: AnyTap
-  changes:
-  - message: Added CSD Mantle.
-    type: Add
-  id: 410481
-  time: '2026-11-15T14:57:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7126
-- author: Rinary
-  changes:
-  - message: Added ability to change game brightness(all world view) in settings.
-    type: Add
-  id: 410482
-  time: '2026-11-15T15:30:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7238
-- author: Rinary
-  changes:
-  - message: Added ability to change light sources brightness(only in-game sources like lamps) in settings.
-    type: Add
-  id: 410483
-  time: '2026-11-15T15:30:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7238
-- author: Rinary
-  changes:
-  - message: Added Global Illumination, system which makes light bounce from walls and simulates lighting better (Can be called as DDGI in 3D games).
-    type: Add
-  id: 410484
-  time: '2026-11-15T15:30:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7238
-- author: CommanderAlex365
-  changes:
-  - message: Made it possible to tap aquarium glass, please don't disturb the fish.
-    type: Add
-  id: 410485
-  time: '2026-11-15T17:21:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7250
-- author: Rinary
-  changes:
-  - message: Fixed new latejoin bug caused by exploit fix. You should be able to latejoin with character on job even if it's not in priority list.
-    type: Fix
-  id: 410486
-  time: '2026-11-15T17:44:36.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7260
-- author: Ohelig
-  changes:
-  - message: Signal buttons and airlock buttons will always have an outline when hovering instead of being blocked by the button frame.
-    type: Fix
-  id: 410487
-  time: '2026-11-16T04:32:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7248
-- author: Ohelig
-  changes:
-  - message: (Cluster) Fixed Evac Shuttle being 300kpa overpressure.
-    type: Fix
-  id: 410488
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Renamed Salvage Bay APC and Air Alarm to Mining Bay.
-    type: Fix
-  id: 410489
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added airlock controller to Mining dock. Enjoy!
-    type: Add
-  id: 410490
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added airlock controller to TEG. Enjoy!
-    type: Add
-  id: 410491
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added a missing disposal unit to the Space Bar.
-    type: Add
-  id: 410492
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added another Chemistry locker.
-    type: Add
-  id: 410493
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Moved the Radio Host's shutters button to somewhere you can reach.
-    type: Fix
-  id: 410494
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added pipe docking standards to each dock and escape pod.
-    type: Fix
-  id: 410495
-  time: '2026-11-16T04:32:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7246
-- author: neomoth
-  changes:
-  - message: You can now pin basically every window in the game. This will prevent it from being closed with the escape key until unpinned.
-    type: Add
-  id: 410496
-  time: '2026-11-16T05:05:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7221
-- author: SevenShades
-  changes:
-  - message: Added admin logging to taser knockdowns.
-    type: Add
-  id: 410497
-  time: '2026-11-16T05:34:58.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7219
-- author: SevenShades
-  changes:
-  - message: Expanded deimplanter whitelists to include all MindShield variants.
-    type: Tweak
-  id: 410498
-  time: '2026-11-16T06:00:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7274
-- author: neomoth
-  changes:
-  - message: Finally fix the melee swing animation to render correctly when camera is rotated.
-    type: Fix
-  id: 410499
-  time: '2026-11-16T06:21:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7273
-- author: SevenShades
-  changes:
-  - message: Added a MedTak paperwork module.
-    type: Add
-  id: 410500
-  time: '2026-11-16T07:29:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7275
-- author: SevenShades
-  changes:
-  - message: Removed Emag immunity on MedTak silicons.
-    type: Remove
-  id: 410501
-  time: '2026-11-16T07:29:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7275
-- author: SevenShades
-  changes:
-  - message: The MedTak hypospray can be used on Reptilians again.
-    type: Tweak
-  id: 410502
-  time: '2026-11-16T07:29:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7275
-- author: neomoth
-  changes:
-  - message: Potentially fix some sprite layering issues that occur on reconnect without relaunching the game.
-    type: Fix
-  id: 410503
-  time: '2026-11-16T07:53:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7277
-- author: Johnny
-  changes:
-  - message: Added pre-filled variants of shipping containers.
-    type: Add
-  id: 410504
-  time: '2026-11-16T11:07:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7278
-- author: SevenShades
-  changes:
-  - message: Added injector ports, a hand implant that allows Reptilians to use hyposprays, and speeds up injections.
-    type: Add
-  id: 410505
-  time: '2026-11-16T12:43:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7282
-- author: SevenShades
-  changes:
-  - message: Added armoured assault cleanbots for MedTak.
-    type: Add
-  id: 410506
-  time: '2026-11-16T13:18:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7253
-- author: Infiniteb1u3
-  changes:
-  - message: New keybind option - Interact with other hand, pressing it has your active hand interact with your inactive hand, (Unbound by default).
-    type: Add
-  id: 410507
-  time: '2026-11-16T13:18:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7259
-- author: wonderfulnewworld
-  changes:
-  - message: Added prescription skills glasses, prescription administration glasses, and diagnostic goggles.
-    type: Add
-  id: 410508
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: HoP can now choose their eyewear.
-    type: Add
-  id: 410509
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: Removed musician shades.
-    type: Remove
-  id: 410510
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: All jobs that spawned with sunglasses/cheap sunglasses before now spawn with modular ones.
-    type: Tweak
-  id: 410511
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: All jobs now either have a prescription option or have access to at least 1 frame that supports the prescription module, for the short-sighted trait.
-    type: Tweak
-  id: 410512
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: The black and white module now overwrites hud color apperance, like the noir and blue noir ones.
-    type: Tweak
-  id: 410513
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: wonderfulnewworld
-  changes:
-  - message: Generic modular sunglasses no longer count towards the misc glasses steal objective.
-    type: Fix
-  id: 410514
-  time: '2026-11-16T13:46:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7266
-- author: Vincolan
-  changes:
-  - message: Breaking news console.
-    type: Add
-  id: 410515
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
-  - message: Returns Camera to the Base Reporter Loadout so Reporter can choose between PDA app and normal camera.
-    type: Add
-  id: 410516
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
-  - message: Changed Reporter Holopin from Neck slot to misc slot.
-    type: Fix
-  id: 410517
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: Vincolan
-  changes:
-  - message: Changed Reporter SOP. Reporter now has tools guide inside his SOP and work guidelines.
-    type: Tweak
-  id: 410518
-  time: '2026-11-16T13:46:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7239
-- author: adroithill
-  changes:
-  - message: Added portable MedTak camera monitor
-    type: Add
-  id: 410519
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added MedTak Camera monitor
-    type: Add
-  id: 410520
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added cameras to MedTak hardsuits
-    type: Tweak
-  id: 410521
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added cameras to MedTak sillicons
-    type: Tweak
-  id: 410522
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: adroithill
-  changes:
-  - message: Added portable MedTak camera monitor to MedTak dispatcher's backpack
-    type: Tweak
-  id: 410523
-  time: '2026-11-16T14:17:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7264
-- author: efzapa
-  changes:
-  - message: Added recipes for empty medkits and chem bottle kits to the MedTak Lathe.
-    type: Add
-  id: 410524
-  time: '2026-11-16T14:17:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7229
-- author: Reestock
-  changes:
-  - message: Syndicate visors now use the modular HUDs system.
-    type: Tweak
-  id: 410525
-  time: '2026-11-16T15:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7271
-- author: Reestock
-  changes:
-  - message: Blank syndicate visors can now be purchased from uplinks and printed at most fabricators when emagged.
-    type: Add
-  id: 410526
-  time: '2026-11-16T15:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7271
-- author: WNP78
-  changes:
-  - message: Fix client hang with plumbing smart dispensers.
-    type: Fix
-  id: 410527
-  time: '2026-11-16T19:20:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7284
-- author: Citrea
-  changes:
-  - message: Carpetium now feeds and hydrates moths.
-    type: Tweak
-  id: 410528
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat carpets.
-    type: Tweak
-  id: 410529
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat curtains.
-    type: Tweak
-  id: 410530
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat posters.
-    type: Tweak
-  id: 410531
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat wall flags.
-    type: Tweak
-  id: 410532
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can now eat web buildings and items.
-    type: Tweak
-  id: 410533
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Citrea
-  changes:
-  - message: Moths can no longer eat insulated gloves and rubber boots.
-    type: Tweak
-  id: 410534
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Swonki
-  changes:
-  - message: ITG no longer cuts all crew pay, only security and command.
-    type: Tweak
-  id: 410535
-  time: '2026-11-17T02:46:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7256
-- author: STARLIGHT TEAM
-  changes:
-  - message: There is no longer a cost associated with retracting/disabling toggled ling abilities. Retract your arm blades freely.
-    type: Remove
-  id: 410536
-  time: '2026-11-17T02:46:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7291
-- author: STARLIGHT TEAM
-  changes:
-  - message: Toggled abilities like both arm blades, chameleon skin, and strained muscles had their chemical cost raised to accommodate.
-    type: Tweak
-  id: 410537
-  time: '2026-11-17T02:46:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7291
-- author: neomoth
-  changes:
-  - message: Fix a bug with stains that caused error spam in console.
-    type: Fix
-  id: 410538
-  time: '2026-11-17T02:46:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7292
-- author: Cvlancer
-  changes:
-  - message: (Kiloton, Lagan, Manor, Ming, Oasis, Orwell, Starboard, Sepultum.) Added breaking news console to newsroom.
-    type: Add
-  id: 410539
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added roboticist locker to roboticist.
-    type: Add
-  id: 410540
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added a new disposal route in disposals maints that leads to another maints.
-    type: Add
-  id: 410541
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: Cvlancer
-  changes:
-  - message: (Kilo) Changed roboticist lockers a little.
-    type: Tweak
-  id: 410542
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: Cvlancer
-  changes:
-  - message: (Ming) Fixed laundry room station beacon.
-    type: Fix
-  id: 410543
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: Cvlancer
-  changes:
-  - message: (Sepultum) Fixed vents not being linked to an air alarm.
-    type: Fix
-  id: 410544
-  time: '2026-11-17T19:14:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7297
-- author: DocMoth
-  changes:
-  - message: Added new Lago Markings.
-    type: Add
-  id: 410545
-  time: '2026-11-17T19:47:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7280
-- author: DocMoth
-  changes:
-  - message: Added another point for head markings for Lagos.
-    type: Tweak
-  id: 410546
-  time: '2026-11-17T19:47:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7280
-- author: DocMoth
-  changes:
-  - message: Corrected missing FTL Lago marking entries.
-    type: Fix
-  id: 410547
-  time: '2026-11-17T19:47:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7280
-- author: Caws
-  changes:
-  - message: (Silica) Added new radio equipment to Radio Host.
-    type: Add
-  id: 410548
-  time: '2026-11-18T06:48:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7307
-- author: Caws
-  changes:
-  - message: (Silica) Breaking news console added to Reporter.
-    type: Add
-  id: 410549
-  time: '2026-11-18T06:48:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7307
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Breaking news console added to Reporter.
-    type: Add
-  id: 410550
-  time: '2026-11-18T06:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7306
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Added new radio equipment to Radio Host.
-    type: Add
-  id: 410551
-  time: '2026-11-18T06:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7306
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Moved the Funding Allocation Computer from QM to HOP.
-    type: Tweak
-  id: 410552
-  time: '2026-11-18T06:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7306
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Fixed a service intercom in HOP that was on the wrong side of the wall.
-    type: Fix
-  id: 410553
-  time: '2026-11-18T06:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7306
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Fixed an unpowered disposal unit just south of HOP / north of Theatre.
-    type: Fix
-  id: 410554
-  time: '2026-11-18T06:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7306
-- author: Caws
-  changes:
-  - message: (Hotel) New Radio Host equipment.
-    type: Add
-  id: 410555
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Breaking news console added to Reporter.
-    type: Add
-  id: 410556
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Added a fax machine to Chemistry.
-    type: Add
-  id: 410557
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Fixed a floating light in IAA.
-    type: Fix
-  id: 410558
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Fixed the tinting windows in Radio Host's break room.
-    type: Fix
-  id: 410559
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Ian has been found and returned to HOP after having a very long vacation away from Hotel.
-    type: Fix
-  id: 410560
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) The station beacon in Mining now says 'Mining' instead of 'Savlage'.
-    type: Fix
-  id: 410561
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Caws
-  changes:
-  - message: (Hotel) Those lockers you hate in the Bridge Hallway are now wall lockers instead of floor lockers.
-    type: Fix
-  id: 410562
-  time: '2026-11-18T07:11:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7305
-- author: Conflee
-  changes:
-  - message: (Box) Added Door Mats and the Breaking News Console.
-    type: Add
-  id: 410563
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Moved AI Core to a new proper Satellite on the south-east side of the station. Much larger, more isolated but also very secure still.
-    type: Tweak
-  id: 410564
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Converted the old AI Core in the middle of the station into the new Gravity Generator and Station Anchor room, and moved EVA to the south junction giving it more space for more Suit Storage.
-    type: Tweak
-  id: 410565
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Converted the old EVA room into the new AI Upload room, with 2 AI Upload Consoles, 2 AI Restoration Consoles, an AI Law Boards crate, etc.
-    type: Tweak
-  id: 410566
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Expanded the Mining Shuttle Dock so that the Mining and Cargo Shuttles can both dock at the same time now.
-    type: Tweak
-  id: 410567
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Reorganized the Medical Bay Exam Room to be less cramped and claustrophobic. Should be easier to work in now.
-    type: Tweak
-  id: 410568
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Made the maints between Atmos and Medical 2 wide in some areas to be less cramped for fighting in.
-    type: Tweak
-  id: 410569
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Labeled many APCs and Substations that were missing labels.
-    type: Tweak
-  id: 410570
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Conflee
-  changes:
-  - message: (Box) Fixed various AI blind spots that were not intentional.
-    type: Tweak
-  id: 410571
-  time: '2026-11-18T07:11:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7301
-- author: Caws
-  changes:
-  - message: The brightness of some lights during mapping and during a live round sometimes did not match (for LEDs, for Exterior Lights). This has been fixed.
-    type: Fix
-  id: 410572
-  time: '2026-11-18T07:43:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7235
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Dark Passage and Shadow Anchor (umbrae vampire), Blink (wizard) and fultons no longer teleport you to an unexpected location if you teleport with them while dragging something or someone.
-    type: Fix
-  id: 410573
-  time: '2026-11-18T08:09:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7233
-- author: DrSmugleaf, stinkiestdog, AraiMaia.
-  changes:
-  - message: Chat Stacking.
-    type: Add
-  id: 410574
-  time: '2026-11-18T08:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7294
-- author: CrazyPhantom
-  changes:
-  - message: Added Chat stacking Settings.
-    type: Add
-  id: 410575
-  time: '2026-11-18T08:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7294
 - author: CrazyPhantom
   changes:
   - message: Fixed some issues with Chat Stacking.
@@ -2799,4 +1959,844 @@ Entries:
   id: 410855
   time: '2026-11-26T18:06:21.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7429
+- author: baltdev, Floximo
+  changes:
+  - message: Unidentified corpses now may be most species (excluding Vox, IPCs, Experiments, and Neocytes), with up to 3 markings.
+    type: Tweak
+  id: 410856
+  time: '2026-11-26T19:17:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7410
+- author: baltdev, Floximo
+  changes:
+  - message: Unidentified corpses are now unrevivable, after discussion with maintainers.
+    type: Tweak
+  id: 410857
+  time: '2026-11-26T19:17:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7410
+- author: Talirson
+  changes:
+  - message: Terror spider slime and poison webs now respect a lizard's thick scales and any injection ports.
+    type: Tweak
+  id: 410858
+  time: '2026-11-26T19:42:03.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7467
+- author: Rinary
+  changes:
+  - message: Fixed bug when non-active NPC can fall asleep.
+    type: Fix
+  id: 410859
+  time: '2026-11-26T21:43:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7465
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't deconstruct comfortable benches.
+    type: Fix
+  id: 410860
+  time: '2026-11-26T21:43:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7466
+- author: baltdev
+  changes:
+  - message: Resprited the Abyssium Ingot, Core, and Ore sprites.
+    type: Tweak
+  id: 410861
+  time: '2026-11-26T21:43:21.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7469
+- author: Rinary
+  changes:
+  - message: Fixed bug when disabled shuttle call spams with announcements while zeds are winning.
+    type: Fix
+  id: 410862
+  time: '2026-11-26T22:19:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7476
+- author: Rinary
+  changes:
+  - message: Fixed bug when you're able to pickup hardsuit helmet from cryo storage.
+    type: Fix
+  id: 410863
+  time: '2026-11-26T22:40:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7458
+- author: RedSpeeds
+  changes:
+  - message: Added Xenoborg bodybags to store all non-brain items.
+    type: Add
+  id: 410864
+  time: '2026-11-26T23:04:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7197
+- author: Rinary
+  changes:
+  - message: Added ability to change job icon in radio for voice masks.
+    type: Add
+  id: 410865
+  time: '2026-11-27T09:32:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7435
+- author: Evgencheg
+  changes:
+  - message: Mimes stay silent after mute toxin wears off.
+    type: Fix
+  id: 410866
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Evgencheg
+  changes:
+  - message: Bible now shows the right message on unholy creatures.
+    type: Fix
+  id: 410867
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Evgencheg
+  changes:
+  - message: AI can use station radios.
+    type: Fix
+  id: 410868
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Evgencheg
+  changes:
+  - message: AI camera lights work again.
+    type: Fix
+  id: 410869
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Evgencheg
+  changes:
+  - message: Pulled objects can't be attached as limbs.
+    type: Fix
+  id: 410870
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Evgencheg
+  changes:
+  - message: Solar panels no longer stack at round start.
+    type: Fix
+  id: 410871
+  time: '2026-11-27T17:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7572
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can see item info in incorrect info panel.
+    type: Fix
+  id: 410872
+  time: '2026-11-28T06:38:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7463
+- author: Celestial3rror404
+  changes:
+  - message: Salicylic Acid, a brute chem that is stronger than Bic and functions as a painkiller, but only works when digested.
+    type: Add
+  id: 410873
+  time: '2026-11-28T06:38:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7404
+- author: Celestial3rror404
+  changes:
+  - message: Synthol, a burn chem that slowly cools you down to normal and treats a variety of burns, but only works when digested.
+    type: Add
+  id: 410874
+  time: '2026-11-28T06:38:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7404
+- author: Celestial3rror404
+  changes:
+  - message: Mint extract can now be processed in a chemical reaction to create menthol, a key ingredient in synthol.
+    type: Tweak
+  id: 410875
+  time: '2026-11-28T06:38:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7404
+- author: Rinary
+  changes:
+  - message: Fixed criminal card too frequent.
+    type: Fix
+  id: 410876
+  time: '2026-11-28T07:05:41.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7564
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can insert markup in cargo slip.
+    type: Fix
+  id: 410877
+  time: '2026-11-28T07:05:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7534
+- author: Rinary
+  changes:
+  - message: Fixed bug when EMP on neocytes can increate all effects length to infinite.
+    type: Fix
+  id: 410878
+  time: '2026-11-28T07:05:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7563
+- author: Rinary
+  changes:
+  - message: Added colors to AAC tablet buttons that related to some departments like job names.
+    type: Add
+  id: 410879
+  time: '2026-11-28T07:36:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7565
+- author: Rinary
+  changes:
+  - message: Fixed bug when radiohost TTS had message with accent, while normal one doesn't use accent message.
+    type: Fix
+  id: 410880
+  time: '2026-11-28T08:02:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7567
+- author: Rinary
+  changes:
+  - message: Fixed bug when MMI can get control on person which held it in hands after taking suggestion to take control under MMI.
+    type: Fix
+  id: 410881
+  time: '2026-11-28T08:02:41.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7570
+- author: Teddiousbear
+  changes:
+  - message: added temperature protection to nightcity jackets.
+    type: Tweak
+  id: 410882
+  time: '2026-11-28T08:27:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7581
+- author: Teddiousbear
+  changes:
+  - message: added gas tank support to nightcity jackets.
+    type: Tweak
+  id: 410883
+  time: '2026-11-28T08:27:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7581
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can leave camera and still see abductor/AI eyes.
+    type: Fix
+  id: 410884
+  time: '2026-11-28T08:27:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7574
+- author: Rinary
+  changes:
+  - message: Fixed bug with negative code length which makes game get exception and make it so UI will refreshing forever.
+    type: Fix
+  id: 410885
+  time: '2026-11-28T08:27:41.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7573
+- author: RedSpeeds
+  changes:
+  - message: Added pillows to the firelock closing mechanisms since CMD has noticed a concerning increase in firelock related deaths.
+    type: Tweak
+  id: 410886
+  time: '2026-11-28T09:01:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7585
+- author: HartLys
+  changes:
+  - message: Corrected plural forms of cloth material stacks.
+    type: Fix
+  id: 410887
+  time: '2026-11-28T09:01:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7587
+- author: Rinary
+  changes:
+  - message: Added 70% cold resistance for red king and his rats.
+    type: Add
+  id: 410888
+  time: '2026-11-28T09:37:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7577
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can see loneop shuttle as target station on station map.
+    type: Fix
+  id: 410889
+  time: '2026-11-28T09:37:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7569
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can use embedded projectiles(such as flare gun) to use them as pushoff in space to have free jetpack.
+    type: Fix
+  id: 410890
+  time: '2026-11-28T10:12:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7503
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Teach a Lesson targets entering cryogenic storage or becoming catatonic now count as completing the objective.
+    type: Tweak
+  id: 410891
+  time: '2026-11-28T10:12:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7440
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Curtains no longer prevent doors from automatically closing. The curtains must rise!
+    type: Fix
+  id: 410892
+  time: '2026-11-28T10:43:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7495
+- author: neomoth
+  changes:
+  - message: The CC zombie takeover condition now spawns and detonates a nuke on Central Command should it be overrun by zombies and all CBURN and CC staff fall and get zombified.
+    type: Tweak
+  id: 410893
+  time: '2026-11-28T10:43:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7584
+- author: Scarlet.
+  changes:
+  - message: Added NPCspeech component.
+    type: Add
+  id: 410894
+  time: '2026-11-28T11:07:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7472
+- author: Rinary
+  changes:
+  - message: Fixed bug when mousetrap instantly kills any light-weight mob. However it still kills mouses properly.
+    type: Fix
+  id: 410895
+  time: '2026-11-28T11:32:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7502
+- author: baltdev
+  changes:
+  - message: Increased ATS hijack difficulty to 4.5 to reflect recent changes.
+    type: Tweak
+  id: 410896
+  time: '2026-11-28T20:01:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7602
+- author: Way
+  changes:
+  - message: (Sepultum) New custom background parallax.
+    type: Add
+  id: 410897
+  time: '2026-11-28T20:25:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7599
+- author: Way
+  changes:
+  - message: (Sepultum) Removed duplicate entities and stacked walls on top of eachother.
+    type: Fix
+  id: 410898
+  time: '2026-11-28T20:25:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7599
+- author: Way
+  changes:
+  - message: (Sepultum) various decals tweaked in the map.
+    type: Tweak
+  id: 410899
+  time: '2026-11-28T20:25:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7599
+- author: Caws
+  changes:
+  - message: Fixed the SP-91-RC showing the wrong fire rate when being examined. It would show a fire rate of 13 despite actually having a fire rate of 8. The gun was not changed, just the Examine text is now accurate.
+    type: Fix
+  id: 410900
+  time: '2026-11-28T20:25:41.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7600
+- author: wonderfulnewworld
+  changes:
+  - message: Firelocks no longer crush you.
+    type: Remove
+  id: 410901
+  time: '2026-11-28T21:23:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7604
+- author: wonderfulnewworld
+  changes:
+  - message: Shortened firelock wire names.
+    type: Tweak
+  id: 410902
+  time: '2026-11-28T21:23:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7604
+- author: Pastres
+  changes:
+  - message: Added Vox sprites for gunnery sergeant hardsuit.
+    type: Add
+  id: 410903
+  time: '2026-11-28T22:07:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7455
+- author: GooeySuuey
+  changes:
+  - message: Reworked KesslerSyndrome into KesslerCascade. Periodically spawning escalating series of supercrit anoms alongside meteor storms.
+    type: Add
+  id: 410904
+  time: '2026-11-28T22:35:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7578
+- author: Rinary
+  changes:
+  - message: Added station goals. Now station command can vote and pick up to 2 station goals at once, station can complete them for reward. After completing goal you can pick another one.
+    type: Add
+  id: 410905
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Added BSA(Bluespace artillery).
+    type: Add
+  id: 410906
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Added Meteor shield satellites, alternatives of point defense but for station, will protect from meteors. Requires active goal to appear in cargo market.
+    type: Add
+  id: 410907
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Changed Bluespace Harvester sprite to better one.
+    type: Tweak
+  id: 410908
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rinary
+  changes:
+  - message: Changed Bluespace Harvester User Interface to look better and work better with UI rework.
+    type: Tweak
+  id: 410909
+  time: '2026-11-29T00:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7400
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the Monument not being able to be activated if it had finished corrupting the surrounded area... this meant that if you waited too long to activate it, it would never work, and that re-arms after disarming it would most likely fail.
+    type: Fix
+  id: 410910
+  time: '2026-11-29T01:08:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7601
+- author: Reestock
+  changes:
+  - message: Mining specialists no longer use assets from salvage where cargo themed replacements are available.
+    type: Tweak
+  id: 410911
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: Expedition radios are no longer available to mining specialists.
+    type: Tweak
+  id: 410912
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: PKA modkits now cost fewer materials to fabricate.
+    type: Tweak
+  id: 410913
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Reestock
+  changes:
+  - message: Goliath hardsuits are now made from mining hardsuits instead of spationaut hardsuits.
+    type: Tweak
+  id: 410914
+  time: '2026-11-29T08:13:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7483
+- author: Teddiousbear, Rose Willowbee
+  changes:
+  - message: Salvage /Lead headsets!!.
+    type: Add
+  id: 410915
+  time: '2026-11-29T11:36:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7609
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Added wheelchairs and the janicart. Coming to a station near you!
+    type: Add
+  id: 410916
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: You can now ride around in office chairs.
+    type: Add
+  id: 410917
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Wheelchairs can now be made in the Medical Techfab.
+    type: Add
+  id: 410918
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Fix not moving in the direction you were walking after slipping.
+    type: Fix
+  id: 410919
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Fixed camera rotation desyncing while movement is blocked.
+    type: Fix
+  id: 410920
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: The cardboard box no longer slides.
+    type: Fix
+  id: 410921
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Mechs can no longer be entered if they break while someone is entering them.
+    type: Fix
+  id: 410922
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
+  changes:
+  - message: Mech pilot removal alerts are no longer shown when the removal attempt fails to start.
+    type: Fix
+  id: 410923
+  time: '2026-11-29T13:18:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7441
+- author: Rhapsody
+  changes:
+  - message: The lathe UI now properly reflects whether an item is craftable when new materials are inserted and removed.
+    type: Fix
+  id: 410924
+  time: '2026-11-29T13:41:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7531
+- author: Romero/Littlemen
+  changes:
+  - message: Cold case can now be wielded.
+    type: Tweak
+  id: 410925
+  time: '2026-11-29T17:04:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7611
+- author: Infiniteb1u3
+  changes:
+  - message: AGhost Action to toggle admin overlay.
+    type: Add
+  id: 410926
+  time: '2026-11-29T17:33:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7597
+- author: Infiniteb1u3
+  changes:
+  - message: Changed Observer TogglePlayerInfo icon.
+    type: Tweak
+  id: 410927
+  time: '2026-11-29T17:33:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7597
+- author: Ohelig
+  changes:
+  - message: Added tools for mappers for replacing some Salvage devices with Mining (Holopad, Mailing Unit, Disposal Routers).
+    type: Add
+  id: 410928
+  time: '2026-11-29T17:33:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7614
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: new sprites for the ballistic shield.
+    type: Tweak
+  id: 410929
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: slightly touched the sprite for the plate helmet.
+    type: Tweak
+  id: 410930
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: 'Romero/Littlemen:'
+  changes:
+  - message: Fixed sprites issue with the Verdict.
+    type: Tweak
+  id: 410931
+  time: '2026-11-29T17:33:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7462
+- author: Talirson
+  changes:
+  - message: The ITG digi-board now prints bounty papers directly into the user's other hand if it is free.
+    type: Tweak
+  id: 410932
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
+- author: Talirson
+  changes:
+  - message: The job board rank-up notification now occurs over expedition channel, since salvage no longer use the supply channel.
+    type: Tweak
+  id: 410933
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
+- author: Talirson
+  changes:
+  - message: Nested containers are now checked to see if they satisfy any bounties, instead of only the outermost container; and multiple labelled bounties in separate containers that are nested within the same parent container will correctly give rewards for all bounties sold.
+    type: Tweak
+  id: 410934
+  time: '2026-11-29T18:13:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7568
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Wheelchair User disability you won't be able to stand up and will be only able to crawl unless you are on a wheelchair.
+    type: Add
+  id: 410935
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Electric scooters, a new form of transport for the station. Requires at least a hand to manage properly. Requires a power cell to recharge. (You have to swap a new one in, you can't eject it.). Security can buy 2 red ones in their dispenser, traitors can find some in their uplinks. There's also a command one, not mapped though, but you can buy it at cargo.
+    type: Add
+  id: 410936
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: ATVs, a new fun toy for the station requires both hands to manage properly. Requires welding fuel to recharge. Mining can buy one in their ricket machine.
+    type: Add
+  id: 410937
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Clown Car, available in the hohohonkers. The first container type vehicle that holds 8 clowns has a trunk for legal uses. This clown car is also rather explosive when damaged enough but can repaired after exploding!
+    type: Add
+  id: 410938
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Towing Rope, good to tie one end to something and the other to something else to drag it around. Can sorta be used like a leash for animals. Some vehicles have them integrated as hitches, that you can use to pull others behind you. Wakesurfing, anyone?
+    type: Add
+  id: 410939
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Added Motorcycle to salvage and mining ticket machines. Uses Welding fuel to run. Comes with a hitch for your pulling needs and a decent satchel for storage. Mining and salvage can find them in their ticket machines, and there's a single one in Salvage's vendor, too.
+    type: Add
+  id: 410940
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Added a unicycle, a low friction standard speed clowning device found inside the toy box, hohohonkers, and vend of silence.
+    type: Add
+  id: 410941
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Most of the vehicles listed prior can be bought from cargo.
+    type: Add
+  id: 410942
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Adds new vehicle modding system. Most of the mods are researched and printed at the exosuit fab except for the security siren and Light Armor Kit. All mods have health, becoming unusable when they break.
+    type: Add
+  id: 410943
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Advanced and Basic Engine this engine is exclusive for gas guzzling engines. It handles max speed and how much fuel it consumes. On break your vehicle won't be able to start.
+    type: Add
+  id: 410944
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Electric and Turbo Electric Engines same as the Basic Engines but for electric vehicles. You can speed up some vehicles by holding shift. But if you crash into something or someone while going to fast, you and they'll feel it...
+    type: Add
+  id: 410945
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Basic tires only one set at the moment it handles how fast you accelerate and how well you control your vehicle. On break your traction and acceleration will be sent down the drain.
+    type: Add
+  id: 410946
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Basic and LED Headlights this control the flashlight for your vehicles. On break you will lose your headlights!
+    type: Add
+  id: 410947
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Security Siren a simple lightbar to scare off tiders. On break you will lose your siren.
+    type: Add
+  id: 410948
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Basic and Light Armor Kit most non sec vehicles come without this mod since it reduces the damage your vehicle takes and since all vehicles shield you well the Light Armor kit is sec contra. On break all that armor will be basically nothing.
+    type: Add
+  id: 410949
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Thrusters controls your speed and friction in space. On break you will have no space power soooo good luck.
+    type: Add
+  id: 410950
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Vehicle Gas Tanks it holds in your gases what else do you need? On break actually nothing?
+    type: Add
+  id: 410951
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Vent Fans controls the atmos systems in your vehicle keep it powered or enjoy the carbon dioxide build up. On break no more gas processing.
+    type: Add
+  id: 410952
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Vehicle contained atmos systems. Vehicles with CabinAirComponent act like a hardsuit and circulate the air from the Gas Tank. (Requires a vent fan to work.).
+    type: Add
+  id: 410953
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Added blue and red wheelchair by Conflee, can be printed in the medical fab.
+    type: Add
+  id: 410954
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Resprited gray wheelchair.
+    type: Tweak
+  id: 410955
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: The janicart and janitor cyborgs can now clean the floor with their floor buffer actions. Even cleans footprints!
+    type: Tweak
+  id: 410956
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Most vehicles lower your accuracy while riding.
+    type: Tweak
+  id: 410957
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
+  changes:
+  - message: Vehicles can be repaired now, examine them to see what tool it takes.
+    type: Tweak
+  id: 410958
+  time: '2026-11-29T19:46:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7442
+- author: Rinary
+  changes:
+  - message: Added Heat and Cold sensitive traits. Heat sensitive makes it so you get 15% more heat damage, cold one same but with cold.
+    type: Add
+  id: 410959
+  time: '2026-11-29T21:38:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7507
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't use Grant All on ID computer or when ID computer can drop the whole access operation because you don't have access to add only one access from this operation.
+    type: Fix
+  id: 410960
+  time: '2026-11-29T22:01:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7516
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: The janicart is now a proper vehicle, customizable and repairable like the others. Unlike the other fuel powered vehicles, it uses *water* as its power source (totally not* because it also needs water for the floor buffer...).
+    type: Tweak
+  id: 410961
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Vehicles, cyborgs, and mechs now leave footprints, or rather, tire tracks. (Well, mechs just leave normal prints.). The janitor cyborg and janicart are excluded from this.
+    type: Tweak
+  id: 410962
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: You now take damage from crashing into a wall too quickly (while holding Shift) on the janicart, motorcycle, atv, and ntv.
+    type: Tweak
+  id: 410963
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: The NTV now has an advanced engine and LED headlights.
+    type: Tweak
+  id: 410964
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: You can now buy motorcycles, janicarts, and unicycles at cargo.
+    type: Tweak
+  id: 410965
+  time: '2026-11-29T23:00:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7443
+- author: TheDollHouse
+  changes:
+  - message: Added Neo avali lungs.
+    type: Add
+  id: 410966
+  time: '2026-11-30T06:08:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7619
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a Station Goals console to Bridge (had to remove the ID console, use the one in HOP).
+    type: Add
+  id: 410967
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a Janicart. Vroom vroom.
+    type: Add
+  id: 410968
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Added a holopad to the Mining Bay.
+    type: Add
+  id: 410969
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Changed a wall in Radio Host to make it easier to see if your server's microphone is on.
+    type: Fix
+  id: 410970
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Fixed EVA door to be locked.
+    type: Fix
+  id: 410971
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Anchored the backup generator in AI so it doesn't shake.
+    type: Fix
+  id: 410972
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: Ohelig
+  changes:
+  - message: (Cork) Powered an unpowered holopad outside AI Core.
+    type: Fix
+  id: 410973
+  time: '2026-11-30T06:09:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7616
+- author: cloudzvv
+  changes:
+  - message: 'tider mantle now has the same resistances as the base scarves](tweak: tider mantle now has the same resistances as the base scarves.'
+    type: Tweak
+  id: 410974
+  time: '2026-11-30T06:46:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7622
+- author: Mack
+  changes:
+  - message: Fixed Festive Feast and Clown Tear Soup not having possible recipes.
+    type: Fix
+  id: 410975
+  time: '2026-11-30T07:55:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7033
 Order: -1

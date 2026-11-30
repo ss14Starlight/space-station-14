@@ -23,7 +23,7 @@
       - left leg
       organs:
         heart: OrganNeoAvaliHeart
-        lungs: OrganNeocyteLungs
+        lungs: OrganNeoAvaliLungs
         stomach: OrganNeoAvaliStomach
         liver: OrganNeoAvaliLiver
         kidneys: OrganNeocyteKidneys
