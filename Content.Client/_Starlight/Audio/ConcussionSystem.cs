@@ -32,7 +32,7 @@ public sealed partial class ConcussionSystem : EntitySystem
     private const float EdgeReach = 3f;
     private const float MinStrength = 0.08f;
     private const float HelmetShield = 0.5f;
-    private const float RingGain = 0.5f;
+    private const float RingGain = 0.125f;
 
     private float _strength;
     private TimeSpan _start;

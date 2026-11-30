@@ -215,7 +215,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
                 continue;
 
             // The front weakens as it spreads and is gone by its max radius.
-            var left = 1f - travelled / wave.MaxRadius;
+            var left = 1f - (travelled / wave.MaxRadius);
             Waves[i] = new Vector4(wave.Center.Position, travelled, wave.Strength * left * left);
             HasWaves = true;
         }

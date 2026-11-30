@@ -30,9 +30,7 @@ public sealed partial class ExplosionFireOverlay : Robust.Client.Graphics.Overla
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
-    {
-        return _fire.Blasts.Count > 0;
-    }
+        => _fire.Blasts.Count > 0;
 
     protected override void Draw(in OverlayDrawArgs args)
     {

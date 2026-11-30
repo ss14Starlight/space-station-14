@@ -98,7 +98,7 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
                 continue;
 
             var coords = _map.GridTileToLocal(grid, grid.Comp, tile);
-            var smoke = Spawn(SmokePrototype, coords);
+            var smoke = SpawnAttachedTo(SmokePrototype, coords);
 
             var cloud = EnsureComp<SmokeCloudComponent>(smoke);
             cloud.Density = Math.Clamp(strength * _random.NextFloat(0.75f, 1.1f), 0.35f, 1f);

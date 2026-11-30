@@ -81,7 +81,7 @@ public sealed partial class ExplosionFireSystem : EntitySystem
 
         var ringDelay = Math.Clamp(SweepTime / count, 0.01f, 0.035f);
         var start = _timing.CurTime;
-        var end = start + TimeSpan.FromSeconds(count * ringDelay + TileLifetime);
+        var end = start + TimeSpan.FromSeconds((count * ringDelay) + TileLifetime);
 
         foreach (var (grid, tiles) in comp.Tiles)
         {
@@ -95,7 +95,7 @@ public sealed partial class ExplosionFireSystem : EntitySystem
 
         // Bigger blasts throw more sparks further.
         var size = Math.Clamp(count / 4f, 0.5f, 2.5f);
-        var overrides = new ParticleRuntimeOverrides { Speed = 5f + count * 1.2f };
+        var overrides = new ParticleRuntimeOverrides { Speed = 5f + (count * 1.2f) };
         if (_particles.CreateParticle(SparksEffect, comp.Epicenter, overrides: overrides) is { } sparks)
             sparks.Intensity = size;
 

@@ -102,7 +102,7 @@ public sealed partial class SootSystem : EntitySystem
         var changed = false;
         foreach (var change in args.Changes)
         {
-            if (change.NewTile.IsEmpty || IsSubFloor(change.OldTile) && !IsSubFloor(change.NewTile))
+            if (change.NewTile.IsEmpty || (IsSubFloor(change.OldTile) && !IsSubFloor(change.NewTile)))
                 changed |= ent.Comp.Tiles.Remove(change.GridIndices);
         }
 

@@ -66,7 +66,7 @@ public sealed class TileField : IDisposable
     }
 
     private int Index(Vector2i tile)
-        => (Size - Region.Top + tile.Y) * Size + (tile.X - Region.Left);
+        => ((Size - Region.Top + tile.Y) * Size) + (tile.X - Region.Left);
 
     /// <summary>
     /// Sends the pixels to the GPU and points the shader at them. The field is placed in the world with the given
