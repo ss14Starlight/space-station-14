@@ -1746,7 +1746,7 @@
   parent: BaseVinylDisc
   id: VinylTerminatedContracts
   name: "vinyl: Terminated Contracts"
-  description: "For when ERT won't cut it. By: 'Qntum31'"
+  description: "A song popular among NTSF operatives. For when ERT won't cut it. By: 'Qntum31'"
   components:
   - type: Sprite
     layers:
