@@ -339,5 +339,5 @@
     despawnWhenDone: true
     requiredState: Alive
     allowContainerPlacement: true
-    prototypes: 
+    prototypes:
     - MobHiveXenoDrone

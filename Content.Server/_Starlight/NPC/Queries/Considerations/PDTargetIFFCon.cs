@@ -35,7 +35,7 @@ public sealed partial class TargetBlockingCon : UtilityConsideration
     /// <summary>How close to the NPC the candidate has to be, in tiles.</summary>
     [DataField("range")]
     public float Range = 1.5f;
- 
+
     /// <summary>
     /// How closely the candidate must lie in the direction of the target.
     /// 1 = dead ahead only, 0 = anywhere in the front half, -1 = no restriction.

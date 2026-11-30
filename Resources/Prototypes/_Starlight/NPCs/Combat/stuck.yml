@@ -22,7 +22,7 @@
     - !type:TargetDistanceCon
       curve: !type:PresetCurve
         preset: TargetDistance
- 
+
 # Chasing a target but not getting anywhere, with a loose object in the way: hit the object.
 - type: htnCompound
   id: BreakBarricadeCompound
@@ -73,7 +73,7 @@
             pathfindKey: TargetPathfind
         - !type:HTNPrimitiveTask
           operator: !type:StopPullingOperator
- 
+
 # Add ABOVE MeleeCombatCompound:
 #
 #    - tasks:
