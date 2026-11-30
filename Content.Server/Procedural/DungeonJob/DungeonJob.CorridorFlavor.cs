@@ -28,7 +28,7 @@ public sealed partial class DungeonJob
             return;
         }
 
-        if (gen.Prob < 0f || gen.Prob > 1f)
+        if (gen.Prob is < 0f or > 1f)
         {
             _sawmill.Error($"Corridor flavor probability not between 0 and 1, was {gen.Prob}.");
             return;
