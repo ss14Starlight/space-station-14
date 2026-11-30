@@ -40,14 +40,10 @@ public sealed partial class GunExecutionSystem : EntitySystem
     }
 
     private void ShowExecutionExternalPopup(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon)
-    {
-        _popup.PopupEntity(GetPopupMessage(locString, attacker, victim, weapon), attacker, Filter.PvsExcept(attacker), true, PopupType.MediumCaution);
-    }
+        => _popup.PopupEntity(GetPopupMessage(locString, attacker, victim, weapon), attacker, Filter.PvsExcept(attacker), true, PopupType.MediumCaution);
 
     private string GetPopupMessage(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon)
-    {
-        return Loc.GetString(locString, ("attacker", Identity.Entity(attacker, EntityManager)), ("victim", Identity.Entity(victim, EntityManager)), ("weapon", weapon));
-    }
+        => Loc.GetString(locString, ("attacker", Identity.Entity(attacker, EntityManager)), ("victim", Identity.Entity(victim, EntityManager)), ("weapon", weapon));
 
     [SubscribeLocalEvent]
     private void OnExecutionDoAfterGun(Entity<GunComponent> ent, ref ExecutionDoAfterEvent args)

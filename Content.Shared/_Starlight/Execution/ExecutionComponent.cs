@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 namespace Content.Shared.Execution;
 
 public sealed partial class ExecutionComponent
