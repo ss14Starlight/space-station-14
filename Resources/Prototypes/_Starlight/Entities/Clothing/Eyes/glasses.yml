@@ -299,6 +299,9 @@
         specular:
           color: "#FFFFFF10"
           priority: 1000
+      speciesWithDifferentClothing:
+      - arachnid
+      - moth
       inhandExcludedLayers:
         default:
           - Frame
