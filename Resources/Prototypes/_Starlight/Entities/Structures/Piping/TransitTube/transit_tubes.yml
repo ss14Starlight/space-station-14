@@ -405,7 +405,7 @@
   parent: TransitTubeTerminus
   id: TransitTubeDepot
   name: transit tube depot
-  description: A siding where spare pods wait. A pod parked here leaves when a station calls for one, or when told to over the network.
+  description: A siding where spare pods wait. A pod parked here leaves when a station calls for one, or when told to over the network. Switched off, it lets pods go on their way like any station.
   suffix: Depot
   components:
   - type: Sprite
@@ -416,6 +416,14 @@
       map: [ "details" ]
   - type: TransitTubeStation
     depot: true
+  - type: TransitTubeToggle
+  - type: DeviceLinkSink
+    ports:
+    - TransitDepart
+    - TransitHold
+    - On
+    - Off
+    - Toggle
   - type: GenericVisualizer
     visuals:
       enum.TransitStationVisuals.State:
@@ -434,7 +442,7 @@
   parent: TransitTubeTerminusFlipped
   id: TransitTubeDepotFlipped
   name: transit tube depot
-  description: A siding where spare pods wait. A pod parked here leaves when a station calls for one, or when told to over the network.
+  description: A siding where spare pods wait. A pod parked here leaves when a station calls for one, or when told to over the network. Switched off, it lets pods go on their way like any station.
   suffix: Depot, Flipped
   components:
   - type: Sprite
@@ -445,6 +453,14 @@
       map: [ "details" ]
   - type: TransitTubeStation
     depot: true
+  - type: TransitTubeToggle
+  - type: DeviceLinkSink
+    ports:
+    - TransitDepart
+    - TransitHold
+    - On
+    - Off
+    - Toggle
   - type: GenericVisualizer
     visuals:
       enum.TransitStationVisuals.State:

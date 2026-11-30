@@ -8,7 +8,6 @@ using Content.Shared.Emag.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Tools.Components;
 using Content.Shared.DragDrop;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Events;
@@ -16,7 +15,6 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Popups;
 using Content.Shared.Labels.Components;
 using Content.Shared.RCD.Components;
-using Content.Shared.Verbs;
 using Robust.Shared.Map;
 
 namespace Content.Server._Starlight.TransitTube;
@@ -218,51 +216,6 @@ public sealed partial class TransitTubeSystem
 
         Eject(ent, args.User, Transform(ent).Coordinates);
         args.Handled = true;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPodVerbs(Entity<TransitPodComponent> ent, ref GetVerbsEvent<Verb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || IsPassenger(ent, args.User) || !CanReachInside(ent))
-            return;
-
-        var user = args.User;
-        foreach (var passenger in GetPassengers(ent))
-        {
-            if (!HasComp<MobStateComponent>(passenger))
-                continue;
-
-            var target = passenger;
-            args.Verbs.Add(new Verb
-            {
-                Text = Loc.GetString("transit-pod-verb-pull-out", ("target", Identity.Entity(target, EntityManager))),
-                Act = () => StartPullOut(ent, target, user),
-            });
-        }
-    }
-
-    private bool CanReachInside(Entity<TransitPodComponent> pod)
-        => pod.Comp.State switch
-        {
-            TransitPodState.Open or TransitPodState.Stalled => true,
-            TransitPodState.Moving => TryComp<DisposalHolderComponent>(pod, out var holder) && holder.Halted,
-            _ => false,
-        };
-
-    private void StartPullOut(Entity<TransitPodComponent> pod, EntityUid passenger, EntityUid user)
-    {
-        var doAfter = new DoAfterArgs(EntityManager, user, pod.Comp.PullOutDelay, new TransitPodPullOutDoAfterEvent(GetNetEntity(passenger)), pod, target: pod)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = true,
-        };
-
-        if (!_doAfter.TryStartDoAfter(doAfter))
-            return;
-
-        _popup.PopupEntity(Loc.GetString("transit-pod-pulling-out", ("target", Identity.Entity(passenger, EntityManager))), pod, user);
-        _popup.PopupEntity(Loc.GetString("transit-pod-being-pulled-out", ("user", Identity.Entity(user, EntityManager))), passenger, passenger, PopupType.Large);
     }
 
     [SubscribeLocalEvent]

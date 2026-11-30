@@ -104,8 +104,8 @@ public abstract partial class SharedTransitTubeSystem : EntitySystem
             && !IsEmagged(ent))
             return travel.GetOpposite();
 
-        if (TryComp<TransitTubeTurntableComponent>(ent, out var turntable) && IsEnabled(ent.Owner))
-            return Turn(ent, tube, turntable, travel);
+        if (TryComp<TransitTubeTurntableComponent>(ent, out var turntable))
+            return IsEnabled(ent.Owner) ? Turn(ent, tube, turntable, travel) : PickExit((ent, ent.Comp, tube), travel);
 
         if (TryComp<DisposalRouterComponent>(ent, out var router))
         {

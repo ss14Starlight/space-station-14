@@ -129,6 +129,9 @@ public sealed partial class TransitTubeSystem
             if (ent.Comp.RequestStop)
                 args.PushMarkup(Loc.GetString(ent.Comp.StopRequested ? "transit-station-examine-requested" : "transit-station-examine-request-stop"));
 
+            if (ent.Comp.Depot)
+                args.PushMarkup(Loc.GetString(IsEnabled(ent.Owner) ? "transit-station-examine-depot" : "transit-station-examine-depot-off"));
+
             if (ent.Comp.Holding)
                 args.PushMarkup(Loc.GetString("transit-station-examine-holding"));
 
@@ -160,7 +163,7 @@ public sealed partial class TransitTubeSystem
             var left = pod.Comp.NextDeparture - _timing.CurTime;
             // A hold keeps every pod; a depot only the ones nobody called.
             var parked = TryGetStation(pod.Comp, out var station)
-                && (station.Comp.Holding || (station.Comp.Depot && pod.Comp.Target == null && !pod.Comp.AnyFree));
+                && (station.Comp.Holding || IsParked(pod, station));
 
             args.PushMarkup(parked
                 ? Loc.GetString("transit-pod-examine-parked")

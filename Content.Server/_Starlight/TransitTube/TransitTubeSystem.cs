@@ -79,7 +79,7 @@ public sealed partial class TransitTubeSystem : SharedTransitTubeSystem
         if (_atmos.GetTileMixture((ent, xform)) is { } env && env.TotalMoles > 0)
             _atmos.Merge(air, env.RemoveVolume(air.Volume));
 
-        if (!TryGetTube(xform, out var tube))
+        if (!TryGetStartTube(xform, out var tube))
         {
             SetState(ent, TransitPodState.Stalled);
             return;

@@ -38,6 +38,34 @@ public sealed partial class TransitTubeSystem
         return found;
     }
 
+    private bool TryGetStartTube(TransformComponent xform, out EntityUid tube)
+    {
+        tube = default;
+
+        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+            return false;
+
+        var bestRank = int.MaxValue;
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, _map.TileIndicesFor(gridUid, grid, xform.Coordinates));
+        while (anchored.MoveNext(out var uid))
+        {
+            if (!TryComp<TransitTubeComponent>(uid, out var transit) || !HasComp<DisposalTubeComponent>(uid))
+                continue;
+
+            var rank = HasComp<TransitTubeStationComponent>(uid) ? 0
+                : transit.Level == TransitTubeLevel.Floor ? 1
+                : 2;
+
+            if (rank >= bestRank)
+                continue;
+
+            tube = uid.Value;
+            bestRank = rank;
+        }
+
+        return bestRank != int.MaxValue;
+    }
+
     private bool TryGetStation(TransitPodComponent pod, out Entity<TransitTubeStationComponent> station)
     {
         station = default;

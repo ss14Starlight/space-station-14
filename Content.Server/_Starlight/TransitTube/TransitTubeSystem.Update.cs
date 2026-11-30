@@ -109,23 +109,36 @@ public sealed partial class TransitTubeSystem
         }
 
         // Parked at a depot until someone calls it.
-        if (station.Comp.Depot && pod.Comp.Target == null && !pod.Comp.AnyFree)
+        if (IsParked(pod, station))
         {
             pod.Comp.NextDeparture = now + station.Comp.DepartDelay;
             return;
         }
 
         // Looking for any free station and none is: keep the doors open and look again later.
+        // A depot sending its pod off has nobody waiting in it, so the pod just leaves on its usual way.
         if ((pod.Comp.AnyFree || pod.Comp.Target != null) && !TryPlanTrip(pod, station) && pod.Comp.AnyFree)
         {
-            pod.Comp.NextDeparture = now + station.Comp.DepartDelay;
-            return;
+            if (!station.Comp.Depot)
+            {
+                pod.Comp.NextDeparture = now + station.Comp.DepartDelay;
+                return;
+            }
+
+            pod.Comp.AnyFree = false;
+            Dirty(pod);
         }
 
         SetState(pod, TransitPodState.Closing, station.Comp.CloseTime);
         SetStationVisual(station, TransitStationVisualState.Closing);
         _audio.PlayPvs(station.Comp.CloseSound, station);
     }
+
+    private bool IsParked(Entity<TransitPodComponent> pod, Entity<TransitTubeStationComponent> station)
+        => station.Comp.Depot
+        && IsEnabled(station.Owner)
+        && pod.Comp.Target == null
+        && !pod.Comp.AnyFree;
 
     private void CheckCollisions(Entity<TransitPodComponent> pod, DisposalHolderComponent holder, TransformComponent xform, TimeSpan now, float frameTime)
     {
@@ -169,6 +182,7 @@ public sealed partial class TransitTubeSystem
 
                 pod.Comp.WaitingBehind = other;
                 Hold(pod, (pod.Owner, holder));
+                RefreshPodLevel(pod, holder);
                 continue;
             }
 

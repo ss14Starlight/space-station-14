@@ -83,6 +83,52 @@ public abstract partial class SharedTransitTubeSystem
     {
     }
 
+    [SubscribeLocalEvent]
+    private void OnPodPullOutVerbs(Entity<TransitPodComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || IsPassenger(ent, args.User) || !CanReachInside(ent))
+            return;
+
+        var user = args.User;
+        foreach (var passenger in GetPassengers(ent))
+        {
+            if (!HasComp<MobStateComponent>(passenger))
+                continue;
+
+            var target = passenger;
+            args.Verbs.Add(new Verb
+            {
+                Text = Loc.GetString("transit-pod-verb-pull-out", ("target", Identity.Entity(target, EntityManager))),
+                Act = () => StartPullOut(ent, target, user),
+            });
+        }
+    }
+
+    protected bool CanReachInside(Entity<TransitPodComponent> pod)
+        => pod.Comp.State switch
+        {
+            TransitPodState.Open or TransitPodState.Stalled => true,
+            TransitPodState.Moving => TryComp<DisposalHolderComponent>(pod, out var holder) && holder.Halted,
+            _ => false,
+        };
+
+    private void StartPullOut(Entity<TransitPodComponent> pod, EntityUid passenger, EntityUid user)
+    {
+        var doAfter = new DoAfterArgs(EntityManager, user, pod.Comp.PullOutDelay, new TransitPodPullOutDoAfterEvent(GetNetEntity(passenger)), pod, target: pod)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        };
+
+        if (!_doAfter.TryStartDoAfter(doAfter))
+            return;
+
+        _popup.PopupClient(Loc.GetString("transit-pod-pulling-out", ("target", Identity.Entity(passenger, EntityManager))), pod, user);
+
+        _popup.PopupEntity(Loc.GetString("transit-pod-being-pulled-out", ("user", Identity.Entity(user, EntityManager))), passenger, passenger, PopupType.Large);
+    }
+
     protected bool TryBoard(Entity<TransitTubeStationComponent> station, EntityUid passenger, EntityUid user, bool predicted = false)
     {
         if (station.Comp.DockedPod is { } podUid

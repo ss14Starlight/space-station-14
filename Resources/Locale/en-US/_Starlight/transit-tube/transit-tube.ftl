@@ -87,6 +87,8 @@ transit-station-examine-name = Station: [color=yellow]{$name}[/color].
 transit-station-examine-request-stop = A request stop. Press the button to call the next pod in.
 transit-station-examine-requested = A stop has been [color=yellow]requested[/color].
 transit-station-examine-holding = Pods are being [color=yellow]held[/color] here.
+transit-station-examine-depot = The depot is [color=green]on[/color]: pods park here until called.
+transit-station-examine-depot-off = The depot is [color=gray]off[/color]: pods leave on the timetable.
 transit-station-examine-empty = No pod is docked.
 transit-station-examine-coming = A pod is [color=yellow]on its way[/color] here.
 transit-pod-examine-stalled = It is [color=yellow]stuck[/color]. A good shove would get it going again.

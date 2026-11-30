@@ -59,7 +59,7 @@ public sealed partial class TransitTubeSystem
             ? _disposalTube.GetTubeInDirection((tube, tubeComp), next)
             : null;
 
-        UpdatePodLevel(pod, tube, nextTube);
+        UpdatePodLevel(pod, tube);
 
         if (pod.Comp.Cargo)
             HandleCargo(tube, pod);
@@ -111,7 +111,18 @@ public sealed partial class TransitTubeSystem
         {
             pod.Comp.WaitingFor = nextUid;
             Hold(pod, holder);
+            return;
         }
+
+        UpdatePodLevel(pod, tube, nextUid);
+    }
+
+    private void RefreshPodLevel(Entity<TransitPodComponent> pod, DisposalHolderComponent holder)
+    {
+        if (holder.CurrentTube is not { } current || !TryComp<TransitTubeComponent>(current, out var transit))
+            return;
+
+        UpdatePodLevel(pod, (current, transit), holder.Halted ? null : holder.NextTube);
     }
 
     private bool StationBlocked(Entity<TransitTubeStationComponent> station, Entity<TransitPodComponent> pod, Direction travel, out bool stops)
@@ -300,6 +311,7 @@ public sealed partial class TransitTubeSystem
         pod.Comp.WaitingFor = null;
         pod.Comp.WaitingBehind = null;
         _holder.SetHalted((pod, holder), false);
+        RefreshPodLevel(pod, holder);
     }
 
     /// <summary>
@@ -476,6 +488,7 @@ public sealed partial class TransitTubeSystem
         ent.Comp.Braked = true;
         ent.Comp.BrakedUntil = _timing.CurTime + ent.Comp.BrakeDuration;
         _holder.SetHalted((ent, holder), true);
+        RefreshPodLevel(ent, holder);
         _audio.PlayPvs(ent.Comp.CollisionSound, ent);
         PopupPassengers(ent, "transit-pod-braked");
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.User):user} pulled the emergency brake of {ToPrettyString(ent):pod}");
@@ -493,6 +506,7 @@ public sealed partial class TransitTubeSystem
         pod.Comp.Braked = false;
         pod.Comp.NextBrake = now + pod.Comp.BrakeCooldown;
         _holder.SetHalted((pod, holder), false);
+        RefreshPodLevel(pod, holder);
     }
 
     /// <summary>
