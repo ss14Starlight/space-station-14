@@ -101,6 +101,13 @@ highp float fovVisibility(highp vec2 diff)
     return max(lit, variance / (variance + d * d));
 }
 
+bool hardFovVisible(highp vec2 diff)
+{
+    highp float angle = atan(diff.y, -diff.x) / PI;
+    highp vec2 moments = zClydeShadowDepthUnpack(texture2D(FOV_TEXTURE, vec2((angle + 1.0) / 2.0, 0.75)));
+    return moments.x - 0.75 / 32.0 >= length(diff);
+}
+
 void fragment()
 {
     highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
@@ -162,6 +169,9 @@ void fragment()
     if (gloss > 0.0 && lightAvailable > 0.5)
     {
         highp float wet = texture2D(WET_TEXTURE, Pos).a * gloss;
+        if (fovEnabled > 0.5 && !hardFovVisible(world - eyePosition))
+            wet = 0.0;
+
         if (wet > 0.003)
         {
             // A wet floor gives back a little of the light falling on it.
