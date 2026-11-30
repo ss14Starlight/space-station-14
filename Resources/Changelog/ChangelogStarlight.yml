@@ -1,13 +1,6 @@
 Entries:
 - author: CrazyPhantom
   changes:
-  - message: Added Chat stacking Settings.
-    type: Add
-  id: 410575
-  time: '2026-11-18T08:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7294
-- author: CrazyPhantom
-  changes:
   - message: Fixed some issues with Chat Stacking.
     type: Fix
   id: 410576
@@ -2799,4 +2792,11 @@ Entries:
   id: 410974
   time: '2026-11-30T06:46:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7622
+- author: Mack
+  changes:
+  - message: Fixed Festive Feast and Clown Tear Soup not having possible recipes.
+    type: Fix
+  id: 410975
+  time: '2026-11-30T07:55:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7033
 Order: -1
