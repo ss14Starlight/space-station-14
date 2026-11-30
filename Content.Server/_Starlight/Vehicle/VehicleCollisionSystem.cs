@@ -1,6 +1,8 @@
+using Content.Shared._Starlight.Structures.Flip;
 using Content.Shared._Starlight.Vehicle;
 using Content.Shared.Buckle;
 using Content.Shared.CombatMode.Pacification;
+using Content.Shared.Construction.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -27,6 +29,7 @@ public sealed partial class VehicleCollisionSystem : EntitySystem
     private static readonly EntProtoId CollisionSlowdown = "StatusEffectSlowdownNoMobState";
 
     [Dependency] private VehicleSystem _vehicles = default!;
+    [Dependency] private SharedStructureFlipSystem _structureFlip = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
@@ -54,7 +57,10 @@ public sealed partial class VehicleCollisionSystem : EntitySystem
 
         if (args.OtherFixture.Hard)
         {
-            if (args.OtherBody.BodyType == BodyType.Dynamic && !HasComp<MapGridComponent>(args.OtherEntity)) // this thing can be pushed
+            var obstacle = args.OtherEntity;
+            var flipped = _structureFlip.TryFlip(obstacle, ent.Owner);
+            if (!flipped && args.OtherBody.BodyType == BodyType.Dynamic &&
+                !HasComp<AnchorableComponent>(obstacle) && !HasComp<MapGridComponent>(obstacle))
                 return;
 
             _audio.PlayPvs(impact, ent);
