@@ -97,8 +97,8 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
             }
             finally
             {
-                foreach (var carrier in carriers)
-                    SDeleteNow(carrier.Uid);
+                foreach (var (carrierUid, _) in carriers)
+                    SDeleteNow(carrierUid);
                 SDeleteNow(map.MapUid);
             }
         });
@@ -190,16 +190,16 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
             }
             if (reagentVolume > availableVolume)
             {
-                var carrier = carriers.Where(c => containers.CanInsert(c.Uid, appliance.Comp.Storage))
+                var (carrierUid, carrierVolume) = carriers.Where(c => containers.CanInsert(c.Uid, appliance.Comp.Storage))
                     .OrderByDescending(c => c.Volume).FirstOrDefault();
-                if (carrier.Volume <= 0)
+                if (carrierVolume <= 0)
                     return $"no room for a refillable, drainable reagent container ({reagentVolume - availableVolume}u needed)";
 
-                var needed = (int)Math.Ceiling((double)(reagentVolume - availableVolume).Float() / carrier.Volume.Float());
+                var needed = (int)Math.Ceiling((double)(reagentVolume - availableVolume).Float() / carrierVolume.Float());
                 if (needed > appliance.Comp.Capacity - appliance.Comp.Storage.Count)
                     return $"reagent containers require {needed} slots in addition to {appliance.Comp.Storage.Count} solid slots";
 
-                var carrierId = SComp<MetaDataComponent>(carrier.Uid).EntityPrototype!.ID;
+                var carrierId = SComp<MetaDataComponent>(carrierUid).EntityPrototype!.ID;
                 for (var i = 0; i < needed; i++)
                 {
                     var uid = SSpawnAtPosition(carrierId, _coordinates);
