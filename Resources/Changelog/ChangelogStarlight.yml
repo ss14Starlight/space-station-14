@@ -1,46 +1,4 @@
 Entries:
-- author: SirLutz
-  changes:
-  - message: Dragonrifts now dont spawn random colours anymore, and hopefully sharks also dont get odd colours.
-    type: Fix
-  id: 410582
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
-  - message: MaligantTileHealing is now called HealFromTiles.
-    type: Remove
-  id: 410583
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: SirLutz
-  changes:
-  - message: HealFromTiles component is now an more modular version so admins/devs can do funny stuff with it.
-    type: Add
-  id: 410584
-  time: '2026-11-18T09:04:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7281
-- author: Howdyth
-  changes:
-  - message: Added new hairstyles for Humanoids, Thaven, and Felinoids!
-    type: Add
-  id: 410585
-  time: '2026-11-18T09:35:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7279
-- author: Howdyth
-  changes:
-  - message: Thaven hair naming errors in the search menu.
-    type: Fix
-  id: 410586
-  time: '2026-11-18T09:35:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7279
-- author: Turk1shcat (_plunger)
-  changes:
-  - message: Changelings now get a voice mask upon spawn which are identical to the syndicate one. Mimic your friends, or foes, freely. It is disabled by default.
-    type: Add
-  id: 410587
-  time: '2026-11-18T09:59:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7247
 - author: Turk1shcat (_plunger)
   changes:
   - message: Changelings no longer destroy jumpsuits upon devouring. No more losing your jumpsuit.
@@ -2799,4 +2757,46 @@ Entries:
   id: 410981
   time: '2026-11-30T10:13:35.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7617
+- author: Rinary
+  changes:
+  - message: Fixed bug when you're able to drink reagents from floor while moving.
+    type: Fix
+  id: 410982
+  time: '2026-11-30T18:37:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7635
+- author: Rinary
+  changes:
+  - message: Added label with current shift time for ghosts above ghost buttons.
+    type: Add
+  id: 410983
+  time: '2026-11-30T18:37:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7633
+- author: Rinary
+  changes:
+  - message: Changed ghosts button row, New Life, Character Editor and Ghost Themes button hidden under new Dropdown button called Respawn, so buttons length will much more smaller and it will look better.
+    type: Tweak
+  id: 410984
+  time: '2026-11-30T18:37:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7633
+- author: Rinary
+  changes:
+  - message: Fixed bug when reflections render on top of entities.
+    type: Fix
+  id: 410985
+  time: '2026-11-30T19:04:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7636
+- author: Rinary
+  changes:
+  - message: Fixed bug when reflections can be seen while staying under objects like blast doors.
+    type: Fix
+  id: 410986
+  time: '2026-11-30T19:04:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7636
+- author: Rinary
+  changes:
+  - message: Fixed bug when motes can be seen while staying under objects like blast doors.
+    type: Fix
+  id: 410987
+  time: '2026-11-30T19:04:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7636
 Order: -1

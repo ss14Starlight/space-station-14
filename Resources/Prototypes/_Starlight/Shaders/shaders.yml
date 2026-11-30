@@ -274,6 +274,11 @@
   path: "/Textures/_Starlight/Shaders/wet_mask.swsl"
 
 - type: shader
+  id: WetCover
+  kind: source
+  path: "/Textures/_Starlight/Shaders/wet_cover.swsl"
+
+- type: shader
   id: ExplosionFire
   kind: source
   path: "/Textures/_Starlight/Shaders/explosion_fire.swsl"
