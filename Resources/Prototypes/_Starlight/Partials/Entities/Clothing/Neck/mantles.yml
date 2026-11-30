@@ -1,4 +1,5 @@
 - type: !PartialOnly entity
+  parent: ClothingNeckBase
   id: ClothingNeckMantle
   components:
   - type: TemperatureProtection
