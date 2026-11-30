@@ -1,11 +1,4 @@
 Entries:
-- author: W0lsZcZ4n
-  changes:
-  - message: Added ID/PDA replacement form to the document printer.
-    type: Add
-  id: 410577
-  time: '2026-11-18T08:36:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7210
 - author: SirLutz
   changes:
   - message: Antagscaling; Gunnery now counts as 1.5 Security officers, HoS as 1.5->2, Detective 0.75->1.
@@ -2799,4 +2792,11 @@ Entries:
   id: 410976
   time: '2026-11-30T09:25:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7627
+- author: Hartlys
+  changes:
+  - message: adjusted Experiment speed bonus ~115% maximum (was 125%) and ~91% minimum (was ~94%), unarmoured clothing slots reduce speed less than previously.
+    type: Tweak
+  id: 410977
+  time: '2026-11-30T09:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7628
 Order: -1
