@@ -51,6 +51,14 @@ public sealed partial class MoverController : SharedMoverController
         // Enable prediction if an entity is controlled by the player
         if (entity.Owner == _playerManager.LocalEntity)
             args.IsPredicted = true;
+
+        // Starlight start
+        if (entity.Owner != _playerManager.LocalEntity)
+            return;
+
+        if (RelayQuery.TryComp(entity, out var relay) && Transform(entity).ParentUid == relay.RelayEntity)
+            args.BlockPrediction = true;
+        // Starlight end
     }
 
     private void OnUpdateRelayTargetPredicted(Entity<MovementRelayTargetComponent> entity, ref UpdateIsPredictedEvent args)
