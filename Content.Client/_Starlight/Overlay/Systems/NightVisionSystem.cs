@@ -7,6 +7,8 @@ using Content.Shared._Starlight.Overlay.Systems;
 using Content.Shared._Starlight.Overlay.Components;
 using Content.Shared._Starlight.Overlay.Events;
 using Content.Client._Starlight.Overlay.Overlays;
+using Robust.Client.Animations;
+using Robust.Shared.Animations;
 
 namespace Content.Client._Starlight.Overlay.Systems;
 
@@ -17,10 +19,17 @@ public sealed partial class NightVisionSystem : EntitySystem
     [Dependency] private TransformSystem _xformSys = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private FlashImmunitySystem _flashImmunity = default!;
+    [Dependency] private AnimationPlayerSystem _animationplayer = default!;
 
+    private const string SmoothTrackIn = "nightvision-smooth-in";
+    private const string SmoothTrackOut = "nightvision-smooth-out";
+    private const float OverlayFadeDuration = 1f;
     private NightVisionOverlay _overlay = default!;
+    private bool _overlayFadingOut;
+
     [ViewVariables]
     private EntityUid? _effect = null;
+    private EntityUid? _effectOld = null;
     private const string ModernNightVisionShaderPrototype = "ModernNightVisionShader";
 
     public override void Initialize()
@@ -99,17 +108,26 @@ public sealed partial class NightVisionSystem : EntitySystem
 
         // some disabilities (like Nightblind) block night vision
         // some organs, like cyber eyes, can bypass disability - we'll check if the current organ ignores disabilities or not
-        if(HasComp<NightVisionBlockerComponent>(uid) && nightVision.DisabilityBlockable)
+        if (HasComp<NightVisionBlockerComponent>(uid) && nightVision.DisabilityBlockable)
             return;
 
         // only add if effect isnt already used
         if (_effect != null)
             return;
 
+        // Prevent Quick Overlay Issues.
+        if (_overlayFadingOut)
+        {
+            _overlayFadingOut = false;
+            _overlayMan.RemoveOverlay(_overlay);
+        }
+
         _overlayMan.AddOverlay(_overlay);
 
         _effect = SpawnAttachedTo(nightVision.EffectPrototype, Transform(uid).Coordinates);
         _xformSys.SetParent(_effect.Value, uid);
+
+        SmoothEffect(_effect.Value, true);
     }
 
     /// <summary>
@@ -122,8 +140,84 @@ public sealed partial class NightVisionSystem : EntitySystem
         //ENSURE this is the local player
         if (_player.LocalSession?.AttachedEntity != uid && !force) return;
 
-        _overlayMan.RemoveOverlay(_overlay);
-        Del(_effect);
+        // Prevent Overlaps.
+        if (_effectOld is not null)
+        {
+            _overlayMan.RemoveOverlay(_overlay);
+            Del(_effect);
+            _effect = null;
+            return;
+        }
+
+        _effectOld = _effect;
         _effect = null;
+
+        if (_effectOld is not null)
+        {
+            _overlayFadingOut = true;
+            SmoothEffect(_effectOld.Value, false);
+        }
+    }
+
+    // I dont like Subscribing to PointLightComponent.
+    [SubscribeLocalEvent]
+    private void OnEffectAnimationCompleted(EntityUid uid, PointLightComponent __, AnimationCompletedEvent args)
+    {
+        if (args.Key != SmoothTrackOut || _effectOld != uid)
+            return;
+
+        Del(uid);
+        _effectOld = null;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (!_overlayFadingOut)
+            return;
+
+        _overlay.Intensity = Math.Max(0f, _overlay.Intensity - (frameTime / OverlayFadeDuration));
+
+        if (_overlay.Intensity > 0f)
+            return;
+
+        _overlayFadingOut = false;
+        _overlayMan.RemoveOverlay(_overlay);
+    }
+
+    /// <summary>
+    /// Smooths the effect of the nightvision.
+    /// </summary>
+    /// <param name="uid"></param>
+    /// <param name="fadeIn"></param>
+    private void SmoothEffect(EntityUid uid, bool fadeIn)
+    {
+        if (!TryComp<PointLightComponent>(uid, out var light))
+            return;
+
+        var SmoothTrack = fadeIn ? SmoothTrackIn : SmoothTrackOut;
+
+        var from = fadeIn ? 0f : light.Energy;
+        var to = fadeIn ? light.Energy : 0f;
+
+        var animation = new Animation
+        {
+            Length = TimeSpan.FromSeconds(OverlayFadeDuration),
+            AnimationTracks = {
+                new AnimationTrackComponentProperty
+                {
+                    Property = nameof(PointLightComponent.Energy),
+                    ComponentType = typeof(PointLightComponent),
+                    InterpolationMode = AnimationInterpolationMode.Cubic,
+                    KeyFrames = {
+                        new AnimationTrackProperty.KeyFrame(from, 0),
+                        new AnimationTrackProperty.KeyFrame(to, OverlayFadeDuration)
+                    }
+                }
+            }
+        };
+
+        _animationplayer.Play(uid, animation, SmoothTrack);
     }
 }
