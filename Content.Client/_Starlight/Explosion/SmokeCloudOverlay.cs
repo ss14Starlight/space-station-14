@@ -10,7 +10,7 @@ namespace Content.Client._Starlight.Explosion;
 
 public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
 {
-    private static readonly ProtoId<ShaderPrototype> CloudShader = "SmokeCloud";
+    private static readonly ProtoId<ShaderPrototype> _cloudShader = "SmokeCloud";
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entMan = default!;
@@ -19,8 +19,8 @@ public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
 
     private readonly SmokeCloudSystem _smoke;
     private readonly SharedTransformSystem _xform;
-    private readonly Dictionary<EntityUid, TileField> _fields = new();
-    private readonly List<EntityUid> _stale = new();
+    private readonly Dictionary<EntityUid, TileField> _fields = [];
+    private readonly List<EntityUid> _stale = [];
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -29,14 +29,12 @@ public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
         IoCManager.InjectDependencies(this);
         _smoke = _entMan.System<SmokeCloudSystem>();
         _xform = _entMan.System<SharedTransformSystem>();
-.
+
         ZIndex = 10;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
-    {
-        return _smoke.Grids.Count > 0 || _fields.Count > 0;
-    }
+        => _smoke.Grids.Count > 0 || _fields.Count > 0;
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -83,7 +81,7 @@ public sealed partial class SmokeCloudOverlay : Robust.Client.Graphics.Overlay
             if (!any)
                 continue;
 
-            field.Shader ??= _proto.Index(CloudShader).InstanceUnique();
+            field.Shader ??= _proto.Index(_cloudShader).InstanceUnique();
             field.Shader.SetParameter("eyeWorld", eye);
             field.Shader.SetParameter("blockSight", blockSight ? 1f : 0f);
             field.Upload(_clyde, matrix, tileSize, args.WorldBounds);
