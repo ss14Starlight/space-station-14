@@ -1,0 +1,54 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: BorgContrabandBag
+
+- type: Tag
+  id: BorgItem
+
+- type: Tag
+  id: BorgModuleCentcomm
+
+- type: Tag
+  id: BorgModuleMedTak
+
+- type: Tag
+  id: BorgModuleMining
+
+- type: Tag
+  id: BorgModulePurrfus
+
+- type: Tag
+  id: BorgModuleSecurity
+
+- type: Tag
+  id: BorgModuleSecurityStation
+
+- type: Tag
+  id: BorgModuleSupply
+
+- type: Tag
+  id: BorgModuleSyndicateStealth
+
+- type: Tag
+  id: CanAffectLawBoards
+
+- type: Tag
+  id: Drone
+
+- type: Tag
+  id: DroneUsable
+
+- type: Tag
+  id: ModuleBlacklistXenoborgEngiWeapon
+
+- type: Tag
+  id: ModuleBlacklistXenoborgHeavyWeapon
+
+- type: Tag
+  id: ModuleBlacklistXenoborgScoutWeapon
+
+- type: Tag
+  id: ModuleBlacklistXenoborgStealthWeapon
+
+- type: Tag
+  id: XenoBorgCrusher
