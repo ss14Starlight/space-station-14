@@ -16,6 +16,7 @@ using Content.Shared.Standing;
 using Content.Shared.Storage.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
+using Content.Shared.Vehicle.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -100,6 +101,12 @@ public abstract partial class SharedBuckleSystem
 
     private void OnParentChanged(Entity<BuckleComponent> ent, ref EntParentChangedMessage args)
     {
+        // Starlight start
+        if ((HasComp<StrapVehicleComponent>(args.OldParent) || HasComp<StrapVehicleComponent>(args.Transform.ParentUid)) &&
+            TryComp<PhysicsComponent>(ent, out var body) && body.CanCollide)
+                _physics.RegenerateContacts((ent.Owner, body));
+        // Starlight end
+
         BuckleTransformCheck(ent, args.Transform);
     }
 
@@ -154,6 +161,9 @@ public abstract partial class SharedBuckleSystem
     {
         if (args.OtherEntity == component.BuckledTo && component.DontCollide)
             args.Cancelled = true;
+
+        if (args.OurFixture.Hard && args.OtherFixture.Hard && HasComp<StrapVehicleComponent>(component.BuckledTo)) // Starlight, let vehicle system handle it
+            args.Cancelled = true; // Starlight
     }
 
     private void OnBuckleDownAttempt(EntityUid uid, BuckleComponent component, DownAttemptEvent args)
