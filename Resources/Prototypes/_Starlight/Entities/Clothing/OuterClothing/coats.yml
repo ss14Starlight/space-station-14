@@ -725,7 +725,7 @@
             shader: unshaded
 
 - type: entity
-  parent: [ClothingOuterCoatGreytiderTrenchcoat,BaseMajorContraband] # Starlight
+  parent: [ClothingOuterCoatGreytiderTrenchcoat,BaseContrabandTier2] # Starlight
   id: ClothingOuterCoatSneakilyArmoredGreytiderTrenchcoat
   components:
   - type: Armor
