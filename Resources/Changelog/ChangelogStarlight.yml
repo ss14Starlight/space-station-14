@@ -1,13 +1,6 @@
 Entries:
 - author: Swonki
   changes:
-  - message: VM91 Ruin Sweeper, a PKA shotgun, findable on expedition.
-    type: Add
-  id: 410616
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Swonki
-  changes:
   - message: New experimental and advanced PKA modkits.
     type: Add
   id: 410617
@@ -2799,4 +2792,11 @@ Entries:
   id: 411015
   time: '2026-12-01T08:32:40.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Talirson
+  changes:
+  - message: Scrapper glasses now work with the modular HUD system.
+    type: Add
+  id: 411016
+  time: '2026-12-01T09:52:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7640
 Order: -1
