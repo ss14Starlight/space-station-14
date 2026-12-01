@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 
 // ReSharper disable CheckNamespace
 namespace Content.Shared._Starlight.Medical.Cpr;
@@ -13,7 +14,7 @@ public sealed partial class CprTargetComponent : Component
     public const float OverpressureSegmentStart = 2f;
     public const float MaxCompressionLevel = 3f;
 
-    public HashSet<EntityUid> Performers = [];
+    [DataField, AutoNetworkedField] public List<NetEntity> Performers = new();
 
     [DataField, AutoNetworkedField] public float CompressionLevel;
     [DataField, AutoNetworkedField] public TimeSpan LastCompressionTime;

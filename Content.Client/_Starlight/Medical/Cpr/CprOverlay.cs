@@ -59,7 +59,7 @@ public sealed class CprOverlay : Robust.Client.Graphics.Overlay
 
         while (enumerator.MoveNext(out var uid, out var cpr, out var sprite, out var xform))
         {
-            if (xform.MapID != args.MapId)
+            if (cpr.Performers.Count == 0 || xform.MapID != args.MapId)
                 continue;
 
             var worldPosition = _transform.GetWorldPosition(xform, transformQuery);

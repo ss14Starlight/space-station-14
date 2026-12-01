@@ -152,7 +152,11 @@ public sealed partial class CprSystem : EntitySystem
         session.Target = GetNetEntity(target);
         Dirty(performer, session);
 
-        EnsureComp<CprTargetComponent>(target).Performers.Add(performer);
+        var targetCpr = EnsureComp<CprTargetComponent>(target);
+        var performerNet = GetNetEntity(performer);
+        if (!targetCpr.Performers.Contains(performerNet))
+            targetCpr.Performers.Add(performerNet);
+        Dirty(target, targetCpr);
 
         EnsureComp<AlertsComponent>(performer);
         _alerts.ShowAlert(performer, CprAlert);
@@ -184,20 +188,31 @@ public sealed partial class CprSystem : EntitySystem
 
     private void EndCprFor(EntityUid participant)
     {
-        var participantNet = GetNetEntity(participant);
-        var performers = new List<EntityUid>();
-        var query = EntityQueryEnumerator<CprSessionComponent>();
+        var hasCprSession = HasComp<CprSessionComponent>(participant);
+        var hasTargetPerformers = TryComp<CprTargetComponent>(participant, out var targetCpr)
+            && targetCpr.Performers.Count > 0;
 
-        while (query.MoveNext(out var performer, out var session))
+        if (!hasCprSession && !hasTargetPerformers)
+            return;
+
+        var performers = hasTargetPerformers
+            ? new List<NetEntity>(targetCpr!.Performers)
+            : null;
+
+        if (hasCprSession)
+            EndCpr(participant);
+
+        if (performers == null)
+            return;
+
+        foreach (var performerNet in performers)
         {
-            if (performer == participant || session.Target == participantNet)
-                performers.Add(performer);
+            if (TryGetEntity(performerNet, out var performer))
+                EndCpr(performer.Value);
         }
 
-        foreach (var performer in performers)
-        {
-            EndCpr(performer);
-        }
+        targetCpr!.Performers.Clear();
+        Dirty(participant, targetCpr);
     }
 
     private void EndCpr(EntityUid performer)
@@ -211,11 +226,10 @@ public sealed partial class CprSystem : EntitySystem
         RemComp<CprSessionComponent>(performer);
 
         if (TryGetEntity(session.Target, out var target)
-            && TryComp<CprTargetComponent>(target, out var cprTarget))
+            && TryComp<CprTargetComponent>(target, out var cprTarget)
+            && cprTarget.Performers.Remove(GetNetEntity(performer)))
         {
-            cprTarget.Performers.Remove(performer);
-            if (cprTarget.Performers.Count == 0)
-                RemComp<CprTargetComponent>(target.Value);
+            Dirty(target.Value, cprTarget);
         }
 
         _alerts.ClearAlert(performer, CprAlert);
