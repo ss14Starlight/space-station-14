@@ -40,6 +40,7 @@ using Robust.Shared.Network;
 using Content.Shared.NPC.Systems;
 using Content.Shared._Starlight.Achievement;
 using Content.Shared.Cloning.Events;
+using Content.Shared.Atmos.Rotting;
 
 namespace Content.Shared._Starlight.Shadekin;
 
@@ -157,6 +158,35 @@ public abstract partial class SharedShadekinSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// BleedModifier, Shadekin get a modifier on darkness, outside, we dont apply it.
+    /// </summary>
+    /// <param name="ent"></param>
+    /// <param name="args"></param>
+    [SubscribeLocalEvent]
+    private void OnBleedModifier(Entity<ShadekinComponent> ent, ref StatusEffectRelayedEvent<BleedModifierEvent> args)
+    {
+        if (ent.Comp.CurrentState == ShadekinState.Dark)
+        {
+            var ev = args.Args;
+            ev.BleedAmount /= 2;
+            ev.BleedReductionAmount /= 2;
+            args.Args = ev;
+        }
+    }
+
+    /// <summary>
+    /// RotRateModifier, Shadekin rot slower in darkness.
+    /// </summary>
+    /// <param name="ent"></param>
+    /// <param name="args"></param>
+    [SubscribeLocalEvent]
+    private void OnRotRateModifier(Entity<ShadekinComponent> ent, ref RotRateModifierEvent args)
+    {
+        if (ent.Comp.CurrentState == ShadekinState.Dark)
+            args.DecayModifier /= 2;
+    }
+
     public void UpdateAlert(EntityUid uid, ShadekinComponent component, short state)
         => _alerts.ShowAlert(uid, component.ShadekinAlert, state);
 
@@ -225,19 +255,17 @@ public abstract partial class SharedShadekinSystem : EntitySystem
             case ShadekinState.Annoying or
                 ShadekinState.High or
                 ShadekinState.Extreme:
+                passive.AllowedStates.Clear();
                 break;
             case ShadekinState.Low:
                 passive.AllowedStates.Clear();
                 passive.AllowedStates.Add(MobState.Alive);
-                passive.Interval = 1f;
                 break;
             case ShadekinState.Dark:
                 passive.AllowedStates.Clear();
                 passive.AllowedStates.Add(MobState.Alive);
                 passive.AllowedStates.Add(MobState.SoftCritical);
                 passive.AllowedStates.Add(MobState.Critical);
-                passive.AllowedStates.Add(MobState.Dead);
-                passive.Interval = 0.5f;
                 break;
         }
     }
@@ -253,7 +281,7 @@ public abstract partial class SharedShadekinSystem : EntitySystem
     {
         var damage = new DamageSpecifier();
         damage.DamageDict.Add(_cellularType, dmg);
-        _damageable.TryChangeDamage(uid, damage, false, false);
+        _damageable.TryChangeDamage(uid, damage, true, false);
     }
 
     [SubscribeLocalEvent]
@@ -374,12 +402,14 @@ public abstract partial class SharedShadekinSystem : EntitySystem
 
             var stateChanged = CheckThresholds(uid, component, lightExposure);
 
-            ToggleNightVision(uid, component.CurrentState);
-            SetPassiveBuff(uid, component.CurrentState);
-
-            // Our speed modifier only depends on the state, and other refreshes include it anyway.
             if (stateChanged)
+            {
+                ToggleNightVision(uid, component.CurrentState);
+                SetPassiveBuff(uid, component.CurrentState);
+
+                // Our speed modifier only depends on the state, and other refreshes include it anyway.
                 _speed.RefreshMovementSpeedModifiers(uid);
+            }
 
             if (component.CurrentState == ShadekinState.Extreme)
                 ApplyLightDamage(uid, 2);
