@@ -11,11 +11,10 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using System.Numerics;
-using Robust.Shared.Network;
 
-namespace Content.Shared._Starlight.Dragon;
+namespace Content.Server._Starlight.Dragon;
 
-public sealed partial class DragonVomitSystem : EntitySystem
+public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
 {
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -23,23 +22,12 @@ public sealed partial class DragonVomitSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly INetManager _net = default!;
 
     private readonly HashSet<EntityUid> _visited = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DragonVomitComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
-    }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
-        if (_net.IsClient)
-            return;
 
         var query = EntityQueryEnumerator<DragonVomitComponent, DevourerComponent>();
         while (query.MoveNext(out var uid, out var vomit, out var devourer))
@@ -140,6 +128,7 @@ public sealed partial class DragonVomitSystem : EntitySystem
     {
         vomit.Stage = DragonVomitStage.Discomfort;
         vomit.StageAccumulator = 0f;
+        Dirty(uid, vomit);
 
         _popup.PopupEntity(Loc.GetString("dragon-vomit-discomfort"), uid, uid);
     }
@@ -148,9 +137,11 @@ public sealed partial class DragonVomitSystem : EntitySystem
     {
         vomit.Stage = DragonVomitStage.Retching;
         vomit.StageAccumulator = 0f;
+        Dirty(uid, vomit);
 
         _popup.PopupEntity(Loc.GetString("dragon-vomit-retching"), uid, uid);
         _movement.RefreshMovementSpeedModifiers(uid);
+        _movement.RefreshWeightlessModifiers(uid);
     }
 
     private void Vomit(EntityUid uid, DevourerComponent devourer, DragonVomitComponent vomit)
@@ -199,21 +190,19 @@ public sealed partial class DragonVomitSystem : EntitySystem
     private void ResetVomit(EntityUid uid, DragonVomitComponent vomit)
     {
         var wasRetching = vomit.Stage == DragonVomitStage.Retching;
+        var stageChanged = vomit.Stage != DragonVomitStage.None;
 
         vomit.Stage = DragonVomitStage.None;
         vomit.StageAccumulator = 0f;
         vomit.Targets.Clear();
 
-        if (wasRetching)
-            _movement.RefreshMovementSpeedModifiers(uid);
-    }
+        if (stageChanged)
+            Dirty(uid, vomit);
 
-    private void OnRefreshMovementSpeedModifiers(
-        EntityUid uid,
-        DragonVomitComponent component,
-        RefreshMovementSpeedModifiersEvent args)
-    {
-        if (component.Stage == DragonVomitStage.Retching)
-            args.ModifySpeed(0.7f, 0.7f);
+        if (wasRetching)
+        {
+            _movement.RefreshMovementSpeedModifiers(uid);
+            _movement.RefreshWeightlessModifiers(uid);
+        }
     }
 }

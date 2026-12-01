@@ -1,8 +1,9 @@
 using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
 
 namespace Content.Shared._Starlight.Dragon;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class DragonVomitComponent : Component
 {
     /// <summary>
@@ -29,13 +30,15 @@ public sealed partial class DragonVomitComponent : Component
         Params = AudioParams.Default.WithVolume(3f),
     };
 
+    /// <summary>
+    /// Networked so clients can apply the retching slowdown.
+    /// </summary>
+    [DataField, AutoNetworkedField]
     public DragonVomitStage Stage = DragonVomitStage.None;
+
+    // Server-only bookkeeping, deliberately not networked.
     public float ScanAccumulator;
     public float StageAccumulator;
-
-    /// <summary>
-    /// Entities currently causing the dragon to vomit.
-    /// </summary>
     public HashSet<EntityUid> Targets = new();
 }
 
