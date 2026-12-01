@@ -67,5 +67,5 @@
     color: "#ffffff"
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 360000
+      time: 360000 # 100h
   category: Public

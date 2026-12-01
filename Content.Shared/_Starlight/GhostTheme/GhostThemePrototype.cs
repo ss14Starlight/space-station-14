@@ -1,6 +1,7 @@
 using Content.Shared._Starlight.Abstract.Conditions;
 using Content.Shared._Starlight.Trail;
 using Content.Shared._Starlight.Utility;
+using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.GhostTheme;
@@ -34,7 +35,7 @@ public sealed partial class GhostThemePrototype : IPrototype
     public TrailSettings? Trail = null;
 
     [DataField("requirements")]
-    public List<BaseRequirement> Requirements = [];
+    public List<JobRequirement> Requirements = [];
 
     [DataField]
     public ProtoId<GhostThemeCategoryPrototype> Category { get; private set; }
