@@ -44,7 +44,7 @@
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: HealerCoordinates
-            pathfindInPlanning: true
+            pathfindInPlanning: false
 
 - type: htnCompound
   id: DragCritSequenceCompound
@@ -74,7 +74,7 @@
           operator: !type:MoveToOperator
             targetKey: DragDestination
             pathfindKey: DragPathfind
-            pathfindInPlanning: true
+            pathfindInPlanning: false
         - !type:HTNPrimitiveTask
           operator: !type:StopPullingOperator
 
