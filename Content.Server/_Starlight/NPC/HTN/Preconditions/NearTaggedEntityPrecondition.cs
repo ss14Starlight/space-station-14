@@ -14,7 +14,11 @@ namespace Content.Server._Starlight.NPC.HTN.Preconditions;
 public sealed partial class NearTaggedEntityPrecondition : HTNPrecondition
 {
     [Dependency] private IEntityManager _entManager = default!;
+    private EntityLookupSystem _lookup = default!;
     private SharedTransformSystem _transform = default!;
+
+    // Reused between calls. IsMet is synchronous and planning runs on the main thread, so calls never overlap.
+    private readonly HashSet<Entity<IComponent>> _candidates = new();
 
     [DataField("tag", required: true)]
     public ProtoId<TagPrototype> Tag;
@@ -28,28 +32,35 @@ public sealed partial class NearTaggedEntityPrecondition : HTNPrecondition
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
+        _lookup = sysManager.GetEntitySystem<EntityLookupSystem>();
         _transform = sysManager.GetEntitySystem<SharedTransformSystem>();
     }
 
     public override bool IsMet(NPCBlackboard blackboard)
     {
-        if (!blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.OwnerCoordinates, out var coords, _entManager))
+        if (!blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.OwnerCoordinates, out var coords, _entManager) ||
+            !coords.IsValid(_entManager))
             return false;
 
         var near = false;
-        var query = _entManager.EntityQueryEnumerator<TagComponent, TransformComponent>();
 
-        while (query.MoveNext(out _, out var tags, out var xform))
+        _candidates.Clear();
+        _lookup.GetEntitiesInRange(typeof(TagComponent), _transform.ToMapCoordinates(coords), Range, _candidates);
+
+        foreach (var candidate in _candidates)
         {
-            if (!tags.Tags.AsReadOnly().Contains(Tag))
+            if (!_entManager.TryGetComponent<TagComponent>(candidate.Owner, out var tags) ||
+                !tags.Tags.AsReadOnly().Contains(Tag))
                 continue;
 
-            if (_transform.InRange(coords, xform.Coordinates, Range))
-            {
-                near = true;
-                break;
-            }
+            if (!_transform.InRange(coords, _entManager.GetComponent<TransformComponent>(candidate.Owner).Coordinates, Range))
+                continue;
+
+            near = true;
+            break;
         }
+
+        _candidates.Clear();
 
         return near ^ Invert;
     }

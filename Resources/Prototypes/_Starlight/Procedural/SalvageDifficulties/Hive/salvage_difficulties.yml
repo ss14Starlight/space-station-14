@@ -8,4 +8,4 @@
   modifierBudget: 3
   color: "#DE3A3A96"
   recommendedPlayers: 6
-  probability: 20
+  probability: .5

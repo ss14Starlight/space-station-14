@@ -5,7 +5,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Starlight.XenoHive.Components;
+namespace Content.Shared._Starlight.XenoHive.Components;
 
 /// <summary>
 /// Lets an entity feed on a downed target over a do-after, apply effects to it, then optionally become something else. Use the LarvaFeedOperator on the HTN logic for it to function.

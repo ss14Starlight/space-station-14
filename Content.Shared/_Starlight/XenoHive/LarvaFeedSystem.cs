@@ -1,4 +1,4 @@
-using Content.Server._Starlight.XenoHive.Components;
+using Content.Shared._Starlight.XenoHive.Components;
 using Content.Shared._Starlight.XenoHive;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Damage.Systems;
@@ -8,7 +8,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Whitelist;
 
-namespace Content.Server._Starlight.XenoHive;
+namespace Content.Shared._Starlight.XenoHive;
 
 public sealed class LarvaFeedSystem : EntitySystem
 {
