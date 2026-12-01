@@ -723,3 +723,16 @@
           - state: equipped-OUTERCLOTHING
           - state: equipped-OUTERCLOTHING-unshaded
             shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterCoatGreytiderTrenchcoat] # Starlight
+  id: ClothingOuterCoatSneakilyArmoredGreytiderTrenchcoat
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75 # Lose a little blunt to tradeoff cold
+        Slash: 0.70
+        Piercing: 0.70
+        Heat: 0.80
+        Cold: 0.85 # Starlight end, here for cold
