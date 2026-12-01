@@ -44,7 +44,7 @@ public sealed partial class ScentTrackingSystem : EntitySystem
         base.Initialize();
 
         _remoteControl = EntityManager.System<RemoteControlInterface>();
-        _remoteControl.ControlledEntityChanged += OnRemoteControlledEntityChanged;
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         SubscribeLocalEvent<SmellerComponent, AfterAutoHandleStateEvent>(OnSmellerState);
         SubscribeLocalEvent<ScentMarkerComponent, ComponentStartup>(OnMarkerStartup);
         SubscribeLocalEvent<ScentMarkerComponent, AfterAutoHandleStateEvent>(OnMarkerState);
@@ -55,7 +55,7 @@ public sealed partial class ScentTrackingSystem : EntitySystem
     public override void Shutdown()
     {
         if (_remoteControl is { } remoteControl)
-            remoteControl.ControlledEntityChanged -= OnRemoteControlledEntityChanged;
+            remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
         base.Shutdown();
     }
 
@@ -98,13 +98,13 @@ public sealed partial class ScentTrackingSystem : EntitySystem
             ApplyFilterForCurrentViewer((ent.Owner, marker));
     }
 
-    private void OnRemoteControlledEntityChanged(EntityUid? entity)
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => RefreshAllMarkers();
 
     // Re-check marker and sprite state updates so network state cannot undo the visibility filter.
     private void ApplyFilterForCurrentViewer(Entity<ScentMarkerComponent> ent)
     {
-        if (_remoteControl.ControlledEntity is not null)
+        if (_remoteControl.RemoteViewportEntity is not null)
         {
             // Sprite visibility is shared by all viewports; the scent overlay renders markers per viewport.
             if (TryComp<SpriteComponent>(ent.Owner, out var sprite))
@@ -127,7 +127,7 @@ public sealed partial class ScentTrackingSystem : EntitySystem
 
     private bool TryGetCurrentSmeller(out EntityUid viewer, out SmellerComponent smeller)
     {
-        if (_remoteControl.ControlledEntity is { } remote)
+        if (_remoteControl.RemoteViewportEntity is { } remote)
         {
             if (TryComp(remote, out SmellerComponent? remoteSmeller))
             {
@@ -154,7 +154,7 @@ public sealed partial class ScentTrackingSystem : EntitySystem
     }
 
     private bool IsCurrentViewer(EntityUid uid)
-        => _remoteControl.ControlledEntity is { } remote
+        => _remoteControl.RemoteViewportEntity is { } remote
             ? remote == uid
             : _player.LocalSession?.AttachedEntity == uid;
 
@@ -162,7 +162,7 @@ public sealed partial class ScentTrackingSystem : EntitySystem
     {
         var viewer = default(EntityUid);
         var smeller = default(SmellerComponent)!;
-        var hasSmeller = _remoteControl.ControlledEntity is null
+        var hasSmeller = _remoteControl.RemoteViewportEntity is null
             && TryGetCurrentSmeller(out viewer, out smeller)
             && viewer != excludedViewer;
         var enclosure = hasSmeller && TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;

@@ -81,8 +81,8 @@ public sealed partial class ScentSourcePingOverlay : Robust.Client.Graphics.Over
             if (timeEnvelope <= 0f)
                 continue;
 
-            var viewport = _remoteControl.ControlledEntity == viewer
-                ? _remoteControl.ControlledViewport
+            var viewport = _remoteControl.IsRemoteViewport(args)
+                ? _remoteControl.RemoteViewport
                 : args.ViewportControl;
             var targetScreenPos = viewport is { } view
                 ? view.WorldToScreen(flash.WorldPos)

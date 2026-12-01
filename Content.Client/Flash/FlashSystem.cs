@@ -8,7 +8,6 @@ namespace Content.Client.Flash;
 
 public sealed partial class FlashSystem : SharedFlashSystem
 {
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayMan = default!;
 
     private FlashOverlay _overlay = default!;
@@ -23,36 +22,22 @@ public sealed partial class FlashSystem : SharedFlashSystem
         SubscribeLocalEvent<FlashedComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
 
         _overlay = new();
+        InitializeStarlight(); // Starlight
     }
 
-    private void OnPlayerAttached(EntityUid uid, FlashedComponent component, LocalPlayerAttachedEvent args)
-    {
-        _overlayMan.AddOverlay(_overlay);
-    }
+    private void OnPlayerAttached(EntityUid uid, FlashedComponent component, LocalPlayerAttachedEvent args) => UpdateOverlayRegistration(); // Starlight
 
     private void OnPlayerDetached(EntityUid uid, FlashedComponent component, LocalPlayerDetachedEvent args)
     {
-        _overlay.ScreenshotTexture = null;
-        _overlay.RequestScreenTexture = false;
-        _overlayMan.RemoveOverlay(_overlay);
+        _overlay.RemoveViewer(uid);
+        UpdateOverlayRegistration(); // Starlight
     }
 
-    private void OnInit(EntityUid uid, FlashedComponent component, ComponentInit args)
-    {
-        if (_player.LocalEntity == uid)
-        {
-            _overlay.RequestScreenTexture = true;
-            _overlayMan.AddOverlay(_overlay);
-        }
-    }
+    private void OnInit(EntityUid uid, FlashedComponent component, ComponentInit args) => UpdateOverlayRegistration(); // Starlight
 
     private void OnShutdown(EntityUid uid, FlashedComponent component, ComponentShutdown args)
     {
-        if (_player.LocalEntity == uid)
-        {
-            _overlay.ScreenshotTexture = null;
-            _overlay.RequestScreenTexture = false;
-            _overlayMan.RemoveOverlay(_overlay);
-        }
+        _overlay.RemoveViewer(uid);
+        UpdateOverlayRegistration(uid); // Starlight
     }
 }

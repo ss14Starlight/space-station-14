@@ -39,7 +39,7 @@ public sealed partial class ThermalVisionSystem : SharedThermalVisionSystem
         base.Initialize();
 
         _remoteControl = EntityManager.System<RemoteControlInterface>();
-        _remoteControl.ControlledEntityChanged += OnRemoteControlledEntityChanged;
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         //handled in base class
         //SubscribeLocalEvent<ThermalVisionComponent, ComponentInit>(OnVisionInit);
         //SubscribeLocalEvent<ThermalVisionComponent, ComponentShutdown>(OnVisionShutdown);
@@ -59,7 +59,7 @@ public sealed partial class ThermalVisionSystem : SharedThermalVisionSystem
     public override void Shutdown()
     {
         if (_remoteControl is { } remoteControl)
-            remoteControl.ControlledEntityChanged -= OnRemoteControlledEntityChanged;
+            remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
         if (_throughWallsOverlay is { } throughWallsOverlay)
             _overlayMan.RemoveOverlay(throughWallsOverlay);
         if (_overlay is { } overlay)
@@ -92,7 +92,7 @@ public sealed partial class ThermalVisionSystem : SharedThermalVisionSystem
     protected override void ToggleOff(Entity<ThermalVisionComponent> ent)
         => UpdateVision(ent.Owner);
 
-    private void OnRemoteControlledEntityChanged(EntityUid? entity)
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => UpdateVision();
 
     private void UpdateVision(
@@ -107,7 +107,7 @@ public sealed partial class ThermalVisionSystem : SharedThermalVisionSystem
             && HasActiveVision(local, immunityEntity, immune))
             viewers.Add(local);
 
-        if (_remoteControl.ControlledEntity is { } remote
+        if (_remoteControl.RemoteViewportEntity is { } remote
             && remote != excludedEntity
             && HasActiveVision(remote, immunityEntity, immune))
             viewers.Add(remote);

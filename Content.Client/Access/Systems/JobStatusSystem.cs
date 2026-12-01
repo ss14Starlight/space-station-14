@@ -29,14 +29,14 @@ public sealed partial class JobStatusSystem : SharedJobStatusSystem
     // show the status icons if the player has the correponding HUDs
     private void OnGetStatusIconsEvent(Entity<JobStatusComponent> ent, ref GetStatusIconsEvent ev)
     {
-        var canSeeJobStatus = CanSeeJobStatus(ent); // Starlight
+        var canSeeJobStatus = CanSeeJobStatus(ent, ev.Viewer); // Starlight
 
-        if (_showJobIcons.IsActive && canSeeJobStatus && ent.Comp.JobStatusIcon != null) // Starlight
+        if (_showJobIcons.IsActiveForViewer(ev.Viewer) && canSeeJobStatus && ent.Comp.JobStatusIcon != null) // Starlight
             ev.StatusIcons.Add(_prototype.Index(ent.Comp.JobStatusIcon));
 
-        if (_showCrewIcons.IsActive && canSeeJobStatus) // Starlight
+        if (_showCrewIcons.IsActiveForViewer(ev.Viewer) && canSeeJobStatus) // Starlight
         {
-            if (_showCrewIcons.UncertainCrewBorder)
+            if (_showCrewIcons.HasUncertainCrewBorderForViewer(ev.Viewer)) // Starlight
                 ev.StatusIcons.Add(_prototype.Index(CrewUncertainBorderIcon));
             else if (ent.Comp.IsCrew)
                 ev.StatusIcons.Add(_prototype.Index(CrewBorderIcon));

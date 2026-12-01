@@ -20,7 +20,7 @@ public sealed partial class DarkenedVisionSystem : SharedDarkenedVisionSystem
         base.Initialize();
 
         _remoteControl = EntityManager.System<RemoteControlInterface>();
-        _remoteControl.ControlledEntityChanged += OnRemoteControlledEntityChanged;
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         SubscribeLocalEvent<DarkenedVisionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<DarkenedVisionComponent, ComponentShutdown>(OnShutdown);
 
@@ -34,7 +34,7 @@ public sealed partial class DarkenedVisionSystem : SharedDarkenedVisionSystem
     public override void Shutdown()
     {
         if (_remoteControl is { } remoteControl)
-            remoteControl.ControlledEntityChanged -= OnRemoteControlledEntityChanged;
+            remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
         if (_overlay is { } overlay)
             _overlayMan.RemoveOverlay(overlay);
         base.Shutdown();
@@ -52,7 +52,7 @@ public sealed partial class DarkenedVisionSystem : SharedDarkenedVisionSystem
     private void OnShutdown(Entity<DarkenedVisionComponent> ent, ref ComponentShutdown args)
         => UpdateOverlayRegistration(ent.Owner);
 
-    private void OnRemoteControlledEntityChanged(EntityUid? entity)
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => UpdateOverlayRegistration();
 
     private void UpdateOverlayRegistration(EntityUid? excludedEntity = null)
@@ -60,7 +60,7 @@ public sealed partial class DarkenedVisionSystem : SharedDarkenedVisionSystem
         var localHasVision = _player.LocalEntity is { } local
                              && local != excludedEntity
                              && HasComp<DarkenedVisionComponent>(local);
-        var remoteHasVision = _remoteControl.ControlledEntity is { } remote
+        var remoteHasVision = _remoteControl.RemoteViewportEntity is { } remote
                               && remote != excludedEntity
                               && HasComp<DarkenedVisionComponent>(remote);
 

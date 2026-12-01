@@ -40,7 +40,7 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
             || !_entityManager.TryGetComponent(viewer, out SmellerComponent? _))
             return false;
 
-        return _remoteControl.ControlledEntity is not null || IsVisionObscured(viewer);
+        return _remoteControl.RemoteViewportEntity is not null || IsVisionObscured(viewer);
     }
 
     private bool IsVisionObscured(EntityUid player)
@@ -63,7 +63,7 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
         if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
             return;
 
-        var remoteControlActive = _remoteControl.ControlledEntity is not null;
+        var remoteViewportActive = _remoteControl.RemoteViewportEntity is not null;
         var worldHandle = args.WorldHandle;
         var eyeRotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
 
@@ -73,7 +73,7 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
             if (xform.MapID != args.MapId)
                 continue;
 
-            if (remoteControlActive
+            if (remoteViewportActive
                 ? !_scentTracking.IsMarkerVisibleTo(viewer, (uid, marker))
                 : !sprite.Visible)
                 continue;

@@ -30,7 +30,7 @@ public sealed partial class NightVisionSystem : EntitySystem
         base.Initialize();
 
         _remoteControl = EntityManager.System<RemoteControlInterface>();
-        _remoteControl.ControlledEntityChanged += OnRemoteControlledEntityChanged;
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         SubscribeLocalEvent<NightVisionComponent, ComponentInit>(OnVisionInit);
         SubscribeLocalEvent<NightVisionComponent, ComponentShutdown>(OnVisionShutdown);
 
@@ -49,7 +49,7 @@ public sealed partial class NightVisionSystem : EntitySystem
     public override void Shutdown()
     {
         if (_remoteControl is { } remoteControl)
-            remoteControl.ControlledEntityChanged -= OnRemoteControlledEntityChanged;
+            remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
         if (_overlay is { } overlay)
             _overlayMan.RemoveOverlay(overlay);
 
@@ -86,7 +86,7 @@ public sealed partial class NightVisionSystem : EntitySystem
     private void OnBlockerChanged(Entity<NightVisionBlockerComponent> ent, ref ComponentRemove args)
         => UpdateVision();
 
-    private void OnRemoteControlledEntityChanged(EntityUid? entity)
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => UpdateVision();
 
     private void UpdateVision(
@@ -101,7 +101,7 @@ public sealed partial class NightVisionSystem : EntitySystem
             && HasActiveVision(local, immunityEntity, immune))
             viewers.Add(local);
 
-        if (_remoteControl.ControlledEntity is { } remote
+        if (_remoteControl.RemoteViewportEntity is { } remote
             && remote != excludedEntity
             && HasActiveVision(remote, immunityEntity, immune))
             viewers.Add(remote);

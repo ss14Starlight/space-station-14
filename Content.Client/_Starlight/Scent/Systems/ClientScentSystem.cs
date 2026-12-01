@@ -12,8 +12,8 @@ using Robust.Shared.Timing;
 namespace Content.Client._Starlight.Scent.Systems;
 
 /// <summary>
-/// Registers scent overlays when either the local player or remote viewport is controlled by a
-/// Smeller, so SharedScentSystem's handlers actually run on the client too.
+/// Registers scent overlays when either the local player or remote view target has a Smeller,
+/// so SharedScentSystem's handlers actually run on the client too.
 /// </summary>
 public sealed partial class ClientScentSystem : SharedScentSystem
 {
@@ -33,7 +33,7 @@ public sealed partial class ClientScentSystem : SharedScentSystem
 
         _remoteControl = EntityManager.System<RemoteControlInterface>();
         _scentTracking = EntityManager.System<ScentTrackingSystem>();
-        _remoteControl.ControlledEntityChanged += OnRemoteControlledEntityChanged;
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         _overlay = new();
         _pingOverlay = new(EntityManager, _remoteControl, _eye, _timing);
 
@@ -52,7 +52,7 @@ public sealed partial class ClientScentSystem : SharedScentSystem
     public override void Shutdown()
     {
         if (_remoteControl is { } remoteControl)
-            remoteControl.ControlledEntityChanged -= OnRemoteControlledEntityChanged;
+            remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
         base.Shutdown();
 
         if (_overlay is { } overlay)
@@ -98,7 +98,7 @@ public sealed partial class ClientScentSystem : SharedScentSystem
     private void OnPlayerDetached(EntityUid uid, SmellerComponent component, LocalPlayerDetachedEvent args)
         => UpdateOverlayRegistration(uid);
 
-    private void OnRemoteControlledEntityChanged(EntityUid? entity)
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => UpdateOverlayRegistration();
 
     private void UpdateOverlayRegistration(EntityUid? excludedEntity = null)
@@ -106,7 +106,7 @@ public sealed partial class ClientScentSystem : SharedScentSystem
         var localSmeller = _player.LocalEntity is { } local
                            && local != excludedEntity
                            && HasComp<SmellerComponent>(local);
-        var remoteSmeller = _remoteControl.ControlledEntity is { } remote
+        var remoteSmeller = _remoteControl.RemoteViewportEntity is { } remote
                             && remote != excludedEntity
                             && HasComp<SmellerComponent>(remote);
 
