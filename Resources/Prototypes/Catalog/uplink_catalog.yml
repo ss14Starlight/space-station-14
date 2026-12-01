@@ -2362,3 +2362,20 @@
     whitelist:
       components:
       - HijackTradeStationCondition
+
+- type: listing
+  id: uplinkArmoredGreytiderTrenchcoat # Starlight
+  name: uplink-greytider-trenchcoat-name
+  description: uplink-greytider-trenchcoat-desc
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 2
+  productEntity: ClothingOuterCoatSneakilyArmoredGreytiderTrenchcoat
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Assistant
