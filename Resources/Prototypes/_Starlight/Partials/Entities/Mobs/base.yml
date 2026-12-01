@@ -8,3 +8,9 @@
       types: !Remove
       groups:
         Brute: 5
+
+- type: !PartialOnly entity
+  id: MobFlammable
+  components:
+  - type: FirePatter
+  - type: CanBeFirePatted
