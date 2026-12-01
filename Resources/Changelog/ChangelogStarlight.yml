@@ -1,32 +1,4 @@
 Entries:
-- author: Turk1shcat (_plunger)
-  changes:
-  - message: Changelings no longer destroy jumpsuits upon devouring. No more losing your jumpsuit.
-    type: Remove
-  id: 410588
-  time: '2026-11-18T09:59:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7247
-- author: Turk1shcat (_plunger)
-  changes:
-  - message: Anatomic Panacea now gives 5u ultravasculine instead of 5u diph and 5u arith.
-    type: Tweak
-  id: 410589
-  time: '2026-11-18T09:59:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7247
-- author: Turk1shcat (_plunger)
-  changes:
-  - message: Using Enter Regenerative stasis now gives a warning before usage, like acidifiers. No more accidental deaths, Dane...
-    type: Add
-  id: 410590
-  time: '2026-11-18T09:59:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7247
-- author: Turk1shcat (_plunger)
-  changes:
-  - message: Changelings can now eat crit and cuffed people. You don't need them to be dead anymore.
-    type: Tweak
-  id: 410591
-  time: '2026-11-18T09:59:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7247
 - author: redmushie
   changes:
   - message: (Plasma) Change Distro/Waste layers to match docking port standard.
@@ -2799,4 +2771,32 @@ Entries:
   id: 410987
   time: '2026-11-30T19:04:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7636
+- author: Johnny
+  changes:
+  - message: '{Reach} Bartender gets a booze cabinet.'
+    type: Add
+  id: 410988
+  time: '2026-12-01T08:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7613
+- author: Johnny
+  changes:
+  - message: '{Reach} More holopads where there wasnt any.'
+    type: Add
+  id: 410989
+  time: '2026-12-01T08:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7613
+- author: Johnny
+  changes:
+  - message: '{Reach} There is now techfabs where there wasnt any.'
+    type: Add
+  id: 410990
+  time: '2026-12-01T08:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7613
+- author: Johnny
+  changes:
+  - message: '{Reach} The airlock within engineering has a better system now.'
+    type: Tweak
+  id: 410991
+  time: '2026-12-01T08:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7613
 Order: -1
