@@ -40,7 +40,7 @@
             targetCoordinates: HealerCoordinates
             pathfindKey: MovementPathfind
             rangeKey: MovementRange
-            candidates: 1
+            candidates: 2
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: HealerCoordinates
@@ -69,7 +69,7 @@
             targetCoordinates: DragDestination
             pathfindKey: DragPathfind
             rangeKey: MovementRange
-            candidates: 1
+            candidates: 2
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: DragDestination
@@ -159,7 +159,7 @@
             targetCoordinates: HealerCoordinates
             pathfindKey: MovementPathfind
             rangeKey: MovementRange
-            candidates: 1
+            candidates: 2
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             targetKey: HealerCoordinates

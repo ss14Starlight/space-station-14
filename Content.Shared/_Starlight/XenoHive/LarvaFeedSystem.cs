@@ -24,51 +24,57 @@ public sealed class LarvaFeedSystem : EntitySystem
         SubscribeLocalEvent<LarvaFeedComponent, LarvaFeedDoAfterEvent>(OnFeedDone);
     }
 
-    public bool CanFeed(EntityUid feeder, EntityUid target)
+    public bool CanFeed(Entity<LarvaFeedComponent?> feeder, EntityUid target)
     {
-        if (feeder == target || !TryComp<LarvaFeedComponent>(feeder, out var comp))
+        if (feeder.Owner == target || !Resolve(feeder, ref feeder.Comp))
             return false;
 
         if (!TryComp<MobStateComponent>(target, out var mobState) ||
-            !comp.TargetStates.Contains(mobState.CurrentState))
+            !feeder.Comp.TargetStates.Contains(mobState.CurrentState))
             return false;
 
-        if (comp.Whitelist != null && _whitelist.IsWhitelistFailOrNull(comp.Whitelist, target))
+        if (feeder.Comp.Whitelist != null &&
+            _whitelist.IsWhitelistFailOrNull(feeder.Comp.Whitelist, target))
             return false;
 
         return true;
     }
 
-    public bool TryStartFeed(EntityUid feeder, EntityUid target)
+    public bool TryStartFeed(Entity<LarvaFeedComponent?> feeder, EntityUid target)
     {
-        if (!TryComp<LarvaFeedComponent>(feeder, out var comp) || comp.DoAfter != null || !CanFeed(feeder, target))
+        if (!Resolve(feeder, ref feeder.Comp) ||
+            feeder.Comp.DoAfter != null ||
+            !CanFeed(feeder, target))
             return false;
 
-        var args = new DoAfterArgs(EntityManager, feeder, comp.FeedTime, new LarvaFeedDoAfterEvent(), feeder, target)
+        var args = new DoAfterArgs(EntityManager, feeder, feeder.Comp.FeedTime,
+            new LarvaFeedDoAfterEvent(), feeder, target)
         {
-            DistanceThreshold = comp.DistanceThreshold,
-            BreakOnDamage = comp.BreakOnDamage,
-            BreakOnMove = comp.BreakOnMove,
-            BreakOnWeightlessMove = comp.BreakOnMove,
+            DistanceThreshold = feeder.Comp.DistanceThreshold,
+            BreakOnDamage = feeder.Comp.BreakOnDamage,
+            BreakOnMove = feeder.Comp.BreakOnMove,
+            BreakOnWeightlessMove = feeder.Comp.BreakOnMove,
         };
 
         if (!_doAfter.TryStartDoAfter(args, out var id))
             return false;
 
-        comp.Target = target;
-        comp.DoAfter = id;
+        feeder.Comp.Target = target;
+        feeder.Comp.DoAfter = id;
 
-        if (comp.StartPopup is { } popup)
+        if (feeder.Comp.StartPopup is { } popup)
             Popup(popup, feeder, target);
 
         return true;
     }
 
     /// <summary>Called when the HTN plan is interrupted.</summary>
-    public void CancelFeed(EntityUid feeder)
+    public void CancelFeed(Entity<LarvaFeedComponent?> feeder)
     {
-        if (TryComp<LarvaFeedComponent>(feeder, out var comp) && comp.DoAfter is { } id)
-            _doAfter.Cancel(id);
+        if (!Resolve(feeder, ref feeder.Comp) || feeder.Comp.DoAfter is not { } id)
+            return;
+
+        _doAfter.Cancel(id);
     }
 
     private void OnFeedDone(Entity<LarvaFeedComponent> ent, ref LarvaFeedDoAfterEvent args)
@@ -77,12 +83,13 @@ public sealed class LarvaFeedSystem : EntitySystem
         comp.Target = null;
         comp.DoAfter = null;
 
-        if (args.Cancelled || args.Handled || args.Target is not { } target || !CanFeed(ent, target))
+        if (args.Cancelled || args.Handled || args.Target is not { } target ||
+            !CanFeed(new Entity<LarvaFeedComponent?>(ent.Owner, ent.Comp), target))
             return;
 
         args.Handled = true;
 
-        ApplyToTarget(comp, target, ent);
+        ApplyToTarget(ent, target);
 
         if (comp.DonePopup is { } popup)
             Popup(popup, ent, target);
@@ -94,14 +101,18 @@ public sealed class LarvaFeedSystem : EntitySystem
             QueueDel(ent);
     }
 
-    private void ApplyToTarget(LarvaFeedComponent comp, EntityUid target, EntityUid feeder)
+    private void ApplyToTarget(Entity<LarvaFeedComponent> feeder, EntityUid target)
     {
+        var comp = feeder.Comp;
+
         // One-time damage, dealt first so everything after sees the final state
         if (comp.Damage != null)
             _damageable.TryChangeDamage(target, comp.Damage, comp.DamageIgnoreResistances, origin: feeder);
+
         // Add a component to the target
         if (comp.AddToTarget.Count > 0)
             EntityManager.AddComponents(target, comp.AddToTarget, removeExisting: false);
+
         // Set a rot timer (changeling does this so why not)
         if (comp.RotAfter is { } rot && TryComp<PerishableComponent>(target, out var perishable))
             _rotting.SetRotAfter(target, rot, perishable);

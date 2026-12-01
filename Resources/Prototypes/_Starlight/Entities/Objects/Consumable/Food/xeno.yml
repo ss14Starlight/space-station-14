@@ -2,7 +2,7 @@
   parent: FoodInjectableBase
   id: FoodXenoEgg
   name: Xeno Egg
-  description: its exterior is tough, grinding it is the only way to get whats inside.
+  description: A leathery exterior with a terrible slosh inside.
   components:
   - type: FlavorProfile
     flavors:

@@ -1,7 +1,7 @@
 - type: entity
   parent: [SimpleSpaceMobBase, BaseSlicingRefinable]
   id: HiveXeno
-  description: Nuke it from orbit, its the only way to be sure.
+  description: Nuke it from orbit, it's the only way to be sure.
   abstract: true
   components:
   - type: NpcFactionMember
@@ -249,14 +249,14 @@
     refineResult:
     - id: FoodMeatXeno
       amount: 15
-    - id: FoodEggXeno
+    - id: FoodXenoEgg
       amount: 2
     - id: EmpressChitin
   - type: Butcherable
     spawned:
     - id: FoodMeatXeno
       amount: 15
-    - id: FoodEggXeno
+    - id: FoodXenoEgg
       amount: 2
     - id: EmpressChitin
   - type: Damageable
@@ -266,7 +266,7 @@
   parent: HiveXeno
   id: MobXenoLarvaRoyal
   name: empress larva
-  description: A helpless creature, dont let it grow up...
+  description: A helpless creature, don't let it grow up...
   components:
   - type: HTN
     rootTask:
@@ -316,7 +316,6 @@
   parent: MobXenoLarvaRoyal
   id: MobXenoLarva
   name: xeno larva
-  description: A helpless creature, dont let it grow up...
   components:
   - type: LarvaFeed
     feedTime: 10

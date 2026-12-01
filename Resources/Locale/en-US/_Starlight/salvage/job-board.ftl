@@ -15,7 +15,7 @@ salv-job-board-name-BountySalvageDragon = Dragon Meat
 salv-job-board-name-BountySalvageReactor = Expedition Reactors
 salv-job-board-name-BountySalvageAKMS = AKMS
 salv-job-board-name-BountySalvageXeno = Hive Xeno Corpses
-salv-job-board-name-BountySalvageXenoOmelette = Xeno Egg
+salv-job-board-name-BountySalvageXenoOmelette = Xeno Omelette
 
 bounty-description-salvage-raw-xeno-meat = A modern day Iron Chef has requested unique proteins to create a new star dish with. Let's send them some of the best we can find!
 bounty-description-salvage-abyssium-ore = We heard of the existance of some Abyssium ore in the sector. Our team wants you to retrieve some for testing.
