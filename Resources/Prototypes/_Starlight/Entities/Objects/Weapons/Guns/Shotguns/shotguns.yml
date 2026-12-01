@@ -75,6 +75,9 @@
     capacity: 7
     soundRack:
       collection: CockPumpAction
+  - type: ContainerComp
+    proto: shellShotgun
+    container: storagebase
   - type: Storage
     maxItemSize: Small
     grid:
@@ -88,7 +91,7 @@
         type: StorageBoundUserInterface
   - type: Appearance
   - type: StorageContainerVisuals
-    exact: true
+    Exact: true
     maxFillLevels: 1
     fillBaseName: fill-
 
