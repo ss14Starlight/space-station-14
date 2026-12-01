@@ -36,7 +36,7 @@ public sealed partial class DiscordRolesRequirement : JobRequirement
         );
 
         return Requirement is not null
-               && player != null
-               && _nulllinkPlayerRoles.IsAnyRole(player, roleReq.Roles);
+            && player != null
+            && _nulllinkPlayerRoles.IsAnyRole(player, roleReq.Roles);
     }
 }

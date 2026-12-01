@@ -186,7 +186,7 @@ public sealed partial class GhostThemeWindow : DefaultWindow
             filterThemeBox.AddChild(ghostPickerFilter);
 
             var tooltipControl = new Tooltip();
-            
+
             tooltipControl.SetMessage(FormattedMessage.FromMarkupPermissive(
                 state.Tooltips.Count == 0
                     ? Loc.GetString("ghost-themes-noreq")
