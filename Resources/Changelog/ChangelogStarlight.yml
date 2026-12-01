@@ -1,81 +1,4 @@
 Entries:
-- author: redmushie
-  changes:
-  - message: (Plasma) Change Distro/Waste layers to match docking port standard.
-    type: Tweak
-  id: 410592
-  time: '2026-11-18T09:59:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7299
-- author: redmushie
-  changes:
-  - message: (Plasma) Route distro, waste and HV to every docking port.
-    type: Add
-  id: 410593
-  time: '2026-11-18T09:59:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7299
-- author: SevenShades
-  changes:
-  - message: The ATS hijack beacon now actually glows in the dark, instead of just pretending to.
-    type: Fix
-  id: 410594
-  time: '2026-11-18T09:59:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7276
-- author: baltdev
-  changes:
-  - message: Eeeplet plushie.
-    type: Add
-  id: 410595
-  time: '2026-11-18T10:25:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7023
-- author: Johnny
-  changes:
-  - message: Par Par Sah-Tials.
-    type: Tweak
-  id: 410596
-  time: '2026-11-18T10:25:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7312
-- author: wonderfulnewworld
-  changes:
-  - message: You can now OD on Phenyl pills again.
-    type: Fix
-  id: 410597
-  time: '2026-11-18T10:56:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7314
-- author: Swonki
-  changes:
-  - message: New Salvage Bounties.
-    type: Add
-  id: 410598
-  time: '2026-11-18T10:56:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7237
-- author: Drakobird
-  changes:
-  - message: Revenant's took gun lessons and now go invisible faster after shooting.
-    type: Tweak
-  id: 410599
-  time: '2026-11-18T10:56:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7293
-- author: Home
-  changes:
-  - message: Added the song Dusk at Novo Lobster by Home to Starlight.
-    type: Add
-  id: 410600
-  time: '2026-11-18T11:29:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7313
-- author: Swonki
-  changes:
-  - message: Station mining cyborg expedition key.
-    type: Remove
-  id: 410601
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Swonki
-  changes:
-  - message: Leviathing gib limit, they can now be killed with PKA's without risking gib.
-    type: Tweak
-  id: 410602
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
 - author: Swonki
   changes:
   - message: Expedition loot pools and budgets.
@@ -2799,4 +2722,81 @@ Entries:
   id: 410991
   time: '2026-12-01T08:10:35.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7613
+- author: Ohelig
+  changes:
+  - message: (Cluster) Added Station Goals console to the Bridge.
+    type: Add
+  id: 410992
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Moved Bridge Mass Scanner Console to wall-mounted variant.
+    type: Add
+  id: 410993
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Added a drain to the bar.
+    type: Add
+  id: 410994
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Added a janicart. Vroom Vroom.
+    type: Add
+  id: 410995
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Added 2 bluespace crystals to the Vault.
+    type: Add
+  id: 410996
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Added a camera to north Atmos.
+    type: Add
+  id: 410997
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Changed the airlock controller pipes to be "air" (cyan) instead of black.
+    type: Fix
+  id: 410998
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Renamed Salvage Bay air alarm & fire alarm & holopad to Mining Bay.
+    type: Fix
+  id: 410999
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Renamed Tesla SMES/Substation to Reactor.
+    type: Fix
+  id: 411000
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Removed the pre-made disposal unit to the maints bar. The materials to make a disposal unit were already mapped there.
+    type: Remove
+  id: 411001
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Ohelig
+  changes:
+  - message: (Cluster) Gave the Captain a yummy tasty treat?.
+    type: Add
+  id: 411002
+  time: '2026-12-01T08:10:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7610
 Order: -1
