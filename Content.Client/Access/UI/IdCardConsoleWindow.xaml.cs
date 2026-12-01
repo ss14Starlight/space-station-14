@@ -56,7 +56,15 @@ namespace Content.Client.Access.UI
 
         private HashSet<ProtoId<AccessLevelPrototype>> _writableAccessLevels = new();
 
-        private bool _pendingAccessOverride = false;
+        private bool _wasTargetIdPresent; 
+        private bool _wasAuthorized;
+        private List<ProtoId<AccessGroupPrototype>> _shownGroups = new();
+        private ProtoId<AccessGroupPrototype>? _shownSelectedGroup;
+        private List<ProtoId<AccessGroupPrototype>> _lastGroupsCoverage = new();
+        private List<ProtoId<AccessLevelPrototype>> _lastAllowedAccess = new();
+        private ProtoId<AccessGroupPrototype>? _pendingSelectedGroup;
+        private List<ProtoId<JobIconPrototype>> _shownIcons = new();
+        private readonly Dictionary<ProtoId<JobIconPrototype>, Button> _iconButtons = new();
 
         public IdCardConsoleWindow()
         // Starlight-edit: End
@@ -136,8 +144,45 @@ namespace Content.Client.Access.UI
             _writableAccessLevels = writableAccessLevels;
 
             OnGroupSelected += group => _owner.OnGroupSelected(group);
-            // Starlight-edit: End
+            _accessButtons.OnAccessToggled += ForwardAccessToggle;
         }
+
+        private void ForwardAccessToggle(ProtoId<AccessLevelPrototype> id, bool pressed)
+        {
+            if (pressed)
+                _pendingPressedAccessLevels.Add(id);
+            else
+                _pendingPressedAccessLevels.Remove(id);
+            SubmitData();
+        }
+
+        private void ShowGroup(ProtoId<AccessGroupPrototype> selectedGroup)
+        {
+            _shownGroups = _lastGroupsCoverage.ToList();
+            _shownSelectedGroup = selectedGroup;
+            _accessGroups.Populate(_lastGroupsCoverage, selectedGroup, _prototypeManager);
+
+            foreach (var (id, button) in _accessGroups.ButtonsList)
+            {
+                var groupId = id;
+                button.OnPressed += _ => OnGroupTabSelected(groupId);
+            }
+
+            _accessButtons.UpdateState(
+                _pendingPressedAccessLevels.ToList(),
+                selectedGroup,
+                _prototypeManager,
+                _lastAllowedAccess);
+            AccessGroupControlContainer.Visible = true;
+        }
+
+        private void OnGroupTabSelected(ProtoId<AccessGroupPrototype> groupId)
+        {
+            _pendingSelectedGroup = groupId;
+            ShowGroup(groupId);
+            _owner?.OnGroupSelected(groupId);
+        }
+        // Starlight-edit: End
 
         private void SetAllAccess(bool enabled)
         {
@@ -188,8 +233,6 @@ namespace Content.Client.Access.UI
                 .ToHashSet();
             _pendingPressedAccessLevels.ExceptWith(_allowedAccessLevels);
             _pendingPressedAccessLevels.UnionWith(allowedJobAccess);
-
-            _pendingAccessOverride = true;
 
             // Update visible buttons to match pending pressed state
             foreach (var (access, button) in _accessButtons.ButtonsList)
@@ -246,15 +289,13 @@ namespace Content.Client.Access.UI
             JobPresetOptionButton.Disabled = !interfaceEnabled;
 
             // Starlight-edit: Start
-            AccessGroupControlContainer.RemoveAllChildren();
-            AccessLevelControlContainer.RemoveAllChildren();
-
             var allowedAccess = state.AllowedModifyAccessList != null
                 ? state.AllowedModifyAccessList.Where(_writableAccessLevels.Contains).ToList()
                 : new List<ProtoId<AccessLevelPrototype>>();
 
             // Track allowed access for filtering on submit
             _allowedAccessLevels = allowedAccess.ToHashSet();
+            _lastAllowedAccess = allowedAccess;
 
             var allPossibleAccess = _prototypeManager.EnumeratePrototypes<AccessLevelPrototype>()
                 .Where(a => a.CanAddToIdCard)
@@ -298,6 +339,21 @@ namespace Content.Client.Access.UI
                 }
             }
 
+            var targetChanged = _lastTargetIdName != state.TargetIdName
+                || (state.IsTargetIdPresent && !_wasTargetIdPresent)
+                || _wasAuthorized != (state.IsPrivilegedIdPresent && state.IsPrivilegedIdAuthorized);
+            _lastTargetIdName = state.TargetIdName;
+            _wasTargetIdPresent = state.IsTargetIdPresent;
+            _wasAuthorized = state.IsPrivilegedIdPresent && state.IsPrivilegedIdAuthorized;
+            if (targetChanged)
+            {
+                _pendingSelectedGroup = null;
+                if (state.TargetIdAccessList != null)
+                    _pendingPressedAccessLevels = state.TargetIdAccessList.ToHashSet();
+                else
+                    _pendingPressedAccessLevels.Clear();
+            }
+
             if (!state.IsTargetIdPresent)
             {
                 AccessGroupControlContainer.Visible = false;
@@ -308,64 +364,37 @@ namespace Content.Client.Access.UI
                 var showGroups = state.AvailableAccessGroups != null && groupsWithCoverage.Count > 1;
 
                 // Groups control
+                _lastGroupsCoverage = groupsWithCoverage;
                 if (showGroups)
                 {
+                    if (_pendingSelectedGroup != null && state.CurrentAccessGroup == _pendingSelectedGroup)
+                        _pendingSelectedGroup = null;
                     ProtoId<AccessGroupPrototype> selectedGroup =
-                        groupsWithCoverage.Contains(state.CurrentAccessGroup)
+                        _pendingSelectedGroup
+                        ?? (groupsWithCoverage.Contains(state.CurrentAccessGroup)
                             ? state.CurrentAccessGroup
-                            : groupsWithCoverage.First();
+                            : groupsWithCoverage.First());
 
-                    _accessGroups.Populate(groupsWithCoverage, selectedGroup, _prototypeManager);
+                    if (!_shownGroups.ToHashSet().SetEquals(groupsWithCoverage) || selectedGroup != _shownSelectedGroup)
+                        ShowGroup(selectedGroup);
                     AccessGroupControlContainer.Visible = true;
-                    AccessGroupControlContainer.AddChild(_accessGroups);
-
-                    foreach (var (id, button) in _accessGroups.ButtonsList)
-                    {
-                        var groupId = id;
-                        button.OnPressed += _ => _owner?.OnGroupSelected(groupId);
-                    }
                 }
                 else
                 {
                     AccessGroupControlContainer.Visible = false;
+                    _pendingSelectedGroup = null;
                 }
 
                 ProtoId<AccessGroupPrototype>? effectiveGroup =
-                    showGroups ? (ProtoId<AccessGroupPrototype>?)state.CurrentAccessGroup : null;
-
-                // Only reset _pendingPressedAccessLevels if the target ID changed,
-                // and do NOT override if a job dropdown selection is pending
-                if (_lastTargetIdName != state.TargetIdName || !_pendingAccessOverride)
-                {
-                    if (state.TargetIdAccessList != null)
-                        _pendingPressedAccessLevels = state.TargetIdAccessList.ToHashSet();
-                    else
-                        _pendingPressedAccessLevels.Clear();
-                }
-
-                _lastTargetIdName = state.TargetIdName;
+                    showGroups ? _pendingSelectedGroup ?? (ProtoId<AccessGroupPrototype>?)state.CurrentAccessGroup : null;
 
                 // Update access buttons for current group
                 _accessButtons.UpdateState(
                     _pendingPressedAccessLevels.ToList(),
-                    showGroups ? (ProtoId<AccessGroupPrototype>?)state.CurrentAccessGroup : null,
+                    effectiveGroup,
                     _prototypeManager,
                     allowedAccess);
                 AccessLevelControlContainer.Visible = true;
-                AccessLevelControlContainer.AddChild(_accessButtons);
-
-                // When a button is pressed, update global pressed state
-                foreach (var (id, button) in _accessButtons.ButtonsList)
-                {
-                    button.OnPressed += _ =>
-                    {
-                        if (button.Pressed)
-                            _pendingPressedAccessLevels.Add(id);
-                        else
-                            _pendingPressedAccessLevels.Remove(id);
-                        SubmitData();
-                    };
-                }
             }
             // Starlight-end
 
@@ -388,16 +417,21 @@ namespace Content.Client.Access.UI
         // Starlight-edit: Start - job icon grid, based on AgentIDCardWindow/JobIdentityConsoleWindow
         private void PopulateIcons(bool enabled)
         {
-            IconGrid.RemoveAllChildren();
-
-            var jobIconButtonGroup = new ButtonGroup();
-            var i = 0;
             var icons = _prototypeManager.EnumeratePrototypes<JobIconPrototype>()
                 .Where(icon => icon.AllowSelection && (_allIconsUnlocked || icon.Tags.Overlaps(_requiredTags)))
                 .ToList();
             icons.Sort((x, y) => string.Compare(x.LocalizedJobName, y.LocalizedJobName, StringComparison.CurrentCulture));
 
-            foreach (var jobIcon in icons)
+            var ids = icons.Select(x => (ProtoId<JobIconPrototype>)x.ID).ToList();
+            if (!ids.SequenceEqual(_shownIcons))
+            {
+                _shownIcons = ids;
+                _iconButtons.Clear();
+                IconGrid.RemoveAllChildren();
+
+                var jobIconButtonGroup = new ButtonGroup();
+                var i = 0;
+                foreach (var jobIcon in icons)
             {
                 var styleBase = StyleClass.ButtonOpenBoth;
                 var modulo = i % JobIconColumnCount;
@@ -431,8 +465,16 @@ namespace Content.Client.Access.UI
                     SubmitData();
                 };
                 IconGrid.AddChild(jobIconButton);
+                _iconButtons.Add(jobIcon.ID, jobIconButton);
 
                 i++;
+                }
+            }
+
+            foreach (var (id, button) in _iconButtons)
+            {
+                button.Pressed = _currentJobIcon == id;
+                button.Disabled = !enabled;
             }
         }
         // Starlight-edit: End
@@ -451,8 +493,6 @@ namespace Content.Client.Access.UI
                 jobProtoDirty ? _jobPrototypeIds[JobPresetOptionButton.SelectedId] : null,
                 _currentJobIcon);
 
-            // Clear the override after submit so next UpdateState can update pressed state as normal
-            _pendingAccessOverride = false;
             // Starlight-edit: End
         }
     }

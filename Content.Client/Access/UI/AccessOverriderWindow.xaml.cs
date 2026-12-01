@@ -26,6 +26,8 @@ namespace Content.Client.Access.UI
         /// and merged back in on submit rather than being dropped.
         /// </summary>
         private readonly HashSet<ProtoId<AccessLevelPrototype>> _pressedAccess = new();
+        private List<ProtoId<AccessGroupPrototype>> _shownGroups = new();
+        private ProtoId<AccessGroupPrototype>? _shownSelectedGroup;
         #endregion
 
         public event Action<List<ProtoId<AccessLevelPrototype>>>? OnSubmit;
@@ -34,6 +36,7 @@ namespace Content.Client.Access.UI
         public AccessOverriderWindow()
         {
             RobustXamlLoader.Load(this);
+            _accessButtons.OnAccessToggled += (_, _) => OnSubmit?.Invoke(BuildAccessList()); // Starlight: Wire up level presses -> submit list
         }
 
         // Starlight-edit: Start
@@ -60,12 +63,6 @@ namespace Content.Client.Access.UI
             foreach (var (id, button) in _accessGroups.ButtonsList)
             {
                 button.OnPressed += _ => OnGroupSelected?.Invoke(id);
-            }
-
-            // Wire up level presses -> submit list
-            foreach (var (id, button) in _accessButtons.ButtonsList)
-            {
-                button.OnPressed += _ => OnSubmit?.Invoke(BuildAccessList());
             }
         }
         // Starlight-edit: End
@@ -174,9 +171,6 @@ namespace Content.Client.Access.UI
 
             var showGroups = groupsWithCoverage.Count > 0;
 
-            AccessGroupControlContainer.RemoveAllChildren();
-            AccessLevelControlContainer.RemoveAllChildren();
-
             if (showGroups)
             {
                 ProtoId<AccessGroupPrototype> selectedGroup =
@@ -184,12 +178,16 @@ namespace Content.Client.Access.UI
                         ? state.CurrentAccessGroup.Value
                         : groupsWithCoverage.First();
 
-                _accessGroups.Populate(groupsWithCoverage, selectedGroup, protoManager);
-                AccessGroupControlContainer.Visible = true;
-                AccessGroupControlContainer.AddChild(_accessGroups);
+                if (!_shownGroups.ToHashSet().SetEquals(groupsWithCoverage) || selectedGroup != _shownSelectedGroup)
+                {
+                    _shownGroups = groupsWithCoverage.ToList();
+                    _shownSelectedGroup = selectedGroup;
+                    _accessGroups.Populate(groupsWithCoverage, selectedGroup, protoManager);
 
-                foreach (var (id, button) in _accessGroups.ButtonsList)
-                    button.OnPressed += _ => OnGroupSelected?.Invoke(id);
+                    foreach (var (id, button) in _accessGroups.ButtonsList)
+                        button.OnPressed += _ => OnGroupSelected?.Invoke(id);
+                }
+                AccessGroupControlContainer.Visible = true;
             }
             else
             {
@@ -204,13 +202,7 @@ namespace Content.Client.Access.UI
                 effectiveGroup,
                 protoManager,
                 availableAccess);
-            AccessLevelControlContainer.AddChild(_accessButtons);
-
-            foreach (var (id, button) in _accessButtons.ButtonsList)
-            {
-                button.OnPressed += _ => OnSubmit?.Invoke(BuildAccessList());
             // Starlight-edit: End
-            }
         }
     }
 }
