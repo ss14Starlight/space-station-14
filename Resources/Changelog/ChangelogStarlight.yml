@@ -1,13 +1,6 @@
 Entries:
 - author: Swonki
   changes:
-  - message: New experimental and advanced PKA modkits.
-    type: Add
-  id: 410617
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Swonki
-  changes:
   - message: new damage system for modkits.
     type: Add
   id: 410618
@@ -2799,4 +2792,11 @@ Entries:
   id: 411016
   time: '2026-12-01T09:52:57.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7640
+- author: DevCS-CP
+  changes:
+  - message: Added tracker filtering to BSO and Brig Medic hand held crew monitors.
+    type: Add
+  id: 411017
+  time: '2026-12-01T10:18:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7433
 Order: -1
