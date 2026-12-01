@@ -16,7 +16,7 @@ public sealed partial class DragonVomitComponent : Component
     /// How long the dragon shakes before beginning to retch.
     /// </summary>
     [DataField]
-    public float DiscomfortDuration = 5f;
+    public float DiscomfortDuration = 15f;
 
     /// <summary>
     /// How long the dragon retches before vomiting.
@@ -41,7 +41,6 @@ public sealed partial class DragonVomitComponent : Component
     public float StageAccumulator;
     public HashSet<EntityUid> Targets = new();
 }
-
 public enum DragonVomitStage : byte
 {
     None,

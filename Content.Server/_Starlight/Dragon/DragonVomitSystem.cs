@@ -11,6 +11,9 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using System.Numerics;
+using Content.Shared.Chemistry.Reagent;
+using Robust.Shared.Prototypes;
+using Content.Shared.Mobs.Systems;
 
 namespace Content.Server._Starlight.Dragon;
 
@@ -22,6 +25,10 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    private static readonly ProtoId<ReagentPrototype> _SulfuricAcid = "SulfuricAcid";
+    private static readonly ProtoId<ReagentPrototype> _VomitReagent = "Vomit";
+    private static readonly ProtoId<ReagentPrototype> _Ichor = "Ichor";
 
     private readonly HashSet<EntityUid> _visited = new();
 
@@ -32,6 +39,15 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
         var query = EntityQueryEnumerator<DragonVomitComponent, DevourerComponent>();
         while (query.MoveNext(out var uid, out var vomit, out var devourer))
         {
+            // A dead dragon can't vomit. Cancel whatever stage it was in.
+            if (_mobState.IsDead(uid))
+            {
+                if (vomit.Stage != DragonVomitStage.None)
+                    ResetVomit(uid, vomit);
+
+                continue;
+            }
+
             vomit.ScanAccumulator -= frameTime;
 
             if (vomit.ScanAccumulator <= 0f)
@@ -178,11 +194,13 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
             coordinates = coordinates.Offset(new Vector2(0.35f, 0f));
         }
 
-        // Create a caustic puddle at the vomiting location.
+        // Create a caustic puddle at the dragon's position.
         var solution = new Solution();
-        solution.AddReagent("PolytrinicAcid", FixedPoint2.New(10));
+        solution.AddReagent(_SulfuricAcid, FixedPoint2.New(120));
+        solution.AddReagent(_VomitReagent, FixedPoint2.New(160));
+        solution.AddReagent(_Ichor, FixedPoint2.New(10));
 
-        _puddle.TrySpillAt(Transform(uid).Coordinates.Offset(new Vector2(1.5f, 0f)), solution, out _, sound: false);
+        _puddle.TrySpillAt(uid, solution, out _, sound: false);
 
         ResetVomit(uid, vomit);
     }
