@@ -52,6 +52,7 @@ using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.StatusIcon.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Stunnable;
@@ -430,6 +431,18 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     }
 
     [SubscribeLocalEvent]
+    private void OnRemoteBrainInserted(Entity<RemoteControlBrainComponent> brain,
+        ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (!TryComp<BorgChassisComponent>(args.Container.Owner, out var chassis)
+            || args.Container != chassis.BrainContainer)
+            return;
+
+        UpdateRemoteControlledAppearance(brain.Owner);
+        UpdateRemoteControlledAppearance(args.Container.Owner);
+    }
+
+    [SubscribeLocalEvent]
     private void OnRemoteContainerRemoved(EntGotRemovedFromContainerMessage args)
         => RefreshRemoteContainerState(args.Container.Owner);
 
@@ -510,6 +523,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
             if (!TerminatingOrDeleted(target))
                 SetRemoteTypingState(target, TypingIndicatorState.None);
+            if (!TerminatingOrDeleted(target) && HasComp<RemoteControlControlledComponent>(target))
+                SetRemoteControlNpcState(target, false);
             CleanupUsers(consoleEntity, target, false, false);
 
             foreach (var user in console.Users)
@@ -519,6 +534,9 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             RefreshRemoteState(consoleUid, console, brain);
             Dirty(consoleEntity);
         }
+
+        UpdateRemoteControlledAppearance(target);
+        UpdateRemoteControlledAppearance(brain);
     }
 
     private void SetRemoteControlInterfaceTarget(EntityUid target, EntityUid brain)
@@ -1662,11 +1680,9 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         console.BorgActivatedByRemote = false;
     }
 
-    private void UpdateRemoteBorgControlledAppearance(EntityUid? remoteEntity)
+    private void UpdateRemoteControlledAppearance(EntityUid? remoteEntity)
     {
-        if (remoteEntity is not { } chassis
-            || TerminatingOrDeleted(chassis)
-            || !TryComp<BorgChassisComponent>(chassis, out var chassisComp))
+        if (remoteEntity is not { } remote || TerminatingOrDeleted(remote))
             return;
 
         var controlled = false;
@@ -1675,15 +1691,28 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         {
             if (console.Controller is null
                 || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var controlledEntity)
-                || controlledEntity != chassis)
+                || controlledEntity != remote)
                 continue;
 
             controlled = true;
             break;
         }
 
-        EnsureComp<AppearanceComponent>(chassis);
-        _appearance.SetData(chassis, BorgVisualsStarlight.RemoteControlled, controlled);
+        if (controlled)
+        {
+            EnsureComp<StatusIconComponent>(remote);
+            EnsureComp<RemoteControlActiveComponent>(remote);
+        }
+        else
+        {
+            RemComp<RemoteControlActiveComponent>(remote);
+        }
+
+        if (!TryComp<BorgChassisComponent>(remote, out var chassisComp))
+            return;
+
+        EnsureComp<AppearanceComponent>(remote);
+        _appearance.SetData(remote, BorgVisualsStarlight.RemoteControlled, controlled);
 
         if (chassisComp.BrainContainer.ContainedEntity is { } brain)
             UpdateRemoteBrainConnectedAppearance(brain, controlled);
@@ -1766,7 +1795,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 continue;
 
             if (uiKey.Equals(StorageComponent.StorageUiKey.Key))
-                _storage.OpenRemoteStorageUiMirror(uiEntity, controller);
+                _storage.OpenRemoteStorageUiMirror(new Entity<StorageComponent?>(uiEntity, null), controller);
             else
                 _ui.OpenUi((uiEntity, null), uiKey, controller);
 
@@ -1847,7 +1876,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             entity.Comp.Controller = null;
             if (controllingUser is not null)
                 SetRemoteControlNpcState(remoteEntity, false);
-            UpdateRemoteBorgControlledAppearance(remoteEntity);
+            UpdateRemoteControlledAppearance(remoteEntity);
             if (controllingUser is not null)
                 UpdateRemoteBrainConnectedAppearance(entity.Comp.RemoteBrain, false);
             Dirty(entity);
@@ -1993,7 +2022,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
         var controllerBeforeUpdate = component.Controller;
         component.Controller = controller;
-        UpdateRemoteBorgControlledAppearance(remoteEntity);
+        UpdateRemoteControlledAppearance(remoteEntity);
         if (controllerBeforeUpdate is not null && controller is null)
             UpdateRemoteBrainConnectedAppearance(component.RemoteBrain, false);
 
