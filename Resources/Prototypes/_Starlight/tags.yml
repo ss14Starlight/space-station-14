@@ -195,6 +195,9 @@
   id: Citrus # Artifact citrus trigger
 
 - type: Tag
+  id: Cloning # BountySalvageCloning
+
+- type: Tag
   id: CluwneBeastWearable
 
 - type: Tag
@@ -202,6 +205,12 @@
 
 - type: Tag
   id: CombatRemote # Tag: used on the RemoteSignallerCombat
+
+- type: Tag
+  id: CommieBasicWeapon # BountySalvageCommieWeapons
+
+- type: Tag
+  id: CommieAdvancedWeapon # BountySalvageAKMS
 
 - type: Tag
   id: CommieID # BountySalvageCommieID
@@ -234,6 +243,9 @@
   id: DamagedShadekinCore
 
 - type: Tag
+  id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
+
+- type: Tag
   id: DeificEncounterTraitBackground
 
 - type: Tag
@@ -256,6 +268,9 @@
 
 - type: Tag
   id: DogEmotes
+
+- type: Tag
+  id: DragonMeat # BountySalvageDragon
 
 - type: Tag
   id: Drone
@@ -402,6 +417,9 @@
   id: HandheldEngineeringMonitor #CE's handheld monitor
 
 - type: Tag
+  id: HardsuitMining
+
+- type: Tag
   id: Heart
 
 - type: Tag
@@ -478,6 +496,9 @@
 # Used to define clothing that the security K9 can wear.
 - type: Tag
   id: K9Wearable
+
+- type: Tag
+  id: Keg # BountySalvageKeg
 
 - type: Tag
   id: L6Saw
@@ -609,6 +630,9 @@
   id: MechReactor
 
 - type: Tag
+  id: MechReactorExpedition # BountySalvageReactor
+
+- type: Tag
   id: MechThruster
 
 - type: Tag
@@ -631,7 +655,19 @@
   id: MimeMask #used in the security mime mask crafting graph
 
 - type: Tag
+  id: MiningTicket
+
+- type: Tag
   id: ModularBarrel
+
+- type: Tag
+  id: ModularHudGoggles
+
+- type: Tag
+  id: ModularHudSingleEye
+
+- type: Tag
+  id: ModularHudSyndicate
 
 - type: Tag
   id: ModuleBlacklistXenoborgEngiWeapon
@@ -703,6 +739,9 @@
   id: PowerCellTiny
 
 - type: Tag
+  id: Protolathe # BountyProtolatheMachineBoard
+
+- type: Tag
   id: PrototypeJawsOfLife
 
 - type: Tag
@@ -742,6 +781,9 @@
 
 - type: Tag
   id: SalvageTicket
+
+- type: Tag
+  id: JobIconSalvage
 
 - type: Tag
   id: Sausage # MetamorphRecipe: FoodSausageBun
@@ -849,13 +891,13 @@
   id: TiderAnvilParts
 
 - type: Tag
-  id: TrashBagBlue
-
-- type: Tag
   id: UnDissolvable
 
 - type: Tag
   id: USSPTraitBackground
+
+- type: Tag
+  id: Vodkizine # BountySalvageVodkizine
 
 - type: Tag
   id: Vial
@@ -880,6 +922,15 @@
 
 - type: Tag
   id: RawXenoMeat #BountySalvageRawXenoMeat
+
+- type: Tag
+  id: Xeno
+
+- type: Tag
+  id: XenoBorgCrusher
+
+- type: Tag
+  id: XenoEmotes
 
 - type: Tag
   id: XenomoproachWearable # Allows xenomoproach to wear it, really only used for headsets. No system in place to use differing displacements for something with a given prefix/suffix, so this is needed for now.

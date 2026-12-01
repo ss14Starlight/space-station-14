@@ -121,7 +121,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (component.PrivilegedIdSlot.Item is { Valid: true } item)
         {
             privilegedIdName = Comp<MetaDataComponent>(item).EntityName;
-        // Starlight-edit: Start
+            // Starlight-edit: Start
             var privilegedTags = _accessReader.FindAccessTags(item).ToHashSet();
             possibleAccess = privilegedTags.ToList();
         }
@@ -210,7 +210,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 availableGroups,
                 null,
                 allIconsUnlocked);
-                // Starlight-edit: End
+            // Starlight-edit: End
         }
         else
         {
@@ -241,7 +241,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 availableGroups,
                 targetIdComponent.JobIcon,
                 allIconsUnlocked);
-                // Starlight-edit: End
+            // Starlight-edit: End
         }
 
         _userInterface.SetUiState(uid, IdCardConsoleUiKey.Key, newState);
@@ -290,7 +290,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         JobIconPrototype? jobIcon = null;
         if (_prototype.Resolve(newJobIcon, out var explicitJobIcon) && IconAllowed(explicitJobIcon))
             jobIcon = explicitJobIcon;
-        else if (_prototype.Resolve(job?.Icon, out var defaultJobIcon))
+        else if (_prototype.Resolve(job?.Icon, out var defaultJobIcon) && (IconAllowed(defaultJobIcon) || (defaultJobIcon.ID == "JobIconUnknown" && !component.RequiredTags.Contains("JobIconSalvage")))) // Starlight edit - account for salvage id console during unknown icon fallback
             jobIcon = defaultJobIcon;
 
         if (jobIcon != null)
@@ -318,14 +318,11 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         var oldTags = _access.TryGetTags(targetId)?.ToHashSet() ?? new HashSet<ProtoId<AccessLevelPrototype>>();
 
-        // The UI includes existing tags outside the console's groups (e.g. EmergencyShuttleRepealAll).
-        // These are preserved below, so only reject out-of-group tags that the card does not already have.
+        // Tags outside the console's groups are never written, so drop them instead of rejecting the whole request.
+        // Existing out-of-group tags on the card (e.g. EmergencyShuttleRepealAll) are expected and preserved below.
         if (!newAccessList.TrueForAll(x => allGroupTags.Contains(x) || oldTags.Contains(x)))
-        // Starlight-edit: End
-        {
             _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
-            return;
-        }
+        // Starlight-edit: End
 
         // Starlight-edit: Start
         var privilegedPerms = _accessReader.FindAccessTags(privilegedId!.Value).ToHashSet();

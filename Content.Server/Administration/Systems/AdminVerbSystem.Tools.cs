@@ -1123,12 +1123,12 @@ public sealed partial class AdminVerbSystem
         MakeMinigun = -30,
         SetBulletAmount = -31,
         #region Starlight admin tricks
-        ToggleOverlays = -32,
-        AddRandomMood = -32,
-        AddCustomMood = -33,
-        BlockObjectiveTargeting = -44,
-        AtmosColorFloodfill = -45,
-        RejoinAtmosDevice = -46
+        ToggleOverlays = -100,
+        AddRandomMood = -101,
+        AddCustomMood = -102,
+        BlockObjectiveTargeting = -103,
+        AtmosColorFloodfill = -104,
+        RejoinAtmosDevice = -105,
         #endregion
     }
 }

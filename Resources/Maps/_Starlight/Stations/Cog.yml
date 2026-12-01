@@ -88,6 +88,8 @@ entities:
     - type: GridTree
     - type: Broadphase
     - type: OccluderTree
+    - type: Parallax
+      parallax: Default
     - type: ChunkContainer
       chunkEntities: []
   - uid: 2
@@ -87829,7 +87831,6 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 11.5,-23.5
 - proto: d6Dice
   entities:
