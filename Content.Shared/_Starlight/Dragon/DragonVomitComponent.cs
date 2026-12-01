@@ -1,6 +1,6 @@
 using Robust.Shared.Audio;
 
-namespace Content.Shared._Starlight.Dragon.Components;
+namespace Content.Shared._Starlight.Dragon;
 
 [RegisterComponent]
 public sealed partial class DragonVomitComponent : Component

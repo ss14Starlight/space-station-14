@@ -1,4 +1,4 @@
-namespace Content.Shared._Starlight.Dragon.Components;
+namespace Content.Shared._Starlight.Dragon;
 
 /// <summary>
 /// Causes an entity to trigger the dragon's vomiting response when swallowed.
