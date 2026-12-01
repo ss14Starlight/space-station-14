@@ -1,18 +1,4 @@
 Entries:
-- author: adroithill
-  changes:
-  - message: Added MedTak Comms Console.
-    type: Add
-  id: 410626
-  time: '2026-11-19T06:10:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7322
-- author: Ohelig
-  changes:
-  - message: Airlock Controllers can be told to bolt doors open rather than letting them shut.
-    type: Add
-  id: 410627
-  time: '2026-11-19T07:27:36.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7328
 - author: STARLIGHT TEAM
   changes:
   - message: Added a mantle for the warden.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411025
   time: '2026-12-01T10:44:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7632
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Moved the "Ghost Roles" button outside of the "Respawn" button's dropdown on the ghost bar, and slightly restyled the ghost bar.
+    type: Tweak
+  id: 411026
+  time: '2026-12-01T19:57:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7652
+- author: FishtopherDoe
+  changes:
+  - message: Added some DD-22 magazines to the Emagged lathe, revolutionaries will finally get to use the Dryson more than once.
+    type: Add
+  id: 411027
+  time: '2026-12-01T20:19:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7644
 Order: -1
