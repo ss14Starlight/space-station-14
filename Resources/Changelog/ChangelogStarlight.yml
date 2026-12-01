@@ -1,13 +1,6 @@
 Entries:
 - author: Talirson
   changes:
-  - message: Added amoxla and sigynate to the chem loot pool in ITG medical surplus crates.
-    type: Tweak
-  id: 410623
-  time: '2026-11-18T20:03:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7261
-- author: Talirson
-  changes:
   - message: Changed 10 loose omni cigarettes in the ITG medical surplus crate to a single pack of interdyne cigarettes.
     type: Tweak
   id: 410624
@@ -2799,4 +2792,11 @@ Entries:
   id: 411022
   time: '2026-12-01T10:18:49.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7630
+- author: neomoth
+  changes:
+  - message: Fix error that was spamming console involving PressureImmunity.
+    type: Fix
+  id: 411023
+  time: '2026-12-01T10:18:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7582
 Order: -1
