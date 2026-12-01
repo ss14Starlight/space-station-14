@@ -1,97 +1,6 @@
 Entries:
 - author: Swonki
   changes:
-  - message: Expedition loot pools and budgets.
-    type: Tweak
-  id: 410603
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Swonki
-  changes:
-  - message: Hivebot size.
-    type: Tweak
-  id: 410604
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Swonki
-  changes:
-  - message: Expedition generation chances, 20/30/50 distribution on easy/medium/hard.
-    type: Tweak
-  id: 410605
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Swonki
-  changes:
-  - message: Salvage vendor prices.
-    type: Tweak
-  id: 410606
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Swonki
-  changes:
-  - message: Armament surplus crate is restricted to 1.
-    type: Tweak
-  id: 410607
-  time: '2026-11-18T11:29:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7185
-- author: Caws
-  changes:
-  - message: Following a safety incident, laser crystals in NanoTrasen issued weapons now no longer explode when you've been set on fire. If you or a loved one were hurt in a laser crystal based accident, please file a claim with Central Command at your earliest convenience.
-    type: Tweak
-  id: 410608
-  time: '2026-11-18T11:49:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7316
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed glitchy doafter bar that appears sometimes when buckling someone after pulling them.
-    type: Fix
-  id: 410609
-  time: '2026-11-18T12:18:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7309
-- author: Citrea
-  changes:
-  - message: Dolls shells can now be attached to cyberparts properly.
-    type: Fix
-  id: 410610
-  time: '2026-11-18T14:37:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7317
-- author: wonderfulnewworld, Conflee
-  changes:
-  - message: You can now print doormats at the Uniform Printer.
-    type: Add
-  id: 410611
-  time: '2026-11-18T18:16:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7315
-- author: wonderfulnewworld, Conflee
-  changes:
-  - message: You can now cut up doormats for durathread.
-    type: Add
-  id: 410612
-  time: '2026-11-18T18:16:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7315
-- author: Talirson
-  changes:
-  - message: Fixed vent crawlers being unable to leave manifolds on a rotated grid and softlocking themselves.
-    type: Fix
-  id: 410613
-  time: '2026-11-18T18:50:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7300
-- author: Scarpenter1
-  changes:
-  - message: Languages no longer go missing from the language menu after spawning with a translator.
-    type: Fix
-  id: 410614
-  time: '2026-11-18T19:15:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7319
-- author: tonimark
-  changes:
-  - message: Added a new holy bible books to loadouts.
-    type: Add
-  id: 410615
-  time: '2026-11-18T19:42:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7125
-- author: Swonki
-  changes:
   - message: VM91 Ruin Sweeper, a PKA shotgun, findable on expedition.
     type: Add
   id: 410616
@@ -2799,4 +2708,95 @@ Entries:
   id: 411002
   time: '2026-12-01T08:10:39.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7610
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add Station Goals console to Command's Bridge.
+    type: Add
+  id: 411003
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Added a new Paramedic room by EVAC and moved 2 Paramedic slots to it.
+    type: Add
+  id: 411004
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Added a new Paramedic's ATV garage by the new Paramedic Room (3 ATVs).
+    type: Add
+  id: 411005
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add new Security's Motorcycles Garage (5 Motorcycles & 1 Scooter).
+    type: Add
+  id: 411006
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add one new Security Scooter per Security Checkpoint(3 Checkpoints).
+    type: Add
+  id: 411007
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add new Public Garage "The Engine Change" Shop (6 ATVs).
+    type: Add
+  id: 411008
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add 2 ATVs to Cargo Bay.
+    type: Add
+  id: 411009
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add 2 Janicarts to Janitors.
+    type: Add
+  id: 411010
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Every Command Member, Magi, NTCT, and NTR gets their own NTV.
+    type: Add
+  id: 411011
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) BSO gets their own Turbo Electric Scooter.
+    type: Add
+  id: 411012
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add new Clothing Sign to Clothing Room.
+    type: Add
+  id: 411013
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add missing LV wire in Medbay.
+    type: Fix
+  id: 411014
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add missing airlock links to Bumblebee's Muta windoors.
+    type: Fix
+  id: 411015
+  time: '2026-12-01T08:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7629
 Order: -1
