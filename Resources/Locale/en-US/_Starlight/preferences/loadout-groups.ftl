@@ -165,3 +165,6 @@ loadout-group-NanotrasenCareerTrainer-eyewear = NanoTrasen Career Trainer eyewea
 # Security
 loadout-group-warden-neck = Warden neck
 loadout-group-bartender-eyewear = Bartender eyewear
+
+# Engineering
+loadout-group-engineering-radio = Engineering radio

@@ -1388,3 +1388,10 @@
   loadouts:
   - BartenderBeerSunglasses
   - BartenderBeerEyepatch
+
+- type: loadoutGroup
+  id: EngineeringRadio
+  name: loadout-group-engineering-radio
+  minLimit: 0
+  loadouts:
+  - RadioHandheldEngineering

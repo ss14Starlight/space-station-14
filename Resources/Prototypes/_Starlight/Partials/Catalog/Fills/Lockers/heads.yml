@@ -3,6 +3,7 @@
   table:
     children:
     - id: HudModuleThermalSight
+    - id: RadioHandheldEngineering
 
 - type: !PartialOnly entityTable
   id: LockerFillChiefMedicalOfficerNoHardsuit

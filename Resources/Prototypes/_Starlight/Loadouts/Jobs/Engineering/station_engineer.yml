@@ -2,3 +2,9 @@
   id: WindbreakerEngineering
   equipment:
     outerClothing: ClothingOuterWindbreakerEngineering
+
+- type: loadout
+  id: RadioHandheldEngineering
+  storage:
+    back:
+    - RadioHandheldEngineering

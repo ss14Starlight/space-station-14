@@ -62,16 +62,19 @@
   groups:
     - !Index:5 Glasses
     - TiesGroup
+    - EngineeringRadio
 
 - type: !PartialOnly roleLoadout
   id: JobStationEngineer
   groups:
     - TiesGroup
+    - EngineeringRadio
 
 - type: !PartialOnly roleLoadout
   id: JobAtmosphericTechnician
   groups:
     - TiesGroup
+    - EngineeringRadio
 
 - type: !PartialOnly roleLoadout
   id: JobSecurityOfficer
@@ -148,3 +151,8 @@
   id: JobLawyer
   groups:
   - !Remove Glasses
+
+- type: !PartialOnly roleLoadout
+  id: JobChiefEngineer
+  groups:
+    - EngineeringRadio
