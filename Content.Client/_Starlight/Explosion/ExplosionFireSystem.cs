@@ -108,7 +108,7 @@ public sealed partial class ExplosionFireSystem : EntitySystem
     /// </summary>
     public static (float Heat, float Smoke) Sample(Blast blast, int iteration, float sinceStart)
     {
-        var age = sinceStart - iteration * blast.RingDelay;
+        var age = sinceStart - (iteration * blast.RingDelay);
         if (age <= 0f || iteration >= blast.Intensity.Count)
             return (0f, 0f);
 
@@ -116,10 +116,13 @@ public sealed partial class ExplosionFireSystem : EntitySystem
 
         // A sharp flare as the front passes, then a burn-down that lasts longer at the heart of the blast.
         var flare = Smooth(0f, 0.05f, age);
-        var burn = MathF.Exp(-MathF.Max(age - 0.05f, 0f) / (0.25f + 0.4f * strength));
+        var burn = MathF.Exp(-MathF.Max(age - 0.05f, 0f) / (0.25f + (0.4f * strength)));
         var heat = strength * flare * burn;
 
-        var smoke = strength * Smooth(0.05f, 0.4f, age) * MathF.Exp(-MathF.Max(age - 0.4f, 0f) / 1.4f) * 0.9f;
+        // Open-space blasts render fire only, so they produce no smoke.
+        var smoke = blast.Grid is null
+            ? 0f
+            : strength * Smooth(0.05f, 0.4f, age) * MathF.Exp(-MathF.Max(age - 0.4f, 0f) / 1.4f) * 0.9f;
         return (heat, smoke);
     }
 
