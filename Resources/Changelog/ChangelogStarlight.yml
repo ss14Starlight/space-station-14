@@ -1,39 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Added a mantle for the warden.
-    type: Add
-  id: 410628
-  time: '2026-11-19T07:48:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7245
-- author: RedSpeeds
-  changes:
-  - message: Added cheaper wiring as a cost saving measure from CED. Engineering can now experience random wirecut events.
-    type: Add
-  id: 410629
-  time: '2026-11-19T11:53:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7213
-- author: RedSpeeds
-  changes:
-  - message: The safeties from firelocks have been removed they will close now so dont just stand there.
-    type: Tweak
-  id: 410630
-  time: '2026-11-19T11:53:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7213
-- author: STARLIGHT TEAM
-  changes:
-  - message: Added 25 new achievements.
-    type: Add
-  id: 410631
-  time: '2026-11-19T12:16:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7067
-- author: baltdev, Ohelig
-  changes:
-  - message: Added the "Group Glub" thaven mood.
-    type: Add
-  id: 410632
-  time: '2026-11-19T17:11:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7330
 - author: baltdev, Ohelig
   changes:
   - message: Removed the "What Does The Thaven Say" thaven mood.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411027
   time: '2026-12-01T20:19:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7644
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add plumbing drain to each Artifact chamber.
+    type: Add
+  id: 411028
+  time: '2026-12-01T23:21:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7651
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add plumbing pipeline from Artifact chambers to the plumbing tank at Xenobiology.
+    type: Add
+  id: 411029
+  time: '2026-12-01T23:21:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7651
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add plumbing pipeline from Xenobiology chambers to the plumbing tank at Xenobiology.
+    type: Add
+  id: 411030
+  time: '2026-12-01T23:21:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7651
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add RDPL and compressed matter to Xenobiology.
+    type: Add
+  id: 411031
+  time: '2026-12-01T23:21:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7651
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add missing pipe for Distro in Science.
+    type: Fix
+  id: 411032
+  time: '2026-12-01T23:21:55.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7651
 Order: -1
