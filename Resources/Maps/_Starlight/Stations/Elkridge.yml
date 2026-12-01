@@ -4,7 +4,7 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/01/2026 08:23:15
+  time: 12/01/2026 15:23:24
   entityCount: 19834
 maps:
 - 1
@@ -14203,7 +14203,7 @@ entities:
       pos: 14.5,32.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -76520.89
+      secondsUntilStateChange: -76609.79
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -15519,6 +15519,8 @@ entities:
     - type: SonarDamageThreshold
   - uid: 19827
     components:
+    - type: MetaData
+      name: glass airlock (Radio Studio)
     - type: Transform
       parent: 2
       pos: 16.5,-9.5
@@ -15537,6 +15539,8 @@ entities:
   entities:
   - uid: 350
     components:
+    - type: MetaData
+      name: airlock (Lawyer Office)
     - type: Transform
       parent: 2
       pos: 20.5,-13.5
@@ -16539,6 +16543,8 @@ entities:
     - type: SonarDamageThreshold
   - uid: 16499
     components:
+    - type: MetaData
+      name: airlock (Spacebucks)
     - type: Transform
       parent: 2
       pos: -14.5,-12.5
@@ -127410,6 +127416,17 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 18.5,-7.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        14660:
+        - - Pressed
+          - Toggle
+        14622:
+        - - Pressed
+          - Toggle
+        16756:
+        - - Pressed
+          - Toggle
     - type: Fixtures
       fixtures: {}
     - type: SonarDamageThreshold
