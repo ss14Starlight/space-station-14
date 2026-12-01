@@ -1,11 +1,4 @@
 Entries:
-- author: Caws
-  changes:
-  - message: The 'automatically link air alarms' Admin Trick no longer links gas pipe sensors to air alarms.
-    type: Fix
-  id: 410625
-  time: '2026-11-18T21:15:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7324
 - author: adroithill
   changes:
   - message: Added MedTak Comms Console.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411024
   time: '2026-12-01T10:44:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7586
+- author: Cloudzvv
+  changes:
+  - message: Changed Tider Trenchcoat, now it has near winter coat level cold resist.
+    type: Tweak
+  id: 411025
+  time: '2026-12-01T10:44:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7632
 Order: -1
