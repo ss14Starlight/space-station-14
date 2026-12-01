@@ -36,7 +36,7 @@ public sealed partial class GhostGui : UIWidget
         NewLifeButton.OnPressed += _ => NewLifePressed?.Invoke();
         CharacterEditorButton.OnPressed += _ => CharacterEditorPressed?.Invoke();
         GhostThemeButton.OnPressed += _ => GhostThemePressed?.Invoke();
-        NewLifeButton.StyleClasses.Add(StyleClass.Negative);
+        RespawnButton.StyleClasses.Add(StyleClass.Negative);
         RespawnButton.SetContent(RespawnMenu);
         // Starlight-end
     }
