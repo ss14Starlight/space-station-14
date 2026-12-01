@@ -1,11 +1,4 @@
 Entries:
-- author: Talirson
-  changes:
-  - message: Changed 10 loose omni cigarettes in the ITG medical surplus crate to a single pack of interdyne cigarettes.
-    type: Tweak
-  id: 410624
-  time: '2026-11-18T20:03:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7261
 - author: Caws
   changes:
   - message: The 'automatically link air alarms' Admin Trick no longer links gas pipe sensors to air alarms.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411023
   time: '2026-12-01T10:18:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7582
+- author: Floximo
+  changes:
+  - message: Lots of predictions for Remote Control, allowing smoother gaming experience.
+    type: Add
+  id: 411024
+  time: '2026-12-01T10:44:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7586
 Order: -1
