@@ -447,7 +447,7 @@
       map:
       - "enum.GunVisualLayers.Mag"
   - type: Clothing
-    sprite: _Starlight/Objects/Weapons/Guns/Rifles/m16.rsi
+    sprite: _Starlight/Objects/Weapons/Guns/Rifles/impact_bolt_rifle.rsi
   - type: Item
     size: Huge
     shape:
@@ -553,3 +553,7 @@
       gun_chamber: !type:ContainerSlot ""
       firing_pin: !type:Container
   - type: Appearance
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true

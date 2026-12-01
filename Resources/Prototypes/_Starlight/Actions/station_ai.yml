@@ -55,6 +55,7 @@
       whitelist:
         components:
           - StationAIShunt
+          - RemoteControlBrain
       event: !type:AIRemoteControlActionEvent
 
 - type: entity
@@ -116,6 +117,7 @@
   - type: InstantAction
     event: !type:RelayedActionComponentChangeEvent
       components:
+      - type: LightOnCollideCollider
       - type: FixturesChange
         fixtures:
           illuminationTrigger:

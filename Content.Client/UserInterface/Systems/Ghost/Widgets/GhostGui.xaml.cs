@@ -32,10 +32,13 @@ public sealed partial class GhostGui : UIWidget
         ReturnToBodyButton.OnPressed += _ => ReturnToBodyPressed?.Invoke();
         GhostRolesButton.OnPressed += _ => GhostRolesPressed?.Invoke();
         GhostRolesButton.OnPressed += _ => GhostRolesButton.StyleClasses.Remove(StyleClass.Negative);
-        NewLifeButton.OnPressed += _ => NewLifePressed?.Invoke(); //🌟Starlight🌟
-        CharacterEditorButton.OnPressed += _ => CharacterEditorPressed?.Invoke(); //🌟Starlight🌟
-        GhostThemeButton.OnPressed += _ => GhostThemePressed?.Invoke(); //🌟Starlight🌟
-        NewLifeButton.StyleClasses.Add(StyleClass.Negative);  //🌟Starlight🌟
+        // Starlight-start
+        NewLifeButton.OnPressed += _ => NewLifePressed?.Invoke();
+        CharacterEditorButton.OnPressed += _ => CharacterEditorPressed?.Invoke();
+        GhostThemeButton.OnPressed += _ => GhostThemePressed?.Invoke();
+        NewLifeButton.StyleClasses.Add(StyleClass.Negative);
+        RespawnButton.SetContent(RespawnMenu);
+        // Starlight-end
     }
 
     public void Hide()
