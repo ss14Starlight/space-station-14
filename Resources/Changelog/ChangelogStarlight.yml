@@ -1,39 +1,4 @@
 Entries:
-- author: Swonki
-  changes:
-  - message: new damage system for modkits.
-    type: Add
-  id: 410618
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Swonki
-  changes:
-  - message: Experimental modkits can be found on any expeditions, each can only be found on one type.
-    type: Add
-  id: 410619
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Swonki
-  changes:
-  - message: SPKA and Regulator base damage increased.
-    type: Tweak
-  id: 410620
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Swonki
-  changes:
-  - message: Regulator Accuracy.
-    type: Tweak
-  id: 410621
-  time: '2026-11-18T19:42:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7106
-- author: Talirson
-  changes:
-  - message: Added a loot category based around chemistry setups to the ITG medical surplus crates.
-    type: Add
-  id: 410622
-  time: '2026-11-18T20:03:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7261
 - author: Talirson
   changes:
   - message: Added amoxla and sigynate to the chem loot pool in ITG medical surplus crates.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411017
   time: '2026-12-01T10:18:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7433
+- author: Way
+  changes:
+  - message: Added missing Emergency Lights to the map.
+    type: Fix
+  id: 411018
+  time: '2026-12-01T10:18:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7630
+- author: Way
+  changes:
+  - message: Decal & Tile updates to Brigmedic office.
+    type: Tweak
+  id: 411019
+  time: '2026-12-01T10:18:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7630
+- author: Way
+  changes:
+  - message: Station Goals computer now available at the bridge.
+    type: Add
+  id: 411020
+  time: '2026-12-01T10:18:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7630
+- author: Way
+  changes:
+  - message: Replaced some radios around the map with random radio spawns.
+    type: Tweak
+  id: 411021
+  time: '2026-12-01T10:18:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7630
+- author: Way
+  changes:
+  - message: Added another YouTool vendor to the engineering locker room.
+    type: Fix
+  id: 411022
+  time: '2026-12-01T10:18:49.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7630
 Order: -1
