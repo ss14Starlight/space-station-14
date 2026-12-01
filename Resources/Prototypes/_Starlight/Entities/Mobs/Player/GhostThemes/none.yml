@@ -66,6 +66,6 @@
       state: ghost-retro
     color: "#ffffff"
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 360000
+    - !type:OverallPlaytimeRequirement
+      time: 360000
   category: Public
