@@ -215,3 +215,6 @@ uplink-boxcutter-syndi-desc = A boxcutter with special grooves that can hold up 
 
 uplink-photo-camera-name = Photo Camera
 uplink-photo-camera-desc = Capture a precious moment, ruining it right after with the integrated flash.
+
+uplink-Tider-trenchcoat-name = Suspicious Grey Trenchcoat
+uplink-Tider-trenchcoat-desc = An armored trenchcoat stolen from the Detective, spray painted gray and free of Security markings

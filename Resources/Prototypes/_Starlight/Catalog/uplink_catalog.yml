@@ -89,15 +89,12 @@
         - NukeOpsUplink
 
 - type: listing
-  id: uplinkArmoredGreytiderTrenchcoat # Starlight
-  name: uplink-greytider-trenchcoat-name
-  description: uplink-greytider-trenchcoat-desc
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 2
-  productEntity: ClothingOuterCoatSneakilyArmoredGreytiderTrenchcoat
+  id: uplinkArmoredTiderTrenchcoat # Starlight
+  name: uplink-Tider-trenchcoat-name
+  description: uplink-Tider-trenchcoat-desc
+  productEntity: ClothingOuterCoatArmoredTiderTrenchcoat
   cost:
-    Telecrystal: 3
+    Telecrystal: 2
   categories:
   - UplinkJob
   conditions:
