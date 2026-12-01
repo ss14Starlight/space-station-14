@@ -318,14 +318,11 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         var oldTags = _access.TryGetTags(targetId)?.ToHashSet() ?? new HashSet<ProtoId<AccessLevelPrototype>>();
 
-        // The UI includes existing tags outside the console's groups (e.g. EmergencyShuttleRepealAll).
-        // These are preserved below, so only reject out-of-group tags that the card does not already have.
+        // Tags outside the console's groups are never written, so drop them instead of rejecting the whole request.
+        // Existing out-of-group tags on the card (e.g. EmergencyShuttleRepealAll) are expected and preserved below.
         if (!newAccessList.TrueForAll(x => allGroupTags.Contains(x) || oldTags.Contains(x)))
-        // Starlight-edit: End
-        {
             _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
-            return;
-        }
+        // Starlight-edit: End
 
         // Starlight-edit: Start
         var privilegedPerms = _accessReader.FindAccessTags(privilegedId!.Value).ToHashSet();

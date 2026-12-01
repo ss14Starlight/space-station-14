@@ -104,9 +104,21 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
     private TextureRect? _remoteTargetCursor;
     private readonly List<(EntityUid Entity, Control Bubble, float TimeLeft)> _remoteSpeechBubbles = new();
     private bool _activeHandHasItem;
+    private RemoteHandDisplayState[]? _displayedRemoteHandStates;
     private Vector2? _remoteWindowOverlayRootSize;
     private Vector2? _remoteWindowOverlayContainerSize;
     private readonly ChatUIController _chatController;
+
+    private readonly record struct RemoteHandDisplayState(
+        string Name,
+        HandLocation Location,
+        EntProtoId? EmptyRepresentative,
+        NetEntity? HeldItem,
+        bool Active,
+        EntityUid? ResolvedHeldItem,
+        SpriteComponent? Sprite,
+        TransformComponent? Transform);
+
     private SimpleRadialMenu? _remoteRadialMenu;
     private Vector2 _remoteMouseScreenPosition;
     private bool _remoteMouseInViewport;
@@ -988,17 +1000,112 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             }
 
             position.Y += (RemoteStorageContainer.Size.Y - window.DesiredSize.Y) / 2f;
+            Vector2 minPosition;
+            Vector2 maxPosition;
             if (RootContainer.Root is { } root)
             {
                 var overlayOffset = RemoteWindowOverlay.GlobalPosition - root.GlobalPosition;
-                var minPosition = -overlayOffset;
-                var maxPosition = root.Size - window.DesiredSize - overlayOffset;
-                position = Vector2.Clamp(position, minPosition, Vector2.Max(maxPosition, minPosition));
+                minPosition = -overlayOffset;
+                maxPosition = Vector2.Max(root.Size - window.DesiredSize - overlayOffset, minPosition);
             }
             else
             {
-                var maxPosition = Vector2.Max(RemoteWindowOverlay.Size - window.DesiredSize, Vector2.Zero);
-                position = Vector2.Clamp(position, Vector2.Zero, maxPosition);
+                minPosition = Vector2.Zero;
+                maxPosition = Vector2.Max(RemoteWindowOverlay.Size - window.DesiredSize, minPosition);
+            }
+
+            position = Vector2.Clamp(position, minPosition, maxPosition);
+
+            var overlapsExisting = false;
+            foreach (var child in RemoteWindowOverlay.Children)
+            {
+                if (child is not StorageWindow existing
+                    || existing == storageWindow
+                    || !existing.Visible
+                    || !StorageWindowOverlaps(position, window.DesiredSize, existing))
+                    continue;
+
+                overlapsExisting = true;
+                break;
+            }
+
+            if (overlapsExisting)
+            {
+                var positioned = false;
+                foreach (var child in RemoteWindowOverlay.Children)
+                {
+                    if (child is not StorageWindow existing
+                        || existing == storageWindow
+                        || !existing.Visible)
+                        continue;
+
+                    for (var row = 0; row < 2; row++)
+                    {
+                        var rowY = row == 0
+                            ? existing.Position.Y + existing.Size.Y
+                            : existing.Position.Y - window.DesiredSize.Y;
+                        if (rowY < minPosition.Y || rowY > maxPosition.Y)
+                            continue;
+
+                        var candidate = new Vector2(minPosition.X, rowY);
+                        while (candidate.X <= maxPosition.X)
+                        {
+                            StorageWindow? collidingWindow = null;
+                            foreach (var candidateChild in RemoteWindowOverlay.Children)
+                            {
+                                if (candidateChild is not StorageWindow other
+                                    || other == storageWindow
+                                    || !other.Visible
+                                    || !StorageWindowOverlaps(candidate, window.DesiredSize, other))
+                                    continue;
+
+                                collidingWindow = other;
+                                break;
+                            }
+
+                            if (collidingWindow is null)
+                            {
+                                position = candidate;
+                                positioned = true;
+                                break;
+                            }
+
+                            candidate.X = Math.Max(candidate.X, collidingWindow.Position.X + collidingWindow.Size.X);
+                        }
+
+                        if (positioned)
+                            break;
+                    }
+
+                    if (positioned)
+                        break;
+                }
+
+                if (!positioned)
+                {
+                    var offset = new Vector2(
+                        Math.Min(32f, window.DesiredSize.X / 4f),
+                        Math.Min(32f, window.DesiredSize.Y / 4f));
+                    for (var xDirection = -1; xDirection <= 1; xDirection += 2)
+                    {
+                        for (var yDirection = -1; yDirection <= 1; yDirection += 2)
+                        {
+                            var candidate = Vector2.Clamp(
+                                position + new Vector2(offset.X * xDirection, offset.Y * yDirection),
+                                minPosition,
+                                maxPosition);
+                            if (candidate.X == position.X && candidate.Y == position.Y)
+                                continue;
+
+                            position = candidate;
+                            positioned = true;
+                            break;
+                        }
+
+                        if (positioned)
+                            break;
+                    }
+                }
             }
 
             LayoutContainer.SetPosition(window, position);
@@ -1013,6 +1120,12 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             Vector2.Max(availableSize - desiredSize, Vector2.Zero));
         LayoutContainer.SetPosition(window, positionInRemoteWindow);
     }
+
+    private static bool StorageWindowOverlaps(Vector2 position, Vector2 size, StorageWindow existing)
+        => position.X < existing.Position.X + existing.Size.X
+            && position.X + size.X > existing.Position.X
+            && position.Y < existing.Position.Y + existing.Size.Y
+            && position.Y + size.Y > existing.Position.Y;
 
     public void ResetRemoteEye()
     {
@@ -1174,6 +1287,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         if (!controlling)
         {
             CancelRemoteDragDrop();
+            ClearRemoteAttackHolds();
             ClearRemoteSpeechBubbles();
             SetRemoteTargetAction(null);
         }
@@ -1490,8 +1604,6 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
     public void SetHands(IEnumerable<RemoteControlHandState> hands)
     {
         var handStates = hands.ToArray();
-        HandButtons.ClearButtons();
-        FunctionalHandButtons.ClearButtons();
 
         var remoteHands = _remoteEntity is { } remoteEntity
             && _entityManager.TryGetComponent<HandsComponent>(remoteEntity, out var handsComponent)
@@ -1500,20 +1612,47 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         HandButtons.PlayerHandsComponent = remoteHands;
         FunctionalHandButtons.PlayerHandsComponent = remoteHands;
 
-        var activeHand = handStates.FirstOrDefault(hand => hand.Active);
-        _activeHandHasItem = activeHand?.HeldItem != null;
-        var activeEntity = activeHand?.HeldItem is { } activeItem
-            && _entityManager.TryGetEntity(activeItem, out var resolvedEntity)
-                ? resolvedEntity
-                : (EntityUid?)null;
+        var displayStates = new RemoteHandDisplayState[handStates.Length];
+        for (var index = 0; index < handStates.Length; index++)
+        {
+            var hand = handStates[index];
+            EntityUid? heldEntity = null;
+            SpriteComponent? sprite = null;
+            TransformComponent? transform = null;
+            if (hand.HeldItem is { } held && _entityManager.TryGetEntity(held, out heldEntity)
+                && heldEntity is { } entity)
+            {
+                // SpriteView caches component references, so availability is part of the display state.
+                _entityManager.TryGetComponent(entity, out sprite);
+                _entityManager.TryGetComponent(entity, out transform);
+            }
+
+            displayStates[index] = new RemoteHandDisplayState(
+                hand.Name,
+                hand.Location,
+                hand.EmptyRepresentative,
+                hand.HeldItem,
+                hand.Active,
+                heldEntity,
+                sprite,
+                transform);
+        }
+
+        var activeHandIndex = Array.FindIndex(handStates, hand => hand.Active);
+        _activeHandHasItem = activeHandIndex >= 0 && handStates[activeHandIndex].HeldItem != null;
+        var activeEntity = activeHandIndex >= 0 ? displayStates[activeHandIndex].ResolvedHeldItem : null;
         _activeDeviceStatusPanel.Update(activeEntity, hand: null);
 
-        foreach (var hand in handStates)
+        if (_displayedRemoteHandStates is not null && displayStates.SequenceEqual(_displayedRemoteHandStates))
+            return;
+
+        HandButtons.ClearButtons();
+        FunctionalHandButtons.ClearButtons();
+        for (var index = 0; index < handStates.Length; index++)
         {
+            var hand = handStates[index];
             var handButton = new HandButton(hand.Name, hand.Location);
-            EntityUid? heldEntity = null;
-            if (hand.HeldItem is { } held)
-                _entityManager.TryGetEntity(held, out heldEntity);
+            var heldEntity = displayStates[index].ResolvedHeldItem;
 
             if (heldEntity is { } entity)
                 handButton.SetEntity(entity);
@@ -1530,6 +1669,8 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
                 : HandButtons;
             container.TryAddButton(handButton);
         }
+
+        _displayedRemoteHandStates = displayStates;
     }
 
     private void OnRemoteHandButtonPressed(GUIBoundKeyEventArgs args, RemoteControlHandState hand)
@@ -1553,7 +1694,8 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
                 _examineSystem.DoExamine(
                     heldUid,
                     userOverride: remoteEntity,
-                    popupContainer: RemoteExaminePopupContainer);
+                    popupContainer: RemoteExaminePopupContainer,
+                    screenPosition: args.PointerLocation.IsValid ? args.PointerLocation : null);
             }
 
             args.Handle();
@@ -1678,27 +1820,34 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         MainHotbarButtons.RemoveAllChildren();
 
         var bodySlots = slots.Where(slot => slot.Group == "Default").ToArray();
-        var maxColumns = bodySlots.Length == 0 ? 3 : bodySlots.Max(slot => slot.ButtonOffset.X) + 1;
+        var minX = bodySlots.Length == 0 ? 0 : Math.Min(0, bodySlots.Min(slot => slot.ButtonOffset.X));
+        var minY = bodySlots.Length == 0 ? 0 : Math.Min(0, bodySlots.Min(slot => slot.ButtonOffset.Y));
+        var maxColumns = bodySlots.Length == 0
+            ? 3
+            : bodySlots.Max(slot => slot.ButtonOffset.X) - minX + 1;
         var bodySlotGroups = bodySlots
-            .GroupBy(slot => slot.ButtonOffset.Y * maxColumns + slot.ButtonOffset.X)
+            .GroupBy(slot => ((slot.ButtonOffset.Y - minY) * maxColumns) + slot.ButtonOffset.X - minX)
             .ToArray();
         var bodySlotsByIndex = bodySlotGroups.ToDictionary(group => group.Key, group => group.First());
-        var additionalSlots = slots.Where(slot => slot.Group != "Default"
-                                                 && slot.Group != "MainHotbar"
-                                                 && slot.Group != "SecondHotbar").ToList();
-        additionalSlots.AddRange(bodySlotGroups.SelectMany(group => group.Skip(1)));
+        var additionalSlots = slots.Where(slot => slot.Group is not "Default" and not "MainHotbar" and not "SecondHotbar").ToList();
 
         InventoryButtons.MaxColumns = maxColumns;
         InventoryButtons.Columns = maxColumns;
         var bodyGridLength = bodySlotsByIndex.Count == 0 ? 1 : bodySlotsByIndex.Keys.Max() + 1;
+        var placedBodySlots = new HashSet<string>();
         for (var index = 0; index < bodyGridLength; index++)
         {
             if (bodySlotsByIndex.TryGetValue(index, out var slot))
-                InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]);
+            {
+                if (InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]))
+                    placedBodySlots.Add(slot.Name);
+            }
             else
                 InventoryButtons.AddChild(new Control { MinSize = new Vector2(64, 64) });
         }
 
+        additionalSlots.AddRange(bodySlotGroups.SelectMany(group =>
+            group.Where(slot => !placedBodySlots.Contains(slot.Name))));
         foreach (var slot in additionalSlots)
         {
             InventoryButtons.TryAddButton(_inventorySlotButtons[slot.Name]);
