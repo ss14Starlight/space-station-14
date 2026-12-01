@@ -81,7 +81,7 @@ public sealed partial class DungeonJob
                     (gen.IgnoreReserved || !reservedTiles.Contains(tile)) &&
                     _anchorable.TileFree((_gridUid, _grid), tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask) &&
                     dungeon.CorridorTiles.Contains(tile + inward) &&
-                    dungeon.CorridorTiles.Contains(tile + inward * 2) &&
+                    dungeon.CorridorTiles.Contains(tile + (inward * 2)) &&
                     HasWallOrWindow(tile + wallDirection.ToIntVec()) &&
                     !HasAirlockNearby(tile);
             }
