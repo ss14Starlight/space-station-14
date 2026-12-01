@@ -104,11 +104,11 @@ public sealed partial class ClientScentSystem : SharedScentSystem
     private void UpdateOverlayRegistration(EntityUid? excludedEntity = null)
     {
         var localSmeller = _player.LocalEntity is { } local
-                           && local != excludedEntity
-                           && HasComp<SmellerComponent>(local);
+            && local != excludedEntity
+            && HasComp<SmellerComponent>(local);
         var remoteSmeller = _remoteControl.RemoteViewportEntity is { } remote
-                            && remote != excludedEntity
-                            && HasComp<SmellerComponent>(remote);
+            && remote != excludedEntity
+            && HasComp<SmellerComponent>(remote);
 
         if (localSmeller || remoteSmeller)
         {

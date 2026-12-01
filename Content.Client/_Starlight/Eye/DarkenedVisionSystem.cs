@@ -58,11 +58,11 @@ public sealed partial class DarkenedVisionSystem : SharedDarkenedVisionSystem
     private void UpdateOverlayRegistration(EntityUid? excludedEntity = null)
     {
         var localHasVision = _player.LocalEntity is { } local
-                             && local != excludedEntity
-                             && HasComp<DarkenedVisionComponent>(local);
+            && local != excludedEntity
+            && HasComp<DarkenedVisionComponent>(local);
         var remoteHasVision = _remoteControl.RemoteViewportEntity is { } remote
-                              && remote != excludedEntity
-                              && HasComp<DarkenedVisionComponent>(remote);
+            && remote != excludedEntity
+            && HasComp<DarkenedVisionComponent>(remote);
 
         if (localHasVision || remoteHasVision)
             _overlayMan.AddOverlay(_overlay);

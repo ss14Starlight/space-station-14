@@ -67,8 +67,8 @@ public sealed partial class VentCrawlSystem : EntitySystem
         }
 
         var localInTube = _player.LocalSession?.AttachedEntity is { } localEntity
-                          && TryComp<VentCrawlerComponent>(localEntity, out var localVentCrawler)
-                          && localVentCrawler.InTube;
+            && TryComp<VentCrawlerComponent>(localEntity, out var localVentCrawler)
+            && localVentCrawler.InTube;
         if (_subFloorHideSystem.ShowVentPipe != localInTube)
             _subFloorHideSystem.ShowVentPipe = localInTube;
     }

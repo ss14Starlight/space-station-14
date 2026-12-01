@@ -17,5 +17,5 @@ public sealed partial class EntityHealthBarOverlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
         => _remoteControl.TryGetViewportEntity(args, out var viewer)
-           && _showHealthBars.TryGetComponentsForViewer(viewer, out _);
+            && _showHealthBars.TryGetComponentsForViewer(viewer, out _);
 }

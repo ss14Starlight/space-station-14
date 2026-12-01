@@ -57,7 +57,7 @@ public sealed partial class ScentSourcePingOverlay : Robust.Client.Graphics.Over
     {
         _flashes.RemoveAll(f => _timing.CurTime - f.StartTime > _duration);
         return _remoteControl.TryGetViewportEntity(args, out var viewer)
-               && _flashes.Any(f => f.Smeller == _entMan.GetNetEntity(viewer));
+            && _flashes.Any(f => f.Smeller == _entMan.GetNetEntity(viewer));
     }
 
     protected override void Draw(in OverlayDrawArgs args)

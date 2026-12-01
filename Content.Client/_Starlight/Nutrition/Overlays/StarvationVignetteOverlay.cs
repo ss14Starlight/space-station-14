@@ -45,7 +45,7 @@ public sealed partial class StarvationVignetteOverlay : Robust.Client.Graphics.O
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
         => _remoteControl.TryGetViewportEntity(args, out var viewer)
-           && _entityManager.HasComponent<StarvationComponent>(viewer);
+            && _entityManager.HasComponent<StarvationComponent>(viewer);
 
     protected override void Draw(in OverlayDrawArgs args)
     {

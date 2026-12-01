@@ -56,7 +56,7 @@ public sealed partial class DamageOverlayUiController :
 
     private bool IsViewportEntity(EntityUid entity)
         => _remoteControl is { } remoteControl
-           && remoteControl.GetViewportEntities().Any(viewer => viewer == entity);
+            && remoteControl.GetViewportEntities().Any(viewer => viewer == entity);
 
     private void UpdateOverlayRegistration()
     {
