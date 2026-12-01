@@ -185,8 +185,8 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
         if (vomit.SoundRetch != null)
             _audio.PlayPvs(vomit.SoundRetch, uid);
 
-        // Eject entities outside the dragon instead of directly on top of it.
-        var coordinates = Transform(uid).Coordinates.Offset(new Vector2(1.5f, 0f));
+        // Eject entities at the dragon's position.
+        var coordinates = Transform(uid).Coordinates;
 
         foreach (var target in ejected)
         {
@@ -198,7 +198,7 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
         var solution = new Solution();
         solution.AddReagent(_SulfuricAcid, FixedPoint2.New(120));
         solution.AddReagent(_VomitReagent, FixedPoint2.New(160));
-        solution.AddReagent(_Ichor, FixedPoint2.New(10));
+        solution.AddReagent(_Ichor, FixedPoint2.New(5));
 
         _puddle.TrySpillAt(uid, solution, out _, sound: false);
 
