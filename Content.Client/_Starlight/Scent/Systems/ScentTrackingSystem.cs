@@ -91,18 +91,30 @@ public sealed partial class ScentTrackingSystem : EntitySystem
         ApplyFilterForCurrentViewer(ent);
     }
 
+    [SubscribeLocalEvent]
+    private void OnMarkerSpriteState(Entity<SpriteComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (TryComp<ScentMarkerComponent>(ent.Owner, out var marker))
+            ApplyFilterForCurrentViewer((ent.Owner, marker));
+    }
+
     private void OnRemoteControlledEntityChanged(EntityUid? entity)
         => RefreshAllMarkers();
 
-    // Re-checked on every networked update to this marker, not just the first. SpriteComponent's
-    // own Visible field is itself part of its networked state, and a later resync of it alone can
-    // silently undo our filter without re-firing ScentMarkerComponent's own ComponentStartup.
+    // Re-check marker and sprite state updates so network state cannot undo the visibility filter.
     private void ApplyFilterForCurrentViewer(Entity<ScentMarkerComponent> ent)
     {
+        if (_remoteControl.ControlledEntity is not null)
+        {
+            // Sprite visibility is shared by all viewports; the scent overlay renders markers per viewport.
+            if (TryComp<SpriteComponent>(ent.Owner, out var sprite))
+                _sprite.SetVisible((ent.Owner, sprite), false);
+
+            return;
+        }
+
         if (!TryGetCurrentSmeller(out var viewer, out var smeller))
         {
-            // No SmellerComponent: hide, since replay bypasses PVS and would otherwise leave
-            // every recorded marker visible to a plain observer.
             if (TryComp<SpriteComponent>(ent.Owner, out var sprite))
                 _sprite.SetVisible((ent.Owner, sprite), false);
 
@@ -148,8 +160,11 @@ public sealed partial class ScentTrackingSystem : EntitySystem
 
     private void RefreshAllMarkers(EntityUid? excludedViewer = null)
     {
-        var hasSmeller = TryGetCurrentSmeller(out var viewer, out var smeller)
-                         && viewer != excludedViewer;
+        var viewer = default(EntityUid);
+        var smeller = default(SmellerComponent)!;
+        var hasSmeller = _remoteControl.ControlledEntity is null
+            && TryGetCurrentSmeller(out viewer, out smeller)
+            && viewer != excludedViewer;
         var enclosure = hasSmeller && TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;
 
         var query = EntityQueryEnumerator<ScentMarkerComponent>();
@@ -171,13 +186,28 @@ public sealed partial class ScentTrackingSystem : EntitySystem
         if (!TryComp<SpriteComponent>(ent.Owner, out var sprite))
             return;
 
-        var visible = !IsPerceptionBlocked(viewer, smeller) &&
-                        !(smeller.Perception == ScentPerception.Partial && ent.Comp.WasCloaked) &&
-                        !(smeller.Perception == ScentPerception.Partial && ent.Comp.ContainedIn != null && !ent.Comp.WasDead) &&
-                        !(smeller.Perception == ScentPerception.Partial && IsOutsideOwnEnclosure(ent, enclosure)) &&
-                        (smeller.TrackedScentId == null || ent.Comp.ScentId == smeller.TrackedScentId);
-        _sprite.SetVisible((ent.Owner, sprite), visible);
+        _sprite.SetVisible((ent.Owner, sprite), CanSeeMarker(ent, viewer, smeller, enclosure));
     }
+
+    public bool IsMarkerVisibleTo(EntityUid viewer, Entity<ScentMarkerComponent> ent)
+    {
+        if (!TryComp(viewer, out SmellerComponent? smeller))
+            return false;
+
+        var enclosure = TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;
+        return CanSeeMarker(ent, viewer, smeller, enclosure);
+    }
+
+    private bool CanSeeMarker(
+        Entity<ScentMarkerComponent> ent,
+        EntityUid viewer,
+        SmellerComponent smeller,
+        EntityUid? enclosure)
+        => !IsPerceptionBlocked(viewer, smeller) &&
+            !(smeller.Perception == ScentPerception.Partial && ent.Comp.WasCloaked) &&
+            !(smeller.Perception == ScentPerception.Partial && ent.Comp.ContainedIn != null && !ent.Comp.WasDead) &&
+            !(smeller.Perception == ScentPerception.Partial && IsOutsideOwnEnclosure(ent, enclosure)) &&
+            (smeller.TrackedScentId == null || ent.Comp.ScentId == smeller.TrackedScentId);
 
     // A Partial perceiver inside an airtight container can't perceive markers outside it. A Full
     // perceiver is unaffected.
