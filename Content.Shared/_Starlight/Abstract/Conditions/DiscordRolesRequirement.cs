@@ -24,17 +24,17 @@ public sealed partial class DiscordRolesRequirement : JobRequirement
             IoCManager.InjectDependencies(this);
             if (_protos is null || _nulllinkPlayerRoles is null) return false;
         }
-        
+
         if (!_protos.TryIndex(Requirement, out var roleReq))
             return false;
-        
+
         reason = FormattedMessage.FromMarkupPermissive(
             Loc.GetString(
             "roles-req-any-role-required-fail",
             ("discord", Loc.GetString(roleReq.Discord)),
             ("roles", Loc.GetString(roleReq.RolesLoc)))
         );
-        
+
         return Requirement is not null
                && player != null
                && _nulllinkPlayerRoles.IsAnyRole(player, roleReq.Roles);

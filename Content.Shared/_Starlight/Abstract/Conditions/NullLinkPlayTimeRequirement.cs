@@ -18,7 +18,7 @@ public sealed partial class NullLinkPlayTimeRequirement : JobRequirement
     [DataField(required: true)] public string Tracker = "";
 
     [DataField(required: true)] public TimeSpan Time = TimeSpan.Zero;
-    
+
     public override bool Check(IEntityManager entManager, ICommonSession? player, IPrototypeManager protoManager,
         HumanoidCharacterProfile? profile, IReadOnlyDictionary<string, TimeSpan>? playTimes, out FormattedMessage reason)
     {
@@ -29,7 +29,7 @@ public sealed partial class NullLinkPlayTimeRequirement : JobRequirement
             if (_protos is null || _playtime is null) return false;
         }
 
-        var playtime = _playtime.GetPlayTime(Server, Guid.Empty, Tracker);
+        var playtime = _playtime.GetPlayTime(Server, player?.UserId ?? Guid.Empty, Tracker);
 
         var formattedCurrent = ContentLocalizationManager.FormatPlaytime(playtime); // Starlight
         var formattedRequired = ContentLocalizationManager.FormatPlaytime(Time); // Starlight
@@ -41,7 +41,7 @@ public sealed partial class NullLinkPlayTimeRequirement : JobRequirement
             ("server", Loc.GetString(Server.ToLower().Replace(".","-"))),
             ("tracker", Tracker)
         ));
-        
+
         return player != null && _playtime.GetPlayTime(Server, player.UserId, Tracker) >= Time;
     }
 }

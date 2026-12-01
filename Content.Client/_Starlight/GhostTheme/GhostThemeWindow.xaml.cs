@@ -186,16 +186,12 @@ public sealed partial class GhostThemeWindow : DefaultWindow
             filterThemeBox.AddChild(ghostPickerFilter);
 
             var tooltipControl = new Tooltip();
-            var any = false;
-            foreach (var tooltip in state.Tooltips)
-            {
-                any = true;
-                var label = new RichTextLabel();
-                label.SetMessage(tooltip, Color.White);
-                tooltipControl.AddChild(label);
-            }
-            if (!any)
-                tooltipControl.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("ghost-themes-noreq")));
+            
+            tooltipControl.SetMessage(FormattedMessage.FromMarkupPermissive(
+                state.Tooltips.Count == 0
+                    ? Loc.GetString("ghost-themes-noreq")
+                    : string.Join("\n", state.Tooltips.Select(t => t.ToMarkup()))
+            ));
 
             ghostPicker.TooltipSupplier = _ => tooltipControl;
             ghostPickerFilter.TooltipSupplier = _ => tooltipControl;
