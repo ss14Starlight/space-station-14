@@ -189,6 +189,8 @@
     steps: 4
     zeroVisible: true
   - type: Lock
+    autoUnlock: true
+    autoLock: true
   - type: AccessReader
     access: [["Security"]]
   - type: BatteryAmmoProvider
