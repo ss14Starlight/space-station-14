@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/02/2026 17:09:07
-  entityCount: 44399
+  time: 12/02/2026 17:16:16
+  entityCount: 44400
 maps:
 - 1
 grids:
@@ -311888,6 +311888,11 @@ entities:
     - type: SonarDamageThreshold
 - proto: WashingMachine
   entities:
+  - uid: 22329
+    components:
+    - type: Transform
+      parent: 2
+      pos: -63.5,52.5
   - uid: 43595
     components:
     - type: Transform
