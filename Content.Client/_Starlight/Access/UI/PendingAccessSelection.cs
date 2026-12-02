@@ -11,6 +11,7 @@ public sealed class PendingAccessSelection
     public ProtoId<AccessGroupPrototype>? ShownSelected;
     public ProtoId<AccessGroupPrototype>? PendingSelected;
 
+    private readonly Dictionary<ProtoId<AccessLevelPrototype>, bool> _unconfirmed = new();
     private string? _lastKey;
     private bool _wasPresent;
     private bool _wasAuthorized;
@@ -26,12 +27,32 @@ public sealed class PendingAccessSelection
         _wasAuthorized = authorized;
         _wasPresent = present;
         if (!changed)
+        {
+            if (serverPressed == null)
+                return false;
+            var server = serverPressed.ToHashSet();
+            foreach (var id in _unconfirmed.Keys.ToList())
+            {
+                if (_unconfirmed[id] == server.Contains(id))
+                    _unconfirmed.Remove(id);
+            }
+            Pending.Clear();
+            Pending.UnionWith(server);
+            foreach (var (id, pressed) in _unconfirmed)
+            {
+                if (pressed)
+                    Pending.Add(id);
+                else
+                    Pending.Remove(id);
+            }
             return false;
+        }
         _seeded = true;
         PendingSelected = null;
         Pending.Clear();
         if (serverPressed != null)
             Pending.UnionWith(serverPressed);
+        _unconfirmed.Clear();
         return true;
     }
 
@@ -41,6 +62,13 @@ public sealed class PendingAccessSelection
             Pending.Add(id);
         else
             Pending.Remove(id);
+        _unconfirmed[id] = pressed;
+    }
+
+    public void MarkUnconfirmed(IEnumerable<ProtoId<AccessLevelPrototype>> ids)
+    {
+        foreach (var id in ids)
+            _unconfirmed[id] = Pending.Contains(id);
     }
 
     public void ConfirmSelected(ProtoId<AccessGroupPrototype>? serverGroup)
@@ -51,10 +79,12 @@ public sealed class PendingAccessSelection
 
     public ProtoId<AccessGroupPrototype> ResolveSelected(List<ProtoId<AccessGroupPrototype>> coverage, ProtoId<AccessGroupPrototype>? serverGroup)
     {
-        return PendingSelected
-            ?? (serverGroup.HasValue && coverage.Contains(serverGroup.Value)
-                ? serverGroup.Value
-                : coverage.First());
+        if (PendingSelected.HasValue && coverage.Contains(PendingSelected.Value))
+            return PendingSelected.Value;
+        PendingSelected = null;
+        return serverGroup.HasValue && coverage.Contains(serverGroup.Value)
+            ? serverGroup.Value
+            : coverage.First();
     }
 
     public bool CheckGroupsChanged(List<ProtoId<AccessGroupPrototype>> coverage, ProtoId<AccessGroupPrototype>? selected)

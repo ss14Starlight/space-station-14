@@ -209,6 +209,8 @@ namespace Content.Client.Access.UI
                 .ToHashSet();
             _selection.Pending.ExceptWith(_allowedAccessLevels);
             _selection.Pending.UnionWith(allowedJobAccess);
+            _selection.MarkUnconfirmed(_allowedAccessLevels);
+            _selection.MarkUnconfirmed(allowedJobAccess);
 
             // Update visible buttons to match pending pressed state
             foreach (var (access, button) in _accessButtons.ButtonsList)
