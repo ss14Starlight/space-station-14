@@ -40,3 +40,6 @@
 
 - type: Tag
   id: Wizard
+
+- type: Tag
+  id: XenoHealer
