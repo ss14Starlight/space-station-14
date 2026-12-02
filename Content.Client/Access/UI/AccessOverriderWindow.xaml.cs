@@ -114,7 +114,7 @@ namespace Content.Client.Access.UI
             OnGroupSelected?.Invoke(groupId);
         }
         // Starlight end
-        
+
         public void UpdateState(IPrototypeManager protoManager, AccessOverriderBoundUserInterfaceState state)
         {
             PrivilegedIdGrid.Visible = state.ShowPrivilegedIdGrid;
