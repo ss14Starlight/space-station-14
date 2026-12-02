@@ -76,6 +76,12 @@ public sealed partial class RespiratorSystem : EntitySystem
     private float GetBreathNeedMultiplier(EntityUid uid) =>
         HasComp<SleepingComponent>(uid) ? SleepingBreathNeedMultiplier : 1f;
 
+    private float GetBreathGasEffectMultiplier(EntityUid uid)
+    {
+        var breathNeedMultiplier = GetBreathNeedMultiplier(uid);
+        return breathNeedMultiplier > 0f ? 1f / breathNeedMultiplier : 1f;
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -266,7 +272,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (organs.Count == 0)
             return;
 
-        var solution = _lungSystem.GasToReagent(args.Gas);
+        var solution = _lungSystem.GasToReagent(args.Gas, GetBreathGasEffectMultiplier(ent.Owner));
 
         var saturation = 0f;
         foreach (var organ in organs)
@@ -293,13 +299,14 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (organs.Count == 0)
             return false;
 
+        var gasEffectMultiplier = GetBreathGasEffectMultiplier(entity.Owner);
         var lungRatio = 1.0f / organs.Count;
         var splitGas = organs.Count == 1 ? gas : gas.RemoveRatio(lungRatio);
         foreach (var (organUid, lung, _) in organs)
         {
             // Merge doesn't remove gas from the giver.
             _atmosSys.Merge(lung.Air, splitGas);
-            _lungSystem.GasToReagent(organUid, lung);
+            _lungSystem.GasToReagent(organUid, lung, gasEffectMultiplier);
         }
 
         return true;

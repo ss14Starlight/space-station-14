@@ -1,5 +1,6 @@
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Robust.Client.Graphics;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
@@ -19,16 +20,18 @@ public sealed partial class RemoteControlInterface : EntitySystem
     private TimeSpan _nextRemoteAlertUpdate;
     private readonly List<PendingBuiWindowOpen> _pendingBuiWindowOpens = [];
     private readonly List<PendingRemoteBuiOpen> _pendingRemoteBuiOpens = [];
+    private EntityUid? _remoteUiOpenContext;
     private static readonly TimeSpan RemoteBuiOpenTimeout = TimeSpan.FromSeconds(5);
 
     public EntityUid? ControlledEntity { get; private set; }
     public IEye? ControlledEye { get; private set; }
     public IViewportControl? ControlledViewport { get; private set; }
     public IViewportControl? RemoteViewport { get; private set; }
+    public UIRoot? RemoteUIRoot => _window is { Disposed: false } window ? window.RemoteUIRoot : null;
     public IEye? RemoteViewportEye => _window is { Disposed: false } window ? window.RemoteEye : null;
     public MapCoordinates? RemoteMousePosition { get; private set; }
     public event Action<EntityUid?>? ControlledEntityChanged;
-    public event Action<EntityUid, bool, RemoteControlInteractionAction>? InteractionRequested;
+    public event Action<EntityUid, bool, bool, RemoteControlInteractionAction>? InteractionRequested;
     public event Action<string>? ItemConstructionRequested;
 
     public override void Initialize()
@@ -107,8 +110,13 @@ public sealed partial class RemoteControlInterface : EntitySystem
     private void OnBoundUiOpened(Entity<UserInterfaceComponent> entity, ref BoundUIOpenedEvent args)
     {
         if (ControlledEntity is not { } remoteEntity
-            || args.Actor != _playerManager.LocalEntity
             || _uiManager is not { } uiManager)
+            return;
+
+        var remoteUiContext = _remoteUiOpenContext == remoteEntity;
+        if (args.Actor != _playerManager.LocalEntity
+            && args.Actor != remoteEntity
+            && !remoteUiContext)
             return;
 
         var curTime = IoCManager.Resolve<IGameTiming>().CurTime;
@@ -116,7 +124,8 @@ public sealed partial class RemoteControlInterface : EntitySystem
         var uiKeyIdentifier = RemoteControlBuiOpenedByRemoteActorEvent.GetUiKeyIdentifier(args.UiKey);
         var ownerNetEntity = GetNetEntity(entity.Owner);
         var remoteActor = GetNetEntity(remoteEntity);
-        var remoteOriginConfirmed = TryConsumeRemoteBuiOpen(ownerNetEntity, uiKeyIdentifier, remoteActor);
+        var remoteOriginConfirmed = TryConsumeRemoteBuiOpen(ownerNetEntity, uiKeyIdentifier, remoteActor)
+                                    || remoteUiContext;
         var pendingOpen = new PendingBuiWindowOpen(
             entity.Owner,
             args.UiKey,
@@ -140,6 +149,28 @@ public sealed partial class RemoteControlInterface : EntitySystem
         RemoteViewport = window?.RemoteViewport;
     }
 
+    public bool TryGetViewportEntity(in OverlayDrawArgs args, out EntityUid entity)
+    {
+        if (ControlledEntity is { } remoteEntity
+            && ((ControlledViewport is { } remoteViewport && args.ViewportControl == remoteViewport)
+                || (ControlledEye is { } remoteEye && args.Viewport.Eye == remoteEye)))
+        {
+            entity = remoteEntity;
+            return true;
+        }
+
+        if (_playerManager.LocalSession?.AttachedEntity is { } localEntity
+            && TryComp(localEntity, out EyeComponent? eye)
+            && args.Viewport.Eye == eye.Eye)
+        {
+            entity = localEntity;
+            return true;
+        }
+
+        entity = default;
+        return false;
+    }
+
     public PopupContainer? GetExaminePopupContainer(EntityUid examiner)
         => ControlledEntity == examiner && _window is { Disposed: false } window
             ? window.RemoteExaminePopupContainer
@@ -155,13 +186,17 @@ public sealed partial class RemoteControlInterface : EntitySystem
         if (_window is not { Disposed: false } window)
             return;
 
-        window.UpdateRemoteEye();
-
         if (curTime < _nextRemoteAlertUpdate)
             return;
 
         _nextRemoteAlertUpdate = curTime + TimeSpan.FromSeconds(1);
         window.UpdateRemoteStatus();
+    }
+
+    public void UpdateRemoteMeleeAttackHolds()
+    {
+        if (_window is { Disposed: false } window)
+            window.UpdateRemoteMeleeAttackHolds();
     }
 
     public void SetControlledEntity(EntityUid? entity, IEye? eye = null, IViewportControl? viewport = null)
@@ -187,6 +222,58 @@ public sealed partial class RemoteControlInterface : EntitySystem
     public bool TryEmbedWindow(EntityUid owner, BaseWindow window)
         => ControlledEntity == owner && TryEmbedWindowInternal(window);
 
+    public bool IsRemoteBuiOpen(BoundUserInterface bui, BaseWindow window)
+    {
+        if (ControlledEntity is not { } remoteEntity)
+            return false;
+
+        var pendingOpen = _pendingBuiWindowOpens.FindLast(pending =>
+            pending.Owner == bui.Owner
+            && pending.UiKey.Equals(bui.UiKey)
+            && pending.RemoteEntity == remoteEntity
+            && pending.RemoteOriginConfirmed
+            && (pending.Window is null || ReferenceEquals(pending.Window, window)));
+        if (pendingOpen is not null)
+        {
+            pendingOpen.Window ??= window;
+            return true;
+        }
+
+        var uiEntity = GetNetEntity(bui.Owner);
+        var uiKey = RemoteControlBuiOpenedByRemoteActorEvent.GetUiKeyIdentifier(bui.UiKey);
+        var remoteActor = GetNetEntity(remoteEntity);
+        for (var i = _pendingRemoteBuiOpens.Count - 1; i >= 0; i--)
+        {
+            var pending = _pendingRemoteBuiOpens[i];
+            if (pending.UiEntity == uiEntity
+                && pending.UiKey == uiKey
+                && pending.RemoteActor == remoteActor)
+                return true;
+        }
+
+        return false;
+    }
+
+    public void RunWithRemoteUiOpenContext(EntityUid remoteEntity, Action action)
+    {
+        if (ControlledEntity != remoteEntity)
+        {
+            action();
+            return;
+        }
+
+        var previousContext = _remoteUiOpenContext;
+        _remoteUiOpenContext = remoteEntity;
+        try
+        {
+            action();
+        }
+        finally
+        {
+            _remoteUiOpenContext = previousContext;
+        }
+    }
+
     public bool TryEmbedWindow(BoundUserInterface bui, BaseWindow window)
     {
         if (ControlledEntity is not { } remoteEntity)
@@ -197,12 +284,20 @@ public sealed partial class RemoteControlInterface : EntitySystem
             pending.Owner == bui.Owner
             && pending.UiKey.Equals(bui.UiKey)
             && pending.RemoteEntity == remoteEntity
-            && (pending.Window is null || pending.Window == window));
+            && (pending.Window is null || ReferenceEquals(pending.Window, window)));
         if (pendingOpen is null)
-            return false;
+            return IsRemoteBuiOpen(bui, window) && TryEmbedWindowInternal(window);
 
         pendingOpen.Window = window;
-        return TryEmbedPendingWindow(pendingOpen);
+        if (!IsRemoteBuiOpen(bui, window))
+            return TryEmbedPendingWindow(pendingOpen);
+
+        pendingOpen.RemoteOriginConfirmed = true;
+        if (!TryEmbedWindowInternal(window))
+            return TryEmbedPendingWindow(pendingOpen);
+
+        pendingOpen.EmbedScheduled = true;
+        return true;
     }
 
     private bool TryConsumeRemoteBuiOpen(NetEntity owner, string uiKey, NetEntity remoteActor)
@@ -255,6 +350,9 @@ public sealed partial class RemoteControlInterface : EntitySystem
             || !window.IsOpen)
             return false;
 
+        if (window.Parent == remoteWindow.RemoteWindowOverlay)
+            return true;
+
         remoteWindow.EmbedWindow(window);
         return true;
     }
@@ -287,8 +385,12 @@ public sealed partial class RemoteControlInterface : EntitySystem
                 ? localEntity ?? owner
                 : null;
 
-    public void RequestInteraction(EntityUid target, bool altInteract, RemoteControlInteractionAction action = RemoteControlInteractionAction.Interact)
-        => InteractionRequested?.Invoke(target, altInteract, action);
+    public void RequestInteraction(
+        EntityUid target,
+        bool altInteract,
+        bool activateInWorld,
+        RemoteControlInteractionAction action = RemoteControlInteractionAction.Interact)
+        => InteractionRequested?.Invoke(target, altInteract, activateInWorld, action);
 
     private sealed class PendingBuiWindowOpen
     {

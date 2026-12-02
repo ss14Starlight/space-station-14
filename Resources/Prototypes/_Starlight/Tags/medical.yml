@@ -1,0 +1,41 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AutoMender
+
+- type: Tag
+  id: Blood
+
+- type: Tag
+  id: BloodSplatter
+
+- type: Tag
+  id: BoneGel
+
+- type: Tag
+  id: CyberHandItem
+
+- type: Tag
+  id: FragileImplant # Implant disintegrates on extraction
+
+- type: Tag
+  id: Heart
+
+# Used for the jet injector and advanced jet injector
+- type: Tag
+  id: JetInjector
+
+# Used for the one-use disposable medipens
+- type: Tag
+  id: Medipen
+
+- type: Tag
+  id: Patch
+
+- type: Tag
+  id: PatchPack
+
+- type: Tag
+  id: RollerBed
+
+- type: Tag
+  id: Vial
