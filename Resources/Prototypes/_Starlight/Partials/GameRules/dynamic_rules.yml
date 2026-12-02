@@ -4,7 +4,8 @@
   - type: DynamicRule
     table:
       children:
-      - !CombineIndex:2 children: !Clear
+      - !CombineIndex:2
+        children: !Clear
         # We don't even use this, but we need to remove SpaceChangelingSpawn, so..
         - id: WizardSpawn
           weight: 4

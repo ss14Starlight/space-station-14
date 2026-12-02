@@ -58,6 +58,8 @@
 - type: !PartialOnly entity
   id: Xenoborgs
   components:
+  - type: LoadMapRule
+    gridPath: /Maps/_Starlight/Shuttles/mothership_big.yml
   - type: DynamicRuleCooldown
     cooldown: 1
     rules:

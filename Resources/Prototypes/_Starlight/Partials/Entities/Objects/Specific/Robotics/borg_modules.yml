@@ -179,7 +179,8 @@
   components:
   - type: ItemBorgModule
     hands:
-    - !CombineIndex:2 hand:
+    - !CombineIndex:2
+      hand:
         emptyRepresentative: FloorTileItemXenoborg
 
 - type: !PartialOnly entity
