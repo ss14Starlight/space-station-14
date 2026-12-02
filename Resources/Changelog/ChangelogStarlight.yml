@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add suffix to 'Engine & Atmos Room' to represent which Department/Shuttle they belong to.
-    type: Add
-  id: 410642
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add airlocks to almost every 'deadspace' to ensure that paramedics have the means to rescue the victims to Bluespace Anomaly.
     type: Add
   id: 410643
@@ -2799,4 +2792,11 @@ Entries:
   id: 411041
   time: '2026-12-02T02:27:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7660
+- author: Talirson
+  changes:
+  - message: The Dominator sidearm now locks and unlocks automatically upon being drawn/stowed.
+    type: Tweak
+  id: 411042
+  time: '2026-12-02T02:46:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7665
 Order: -1
