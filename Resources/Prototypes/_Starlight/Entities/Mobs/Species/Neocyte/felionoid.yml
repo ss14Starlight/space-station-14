@@ -25,7 +25,6 @@
     prototype: NeoFelionoid
     requiredLegs: 2
   - type: OwOAccent
-  - type: FelionoidPounce
   - type: Tiredness
     sleepRecoveryMultiplier: 15
     severeTirednessMovementSpeedModifier: 0.95
