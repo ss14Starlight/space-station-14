@@ -30,7 +30,7 @@ public sealed partial class ArmorSparkEffectComponent : Component
     public float MaxOffset = 0.4f;
 
     /// <summary>
-    /// If true, the entity always produces sparks when hit by SP or HP hitscan bullets.
+    /// If true, the entity produces sparks on any piercing hit, skipping the bullet type and armor checks.
     /// </summary>
     [DataField("alwaysSparks")]
     public bool AlwaysSparks;
