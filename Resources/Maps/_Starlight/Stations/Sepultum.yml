@@ -4,7 +4,7 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/02/2026 15:23:38
+  time: 12/02/2026 17:09:07
   entityCount: 44399
 maps:
 - 1
@@ -101762,8 +101762,8 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: 1.5707963267948966 rad
-      pos: -66.5,43.5
+      rot: -1.5707963267948966 rad
+      pos: -63.5,42.5
     - type: SonarDamageThreshold
   - uid: 14329
     components:
@@ -193388,7 +193388,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -63.5,42.5
+      pos: -66.5,43.5
     - type: TechnologyDatabase
       supportedDisciplines:
       - Industrial
