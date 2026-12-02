@@ -1,33 +1,38 @@
 // ReSharper disable CheckNamespace
-using Content.Server.GameTicking;
 using Content.Server.Spawners.Components;
 using Content.Server.Station.Systems;
-using Content.Shared.Roles;
-using Content.Shared.Preferences;
-using Content.Shared.Spawners.Components;
-using Robust.Server.Containers;
-using Robust.Shared.Containers;
+using Content.Shared._Starlight.Traits;
+using Content.Shared.Bed.Cryostorage;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 
 namespace Content.Server.Spawners.EntitySystems;
 
 public sealed partial class ContainerSpawnPointSystem
 {
-    private bool IsJobAllowed(ContainerSpawnPointComponent spawnPoint, ProtoId<JobPrototype>? job)
+    private static readonly ProtoId<TraitPrototype> WheelchairBoundTrait = "WheelchairBound";
+
+    private bool CanUseSpawnPoint(Entity<ContainerSpawnPointComponent> spawnPoint, PlayerSpawningEvent args)
     {
-        if (job == null)
+        if (args.Job is not { } job)
             return false;
 
-        if (spawnPoint.Job != null)
-            return spawnPoint.Job == job;
+        // can't spawn in a wheelchair in cryopods
+        if (args.HumanoidCharacterProfile?.TraitPreferences.Contains(WheelchairBoundTrait) == true &&
+            HasComp<CryostorageComponent>(spawnPoint) &&
+            _proto.TryIndex(job, out var jobPrototype) &&
+            jobPrototype.ApplyTraits)
+            return false;
 
-        if (spawnPoint.Department != null &&
-            _proto.Resolve(spawnPoint.Department.Value, out var departmentProto))
+        if (spawnPoint.Comp.Job != null)
+            return spawnPoint.Comp.Job == job;
+
+        if (spawnPoint.Comp.Department is { } department &&
+            _proto.Resolve(department, out var departmentProto))
         {
-            return departmentProto.Roles.Contains(job.Value);
+            return departmentProto.Roles.Contains(job);
         }
-            return true;
+
+        return true;
     }
 
     private int GetSpawnPriority(ContainerSpawnPointComponent spawnPoint)
