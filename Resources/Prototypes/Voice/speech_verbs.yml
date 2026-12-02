@@ -38,6 +38,8 @@
   priority: 10
   fontSize: 14 #starlight, yelling
 
+
+# Begin Starlight
 - type: speechVerb
   id: MegaphoneYell
   name: chat-speech-verb-name-exclamation-strong
@@ -45,6 +47,7 @@
   - chat-speech-verb-exclamation-strong
   priority: 10
   fontSize: 20
+# End Starlight
 
 - type: speechVerb
   id: Arachnid
