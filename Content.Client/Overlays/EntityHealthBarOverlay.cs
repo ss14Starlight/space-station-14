@@ -145,7 +145,7 @@ public sealed class EntityHealthBarOverlay : Overlay
 
             if (!_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Critical, out var threshold, thresholds) &&
                 !_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Dead, out threshold, thresholds))
-            {    
+            {
                 return (1, false);
             }
 
