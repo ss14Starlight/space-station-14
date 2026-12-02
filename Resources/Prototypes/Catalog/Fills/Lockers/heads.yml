@@ -99,6 +99,7 @@
     - id: CommandTechFabFlatpack
     - id: BookSecureTerminalManual
     - id: HeadSkeleton # A skull to accompany your skeleton crew # Starlight Edit: OrganSkeletonPersonHead -> HeadSkeleton
+    - id: StationGoalsConsoleFlatpack
       conditions:
       - !type:PlayerCountCondition
         max: 15
