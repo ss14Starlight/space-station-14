@@ -10,7 +10,7 @@ using Content.Shared.Whitelist;
 
 namespace Content.Shared._Starlight.XenoHive;
 
-public sealed class LarvaFeedSystem : EntitySystem
+public sealed partial class LarvaFeedSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
