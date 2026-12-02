@@ -495,3 +495,13 @@
     state: SyndicateScurret
   jobName: job-name-syndicate-scurret
   isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconArtist
+  icon:
+    sprite: *starlight-job-icon-rsi
+    state: Artist
+  jobName: job-name-artist
+  tags:
+  - JobIconCrew

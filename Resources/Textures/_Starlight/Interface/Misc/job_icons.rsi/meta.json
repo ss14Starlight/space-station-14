@@ -357,6 +357,10 @@
         {
             "name": "SyndicateScurret",
             "copyright": "baltdev"
+        },
+        {
+            "name": "Artist",
+            "copyright": "BriocheBear"
         }
     ]
 }

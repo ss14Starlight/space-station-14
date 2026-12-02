@@ -24,6 +24,12 @@ loadout-group-boxer-gloves = Boxer gloves
 
 loadout-group-musician-head = Musician head
 
+loadout-group-artist-head = Artist head
+loadout-group-artist-jumpsuit = Artist jumpsuit
+loadout-group-artist-art-supplies = Artist art supplies
+loadout-group-artist-id = Artist ID
+loadout-group-artist-neck = Artist neck
+
 # Command
 
 loadout-group-nanotrasenrepresentative-head = NanoTrasen representative head
