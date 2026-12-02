@@ -27,10 +27,16 @@ namespace Content.Client.Access.UI
         {
             base.Open();
             // Starlight-edit: Start
-            var requiredTags = EntMan.GetComponent<IdCardConsoleComponent>(Owner).RequiredTags;
+            var console = EntMan.GetComponent<IdCardConsoleComponent>(Owner);
+            var writableTags = new HashSet<ProtoId<AccessLevelPrototype>>();
+            foreach (var group in console.AccessGroups)
+            {
+                if (_prototypeManager.Resolve(group, out var groupProto))
+                    writableTags.UnionWith(groupProto.Tags);
+            }
 
             _window = this.CreateWindow<IdCardConsoleWindow>();
-            _window.Initialize(this, requiredTags);
+            _window.Initialize(this, console.RequiredTags, writableTags);
             _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
             // Starlight-edit: End
             _window.CrewManifestButton.OnPressed += _ => SendMessage(new CrewManifestOpenUiMessage());

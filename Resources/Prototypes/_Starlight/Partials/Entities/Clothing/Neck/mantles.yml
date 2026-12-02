@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMantle
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.025
+    coolingCoefficient: 0.6
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.9
