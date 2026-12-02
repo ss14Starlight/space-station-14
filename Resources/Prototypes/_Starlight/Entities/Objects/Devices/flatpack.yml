@@ -302,7 +302,7 @@
 - type: entity
   parent: BaseFlatpack
   id: StationGoalsConsoleFlatpack
-  name: Station Goals console flatpack
+  name: station goals console flatpack
   description: A flatpack used for constructing a Station Goals console.
   components:
   - type: Flatpack
