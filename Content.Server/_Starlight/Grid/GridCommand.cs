@@ -26,12 +26,14 @@ public sealed partial class GridCommand : ToolshedCommand
             if (session.AttachedEntity is null) continue;
             entities.Add(session.AttachedEntity.Value);
         }
+
         if (excludeGhosts) entities.RemoveAll(HasComp<GhostComponent>);
         return entities;
     }
 
     [CommandImplementation("getplayers")]
-    public IEnumerable<EntityUid> GetPlayersOnGrids([PipedArgument] IEnumerable<EntityUid> grids, bool excludeGhosts = false) =>
+    public IEnumerable<EntityUid> GetPlayersOnGrids([PipedArgument] IEnumerable<EntityUid> grids,
+        bool excludeGhosts = false) =>
         grids.SelectMany(x => GetPlayersOnGrid(x, excludeGhosts));
 
     [CommandImplementation("get")]

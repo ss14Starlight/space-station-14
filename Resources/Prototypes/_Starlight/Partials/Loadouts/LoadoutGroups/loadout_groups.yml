@@ -90,6 +90,7 @@
   - GreyTieGeneric
   - LGBTieLoadout
   - ScientistTie
+  - RetroTie
 
 - type: !PartialOnly loadoutGroup
   id: ScientistNeck
@@ -99,6 +100,7 @@
   - GreenTieGeneric
   - GreyTieGeneric
   - LGBTieLoadout
+  - RetroTie
 
 - type: !PartialOnly loadoutGroup
   id: HeadofSecurityNeck
@@ -131,6 +133,7 @@
   - GreenTieGeneric
   - GreyTieGeneric
   - LGBTieLoadout
+  - RetroTie
 
 - type: !PartialOnly loadoutGroup
   id: NanoTrasenRepresentativeNeck
@@ -193,3 +196,55 @@
   - ScientistTie
   - DetectiveTie
   - SecurityRedNeckTie
+
+- type: !PartialOnly loadoutGroup
+  id: Trinkets
+  loadouts:
+    - RadioHandheldStation
+    - PlushieLizardJobAtmospherictechnician
+    - PlushieLizardJobBartender
+    - PlushieLizardJobBotanist
+    - PlushieLizardJobBoxer
+    - PlushieLizardJobCaptain
+    - PlushieLizardJobCargotechnician
+    - PlushieLizardJobChaplain
+    - PlushieLizardJobChef
+    - PlushieLizardJobChemist
+    - PlushieLizardJobChiefengineer
+    - PlushieLizardJobChiefmedicalofficer
+    - PlushieLizardJobClown
+    - PlushieLizardJobDetective
+    - PlushieLizardJobHeadofpersonnel
+    - PlushieLizardJobHeadofsecurity
+    - PlushieLizardJobJanitor
+    - PlushieLizardJobLawyer
+    - PlushieLizardJobLibrarian
+    - PlushieLizardJobMedicaldoctor
+    - PlushieLizardJobMedicalintern
+    - PlushieLizardJobMime
+    - PlushieLizardJobMusician
+    - PlushieLizardJobParamedic
+    - PlushieLizardJobAssistant
+    - PlushieLizardJobPsychologist
+    - PlushieLizardJobQuartermaster
+    - PlushieLizardJobReporter
+    - PlushieLizardJobResearchassistant
+    - PlushieLizardJobResearchdirector
+    - PlushieLizardJobSalvagespecialist
+    - PlushieLizardJobScientist
+    - PlushieLizardJobSecuritycadet
+    - PlushieLizardJobSecurityofficer
+    - PlushieLizardJobServiceworker
+    - PlushieLizardJobStationengineer
+    - PlushieLizardJobTechnicalassistant
+    - PlushieLizardJobWarden
+    - PlushieLizardJobZookeeper
+    - PlushieLizardJobMultiweh
+
+- type: !PartialOnly loadoutGroup
+  id: Glasses
+  loadouts:
+  - !Index:4 ModularHudGlasses
+  - !Index:4 ModularHudJamjars
+  - !Index:4 ModularHudCheapSunglasses
+  - CheapSunnies

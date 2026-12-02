@@ -26,6 +26,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using Content.Client._Starlight.MHelp;
+using Content.Client._Starlight.Lobby.UI;
 
 namespace Content.Client.UserInterface.Systems.Bwoink;
 
@@ -55,9 +56,6 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeNetworkEvent<BwoinkDiscordRelayUpdated>(DiscordRelayUpdated);
-        SubscribeNetworkEvent<BwoinkPlayerTypingUpdated>(PeopleTypingUpdated);
 
         _adminManager.AdminStatusUpdated += OnAdminStatusUpdated;
         _config.OnValueChanged(CCVars.AHelpSound, v => _aHelpSound = v, true);
@@ -101,6 +99,11 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     {
         _bwoinkSystem = system;
         _bwoinkSystem.OnBwoinkTextMessageRecieved += ReceivedBwoink;
+
+        // Starlight begin
+        SubscribeNetworkEvent<BwoinkDiscordRelayUpdated>(DiscordRelayUpdated);
+        SubscribeNetworkEvent<BwoinkPlayerTypingUpdated>(PeopleTypingUpdated);
+        // Starlight end
 
         _input.SetInputCommand(ContentKeyFunctions.OpenAHelp,
             InputCmdHandler.FromDelegate(_ => _staffHelp.ToggleWindow()));
@@ -477,8 +480,10 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
     private void SelectChannel(NetUserId uid)
     {
         EnsurePanel(uid);
-        Control!.SelectChannel(uid);
-        SelectedPlayer = uid; // Starlight
+        // Starlight begin
+        if (Control!.SelectChannel(uid))
+            SelectedPlayer = uid;
+        // Starlight end
     }
 
     public void Dispose()

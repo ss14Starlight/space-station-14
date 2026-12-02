@@ -1,7 +1,7 @@
 using Content.Shared._Starlight.Weapons.Ranged.Components;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
-using Robust.Shared.Random;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -45,13 +45,14 @@ public sealed partial class GunJamSystem : EntitySystem
         if (ent.Comp.IsJammed)
             return;
 
-        if (!_gun.GetShotRandom(ent, JamSalt).Prob(ent.Comp.JamChance))
+        var random = _gun.GetShotRandom(ent, JamSalt);
+        if (!(random.NextDouble() < ent.Comp.JamChance))
             return;
 
         ent.Comp.IsJammed = true;
         Dirty(ent, ent.Comp);
 
-        _audio.PlayPredicted(ent.Comp.SoundJamRack, ent.Owner, args.User);
+        _audio.PlayPredicted(ent.Comp.SoundJamRack, ent.Owner, EntityManager.GetPredictedAudioUser(args.User));
         _popup.PopupClient(Loc.GetString("gun-jam-jammed"), ent, args.User, PopupType.MediumCaution);
         ent.Comp.NextPopupTime = _timing.CurTime + ent.Comp.PopupCooldown;
     }

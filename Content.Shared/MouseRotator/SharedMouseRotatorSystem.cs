@@ -1,5 +1,5 @@
-﻿using Content.Shared.Interaction;
-using Content.Shared.Mech.Components;
+using Content.Shared.Interaction;
+using Content.Shared.Movement.Components;
 
 namespace Content.Shared.MouseRotator;
 
@@ -33,10 +33,10 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
 
             var target = uid;
 
-            if (TryComp<MechPilotComponent>(uid, out var mechPilot))
+            if (TryGetMech(uid, out var mech))
             {
-                target = mechPilot.Mech;
-                xform = Transform(mechPilot.Mech);
+                target = mech; // Starlight
+                xform = Transform(mech); // Starlight
             }
 
             if (_rotate.TryRotateTo(
@@ -61,9 +61,27 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
         if (args.SenderSession.AttachedEntity != GetEntity(msg.User))
             return;
 
-        if (args.SenderSession.AttachedEntity is not { } ent
-            || !TryComp<MouseRotatorComponent>(ent, out var rotator))
+        if (args.SenderSession.AttachedEntity is not { } ent)
+            return;
+
+        // Starlight-start: mouse rotation is relayed to the remotely controlled entity.
+        if (TryComp<RelayInputMoverComponent>(ent, out var relay)
+            && relay.RelayEntity is { } relayEntity
+            && TryComp<MouseRotatorComponent>(relayEntity, out var relayRotator))
         {
+            relayRotator.GoalRotation = msg.Rotation;
+            Dirty(relayEntity, relayRotator);
+            return;
+        }
+        // Starlight-end
+
+        if (!TryComp<MouseRotatorComponent>(ent, out var rotator))
+        {
+            // Starlight - start
+            if (TryComp<RelayInputMoverComponent>(ent, out _))
+                return;
+            // Starlight - end
+
             Log.Error($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!");
             return;
         }

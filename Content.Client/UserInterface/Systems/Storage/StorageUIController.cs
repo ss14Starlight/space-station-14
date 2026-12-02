@@ -1,6 +1,6 @@
 using System.Linq;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client.Examine;
-using Content.Client.Hands.Systems;
 using Content.Client.Interaction;
 using Content.Client.Storage;
 using Content.Client.Storage.Systems;
@@ -104,7 +104,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
             OnPieceUnpressed(args, window, piece);
         };
 
-        if (UsesDockedWindows()) // Starlight
+        if (UsesDockedWindows() && !EntityManager.System<RemoteControlInterface>().IsRemoteBuiOpen(sBui, window)) // Starlight
         {
             var hotbar = UIManager.GetActiveUIWidgetOrNull<HotbarGui>();
             // this lambda handles the nested storage case
@@ -221,7 +221,8 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
               binding.Mod3 == Keyboard.Key.Control))
             return;
 
-        if (!IsDragging && EntityManager.System<HandsSystem>().GetActiveHandEntity() == null)
+        // Starlight
+        if (!IsDragging && GetActiveStorageHandItem() == null)
             return;
 
         // Do not rotate items unless we are either dragging them or hovering over a storage window.
