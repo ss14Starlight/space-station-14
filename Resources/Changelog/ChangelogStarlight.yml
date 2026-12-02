@@ -1,60 +1,4 @@
 Entries:
-- author: baltdev, Ohelig
-  changes:
-  - message: Removed the "What Does The Thaven Say" thaven mood.
-    type: Remove
-  id: 410633
-  time: '2026-11-19T17:11:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7330
-- author: Johnny, .apogee, Shiptest
-  changes:
-  - message: Added the Derecho Ship.
-    type: Add
-  id: 410634
-  time: '2026-11-19T17:44:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7329
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add directional fans to Cargo's Shuttle Port.
-    type: Add
-  id: 410635
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add Cyborg recharging station to Genpop and Public Hallway of Security Department.
-    type: Add
-  id: 410636
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add a direct CO2 line to the Nuclear Reactor line.
-    type: Add
-  id: 410637
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add protection anchors to armory.
-    type: Add
-  id: 410638
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add directional fans to the Vox Box (Temp Fix).
-    type: Add
-  id: 410639
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add new curtains to Genpop.
-    type: Add
-  id: 410640
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
 - author: Hot Mic
   changes:
   - message: (Flotilla) Add the name of the station to the grid (That's for admins).
@@ -2799,4 +2743,60 @@ Entries:
   id: 411032
   time: '2026-12-01T23:21:55.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7651
+- author: Floximo & Enzymes
+  changes:
+  - message: Felinoids get a message on being fully rested (once until wakeup).
+    type: Add
+  id: 411033
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Felinoids get a message on not having 2 free hands and 2 feet for pounce.
+    type: Add
+  id: 411034
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Cuffing now requires 2 free hands on the entity being cuffed.
+    type: Fix
+  id: 411035
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Scram now untangles from other entity before executing, stopping graphic and mechanical issues.
+    type: Fix
+  id: 411036
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Gluing yourself to someone else will make you also unable to act, until the glue is removed.
+    type: Fix
+  id: 411037
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: A mapping issue involving SonarDamageThresholdComponent was solved.
+    type: Fix
+  id: 411038
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Magboots now prevent the possible knockdown from pounce.
+    type: Tweak
+  id: 411039
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Floximo & Enzymes
+  changes:
+  - message: Reagents work 3 times as potent (at 1/3 of gasses metabolized) while asleep, fixing issues with the reagent multipliers by sleepiness.
+    type: Tweak
+  id: 411040
+  time: '2026-12-02T00:40:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7606
 Order: -1
