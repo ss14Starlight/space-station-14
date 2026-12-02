@@ -81,7 +81,7 @@
   name: heavy xenoborg
   suffix: with brain
   description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg
-    chassis to grow their army. This type is has heavy lasers and is covered in thick armor plates. It may be tougher, but
+    chassis to grow their army. This type has heavy lasers and is covered in thick armor plates. It may be tougher, but
     its speed matches its brawn.
   components:
   - type: BorgTransponder
