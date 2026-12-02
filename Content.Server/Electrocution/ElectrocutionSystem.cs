@@ -248,7 +248,9 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                 );
             }
             if (lastRet)
-                RaiseShockDealt(uid, targetUid, lastRet); // Starlight
+                electrified.NextShock = _timing.CurTime + electrified.ShockDelay;
+
+            RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }
 

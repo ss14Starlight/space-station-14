@@ -3,7 +3,7 @@
   components:
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 400
   - type: RoboticsConsole
     allowBorgControl: true

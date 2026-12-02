@@ -33,9 +33,9 @@
     damageModifierSet: CivilianSilicon
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 50
-    - !CombineIndex:1 trigger:
+    - !CombineIndex:1 trigger: !type:DamageTrigger
         damage: 225
   - type: PointLight
     mask: !Remove ''
@@ -85,7 +85,7 @@
     jobTitleOverride: chat-radio-xenoborg
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 65
-    - !CombineIndex:1 trigger:
+    - !CombineIndex:1 trigger: !type:DamageTrigger
         damage: 300
