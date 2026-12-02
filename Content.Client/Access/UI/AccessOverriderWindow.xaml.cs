@@ -223,7 +223,7 @@ namespace Content.Client.Access.UI
             }
 
             ProtoId<AccessGroupPrototype>? effectiveGroup =
-                showGroups ? _selection.PendingSelected ?? state.CurrentAccessGroup : null;
+                showGroups ? _selection.PendingSelected ?? _selection.ShownSelected : null;
 
             _accessButtons.UpdateState(
                 _selection.Pending.ToList(),

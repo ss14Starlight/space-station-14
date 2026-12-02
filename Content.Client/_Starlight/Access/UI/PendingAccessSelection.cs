@@ -47,12 +47,24 @@ public sealed class PendingAccessSelection
             }
             return false;
         }
+        var replay = !_seeded;
         _seeded = true;
         PendingSelected = null;
         Pending.Clear();
         if (serverPressed != null)
             Pending.UnionWith(serverPressed);
-        _unconfirmed.Clear();
+        if (replay)
+        {
+            foreach (var (id, pressed) in _unconfirmed)
+            {
+                if (pressed)
+                    Pending.Add(id);
+                else
+                    Pending.Remove(id);
+            }
+        }
+        else
+            _unconfirmed.Clear();
         return true;
     }
 
