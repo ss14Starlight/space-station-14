@@ -23,13 +23,11 @@
               sprite: _Starlight/Structures/Furniture/easel.rsi
               state: canvas_base
             name: crafting-menu-name-CANVAS
-            amount: 1
           - tag: CrayonCanvas
             icon:
               sprite: Objects/Fun/crayons.rsi
               state: rainbow
             name: crafting-menu-name-crayon
-            amount: 1
             doAfter: 5
         - to: canvasPaintedSpooky
           steps:
