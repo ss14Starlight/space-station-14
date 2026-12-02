@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add the name of the station to the grid (That's for admins).
-    type: Add
-  id: 410641
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add suffix to 'Engine & Atmos Room' to represent which Department/Shuttle they belong to.
     type: Add
   id: 410642
@@ -2799,4 +2792,11 @@ Entries:
   id: 411040
   time: '2026-12-02T00:40:19.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7606
+- author: Hot Mic
+  changes:
+  - message: "Add a new flatpack-in-locker for Captain: Station Goals console flatpack. It's an Interim measure until the 'Station Goals' mapping chore is completed. NOTE: They don't spawn at round start if the player count is less than 15."
+    type: Add
+  id: 411041
+  time: '2026-12-02T02:27:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7660
 Order: -1
