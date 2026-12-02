@@ -1,7 +1,6 @@
 - type: salvageWeatherMod
   id: SnowStorm
-  desc: Snowblind
-  biome: Snow
+  desc: salvage-mod-weather-snowblind
   difficulties:
     - Xeno-Hard
     - Carp-Hard

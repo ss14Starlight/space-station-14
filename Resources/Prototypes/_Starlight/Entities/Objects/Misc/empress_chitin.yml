@@ -8,7 +8,7 @@
     sprite: _Starlight/Objects/Misc/empress.rsi
     state: base
   - type: Item
-    size: large
+    size: Large
   - type: StaticPrice
     price: 18000
   - type: Tag

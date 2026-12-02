@@ -31,7 +31,7 @@
         - !type:KeyExistsPrecondition
           key: Target
         - !type:SteeringStuckPrecondition
-          MaxSpeed: 1
+          maxSpeed: 1
         - !type:BuckledPrecondition
           isBuckled: false
         - !type:PulledPrecondition

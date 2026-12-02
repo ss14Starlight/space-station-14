@@ -180,7 +180,7 @@
 
 - type: salvageFaction
   id: Hive
-  desc: Hive
+  desc: salvage-faction-hive
   entries:
     - proto: MobXenoHunter
       cost: 1

@@ -270,8 +270,8 @@
   description: bounty-description-salvage-xeno-omelette
   group: SalvageJobTier3
   sprite:
-    sprite: _Starlight/Objects/Consumable/Food/crab_rangoons.rsi
-    state: alive
+    sprite: _Starlight/Objects/Consumable/Food/xeno_omelette.rsi
+    state: Xeno_Omelette
   entries:
     - name: bounty-item-xeno-omelette
       amount: 10

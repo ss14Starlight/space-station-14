@@ -444,6 +444,12 @@
   id: HuntedTraitBackground
 
 - type: Tag
+  id: Hive
+
+- type: Tag
+  id: HiveMember
+
+- type: Tag
   id: IceCream
 
 - type: Tag

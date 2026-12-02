@@ -14,10 +14,9 @@
         doAfter: 10
       - tag: EmpressChitin
         icon:
-          sprite: _starlight/Objects/Misc/empress.rsi
+          sprite: _Starlight/Objects/Misc/empress.rsi
           state: base
         name: construction-graph-tag-empress-chitin
-        amount: 1
         doAfter: 10
   - node: hardsuitXeno
     entity: ClothingOuterHardsuitXenoMerc
