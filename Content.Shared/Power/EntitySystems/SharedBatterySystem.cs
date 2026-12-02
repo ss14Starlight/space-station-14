@@ -58,7 +58,15 @@ public abstract partial class SharedBatterySystem : EntitySystem
     private void OnEmpPulse(Entity<BatteryComponent> ent, ref EmpPulseEvent args)
     {
         args.Affected = true;
-        UseCharge(ent.AsNullable(), args.EnergyConsumption);
+        #region Starlight
+        // versatile emp drain
+        var battery = ent.AsNullable();
+        var drain = args.EnergyConsumption;
+        if (args.MaxBatteryDrainFraction is { } fraction)
+            drain = MathF.Min(drain, GetCharge(battery) * fraction);
+
+        UseCharge(battery, drain);
+        #endregion
     }
 
     private void OnExamine(Entity<BatteryComponent> ent, ref ExaminedEvent args)

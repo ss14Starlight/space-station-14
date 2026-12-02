@@ -33,7 +33,7 @@ public sealed partial class HumanoidEMPSystem : EntitySystem
 
     private void OnHumanoidEMP(Entity<HumanoidEMPComponent> ent, ref EmpPulseEvent args)
     {
-        if (args.Disabled || args.Strength <= 0 || _timing.CurTime < ent.Comp.NextEffect) // Starlight
+        if (args.Strength <= 0 || (args.Disabled && !ent.Comp.ApplyWhenDisabled) || _timing.CurTime < ent.Comp.NextEffect) // Starlight
             return;
 
         ent.Comp.NextEffect = _timing.CurTime + ent.Comp.EffectCooldown;
