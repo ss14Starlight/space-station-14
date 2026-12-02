@@ -202,7 +202,8 @@
   components:
   - type: ComponentBorgModule
     components:
-    - !CombineIndex:0 overlaySprite:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
         sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
 
 - type: !PartialOnly entity
