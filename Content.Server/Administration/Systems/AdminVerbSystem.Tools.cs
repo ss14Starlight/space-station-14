@@ -362,8 +362,10 @@ public sealed partial class AdminVerbSystem
 
             Act = () =>
             {
-                var (mapUid, gridUid) = _adminTestArenaSystem.AssertArenaLoaded(player);
-                _transformSystem.SetCoordinates(args.Target, new EntityCoordinates(gridUid ?? mapUid, Vector2.One));
+                // Starlight begin
+                var mapUid = _adminTestArenaSystem.AssertArenaLoaded(player);
+                _transformSystem.SetCoordinates(args.Target, new EntityCoordinates(mapUid, Vector2.One));
+                // Starlight end
             },
             Impact = LogImpact.Medium,
             Message = Loc.GetString("admin-trick-send-to-test-arena-description"),
@@ -1121,12 +1123,12 @@ public sealed partial class AdminVerbSystem
         MakeMinigun = -30,
         SetBulletAmount = -31,
         #region Starlight admin tricks
-        ToggleOverlays = -32,
-        AddRandomMood = -32,
-        AddCustomMood = -33,
-        BlockObjectiveTargeting = -44,
-        AtmosColorFloodfill = -45,
-        RejoinAtmosDevice = -46
+        ToggleOverlays = -100,
+        AddRandomMood = -101,
+        AddCustomMood = -102,
+        BlockObjectiveTargeting = -103,
+        AtmosColorFloodfill = -104,
+        RejoinAtmosDevice = -105,
         #endregion
     }
 }

@@ -13,13 +13,13 @@ using Content.Shared.Random.Helpers;
 using Content.Shared.Storage;
 using Content.Shared.Tools.Components;
 using Content.Shared.Verbs;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
-using Robust.Shared.Timing;
 
 namespace Content.Shared.Tools.Systems;
 
@@ -33,7 +33,6 @@ public sealed partial class ToolRefinableSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private SharedDestructibleSystem _destructible = default!;
-    [Dependency] private IGameTiming _gameTiming = default!;
 
     public override void Initialize()
     {
@@ -150,14 +149,14 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         else
         {
             // TODO: Use RandomPredicted https://github.com/space-wizards/RobustToolbox/pull/5849
-            var rndSeed = SharedRandomExtensions.HashCodeCombine((int)_gameTiming.CurTick.Value, args.User.Id, uid.Id);
+            var rndSeed = SharedRandomExtensions.HashCodeCombine(GetNetEntity(args.User).Id, GetNetEntity(uid).Id); // Starlight: Desync fix
             var rng = new RobustRandom();
             rng.SetSeed(rndSeed);
             SpawnRefinement(component.RefineResult, uid, rng);
         }
 
         if (component.Sound != null)
-            _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, args.User, AudioParams.Default.WithVolume(-2));
+            _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, EntityManager.GetPredictedAudioUser(args.User), AudioParams.Default.WithVolume(-2)); // Starlight
 
         _gib.Gib(uid);
         _destructible.DestroyEntity(uid);

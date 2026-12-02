@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client._Starlight.Access.UI; // Starlight-edit
+using Content.Client._Starlight.Access.UI;
 using Content.Client.Stylesheets;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
@@ -53,6 +53,8 @@ namespace Content.Client.Access.UI
         private HashSet<ProtoId<AccessLevelPrototype>> _pendingPressedAccessLevels = new();
         private string? _lastTargetIdName = null;
         private HashSet<ProtoId<AccessLevelPrototype>> _allowedAccessLevels = new();
+
+        private HashSet<ProtoId<AccessLevelPrototype>> _writableAccessLevels = new();
 
         private bool _pendingAccessOverride = false;
 
@@ -127,10 +129,11 @@ namespace Content.Client.Access.UI
             }
         }
 
-        public void Initialize(IdCardConsoleBoundUserInterface owner, HashSet<ProtoId<TagPrototype>> requiredTags)
+        public void Initialize(IdCardConsoleBoundUserInterface owner, HashSet<ProtoId<TagPrototype>> requiredTags, HashSet<ProtoId<AccessLevelPrototype>> writableAccessLevels)
         {
             _owner = owner;
             _requiredTags = requiredTags;
+            _writableAccessLevels = writableAccessLevels;
 
             OnGroupSelected += group => _owner.OnGroupSelected(group);
             // Starlight-edit: End
@@ -138,10 +141,19 @@ namespace Content.Client.Access.UI
 
         private void SetAllAccess(bool enabled)
         {
-            _pendingPressedAccessLevels.Clear(); // Starlight-edit
-            foreach (var button in _accessButtons.ButtonsList.Values)
-                if (!button.Disabled && button.Pressed != enabled)
-                    button.Pressed = enabled;
+            // Starlight-start
+            foreach (var (id, button) in _accessButtons.ButtonsList)
+            {
+                if (button.Disabled)
+                    continue;
+
+                button.Pressed = enabled;
+                if (enabled)
+                    _pendingPressedAccessLevels.Add(id);
+                else
+                    _pendingPressedAccessLevels.Remove(id);
+            }
+            // Starlight-end
         }
 
         private void SelectJobPreset(OptionButton.ItemSelectedEventArgs args)
@@ -171,18 +183,11 @@ namespace Content.Client.Access.UI
                     allJobAccess.UnionWith(groupPrototype.Tags);
             }
 
-            // Get all tags from all groups in AccessGroups
-            var allConsoleGroupTags = new HashSet<ProtoId<AccessLevelPrototype>>();
-            foreach (var group in _accessGroups.ButtonsList.Keys)
-            {
-                if (_prototypeManager.TryIndex(group, out AccessGroupPrototype? groupProto))
-                    allConsoleGroupTags.UnionWith(groupProto.Tags);
-            }
-            // Only allow access levels that are both allowed and present in the console's groups
             var allowedJobAccess = allJobAccess
-                .Where(x => _allowedAccessLevels.Contains(x) && allConsoleGroupTags.Contains(x))
+                .Where(_allowedAccessLevels.Contains)
                 .ToHashSet();
-            _pendingPressedAccessLevels = allowedJobAccess;
+            _pendingPressedAccessLevels.ExceptWith(_allowedAccessLevels);
+            _pendingPressedAccessLevels.UnionWith(allowedJobAccess);
 
             _pendingAccessOverride = true;
 
@@ -245,7 +250,7 @@ namespace Content.Client.Access.UI
             AccessLevelControlContainer.RemoveAllChildren();
 
             var allowedAccess = state.AllowedModifyAccessList != null
-                ? state.AllowedModifyAccessList.ToList()
+                ? state.AllowedModifyAccessList.Where(_writableAccessLevels.Contains).ToList()
                 : new List<ProtoId<AccessLevelPrototype>>();
 
             // Track allowed access for filtering on submit

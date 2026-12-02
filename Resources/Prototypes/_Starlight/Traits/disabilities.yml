@@ -21,13 +21,13 @@
   category: Disabilities
   cost: 0
   effects:
-    - !type:AddCompsEffect
-      components:
-        - type: PermanentBlindness
-          blindness: 4
-          glassesFixable: true
-    - !type:SpawnItemInHandEffect
-      item: ClothingEyesGlasses
+  - !type:AddCompsEffect
+    components:
+    - type: PermanentBlindness
+      blindness: 4
+      glassesFixable: true
+  - !type:SpawnItemInHandEffect
+    item: HudModuleVisionCorrection
   whitelist:
     components:
       - Blindable
@@ -109,7 +109,7 @@
   effects:
     - !type:AddStatusEffect
       statusEffects:
-        - PainNumbnessTraitStatusEffect
+        - TraitStatusEffectPainNumbness
 
 - type: trait
   id: Hemophilia
@@ -120,7 +120,7 @@
   effects:
     - !type:AddStatusEffect
       statusEffects:
-        - StatusEffectHemophiliaTrait
+        - TraitStatusEffectHemophilia
   requirements:
     - !type:SpeciesRequirement
       species:
@@ -207,3 +207,76 @@
         - NeoResomi
         - Shadekin
         - NeoKin
+
+- type: trait
+  id: PollenAllergy
+  name: trait-pollen-allergic-name
+  description: trait-pollen-allergic-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: PollenSensitive
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Diona
+      inverted: true
+
+- type: trait
+  id: XenoVision
+  name: trait-xeno-vision-name
+  description: trait-xeno-vision-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: XenoVision
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Xeno
+
+- type: trait
+  id: HeatSensitive
+  name: trait-heat-sensitive-name
+  description: trait-heat-sensitive-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: TemperatureSensitive
+          modifiers:
+            coefficients:
+              Heat: 1.15
+          heatTemperatureMultiplier: 1.15
+          heatThresholdShift: 10
+  whitelist:
+    components:
+      - Damageable
+  conflicts:
+    - ColdSensitive
+
+- type: trait
+  id: ColdSensitive
+  name: trait-cold-sensitive-name
+  description: trait-cold-sensitive-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: TemperatureSensitive
+          modifiers:
+            coefficients:
+              Cold: 1.15
+          coldTemperatureMultiplier: 1.15
+          coldThresholdShift: 20
+  whitelist:
+    components:
+      - Damageable
+  conflicts:
+    - HeatSensitive

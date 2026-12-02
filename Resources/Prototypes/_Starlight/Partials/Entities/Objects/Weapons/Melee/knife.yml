@@ -27,3 +27,17 @@
   components:
   - type: Scalpel
     successRate: 0.7
+
+- type: !PartialOnly entity
+  id: Finka
+  components:
+  - type: Tag
+    tags:
+      - CommieBasicWeapon
+
+- type: !PartialOnly entity
+  id: XenoborgBioKnife
+  components:
+  - type: BonusDamageOnMetabolism
+    excludedMetabolizers:
+    - !Remove Changeling

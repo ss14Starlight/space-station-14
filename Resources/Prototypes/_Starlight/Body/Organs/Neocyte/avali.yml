@@ -24,6 +24,18 @@
     maxReagents: 2
     metabolizerTypes: [Avali, Neocyte]
     stages: [ Bloodstream ]
+
+- type: entity
+  id: OrganNeoAvaliLungs
+  parent: OrganNeocyteLungs
+  name: avali cybernetic lungs
+  suffix: Neo-Avali
+  description: Filters oxygen from an atmosphere, which is then sent into the bloodstream to be used as an electron carrier. Entirely cybernetic in nature, working in tandem with the visor's filtration system.
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Resomi, Neocyte ]
+    stages: [ Respiration ]
+
 - type: entity
   id: OrganNeoAvaliLiver
   parent: OrganNeocyteLiver

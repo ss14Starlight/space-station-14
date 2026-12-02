@@ -2,10 +2,11 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Atmos.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true, fieldDeltas: true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true, fieldDeltas: true), AutoGenerateComponentPause]
 public sealed partial class GasTankComponent : Component, IGasMixtureHolder
 {
     public const float MaxExplosionRange = 26f;
@@ -39,7 +40,7 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
     // 🌟Starlight🌟
     // It’s minimal mol count synchronization
     // just enough so the client can predict a jetpack jump
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public float TotalMoles;
 
     /// <summary>
@@ -105,6 +106,16 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
 
     [DataField, AutoNetworkedField]
     public EntityUid? ToggleActionEntity;
+
+    // Starlight, expose pressure without networking the entire gas mixture.
+    [DataField, AutoNetworkedField]
+    public float TankPressure;
+
+    /// <summary>
+    ///     Tracks elapsed time between client pressure updates for this tank.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField] // Starlight, server-only update timer.
+    public TimeSpan NextDirtyTime;
 
     /// <summary>
     ///     Valve to release gas from tank

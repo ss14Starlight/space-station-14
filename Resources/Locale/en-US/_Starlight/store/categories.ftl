@@ -20,6 +20,7 @@ store-ling-category-sting = Stings
 store-ling-category-utility = Utility
 
 store-category-cantrips-standard = Standard Cantrips
+store-category-evolutions-standard = Standard Evolutions
 
 # Uplinks
 store-category-cybernetics = Cybernetics
@@ -56,3 +57,4 @@ store-category-salvage-mercenary-equipment = Scrapper
 store-category-salvage-cybernetics = Cybernetics
 store-category-mining-equipment = Equipment
 store-category-mining-consumeables = Consumeables
+store-category-vehicles = Vehicles

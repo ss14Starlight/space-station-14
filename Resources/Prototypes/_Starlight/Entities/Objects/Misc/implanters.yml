@@ -47,6 +47,9 @@
     implantOnly: false
     deimplantWhitelist:
     - MindShieldImplant
+    - MedTakMindShieldImplant
+    - TSFMindShieldImplant
+    - ITGMindShieldImplant
     deimplantFailureDamage:
         types:
           Heat: 30
@@ -232,3 +235,11 @@
   components:
   - type: Implanter
     implant: ITGTrackingImplant
+
+- type: entity
+  id: ITGMindShieldImplanter
+  name: ITG mindshield implanter
+  parent: MindShieldImplanter
+  components:
+  - type: Implanter
+    implant: ITGMindShieldImplant

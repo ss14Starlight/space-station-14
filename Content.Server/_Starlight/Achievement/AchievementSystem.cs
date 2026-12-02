@@ -41,6 +41,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NukeOps;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Objectives.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Power.Components;
 using Content.Shared.PowerCell;
@@ -69,6 +70,18 @@ using Content.Shared._Starlight.Revolutionary.Components;
 using Content.Shared._Starlight.Store.Events;
 using Content.Server._Starlight.Roles;
 using Content.Shared._Starlight.Medical.HealthAnalyzer;
+using Content.Shared._Starlight.Objectives.ObjectivePicker;
+using Content.Shared._Starlight.Changeling;
+using Content.Shared._Starlight.Medical;
+using Content.Shared._Starlight.Medical.Surgery.Components;
+using Content.Shared._Starlight.Medical.Surgery.Events;
+using Content.Shared.Atmos.Components;
+using Content.Shared.Body.Organ;
+using Content.Shared.Cuffs;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Medical;
+using Content.Shared.Nutrition;
+using Content.Shared.Strip.Components;
 
 namespace Content.Server._Starlight.Achievement;
 
@@ -89,6 +102,7 @@ public sealed partial class AchievementSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedCuffableSystem _cuffableSystem = default!;
 
     private static readonly TimeSpan _achievementHydrationRetryDelay = TimeSpan.FromSeconds(3);
     private static readonly ProtoId<TagPrototype> _arrowTag = "Arrow";
@@ -96,10 +110,16 @@ public sealed partial class AchievementSystem : EntitySystem
     private static readonly TimeSpan VentKillWindow = TimeSpan.FromSeconds(30);
     private const float HesDeadJimDamageThreshold = 2000f;
     private const string EthanolReagentId = "Ethanol";
+    private const string TheLastCallReagentId = "TheLastCall";
+    private const string DesoxyephedrineReagentId = "Desoxyephedrine";
     private const string SalineReagentId = "Saline";
+    private const string AmoxlaReagentId = "Amoxla";
     private const string AvaliSpeciesId = "Avali";
     private const string ResomiSpeciesId = "Resomi";
+    private const string VoxSpeciesId = "Vox";
     private const string UplinkCatEarsListingId = "UplinkCatEars";
+    private const string UplinkBalloon = "UplinkBalloon";
+    private const string NexusImplant = "BrainImplantNexus";
     private readonly Dictionary<Guid, Dictionary<string, double>> _roundProgress = [];
     private readonly HashSet<Guid> _achievementFetchInFlight = [];
     private readonly HashSet<EntityUid> _commandStaffMindsThatDied = [];
@@ -133,6 +153,10 @@ public sealed partial class AchievementSystem : EntitySystem
         SubscribeLocalEvent<FollowedComponent, EntityStartedFollowingEvent>(OnEntityStartedFollowing);
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+        SubscribeLocalEvent<MobStateComponent, TargetDefibrillatedEvent>(OnDefib);
+        SubscribeLocalEvent<MobStateComponent, ConsumedFoodEvent>(OnConsume);
+        SubscribeLocalEvent<StripAttemptEvent>(OnStrip);
+        SubscribeLocalEvent<OrganComponent, SurgeryOrganExtracted>(OnOrganExtracted);
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
         foreach (var session in _playerManager.Sessions)
@@ -168,15 +192,45 @@ public sealed partial class AchievementSystem : EntitySystem
         if (await HasAchievementUnlockedAsync(session, achievementId))
             return false;
 
+        if (_prototypeManager.TryIndex<AchievementPrototype>(achievementId, out var achievement))
+        {
+            foreach (var required in achievement.RequiredAchievements)
+            {
+                if (!await HasAchievementUnlockedAsync(session, required.Id))
+                    return false;
+            }
+        }
+
         var result = await UnlockAchievement(session, achievementId, characterName);
         if (result)
         {
             _achievementRewards.GrantRewards(session, achievementId);
             _nullLinkPlayers.SendAchievementNotification(session.UserId, achievementId);
             _nullLinkPlayers.SendAchievementList(session.UserId);
+            await CheckPrerequisiteAchievementsAsync(session, characterName);
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Awards achievements whose prerequisites and any ordinary progress requirements are met.
+    /// </summary>
+    public async ValueTask CheckPrerequisiteAchievementsAsync(ICommonSession session, string? characterName = null)
+    {
+        foreach (var achievement in _prototypeManager.EnumeratePrototypes<AchievementPrototype>())
+        {
+            if (achievement.RequiredAchievements.Count == 0 || achievement.DifficultyAntag != null)
+                continue;
+
+            if (achievement.Requirements.Count > 0
+                && !achievement.AreRequirementsMet((type, perRound) => perRound
+                    ? GetRoundProgress(session.UserId, type)
+                    : GetProgress(session, type)))
+                continue;
+
+            await TryUnlockAchievementAsync(session, achievement.ID, characterName);
+        }
     }
 
     public async ValueTask<bool> TryLockAchievementAsync(ICommonSession session, string achievementId)
@@ -302,23 +356,32 @@ public sealed partial class AchievementSystem : EntitySystem
     #endregion
 
     #region Event Handlers
+
+    private void OnOrganExtracted(Entity<OrganComponent> ent, ref SurgeryOrganExtracted args)
+    {
+        if (MetaData(args.Organ).EntityPrototype?.ID == NexusImplant) QueueUnlockAchievement(args.User, "broken_media");
+    }
+
+    private void OnStrip(ref StripAttemptEvent ev)
+    {
+        if (ev.Item.Valid && TryComp<BreathToolComponent>(ev.Item, out _) &&
+            TryComp<HumanoidAppearanceComponent>(ev.Target, out var appearance) &&
+            appearance.Species.Equals(VoxSpeciesId) && TryComp<CuffableComponent>(ev.Target, out var cuff) && _cuffableSystem.IsCuffed((ev.Target, cuff)))
+            QueueUnlockAchievement(ev.User.Owner, "vox_moment");
+    }
+
+    private void OnConsume(Entity<MobStateComponent> ent, ref ConsumedFoodEvent args)
+    {
+        if (ProtoMan.TryIndex(args.Food, out var food) && food.Parents.Contains("BaseReactorFuelRod")) QueueUnlockAchievement(ent.Owner, "spicy_rock");
+    }
+
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs e)
     {
         switch (e.NewStatus)
         {
             case SessionStatus.Connected:
-                QueueAchievementHydration(e.Session);
-                break;
             case SessionStatus.InGame:
-                if (_nullLinkPlayers.TryGetPlayerData(e.Session.UserId, out var playerData)
-                    && playerData.AchievementCacheHydrated)
-                {
-                    _nullLinkPlayers.SendAchievementList(e.Session.UserId);
-                }
-                else
-                {
-                    QueueAchievementHydration(e.Session);
-                }
+                QueueAchievementHydration(e.Session);
                 break;
             case SessionStatus.Disconnected:
                 _achievementFetchInFlight.Remove(e.Session.UserId);
@@ -369,6 +432,15 @@ public sealed partial class AchievementSystem : EntitySystem
 
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
+        if (args.NewMobState == MobState.Critical && _inventory.TryGetSlotEntity(args.Target, "outerClothing", out var suit) && MetaData(suit.Value).EntityPrototype?.ID == "ClothingOuterSuitRad")
+        {
+            var damage = _damageableSystem.GetAllDamage(args.Target!);
+            var rads = damage.DamageDict.GetValueOrDefault("Radiation").Float();
+            var highest = damage.DamageDict.All(kvp => kvp.Value.Float() <= rads);
+
+            if (rads >0 && highest) QueueUnlockAchievement(args.Target, "imperfect_protection");
+        }
+
         if (args.NewMobState != MobState.Dead || args.OldMobState >= args.NewMobState)
             return;
 
@@ -488,6 +560,16 @@ public sealed partial class AchievementSystem : EntitySystem
             AddProgressAndCheck(uid, AchievementProgressKeys.AlcoholDrank, args.Reagent.Quantity.Float());
         }
 
+        if (args.Reagent.Reagent.Prototype == TheLastCallReagentId)
+        {
+            QueueUnlockAchievement(uid, "master_bartender");
+        }
+
+        if (args.Reagent.Reagent.Prototype == DesoxyephedrineReagentId)
+        {
+            QueueUnlockAchievement(uid, "breaking_good");
+        }
+
         if (args.Reagent.Reagent.Prototype != "Frezon")
             return;
 
@@ -509,6 +591,10 @@ public sealed partial class AchievementSystem : EntitySystem
 
     private void OnStorePurchaseCompleted(ref StorePurchaseCompletedEvent args)
     {
+        if (args.ListingId == UplinkBalloon)
+        {
+            QueueUnlockAchievement(args.Buyer, "uplink_balloon");
+        }
         if (args.ListingId != UplinkCatEarsListingId
             || !_playerManager.TryGetSessionByEntity(args.Buyer, out var session))
         {
@@ -522,12 +608,16 @@ public sealed partial class AchievementSystem : EntitySystem
     {
         if (!TryComp<HumanoidAppearanceComponent>(args.TargetGettingInjected, out var humanoid)
             || (humanoid.Species != AvaliSpeciesId && humanoid.Species != ResomiSpeciesId))
-            return;
+        {
+            if (args.TransferredSolution.Contents.Any(quantity => quantity.Reagent.Prototype == AmoxlaReagentId))
+            {
+                QueueUnlockAchievement(args.EntityUsingInjector, "bird_medic");
+            }
+        }
 
-        if (!args.TransferredSolution.Contents.Any(reagentQuantity => reagentQuantity.Reagent.Prototype == SalineReagentId))
+        if (args.TransferredSolution.Contents.All(reagentQuantity => reagentQuantity.Reagent.Prototype != SalineReagentId))
             return;
-
-        QueueUnlockAchievement(args.EntityUsingInjector, "you_monster");
+        if (humanoid != null && (humanoid.Species == ResomiSpeciesId || humanoid.Species == AvaliSpeciesId)) QueueUnlockAchievement(args.EntityUsingInjector, "you_monster");
     }
 
     private void OnProjectileHit(EntityUid uid, ProjectileComponent _, ref ProjectileHitEvent args)
@@ -566,6 +656,14 @@ public sealed partial class AchievementSystem : EntitySystem
             QueueUnlockAchievement(killerSession, "first_blood");
         }
 
+        var entityPrototype = MetaData(ev.Entity).EntityPrototype;
+        if (entityPrototype is { ID: "MobElder" }) QueueUnlockAchievement(killerSession, "puny_god");
+
+        if (entityPrototype is { ID: "MobAdminMouse"})
+        {
+            QueueUnlockAchievement(killerSession, "da_roolz");
+        }
+
         if (!_mind.TryGetMind(ev.Entity, out var victimMindId, out _))
             return;
 
@@ -577,7 +675,13 @@ public sealed partial class AchievementSystem : EntitySystem
         }
 
         if (_roles.MindHasRole<TerminatorRoleComponent>(victimMindId))
+        {
+            if (!TerminatorKilledTarget(ev.Entity))
+            {
+                QueueUnlockAchievement(killerSession, "future_refused");
+            }
             QueueUnlockAchievement(killerSession, "john_connor");
+        }
 
         if (!_roles.MindHasRole<ParadoxCloneRoleComponent>(victimMindId)
             || !_mind.TryGetMind(killerSession.UserId, out var killerMindId, out _)
@@ -590,11 +694,11 @@ public sealed partial class AchievementSystem : EntitySystem
         QueueUnlockAchievement(killerSession, "paradox_undone");
     }
 
-    private void OnDamageableChanged(EntityUid uid, DamageableComponent damageable, ref DamageChangedEvent args)
+    private void OnDamageableChanged(EntityUid uid, DamageableComponent _, ref DamageChangedEvent args)
     {
         if (!_playerManager.TryGetSessionByEntity(uid, out var session)
             || _damageableSystem.GetTotalDamage(uid).Float() < HesDeadJimDamageThreshold
-            || !HasRequiredDamageGroups(damageable))
+            || !HasRequiredDamageGroups(uid))
         {
             return;
         }
@@ -628,6 +732,17 @@ public sealed partial class AchievementSystem : EntitySystem
 
     private void OnRoundEndText(RoundEndTextAppendEvent ev)
     {
+        var query = EntityQueryEnumerator<MindComponent>();
+        while (query.MoveNext(out var mindId, out var antagMind))
+        {
+            if ((antagMind.OriginalOwnerUserId ?? antagMind.UserId) is not { } player ||
+                !_playerManager.TryGetSessionById(player, out var ownerSession))
+                continue;
+
+            foreach (var achievement in GetEligibleDifficultyAntagAchievements((mindId, antagMind)))
+                QueueUnlockAchievement(ownerSession, achievement.ID, antagMind.CharacterName);
+        }
+
         foreach (var session in _playerManager.Sessions)
         {
             if (!_mind.TryGetMind(session.UserId, out Entity<MindComponent>? mindEnt)
@@ -678,6 +793,13 @@ public sealed partial class AchievementSystem : EntitySystem
         _recentVentCrawlExits.Clear();
         _firstCrewKillOccurred = false;
     }
+
+    private void OnDefib(Entity<MobStateComponent> ent, ref TargetDefibrillatedEvent args)
+    {
+        if (TryComp<TagComponent>(ent.Owner, out var tag) && tag.Tags.AsReadOnly().Contains("Mouse")) QueueUnlockAchievement(args.User, "defib_mouse");
+        if (TryComp<ChangelingComponent>(ent.Owner, out _)) QueueUnlockAchievement(ent.Owner, "changeling_defib");
+    }
+
     #endregion
 
     #region Round Progress
@@ -702,7 +824,29 @@ public sealed partial class AchievementSystem : EntitySystem
 
     #region Helpers
 
-    private void QueueUnlockAchievement(ICommonSession session, string achievementId, string? characterName = null)
+    /// <summary>
+    /// Returns the configured antagonist difficulty awards earned by this mind in the current round.
+    /// </summary>
+    public IEnumerable<AchievementPrototype> GetEligibleDifficultyAntagAchievements(Entity<MindComponent> mind)
+    {
+        var score = new ObjectiveDifficultyScore();
+        foreach (var objective in mind.Comp.Objectives)
+        {
+            if (TryComp<ObjectiveComponent>(objective, out var comp))
+                score = score.Add(comp.Difficulty, _objectives.IsCompleted(objective, mind));
+        }
+
+        var roles = mind.Comp.MindRoleContainer.ContainedEntities.Select(uid => Prototype(uid))
+            .OfType<EntityPrototype>().SelectMany(role =>
+                _prototypeManager.EnumerateParents<EntityPrototype>(role.ID, includeSelf: true))
+            .Select(role => role.ID).ToHashSet();
+        return _prototypeManager.EnumeratePrototypes<AchievementPrototype>().Where(achievement =>
+            achievement.DifficultyAntag is { } requirement && roles.Contains(requirement.Role.Id) &&
+            float.IsFinite(requirement.RequiredDifficulty) && requirement.RequiredDifficulty > 0 &&
+            score.Completed + ObjectivePickerSelection.Tolerance >= requirement.RequiredDifficulty);
+    }
+
+    public void QueueUnlockAchievement(ICommonSession session, string achievementId, string? characterName = null)
     {
         TryUnlockAchievementAsync(session, achievementId, characterName)
             .AsTask()
@@ -858,11 +1002,11 @@ public sealed partial class AchievementSystem : EntitySystem
         return requiredDepartmentId == null || JobHasDepartment(job.ID, requiredDepartmentId);
     }
 
-    private bool HasRequiredDamageGroups(DamageableComponent damageable)
+    private bool HasRequiredDamageGroups(EntityUid uid)
     {
         foreach (var groupId in HealthAnalyzerFormatting.DamageGroupOrder)
         {
-            if (!_damageableSystem.GetDamagePerGroup(damageable.Owner).TryGetValue(groupId, out var damage)
+            if (!_damageableSystem.GetDamagePerGroup(uid).TryGetValue(groupId, out var damage)
                 || damage.Float() <= 0f)
             {
                 return false;
@@ -948,6 +1092,20 @@ public sealed partial class AchievementSystem : EntitySystem
         return true;
     }
 
+    private bool TerminatorKilledTarget(EntityUid terminatorBody)
+    {
+        if (!TryComp<TargetOverrideComponent>(terminatorBody, out var targetOverride)
+            || targetOverride.Target is not { } targetMindUid
+            || !TryComp<MindComponent>(targetMindUid, out var targetMind)
+            || targetMind.OwnedEntity is not { } targetBody
+            || !TryComp<MobStateComponent>(targetBody, out var targetMobState))
+        {
+            return true;
+        }
+
+        return _mobState.IsDead(targetBody, targetMobState);
+    }
+
     private void QueueAchievementHydration(ICommonSession session)
     {
         if (session.Status == SessionStatus.Disconnected)
@@ -956,6 +1114,9 @@ public sealed partial class AchievementSystem : EntitySystem
         if (_nullLinkPlayers.TryGetPlayerData(session.UserId, out var playerData)
             && playerData.AchievementCacheHydrated)
         {
+            CheckPrerequisiteAchievementsAsync(session)
+                .AsTask()
+                .FireAndForget();
             _nullLinkPlayers.SendAchievementList(session.UserId);
             return;
         }
@@ -986,6 +1147,7 @@ public sealed partial class AchievementSystem : EntitySystem
 
         if (playerData.AchievementCacheHydrated)
         {
+            await CheckPrerequisiteAchievementsAsync(playerData.Session);
             _nullLinkPlayers.SendAchievementList(userId);
             return;
         }

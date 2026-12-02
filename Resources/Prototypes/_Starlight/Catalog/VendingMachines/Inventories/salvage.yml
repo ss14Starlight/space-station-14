@@ -20,6 +20,16 @@
     - !type:BuyerAccessCondition
 
 - type: listing
+  id: VendorSalvageITGResourceReclaimer
+  productEntity: ITGResourceReclaimer
+  cost:
+    SalvageTicket: 400
+  categories:
+  - SalvageEquipment
+  conditions:
+  - !type:BuyerAccessCondition
+
+- type: listing
   id: VendorSalvageMechClarke
   productEntity: MechClarke
   cost:
@@ -98,39 +108,39 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvagePKAUpgradeDamage
-  productEntity: PKAUpgradeDamage
+  id: VendorSalvagePKAUpgradeDamageAdv
+  productEntity: PKAUpgradeDamageAdv
   cost:
-    SalvageTicket: 300
+    SalvageTicket: 250
   categories:
     - SalvageEquipment
   conditions:
     - !type:ListingLimitedStockCondition
-      stock: 5
+      stock: 3
     - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvagePKAUpgradeRange
-  productEntity: PKAUpgradeRange
+  id: VendorSalvagePKAUpgradeRangeAdv
+  productEntity: PKAUpgradeRangeAdv
   cost:
-    SalvageTicket: 300
+    SalvageTicket: 250
   categories:
     - SalvageEquipment
   conditions:
     - !type:ListingLimitedStockCondition
-      stock: 5
+      stock: 3
     - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvagePKAUpgradeFireRate
-  productEntity: PKAUpgradeFireRate
+  id: VendorSalvagePKAUpgradeFireRateAdv
+  productEntity: PKAUpgradeFireRateAdv
   cost:
-    SalvageTicket: 300
+    SalvageTicket: 250
   categories:
     - SalvageEquipment
   conditions:
     - !type:ListingLimitedStockCondition
-      stock: 5
+      stock: 3
     - !type:BuyerAccessCondition
 
 - type: listing
@@ -193,7 +203,31 @@
   id: VendorSalvageSalvageEncryptionKey
   productEntity: EncryptionKeyExpedition
   cost:
-    SalvageTicket: 100
+    SalvageTicket: 25
+  categories:
+    - SalvageEquipment
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 5
+    - !type:BuyerAccessCondition
+
+- type: listing
+  id: VendorSalvageSalvageTracker
+  productEntity: ITGTrackerImplanter
+  cost:
+    SalvageTicket: 25
+  categories:
+    - SalvageEquipment
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 5
+    - !type:BuyerAccessCondition
+
+- type: listing
+  id: VendorSalvageSalvageMindShield
+  productEntity: ITGMindShieldImplanter
+  cost:
+    SalvageTicket: 25
   categories:
     - SalvageEquipment
   conditions:
@@ -236,15 +270,6 @@
 #  - !type:BuyerAccessCondition
 
 #weapons
-- type: listing
-  id: VendorSalvageWeaponLaserImmolator
-  productEntity: WeaponLaserImmolator
-  cost:
-    SalvageTicket: 500
-  categories:
-  - SalvageWeapons
-  conditions:
-  - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageWeaponShotgunGA12
@@ -287,30 +312,22 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageWeaponRifleLr30
-  productEntity: WeaponRifleLr30
-  cost:
-    SalvageTicket: 300
-  categories:
-  - SalvageWeapons
-  conditions:
-  - !type:BuyerAccessCondition
-
-- type: listing
   id: VendorSalvageWeaponBoltRifle
   productEntity: WeaponRifleBolt
   cost:
-    SalvageTicket: 1500
+    SalvageTicket: 1750
   categories:
   - SalvageWeapons
   conditions:
+  - !type:ListingLimitedStockCondition
+      stock: 3
   - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageWeaponSPKA
   productEntity: WeaponSPKA
   cost:
-    SalvageTicket: 200
+    SalvageTicket: 125
   categories:
   - SalvageWeapons
   conditions:
@@ -320,17 +337,19 @@
   id: VendorSalvageWeaponBoltPistol
   productEntity: WeaponPistolBolt
   cost:
-    SalvageTicket: 750
+    SalvageTicket: 850
   categories:
   - SalvageWeapons
   conditions:
+  - !type:ListingLimitedStockCondition
+      stock: 4
   - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageWeaponRegulator
   productEntity: WeaponRegulator
   cost:
-    SalvageTicket: 100
+    SalvageTicket: 75
   categories:
   - SalvageWeapons
   conditions:
@@ -340,7 +359,7 @@
   id: VendorSalvageWeaponCA
   productEntity: WeaponChainAccelerator
   cost:
-    SalvageTicket: 250
+    SalvageTicket: 175
   categories:
   - SalvageWeapons
   conditions:
@@ -417,9 +436,19 @@
   conditions:
   - !type:BuyerAccessCondition
 
+- type: listing
+  id: VendorSalvageGlowstoneDropper
+  productEntity: GlowstoneDropperFilled25
+  cost:
+    SalvageTicket: 30
+  categories:
+    - SalvageConsumeables
+  conditions:
+    - !type:BuyerAccessCondition
+
 #Blueprints
 - type: listing
-  id: VendorSalvageGBlueprintBasicAmmo
+  id: VendorSalvageBlueprintBasicAmmo
   productEntity: BlueprintBasicAmmo
   cost:
     SalvageTicket: 800
@@ -431,10 +460,10 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageGBlueprintBasicMedical
+  id: VendorSalvageBlueprintBasicMedical
   productEntity: BlueprintBasicMedical
   cost:
-    SalvageTicket: 200
+    SalvageTicket: 500
   categories:
   - SalvageBlueprints
   conditions:
@@ -443,10 +472,10 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageGBlueprintFulton
+  id: VendorSalvageBlueprintFulton
   productEntity: BlueprintFulton
   cost:
-    SalvageTicket: 400
+    SalvageTicket: 300
   categories:
   - SalvageBlueprints
   conditions:
@@ -455,8 +484,20 @@
    - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageGBlueprintDoubleEmergencyTank
+  id: VendorSalvageBlueprintDoubleEmergencyTank
   productEntity: BlueprintDoubleEmergencyTank
+  cost:
+    SalvageTicket: 300
+  categories:
+  - SalvageBlueprints
+  conditions:
+  - !type:ListingLimitedStockCondition
+     stock: 1
+  - !type:BuyerAccessCondition
+
+- type: listing
+  id: VendorSalvageBlueprintPKAModkits
+  productEntity: BlueprintPKAModkits
   cost:
     SalvageTicket: 300
   categories:
@@ -478,14 +519,16 @@
     - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageSurplusShotgun
-  productEntity: CrateITGShotgunSurplus
+  id: VendorSalvageSurplusArmaments
+  productEntity: CrateITGArmamentSurplus
   cost:
-    SalvageTicket: 600
+    SalvageTicket: 1000
   categories:
     - SalvageSurplus
   conditions:
-    - !type:BuyerAccessCondition
+  - !type:BuyerAccessCondition
+  - !type:ListingLimitedStockCondition
+     stock: 1
 
 - type: listing
   id: VendorSalvageSurplusCrate
@@ -502,7 +545,7 @@
   id: VendorSalvageMagazineBoltRifle
   productEntity: MagazineBoltRifle
   cost:
-    SalvageTicket: 250
+    SalvageTicket: 300
   categories:
   - SalvageConsumeables
   conditions:

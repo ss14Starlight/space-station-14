@@ -622,6 +622,7 @@
           - BotanySwab
     - item: HydroponicsToolScythe
     - item: HydroponicsToolHatchet
+    - item: PlantAnalyzer
     - item: PlantBag
     - hand:
         emptyLabel: borg-slot-seeds-empty
@@ -855,6 +856,9 @@
   name: syndicate chameleon projector module.
   description: Contains an adaptation of the chameleon projector for the syndicate stealth cyborg.
   components:
+  - type: Tag
+    tags:
+      - BorgModuleGeneric
   - type: Sprite
     layers:
     - state: syndicate
@@ -862,6 +866,12 @@
   - type: ItemBorgModule
     hands:
     - item: ChameleonProjector
+    - hand:
+        emptyRepresentative: PowerCellMedium
+        emptyLabel: borg-slot-powercell-empty
+        whitelist:
+          components:
+          - PowerCell
     - item: PinpointerSyndicateNuclear
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-projector-module }
@@ -1401,6 +1411,11 @@
   name: energy sword xenoborg module
   description: Module with an energy sword and a shield.
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleScout
+    - ModuleBlacklistXenoborgScoutWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1420,6 +1435,11 @@
   name: bitterfrost cannon xenoborg module
   description: Module with a bitterfrost cannon.
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleHeavy
+    - ModuleBlacklistXenoborgHeavyWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1438,6 +1458,11 @@
   name: advanced hypo xenoborg module
   description: Module with a better set of self-refilling hypos.
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleStealth
+    - ModuleBlacklistXenoborgStealthWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1450,4 +1475,3 @@
     - item: MuteToxinHypo
   - type: BorgModuleIcon
     icon: { sprite: _Starlight/Interface/Actions/actions_borg.rsi, state: xenoborg-hypo2-module }
-

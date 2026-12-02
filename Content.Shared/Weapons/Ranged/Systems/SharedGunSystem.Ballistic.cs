@@ -41,8 +41,11 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<BallisticAmmoInteractLoaderComponent, AfterInteractEvent>(OnBallisticAmmoLoad);
     }
 
-    private void OnBallisticRefillerMapInit(Entity<BallisticAmmoSelfRefillerComponent> entity, ref MapInitEvent _)
-        => entity.Comp.NextAutoRefill = Timing.CurTime + entity.Comp.AutoRefillRate;
+    private void OnBallisticRefillerMapInit(Entity<BallisticAmmoSelfRefillerComponent> entity, ref MapInitEvent args)
+    {
+        entity.Comp.NextAutoRefill = Timing.CurTime + entity.Comp.AutoRefillRate;
+        DirtyField(entity.AsNullable(), nameof(BallisticAmmoSelfRefillerComponent.NextAutoRefill));
+    }
 
     private void OnBallisticUse(Entity<BallisticAmmoProviderComponent> ent, ref UseInHandEvent args)
     {
@@ -66,7 +69,6 @@ public abstract partial class SharedGunSystem
     {
         if (args.Handled ||
             !component.MayTransfer ||
-            !Timing.IsFirstTimePredicted ||
             args.Target == null ||
             args.Used == args.Target ||
             Deleted(args.Target) ||
@@ -144,7 +146,7 @@ public abstract partial class SharedGunSystem
             else
             {
                 // play sound to be cool
-                Audio.PlayPredicted(component.SoundInsert, uid, args.User);
+                PlayPredictedAudio(component.SoundInsert, uid, args.User); // Starlight
                 SimulateInsertAmmo(ent.Value, args.Target.Value, Transform(args.Target.Value).Coordinates);
             }
 
@@ -222,7 +224,7 @@ public abstract partial class SharedGunSystem
             DirtyField(ent, gunComp, nameof(GunComponent.NextFire));
         }
 
-        Audio.PlayPredicted(ent.Comp.SoundRack, ent, user);
+        PlayPredictedAudio(ent.Comp.SoundRack, ent, user); // Starlight
 
         var shots = GetBallisticShots(ent.Comp);
         Cycle(ent, coordinates);
@@ -388,7 +390,7 @@ public abstract partial class SharedGunSystem
         Containers.Insert(ammo, entity.Comp.Container);
         if (!suppressInsertionSound)
         {
-            Audio.PlayPredicted(entity.Comp.SoundInsert, entity, user);
+            PlayPredictedAudio(entity.Comp.SoundInsert, entity, user); // Starlight
         }
 
         UpdateBallisticAppearance(entity);
@@ -400,11 +402,8 @@ public abstract partial class SharedGunSystem
 
     public void UpdateBallisticAppearance(Entity<BallisticAmmoProviderComponent> ent)
     {
-        if (!Timing.IsFirstTimePredicted || !TryComp<AppearanceComponent>(ent, out var appearance))
-            return;
-
-        Appearance.SetData(ent, AmmoVisuals.AmmoCount, GetBallisticShots(ent.Comp), appearance);
-        Appearance.SetData(ent, AmmoVisuals.AmmoMax, ent.Comp.Capacity, appearance);
+        Appearance.SetData(ent, AmmoVisuals.AmmoCount, GetBallisticShots(ent.Comp));
+        Appearance.SetData(ent, AmmoVisuals.AmmoMax, ent.Comp.Capacity);
     }
 
     public void SetBallisticUnspawned(Entity<BallisticAmmoProviderComponent> entity, int count)

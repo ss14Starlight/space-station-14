@@ -1,11 +1,11 @@
 using Content.Shared._Starlight.Weapons.Ranged.Components;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Wieldable;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Weapons.Ranged.Systems;
@@ -51,19 +51,23 @@ public abstract partial class SharedGunHeatSystem : EntitySystem
 
         if (!ent.Comp.Jammed)
         {
-            if (_gun.GetShotRandom(ent, JamSalt).Prob(GetJamChance(ent.Comp, ent.Comp.Temperature)))
+            var random = _gun.GetShotRandom(ent, JamSalt);
+            if (random.NextDouble() < GetJamChance(ent.Comp, ent.Comp.Temperature))
             {
                 ent.Comp.Jammed = true;
-                Audio.PlayPredicted(ent.Comp.JamSound, ent, args.User);
+                Audio.PlayPredicted(ent.Comp.JamSound, ent, EntityManager.GetPredictedAudioUser(args.User));
                 Popup.PopupClient(Loc.GetString("gun-heat-jammed"), ent, args.User, PopupType.MediumCaution);
                 ent.Comp.NextPopupTime = Timing.CurTime + ent.Comp.PopupCooldown;
             }
         }
 
+        SyncShotTemperature(ent);
         Dirty(ent);
     }
 
     protected virtual void AddShotHeat(Entity<GunHeatComponent> ent, int shots) { }
+
+    protected virtual void SyncShotTemperature(Entity<GunHeatComponent> ent) { }
 
     [SubscribeLocalEvent]
     private void OnAttemptShoot(Entity<GunHeatComponent> ent, ref AttemptShootEvent args)
@@ -90,7 +94,7 @@ public abstract partial class SharedGunHeatSystem : EntitySystem
         ent.Comp.Jammed = false;
         Dirty(ent);
 
-        Audio.PlayPredicted(ent.Comp.UnjamSound, ent, args.User);
+        Audio.PlayPredicted(ent.Comp.UnjamSound, ent, EntityManager.GetPredictedAudioUser(args.User));
         Popup.PopupClient(Loc.GetString("gun-heat-unjammed"), ent, args.User);
     }
 

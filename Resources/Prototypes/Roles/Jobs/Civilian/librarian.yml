@@ -26,7 +26,6 @@
       - Classical
       - ClassicalSign
       - CygniStandard
-      - Darktongue
       - Draconic
       - Felyaic
       - GalacticCommon
@@ -43,6 +42,7 @@
       - Terrum
       - Thaveyan
       - VoxPidgin
+      - Xeno
       understands:
       - Aielic
       - Bubblish
@@ -51,7 +51,6 @@
       - Classical
       - ClassicalSign
       - CygniStandard
-      - Darktongue
       - Draconic
       - Felyaic
       - GalacticCommon
@@ -68,6 +67,7 @@
       - Terrum
       - Thaveyan
       - VoxPidgin
+      - Xeno
   # Starlight end
 
 - type: startingGear

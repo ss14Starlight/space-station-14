@@ -93,7 +93,6 @@
   - type: ArmorSparkEffect
     alwaysSparks: true
   - type: CyborgSparkEffect
-  - type: StationAIShunt # If you somehow get a shunt into one, sure.
   - type: HealthExaminable
     examinableTypes:
       - Blunt
@@ -573,12 +572,11 @@
           - MMIFilled
         borg_module:
           - DerelictXenoborgModuleBasic
-          - BorgModuleAdvancedTool
-          - BorgModuleConstruction
-          - XenoborgModuleRCD # Starlight
-          - BorgModuleCable
+          - XenoborgModuleAdvancedTool
+          - XenoborgModuleConstruction
+          - XenoborgModuleRCD
           - XenoborgModuleAccessBreaker
-          - XenoborgModuleFireExtinguisher
+          - XenoborgModuleTileGun
     - type: ItemSlots
       slots:
         cell_slot:
@@ -650,10 +648,8 @@
   components:
     - type: ContainerFill
       containers:
-        # Starlight edit Start
         borg_brain:
           - MMIFilled
-        # Starlight edit End
         borg_module:
           - DerelictXenoborgModuleBasic
           - XenoborgModuleTool
@@ -805,3 +801,14 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMicroreactor
+
+- type: entity
+  parent: StationAiBrain
+  id: StationAiBrainConstructed
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+    - type: StationAiCustomization
+      renameAvailable: true
+#SL end
+
+# Hologram projection that the AI's eye tracks.

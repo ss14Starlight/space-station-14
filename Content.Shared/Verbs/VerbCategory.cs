@@ -7,7 +7,7 @@ namespace Content.Shared.Verbs
     ///     Contains combined name and icon information for a verb category.
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class VerbCategory
+    public sealed partial class VerbCategory // Starlight edit - Make partial
     {
         public readonly string Text;
 
@@ -93,6 +93,9 @@ namespace Content.Shared.Verbs
 
         public static readonly VerbCategory Adjust =
             new("verb-categories-adjust", "/Textures/Interface/VerbIcons/screwdriver.png");
+
+        public static readonly VerbCategory Metabolizers =
+            new("verb-categories-select-target", "/Textures/Interface/VerbIcons/group.svg.192dpi.png");
 
         public static readonly VerbCategory ManageChannels =
             new(text: "verb-categories-manage-channels", null);
