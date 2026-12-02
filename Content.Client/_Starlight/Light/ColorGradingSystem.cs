@@ -89,9 +89,7 @@ public sealed partial class ColorGradingSystem : EntitySystem
     }
 
     public Grade GetCurrent(EntityUid viewer)
-    {
-        return _viewerGrades.TryGetValue(viewer, out var state) ? state.Current : Grade.Identity;
-    }
+        => _viewerGrades.TryGetValue(viewer, out var state) ? state.Current : Grade.Identity;
 
     private struct ViewerGradeState
     {

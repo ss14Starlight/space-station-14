@@ -1,7 +1,6 @@
 using Content.Shared.CCVar;
 using Content.Shared.Flash;
-using Content.Shared.Flash.Components;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -20,7 +19,7 @@ namespace Content.Client.Flash
         [Dependency] private IConfigurationManager _configManager = default!;
 
         private readonly SharedFlashSystem _flash;
-        private readonly StatusEffectsSystem _statusSys;
+        private readonly StatusEffectsSystem _statusSys; // Starlight
 
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
         private readonly ShaderInstance _shader;
@@ -31,7 +30,7 @@ namespace Content.Client.Flash
             ZIndex = -70; // Starlight
             _shader = _prototypeManager.Index(FlashedEffectShader).InstanceUnique();
             _flash = _entityManager.System<SharedFlashSystem>();
-            _statusSys = _entityManager.System<StatusEffectsSystem>();
+            _statusSys = _entityManager.System<StatusEffectsSystem>(); // Starlight
             InitializeStarlight(); // Starlight
 
             _configManager.OnValueChanged(CCVars.ReducedMotion, (b) => { _reducedMotion = b; }, invokeImmediately: true);

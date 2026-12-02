@@ -58,7 +58,7 @@ public sealed partial class DrowsinessOverlay : Overlay
             var timeLeft = (float)(endTime - _timing.CurTime).Value.TotalSeconds;
             var currentPower = _currentPower.GetValueOrDefault(viewer);
             _currentPower[viewer] = currentPower +
-                                    8f * (0.5f * timeLeft - currentPower) * args.DeltaSeconds / (timeLeft + 1);
+                                    (8f * ((0.5f * timeLeft) - currentPower) * args.DeltaSeconds / (timeLeft + 1));
         }
         // Starlight - end
     }

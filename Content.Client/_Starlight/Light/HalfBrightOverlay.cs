@@ -22,7 +22,7 @@ public sealed partial class HalfBrightOverlay : Robust.Client.Graphics.Overlay
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private ILightManager _lightManager = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    private RemoteControlInterface _remoteControl = default!;
+    private readonly RemoteControlInterface _remoteControl = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 

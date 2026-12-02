@@ -98,7 +98,7 @@ public sealed partial class DrunkOverlay : Overlay
                 : (float)Math.Min((time - _timing.CurTime).Value.TotalSeconds, MaxBoozePower);
             var currentPower = _boozePower.GetValueOrDefault(viewer);
             _boozePower[viewer] = currentPower +
-                BoozePowerScale * (power - currentPower) * args.DeltaSeconds / (power + 1);
+                (BoozePowerScale * (power - currentPower) * args.DeltaSeconds / (power + 1));
         }
         // Starlight - end
     }

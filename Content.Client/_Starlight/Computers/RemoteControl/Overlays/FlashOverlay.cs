@@ -1,7 +1,5 @@
 using System.Linq;
 using Content.Client._Starlight.Computers.RemoteControl;
-using Content.Shared.Flash.Components;
-using Content.Shared.StatusEffect;
 using Robust.Client.Graphics;
 
 // ReSharper disable CheckNamespace
@@ -36,20 +34,20 @@ public sealed partial class FlashOverlay
     private bool TryGetPercentComplete(EntityUid viewer, out float percentComplete)
     {
         percentComplete = 1f;
-        if (!_entityManager.HasComponent<FlashedComponent>(viewer)
-            || !_entityManager.TryGetComponent<StatusEffectsComponent>(viewer, out var status)
-            || !_statusSys.TryGetTime(viewer, _flash.FlashedKey, out var time, status))
+        if (!_statusSys.TryGetTime(viewer, _flash.FlashedKey, out var time)
+            || time.StartEffectTime is not { } startTime
+            || time.EndEffectTime is not { } endTime)
             return false;
 
-        var lastsFor = (float)(time.Value.Item2 - time.Value.Item1).TotalSeconds;
-        var timeDone = (float)(_timing.CurTime - time.Value.Item1).TotalSeconds;
+        var lastsFor = (float)(endTime - startTime).TotalSeconds;
+        var timeDone = (float)(_timing.CurTime - startTime).TotalSeconds;
         percentComplete = timeDone / lastsFor;
         return true;
     }
 
     private void UpdateScreenTextureRequest()
     {
-        if (_remoteControl.GetViewportEntities().Any(viewer => _entityManager.HasComponent<FlashedComponent>(viewer) && !_screenshots.ContainsKey(viewer)))
+        if (_remoteControl.GetViewportEntities().Any(viewer => TryGetPercentComplete(viewer, out _) && !_screenshots.ContainsKey(viewer)))
         {
             RequestScreenTexture = true;
             return;
