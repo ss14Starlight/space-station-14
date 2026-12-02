@@ -5,8 +5,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Starlight.Combat.Effects.Components;
 
 /// <summary>
-/// Component that marks armor pieces as capable of producing spark effects
-/// when hit by SP or HP hitscan bullets with sufficient pierce resistance or Rock material.
+/// Component that marks armor pieces as capable of producing spark effects.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class ArmorSparkEffectComponent : Component
