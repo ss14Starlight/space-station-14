@@ -16,7 +16,7 @@ public sealed partial class DragonVomitComponent : Component
     /// How long the dragon shakes before beginning to retch.
     /// </summary>
     [DataField]
-    public float DiscomfortDuration = 15f;
+    public float DiscomfortDuration = 5f;
 
     /// <summary>
     /// How long the dragon retches before vomiting.
