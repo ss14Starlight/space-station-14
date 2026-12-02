@@ -21,6 +21,9 @@
   id: Ghost
 
 - type: Tag
+  id: HiveMember
+
+- type: Tag
   id: IgnoreMele
 
 - type: Tag
