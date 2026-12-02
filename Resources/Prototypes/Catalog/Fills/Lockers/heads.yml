@@ -98,8 +98,11 @@
     - id: CommunicationTablet
     - id: CommandTechFabFlatpack
     - id: BookSecureTerminalManual
+    - id: StationGoalsConsoleFlatpack # 15 because that's the max pop limit for Reach and Cog, 2 stations that Caws wants to exclude them.
+      conditions:
+      - !type:PlayerCountCondition
+        min: 15
     - id: HeadSkeleton # A skull to accompany your skeleton crew # Starlight Edit: OrganSkeletonPersonHead -> HeadSkeleton
-    - id: StationGoalsConsoleFlatpack
       conditions:
       - !type:PlayerCountCondition
         max: 15
