@@ -527,11 +527,20 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 SetRemoteControlNpcState(target, false);
             CleanupUsers(consoleEntity, target, false, false);
 
-            foreach (var user in console.Users)
-                if (_playerManager.TryGetSessionByEntity(user, out var session))
-                    _viewSubscriber.AddViewSubscriber(brain, session);
+            if (TerminatingOrDeleted(brain))
+            {
+                if (!TerminatingOrDeleted(consoleUid))
+                    SetDisconnectedState(consoleUid);
+            }
+            else
+            {
+                foreach (var user in console.Users)
+                    if (_playerManager.TryGetSessionByEntity(user, out var session))
+                        _viewSubscriber.AddViewSubscriber(brain, session);
 
-            RefreshRemoteState(consoleUid, console, brain);
+                RefreshRemoteState(consoleUid, console, brain);
+            }
+
             Dirty(consoleEntity);
         }
 
