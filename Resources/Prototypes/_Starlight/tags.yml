@@ -273,6 +273,9 @@
   id: CoupeGlass # BountyCoupeGlass
 
 - type: Tag
+  id: CrayonCanvas # Tag to stop any rainbow crayons being accidentally used for canvas crafting
+
+- type: Tag
   id: CrispyRiceBar
 
 - type: Tag

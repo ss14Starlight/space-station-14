@@ -8,7 +8,6 @@
       children:
       - !type:GroupSelector
         weight: 96
-        prob: 0.96
         children:
         - id: BedsheetBlue
         - id: BedsheetYellow
