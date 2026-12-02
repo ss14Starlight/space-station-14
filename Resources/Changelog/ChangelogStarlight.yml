@@ -1,151 +1,4 @@
 Entries:
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add Breaking News console to Reporter's Room (Newsroom).
-    type: Add
-  id: 410644
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Finally added a round-start Security Shuttle "pursuit" to the Spaceport, located NE at Sec. Checkpoint.
-    type: Add
-  id: 410645
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add Security Dispenser to Security's locker room.
-    type: Add
-  id: 410646
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Remove one Double Security Officer Locker.
-    type: Remove
-  id: 410647
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Remove all logic gates from Cargo's Shuttle Port; now it should be easier for cargo.
-    type: Remove
-  id: 410648
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Remove one shipping container that was clipping through the wall in the Former Cargo Area.
-    type: Remove
-  id: 410649
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Increase the min player count from 135 to 155.
-    type: Tweak
-  id: 410650
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Replace QM's Funding Allocation Console with QM's Communication Console.
-    type: Tweak
-  id: 410651
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Increase the size of Atmos's Main room by 1 Tile North and 1 Tile South.
-    type: Tweak
-  id: 410652
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Minor update to Maints Hallways.
-    type: Tweak
-  id: 410653
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Replace Atmos Suit Storage in Genpop with Non-Atmos Access Suit.
-    type: Tweak
-  id: 410654
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Replaced 3 Hyper SMES with 2 Advanced SMES in AI Core.
-    type: Tweak
-  id: 410655
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Replaced the normal door with a Wood Door in Library.
-    type: Tweak
-  id: 410656
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Updated the maints based on Dusty's Suggestions.
-    type: Tweak
-  id: 410657
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Atmos's round-start shuttle "MiniGasum" is now docked to the Spaceport as a separate grid.
-    type: Tweak
-  id: 410658
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Expanded the Docking Port for "pursuit".
-    type: Tweak
-  id: 410659
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Swap Defib and TV Screen in Medbay's Cryo.
-    type: Fix
-  id: 410660
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Remove "External" Access to External Airlocks in the Science Department.
-    type: Fix
-  id: 410661
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add missing links from button to blast doors in Bumblebee.
-    type: Fix
-  id: 410662
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Fix existing airlocks by adding more airlock buttons.
-    type: Fix
-  id: 410663
-  time: '2026-11-19T17:44:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7332
-- author: en2que
-  changes:
-  - message: Tracking and deathrattle implants now call out sawians entering soft crit.
-    type: Add
-  id: 410664
-  time: '2026-11-19T18:07:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7320
 - author: en2que
   changes:
   - message: Health analyzers and implants now recognize the soft crit state.
@@ -2799,4 +2652,151 @@ Entries:
   id: 411043
   time: '2026-12-02T05:33:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7664
+- author: Makeshift
+  changes:
+  - message: (Downpour) Added a Station Goals console to the Bridge.
+    type: Add
+  id: 411044
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Downpour) Added a Breaking News console to the Reporter's Office.
+    type: Add
+  id: 411045
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Downpour) Added a Scrubber and vent to the freezer.
+    type: Add
+  id: 411046
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Downpour) Added an EOD closet to Security.
+    type: Add
+  id: 411047
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Downpour) Added two more lights to Bridge.
+    type: Add
+  id: 411048
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Plasma) Added a Station Goals console to the Bridge.
+    type: Add
+  id: 411049
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Plasma) Added a Breaking News console to the Reporter's Office.
+    type: Add
+  id: 411050
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Plasma) Removed a duplicate beacon in the Radio Studio.
+    type: Fix
+  id: 411051
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Packed) Added a Station Goals console to the Bridge.
+    type: Add
+  id: 411052
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Packed) Added a Breaking News console to the Reporter's Office.
+    type: Add
+  id: 411053
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Packed) Updated the Radio setup to include the new machines.
+    type: Add
+  id: 411054
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Packed) Added a condenser to Atmos.
+    type: Add
+  id: 411055
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Packed) Extended the Arrivals external dock to add proper meteor shielding to arrivals.
+    type: Tweak
+  id: 411056
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Added a Station Goals console to the Bridge.
+    type: Add
+  id: 411057
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Added a Breaking News console to the Reporter's Office.
+    type: Add
+  id: 411058
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Gunnery Sargent.
+    type: Add
+  id: 411059
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Moved the Radio Studio to where the NCT office was, including the new machines.
+    type: Tweak
+  id: 411060
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Remade the Spacebucks where the radio host used to be.
+    type: Add
+  id: 411061
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Added a document printer to science.
+    type: Add
+  id: 411062
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) AI core no longer shows a warning on the atmos alert console round-start.
+    type: Fix
+  id: 411063
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Makeshift
+  changes:
+  - message: (Elkridge) Mining maints door is now only mining access.
+    type: Fix
+  id: 411064
+  time: '2026-12-02T09:18:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7647
 Order: -1
