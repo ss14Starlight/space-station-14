@@ -40,7 +40,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
         AccessGroupControlContainer.AddChild(_accessGroups);
         AccessLevelControlContainer.AddChild(_accessButtons);
         _accessButtons.OnAccessToggled += ForwardAccessToggle;
-        
+
     }
 
     private void ForwardAccessToggle(ProtoId<AccessLevelPrototype> id, bool pressed)
@@ -49,7 +49,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
         OnAccessChanged?.Invoke(_selection.Pending.ToList());
     }
     // Starlight edit End
-    
+
     public void Reset(IPrototypeManager protoManager, List<ProtoId<AccessLevelPrototype>> accessLevels)
     {
     // Starlight edit Start
@@ -67,7 +67,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
         }
 
         var protoMan = IoCManager.Resolve<IPrototypeManager>();
-        
+
         if (pressedAccessList == null)
             _selection.ShownGroups.Clear();
 

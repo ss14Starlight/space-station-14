@@ -48,6 +48,8 @@ public sealed partial class AccessLevelControl : GridContainer
                 Text = accessLevel.GetAccessLevelName(),
                 ToggleMode = true,
             };
+            var id = access;
+            newButton.OnPressed += _ => OnAccessToggled?.Invoke(id, newButton.Pressed);
             AddChild(newButton);
             ButtonsList.Add(accessLevel.ID, newButton);
         }
