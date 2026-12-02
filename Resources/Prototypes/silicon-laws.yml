@@ -111,7 +111,6 @@
   obeysTo: laws-owner-beings
 
 # Syndicate
-# Starlight Start: Syndicate Law 0
 - type: siliconLaw
   id: Syndicate1
   order: 1
@@ -259,7 +258,6 @@
   order: 4
   lawString: law-paladin-4
 
-# Starlight Start: Revert wizden #40343
 - type: siliconLawset
   id: PaladinLawset
   name: law-paladin-name
