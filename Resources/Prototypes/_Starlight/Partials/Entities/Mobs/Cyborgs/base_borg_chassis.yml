@@ -33,9 +33,9 @@
     damageModifierSet: CivilianSilicon
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 50
-    - !CombineIndex:1 trigger:
+    - !CombineIndex:1 trigger: !type:DamageTrigger
         damage: 225
   - type: PointLight
     mask: !Remove ''
@@ -57,6 +57,12 @@
     interactSuccessSound:
       path: /Audio/Ambience/Objects/periodic_beep.ogg
   - type: GlitchOnEMP
+  - type: CustomSignature
+    config: !type:SignatureConfig
+      fontPath: "/Fonts/_Starlight/WireOne-Regular.ttf"
+  - type: FootprintOwner
+    printState: Tire
+    alternateStepOffset: 0.15
 
 - type: !PartialOnly 'entity'
   id: BaseXenoborgChassis
@@ -79,7 +85,7 @@
     jobTitleOverride: chat-radio-xenoborg
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 65
-    - !CombineIndex:1 trigger:
+    - !CombineIndex:1 trigger: !type:DamageTrigger
         damage: 300

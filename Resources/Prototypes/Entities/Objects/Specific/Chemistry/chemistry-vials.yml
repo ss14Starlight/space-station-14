@@ -214,7 +214,7 @@
   suffix: xenoborg oil
   components:
   - type: Label
-    localizedLabel: reagent-name-xenoborg-oil
+    currentLabel: reagent-name-xenoborg-oil # Starlight
   - type: ThrowingAngle
     angle: 90
     angularVelocity: true

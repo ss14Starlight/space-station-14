@@ -1370,7 +1370,6 @@
     - TemporaryBlindness
     - Pacified
     - Flashed
-    - RadiationProtection
     - Adrenaline
   # Starlight end
   - type: Puller
@@ -1574,10 +1573,6 @@
     - map: [ "outerClothing" ]
     - map: [ "mask" ]
     - map: [ "head" ]
-    - map: [ "clownedon" ]
-      sprite: "Effects/creampie.rsi"
-      state: "creampie_human"
-      visible: false
   - type: Hands
     # Starlight edit Start: Reverted NuBody
     # activeHandId: Hand
@@ -1586,18 +1581,15 @@
     #     location: Left
     # Starlight edit End: Reverted NuBody
   - type: ComplexInteraction
-  - type: GenericVisualizer
-    visuals:
-      enum.CreamPiedVisuals.Creamed:
-        clownedon:
-          True: {visible: true}
-          False: {visible: false}
   # Starlight - start
   - type: Body
     prototype: Primate
     requiredLegs: 1 # TODO: More than 1 leg
   # Starlight - end
   - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_monkey
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Monkey_burning
@@ -1664,6 +1656,7 @@
     shiveringHeatRegulation: 500
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 2
+  - type: FootprintOwner
   # Starlight-end
 
 - type: entity
@@ -1719,7 +1712,7 @@
 - type: entity
   name: monkey
   id: MobBaseSyndicateMonkey
-  parent: MobBaseAncestor
+  parent: MobBaseAncestor # TODO: fix copy paste from MobMonkey
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   suffix: syndicate base
   components:
@@ -1789,15 +1782,6 @@
   parent: MobBaseSyndicateMonkey
   suffix: NukeOps
   components:
-  # Starlight-Start
-  - type: LanguageSpeaker
-  - type: LanguageKnowledge
-    speaks:
-    - Ancestor
-    understands:
-    - Ancestor
-    - GalacticCommon
-  # Starlight-End
   - type: NukeOperative
 
 - type: entity
@@ -1838,8 +1822,8 @@
     interactSuccessString: petting-success-monkey
     interactFailureString: petting-failure-monkey
     interactSuccessSpawn: EffectHearts
-    #interactSuccessSound: # Starlight, can't use this due to copyright
-    #  path: /Audio/Animals/lizard_happy.ogg # Starlight
+    interactSuccessSound:
+      path: /Audio/Animals/lizard_happy.ogg
     interactFailureSound:
       path: /Audio/Items/wirecutter.ogg
   - type: MobThresholds
@@ -1886,10 +1870,6 @@
     - map: [ "id" ]
     - map: [ "mask" ]
     - map: [ "head" ]
-    - map: [ "clownedon" ]
-      sprite: "Effects/creampie.rsi"
-      state: "creampie_human"
-      visible: false
   - type: RandomSprite
     getAllGroups: true
     available:
@@ -2364,8 +2344,8 @@
     interactSuccessString: petting-success-reptile
     interactFailureString: petting-failure-generic
     interactSuccessSpawn: EffectHearts
-    #interactSuccessSound: # Starlight, can't use this due to copyright
-    #  path: /Audio/Animals/lizard_happy.ogg # Starlight
+    interactSuccessSound:
+      path: /Audio/Animals/lizard_happy.ogg
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -2926,6 +2906,7 @@
     raffle:
       settings: short
   - type: GhostTakeoverAvailable
+  - type: ForceAttack
 
 - type: entity
   name: tarantula
@@ -3349,6 +3330,10 @@
   - type: MobPrice
     price: 200
   - type: MessyDrinker
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_corgi
   - type: Puller
     needsHands: false
   # Starlight Start
@@ -3374,6 +3359,7 @@
     shiveringHeatRegulation: 500 # Allow corgis to shiver to warm up
     normalBodyTemperature: 311.45 # Slightly higher than human
     thermalRegulationTemperatureThreshold: 2 # Same as human
+  - type: FootprintOwner
   # Starlight End
 
 - type: entity

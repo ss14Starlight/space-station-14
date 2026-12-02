@@ -59,9 +59,9 @@
       400: Dead
   - type: Destructible
     thresholds:
-    - !CombineIndex:0 trigger:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
         damage: 112
-    - !CombineIndex:1 trigger:
+    - !CombineIndex:1 trigger: !type:DamageTrigger
         damage: 400
   - type: ContainerFill
     containers:

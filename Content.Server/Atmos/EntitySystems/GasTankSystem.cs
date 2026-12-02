@@ -40,7 +40,6 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<GasTankComponent, EntParentChangedMessage>(OnParentChange);
             SubscribeLocalEvent<GasTankComponent, GasAnalyzerScanEvent>(OnAnalyzed);
             SubscribeLocalEvent<GasTankComponent, PriceCalculationEvent>(OnGasTankPrice);
-            SubscribeLocalEvent<GasTankComponent, ComponentStartup>(OnGasTankStartup); // Starlight
             Subs.CVar(_cfg, CCVars.AtmosTankFragment, UpdateMaxRange, true);
         }
 
@@ -141,7 +140,7 @@ namespace Content.Server.Atmos.EntitySystems
 
                 if (comp.Air != null)
                 {
-                    _atmosphereSystem.React(comp.Air, comp);
+                    _atmosphereSystem.React(comp.Air, comp, uid); // Starlight edit
                 }
 
                 CheckStatus(gasTank);
@@ -235,7 +234,7 @@ namespace Content.Server.Atmos.EntitySystems
                 // Give the gas a chance to build up more pressure.
                 for (var i = 0; i < 3; i++)
                 {
-                    _atmosphereSystem.React(component.Air, component);
+                    _atmosphereSystem.React(component.Air, component, owner); // Starlight edit
                 }
 
                 pressure = component.Air.Pressure;
@@ -278,6 +277,11 @@ namespace Content.Server.Atmos.EntitySystems
 
                     var leakedGas = component.Air.RemoveRatio(0.25f);
                     _atmosphereSystem.Merge(environment, leakedGas);
+
+                    // Starlight start
+                    component.TotalMoles = component.Air.TotalMoles;
+                    DirtyField(owner, component, nameof(GasTankComponent.TotalMoles));
+                    // Starlight end
                 }
                 else
                 {
@@ -289,6 +293,14 @@ namespace Content.Server.Atmos.EntitySystems
 
             if (component.Integrity < 3)
                 component.Integrity++;
+
+            // Starlight start
+            if (component.TotalMoles != component.Air.TotalMoles)
+            {
+                component.TotalMoles = component.Air.TotalMoles;
+                DirtyField(owner, component, nameof(GasTankComponent.TotalMoles));
+            }
+            // Starlight end
         }
 
         /// <summary>

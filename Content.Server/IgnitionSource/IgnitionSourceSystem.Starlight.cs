@@ -30,8 +30,8 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
 
         SubscribeLocalEvent<IgnitionSourceComponent, ComponentStartup>(OnSourceStartup);
         SubscribeLocalEvent<IgnitionSourceComponent, ComponentShutdown>(OnSourceShutdown);
-
         SubscribeLocalEvent<IgnitionSourceComponent, MeleeHitEvent>(OnMeleeHit);
+        InitializeMolotovBurnout();
     }
 
     // Let me swing something flaming to ignite stuff

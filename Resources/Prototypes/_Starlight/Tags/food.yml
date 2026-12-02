@@ -1,0 +1,75 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AnimalCube
+
+- type: Tag
+  id: AnimalCubeBox
+
+- type: Tag
+  id: AvianFood
+
+- type: Tag
+  id: Birthday
+
+- type: Tag
+  id: Citrus # Artifact citrus trigger
+
+- type: Tag
+  id: Condiment
+
+- type: Tag
+  id: CottonBread # BountyCottonBread
+
+- type: Tag
+  id: CottonCake # BountyCottonCake
+
+- type: Tag
+  id: CoupeGlass # BountyCoupeGlass
+
+- type: Tag
+  id: CrispyRiceBar
+
+- type: Tag
+  id: Dinnerware
+
+- type: Tag
+  id: DragonMeat # BountySalvageDragon
+
+- type: Tag
+  id: DrinkCarton
+
+- type: Tag
+  id: DrinkMetamorphic
+
+- type: Tag
+  id: FestiveDinner
+
+- type: Tag
+  id: IceCream
+
+- type: Tag
+  id: Keg # BountySalvageKeg
+
+- type: Tag
+  id: MilkCarton # Storage whitelist: MilkCrate
+
+- type: Tag
+  id: NonAnimalCube
+
+- type: Tag
+  id: RawXenoMeat #BountySalvageRawXenoMeat
+
+- type: Tag
+  id: Salad # BountySalad
+
+- type: Tag
+  id: Sausage # MetamorphRecipe: FoodSausageBun
+
+- type: Tag
+  id: SausageBun # BountySausageBun
+
+- type: Tag
+  id: Vodkizine # BountySalvageVodkizine
+
+- type: Tag
+  id: WrappedCube

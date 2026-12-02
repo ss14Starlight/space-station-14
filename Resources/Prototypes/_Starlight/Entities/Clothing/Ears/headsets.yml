@@ -48,7 +48,7 @@
     sprite: Clothing/Ears/Headsets/service.rsi
 
 - type: entity
-  parent: [ ClothingHeadset, BaseCommandManagerContraband ]
+  parent: [ ClothingHeadset, BaseCommandContraband, BaseAssistantManagerContraband ]
   id: ClothingHeadsetAssistantManager
   name: assistant manager headset
   description: A headset for the least poor among the poor.
@@ -117,6 +117,8 @@
   name: SSF marine over-ear headset
   description: Priyom.
   components:
+  - type: Contraband # Blimpuf
+    tier: Tier3
   - type: Headset
   - type: ContainerFill
     containers:
@@ -142,9 +144,26 @@
       - EncryptionKeyExpedition
       - EncryptionKeyCommon
   - type: Sprite
-    sprite: Clothing/Ears/Headsets/mining.rsi
+    sprite: _Starlight/Clothing/Ears/Headsets/salvagelead.rsi
   - type: Clothing
-    sprite: Clothing/Ears/Headsets/mining.rsi
+    sprite: _Starlight/Clothing/Ears/Headsets/salvagelead.rsi
+  - type: HeadsetLoudMode
+
+- type: entity
+  parent: ClothingHeadsetCargo
+  id: ClothingHeadsetSalvage
+  name: salvager's headset
+  description: Headset used by the salvage team.
+  components:
+    - type: ContainerFill
+      containers:
+        key_slots:
+          - EncryptionKeyExpedition
+          - EncryptionKeyCommon
+    - type: Sprite
+      sprite: _Starlight/Clothing/Ears/Headsets/salvage.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Ears/Headsets/salvage.rsi
 
 - type: entity
   parent: [BaseTSFContraband, ClothingHeadset]

@@ -2,7 +2,7 @@
 - type: quickPhrase
   id: BaseMedicalEquipmentPhrase
   parent: BaseMedicalSubjectPhrase
-  group: MedicalEquipment
+  group: aac-group-medical-equipment
   abstract: true
 
 - type: quickPhrase
@@ -74,6 +74,16 @@
   id: ChemOpporozidonePhrase
   parent: BaseMedicinePhrase
   text: reagent-name-opporozidone
+
+- type: quickPhrase
+  id: ChemMortizolPhrase
+  parent: BaseMedicinePhrase
+  text: reagent-name-mortizol
+
+- type: quickPhrase
+  id: ChemCellCultureMediumPhrase
+  parent: BaseMedicinePhrase
+  text: reagent-name-cell-culture-medium
 
 - type: quickPhrase
   id: ChemChronexalinePhrase

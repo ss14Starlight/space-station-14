@@ -18,8 +18,6 @@ namespace Content.Server.Atmos.EntitySystems;
 
 public sealed partial class GasTankSystem : SharedGasTankSystem
 {
-    private void OnGasTankStartup(Entity<GasTankComponent> ent, ref ComponentStartup args) => UpdateTankPressure(ent);
-
     private void UpdateTankPressure(Entity<GasTankComponent> ent)
     {
         var pressure = ent.Comp.Air?.Pressure ?? 0f;

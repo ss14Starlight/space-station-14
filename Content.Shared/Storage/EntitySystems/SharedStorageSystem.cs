@@ -44,13 +44,12 @@ using Robust.Shared.Utility;
 using Content.Shared.Rounding;
 using Robust.Shared.Collections;
 using Robust.Shared.Map.Enumerators;
-#region Starlight
 using Content.Shared._Starlight.Lock;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Network;
 using Content.Shared._Starlight.Medical.Surgery.Components;
-#endregion
+using Content.Shared._Starlight.Computers.RemoteControl;
 
 namespace Content.Shared.Storage.EntitySystems;
 
@@ -85,10 +84,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     #endregion
 
-    private EntityQuery<ItemComponent> _itemQuery;
-    private EntityQuery<StackComponent> _stackQuery;
-    private EntityQuery<TransformComponent> _xformQuery;
-    private EntityQuery<UserInterfaceUserComponent> _userQuery;
+    [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
+    [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
+    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
+    [Dependency] private EntityQuery<UserInterfaceUserComponent> _userQuery = default!;
 
     /// <summary>
     /// Whether we're allowed to go up-down storage via UI.
@@ -136,10 +135,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
     {
         base.Initialize();
 
-        _itemQuery = GetEntityQuery<ItemComponent>();
-        _stackQuery = GetEntityQuery<StackComponent>();
-        _xformQuery = GetEntityQuery<TransformComponent>();
-        _userQuery = GetEntityQuery<UserInterfaceUserComponent>();
         _prototype.PrototypesReloaded += OnPrototypesReloaded;
 
         Subs.CVar(_cfg, CCVars.StorageLimit, OnStorageLimitChanged, true);
@@ -200,12 +195,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return;
         }
 
-        UpdateOccupied((container.Owner, storage));
-
-        if (!ItemFitsInGridLocation((itemEnt.Owner, itemEnt.Comp), (container.Owner, storage), loc))
-        {
-            ContainerSystem.Remove(itemEnt.Owner, container, force: true);
-        }
+        RelocateResizedItem(itemEnt, container, storage, loc); // Starlight-edit
     }
 
     private void OnNestedStorageCvar(bool obj)
@@ -325,13 +315,28 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!UI.IsUiOpen(uid, args.UiKey))
         {
             UpdateAppearance((uid, storageComp, null));
+            // Starlight - start
             if (!_tag.HasTag(args.Actor, storageComp.SilentStorageUserTag))
-                Audio.PlayPredicted(storageComp.StorageCloseSound, uid, args.Actor);
+                Audio.PlayPredicted(storageComp.StorageCloseSound, uid,
+                    _remoteControl.GetPredictedAudioUser(args.Actor));
+            // Starlight - end
         }
     }
 
+    #region Starlight
+    private partial bool HandleStarlightStrippableStorageVerb(
+        EntityUid uid,
+        StorageComponent component,
+        GetVerbsEvent<ActivationVerb> args);
+    #endregion
+
     private void AddUiVerb(EntityUid uid, StorageComponent component, GetVerbsEvent<ActivationVerb> args)
     {
+        // Starlight - start
+        if (HandleStarlightStrippableStorageVerb(uid, component, args))
+            return;
+        // Starlight - end
+
         if (component.ShowVerb == false || !CanInteract(args.User, (uid, component), args.CanAccess && args.CanInteract))
             return;
 
@@ -472,7 +477,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         if (!silent && !_tag.HasTag(entity, storageComp.SilentStorageUserTag))
         {
-            Audio.PlayPredicted(storageComp.StorageOpenSound, uid, entity);
+            // Starlight - start
+            Audio.PlayPredicted(storageComp.StorageOpenSound, uid,
+                _remoteControl.GetPredictedAudioUser(entity));
+            // Starlight - end
 
             if (useDelay != null)
                 UseDelay.TryResetDelay((uid, useDelay), id: OpenUiUseDelayID);
@@ -759,8 +767,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
         // If we picked up at least one thing, play a sound and do a cool animation!
         if (successfullyInserted.Count > 0)
         {
+            // Starlight - start
             if (!_tag.HasTag(args.User, component.SilentStorageUserTag))
-                Audio.PlayPredicted(component.StorageInsertSound, uid, args.User, _audioParams);
+                Audio.PlayPredicted(component.StorageInsertSound, uid,
+                    _remoteControl.GetPredictedAudioUser(args.User), _audioParams);
+            // Starlight - end
             EntityManager.RaiseSharedEvent(new AnimateInsertingEntitiesEvent(
                 GetNetEntity(uid),
                 GetNetEntityList(successfullyInserted),
@@ -806,7 +817,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
                 && storage.Comp.StorageRemoveSound != null
                 && !_tag.HasTag(player, storage.Comp.SilentStorageUserTag))
             {
-                Audio.PlayPredicted(storage.Comp.StorageRemoveSound, storage, player, _audioParams);
+                // Starlight - start
+                Audio.PlayPredicted(storage.Comp.StorageRemoveSound, storage,
+                    _remoteControl.GetPredictedAudioUser(player), _audioParams);
+                // Starlight - end
             }
 
             return;
@@ -875,17 +889,16 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!TryGetEntity(msg.ItemEnt, out var itemUid) || !TryComp(itemUid, out ItemComponent? itemComp))
             return;
 
-        var localPlayer = args.SenderSession.AttachedEntity;
         var itemEnt = new Entity<ItemComponent?>(itemUid.Value, itemComp);
 
         // Validate the source storage
         if (!TryGetStorageLocation(itemEnt, out var container, out _, out _) ||
-            !ValidateInput(args, GetNetEntity(container.Owner), out _, out _))
+            !ValidateInput(args, GetNetEntity(container.Owner), out var sourcePlayer, out _))
         {
             return;
         }
 
-        if (!TryComp(localPlayer, out HandsComponent? handsComp) || !_sharedHandsSystem.TryPickup(localPlayer.Value, itemEnt, handsComp: handsComp, animate: false))
+        if (!_sharedHandsSystem.TryPickup(sourcePlayer.AsNullable(), itemEnt, handsComp: sourcePlayer.Comp, animate: false))
             return;
 
         // Validate the target storage
@@ -896,7 +909,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
             LogType.Storage,
             LogImpact.Low,
             $"{ToPrettyString(player):player} is inserting {ToPrettyString(item):item} into {ToPrettyString(storage):storage}");
-        InsertAt(storage!, item!, msg.Location, out _, player, stackAutomatically: false);
+        // Starlight - start
+        if (InsertAt(storage!, item!, msg.Location, out _, player, stackAutomatically: false))
+        {
+            if (args.SenderSession.AttachedEntity != player.Owner) // Starlight
+                RaiseLocalEvent(new RemoteControlInventoryChangedEvent(player.Owner)); // Starlight
+        }
+        // Starlight - end
     }
 
     private void OnInsertItemIntoLocation(StorageInsertItemIntoLocationEvent msg, EntitySessionEventArgs args)
@@ -908,7 +927,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
             LogType.Storage,
             LogImpact.Low,
             $"{ToPrettyString(player):player} is inserting {ToPrettyString(item):item} into {ToPrettyString(storage):storage}");
-        InsertAt(storage!, item!, msg.Location, out _, player, stackAutomatically: false);
+        // Starlight - start
+        if (InsertAt(storage!, item!, msg.Location, out _, player, stackAutomatically: false))
+        {
+            if (args.SenderSession.AttachedEntity != player.Owner) // Starlight
+                RaiseLocalEvent(new RemoteControlInventoryChangedEvent(player.Owner)); // Starlight
+        }
+        // Starlight - end
     }
 
     private void OnSaveItemLocation(StorageSaveItemLocationEvent msg, EntitySessionEventArgs args)
@@ -1081,10 +1106,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
         {
             Insert(target, entity, out _, user: user, targetComp, playSound: false);
         }
+        // Starlight - start
         if (user != null
             && (!_tag.HasTag(user.Value, sourceComp.SilentStorageUserTag)
                 || !_tag.HasTag(user.Value, targetComp.SilentStorageUserTag)))
-            Audio.PlayPredicted(sourceComp.StorageInsertSound, target, user, _audioParams);
+            Audio.PlayPredicted(sourceComp.StorageInsertSound, target,
+                _remoteControl.GetPredictedAudioUser(user), _audioParams);
+        // Starlight - end
     }
 
     // Starlight-begin: transfer to material storage
@@ -1116,7 +1144,12 @@ public abstract partial class SharedStorageSystem : EntitySystem
         }
         if (user != null
             && !_tag.HasTag(user.Value, sourceComp.SilentStorageUserTag))
-            Audio.PlayPredicted(sourceComp.StorageInsertSound, target, user, _audioParams);
+        {
+            // Starlight - start
+            Audio.PlayPredicted(sourceComp.StorageInsertSound, target,
+                _remoteControl.GetPredictedAudioUser(user), _audioParams);
+            // Starlight - end
+        }
     }
     // Starlight-end: transfer to material storage
 
@@ -1301,8 +1334,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
             if (!ContainerSystem.Insert(insertEnt, storageComp.Container))
                 return false;
 
+            // Starlight - start
             if (canPlaySound)
-                Audio.PlayPredicted(storageComp.StorageInsertSound, uid, user, _audioParams);
+                Audio.PlayPredicted(storageComp.StorageInsertSound, uid,
+                    _remoteControl.GetPredictedAudioUser(user), _audioParams);
+            // Starlight - end
 
             return true;
         }
@@ -1331,8 +1367,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return false;
         }
 
+        // Starlight - start
         if (canPlaySound)
-            Audio.PlayPredicted(storageComp.StorageInsertSound, uid, user, _audioParams);
+            Audio.PlayPredicted(storageComp.StorageInsertSound, uid,
+                _remoteControl.GetPredictedAudioUser(user), _audioParams);
+        // Starlight - end
 
         return true;
     }
@@ -2029,10 +2068,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         player = default;
         storage = default;
 
-        if (args.SenderSession.AttachedEntity is not { } playerUid)
-            return false;
-
-        if (!TryComp(playerUid, out HandsComponent? hands) || hands.Count == 0)
+        if (args.SenderSession.AttachedEntity is not { } controllerUid)
             return false;
 
         if (!TryGetEntity(netStorage, out var storageUid))
@@ -2041,12 +2077,26 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!TryComp(storageUid, out StorageComponent? storageComp))
             return false;
 
+        if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, controllerUid)) // Starlight
+            return false;
+
+        var playerUid = controllerUid; // Starlight
+        var remoteControlCheck = new RemoteControlInteractionCheckEvent(controllerUid, storageUid.Value); // Starlight
+        RaiseLocalEvent(ref remoteControlCheck); // Starlight
+        if (remoteControlCheck.RemoteEntity is { } remoteEntity)
+        {
+            if (!_net.IsClient && !remoteControlCheck.Allowed)
+                return false;
+
+            playerUid = remoteEntity; // Starlight
+        }
+
+        if (!TryComp(playerUid, out HandsComponent? hands) || hands.Count == 0)
+            return false;
+
         // TODO STORAGE use BUI events
         // This would automatically validate that the UI is open & that the user can interact.
         // However, we still need to manually validate that items being used are in the users hands or in the storage.
-        if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, playerUid))
-            return false;
-
         if (!ActionBlocker.CanInteract(playerUid, storageUid))
             return false;
 

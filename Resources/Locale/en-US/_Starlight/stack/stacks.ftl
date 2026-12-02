@@ -60,6 +60,7 @@ stack-adamantine = {$amount ->
 
 stack-bluespace-tile = bluespace tile
 stack-sepia-xenobiology-tile = sepia tile
+stack-light-tile = light floor tile
 
 stack-brutepack = {$amount ->
     [1] brutepack
@@ -150,4 +151,9 @@ stack-abyssium-bar = {$amount ->
 stack-sandbag = {$amount ->
     [1] sandbag
     *[other] sandbags
+}
+
+stack-chitin = {$amount ->
+    [1] glob of chitinous wax
+    *[other] globs of chitinous wax
 }

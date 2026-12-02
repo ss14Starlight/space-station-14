@@ -1762,7 +1762,7 @@
       - XenoborgModuleSecondaryWeapon
   - type: ItemBorgModule
     hands:
-    - item: WeaponTileGun
+    - item: WeaponTileGunEmpty
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-tile-module }
   - type: Tag
