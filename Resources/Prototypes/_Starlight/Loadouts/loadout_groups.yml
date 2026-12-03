@@ -744,6 +744,8 @@
   - CommonSatchel
   - CommonDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: MiningSpecialistPDA

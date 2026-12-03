@@ -101,10 +101,18 @@ highp float fovVisibility(highp vec2 diff)
     return max(lit, variance / (variance + d * d));
 }
 
+bool hardFovVisible(highp vec2 diff)
+{
+    highp float angle = atan(diff.y, -diff.x) / PI;
+    highp vec2 moments = zClydeShadowDepthUnpack(texture2D(FOV_TEXTURE, vec2((angle + 1.0) / 2.0, 0.75)));
+    return moments.x - 0.75 / 32.0 >= length(diff);
+}
+
 void fragment()
 {
     highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
     highp float visible = fovEnabled > 0.5 ? fovVisibility(world - eyePosition) : 1.0;
+    highp float onScreen = fovEnabled > 0.5 && !hardFovVisible(world - eyePosition) ? 0.0 : 1.0;
     // Wraps once an hour, a single jump is not noticeable.
     highp float time = mod(TIME, 3600.0);
 
@@ -150,7 +158,7 @@ void fragment()
         highp vec3 lightRgb = texture2D(LIGHT_TEXTURE, Pos).rgb;
         highp float peak = max(lightRgb.r, max(lightRgb.g, lightRgb.b));
         // Only bright light near lamps shows dust, the rest of the room stays clean.
-        highp float lit = smoothstep(0.5, 1.2, peak);
+        highp float lit = smoothstep(0.5, 1.2, peak) * onScreen;
         if (lit > 0.0)
         {
             highp float mote = dustLayer(world, time, 0.55, 0.0, vec2(0.03, -0.045))
@@ -161,7 +169,7 @@ void fragment()
 
     if (gloss > 0.0 && lightAvailable > 0.5)
     {
-        highp float wet = texture2D(WET_TEXTURE, Pos).a * gloss;
+        highp float wet = texture2D(WET_TEXTURE, Pos).a * gloss * onScreen;
         if (wet > 0.003)
         {
             // A wet floor gives back a little of the light falling on it.

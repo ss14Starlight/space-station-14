@@ -1,0 +1,16 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+# Tags that classify JobIconPrototypes for console icon pickers (see JobIconPrototype.Tags)
+- type: Tag
+  id: JobIconAssistantManager
+
+- type: Tag
+  id: JobIconCentComm
+
+- type: Tag
+  id: JobIconCrew
+
+- type: Tag
+  id: JobIconSalvage
+
+- type: Tag
+  id: JobIconSyndicate
