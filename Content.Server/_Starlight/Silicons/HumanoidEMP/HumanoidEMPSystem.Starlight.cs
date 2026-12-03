@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 using Content.Server._Starlight.Medical.Body.Systems;
 using Content.Shared._FarHorizons.Silicons.HumanoidEMP;
 using Content.Shared.Examine;
@@ -35,5 +36,4 @@ public sealed partial class HumanoidEMPSystem
         if (args.IsInDetailsRange)
             args.PushText(Loc.GetString("emp-grenade-strength-description", ("empStrength", ent.Comp.Strength)), 10);
     }
-
 }
