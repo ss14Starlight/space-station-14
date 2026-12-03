@@ -1,8 +1,122 @@
-- type: !PartialOnly entity
+- type: !PartialOnly 'entity'
   id: XenoborgEngi
+  suffix: Empty Chassis
   components:
+  - type: BorgTransponder
+    sprite:
+      sprite: Mobs/Silicon/Chassis/xeno_engi.rsi
+      state: borg
+  - type: Sprite
+    sprite: Mobs/Silicon/Chassis/xeno_engi.rsi
+    layers:
+    - !CombineIndex:0 state: borg
+    - !CombineIndex:1 state: borg_e
+    - !CombineIndex:2 state: borg_l
+  - type: BorgChassis
+    maxModules: 8
+    hasMindState: borg_e
+    noMindState: borg_e_r
+  - type: ContainerFill
+    containers:
+      borg_brain: !Remove ''
+      borg_module:
+      - !Index:3 'XenoborgModuleRCD'
+      - !Remove 'BorgModuleRCD'
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        blacklist:
+          tags:
+          - MechReactor
   - type: ShowHealthBars
     damageContainers:
     - IPC
     - Hybrid
     - MoffDemonInorganic
+
+- type: !PartialOnly 'entity'
+  id: XenoborgHeavy
+  suffix: Empty Chassis
+  components:
+  - type: BorgTransponder
+    sprite:
+      sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+      state: borg
+  - type: Sprite
+    sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+    layers:
+    - !CombineIndex:0 state: borg
+    - !CombineIndex:1 state: borg_e
+    - !CombineIndex:2 state: borg_l
+  - type: BorgChassis
+    hasMindState: borg_e
+    noMindState: borg_e_r
+  - type: MobThresholds
+    thresholds:
+      250: !Remove ''
+      750: !Remove ''
+      150: Critical
+      400: Dead
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 trigger: !type:DamageTrigger
+        damage: 112
+    - !CombineIndex:1 trigger: !type:DamageTrigger
+        damage: 400
+  - type: ContainerFill
+    containers:
+      borg_brain: !Remove ''
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        blacklist:
+          tags:
+          - MechReactor
+
+- type: !PartialOnly 'entity'
+  id: XenoborgScout
+  suffix: Empty Chassis
+  components:
+  - type: BorgTransponder
+    sprite:
+      sprite: Mobs/Silicon/Chassis/xeno_scout.rsi
+      state: borg
+  - type: Sprite
+    sprite: Mobs/Silicon/Chassis/xeno_scout.rsi
+    layers:
+    - !CombineIndex:0 state: borg
+    - !CombineIndex:1 state: borg_e
+    - !CombineIndex:2 state: borg_l
+  - type: BorgChassis
+    maxModules: 5
+    hasMindState: borg_e
+    noMindState: borg_e_r
+  - type: ContainerFill
+    containers:
+      borg_brain: !Remove ''
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        blacklist:
+          tags:
+          - MechReactor
+
+- type: !PartialOnly entity
+  id: XenoborgStealth
+  suffix: Empty Chassis
+
+- type: !PartialOnly entity
+  id: XenoborgEngiPrinted
+  suffix: Empty MMI
+
+- type: !PartialOnly entity
+  id: XenoborgHeavyPrinted
+  suffix: Empty MMI
+
+- type: !PartialOnly entity
+  id: XenoborgScoutPrinted
+  suffix: Empty MMI
+
+- type: !PartialOnly entity
+  id: XenoborgStealthPrinted
+  suffix: Empty MMI
