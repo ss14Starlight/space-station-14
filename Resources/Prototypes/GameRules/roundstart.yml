@@ -360,20 +360,24 @@
   - type: XenoborgsRule
   - type: RuleGrids
   - type: LoadMapRule
-    gridPath: /Maps/Shuttles/mothership.yml
+    gridPath: /Maps/_Starlight/Shuttles/mothership.yml # Starlight
   - type: AntagMultipleRoleSpawner
     antagRoleToPrototypes:
       MothershipCore: [ MothershipCore ]
-      Xenoborg: [ XenoborgEngi, XenoborgHeavy, XenoborgScout, XenoborgStealth ]
+      Xenoborg: [ XenoborgStealth, XenoborgScout, XenoborgHeavy, XenoborgEngi, XenoborgStealth, XenoborgScout, XenoborgHeavy, XenoborgEngi ] # Starlight
     pickAndTake: true
   - type: AntagSelection
     selectionTime: PrePlayerSpawn
-    antags:
-    - !type:FixedAntagCount
-      proto: MothershipCore
-    - !type:FixedAntagCount
+    antags: # Starlight start, breaks test if we do this with partials, so we have to do this the hard way
+    - !type:LinearAntagCount
       proto: Xenoborg
-      count: 4
+      playerRatio: 20
+      useTotalPlayerCount: true
+      range:
+        min: 4
+        max: 8
+    - !type:FixedAntagCount
+      proto: MothershipCore # Starlight end
   - type: DynamicRuleCost
     cost: 100
 
