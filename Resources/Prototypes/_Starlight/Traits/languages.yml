@@ -559,7 +559,7 @@
         - Experiment
       inverted: true
 
-- type: trait       
+- type: trait
   id: Vespic
   name: trait-language-vespic-name
   description: trait-language-vespic-desc
