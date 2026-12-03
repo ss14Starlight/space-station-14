@@ -18,7 +18,7 @@
   reagents:
     Honey: 10
   solids:
-    MaterialWoodPlank: 2
+    MaterialWoodPlank1: 2
 
 - type: microwaveMealRecipe
   id: RecipeHoneyLoaf
