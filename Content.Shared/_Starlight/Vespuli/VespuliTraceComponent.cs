@@ -10,8 +10,12 @@ public sealed partial class VespuliTraceComponent : Component
     public SoundSpecifier TriggerSound = new SoundPathSpecifier("/Audio/_Starlight/Voice/Vespuli/vespuli_exclaim.ogg");
 
     [DataField]
+    [AutoNetworkedField]
     public string Phrase = string.Empty;
 
+    [AutoNetworkedField]
     public EntityUid? Owner;
+
+    [AutoNetworkedField]
     public string OwnerName = string.Empty;
 }

@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Content.Shared._Starlight.Vespuli.Components;
 using Content.Shared._Starlight.Scent.Components;
+using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Eye;
@@ -25,6 +26,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
     [Dependency] private StepTriggerSystem _stepTrigger = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
@@ -36,22 +38,22 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
         SubscribeLocalEvent<VespuliTraceActionComponent, ComponentStartup>(OnActionStartup);
         SubscribeLocalEvent<VespuliTraceActionComponent, ComponentShutdown>(OnActionShutdown);
+        SubscribeLocalEvent<VespuliTraceActionComponent, MapInitEvent>(OnVespuliTraceViewerMapInit);
+        SubscribeLocalEvent<VespuliTraceActionComponent, ComponentRemove>(OnVespuliTraceViewerRemove);
+        SubscribeLocalEvent<VespuliTraceActionComponent, GetVisMaskEvent>(OnVespuliTraceGetVisMask);
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggerAttemptEvent>(OnVespuliTraceStepAttempt);
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggeredOffEvent>(OnVespuliTraceTriggered);
         SubscribeLocalEvent<VespuliTraceComponent, AfterFlashedEvent>(OnVespuliTraceFlashed);
-        SubscribeLocalEvent<VespuliTraceComponent, MapInitEvent>(OnVespuliTraceMapInit);
-        SubscribeLocalEvent<VespuliTraceComponent, ComponentRemove>(OnVespuliTraceRemove);
-        SubscribeLocalEvent<VespuliTraceComponent, GetVisMaskEvent>(OnVespuliTraceGetVisMask);
         SubscribeLocalEvent<VespuliTraceActionEvent>(OnSpawnTrace);
     }
 
-    private void OnVespuliTraceMapInit(EntityUid uid, VespuliTraceComponent component, MapInitEvent args) =>
+    private void OnVespuliTraceViewerMapInit(EntityUid uid, VespuliTraceActionComponent component, MapInitEvent args) =>
         _eye.RefreshVisibilityMask(uid);
 
-    private void OnVespuliTraceRemove(EntityUid uid, VespuliTraceComponent component, ComponentRemove args) =>
+    private void OnVespuliTraceViewerRemove(EntityUid uid, VespuliTraceActionComponent component, ComponentRemove args) =>
         _eye.RefreshVisibilityMask(uid);
 
-    private void OnVespuliTraceGetVisMask(Entity<VespuliTraceComponent> ent, ref GetVisMaskEvent args) =>
+    private void OnVespuliTraceGetVisMask(Entity<VespuliTraceActionComponent> ent, ref GetVisMaskEvent args) =>
         args.VisibilityMask |= (int) VisibilityFlags.VespuliTrace;
 
     private void OnActionStartup(EntityUid uid, VespuliTraceActionComponent component, ComponentStartup args) =>
@@ -117,17 +119,22 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller) && smeller.Sniffing;
         if (!HasTraceAction(target) && !canSmellTrace)
             return;
-        _chat.TrySendInGameICMessage(
-            uid,
-            component.Phrase,
-            InGameICChatType.Speak,
-            hideChat: false,
-            nameOverride: component.OwnerName);
+        if (TryComp<ActorComponent>(target, out var actor))
+        {
+            var wrappedMessage = _chat.WrapPublicMessage(uid, component.OwnerName, component.Phrase);
+            _chatManager.ChatMessageToOne(
+                ChatChannel.Local,
+                component.Phrase,
+                wrappedMessage,
+                uid,
+                false,
+                actor.PlayerSession.Channel);
+        }
         _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
 
         // Play trigger sound
-        _audio.PlayPvs(component.TriggerSound, uid, AudioParams.Default.WithVolume(1f));
+        _audio.PlayEntity(component.TriggerSound, target, uid, AudioParams.Default.WithVolume(1f));
     }
 
     private bool HasTraceAction(EntityUid uid)
