@@ -30,7 +30,6 @@ public sealed partial class HeatExchangerSystem : EntitySystem
             return;
         var air = pipeNet.Air;
 
-        // onwards from here, everything is identical to upstream but using "air" instead of "xfer" as there is no transfer in an inline radiator
         var dt = args.dt;
         float CAir = _atmosphereSystem.GetHeatCapacity(air, true);
 
@@ -55,13 +54,22 @@ public sealed partial class HeatExchangerSystem : EntitySystem
         if (hasEnv)
             TdivQ += 1f / CEnv;
 
+        // scale the heat transfer based on the heat capacity of the radiator's pipe node over the heat capacity of the entire pipenet
+        if (pipe.Air.Volume <= 0f)
+            return;
+        var pipeAir = pipe.Air.Clone();
+        pipeAir.Multiply(pipe.Volume / pipe.Air.Volume);
+        pipeAir.Volume = pipe.Volume;
+        float CPipe = _atmosphereSystem.GetHeatCapacity(pipeAir, true);
+        float coolingScale = Math.Clamp(CPipe / CAir, 0f, 1f);
+
         // Radiation
         float dTR = air.Temperature - radTemp;
         float dTRA = MathF.Abs(dTR);
         float a0 = tileLoss / MathF.Pow(Atmospherics.T20C, 4);
         float kR = comp.alpha * a0 * TdivQ;
         float dT2R = dTR * MathF.Pow((1f + (3f * kR * dt * dTRA * dTRA * dTRA)), -1f / 3f);
-        float dER = (dTR - dT2R) / TdivQ;
+        float dER = ((dTR - dT2R) / TdivQ) * coolingScale;
 
         _atmosphereSystem.AddHeat(air, -dER);
 
@@ -72,7 +80,7 @@ public sealed partial class HeatExchangerSystem : EntitySystem
             float dT = air.Temperature - environment.Temperature;
             float k = comp.K * TdivQ;
             float dT2 = dT * MathF.Exp(-k * dt);
-            float dE = (dT - dT2) / TdivQ;
+            float dE = ((dT - dT2) / TdivQ) * coolingScale;
             _atmosphereSystem.AddHeat(air, -dE);
             _atmosphereSystem.AddHeat(environment, dE);
         }
