@@ -53,14 +53,14 @@ public sealed partial class SineWaveAnimationSystem : EntitySystem
     {
         if (sineComp is { TotalTimeX.TotalSeconds: 0, XWave: not null })
         {
-            sineComp.TotalTimeX = sineComp.XWave.Value.PhaseOffset ??
-                                  TimeSpan.FromSeconds(_random.NextDouble(0, sineComp.XWave.Value.Period.TotalSeconds));
+            sineComp.TotalTimeX = sineComp.XWave.Value.PhaseOffset
+                ?? TimeSpan.FromSeconds(_random.NextDouble(0, sineComp.XWave.Value.Period.TotalSeconds));
         }
 
         if (sineComp is { TotalTimeY.TotalSeconds: 0, YWave: not null })
         {
-            sineComp.TotalTimeY = sineComp.YWave.Value.PhaseOffset ??
-                                  TimeSpan.FromSeconds(_random.NextDouble(0, sineComp.YWave.Value.Period.TotalSeconds));
+            sineComp.TotalTimeY = sineComp.YWave.Value.PhaseOffset
+                ?? TimeSpan.FromSeconds(_random.NextDouble(0, sineComp.YWave.Value.Period.TotalSeconds));
         }
 
         var rotationKeyFrames = new List<AnimationTrackProperty.KeyFrame>();
