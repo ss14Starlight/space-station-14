@@ -16,14 +16,13 @@
 - type: entity
   parent: BaseAction
   id: ActionSpawnTrace
-  name: PheromoneTrace
+  name: Pheromone Trace
   description: Spread pheromones to scribble messages that only Vespuli can understand.
   components:
   - type: Action
     icon:
-      sprite: Interface/Actions/carp_rift.rsi
+      sprite: _Starlight/Effects/vespulitrace.rsi
       state: icon
-    useDelay: 1
-    priority: 3
+    useDelay: 30
   - type: InstantAction
     event: !type:VespuliTraceActionEvent
