@@ -21,5 +21,5 @@ public sealed partial class FirePatterComponent : Component
     public int PatDamage = 5; // same damage as burning hand on a lightbulb
 
     [DataField, AutoNetworkedField]
-    public bool CanBeFirePatted = true;
+    public bool CanFirePat = true;
 }

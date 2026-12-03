@@ -27,7 +27,7 @@ public sealed partial class FlammableSystem : EntitySystem
             return;
 
         var user = args.User;
-        if (!TryComp<FirePatterComponent>(user, out var patter))
+        if (!TryComp<FirePatterComponent>(user, out var patter) || !patter.CanFirePat)
             return;
 
         if (!TryComp<FlammableComponent>(ent.Owner, out var flammable))
