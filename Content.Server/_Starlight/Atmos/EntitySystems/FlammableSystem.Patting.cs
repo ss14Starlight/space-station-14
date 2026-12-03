@@ -20,6 +20,8 @@ public sealed partial class FlammableSystem : EntitySystem
     private static readonly SoundSpecifier _patBurnSound = new SoundPathSpecifier("/Audio/Effects/lightburn.ogg");
     private static readonly SoundSpecifier _patSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
     private static readonly ProtoId<DamageTypePrototype> HeatDamageType = "Heat";
+
+    [SubscribeLocalEvent]
     private void OnCanBeFirePattedInteractHand(Entity<CanBeFirePattedComponent> ent, ref InteractHandEvent args)
     {
 

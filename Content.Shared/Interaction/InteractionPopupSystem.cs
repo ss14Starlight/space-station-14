@@ -121,8 +121,9 @@ public sealed partial class InteractionPopupSystem : EntitySystem
             RaiseLocalEvent(target, ref ev);
         }
 
-        var suppressInteraction = HasComp<SuppressInteractionComponent>(uid); // Starlight - suppress interactions
-        if (!suppressInteraction) // Starlight - suppress interactions
+        // Starlight start - suppress interactions
+        var suppressInteraction = HasComp<SuppressInteractionComponent>(uid);
+        if (!suppressInteraction)
         {
             if (!string.IsNullOrEmpty(component.MessagePerceivedByOthers))
             {
@@ -131,10 +132,12 @@ public sealed partial class InteractionPopupSystem : EntitySystem
                 _popupSystem.PopupEntity(msgOthers, uid, Filter.PvsExcept(user, entityManager: EntityManager), true);
             }
         }
+        // Starlight end - suppress interactions
 
         if (!predict)
         {
-            if (!suppressInteraction) // Starlight - suppress interactions
+            // Starlight start - suppress interactions
+            if (!suppressInteraction)
             {
                 _popupSystem.PopupEntity(msg, uid, user);
 
@@ -143,6 +146,7 @@ public sealed partial class InteractionPopupSystem : EntitySystem
                 else
                     _audio.PlayEntity(sfx, Filter.Entities(user, target), target, false);
             }
+            // Starlight end - suppress interactions
             return;
         }
 
