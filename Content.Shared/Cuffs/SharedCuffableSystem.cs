@@ -84,7 +84,7 @@ namespace Content.Shared.Cuffs
             SubscribeLocalEvent<CuffableComponent, PullStoppedMessage>(OnPull);
             SubscribeLocalEvent<CuffableComponent, DropAttemptEvent>(CheckAct);
             SubscribeLocalEvent<CuffableComponent, PickupAttemptEvent>(CheckAct);
-            SubscribeLocalEvent<CuffableComponent, AttackAttemptEvent>(CheckAct);
+            SubscribeLocalEvent<CuffableComponent, AttackAttemptEvent>(OnAttackAttempt); // Starlight-edit
             SubscribeLocalEvent<CuffableComponent, UseAttemptEvent>(CheckAct);
             SubscribeLocalEvent<CuffableComponent, InteractionAttemptEvent>(CheckInteract);
 
@@ -475,12 +475,7 @@ namespace Content.Shared.Cuffs
                 if (freeHands == 2)
                     break;
             }
-
-            if (_virtualItem.TrySpawnVirtualItemInHand(handcuff, uid, out var virtItem1))
-                EnsureComp<UnremoveableComponent>(virtItem1.Value);
-
-            if (_virtualItem.TrySpawnVirtualItemInHand(handcuff, uid, out var virtItem2))
-                EnsureComp<UnremoveableComponent>(virtItem2.Value);
+            _virtualItem.TrySpawnUnremoveableVirtualItemInHand(handcuff, uid, count: 2);
         }
 
         /// <summary>
@@ -494,14 +489,14 @@ namespace Content.Shared.Cuffs
             if (!_interaction.InRangeUnobstructed(handcuff, target))
                 return false;
 
+            // Starlight - start
+            if (TryComp<HandsComponent>(target, out var hands) &&
+                !CanAddNewCuffPair(target, hands, component))
+                return false;
+            // Starlight - end
+
             cuff.Used = true;
             Dirty(handcuff, cuff);
-
-            // if the amount of hands the target has is equal to or less than the amount of hands that are cuffed
-            // don't apply the new set of cuffs
-            // (how would you even end up with more cuffed hands than actual hands? either way accounting for it)
-            if (TryComp<HandsComponent>(target, out var hands) && GetCuffableHandCount(hands) <= component.CuffedHandCount) // Starlight
-                return false;
 
             // Starlight: borg handcuffs carry Unremoveable; strip it so TryDrop + Insert can proceed
             TryComp<BorgHandcuffComponent>(handcuff, out var borgCuff);
@@ -563,12 +558,14 @@ namespace Content.Shared.Cuffs
                 return true;
             }
 
-            if (cuffable.CuffedHandCount >= GetCuffableHandCount(hands)) // Starlight
+            // Starlight - start
+            if (!CanAddNewCuffPair(target, hands, cuffable))
             {
                 _popup.PopupClient(Loc.GetString("handcuff-component-target-has-no-free-hands-error",
                     ("targetName", Identity.Name(target, EntityManager, user))), user, user);
                 return true;
             }
+            // Starlight - end
 
             if (handcuffComponent.MustBeUsedFromHand /*Starlight*/ && !_hands.CanDrop(user, handcuff))
             {

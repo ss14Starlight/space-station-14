@@ -1,7 +1,9 @@
 using Robust.Shared.Serialization;
 using Robust.Shared.Map;
+using Robust.Shared.Timing;
 using Content.Shared.Atmos.Components;
-using Robust.Shared.Maths;
+using Content.Shared.Alert;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.Computers.RemoteControl;
 
@@ -12,7 +14,31 @@ public enum RemoteControlUIKey : byte
 }
 
 [Serializable, NetSerializable]
+public enum RemoteControlSettingsUIKey : byte
+{
+    Key,
+}
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlOpenSettingsMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed partial class RemoteControlOpenScreenMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlSetChannelMessage : BoundUserInterfaceMessage
+{
+    public string? Channel { get; init; }
+}
+
+[Serializable, NetSerializable]
 public sealed class RemoteControlToggleMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlToggleKnockdownMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlReleasePulledObjectMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public enum RemoteControlInteractionAction : byte
@@ -23,6 +49,7 @@ public enum RemoteControlInteractionAction : byte
     Shoot,
     Drop,
     Throw,
+    HeavyAttack,
 }
 
 [Serializable, NetSerializable]
@@ -33,7 +60,21 @@ public sealed class RemoteControlInteractionMessage : BoundUserInterfaceMessage
     public bool AltInteract { get; init; }
     public bool ActivateInWorld { get; init; }
     public RemoteControlInteractionAction Action { get; init; }
+    public GameTick Tick { get; init; }
     public AtmosPipeLayer? PipeLayer { get; init; }
+}
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlCloseQuickConstructionMessage : BoundUserInterfaceMessage
+{
+    public required NetEntity Item { get; init; }
+}
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlDragDropMessage : BoundUserInterfaceMessage
+{
+    public required NetEntity Dragged { get; init; }
+    public required NetEntity Target { get; init; }
 }
 
 [Serializable, NetSerializable]
@@ -91,6 +132,8 @@ public enum RemoteControlInventoryAction : byte
 {
     UseSlot,
     OpenStorage,
+    ActivateSlot,
+    AltActivateSlot,
 }
 
 [Serializable, NetSerializable]
@@ -98,4 +141,22 @@ public sealed class RemoteControlInventoryMessage : BoundUserInterfaceMessage
 {
     public required string Slot { get; init; }
     public required RemoteControlInventoryAction Action { get; init; }
+}
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlAlertMessage : BoundUserInterfaceMessage
+{
+    public required ProtoId<AlertPrototype> Alert { get; init; }
+}
+
+[Serializable, NetSerializable]
+public sealed class RemoteControlBuiOpenedByRemoteActorEvent(NetEntity uiEntity, Enum uiKey, NetEntity remoteActor)
+    : EntityEventArgs
+{
+    public readonly NetEntity UiEntity = uiEntity;
+    public readonly string UiKey = GetUiKeyIdentifier(uiKey);
+    public readonly NetEntity RemoteActor = remoteActor;
+
+    public static string GetUiKeyIdentifier(Enum uiKey)
+        => $"{uiKey.GetType().FullName}:{uiKey}";
 }

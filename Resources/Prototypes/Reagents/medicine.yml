@@ -1724,7 +1724,7 @@
     Bloodstream:
       effects:
         - !type:ReduceRotting
-          seconds: 20
+          seconds: 30 # Starlight: 20 -> 30
           conditions:
           #Patient must be dead and in a cryo tube (or something cold)
           - !type:TemperatureCondition
@@ -1921,9 +1921,8 @@
   metabolisms:
     Bloodstream:
       effects:
-      - !type:GenericStatusEffect
-        key: RadiationProtection
-        component: RadiationProtection
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectRadiationProtection
         time: 2
         type: Add
       - !type:HealthChange

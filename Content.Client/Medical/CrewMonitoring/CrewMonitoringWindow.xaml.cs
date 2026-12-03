@@ -48,6 +48,7 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow // Starligh
 
         NavMap.TrackedEntitySelectedAction += SetTrackedEntityFromNavMap;
         NavMap.MapClicked += OnNavMapClicked;  // Starlight
+        TrackingFilter.OnItemSelected += OnFilterSelected; //Starlight
     }
 
     public void Set(EntityUid? mapUid, EntityUid owner) // Starlight
@@ -396,24 +397,6 @@ public sealed partial class CrewMonitoringWindow : PopOutFancyWindow // Starligh
 
         UpdateSensorsTable(_trackedEntity, prevTrackedEntity);
     }
-
-    // Starlight-start
-    private void OnNavMapClicked(EntityCoordinates coordinates)
-    {
-        MapClicked?.Invoke(coordinates);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            NavMap.TrackedEntitySelectedAction -= SetTrackedEntityFromNavMap;
-            NavMap.MapClicked -= OnNavMapClicked;
-        }
-
-        base.Dispose(disposing);
-    }
-    // Starlight-end
 
     private void UpdateSensorsTable(NetEntity? currTrackedEntity, NetEntity? prevTrackedEntity)
     {

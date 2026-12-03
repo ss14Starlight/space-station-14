@@ -1,3 +1,4 @@
+using Content.Shared.Vehicle.Systems;
 using System.Linq;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -34,6 +35,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 {
     public static readonly EntProtoId StaminaLow = "StatusEffectStaminaLow";
 
+    [Dependency] private VehicleSystem _rideVehicles = default!; // Starlight
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private INetManager _net = default!;
@@ -45,6 +47,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] protected SharedStunSystem StunSystem = default!;
+
+    [Dependency] private EntityQuery<StaminaComponent> _stamQuery = default!;
 
     /// <summary>
     /// How much of a buffer is there between the stun duration and when stuns can be re-applied.
@@ -163,16 +167,17 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         if (ev.Cancelled)
             return;
 
-        var stamQuery = GetEntityQuery<StaminaComponent>();
         var toHit = new List<(EntityUid Entity, StaminaComponent Component)>();
 
         // Split stamina damage between all eligible targets.
-        foreach (var ent in args.HitEntities)
+        foreach (var hit in args.HitEntities)
         {
-            if (!stamQuery.TryGetComponent(ent, out var stam))
+            var ent = _rideVehicles.GetExposedOperatorOrSelf(hit); // Starlight
+            if (!_stamQuery.TryGetComponent(ent, out var stam))
                 continue;
 
-            toHit.Add((ent, stam));
+            if (!toHit.Contains((ent, stam))) // Starlight
+                toHit.Add((ent, stam));
         }
 
         var hitEvent = new StaminaMeleeHitEvent(toHit);
@@ -194,9 +199,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     }
 
     private void OnProjectileHit(EntityUid uid, StaminaDamageOnCollideComponent component, ref ProjectileHitEvent args)
-    {
-        OnCollide(uid, component, args.Target);
-    }
+        => OnCollide(uid, component, _rideVehicles.GetExposedOperatorOrSelf(args.Target)); // Starlight
 
     private void OnProjectileEmbed(EntityUid uid, StaminaDamageOnEmbedComponent component, ref EmbedEvent args)
     {
@@ -364,14 +367,13 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var stamQuery = GetEntityQuery<StaminaComponent>();
         var query = EntityQueryEnumerator<ActiveStaminaComponent>();
         var curTime = Timing.CurTime;
 
         while (query.MoveNext(out var uid, out _))
         {
             // Just in case we have active but not stamina we'll check and account for it.
-            if (!stamQuery.TryGetComponent(uid, out var comp) ||
+            if (!_stamQuery.TryComp(uid, out var comp) ||
                 comp.StaminaDamage <= 0f && !comp.Critical)
             {
                 RemComp<ActiveStaminaComponent>(uid);

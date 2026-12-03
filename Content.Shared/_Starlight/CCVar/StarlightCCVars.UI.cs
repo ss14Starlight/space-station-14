@@ -28,7 +28,7 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("ui.style_theme", "NanoTrasen", CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Accent color of the interface: window titles, headings, selected tabs, pressed buttons.
+    /// Accent color of the interface: window titles, headings, selected tabs.
     /// </summary>
     public static readonly CVarDef<string> StyleAccent =
         CVarDef.Create("ui.style_accent", "#D4D4D8", CVar.CLIENTONLY | CVar.ARCHIVE);
@@ -38,6 +38,24 @@ public sealed partial class StarlightCCVars
     /// </summary>
     public static readonly CVarDef<bool> StyleCustomAccent =
         CVarDef.Create("ui.style_custom_accent", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Secondary accent color of the interface: pressed buttons, selected list items, slider fills.
+    /// </summary>
+    public static readonly CVarDef<string> StyleSecondaryAccent =
+        CVarDef.Create("ui.style_secondary_accent", "#D4D4D8", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> StyleCustomSecondaryAccent =
+        CVarDef.Create("ui.style_custom_secondary_accent", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether classic-style decorations are used.
+    /// </summary>
+    public static readonly CVarDef<bool> StyleClassicDecor =
+        CVarDef.Create("ui.style_classic_decor", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> StyleClassicDecorExplicit =
+        CVarDef.Create("ui.style_classic_decor_explicit", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Show the old drag and drop job priority columns in the lobby, under the round info.
@@ -59,6 +77,30 @@ public sealed partial class StarlightCCVars
     /// </summary>
     public static readonly CVarDef<float> LobbyOpacity =
         CVarDef.Create("ui.lobby_opacity", 0.95f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether the chat in the lobby is collapsed to its header.
+    /// </summary>
+    public static readonly CVarDef<bool> LobbyChatCollapsed =
+        CVarDef.Create("ui.lobby_chat_collapsed", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether the ready and observe block sits above the lobby chat instead of below it.
+    /// </summary>
+    public static readonly CVarDef<bool> LobbyReadyOnTop =
+        CVarDef.Create("ui.lobby_ready_on_top", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether the character editor window filled the screen when last used, to open it that way again.
+    /// </summary>
+    public static readonly CVarDef<bool> CharacterSetupMaximized =
+        CVarDef.Create("ui.character_setup_maximized", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Which color model the color picker shows numbers for: 0 is RGB, 1 HSV, 2 HSL and 3 grayscale.
+    /// </summary>
+    public static readonly CVarDef<int> ColorPickerMode =
+        CVarDef.Create("ui.color_picker_mode", 1, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Where each button of the top menu bar goes: <c>Name=Pinned|Auto|Menu|Hidden;...</c>, see BarLayout.
@@ -157,6 +199,18 @@ public sealed partial class StarlightCCVars
     public static readonly CVarDef<bool> AdminGhostHudShowSatiationIcons =
         CVarDef.Create("ui.admin_ghost_satiation_icons", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    /// Whether this client shows tippy at all, admin-sent or not.
+    /// </summary>
+    public static readonly CVarDef<bool> TippyClientEnabled =
+        CVarDef.Create("ui.client_tippy_enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// How many recent chat messages are checked when stacking repeated messages.
+    /// 0 disables chat stacking.
+    /// </summary>
+    public static readonly CVarDef<int> ChatRepeatHistory =
+        CVarDef.Create("starlight.chat_repeat_history", 4, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
 
 public enum HeldItemShowMode
