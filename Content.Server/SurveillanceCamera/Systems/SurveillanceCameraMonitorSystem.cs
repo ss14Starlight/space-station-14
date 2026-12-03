@@ -210,10 +210,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         DisconnectCamera(uid, false, monitor);
     }
 
-    private void OnBoundUiOpen(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIOpenedEvent args)
-    {
-        AddViewer(uid, args.Actor, component);
-    }
+    private void OnBoundUiOpen(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIOpenedEvent args) => AddViewer(uid, args.Actor, component);
 
     private void OnBoundUiClose(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIClosedEvent args)
     {
