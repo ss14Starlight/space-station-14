@@ -232,6 +232,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 
         var targets = new List<(EntityUid entity, int depth)>();
         GetChainedElectrocutionTargets(targetUid, targets);
+        var shockedAnyTarget = false; // Starlight, apply cooldown if any target in the chain is shocked
         if (!electrified.RequirePower || electrified.UsesApcPower)
         {
             var lastRet = true;
@@ -246,9 +247,10 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     true,
                     electrified.SiemensCoefficient
                 );
+                shockedAnyTarget |= lastRet; // Starlight
             }
-            if (lastRet)
-                electrified.NextShock = _timing.CurTime + electrified.ShockDelay;
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
 
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
@@ -278,7 +280,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     TimeSpan.FromSeconds(electrified.ShockTime * MathF.Pow(RecursiveTimeMultiplier, depth) * timeScalar),
                     true,
                     electrified.SiemensCoefficient);
+                shockedAnyTarget |= lastRet; // Starlight
             }
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
+
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }

@@ -24,10 +24,7 @@ public sealed partial class TimerTriggerStatusControl : PollingItemStatusControl
         AddChild(_label);
     }
 
-    protected override Data PollData()
-    {
-        return new Data(_parent.Comp.Delay);
-    }
+    protected override Data PollData() => new(_parent.Comp.Delay);
 
     protected override void Update(in Data data)
     {

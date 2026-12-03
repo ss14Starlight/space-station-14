@@ -107,10 +107,6 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
     [DataField, AutoNetworkedField]
     public EntityUid? ToggleActionEntity;
 
-    // Starlight, expose pressure without networking the entire gas mixture.
-    [DataField, AutoNetworkedField]
-    public float TankPressure;
-
     /// <summary>
     ///     Tracks elapsed time between client pressure updates for this tank.
     /// </summary>

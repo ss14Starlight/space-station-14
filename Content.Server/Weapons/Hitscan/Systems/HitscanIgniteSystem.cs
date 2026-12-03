@@ -29,5 +29,4 @@ public sealed partial class HitscanIgniteSystem : EntitySystem
         if (TryComp<FlammableComponent>(target.Value, out var flamcmp))
             _flammable.AdjustFireStacks(target.Value, stackAmount, flamcmp, true);
     }
-
 }
