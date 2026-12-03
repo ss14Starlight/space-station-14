@@ -18,7 +18,7 @@ public sealed partial class MeleeWeaponSystem
     /// <summary>
     /// Does all of the melee effects for a player that are predicted, i.e. character lunge and weapon animation.
     /// </summary>
-    public override void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true)
+    public override void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true, EntityUid? remoteController = null) // Starlight
     {
         if (!Timing.IsFirstTimePredicted)
             return;
@@ -69,7 +69,9 @@ public sealed partial class MeleeWeaponSystem
                     angle *= -1;
             }
         }
-        // Starlight-end
+        sprite.NoRotation = false;
+        _sprite.SetSnapCardinals((animationUid, sprite), false);
+        // Starlight end
         _sprite.SetRotation((animationUid, sprite), localPos.ToWorldAngle());
 
         var xform = Transform(animationUid);
@@ -162,7 +164,6 @@ public sealed partial class MeleeWeaponSystem
 
         startRotation += spriteRotation;
         endRotation += spriteRotation;
-        sprite.Comp.NoRotation = true;
 
         return new Animation()
         {

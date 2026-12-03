@@ -10,3 +10,13 @@
   - MagazineShotgunTozExtended
   - MagazineShotgunTozEmpty
   - MagazineShotgunTozExtendedEmpty
+  - MagazinePistolSubMachineGunBottomMountedDDBase
+  - MagazinePistolSubMachineGunBottomMountedDDHP
+  - MagazinePistolSubMachineGunBottomMountedDDSP
+  - MagazinePistolSubMachineGunBottomMountedDDFMJ
+  - MagazinePistolSubMachineGunBottomMountedDDImprovised
+
+- type: latheRecipePack
+  id: SyndicateModularHudFramesStatic
+  recipes:
+  - ClothingEyesModularHudSyndicate

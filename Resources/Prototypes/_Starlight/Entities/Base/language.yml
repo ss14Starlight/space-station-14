@@ -33,6 +33,7 @@
       - Squeakish
       - ClassicalSign
       - CygniStandard
+      - Xeno
       - Vespic
 
 - type: entity
@@ -74,6 +75,9 @@
       - Squeakish
       - ClassicalSign
       - CygniStandard
+      - Xeno
+      - Xenoqueen
+      - Xenocongress
       - Vespic
 
 - type: entity
@@ -124,6 +128,8 @@
       - Squeakish
       - Vespic
       - Xeno
+      - Xenoqueen
+      - Xenocongress
       - Xenomind
       - ClassicalSign
       - CygniStandard
@@ -167,5 +173,7 @@
       - Squeakish
       - Vespic
       - Xeno
+      - Xenoqueen
+      - Xenocongress
       - ClassicalSign
       - CygniStandard

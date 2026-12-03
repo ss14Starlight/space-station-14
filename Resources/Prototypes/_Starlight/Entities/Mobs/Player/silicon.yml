@@ -92,7 +92,6 @@
     showOverlays: false
   - type: ArmorSparkEffect
     alwaysSparks: true
-  - type: CyborgSparkEffect
   - type: HealthExaminable
     examinableTypes:
       - Blunt

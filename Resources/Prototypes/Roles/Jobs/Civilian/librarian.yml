@@ -41,14 +41,9 @@
       - Sylvan
       - Terrum
       - Thaveyan
-      - VoxPidgin
-      - Sign
-      - Grumbakul
-      - Aielic
-      - Classical
-      - Lagomorphian
-      - Squeakish
       - Vespic
+      - VoxPidgin
+      - Xeno
       understands:
       - Aielic
       - Bubblish
@@ -72,14 +67,9 @@
       - Sylvan
       - Terrum
       - Thaveyan
-      - VoxPidgin
-      - Sign
-      - Grumbakul
-      - Aielic
-      - Classical
-      - Lagomorphian
-      - Squeakish
       - Vespic
+      - VoxPidgin
+      - Xeno
   # Starlight end
 
 - type: startingGear

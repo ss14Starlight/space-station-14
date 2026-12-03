@@ -1,0 +1,51 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AnomalyCoreShadow
+
+- type: Tag
+  id: BibleThwackRemovable
+
+- type: Tag
+  id: BulletUnarmedCollide
+
+- type: Tag
+  id: CasinoChip
+
+- type: Tag
+  id: CD
+
+- type: Tag
+  id: CDCase
+
+- type: Tag
+  id: ChonoLoke
+
+- type: Tag
+  id: ClownKudzu
+
+- type: Tag
+  id: FlatpackBlacklist
+
+- type: Tag
+  id: FloppyDisk # Artifact floppy storage trigger
+
+- type: Tag
+  id: MiningTicket
+
+- type: Tag
+  id: PlayingCardDeckBox
+
+- type: Tag
+  id: SalvageTicket
+
+- type: Tag
+  id: Skating
+
+- type: Tag
+  id: UnDissolvable
+
+- type: Tag
+  id: VinylSleeve # Storage whitelist: RecordMilkCrate, SyndicateMilkCrate
+
+- type: Tag
+  id: VinylSleeveFit
