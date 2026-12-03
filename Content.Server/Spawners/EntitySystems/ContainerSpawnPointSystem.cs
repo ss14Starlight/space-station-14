@@ -70,7 +70,7 @@ public sealed partial class ContainerSpawnPointSystem : EntitySystem
                     : spawnPoint.SpawnType != SpawnPointType.Job))
                 continue;
 
-            if (!IsJobAllowed(spawnPoint, args.Job))
+            if (!CanUseSpawnPoint((uid, spawnPoint), args))
                 continue;
 
             possibleContainers.Add((uid, spawnPoint, container, xform));
