@@ -1,20 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added dust motes, you can see small specks of dust drift in the bright light close to lamps. Can be disabled.
-    type: Add
-  id: 410672
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
-  - message: Added floor gloss, puddles and polished floors catch the light of nearby lamps.
-    type: Add
-  id: 410673
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
   - message: Added heat gaze, air shimmers over fires and burning things.
     type: Add
   id: 410674
@@ -2799,4 +2785,18 @@ Entries:
   id: 411071
   time: '2026-12-03T11:23:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7678
+- author: Talirson
+  changes:
+  - message: Removed slowdown from Elite Syndicate Suit, so now it won't affect on sprint/walk speed when you wear it.
+    type: Remove
+  id: 411072
+  time: '2026-12-03T11:44:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7676
+- author: Talirson
+  changes:
+  - message: Previous change also removed slowdown for Janitor and Engineering ERT suits since they share same stats.
+    type: Remove
+  id: 411073
+  time: '2026-12-03T11:44:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7676
 Order: -1
