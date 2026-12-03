@@ -156,12 +156,9 @@ public sealed partial class GhostThemeWindow : DefaultWindow
         }
 
         // Add tab buttons for each category, populate their lists.
-        Log.Debug($"States: {string.Join(", ", _themeStates.Keys)}");
         foreach (var (theme, category) in sorted)
         {
-            Log.Debug($"- Theme: {theme.ID}");
             if (!_themeStates.TryGetValue(theme.ID, out var state)) continue;
-            Log.Debug($"- State: {state}");
             if (theme.Private && !state.Available)
                 continue;
 
