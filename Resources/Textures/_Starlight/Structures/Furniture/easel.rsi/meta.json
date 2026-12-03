@@ -1,0 +1,71 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "State based copyright",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+  "states": [
+    {
+      "name": "easel_base",
+      "copyright": "Altered by BriocheBear, original sprite by WayisCool"
+    },
+    {
+      "name": "easel_canvas",
+      "copyright": "Altered by BriocheBear, original sprite by WayisCool"
+    },
+    {
+      "name": "canvas_base",
+      "copyright": "Altered by BriocheBear, original sprite by WayisCool"
+    },
+    {
+      "name": "canvas_starry",
+      "copyright": "Created by BriocheBear"
+    },
+    {
+      "name": "canvas_godo",
+      "copyright": "Created by BriocheBear"
+    },
+    {
+      "name": "canvas_ratking",
+      "copyright": "Created by xxhotgirl69 on github"
+    },
+    {
+      "name": "canvas_spooky",
+      "copyright": "Created by xxhotgirl69 on github"
+    },
+    {
+      "name": "canvas_cheesepizza",
+      "copyright": "Created by xxhotgirl69 on github"
+    },
+    {
+      "name": "canvas_pepperonipizza",
+      "copyright": "Created by xxhotgirl69 on github"
+    },
+    {
+      "name": "canvas_wave",
+      "copyright": "Created by EmoGarbage"
+    },
+    {
+      "name": "canvas_saturn",
+      "copyright": "Created by EmoGarbage"
+    },
+    {
+      "name": "canvas_skullcig",
+      "copyright": "Created by EmoGarbage"
+    },
+    {
+      "name": "canvas_vengeful_weh",
+      "copyright": "Created by to01 on Discord"
+    },
+    {
+      "name": "canvas_liminal",
+      "copyright": "Created by mintly on Discord"
+    },
+    {
+      "name": "canvas_felinoid_judgement",
+      "copyright": "Created by redead-ITA on Discord"
+    }
+  ]
+}

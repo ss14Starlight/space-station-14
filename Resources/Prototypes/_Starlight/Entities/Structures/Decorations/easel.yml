@@ -1,0 +1,372 @@
+- type: entity
+  id: EaselBase
+  parent: BaseStructure
+  name: easel
+  description: an easel, sturdy enough to hold a large canvas.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: easel_base
+  - type: ItemSlots
+    slots:
+      item:
+        name: item-slot-component-slot-name-easel-canvas
+        whitelist:
+          tags:
+          - CanvasBlank
+          - CanvasPaintedRK
+          - CanvasPaintedSpooky
+          - CanvasPaintedCheesePizza
+          - CanvasPaintedPepperoniPizza
+          - CanvasPaintedWave
+          - CanvasPaintedSaturn
+          - CanvasPaintedSkullCig
+          - CanvasPaintedStarry
+          - CanvasPaintedGodo
+          - CanvasPaintedVengefulWeh
+          - CanvasPaintedLiminal
+          - CanvasPaintedFelinoidJudgement
+  - type: ItemMapper
+    mapLayers:
+      easel_canvas:
+        whitelist:
+          tags:
+            - CanvasBlank
+      canvas_ratking:
+        whitelist:
+          tags:
+            - CanvasPaintedRK
+      canvas_spooky:
+        whitelist:
+          tags:
+            - CanvasPaintedSpooky
+      canvas_cheesepizza:
+        whitelist:
+          tags:
+            - CanvasPaintedCheesePizza
+      canvas_pepperonipizza:
+        whitelist:
+          tags:
+            - CanvasPaintedPepperoniPizza
+      canvas_wave:
+        whitelist:
+          tags:
+            - CanvasPaintedWave
+      canvas_saturn:
+        whitelist:
+          tags:
+            - CanvasPaintedSaturn
+      canvas_skullcig:
+        whitelist:
+          tags:
+            - CanvasPaintedSkullCig
+      canvas_starry:
+        whitelist:
+          tags:
+            - CanvasPaintedStarry
+      canvas_godo:
+        whitelist:
+          tags:
+            - CanvasPaintedGodo
+      canvas_vengeful_weh:
+        whitelist:
+          tags:
+            - CanvasPaintedVengefulWeh
+      canvas_liminal:
+        whitelist:
+          tags:
+           - CanvasPaintedLiminal
+      canvas_felinoid_judgement:
+        whitelist:
+          tags:
+           - CanvasPaintedFelinoidJudgement
+  - type: Appearance
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Pullable
+  - type: Anchorable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+        showEnts: False
+        occludes: True
+      item: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+  - type: Transform
+    noRot: true
+  - type: Construction
+    graph: EaselSL
+    node: easelBase
+
+- type: entity
+  id: BlankCanvas
+  parent: BaseItem
+  name: blank canvas
+  description: a blank canvas, waiting to be made into a masterpiece.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_base
+  - type: Item
+    size: Large
+  - type: MultiHandedItem
+  - type: Tag
+    tags:
+    - CanvasBlank
+  - type: Construction
+    graph: EaselSL
+    node: canvasBlank
+
+- type: entity
+  id: PaintedCanvasRK
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Rat King
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_ratking
+  - type: Tag
+    tags:
+    - CanvasPaintedRK
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedRK
+
+- type: entity
+  id: PaintedCanvasSpooky
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Spooky
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_spooky
+  - type: Tag
+    tags:
+    - CanvasPaintedSpooky
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedSpooky
+
+- type: entity
+  id: PaintedCanvasCheesePizza
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Cheese Pizza
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_cheesepizza
+  - type: Tag
+    tags:
+    - CanvasPaintedCheesePizza
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedCheesePizza
+
+- type: entity
+  id: PaintedCanvasPepperoniPizza
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Pepperoni Pizza
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_pepperonipizza
+  - type: Tag
+    tags:
+    - CanvasPaintedPepperoniPizza
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedPepperoniPizza
+
+- type: entity
+  id: PaintedCanvasWave
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: The Great Wave off Kanagawa
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_wave
+  - type: Tag
+    tags:
+    - CanvasPaintedWave
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedWave
+
+- type: entity
+  id: PaintedCanvasSaturn
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Saturn Devouring His Son
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_saturn
+  - type: Tag
+    tags:
+    - CanvasPaintedSaturn
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedSaturn
+
+- type: entity
+  id: PaintedCanvasSkullCig
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Skull of a Skeleton with Burning Cigarette
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_skullcig
+  - type: Tag
+    tags:
+    - CanvasPaintedSkullCig
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedSkullCig
+
+- type: entity
+  id: PaintedCanvasStarry
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Starry Night
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_starry
+  - type: Tag
+    tags:
+    - CanvasPaintedStarry
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedStarry
+
+- type: entity
+  id: PaintedCanvasGodo
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Godo
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_godo
+  - type: Tag
+    tags:
+    - CanvasPaintedGodo
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedGodo
+
+- type: entity
+  id: PaintedCanvasVengefulWeh
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Vengeul Weh
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_vengeful_weh
+  - type: Tag
+    tags:
+    - CanvasPaintedVengefulWeh
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedVengefulWeh
+
+- type: entity
+  id: PaintedCanvasLiminal
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Liminal
+  description: a painted canvas, you find yourself unable to look away ... where were you again?
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_liminal
+  - type: Tag
+    tags:
+    - CanvasPaintedLiminal
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedLiminal
+
+- type: entity
+  id: PaintedCanvasFelinoidJudgement
+  parent: BlankCanvas
+  name: painted canvas
+  suffix: Felinoid Face of Judgement
+  description: a painted canvas, behold its masterpiece!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/easel.rsi
+    layers:
+    - state: canvas_felinoid_judgement
+  - type: Tag
+    tags:
+    - CanvasPaintedFelinoidJudgement
+  - type: Construction
+    graph: EaselSL
+    node: canvasPaintedFelinoidJudgement
+

@@ -42,21 +42,21 @@
     {
       "name": "miningspecialist"
     },
-	{
+    {
       "name": "performer",
-	  "copyright": "wonderfulnewworld"
+      "copyright": "wonderfulnewworld"
     },
-	{
+    {
       "name": "assistantmanager",
-	  "copyright": "wonderfulnewworld"
+      "copyright": "wonderfulnewworld"
     },
     {
       "name": "decimusicon"
     },
-	  {
+    {
       "name": "dutyofficer",
-	    "copyright": "BORT",
-	    "license": "CC-BY-SA-3.0"
+      "copyright": "BORT",
+      "license": "CC-BY-SA-3.0"
     },
     {
       "name": "ntsficon"
@@ -125,6 +125,9 @@
     },
     {
       "name": "gunnerysergeant"
+    },
+    {
+      "name": "artist"
     }
   ]
 }

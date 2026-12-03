@@ -47,27 +47,27 @@
       "name": "pda-blueshield",
       "copyright": "Made by SapphicHaymaker for Starlight",
       "delays": [
-            [
-            0.3,
-            0.3,
-            0.3,
-            0.3
-            ]
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
         ]
+      ]
     },
     {
       "name": "pda-veteranblueshield",
       "copyright": "Made by SapphicHaymaker for Starlight",
       "delays": [
-            [
-            0.3,
-            0.3,
-            0.3,
-            0.3
-            ]
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
         ]
+      ]
     },
-	{
+    {
       "name": "pda-assistantmanager",
       "copyright": "wonderfulnewworld"
     },
@@ -239,6 +239,14 @@
           0.15
         ]
       ]
+    },
+    {
+      "name": "pda-artist",
+      "copyright": "BriocheBear"
+    },
+    {
+      "name": "pda-seniorartist",
+      "copyright": "BriocheBear"
     }
   ]
 }

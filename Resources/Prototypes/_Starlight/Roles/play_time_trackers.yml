@@ -109,6 +109,9 @@
 - type: playTimeTracker
   id: JobEmotionalSupportScurret
 
+- type: playTimeTracker
+  id: JobArtist
+
 # Other ghosts
 
 - type: playTimeTracker
