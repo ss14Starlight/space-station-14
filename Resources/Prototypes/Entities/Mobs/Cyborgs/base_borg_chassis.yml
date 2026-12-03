@@ -273,7 +273,6 @@
     - Critical
     - Dead
   #region Starlight
-  - type: CyborgSparkEffect
   - type: StationAIShunt #Starlight allow shunting into all borgs
   - type: BorgSwitchableSubtype # Afterlight change
   - type: Crawler
