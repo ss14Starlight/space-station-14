@@ -1,11 +1,4 @@
 Entries:
-- author: en2que
-  changes:
-  - message: Health analyzers and implants now recognize the soft crit state.
-    type: Fix
-  id: 410665
-  time: '2026-11-19T18:07:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7320
 - author: Rinary
   changes:
   - message: Added color casting for glowing textures, i.e. with bounce light enabled, consoles will cast small dim light around them, based on their screen color Can't be disabled(you need to disable light bounce).
@@ -2799,4 +2792,11 @@ Entries:
   id: 411064
   time: '2026-12-02T09:18:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7647
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the wanted list clipping into the wanted person details on the PDA's wanted list application.
+    type: Fix
+  id: 411065
+  time: '2026-12-02T11:41:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7668
 Order: -1
