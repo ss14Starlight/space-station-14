@@ -22,6 +22,10 @@ public sealed partial class FlammableSystem : EntitySystem
     private static readonly ProtoId<DamageTypePrototype> HeatDamageType = "Heat";
     private void OnCanBeFirePattedInteractHand(Entity<CanBeFirePattedComponent> ent, ref InteractHandEvent args)
     {
+
+        if (!ent.Comp.CanBeFirePatted)
+            return;
+
         var user = args.User;
         if (!TryComp<FirePatterComponent>(user, out var patter))
             return;
