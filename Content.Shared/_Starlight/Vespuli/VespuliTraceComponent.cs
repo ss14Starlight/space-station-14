@@ -1,7 +1,7 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Starlight.Vespuli.Components;
+namespace Content.Shared._Starlight.Vespuli;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VespuliTraceComponent : Component

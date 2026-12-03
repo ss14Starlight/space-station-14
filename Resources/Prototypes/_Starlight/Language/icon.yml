@@ -245,7 +245,7 @@
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
     state: communist
   allowSelection: false
-  
+
 - type: jobIcon
   parent: JobIcon
   id: LanguageIconVespic

@@ -6,7 +6,7 @@
   components:
   - type: Action
     sound: /Audio/Effects/pop.ogg
-    icon: 
+    icon:
       sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
       state: honeydrop
     useDelay: 1
