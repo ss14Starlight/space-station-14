@@ -6,6 +6,7 @@ using Content.Shared.Ghost;
 using Content.Shared.Inventory;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared._Starlight.Atmos.Components;
 
 namespace Content.Server._Starlight.Sound;
 

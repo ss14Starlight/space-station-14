@@ -23,15 +23,15 @@ public sealed partial class DarkTileSystem : EntitySystem
             return;
         }
 
-        if (args.NeighborFreeTiles.Count == 0)
-            return;
-
         // DarkTiles never spread in the DarkMap.
         if (_shadekin.AreWeInTheDark(ent))
         {
             RemCompDeferred<ActiveEdgeSpreaderComponent>(ent);
             return;
         }
+
+        if (args.NeighborFreeTiles.Count == 0)
+            return;
 
         // Its gona die anyway so we need to stop the spread!
         if (_shadekin.GetLightExposure(ent, ent.Comp.Threshold) >= ent.Comp.Threshold)
@@ -53,34 +53,6 @@ public sealed partial class DarkTileSystem : EntitySystem
 
             if (args.Updates <= 0)
                 return;
-        }
-    }
-
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var curTime = _timing.CurTime;
-
-        var query = EntityQueryEnumerator<DarkTileComponent>();
-        while (query.MoveNext(out var uid, out var component))
-        {
-            if (curTime < component.NextUpdate)
-                continue;
-
-            if (component.NextUpdate == TimeSpan.Zero)
-            {
-                component.NextUpdate = curTime + (component.UpdateCooldown * _random.NextDouble());
-                continue;
-            }
-
-            component.NextUpdate = curTime + component.UpdateCooldown;
-
-            if (!HasComp<ActiveEdgeSpreaderComponent>(uid) || _shadekin.AreWeInTheDark(uid))
-                continue;
-
-            if (_shadekin.GetLightExposure(uid, component.Threshold) >= component.Threshold)
-                QueueDel(uid);
         }
     }
 }
