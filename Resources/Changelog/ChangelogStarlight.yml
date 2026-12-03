@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added flash effect when staying near explosion, based on explosion size/power and distance to it. Can be disabled via impact effects setting.
-    type: Add
-  id: 410671
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
   - message: Added dust motes, you can see small specks of dust drift in the bright light close to lamps. Can be disabled.
     type: Add
   id: 410672
@@ -2799,4 +2792,11 @@ Entries:
   id: 411070
   time: '2026-12-03T09:19:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7645
+- author: en2que
+  changes:
+  - message: Medical huds have been recalibrated to show a more accurate readout of sawians' health when not in a critical or soft critical state. NT-CC denies any harm done to sawians in this calibration process.
+    type: Fix
+  id: 411071
+  time: '2026-12-03T11:23:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7678
 Order: -1
