@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
-public sealed partial class UsernameRequirement : JobRequirement
+public sealed partial class UsernameRequirement : BaseRequirement
 {
     [DataField(required: true)]
     public string Username = "";

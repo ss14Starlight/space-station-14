@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
-public sealed partial class DiscordRolesRequirement : JobRequirement
+public sealed partial class DiscordRolesRequirement : BaseRequirement
 {
     [Dependency] private IPrototypeManager _protos = default!;
     [Dependency] private ISharedNullLinkPlayerRolesReqManager _nulllinkPlayerRoles = default!;

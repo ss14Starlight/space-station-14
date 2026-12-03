@@ -35,7 +35,7 @@ public sealed partial class GhostThemePrototype : IPrototype
     public TrailSettings? Trail = null;
 
     [DataField("requirements")]
-    public List<JobRequirement> Requirements = [];
+    public List<BaseRequirement> Requirements = [];
 
     [DataField]
     public ProtoId<GhostThemeCategoryPrototype> Category { get; private set; }

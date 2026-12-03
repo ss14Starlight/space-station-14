@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
-public sealed partial class NullLinkPlayTimeRequirement : JobRequirement
+public sealed partial class NullLinkPlayTimeRequirement : BaseRequirement
 {
     [Dependency] private IPrototypeManager _protos = default!;
     [Dependency] private INullLinkPlayTimeManager _playtime = default!;

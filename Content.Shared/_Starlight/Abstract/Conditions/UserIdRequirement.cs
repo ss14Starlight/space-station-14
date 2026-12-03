@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
-public sealed partial class UserIdRequirement : JobRequirement
+public sealed partial class UserIdRequirement : BaseRequirement
 {
     [DataField(required: true)]
     public NetUserId UserId;
