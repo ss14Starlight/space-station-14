@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: "Added colored bounce light: now bounced lights also will apply color changes on tiles/walls based on surface they're bounced, for example in room with yellow walls you can see small yellow tint on tiles. Can be disabled."
-    type: Add
-  id: 410669
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
   - message: Added chromatic aberration after getting damage, based on damage power. Can be disabled via impact effects setting.
     type: Add
   id: 410670
@@ -2799,4 +2792,11 @@ Entries:
   id: 411068
   time: '2026-12-03T08:29:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7675
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed credit vendors repeating credit insertion messages a ton of times when inserting credits.
+    type: Fix
+  id: 411069
+  time: '2026-12-03T08:53:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7671
 Order: -1
