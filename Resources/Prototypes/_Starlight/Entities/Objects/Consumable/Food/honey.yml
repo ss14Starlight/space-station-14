@@ -155,6 +155,7 @@
   - type: Tag
     tags:
       - FoodSnack
+      - Honeycomb
 
 - type: entity
   name: honeydrop
@@ -178,7 +179,7 @@
     solution:
       reagents:
       - ReagentId: Honey
-        Quantity: 15
+        Quantity: 5
   - type: Tag
     tags:
       - FoodSnack

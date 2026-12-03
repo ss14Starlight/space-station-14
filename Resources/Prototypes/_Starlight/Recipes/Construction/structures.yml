@@ -441,3 +441,12 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
+
+- type: construction
+  id: HoneycombFloorTile
+  name: tiles-honeycomb-floor
+  graph: HoneycombFloorTile
+  startNode: start
+  targetNode: honeycombFloorTile
+  category: construction-category-tiles
+  objectType: Item

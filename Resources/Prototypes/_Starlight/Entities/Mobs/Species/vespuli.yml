@@ -14,8 +14,6 @@
     - GalacticCommon
     - Vespic
     - Vibralink
-  - type: Jump
-    action: JumpVespuli
   - type: Absorbable
   - type: Sericulture
     action: ActionHoneyGather
@@ -40,8 +38,8 @@
     damageModifierSet: Vespuli
   - type: Speech
     speechVerb: Vespuli
-    speechSounds: UnisexVespuli # Starlight: Add talk sounds
-    allowedEmotes: ['Flap'] # Starlight: Add wing flap
+    speechSounds: UnisexVespuli
+    allowedEmotes: ['Flap']
   - type: TypingIndicator
     proto: moth
   - type: Butcherable
@@ -74,13 +72,17 @@
       Male: UnisexVespuli
       Female: UnisexVespuli
       Unsexed: UnisexVespuli
-  - type: BodyEmotes # Starlight: Add separate sound set for Moth bodies
+  - type: BodyEmotes
     soundsId: MothBodyEmotes
-  - type: MovementSpeedModifier
-    baseWeightlessAcceleration: 1.5 # Move around more easily in space.
-    baseWeightlessFriction: 1
-    baseWeightlessModifier: 1
   - type: Flammable
     damage:
       types:
         Heat: 0.5
+  - type: SolutionManager
+    solutions:
+    - SolutionVespuliStinger
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 5
+  - type: VespuliTrace
+  - type: VespuliTraceAction

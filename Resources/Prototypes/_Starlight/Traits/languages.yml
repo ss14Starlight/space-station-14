@@ -557,6 +557,7 @@
         - NeoAvali
         - NeoResomi
         - Experiment
+      inverted: true
 
 - type: trait       
   id: Vespic

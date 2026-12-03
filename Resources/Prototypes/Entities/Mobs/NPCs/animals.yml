@@ -98,9 +98,11 @@
   - type: LanguageSpeaker
   - type: LanguageKnowledge
     speaks:
-    - Vespic
+    - Vespic #Starlight
+    - Vibralink #Starlight
     understands:
-    - Vespic
+    - Vespic #Starlight
+    - Vibralink #Starlight
     - GalacticCommon
   - type: CombatMode
   - type: MovementSpeedModifier
@@ -190,9 +192,11 @@
   - type: LanguageSpeaker
   - type: LanguageKnowledge
     speaks:
-    - Vespic
+    - Vespic #Starlight
+    - Vibralink #Starlight
     understands:
-    - Vespic
+    - Vespic #Starlight
+    - Vibralink #Starlight
     - GalacticCommon
   - type: CombatMode
   - type: MeleeWeapon

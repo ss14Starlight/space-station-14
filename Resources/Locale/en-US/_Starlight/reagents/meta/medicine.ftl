@@ -38,3 +38,6 @@ reagent-desc-phytovitalin = A complex compound, unique in origin to a select few
 
 reagent-name-mycophylin = mycophylin
 reagent-desc-mycophylin = A strange fungal compound produced by Diona biology. What the body makes of it seems to depend entirely on what the body is made of.
+
+reagent-name-aurumine = aurumine
+reagent-desc-aurumine = A slightly opaque solution diluted from honey that can heal bloodloss from the dead at cold temperatures. Please thank the bee that made this.

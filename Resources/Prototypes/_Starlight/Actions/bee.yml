@@ -12,3 +12,18 @@
     useDelay: 1
   - type: InstantAction
     event: !type:SericultureActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionSpawnTrace
+  name: PheromoneTrace
+  description: Spread pheromones to scribble messages that only Vespuli can understand.
+  components:
+  - type: Action
+    icon:
+      sprite: Interface/Actions/carp_rift.rsi
+      state: icon
+    useDelay: 1
+    priority: 3
+  - type: InstantAction
+    event: !type:VespuliTraceActionEvent

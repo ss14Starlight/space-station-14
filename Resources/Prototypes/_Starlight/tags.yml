@@ -414,6 +414,9 @@
   id: HiltWood
 
 - type: Tag
+  id: Honeycomb
+
+- type: Tag
   id: HoloprojectorCrafting # Defines which projectors can be used to craft a False Shutters Projector
 
 - type: Tag

@@ -404,7 +404,7 @@ public sealed partial class ScentSystem : SharedScentSystem
     private void OnGetVisMask(Entity<SmellerComponent> ent, ref GetVisMaskEvent args)
     {
         if (ent.Comp.Sniffing)
-            args.VisibilityMask |= (int)VisibilityFlags.Scent;
+            args.VisibilityMask |= (int)VisibilityFlags.Scent | (int)VisibilityFlags.VespuliTrace;
     }
 
     // PVS networking decisions can't be predicted client-side.

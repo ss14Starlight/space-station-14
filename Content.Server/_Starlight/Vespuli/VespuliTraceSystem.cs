@@ -1,0 +1,151 @@
+using Content.Server.Administration;
+using Content.Server.Actions;
+using Content.Shared.Flash;
+using Content.Shared.StepTrigger.Systems;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
+using Content.Shared._Starlight.Vespuli.Components;
+using Content.Shared._Starlight.Scent.Components;
+using Content.Server.Chat.Systems;
+using Content.Shared.Chat;
+using Content.Shared.Eye;
+using Content.Shared.Ghost;
+using Robust.Shared.Spawners;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server._Starlight.Vespuli.Systems;
+
+public sealed partial class VespuliTraceSystem : EntitySystem
+{
+    private static readonly EntProtoId TraceActionPrototype = "ActionSpawnTrace";
+    private const float TraceDespawnTime = 1200f;
+    private const float TriggeredTraceDespawnTime = 1200f;
+
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private QuickDialogSystem _quickDialog = default!;
+    [Dependency] private StepTriggerSystem _stepTrigger = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<VespuliTraceActionComponent, ComponentStartup>(OnActionStartup);
+        SubscribeLocalEvent<VespuliTraceActionComponent, ComponentShutdown>(OnActionShutdown);
+        SubscribeLocalEvent<VespuliTraceComponent, StepTriggerAttemptEvent>(OnVespuliTraceStepAttempt);
+        SubscribeLocalEvent<VespuliTraceComponent, StepTriggeredOffEvent>(OnVespuliTraceTriggered);
+        SubscribeLocalEvent<VespuliTraceComponent, AfterFlashedEvent>(OnVespuliTraceFlashed);
+        SubscribeLocalEvent<VespuliTraceComponent, MapInitEvent>(OnVespuliTraceMapInit);
+        SubscribeLocalEvent<VespuliTraceComponent, ComponentRemove>(OnVespuliTraceRemove);
+        SubscribeLocalEvent<VespuliTraceComponent, GetVisMaskEvent>(OnVespuliTraceGetVisMask);
+        SubscribeLocalEvent<VespuliTraceActionEvent>(OnSpawnTrace);
+    }
+
+    private void OnVespuliTraceMapInit(EntityUid uid, VespuliTraceComponent component, MapInitEvent args) =>
+        _eye.RefreshVisibilityMask(uid);
+
+    private void OnVespuliTraceRemove(EntityUid uid, VespuliTraceComponent component, ComponentRemove args) =>
+        _eye.RefreshVisibilityMask(uid);
+
+    private void OnVespuliTraceGetVisMask(Entity<VespuliTraceComponent> ent, ref GetVisMaskEvent args) =>
+        args.VisibilityMask |= (int) VisibilityFlags.VespuliTrace;
+
+    private void OnActionStartup(EntityUid uid, VespuliTraceActionComponent component, ComponentStartup args) =>
+        _actions.AddAction(uid, ref component.ActionEntity, component.Action);
+
+    private void OnActionShutdown(EntityUid uid, VespuliTraceActionComponent component, ComponentShutdown args)
+    {
+        if (Deleted(uid) || component.ActionEntity is null)
+            return;
+
+        _actions.RemoveAction((uid, null), component.ActionEntity);
+    }
+
+    private void OnSpawnTrace(VespuliTraceActionEvent args)
+    {
+        if (args.Handled
+            || !HasComp<VespuliTraceActionComponent>(args.Performer)
+            || !TryComp<ActorComponent>(args.Performer, out var actor))
+            return;
+
+        var performer = args.Performer;
+        _quickDialog.OpenDialog(
+            actor.PlayerSession,
+            Loc.GetString("vespuli-trace-dialog-title"),
+            Loc.GetString("vespuli-trace-dialog-prompt"),
+            (string phrase) =>
+            {
+                if (Deleted(performer)
+                    || !TryComp<ActorComponent>(performer, out var currentActor)
+                    || currentActor.PlayerSession.AttachedEntity != performer
+                    || !TryComp<VespuliTraceActionComponent>(performer, out var component))
+                    return;
+
+                phrase = phrase.Trim();
+                if (phrase.Length == 0)
+                    return;
+
+                var xform = Transform(performer);
+                var trace = Spawn(component.TracePrototype, _transform.GetMapCoordinates(performer, xform: xform));
+                var traceComponent = Comp<VespuliTraceComponent>(trace);
+                traceComponent.Phrase = phrase;
+                traceComponent.Owner = performer;
+                traceComponent.OwnerName = Name(performer);
+                ResetDespawnTimer(trace);
+            });
+
+        args.Handled = true;
+    }
+
+    private void OnVespuliTraceStepAttempt(EntityUid uid, VespuliTraceComponent component, ref StepTriggerAttemptEvent args)
+        => args.Continue = true;
+
+    private void OnVespuliTraceTriggered(Entity<VespuliTraceComponent> entity, ref StepTriggeredOffEvent args)
+    {
+        var uid = entity.Owner;
+        var component = entity.Comp;
+
+        var target = args.Tripper;
+
+        if (target == component.Owner)
+            return;
+
+        var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller) && smeller.Sniffing;
+        if (!HasTraceAction(target) && !canSmellTrace)
+            return;
+        _chat.TrySendInGameICMessage(
+            uid,
+            component.Phrase,
+            InGameICChatType.Speak,
+            hideChat: false,
+            nameOverride: component.OwnerName);
+        _stepTrigger.SetActive(uid, false);
+        ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
+
+        // Play trigger sound
+        _audio.PlayPvs(component.TriggerSound, uid, AudioParams.Default.WithVolume(1f));
+    }
+
+    private bool HasTraceAction(EntityUid uid)
+    {
+        foreach (var action in _actions.GetActions(uid))
+        {
+            if (MetaData(action.Owner).EntityPrototype?.ID == TraceActionPrototype.Id)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void OnVespuliTraceFlashed(EntityUid uid, VespuliTraceComponent component, ref AfterFlashedEvent args)
+        => QueueDel(uid);
+
+    private void ResetDespawnTimer(EntityUid uid, float lifetime = TraceDespawnTime)
+    {
+        EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;
+    }
+}
