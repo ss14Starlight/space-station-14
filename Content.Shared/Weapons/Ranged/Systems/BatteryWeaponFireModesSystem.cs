@@ -247,6 +247,9 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         if (ent.Comp.FireModes.Count < 2)
             return;
 
+        if (!_accessReaderSystem.IsAllowed(user.Value, ent))
+            return;
+
         for (var i = 1; i < ent.Comp.FireModes.Count; i++)
         {
             var index = (ent.Comp.CurrentFireMode + i) % ent.Comp.FireModes.Count;
