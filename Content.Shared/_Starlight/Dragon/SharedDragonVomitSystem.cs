@@ -18,7 +18,7 @@ public abstract class SharedDragonVomitSystem : EntitySystem
         RefreshMovementSpeedModifiersEvent args)
     {
         if (component.Stage == DragonVomitStage.Retching)
-            args.ModifySpeed(0.7f, 0.7f);
+            args.ModifySpeed(component.RetchSpeedModifier, component.RetchSpeedModifier);
     }
 
     private void OnRefreshWeightlessModifiers(
@@ -27,6 +27,6 @@ public abstract class SharedDragonVomitSystem : EntitySystem
         ref RefreshWeightlessModifiersEvent args)
     {
         if (component.Stage == DragonVomitStage.Retching)
-            args.WeightlessModifier *= 0.7f;
+            args.WeightlessModifier *= component.RetchSpeedModifier;
     }
 }

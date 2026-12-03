@@ -24,6 +24,12 @@ public sealed partial class DragonVomitComponent : Component
     [DataField]
     public float RetchDuration = 10f;
 
+    /// <summary>
+    /// Movement speed multiplier applied while the dragon is retching.
+    /// </summary>
+    [DataField]
+    public float RetchSpeedModifier = 0.7f;
+
     [DataField]
     public SoundSpecifier? SoundRetch = new SoundPathSpecifier("/Audio/Animals/space_dragon_roar.ogg")
     {
@@ -31,7 +37,7 @@ public sealed partial class DragonVomitComponent : Component
     };
 
     /// <summary>
-    /// Networked so clients can apply the retching slowdown.
+    /// The current stage of the vomiting sequence.
     /// </summary>
     [DataField, AutoNetworkedField]
     public DragonVomitStage Stage = DragonVomitStage.None;
