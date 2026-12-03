@@ -279,7 +279,10 @@
         flatReductions:
           Heat: 10 # capable of touching light bulbs and stoves without feeling pain!
     #region Starlight
-    - type: CyborgSparkEffect
+    - type: ArmorSparkEffect
+      alwaysSparks: true
+      ricochetSoundCollection: armor_ricochet_cyborg
+      maxOffset: 0.3
     - type: StationAIShunt #Starlight allow shunting into all borgs
     - type: BorgSwitchableSubtype # Afterlight change
     - type: Crawler
