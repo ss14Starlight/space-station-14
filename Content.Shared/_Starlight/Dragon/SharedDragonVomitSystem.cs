@@ -2,16 +2,9 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Shared._Starlight.Dragon;
 
-public abstract class SharedDragonVomitSystem : EntitySystem
+public abstract partial class SharedDragonVomitSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DragonVomitComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
-        SubscribeLocalEvent<DragonVomitComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessModifiers);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRefreshMovementSpeedModifiers(
         EntityUid uid,
         DragonVomitComponent component,
@@ -21,6 +14,7 @@ public abstract class SharedDragonVomitSystem : EntitySystem
             args.ModifySpeed(component.RetchSpeedModifier, component.RetchSpeedModifier);
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshWeightlessModifiers(
         EntityUid uid,
         DragonVomitComponent component,
