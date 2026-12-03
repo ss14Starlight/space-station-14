@@ -326,8 +326,5 @@ public sealed class CustomBulletRenderer : BaseBulletRenderer
         base.Draw(handle);
     }
 
-    protected override void DrawItem(DrawingHandleScreen handle, Vector2 renderPos, bool spent, bool altColor)
-    {
-        handle.DrawTexture(spent ? _spentSprite : _loadedSprite, renderPos);
-    }
+    protected override void DrawItem(DrawingHandleScreen handle, Vector2 renderPos, bool spent, bool altColor) => handle.DrawTexture(spent ? _spentSprite : _loadedSprite, renderPos);
 }
