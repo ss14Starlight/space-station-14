@@ -3,8 +3,7 @@
   id: XenoroachRecipe
   result: MobXenoroach
   materials:
-    Steel: 750
-    Glass: 250
+    XenoborgCrystal: 100
 
 ## Heavy Xenoborg Modules
 - type: latheRecipe
@@ -12,12 +11,7 @@
   id: XenoborgModuleSuperHeavyLaserRecipe
   result: XenoborgModuleSuperHeavyLaser
   materials:
-    Steel: 2500
-    Glass: 2500
-    Plastic: 1500
-    Plasma: 500
-
-# TODO: When we get xenoborg crystals, make this and all other tier 3s cost 1.5 - 2 crystals. Plastic and Plasma are moderately hard for them to get, they'll have to salvage or steal cargo shipments.
+    XenoborgCrystal: 300
 
 ## Scout Xenoborg Modules
 - type: latheRecipe
@@ -25,18 +19,27 @@
   id: XenoborgModuleEnergyBladeRecipe
   result: XenoborgModuleEnergyBlade
   materials:
-    Steel: 2500
-    Glass: 2500
-    Plastic: 1500
-    Plasma: 500
+    XenoborgCrystal: 400
 
 ## Stealth Xenoborg Modules
+- type: latheRecipe
+  parent: BaseXenoborgModulesRecipe
+  id: XenoborgModuleHypoRecipe
+  result: XenoborgModuleHypo
+  materials:
+    XenoborgCrystal: 100
+
 - type: latheRecipe
   parent: BaseXenoborgModulesRecipe
   id: XenoborgModuleHypoPlusRecipe
   result: XenoborgModuleHypoPlus
   materials:
-    Steel: 2500
-    Glass: 2500
-    Plastic: 1250
-    Plasma: 250
+    XenoborgCrystal: 200
+
+## Engi Xenoborg Modules
+- type: latheRecipe
+  parent: BaseXenoborgModulesRecipe
+  id: XenoborgModuleTileGunRecipe
+  result: XenoborgModuleTileGun
+  materials:
+    XenoborgCrystal: 100

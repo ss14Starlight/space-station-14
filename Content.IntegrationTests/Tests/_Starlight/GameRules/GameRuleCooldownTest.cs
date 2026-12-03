@@ -314,9 +314,10 @@ public sealed class GameRuleCooldownTest : GameTest
             Assert.That(cooldowns.BypassCooldowns, Is.False);
             Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("Nukeops")));
             Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("DynamicKesslerSyndromeEventScheduler")));
+            Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("SubXenoborgs")));
             Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("Nukeops"), out _), Is.True);
-            Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("WizardDuel"), out var wizardRemaining), Is.True);
-            Assert.That(wizardRemaining, Is.EqualTo(2));
+            Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("Xenoborgs"), out var xenoborgsRemaining), Is.True);
+            Assert.That(xenoborgsRemaining, Is.EqualTo(1));
         });
     }
 
