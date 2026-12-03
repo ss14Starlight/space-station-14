@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added chromatic aberration after getting damage, based on damage power. Can be disabled via impact effects setting.
-    type: Add
-  id: 410670
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
   - message: Added flash effect when staying near explosion, based on explosion size/power and distance to it. Can be disabled via impact effects setting.
     type: Add
   id: 410671
@@ -2799,4 +2792,11 @@ Entries:
   id: 411069
   time: '2026-12-03T08:53:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7671
+- author: BeptolCorp, supergee53
+  changes:
+  - message: Added "Mural of the Stars (Starlight Remix)" by supergee to the game's lobby music.
+    type: Add
+  id: 411070
+  time: '2026-12-03T09:19:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7645
 Order: -1
