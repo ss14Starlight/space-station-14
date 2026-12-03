@@ -1,32 +1,4 @@
 Entries:
-- author: Citrea, Conflee, ya314a, MeWhenThe
-  changes:
-  - message: Xeno mobs can no longer be targeted with basic topicals. Your bandage melts away under their acid blood.
-    type: Tweak
-  id: 410677
-  time: '2026-11-19T19:14:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7097
-- author: Caws
-  changes:
-  - message: Novo Lobster's 'space lighting' has been adjusted. It's still dark outside, but there is just a teeny tiny amount of background light, perfect for brooding outside with a lit cigarette, clutching the last twenty spesos you've left in your pocket. It's gonna be a long night.
-    type: Tweak
-  id: 410678
-  time: '2026-11-19T19:45:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7333
-- author: Rinary
-  changes:
-  - message: Reworked characters editor window and all it's tabs(except Records one).
-    type: Tweak
-  id: 410679
-  time: '2026-11-19T19:45:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7212
-- author: Rinary
-  changes:
-  - message: Added full screen button for characters editor window.
-    type: Add
-  id: 410680
-  time: '2026-11-19T19:45:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7212
 - author: Rinary
   changes:
   - message: Reworked playtime stats window.
@@ -2799,4 +2771,32 @@ Entries:
   id: 411076
   time: '2026-12-03T12:09:19.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7583
+- author: Conflee
+  changes:
+  - message: (Box, Cog, Fland, Space Mall) Added the Station Goals Console to Bridge.
+    type: Add
+  id: 411077
+  time: '2026-12-03T20:56:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7677
+- author: Conflee
+  changes:
+  - message: (Box, Cog, Fland, Space Mall) Added Vehicles to relevant areas. ATV in Cargo, Motorcycle in Paramed, Wheelchairs in Med, Command Scooter in Bridge, Sec Scooter in Sec, Janicart in Janitor Closet, etc. Random Unicycles around, some public Scooters, and Clown Cars on a couple maps.
+    type: Add
+  id: 411078
+  time: '2026-12-03T20:56:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7677
+- author: Conflee
+  changes:
+  - message: (Cog) Gave Paramedics their own room east of and attached to the front desk, to facilitate their motorcycle. Their lockers have been moved inside.
+    type: Tweak
+  id: 411079
+  time: '2026-12-03T20:56:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7677
+- author: Conflee
+  changes:
+  - message: (Fland) Added a public Scooter Garage between Brigmed and Sci.
+    type: Tweak
+  id: 411080
+  time: '2026-12-03T20:56:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7677
 Order: -1
