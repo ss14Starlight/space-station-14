@@ -141,12 +141,10 @@ public sealed partial class RegenerativeSleepSystem : EntitySystem
         var heal = -regenerativeSleep.HealingPerUpdate;
         var positive = _damageable.GetPositiveDamage((uid, damageable));
 
-        bool HasHealable(ProtoId<DamageTypePrototype> type)
-        {
-            return _damageable.CanBeDamagedBy((uid, damageable), type)
-                && positive.DamageDict.TryGetValue(type, out var current)
-                && current > FixedPoint2.Zero;
-        }
+        bool HasHealable(ProtoId<DamageTypePrototype> type) =>
+            _damageable.CanBeDamagedBy((uid, damageable), type)
+            && positive.DamageDict.TryGetValue(type, out var current)
+            && current > FixedPoint2.Zero;
 
         bool HasHealableGroup(ProtoId<DamageGroupPrototype> groupId)
         {
