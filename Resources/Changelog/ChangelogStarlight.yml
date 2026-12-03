@@ -1,25 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Added heat gaze, air shimmers over fires and burning things.
-    type: Add
-  id: 410674
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Citrea, Conflee, ya314a, MeWhenThe
-  changes:
-  - message: First contact protocols have concluded, and Central Command now hires Xen'Kara.
-    type: Add
-  id: 410675
-  time: '2026-11-19T19:14:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7097
-- author: Citrea, Conflee, ya314a, MeWhenThe
-  changes:
-  - message: Xeno/Chitin material structures are now constructable.
-    type: Add
-  id: 410676
-  time: '2026-11-19T19:14:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7097
 - author: Citrea, Conflee, ya314a, MeWhenThe
   changes:
   - message: Xeno mobs can no longer be targeted with basic topicals. Your bandage melts away under their acid blood.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411073
   time: '2026-12-03T11:44:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7676
+- author: Reestock
+  changes:
+  - message: Dungeon windows would build from "window or grille" instead of "window and grille", as would doors with cables.
+    type: Fix
+  id: 411074
+  time: '2026-12-03T12:09:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7583
+- author: Reestock
+  changes:
+  - message: VGRoid dungeon treasure failed to spawn because the dungeon called dibs on all valid tiles.
+    type: Fix
+  id: 411075
+  time: '2026-12-03T12:09:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7583
+- author: Reestock
+  changes:
+  - message: VGRoid dungeons (indoor R&D lab areas) have new layers of prop detailing.
+    type: Add
+  id: 411076
+  time: '2026-12-03T12:09:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7583
 Order: -1
