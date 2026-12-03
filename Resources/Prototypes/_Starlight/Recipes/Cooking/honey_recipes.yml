@@ -3,7 +3,7 @@
   name: honey bar recipe
   result: FoodHoneybar
   time: 5
-  deviceType: Oven
+  deviceType: Microwave
   reagents:
     Sugar: 2
     Honey: 2
@@ -14,7 +14,7 @@
   name: honey frame recipe
   result: FoodHoneyFrame
   time: 15
-  deviceType: Oven
+  deviceType: Microwave
   reagents:
     Honey: 10
   solids:
@@ -35,7 +35,7 @@
   name: honey roll recipe
   result: FoodHoneyRoll
   time: 15
-  deviceType: Oven
+  deviceType: Microwave
   solids:
     Honeydrop: 1
     FoodDoughPie: 1
@@ -45,7 +45,7 @@
   name: honey drop recipe
   result: Honeydrop
   time: 1
-  deviceType: Oven
+  deviceType: Microwave
   reagents:
     Honey: 5
 
@@ -54,6 +54,6 @@
   name: honey comb recipe
   result: Honeycomb
   time: 1
-  deviceType: Oven
+  deviceType: Microwave
   solids:
     Honeydrop: 1

@@ -6,19 +6,27 @@
     edges:
     - to: honeyCombWall
       steps:
-      - tag: Honeycomb
-        name: construction-graph-tag-honeycomb
-        doAfter: 1
-      - tag: Honeycomb
-        name: construction-graph-tag-honeycomb
-        doAfter: 1
-      - tag: Honeycomb
-        name: construction-graph-tag-honeycomb
-        doAfter: 1
-      - tag: Honeycomb
-        name: construction-graph-tag-honeycomb
-        doAfter: 1
-
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+          doAfter: 3
   - node: honeyCombWall
     entity: HoneyCombWall
     edges:
@@ -45,8 +53,11 @@
       - !type:SetStackCount
         amount: 4
       steps:
-      - tag: Honeycomb
-        name: construction-graph-tag-honeycomb
-        doAfter: 1
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+          doAfter: 1
   - node: honeycombFloorTile
     entity: FloorTileItemHoneycomb
