@@ -95,7 +95,7 @@ public sealed partial class LarvaFeedSystem : EntitySystem
             Popup(popup, ent, target);
 
         if (comp.GrowInto is { } proto)
-            Spawn(proto, Transform(ent).Coordinates);
+            SpawnAtPosition(proto, Transform(ent).Coordinates);
 
         if (comp.DeleteSelf)
             QueueDel(ent);
