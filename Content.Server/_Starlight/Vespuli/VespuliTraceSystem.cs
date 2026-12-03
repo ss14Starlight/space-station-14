@@ -121,7 +121,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             return;
         if (TryComp<ActorComponent>(target, out var actor))
         {
-            var wrappedMessage = _chat.WrapPublicMessage(uid, component.OwnerName, component.Phrase);
+            var wrappedMessage = _chat.WrapPublicMessage(uid, FormattedMessage.EscapeText(component.OwnerName), FormattedMessage.EscapeText(component.Phrase));
             _chatManager.ChatMessageToOne(
                 ChatChannel.Local,
                 component.Phrase,
