@@ -11,7 +11,6 @@ requirements-playtime =
     }
 
 roles-req-discord-starlight = STARLIGHT
-# Starlight end
 
 roles-req-discord-wizden = Wizden
 
