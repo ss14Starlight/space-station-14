@@ -1,27 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added color casting for glowing textures, i.e. with bounce light enabled, consoles will cast small dim light around them, based on their screen color Can't be disabled(you need to disable light bounce).
-    type: Add
-  id: 410666
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
-  - message: Added area colors, it means that screen will change tint based on where you're staying, in maints, in engineering, in medbay. Also tint changes with alert level. Can be disabled.
-    type: Add
-  id: 410667
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
-  - message: Now starlight emits light. Can be disabled.
-    type: Add
-  id: 410668
-  time: '2026-11-19T18:29:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7296
-- author: Rinary
-  changes:
   - message: "Added colored bounce light: now bounced lights also will apply color changes on tiles/walls based on surface they're bounced, for example in room with yellow walls you can see small yellow tint on tiles. Can be disabled."
     type: Add
   id: 410669
@@ -2799,4 +2778,25 @@ Entries:
   id: 411065
   time: '2026-12-02T11:41:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7668
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Replaced the mantis blade in the hard argocyte exped loot pool with the left and right mantis blade arms.
+    type: Tweak
+  id: 411066
+  time: '2026-12-03T08:29:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7675
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Replaced the stun fist and the zeus fist in the hard argocyte exped loot pool with the left and right zeus arms.
+    type: Tweak
+  id: 411067
+  time: '2026-12-03T08:29:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7675
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Replaced the herakles fist in the hard argocyte exped loot pool with the left and right herakles arms.
+    type: Tweak
+  id: 411068
+  time: '2026-12-03T08:29:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7675
 Order: -1
