@@ -1,7 +1,6 @@
 roles-req-any-role-required-pass = You require any of the following roles on {$discord}: [color=limegreen]{$roles}[/color].
 roles-req-any-role-required-fail = You require any of the following roles on {$discord}: [color=yellow]{$roles}[/color].
 
-# Starlight start
 
 # formatted to be inline with job playtime requirements
 requirements-playtime =
