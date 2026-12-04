@@ -26,35 +26,37 @@ public sealed partial class DrunkSystem : SharedDrunkSystem
         SubscribeLocalEvent<DrunkStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnPlayerDetached);
 
         _overlay = new();
-        InitializeStarlight(); // Starlight
     }
 
     private void OnStatusApplied(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectAppliedEvent args)
     {
-        // Starlight - start
-        if (IsViewportEntity(args.Target))
-            _overlay.ResetViewer(args.Target, _random.NextFloat(MathF.Tau));
-
-        UpdateOverlayRegistration();
-        // Starlight - end
+        if (!_overlayMan.HasOverlay<DrunkOverlay>())
+        {
+            _overlay.Phase = _random.NextFloat(MathF.Tau); // random starting phase for movement effect
+            _overlayMan.AddOverlay(_overlay);
+        }
     }
 
     private void OnStatusRemoved(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRemovedEvent args)
     {
-        // Starlight - start
-        if (!Status.HasEffectComp<DrunkStatusEffectComponent>(args.Target))
-            _overlay.RemoveViewer(args.Target);
+        if (Status.HasEffectComp<DrunkStatusEffectComponent>(args.Target))
+            return;
 
-        UpdateOverlayRegistration();
-        // Starlight - end
+        if (_player.LocalEntity != args.Target)
+            return;
+
+        _overlay.CurrentBoozePower = 0;
+        _overlayMan.RemoveOverlay(_overlay);
     }
 
     private void OnPlayerAttached(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnPlayerDetached(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
     {
-        _overlay.RemoveViewer(entity.Owner);
-        UpdateOverlayRegistration();
+        _overlay.CurrentBoozePower = 0;
+        _overlayMan.RemoveOverlay(_overlay);
     }
 }

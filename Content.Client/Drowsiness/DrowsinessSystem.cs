@@ -25,25 +25,40 @@ public sealed partial class DrowsinessSystem : SharedDrowsinessSystem
         SubscribeLocalEvent<DrowsinessStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnStatusEffectPlayerDetached);
 
         _overlay = new();
-        InitializeStarlight(); // Starlight
     }
 
     private void OnDrowsinessApply(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        if (_player.LocalEntity == args.Target)
+            _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnDrowsinessShutdown(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        // Starlight - start
-        if (!_statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(args.Target))
-            _overlay.RemoveViewer(args.Target);
+        if (_player.LocalEntity != args.Target)
+            return;
 
-        UpdateOverlayRegistration();
-        // Starlight - end
+        if (!_statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(_player.LocalEntity.Value))
+        {
+            _overlay.CurrentPower = 0;
+            _overlayMan.RemoveOverlay(_overlay);
+        }
     }
 
     private void OnStatusEffectPlayerAttached(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnStatusEffectPlayerDetached(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        if (_player.LocalEntity is null)
+            return;
+
+        if (!_statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(_player.LocalEntity.Value))
+        {
+            _overlay.CurrentPower = 0;
+            _overlayMan.RemoveOverlay(_overlay);
+        }
+    }
 }

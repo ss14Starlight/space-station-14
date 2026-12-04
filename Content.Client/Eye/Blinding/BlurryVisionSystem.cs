@@ -1,11 +1,13 @@
 using Content.Shared.Eye.Blinding.Components;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Player;
 
 namespace Content.Client.Eye.Blinding;
 
 public sealed partial class BlurryVisionSystem : EntitySystem
 {
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayMan = default!;
     private BlurryVisionOverlay _overlay = default!;
 
@@ -20,18 +22,29 @@ public sealed partial class BlurryVisionSystem : EntitySystem
         SubscribeLocalEvent<BlurryVisionComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
 
         _overlay = new();
-        InitializeStarlight(); // Starlight
     }
 
     private void OnPlayerAttached(EntityUid uid, BlurryVisionComponent component, LocalPlayerAttachedEvent args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnPlayerDetached(EntityUid uid, BlurryVisionComponent component, LocalPlayerDetachedEvent args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        _overlayMan.RemoveOverlay(_overlay);
+    }
 
     private void OnBlurryInit(EntityUid uid, BlurryVisionComponent component, ComponentInit args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        if (_player.LocalEntity == uid)
+            _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnBlurryShutdown(EntityUid uid, BlurryVisionComponent component, ComponentShutdown args)
-        => UpdateOverlayRegistration(uid); // Starlight
+    {
+        if (_player.LocalEntity == uid)
+        {
+            _overlayMan.RemoveOverlay(_overlay);
+        }
+    }
 }
