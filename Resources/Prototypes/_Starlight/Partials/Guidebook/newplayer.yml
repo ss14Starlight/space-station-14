@@ -1,0 +1,16 @@
+- type: !PartialOnly guideEntry
+  id: NewPlayer
+  color: "#D6B16C" # Shared How to Play gold
+  children:
+  - RoleplayGuideIntro
+  - SS14
+
+- type: !PartialOnly guideEntry
+  id: Controls
+  priority: 1
+
+- type: !PartialOnly guideEntry
+  id: CharacterCreation
+  priority: 2
+  children:
+  - Records

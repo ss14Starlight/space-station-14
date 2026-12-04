@@ -1,0 +1,5 @@
+- type: !PartialOnly guideEntry
+  id: Command
+  department: Command
+  children:
+  - secure-terminal-guide
