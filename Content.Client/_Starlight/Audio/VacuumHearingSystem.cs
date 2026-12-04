@@ -42,7 +42,6 @@ public sealed partial class VacuumHearingSystem : EntitySystem
     public const float OwnOcclusion = 2.7f;
     public const float HelmetOcclusion = 1.5f;
     public const float AmbienceHelmetOcclusion = 3.5f;
-    public const float MuffleStartPressure = 60f;
     private const float AirAbsorptionPerTile = 0.07f;
     private const float VacuumWallFactor = 0.5f;
     private const float WallWeight = 2.5f;
@@ -87,6 +86,16 @@ public sealed partial class VacuumHearingSystem : EntitySystem
     /// </summary>
     public float ConcussionOcclusion { get; set; }
 
+    /// <summary>
+    /// Extra muffling of world sounds from the player's <see cref="HearingLossComponent"/>.
+    /// </summary>
+    public float HearingLossOcclusion { get; private set; }
+
+    /// <summary>
+    /// Extra muffling of ambience from the player's <see cref="HearingLossComponent"/>.
+    /// </summary>
+    public float HearingLossAmbienceOcclusion { get; private set; }
+
     public override void Initialize()
     {
         base.Initialize();
@@ -112,7 +121,7 @@ public sealed partial class VacuumHearingSystem : EntitySystem
 
         if (TryComp(local, out HearingPressureComponent? hearing))
         {
-            ListenerMuffleValue = Math.Clamp(1f - (hearing.Pressure / MuffleStartPressure), 0f, 1f);
+            ListenerMuffleValue = Math.Clamp(1f - (hearing.Pressure / HearingPressureComponent.MuffleStartPressure), 0f, 1f);
             _wornHelmet = hearing.SealedHelmet
                 && _inventory.TryGetSlotEntity(local.Value, "head", out var head)
                     ? head
@@ -126,13 +135,25 @@ public sealed partial class VacuumHearingSystem : EntitySystem
             _wornHelmet = null;
         }
 
+        if (TryComp(local, out HearingLossComponent? loss))
+        {
+            HearingLossOcclusion = loss.SoundOcclusion;
+            HearingLossAmbienceOcclusion = loss.AmbienceOcclusion;
+        }
+        else
+        {
+            HearingLossOcclusion = 0f;
+            HearingLossAmbienceOcclusion = 0f;
+        }
+
         _listenerGrid = local != null ? Transform(local.Value).GridUid : null;
         _listenerGrounded = local != null && _listenerGrid != null && !_gravity.IsWeightless(local.Value);
 
         var ambienceVacuum = _listenerGrounded ? StructureOcclusion + AmbienceStructureOcclusion : SilentOcclusion;
         AmbienceOcclusionValue = (HelmetOcclusionValue > 0f ? AmbienceHelmetOcclusion : 0f)
             + (ambienceVacuum * ListenerMuffleValue)
-            + ConcussionOcclusion;
+            + ConcussionOcclusion
+            + HearingLossAmbienceOcclusion;
 
         _sourcesNext.Clear();
         _ambientParentsNext.Clear();
@@ -189,20 +210,23 @@ public sealed partial class VacuumHearingSystem : EntitySystem
         else
             vacuumOcclusion = SilentOcclusion;
 
+        var ambient = ignoredEnt is { } ambientParent && _ambientParents.Contains(ambientParent);
+        var hearingLoss = ambient ? HearingLossAmbienceOcclusion : HearingLossOcclusion;
+
         var helmet = HelmetOcclusionValue;
         if (own)
         {
             if (ignoredEnt != null && ignoredEnt == _wornHelmet)
                 helmet = 0f;
         }
-        else if (helmet > 0f && ignoredEnt is { } ambient && _ambientParents.Contains(ambient))
+        else if (helmet > 0f && ambient)
         {
             helmet = AmbienceHelmetOcclusion;
         }
 
         var air = distance * AirAbsorptionPerTile * (1f - vacuum);
 
-        return walls + helmet + air + (vacuumOcclusion * vacuum) + ConcussionOcclusion;
+        return walls + helmet + air + (vacuumOcclusion * vacuum) + ConcussionOcclusion + hearingLoss;
     }
 
     private bool CarriesThroughStructure(SourceInfo? source)

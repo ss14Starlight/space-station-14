@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Radio.Systems;
+using Content.Server._Starlight.Sound;
 using Content.Shared._Starlight.Speech;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
@@ -27,6 +28,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private IRobustRandom _rng = default!;
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ChatHearingSystem _hearing = default!;
 
     private readonly List<string> _sampleText =
     [
@@ -94,13 +96,14 @@ public sealed partial class TTSSystem : EntitySystem
         {
             var text = CleanText(args.Message.Tts);
             _chime.TryGetSenderHeadsetChime(args.Source, out var chime);
+            var languageradio = args.Channel == args.Language.Speech.RadioChannel;
             var filter = Filter.Entities(args.Receivers).RemovePlayers(_ignoredRecipients)
                 .RemoveWhere(x => x.AttachedEntity.HasValue
                     && x.AttachedEntity != args.Source
-                    && !_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID, false));
+                    && (!_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID, false)
+                        || !languageradio && !_hearing.CanHear(x.AttachedEntity.Value, args.Source, HearingMedium.Device)));
             var voice = GetOrAssignVoice(args.Source);
             var channel = new ProtoId<RadioChannelPrototype>(args.Channel.ID);
-            var languageradio = args.Channel == args.Language.Speech.RadioChannel;
             var type = languageradio ? TTSType.Mind : TTSType.Radio;
             var effect = languageradio ? TTSEffect.Underwater : TTSEffect.Radio;
 
@@ -126,7 +129,9 @@ public sealed partial class TTSSystem : EntitySystem
         try
         {
             var text = CleanText(args.Message.Tts ?? args.Message.Text);
-            var filter = args.Receivers.RemovePlayers(_ignoredRecipients);
+            var filter = args.Receivers.Clone().RemovePlayers(_ignoredRecipients)
+                .RemoveWhere(x => x.AttachedEntity is { } listener
+                    && !_hearing.CanHear(listener, null, HearingMedium.Device));
             var voice = args.SpeakerUid.HasValue
                 ? GetOrAssignVoice(GetEntity(args.SpeakerUid.Value), fallbackVoice: DefaultAnnounceVoice)
                 : DefaultAnnounceVoice;
@@ -220,7 +225,8 @@ public sealed partial class TTSSystem : EntitySystem
         return filter.RemovePlayers(_ignoredRecipients)
                .RemoveWhere(x => x.AttachedEntity.HasValue
                    && x.AttachedEntity != uid
-                   && !_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID));
+                   && (!_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID)
+                       || !_hearing.CanHear(x.AttachedEntity.Value, uid, HearingMedium.Air, args.IsWhisper)));
     }
 
     private async Task GenerateAndStream(TTSType type,

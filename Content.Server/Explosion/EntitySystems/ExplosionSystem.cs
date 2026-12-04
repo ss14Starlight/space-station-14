@@ -382,6 +382,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         foreach (var grid in gridData.Values)
             _aftermath.OnExplosionSpawned(grid.Grid, grid.TileLists, iterationIntensity);
 
+        _concussion.OnExplosion(Comp<ExplosionVisualsComponent>(visualEnt));
+
         //For whatever bloody reason, sound system requires ENTITY coordinates.
         var mapEntityCoords = _transformSystem.ToCoordinates(_map.GetMap(pos.MapId), pos);
 

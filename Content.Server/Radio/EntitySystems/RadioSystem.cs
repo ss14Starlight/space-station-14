@@ -95,7 +95,8 @@ public sealed partial class RadioSystem : EntitySystem
             else if (args.MessageSource != uid)
                 args.Receivers.Add(uid);
 
-            _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
+            if (_chatHearing.TryHearRadio(uid, args, ref msg))
+                _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
             // Starlight - End
         }
     }

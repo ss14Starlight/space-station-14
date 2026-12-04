@@ -134,11 +134,9 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         if (TryComp(parent, out ActorComponent? actor))
         {
             var canUnderstand = _language.CanUnderstand(parent, args.Language.ID) || args.Language.Speech.RadioChannel is not null;
-            var msg = new MsgChatMessage
-            {
-                Message = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
-            };
-            _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
+            var chatMessage = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg;
+            if (_chatHearing.TryHearRadio(parent, args, ref chatMessage))
+                _netMan.ServerSendMessage(new MsgChatMessage { Message = chatMessage }, actor.PlayerSession.Channel);
         }
 
         if (parent != args.MessageSource && TryComp(args.MessageSource, out TextToSpeechComponent? _))

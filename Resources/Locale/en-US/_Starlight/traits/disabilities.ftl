@@ -21,3 +21,9 @@ trait-heat-sensitive-desc = You hail from a cold place and never got used to the
 
 trait-cold-sensitive-name = Cold Sensitive
 trait-cold-sensitive-desc = You hail from a warm place and never got used to the cold. You start freezing sooner and take a little more damage from frostbite and overcooling.
+
+trait-hard-of-hearing-name = Hard of Hearing
+trait-hard-of-hearing-desc = Your hearing is poor. You miss parts of what people say nearby and cannot make out whispers, but radio and announcements still come through clearly.
+
+trait-deafness-name = Deafness
+trait-deafness-desc = You cannot hear anyone. Speech, whispers, radio and announcements never reach you. Only emotes and telepathy can get through.

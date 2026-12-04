@@ -280,3 +280,44 @@
       - Damageable
   conflicts:
     - HeatSensitive
+
+- type: trait
+  id: HardOfHearing
+  name: trait-hard-of-hearing-name
+  description: trait-hard-of-hearing-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: HearingLoss
+          speechLoss: 0.35
+          blockWhispers: true
+          soundOcclusion: 2.5
+          ambienceOcclusion: 1
+  blacklist:
+    components:
+      - BorgChassis
+  conflicts:
+    - Deafness
+
+- type: trait
+  id: Deafness
+  name: trait-deafness-name
+  description: trait-deafness-desc
+  category: Disabilities
+  cost: 0
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: HearingLoss
+          speechLoss: 1
+          deviceLoss: 1
+          blockWhispers: true
+          soundOcclusion: 12
+          ambienceOcclusion: 5
+  blacklist:
+    components:
+      - BorgChassis
+  conflicts:
+    - HardOfHearing

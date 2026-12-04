@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Sound;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -8,6 +9,8 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    [Dependency] private ConcussionSystem _concussion = default!;
+
     private void AddExplosionCause(QueuedExplosion explosion, EntityUid? cause, EntityUid? internalBody)
     {
         if (cause is not { } causeUid)

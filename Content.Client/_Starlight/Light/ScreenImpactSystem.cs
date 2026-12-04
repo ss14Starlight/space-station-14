@@ -26,7 +26,6 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     private RemoteControlInterface _remoteControl = default!;
     [Dependency] private ExplosionFireSystem _explosionFire = default!;
-    [Dependency] private ConcussionSystem _concussion = default!;
 
     /// <summary>
     /// Seconds for the colour split to fade to about a third.
@@ -128,7 +127,6 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     private void OnExplosionStartup(Entity<ExplosionVisualsComponent> ent, ref ComponentStartup args)
     {
         _explosionFire.StartBlast(ent.AsNullable());
-        _concussion.OnExplosion(ent.AsNullable());
 
         if (!_enabled)
             return;

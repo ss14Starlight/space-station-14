@@ -15,4 +15,9 @@ public sealed partial class HearingPressureComponent : Component
     public bool SealedHelmet;
 
     public const float Step = 5f;
+
+    /// <summary>
+    /// Pressure below which sounds and speech start to get muffled.
+    /// </summary>
+    public const float MuffleStartPressure = 60f;
 }

@@ -43,6 +43,7 @@ using Content.Shared._Starlight.Language.Systems;
 using Content.Shared.Humanoid;
 using Content.Shared._Starlight.Radio;
 using Content.Server._Starlight.TextToSpeech;
+using Content.Server._Starlight.Sound;
 using Content.Shared._Starlight.Humanoid.IgnoreHumanoids;
 using Content.Shared._Starlight.CCVar;
 // Starlight End
@@ -360,7 +361,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message.Text))); // Starlight
-        _chatManager.ChatMessageToAll(ChatChannel.Radio, message.Text, wrappedMessage, default, false, true, colorOverride); // Starlight
+        // Starlight-start
+        var chatFilter = SendImpairedAnnouncement(Filter.Broadcast(), message.Text, sender, default, colorOverride);
+        _chatManager.ChatMessageToManyFiltered(chatFilter, ChatChannel.Radio, message.Text, wrappedMessage, default, false, true, colorOverride);
+        // Starlight-end
         if (playSound)
         {
             _audio.PlayGlobal(announcementSound ?? DefaultAnnouncementSound, Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
@@ -391,7 +395,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message.Text))); // Starlight
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message.Text, wrappedMessage, source ?? default, false, recordToReplay, colorOverride); // Starlight
+        // Starlight-start
+        var chatFilter = SendImpairedAnnouncement(filter, message.Text, sender, source ?? default, colorOverride);
+        _chatManager.ChatMessageToManyFiltered(chatFilter, ChatChannel.Radio, message.Text, wrappedMessage, source ?? default, false, recordToReplay, colorOverride);
+        // Starlight-end
         if (playSound)
         {
             _audio.PlayGlobal(announcementSound ?? DefaultAnnouncementSound, filter, recordToReplay, AudioParams.Default.WithVolume(-2f)); // Starlight-edit
@@ -431,7 +438,10 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         var filter = _stationSystem.GetInStation(stationDataComp);
 
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message.Text, wrappedMessage, source, false, true, colorOverride); // Starlight
+        // Starlight-start
+        var chatFilter = SendImpairedAnnouncement(filter, message.Text, sender, source, colorOverride);
+        _chatManager.ChatMessageToManyFiltered(chatFilter, ChatChannel.Radio, message.Text, wrappedMessage, source, false, true, colorOverride);
+        // Starlight-end
 
         if (playDefaultSound)
         {
@@ -486,7 +496,8 @@ public sealed partial class ChatSystem : SharedChatSystem
         var filter = _stationSystem.GetInStation(stationDataComp);
 
         // Custom behavior: For example, change the chat channel or message formatting here if needed
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride);
+        var chatFilter = SendImpairedAnnouncement(filter, message, sender, source, colorOverride);
+        _chatManager.ChatMessageToManyFiltered(chatFilter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride);
 
         SoundSpecifier? commsConsoleSound = null; // resolve outside so the event below reports the sound actually played.
         if (playSound)
@@ -652,6 +663,15 @@ public sealed partial class ChatSystem : SharedChatSystem
             // How the entity perceives the message depends on whether it can understand its language
             var perceivedMessage = canUnderstandLanguage ? message.Text : languageObfuscatedMessage; // Starlight
             var obfuscated = canUnderstandLanguage != true;
+
+            if (language.Speech.RequireSound && !data.Observer)
+            {
+                var hearingLoss = _chatHearing.GetLoss(listener, data.RemoteSource ?? source, HearingMedium.Air, whisper: true, airListener: data.RemoteListener);
+                if (hearingLoss >= ChatHearingSystem.DeafLoss)
+                    continue;
+
+                perceivedMessage = _chatHearing.Degrade(perceivedMessage, hearingLoss);
+            }
 
             var whisperClearRange = WhisperClearRange;
             var whisperMuffledRange = WhisperMuffledRange;
@@ -915,10 +935,17 @@ public sealed partial class ChatSystem : SharedChatSystem
                 displayObfuscatedMessage = WrapAnonymizedMessage(channel, source, obfuscated, unknownName, language, obfuscatedWrappedMessage, true);
             }
 
-            if (ignoreLanguage || _language.CanUnderstand(playerEntity, language.ID))
-                _chatManager.ChatMessageToOne(channel, message, displayWrappedMessage, data.RemoteSource ?? source, entHideChat, session.Channel, author: author);
-            else
-                _chatManager.ChatMessageToOne(channel, obfuscated, displayObfuscatedMessage, data.RemoteSource ?? source, entHideChat, session.Channel, author: author);
+            var understood = ignoreLanguage || _language.CanUnderstand(playerEntity, language.ID);
+            var heardMessage = understood ? message : obfuscated;
+            var heardWrappedMessage = understood ? displayWrappedMessage : displayObfuscatedMessage;
+
+            if (channel == ChatChannel.Local
+                && language.Speech.RequireSound
+                && !data.Observer
+                && !_chatHearing.TryHear(playerEntity, data.RemoteSource ?? source, HearingMedium.Air, ref heardMessage, ref heardWrappedMessage, airListener: data.RemoteListener))
+                continue;
+
+            _chatManager.ChatMessageToOne(channel, heardMessage, heardWrappedMessage, data.RemoteSource ?? source, entHideChat, session.Channel, author: author);
             // Starlight - end
         }
 
