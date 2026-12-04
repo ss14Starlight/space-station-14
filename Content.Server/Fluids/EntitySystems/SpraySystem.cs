@@ -76,10 +76,8 @@ public sealed partial class SpraySystem : SharedSpraySystem
     public override void Spray(Entity<SprayComponent> entity, EntityUid? user = null)
     {
         var xform = Transform(entity);
-        var throwing = xform.LocalRotation.ToWorldVec() * entity.Comp.SprayDistance;
-        var direction = xform.Coordinates.Offset(throwing);
-
-        Spray(entity, _transform.ToMapCoordinates(direction), user);
+        var targetMapPosition = SharedSpraySystem.CalculateSprayTargetMapCoordinates(xform, entity.Comp, _transform); // Starlight
+        Spray(entity, targetMapPosition, user); // Starlight
     }
 
     public override void Spray(Entity<SprayComponent> entity, MapCoordinates mapcoord, EntityUid? user = null)
@@ -112,19 +110,13 @@ public sealed partial class SpraySystem : SharedSpraySystem
         var sprayerMapPos = _transform.GetMapCoordinates(sprayerXform);
         var clickMapPos = mapcoord;
 
-        var diffPos = clickMapPos.Position - sprayerMapPos.Position;
-        if (diffPos == Vector2.Zero || diffPos == Vector2Helpers.NaN)
+        if (!SharedSpraySystem.TryCalculateSprayDirection(sprayerMapPos, clickMapPos, out var diffNorm, out var diffLength, out var diffAngle)) // Starlight
             return;
-
-        var diffNorm = diffPos.Normalized();
-        var diffLength = diffPos.Length();
 
         if (diffLength > entity.Comp.SprayDistance)
         {
             diffLength = entity.Comp.SprayDistance;
         }
-
-        var diffAngle = diffNorm.ToAngle();
 
         // Vectors to determine the spawn offset of the vapor clouds.
         var threeQuarters = diffNorm * 0.75f;
@@ -161,11 +153,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
 
             _vapor.Start(vapor, vaporXform, impulseDirection * diffLength, entity.Comp.SprayVelocity, target, time, user);
 
-            var thingGettingPushed = entity.Owner;
-            if (_container.TryGetOuterContainer(entity, sprayerXform, out var container))
-                thingGettingPushed = container.Owner;
-
-            thingGettingPushed = _rideVehicles.GetRideVehicle(user) ?? thingGettingPushed; // Starlight
+            var thingGettingPushed = SharedSpraySystem.GetSprayRecoilTarget(entity.Owner, sprayerXform, user, _container, _rideVehicles); // Starlight
             if (TryComp<PhysicsComponent>(thingGettingPushed, out var body))
             {
                 if (_gravity.IsWeightless(thingGettingPushed))
