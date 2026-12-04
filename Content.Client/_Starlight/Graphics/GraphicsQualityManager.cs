@@ -212,7 +212,7 @@ public sealed partial class GraphicsQualityManager
             if (fps < _fpsBeforeStep * (1f + MinStepGain))
             {
                 _sawmill.Info($"Lowering to {level} only went from {_fpsBeforeStep:0} to {fps:0} FPS, " +
-                              $"the graphics are not the bottleneck. Going back to {previous}.");
+                                $"the graphics are not the bottleneck. Going back to {previous}.");
                 _adaptiveStopped = true;
                 ApplyLevel(previous);
                 return;
