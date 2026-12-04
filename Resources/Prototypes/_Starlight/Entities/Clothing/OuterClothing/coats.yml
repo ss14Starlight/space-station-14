@@ -723,3 +723,17 @@
           - state: equipped-OUTERCLOTHING
           - state: equipped-OUTERCLOTHING-unshaded
             shader: unshaded
+
+
+- type: entity
+  parent: [ClothingOuterCoatGreytiderTrenchcoat, BaseContrabandTier2]
+  id: ClothingOuterCoatSuspiciousTiderTrenchcoat
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.70
+        Piercing: 0.70
+        Heat: 0.80
+        Cold: 0.85
