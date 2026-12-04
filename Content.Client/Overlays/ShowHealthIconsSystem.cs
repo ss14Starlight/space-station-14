@@ -55,20 +55,22 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
 
     private void OnGetStatusIconsEvent(Entity<DamageableComponent> entity, ref GetStatusIconsEvent args)
     {
-        if (!IsActive)
+        // Starlight - start
+        if (!TryGetDamageContainersForViewer(args.Viewer, out var damageContainers))
             return;
 
-        var healthIcons = DecideHealthIcons(entity);
-
-        args.StatusIcons.AddRange(healthIcons);
+        args.StatusIcons.AddRange(DecideHealthIcons(entity, damageContainers));
+        // Starlight - end
     }
 
-    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(Entity<DamageableComponent> entity)
+    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(
+        Entity<DamageableComponent> entity,
+        HashSet<string> damageContainers) // Starlight
     {
         var damageableComponent = entity.Comp;
 
         if (damageableComponent.DamageContainerID == null ||
-            !DamageContainers.Contains(damageableComponent.DamageContainerID))
+            !damageContainers.Contains(damageableComponent.DamageContainerID)) // Starlight
         {
             return Array.Empty<HealthIconPrototype>();
         }

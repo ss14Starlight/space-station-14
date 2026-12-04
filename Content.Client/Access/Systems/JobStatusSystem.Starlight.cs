@@ -8,10 +8,10 @@ namespace Content.Client.Access.Systems;
 public sealed partial class JobStatusSystem : SharedJobStatusSystem
 {
     // Show job icons if entity is in camera view (only relevant for AI viewers) OR they have active suit sensors.
-    private bool CanSeeJobStatus(EntityUid uid)
+    private bool CanSeeJobStatus(EntityUid uid, EntityUid? viewer)
     {
-        if (_player.LocalEntity is not { } localEnt
-            || !HasComp<StationAiOverlayComponent>(localEnt)
+        if ((viewer ?? _player.LocalEntity) is not { } viewerEntity
+            || !HasComp<StationAiOverlayComponent>(viewerEntity)
             || !_vision.IsOutsideCameraViewCached(uid))
         {
             return true;
