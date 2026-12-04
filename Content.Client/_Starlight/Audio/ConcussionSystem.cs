@@ -41,6 +41,8 @@ public sealed partial class ConcussionSystem : EntitySystem
     private EntityUid? _ring;
     private float _ringSetting = 1f;
 
+    private EntityUid? _target;
+
     /// <summary>
     /// How concussed the local player is right now, from 0 to 1.
     /// </summary>
@@ -64,6 +66,12 @@ public sealed partial class ConcussionSystem : EntitySystem
 
         if (_strength <= 0f)
             return;
+
+        if (_target != _player.LocalEntity)
+        {
+            Reset();
+            return;
+        }
 
         var since = (float) (_timing.RealTime - _start).TotalSeconds;
         var left = since <= _hold ? 1f : 1f - ((since - _hold) / _fade);
@@ -90,6 +98,9 @@ public sealed partial class ConcussionSystem : EntitySystem
         if (_player.LocalEntity is not { } local || !CanHear(local))
             return;
 
+        if (_strength > 0f && _target != local)
+            Reset();
+
         var strength = GetStrength(local, ent.Comp);
         if (TryComp<HearingPressureComponent>(local, out var hearing) && hearing.SealedHelmet)
             strength *= 1f - HelmetShield;
@@ -97,6 +108,7 @@ public sealed partial class ConcussionSystem : EntitySystem
         if (strength < MinStrength || strength <= Current)
             return;
 
+        _target = local;
         _strength = strength;
         _start = _timing.RealTime;
         _hold = 1f + (3f * strength);
@@ -158,6 +170,7 @@ public sealed partial class ConcussionSystem : EntitySystem
 
     private void Reset()
     {
+        _target = null;
         _strength = 0f;
         Current = 0f;
         _hearing.ConcussionOcclusion = 0f;
