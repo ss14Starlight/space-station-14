@@ -61,11 +61,8 @@
     tags:
     - Folder
     - SecTicket
-  - type: StorageFill
-    contents:
-      - id: FineTicket
-      - id: FineTicket
-      - id: FineTicket
-      - id: FineTicket
-      - id: FineTicket
-      - id: FineTicket
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: FineTicket
+        amount: 6
