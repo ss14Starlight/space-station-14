@@ -1,11 +1,4 @@
 Entries:
-- author: WNP78
-  changes:
-  - message: Admin notes/bans can now be edited to expire in the past.
-    type: Tweak
-  id: 410701
-  time: '2026-11-20T03:17:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7337
 - author: STARLIGHT TEAM
   changes:
   - message: Added Speaker adverts to Radio CDs.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411100
   time: '2026-12-04T17:55:02.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7696
+- author: neomoth
+  changes:
+  - message: Fix a bug with the chatbox that caused it to get offset or cropped when resizing the game window.
+    type: Fix
+  id: 411101
+  time: '2026-12-04T22:40:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7703
 Order: -1
