@@ -75,14 +75,10 @@ public sealed partial class ScentTrackingSystem : EntitySystem
     }
 
     private void OnMarkerStartup(Entity<ScentMarkerComponent> ent, ref ComponentStartup args)
-    {
-        PrepareMarkerSprite(ent);
-    }
+        => PrepareMarkerSprite(ent);
 
     private void OnMarkerState(Entity<ScentMarkerComponent> ent, ref AfterAutoHandleStateEvent args)
-    {
-        PrepareMarkerSprite(ent);
-    }
+        => PrepareMarkerSprite(ent);
 
     [SubscribeLocalEvent]
     private void OnMarkerSpriteState(Entity<SpriteComponent> ent, ref AfterAutoHandleStateEvent args)

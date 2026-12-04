@@ -159,7 +159,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
                 if (_gravity.IsWeightless(thingGettingPushed))
                 {
                     // push back the player
-                    _physics.ApplyLinearImpulse(thingGettingPushed, CalculatePushbackImpulse(entity.Comp, rotation), body: body); // Starlight
+                    _physics.ApplyLinearImpulse(thingGettingPushed, CalculatePushbackImpulse(entity.Comp, diffAngle), body: body); // Starlight
                 }
                 else
                 {
@@ -169,7 +169,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
                     {
                         // apply both linear and angular momentum depending on the player position
                         // multiply by a cvar because grid mass is currently extremely small compared to all other masses
-                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, CalculatePushbackImpulse(entity.Comp, rotation, _gridImpulseMultiplier), userTransform.LocalPosition); // Starlight
+                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, CalculatePushbackImpulse(entity.Comp, diffAngle, _gridImpulseMultiplier), userTransform.LocalPosition); // Starlight
                     }
                 }
             }

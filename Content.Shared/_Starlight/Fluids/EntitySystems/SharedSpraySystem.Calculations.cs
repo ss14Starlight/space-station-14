@@ -72,18 +72,15 @@ public abstract partial class SharedSpraySystem
             Angle.FromDegrees(spread * (amount - 1) / 2));
     }
 
-    public static Vector2 CalculatePushbackImpulse(SprayComponent spray, Angle rotation, float multiplier = 1f)
-        => -rotation.ToVec() * multiplier * spray.PushbackAmount;
+    public static Vector2 CalculatePushbackImpulse(SprayComponent spray, Angle direction, float multiplier = 1f)
+        => -direction.ToVec() * multiplier * spray.PushbackAmount;
 
     public static Vector2 CalculatePushbackImpulse(SprayComponent spray, FixedPoint2 solutionVolume, Angle direction)
     {
         var amount = CalculateSprayAmount(spray, solutionVolume);
         var impulse = Vector2.Zero;
         for (var i = 0; i < amount; i++)
-        {
-            var rotation = CalculateSprayRotation(spray, direction, amount, i);
-            impulse += CalculatePushbackImpulse(spray, rotation);
-        }
+            impulse += CalculatePushbackImpulse(spray, direction);
 
         return impulse;
     }

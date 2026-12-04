@@ -80,11 +80,9 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
     public bool VerifyPlacement(Entity<TransformComponent?> performer, out EntityCoordinates outPos)
     {
         outPos = new EntityCoordinates();
-        if (!Resolve(performer, ref performer.Comp))
-            return false;
-
-        var xform = performer.Comp!;
-        if (xform.Owner != performer.Owner)
+        var performerUid = performer.Owner;
+        TransformComponent? xform = null;
+        if (!Resolve(performerUid, ref xform))
             return false;
 
         //MAKE SURE WE'RE STANDING ON A GRID
@@ -108,7 +106,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         var box = new Box2(pos.Position + new Vector2(-1.4f, -0.4f), pos.Position + new Vector2(1.4f, 0.4f));
 
         //CHECK FOR ENTITY AND ENVIRONMENTAL INTERSECTIONS
-        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, performer.Owner))
+        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, performerUid))
             return false;
 
         //if all of those aren't false, return true
