@@ -340,12 +340,10 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             }
         }
 
-        // Starlight start
         _deferredClothingMarkings.Sort((x, y) => x.Order.CompareTo(y.Order));
         foreach (var (_, marking, markingPrototype) in _deferredClothingMarkings)
             ApplyMarking(markingPrototype, marking.MarkingColors, marking.IsGlowing, marking.Visible, entity);
         _deferredClothingMarkings.Clear();
-        // Starlight end
 
         humanoid.ClientOldMarkings = new MarkingSet(humanoid.MarkingSet);
 
