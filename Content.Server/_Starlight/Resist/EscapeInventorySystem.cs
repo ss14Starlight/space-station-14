@@ -9,7 +9,9 @@ public sealed partial class EscapeInventorySystem
             || !_escapeContainer.IsTrappedAfterEscape(uid, container))
             return;
 
-        _containerSystem.Remove((uid, Transform(uid)), container, reparent: false);
+        if (!_containerSystem.Remove((uid, Transform(uid)), container, reparent: false))
+            return;
+
         _transformSystem.AttachToGridOrMap(uid, Transform(uid));
     }
 }
