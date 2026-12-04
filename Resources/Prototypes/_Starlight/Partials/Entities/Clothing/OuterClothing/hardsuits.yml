@@ -24,3 +24,10 @@
   components:
   - type: Contraband
     tier: Tier4
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitGoliathMining
+  components:
+  - type: Construction
+    graph: HardsuitGoliathMining
+    node: hardsuitGoliathMining
