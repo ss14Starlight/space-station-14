@@ -275,7 +275,7 @@
         damage:
           groups:
             Toxin: -0.5
-  pricePerUnit: 5
+  pricePerUnit: 1
   footstepSound:
     collection: FootstepSlime
     params:
