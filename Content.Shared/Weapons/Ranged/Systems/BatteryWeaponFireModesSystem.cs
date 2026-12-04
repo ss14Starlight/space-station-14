@@ -241,13 +241,10 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
 
     private void CycleFireMode(Entity<BatteryWeaponFireModesComponent> ent, EntityUid? user)
     {
-        if (user == null)
-            return;
-
         if (ent.Comp.FireModes.Count < 2)
             return;
 
-        if (!_accessReaderSystem.IsAllowed(user.Value, ent))
+        if ((user != null) && !_accessReaderSystem.IsAllowed(user.Value, ent))
             return;
 
         for (var i = 1; i < ent.Comp.FireModes.Count; i++)
@@ -257,6 +254,9 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
 
             if (fireMode.Conditions != null)
             {
+                if (user == null)
+                    continue;
+
                 var conditionArgs = new FireModeConditionConditionArgs(user.Value, ent, fireMode, EntityManager);
 
                 if (!fireMode.Conditions.All(condition => condition.Condition(conditionArgs)))
