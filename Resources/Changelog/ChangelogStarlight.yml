@@ -1,55 +1,6 @@
 Entries:
 - author: Wizden Team
   changes:
-  - message: Added missing sprites for trash bags when equipped on the belt.
-    type: Add
-  id: 410687
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: The wire brush can now scrub away spiderwebs and posters.
-    type: Add
-  id: 410688
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: Revenants will passively chill their environments based on how much essence they have.
-    type: Add
-  id: 410689
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: NPCs no longer detect invisible targets.
-    type: Add
-  id: 410690
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: Wizards can hear the sound of their fireball spell again.
-    type: Fix
-  id: 410691
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: Fixed the Prediction Issue when trying to forcefeed someone with a pulled-down mask!
-    type: Fix
-  id: 410692
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
-  - message: Fixed the pneumatic valve overshooting gas equalization between the two connected pipenets.
-    type: Fix
-  id: 410693
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
-- author: Wizden Team
-  changes:
   - message: Fixed stacks of concrete and astro mowed/jungle grass splitting in to wrong items.
     type: Fix
   id: 410694
@@ -2799,4 +2750,53 @@ Entries:
   id: 411086
   time: '2026-12-03T21:20:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7683
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Added 2 new Security Records Consoles (One in the Genpop processing area and the other one in "Interest"'s Bridge, right next to Request Supplies Console).
+    type: Add
+  id: 411087
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Remove 2 extra beds for the K9s.
+    type: Remove
+  id: 411088
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add more decals to the security department.
+    type: Add
+  id: 411089
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Replace O2 gas miner from 1000 kPa cutoff with 4500 kPa cutoff.
+    type: Tweak
+  id: 411090
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Adjust the distro gas pump in the medical department from 250kPa to the default 101.3 kPa.
+    type: Tweak
+  id: 411091
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add a missing passive vent inside the O2 chamber.
+    type: Fix
+  id: 411092
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add a missing pipeline inside the N2 chamber.
+    type: Fix
+  id: 411093
+  time: '2026-12-04T06:39:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7684
 Order: -1
