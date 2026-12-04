@@ -30,7 +30,6 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared._Starlight.Interaction.Components;
-using Content.Shared._Starlight.Atmos.Components;
 
 namespace Content.Server.Atmos.EntitySystems
 {
