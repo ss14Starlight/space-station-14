@@ -85,9 +85,6 @@
   - type: StaminaDamageOnHit
     damage: 9
   - type: Wieldable
-  - type: Tag
-    tags:
-    - MonkStaff
 
 - type: entity
   name: Blessed Carp'sie Plush
@@ -115,9 +112,6 @@
         Poison: 2
     soundHit:
       path: /Audio/Effects/bite.ogg
-  - type: Tag
-    tags:
-    - Carp'sie
 
 - type: entity
   name: Atheist's Fedora
@@ -160,9 +154,6 @@
   - type: Reflect
     slotFlags:
     - HEAD
-  - type: Tag
-    tags:
-    - AtheistsFedora
   - type: IgniteUserOnPray
   - type: Prayable
 
