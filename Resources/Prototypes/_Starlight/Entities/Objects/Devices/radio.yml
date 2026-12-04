@@ -28,7 +28,7 @@
 
 - type: entity
   name: engineering radio
-  description: A handy engineering radio. Works even when the telecommunications are down.
+  description: A handy engineering radio. Works even when telecommunications are down.
   parent: [ RadioHandheld, BaseEngineeringContraband ]
   id: RadioHandheldEngineering
   components:
