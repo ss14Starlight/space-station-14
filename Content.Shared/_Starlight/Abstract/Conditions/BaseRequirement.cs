@@ -9,7 +9,7 @@ namespace Content.Shared._Starlight.Abstract.Conditions;
 
 [ImplicitDataDefinitionForInheritors]
 [Serializable, NetSerializable]
-public abstract partial class BaseRequirement 
+public abstract partial class BaseRequirement
 {
     [DataField]
     public bool Inverted;
