@@ -1,25 +1,4 @@
 Entries:
-- author: neomoth
-  changes:
-  - message: Fix an error from the impact bolt rifle from a missing sprite.
-    type: Fix
-  id: 410698
-  time: '2026-11-19T22:54:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7338
-- author: Scarpenter1
-  changes:
-  - message: Language traits are no longer dropped when taken with Foreigner or Foreigner Light.
-    type: Fix
-  id: 410699
-  time: '2026-11-20T01:41:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7318
-- author: neomoth
-  changes:
-  - message: Fix the pin button for the paper UI to not be behind the close button.
-    type: Fix
-  id: 410700
-  time: '2026-11-20T03:17:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7345
 - author: WNP78
   changes:
   - message: Admin notes/bans can now be edited to expire in the past.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411097
   time: '2026-12-04T15:51:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7691
+- author: Talirson
+  changes:
+  - message: Readded the salvage goliath hardsuit & reenabled it's crafting recipe.
+    type: Add
+  id: 411098
+  time: '2026-12-04T17:55:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7696
+- author: Talirson
+  changes:
+  - message: Lowered the mining goliath hardsuit's cost to craft.
+    type: Tweak
+  id: 411099
+  time: '2026-12-04T17:55:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7696
+- author: Talirson
+  changes:
+  - message: Adjusted the mining goliath hardsuit's armour values closer to that of the maxim.
+    type: Tweak
+  id: 411100
+  time: '2026-12-04T17:55:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7696
 Order: -1
