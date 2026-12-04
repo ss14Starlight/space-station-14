@@ -328,6 +328,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             {
                 if (_markingManager.TryGetMarking(marking, out var markingPrototype))
                 {
+                    // Starlight start - markings moved by clothing go last, in their rule order, so they stack predictably.
+                    if (TryGetClothingMarkingRule(entity, markingPrototype, out _, out var clothingOrder))
+                        _deferredClothingMarkings.Add((clothingOrder, marking, markingPrototype));
+                    else
+                    // Starlight end
                     ApplyMarking(markingPrototype, marking.MarkingColors, marking.IsGlowing, marking.Visible, entity); //starlight, glowing
                     if (markingPrototype.BodyPart == HumanoidVisualLayers.UndergarmentTop)
                         applyUndergarmentTop = false;
@@ -336,6 +341,13 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                 }
             }
         }
+
+        // Starlight start
+        _deferredClothingMarkings.Sort((x, y) => x.Order.CompareTo(y.Order));
+        foreach (var (_, marking, markingPrototype) in _deferredClothingMarkings)
+            ApplyMarking(markingPrototype, marking.MarkingColors, marking.IsGlowing, marking.Visible, entity);
+        _deferredClothingMarkings.Clear();
+        // Starlight end
 
         humanoid.ClientOldMarkings = new MarkingSet(humanoid.MarkingSet);
 
@@ -443,6 +455,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             ? markingPrototype.SpriteLayers
             : null;
         var bodyPartInsertionOffset = 0;
+        var clothingAnchor = GetClothingMarkingAnchor(entity, markingPrototype);
         // Starlight end
 
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)
@@ -460,10 +473,14 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             if (layerOverrides != null && j < layerOverrides.Count)
                 anchorLayer = layerOverrides[j];
 
-            if (!_sprite.LayerMapTryGet((entity.Owner, sprite), anchorLayer, out var anchorLayerIndex, false))
+            var anchorLayerIndex = -1;
+            var clothingAnchored = clothingAnchor != null
+                && _sprite.LayerMapTryGet((entity.Owner, sprite), clothingAnchor, out anchorLayerIndex, false);
+
+            if (!clothingAnchored && !_sprite.LayerMapTryGet((entity.Owner, sprite), anchorLayer, out anchorLayerIndex, false))
                 continue;
 
-            var anchoredToBodyPart = anchorLayer == markingPrototype.BodyPart;
+            var anchoredToBodyPart = !clothingAnchored && anchorLayer == markingPrototype.BodyPart;
             var insertionIndex = anchoredToBodyPart
                 ? anchorLayerIndex + bodyPartInsertionOffset + 1
                 : anchorLayerIndex;
