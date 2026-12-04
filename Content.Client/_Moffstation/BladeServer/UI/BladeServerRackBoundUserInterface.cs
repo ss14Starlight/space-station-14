@@ -71,8 +71,8 @@ public sealed partial class BladeServerRackBoundUserInterface(EntityUid owner, E
         // Starlight begin - reviewdog
         else if ((args.Function == ContentKeyFunctions.ExamineEntity &&
                 _bladeServer.TryExamine(Owner, slotIndex)) ||
-                 (args.Function == EngineKeyFunctions.UseSecondary &&
-                     _bladeServer.TryUseSecondary(Owner, slotIndex)))
+                (args.Function == EngineKeyFunctions.UseSecondary &&
+                    _bladeServer.TryUseSecondary(Owner, slotIndex)))
             args.Handle();
         // Starlight end
     }

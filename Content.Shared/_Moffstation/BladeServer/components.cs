@@ -8,8 +8,7 @@ namespace Content.Shared._Moffstation.BladeServer;
 
 /// This component makes an entity into a Blade Server Rack, which is a container for
 /// <see cref="BladeServerComponent">blade servers</see>.
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true),
- Access(typeof(BladeServerSystem))]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true), Access(typeof(BladeServerSystem))] // Starlight edit - reviewdog
 public sealed partial class BladeServerRackComponent : Component
 {
     /// The number of slots for blade servers in this rack. Note that this is NOT the number of servers in the rack, but
