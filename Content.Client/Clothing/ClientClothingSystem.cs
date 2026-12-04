@@ -291,6 +291,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         }
 
         displacementData ??= slotDef.Displacement; // Starlight-edit: use directional inventory-template placement when the wearer has no override.
+        if (displacementData != null) // Starlight
+            displacementData = GetHidingDisplacement(equipment, slotDef.SlotFlags, displacementData); // Starlight
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
