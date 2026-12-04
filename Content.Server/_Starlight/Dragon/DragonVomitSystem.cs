@@ -26,6 +26,7 @@ public sealed partial class DragonVomitSystem : SharedDragonVomitSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+
     private static readonly ProtoId<ReagentPrototype> _SulfuricAcid = "SulfuricAcid";
     private static readonly ProtoId<ReagentPrototype> _VomitReagent = "Vomit";
     private static readonly ProtoId<ReagentPrototype> _Ichor = "Ichor";
