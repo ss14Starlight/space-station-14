@@ -206,9 +206,32 @@
       fireCost: 166
       magState: stun
       pacifismAllowedMode: true
+      conditions:
+      - !type:AlertLevelCondition
+        alertLevels:
+        - blue
+        - violet
+        - yellow
+        - red
+        - gamma
+        - psi
+        - orange
+        - delta
+        - omega
     - proto: RedLaserBeam
       fireCost: 66.6
       magState: lethal
+      conditions:
+      - !type:AlertLevelCondition
+        alertLevels:
+        - violet
+        - yellow
+        - red
+        - gamma
+        - psi
+        - orange
+        - delta
+        - omega
 
 - type: entity
   name: X-01 multiphase energy gun
