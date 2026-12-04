@@ -2,10 +2,8 @@ using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Medical.Body.Systems;
 using Content.Shared._Starlight.Scent.Components;
 using Content.Shared.Storage.Components;
-using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
-using Robust.Shared.Animations;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using System.Globalization;
@@ -13,18 +11,15 @@ using System.Numerics;
 
 namespace Content.Client._Starlight.Scent.Systems;
 
-// Filters visible ScentMarker sprites to the current viewer's tracked scent, and plays each
-// marker's fade animation.
+// Provides per-viewer scent marker visibility and fading.
 public sealed partial class ScentTrackingSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedInternalsSystem _internals = default!;
 
     private RemoteControlInterface _remoteControl = default!;
-    private const string FadeAnimationKey = "scent-marker-fade";
 
     // MinScale corrects for the marker sprite's native size relative to a standard tile.
     private const float MinAlpha = 85f / 255f;
@@ -76,81 +71,39 @@ public sealed partial class ScentTrackingSystem : EntitySystem
     public void RefreshAfterSmellerShutdown(EntityUid uid)
     {
         if (IsCurrentViewer(uid))
-            RefreshAllMarkers(uid);
+            RefreshAllMarkers();
     }
 
     private void OnMarkerStartup(Entity<ScentMarkerComponent> ent, ref ComponentStartup args)
     {
-        PlayFadeAnimation(ent);
-        ApplyFilterForCurrentViewer(ent);
+        PrepareMarkerSprite(ent);
     }
 
     private void OnMarkerState(Entity<ScentMarkerComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        PlayFadeAnimation(ent);
-        ApplyFilterForCurrentViewer(ent);
+        PrepareMarkerSprite(ent);
     }
 
     [SubscribeLocalEvent]
     private void OnMarkerSpriteState(Entity<SpriteComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         if (TryComp<ScentMarkerComponent>(ent.Owner, out var marker))
-            ApplyFilterForCurrentViewer((ent.Owner, marker));
+            PrepareMarkerSprite((ent.Owner, marker));
     }
 
     private void OnRemoteViewportEntityChanged(EntityUid? entity)
         => RefreshAllMarkers();
 
-    // Re-check marker and sprite state updates so network state cannot undo the visibility filter.
-    private void ApplyFilterForCurrentViewer(Entity<ScentMarkerComponent> ent)
+    // Keep the shared sprite hidden; the overlay evaluates visibility and color per viewport.
+    private void PrepareMarkerSprite(Entity<ScentMarkerComponent> ent)
     {
-        if (_remoteControl.RemoteViewportEntity is not null)
-        {
-            // Sprite visibility is shared by all viewports; the scent overlay renders markers per viewport.
-            if (TryComp<SpriteComponent>(ent.Owner, out var sprite))
-                _sprite.SetVisible((ent.Owner, sprite), false);
-
+        if (!TryComp<SpriteComponent>(ent.Owner, out var sprite))
             return;
-        }
 
-        if (!TryGetCurrentSmeller(out var viewer, out var smeller))
-        {
-            if (TryComp<SpriteComponent>(ent.Owner, out var sprite))
-                _sprite.SetVisible((ent.Owner, sprite), false);
-
-            return;
-        }
-
-        var enclosure = TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;
-        ApplyFilter(ent, viewer, smeller, enclosure);
-    }
-
-    private bool TryGetCurrentSmeller(out EntityUid viewer, out SmellerComponent smeller)
-    {
-        if (_remoteControl.RemoteViewportEntity is { } remote)
-        {
-            if (TryComp(remote, out SmellerComponent? remoteSmeller))
-            {
-                viewer = remote;
-                smeller = remoteSmeller;
-                return true;
-            }
-
-            viewer = default;
-            smeller = default!;
-            return false;
-        }
-
-        if (_player.LocalSession?.AttachedEntity is { } local && TryComp(local, out SmellerComponent? localSmeller))
-        {
-            viewer = local;
-            smeller = localSmeller;
-            return true;
-        }
-
-        viewer = default;
-        smeller = default!;
-        return false;
+        _sprite.SetVisible((ent.Owner, sprite), false);
+        var strength = Math.Clamp(ent.Comp.Strength, 0f, 1f);
+        var scale = MathHelper.Lerp(MinScale, MaxScale, GetPerceivedSizeStrength(ent, strength));
+        _sprite.SetScale((ent.Owner, sprite), new Vector2(scale, scale));
     }
 
     private bool IsCurrentViewer(EntityUid uid)
@@ -158,35 +111,11 @@ public sealed partial class ScentTrackingSystem : EntitySystem
             ? remote == uid
             : _player.LocalSession?.AttachedEntity == uid;
 
-    private void RefreshAllMarkers(EntityUid? excludedViewer = null)
+    private void RefreshAllMarkers()
     {
-        var viewer = default(EntityUid);
-        var smeller = default(SmellerComponent)!;
-        var hasSmeller = _remoteControl.RemoteViewportEntity is null
-            && TryGetCurrentSmeller(out viewer, out smeller)
-            && viewer != excludedViewer;
-        var enclosure = hasSmeller && TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;
-
         var query = EntityQueryEnumerator<ScentMarkerComponent>();
         while (query.MoveNext(out var uid, out var marker))
-        {
-            if (hasSmeller)
-                ApplyFilter((uid, marker), viewer, smeller, enclosure);
-            else if (TryComp<SpriteComponent>(uid, out var sprite))
-                _sprite.SetVisible((uid, sprite), false);
-        }
-    }
-
-    private void ApplyFilter(
-        Entity<ScentMarkerComponent> ent,
-        EntityUid viewer,
-        SmellerComponent smeller,
-        EntityUid? enclosure)
-    {
-        if (!TryComp<SpriteComponent>(ent.Owner, out var sprite))
-            return;
-
-        _sprite.SetVisible((ent.Owner, sprite), CanSeeMarker(ent, viewer, smeller, enclosure));
+            PrepareMarkerSprite((uid, marker));
     }
 
     public bool IsMarkerVisibleTo(EntityUid viewer, Entity<ScentMarkerComponent> ent)
@@ -196,6 +125,32 @@ public sealed partial class ScentTrackingSystem : EntitySystem
 
         var enclosure = TryGetOwnEnclosure(viewer, out var own) ? own : (EntityUid?)null;
         return CanSeeMarker(ent, viewer, smeller, enclosure);
+    }
+
+    public Color GetMarkerColorForViewer(EntityUid viewer, Entity<ScentMarkerComponent> ent)
+    {
+        var strength = Math.Clamp(ent.Comp.Strength, 0f, 1f);
+        var startAlpha = MathHelper.Lerp(MinAlpha, MaxAlpha, strength);
+        var startColor = GetScentColor(ent).WithAlpha(startAlpha);
+        var endColor = Color.Gray.WithAlpha(0f);
+
+        if (ent.Comp.TotalDuration <= TimeSpan.Zero)
+            return ent.Comp.ExpiresAt > _timing.CurTime ? startColor : endColor;
+
+        var startTime = ent.Comp.ExpiresAt - ent.Comp.TotalDuration;
+        var visibleDuration = GetPerceivedExpiry(viewer, ent) - startTime;
+        if (visibleDuration <= TimeSpan.Zero)
+            return endColor;
+
+        var progress = Math.Clamp(
+            (float)((_timing.CurTime - startTime).TotalSeconds / visibleDuration.TotalSeconds),
+            0f,
+            1f);
+        return new Color(
+            MathHelper.Lerp(startColor.R, endColor.R, progress),
+            MathHelper.Lerp(startColor.G, endColor.G, progress),
+            MathHelper.Lerp(startColor.B, endColor.B, progress),
+            MathHelper.Lerp(startColor.A, endColor.A, progress));
     }
 
     private bool CanSeeMarker(
@@ -242,53 +197,11 @@ public sealed partial class ScentTrackingSystem : EntitySystem
         return _internals.AreInternalsWorking(viewer);
     }
 
-    // ExpiresAt is an absolute timestamp. Re-running this on PVS re-entry or a merge picks up
-    // the correct remaining time.
-    private void PlayFadeAnimation(Entity<ScentMarkerComponent> ent)
-    {
-        if (!TryComp<SpriteComponent>(ent.Owner, out var sprite))
-            return;
-
-        // This can run more than once per entity. Stop() first, since Play() throws on a
-        // duplicate animation key.
-        _animation.Stop(ent.Owner, FadeAnimationKey);
-
-        var strength = Math.Clamp(ent.Comp.Strength, 0f, 1f);
-        var scale = MathHelper.Lerp(MinScale, MaxScale, GetPerceivedSizeStrength(ent, strength));
-        _sprite.SetScale((ent.Owner, sprite), new Vector2(scale, scale));
-
-        var startAlpha = MathHelper.Lerp(MinAlpha, MaxAlpha, strength);
-        var startColor = GetScentColor(ent).WithAlpha(startAlpha);
-        var endColor = Color.Gray.WithAlpha(0f);
-        var remaining = MathF.Max(0.1f, (float)(GetPerceivedExpiry(ent) - _timing.CurTime).TotalSeconds);
-
-        var animation = new Animation
-        {
-            Length = TimeSpan.FromSeconds(remaining),
-            AnimationTracks =
-            {
-                new AnimationTrackComponentProperty
-                {
-                    ComponentType = typeof(SpriteComponent),
-                    Property = nameof(SpriteComponent.Color),
-                    InterpolationMode = AnimationInterpolationMode.Linear,
-                    KeyFrames =
-                    {
-                        new AnimationTrackProperty.KeyFrame(startColor, 0f),
-                        new AnimationTrackProperty.KeyFrame(endColor, remaining),
-                    },
-                },
-            },
-        };
-
-        _animation.Play(ent.Owner, animation, FadeAnimationKey);
-    }
-
     // A Full perceiver sees the true ExpiresAt. A Partial perceiver sees markers fade out
     // earlier.
-    private TimeSpan GetPerceivedExpiry(Entity<ScentMarkerComponent> ent)
+    private TimeSpan GetPerceivedExpiry(EntityUid viewer, Entity<ScentMarkerComponent> ent)
     {
-        if (!TryGetCurrentSmeller(out _, out var smeller) ||
+        if (!TryComp(viewer, out SmellerComponent? smeller) ||
             smeller.Perception != ScentPerception.Partial ||
             ent.Comp.TotalDuration <= TimeSpan.Zero)
         {

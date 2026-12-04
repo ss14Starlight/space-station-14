@@ -130,13 +130,11 @@ public sealed partial class SpraySystem : SharedSpraySystem
         var threeQuarters = diffNorm * 0.75f;
         var quarter = diffNorm * 0.25f;
 
-        var amount = Math.Max(Math.Min((solution.Volume / entity.Comp.TransferAmount).Int(), entity.Comp.VaporAmount), 1);
-        var spread = entity.Comp.VaporSpread / amount;
+        var amount = CalculateSprayAmount(entity.Comp, solution.Volume); // Starlight
 
         for (var i = 0; i < amount; i++)
         {
-            var rotation = new Angle(diffAngle + Angle.FromDegrees(spread * i) -
-                                     Angle.FromDegrees(spread * (amount - 1) / 2));
+            var rotation = CalculateSprayRotation(entity.Comp, diffAngle, amount, i); // Starlight
 
             // Calculate the destination for the vapor cloud. Limit to the maximum spray distance.
             var target = sprayerMapPos
@@ -173,7 +171,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
                 if (_gravity.IsWeightless(thingGettingPushed))
                 {
                     // push back the player
-                    _physics.ApplyLinearImpulse(thingGettingPushed, -impulseDirection * entity.Comp.PushbackAmount, body: body);
+                    _physics.ApplyLinearImpulse(thingGettingPushed, CalculatePushbackImpulse(entity.Comp, rotation), body: body); // Starlight
                 }
                 else
                 {
@@ -183,7 +181,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
                     {
                         // apply both linear and angular momentum depending on the player position
                         // multiply by a cvar because grid mass is currently extremely small compared to all other masses
-                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, -impulseDirection * _gridImpulseMultiplier * entity.Comp.PushbackAmount, userTransform.LocalPosition);
+                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, CalculatePushbackImpulse(entity.Comp, rotation, _gridImpulseMultiplier), userTransform.LocalPosition); // Starlight
                     }
                 }
             }

@@ -57,17 +57,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         if (diffPos == Vector2.Zero || !float.IsFinite(diffPos.X) || !float.IsFinite(diffPos.Y))
             return;
 
-        var amount = Math.Max(Math.Min((solution.Volume / spray.TransferAmount).Int(), spray.VaporAmount), 1);
-        var spread = spray.VaporSpread / amount;
         var diffAngle = diffPos.Normalized().ToAngle();
-        var impulse = Vector2.Zero;
-        for (var i = 0; i < amount; i++)
-        {
-            var rotation = new Angle(
-                diffAngle + Angle.FromDegrees(spread * i) -
-                Angle.FromDegrees(spread * (amount - 1) / 2));
-            impulse -= rotation.ToVec() * spray.PushbackAmount;
-        }
+        var impulse = SharedSpraySystem.CalculatePushbackImpulse(spray, solution.Volume, diffAngle);
 
         var pushedEntity = sprayer;
         if (_container.TryGetOuterContainer(sprayer, sprayerXform, out var container))

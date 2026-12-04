@@ -1,15 +1,13 @@
-using Content.Shared._Starlight.Eye;
 using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client._Starlight.Scent.Systems;
 using Content.Shared._Starlight.Scent.Components;
-using Content.Shared.Eye.Blinding.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 
 namespace Content.Client._Starlight.Scent.Overlays;
 
-// Redraws scent markers after vision overlays and evaluates visibility per viewport during remote control.
+// Renders scent markers per viewport so each smeller has independent visibility and fading.
 public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Overlay
 {
     [Dependency] private IEntityManager _entityManager = default!;
@@ -40,22 +38,7 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
             || !_entityManager.TryGetComponent(viewer, out SmellerComponent? _))
             return false;
 
-        return _remoteControl.RemoteViewportEntity is not null || IsVisionObscured(viewer);
-    }
-
-    private bool IsVisionObscured(EntityUid player)
-    {
-        if (_entityManager.TryGetComponent(player, out BlindableComponent? blindable) && blindable.IsBlind)
-            return true;
-
-        if (_entityManager.TryGetComponent(player, out DarkenedVisionComponent? darkened) &&
-            darkened.Strength > 0f && darkened.Strength < darkened.BlindTreshold)
-            return true;
-
-        if (_entityManager.TryGetComponent(player, out BlurryVisionComponent? blurry) && blurry.Magnitude > 0f)
-            return true;
-
-        return false;
+        return true;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -63,7 +46,6 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
         if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
             return;
 
-        var remoteViewportActive = _remoteControl.RemoteViewportEntity is not null;
         var worldHandle = args.WorldHandle;
         var eyeRotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
 
@@ -73,9 +55,7 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
             if (xform.MapID != args.MapId)
                 continue;
 
-            if (remoteViewportActive
-                ? !_scentTracking.IsMarkerVisibleTo(viewer, (uid, marker))
-                : !sprite.Visible)
+            if (!_scentTracking.IsMarkerVisibleTo(viewer, (uid, marker)))
                 continue;
 
             if (_container.IsEntityInContainer(uid, meta))
@@ -86,7 +66,20 @@ public sealed partial class ScentPerceptionOverlay : Robust.Client.Graphics.Over
             if (!args.WorldBounds.Contains(position))
                 continue;
 
-            _sprite.RenderSprite((uid, sprite), worldHandle, eyeRotation, rotation, position);
+            var color = _scentTracking.GetMarkerColorForViewer(viewer, (uid, marker));
+            if (color.A <= 0f)
+                continue;
+
+            var oldColor = sprite.Color;
+            try
+            {
+                _sprite.SetColor((uid, sprite), color);
+                _sprite.RenderSprite((uid, sprite), worldHandle, eyeRotation, rotation, position);
+            }
+            finally
+            {
+                _sprite.SetColor((uid, sprite), oldColor);
+            }
         }
     }
 }

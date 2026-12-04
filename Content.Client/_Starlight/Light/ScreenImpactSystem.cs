@@ -67,14 +67,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
 
         foreach (var viewer in viewers)
         {
-            if (!_viewerStates.TryGetValue(viewer, out var state))
-            {
-                state = new ViewerImpactState
-                {
-                    IgnoreDamageUntil = _timing.RealTime + _attachGrace
-                };
-                _viewerStates.Add(viewer, state);
-            }
+            var state = GetOrCreateViewerState(viewer);
 
             state.Aberration *= MathF.Exp(-frameTime / AberrationFade);
             state.Flash *= MathF.Exp(-frameTime / FlashFade);
@@ -134,6 +127,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
                 continue;
 
             var amount = Math.Clamp(radius / 8f, 0.25f, 1f) * (1f - (distance / reach));
+            GetOrCreateViewerState(viewer);
             Kick(viewer, amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
         }
     }
@@ -159,6 +153,19 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             state.Flash = scaledFlash;
             state.FlashColor = flashColor;
         }
+    }
+
+    private ViewerImpactState GetOrCreateViewerState(EntityUid viewer)
+    {
+        if (_viewerStates.TryGetValue(viewer, out var state))
+            return state;
+
+        state = new ViewerImpactState
+        {
+            IgnoreDamageUntil = _timing.RealTime + _attachGrace
+        };
+        _viewerStates.Add(viewer, state);
+        return state;
     }
 
     private sealed class ViewerImpactState

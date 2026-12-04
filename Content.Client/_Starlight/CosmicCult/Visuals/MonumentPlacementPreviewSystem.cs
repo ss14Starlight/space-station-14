@@ -50,7 +50,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         if (_cachedOverlay == null || _cancellationTokenSource == null)
             return;
 
-        if (!VerifyPlacement(performer, Transform(performer), out _))
+        if (!VerifyPlacement((performer, null), out _))
             return;
 
         _cachedOverlay.SetPerformer(performer);
@@ -77,9 +77,15 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
 
     //duplicated from the ability check, minus the station check because that can't be done clientside afaik?
     //and no popups because they're done in the ability check as well
-    public bool VerifyPlacement(EntityUid performer, TransformComponent xform, out EntityCoordinates outPos)
+    public bool VerifyPlacement(Entity<TransformComponent?> performer, out EntityCoordinates outPos)
     {
         outPos = new EntityCoordinates();
+        if (!Resolve(performer, ref performer.Comp))
+            return false;
+
+        var xform = performer.Comp!;
+        if (xform.Owner != performer.Owner)
+            return false;
 
         //MAKE SURE WE'RE STANDING ON A GRID
         if (!TryComp(xform.GridUid, out MapGridComponent? grid))
@@ -102,7 +108,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         var box = new Box2(pos.Position + new Vector2(-1.4f, -0.4f), pos.Position + new Vector2(1.4f, 0.4f));
 
         //CHECK FOR ENTITY AND ENVIRONMENTAL INTERSECTIONS
-        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, performer))
+        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, performer.Owner))
             return false;
 
         //if all of those aren't false, return true

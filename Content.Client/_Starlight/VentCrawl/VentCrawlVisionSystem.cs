@@ -2,13 +2,11 @@ using Content.Client.SubFloor;
 using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.VentCrawl.Components;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 
 namespace Content.Client._Starlight.VentCrawl;
 
 public sealed partial class VentCrawlSystem : EntitySystem
 {
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private SubFloorHideSystem _subFloorHideSystem = default!;
 
@@ -66,10 +64,7 @@ public sealed partial class VentCrawlSystem : EntitySystem
                 _overlayManager.RemoveOverlay(_pipeOverlay);
         }
 
-        var localInTube = _player.LocalSession?.AttachedEntity is { } localEntity
-            && TryComp<VentCrawlerComponent>(localEntity, out var localVentCrawler)
-            && localVentCrawler.InTube;
-        if (_subFloorHideSystem.ShowVentPipe != localInTube)
-            _subFloorHideSystem.ShowVentPipe = localInTube;
+        if (_subFloorHideSystem.ShowVentPipe != anyViewerInTube)
+            _subFloorHideSystem.ShowVentPipe = anyViewerInTube;
     }
 }

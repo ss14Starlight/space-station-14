@@ -137,7 +137,7 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
         if (!LockPlacement)
         {
             //set the colour based on if the target tile is valid or not
-            color = _preview.VerifyPlacement(_performer, transformComp, out var snappedCoords) ? Color.White.WithAlpha(outlineAlphaModulate * Alpha) : Color.Gray.WithAlpha(outlineAlphaModulate * 0.5f * Alpha);
+            color = _preview.VerifyPlacement((_performer, transformComp), out var snappedCoords) ? Color.White.WithAlpha(outlineAlphaModulate * Alpha) : Color.Gray.WithAlpha(outlineAlphaModulate * 0.5f * Alpha);
             _lastPos = snappedCoords; //update the position
         }
         else
