@@ -2,75 +2,69 @@
   id: NTNCHardsuitGearMedic
   equipment:
     jumpsuit: ClothingUniformNTNCFatigues
-    back: ClothingBackpackNTNC
+    back: ClothingBackpackNTNCMarineMedicFill
     shoes: ClothingShoesBootsJackFilled
     outerClothing: ClothingOuterHardsuitNTNCConsortiumMedic
     id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
     eyes: ClothingEyesGlassesNTNC
     ears: ClothingHeadsetAltNTNC
-    mask: ClothingMaskGasSecurity
-    belt: ClothingBeltNTNCRigFilled
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigFilledMed
     gloves: ClothingHandsGlovesCombat
-    suitstorage: WeaponSubMachineGunWt550
-    pocket1: MindShieldImplanter
-    pocket2: DeathRattleImplanterCentcomm
-  inhand:
-    - RadioImplanterCentcomm
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+    pocket2: MultiFirstAidKitNTNC
 
 - type: startingGear
-  id: NTNCHardsuitGearFTL
+  id: NTNCGearMarine
   equipment:
     jumpsuit: ClothingUniformNTNCFatigues
-    back: ClothingBackpackNTNC
+    back: ClothingBackpackNTNCMarineFill
     shoes: ClothingShoesBootsJackFilled
-    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    outerClothing: ClothingOuterVestNTNC
     id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
     eyes: ClothingEyesGlassesNTNC
     ears: ClothingHeadsetAltNTNC
-    mask: ClothingMaskGasSecurity
-    belt: ClothingBeltNTNCRigFilled
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
     gloves: ClothingHandsGlovesCombat
-    suitstorage: WeaponSubMachineGunWt550
-    pocket1: MindShieldImplanter
-    pocket2: DeathRattleImplanterCentcomm
-  inhand:
-    - RadioImplanterCentcomm
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
 
 - type: startingGear
-  id: NTNCHardsuitGearSL
+  id: NTNCGearSL
   equipment:
     jumpsuit: ClothingUniformNTNCFatigues
-    back: ClothingBackpackNTNC
+    back: ClothingBackpackNTNCMarineFill
     shoes: ClothingShoesBootsJackFilled
-    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    outerClothing: ClothingOuterVestNTNC
     id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    neck: ClothingNeckMantleDecoratedMarineSergeant
     eyes: ClothingEyesGlassesNTNC
     ears: ClothingHeadsetAltNTNC
-    mask: ClothingMaskGasSecurity
-    belt: ClothingBeltNTNCRigFilled
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
     gloves: ClothingHandsGlovesCombat
-    suitstorage: WeaponSubMachineGunWt550
-    pocket1: MindShieldImplanter
-    pocket2: DeathRattleImplanterCentcomm
-  inhand:
-    - RadioImplanterCentcomm
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
 
 - type: startingGear
-  id: NTNCHardsuitGearOfficer
+  id: NTNCGearOfficer
   equipment:
     jumpsuit: ClothingUniformNTNCFatigues
-    back: ClothingBackpackNTNC
+    back: ClothingBackpackNTNCMarineFill
     shoes: ClothingShoesBootsJackFilled
-    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    outerClothing: ClothingOuterVestNTNC
     id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    neck: ClothingNeckMantleDecoratedMarineMajor
     eyes: ClothingEyesGlassesNTNC
     ears: ClothingHeadsetAltNTNC
-    mask: ClothingMaskGasSecurity
-    belt: ClothingBeltNTNCRigFilled
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
     gloves: ClothingHandsGlovesCombat
-    suitstorage: WeaponSubMachineGunWt550
-    pocket1: MindShieldImplanter
-    pocket2: DeathRattleImplanterCentcomm
-  inhand:
-    - RadioImplanterCentcomm
-
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC

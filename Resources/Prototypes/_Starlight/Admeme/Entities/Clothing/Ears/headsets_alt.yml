@@ -8,7 +8,6 @@
       key_slots:
         - EncryptionKeyNTNC
         - EncryptionKeyCommand
-        - EncryptionKeyCommon
         - EncryptionKeySecurity
   - type: EncryptionKeyHolder
     keySlots: 5

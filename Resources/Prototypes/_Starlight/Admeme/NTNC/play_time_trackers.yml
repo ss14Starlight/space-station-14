@@ -1,5 +1,8 @@
 # Jobs
 - type: playTimeTracker
+  id: JobConsortiumBlueShieldMarine
+
+- type: playTimeTracker
   id: JobConsortiumBlueShieldMedic
 
 - type: playTimeTracker
