@@ -42,6 +42,10 @@
         - Piercing
         - Bloodloss
     bleedHealPerUpdate: 0.25
+    purrSound:
+      collection: NeoFelionoidPurr
+      params:
+        volume: -5
   - type: LightSleep
   - type: MobThresholds
     thresholds:
