@@ -2,6 +2,7 @@ using System.Numerics;
 using Robust.Client.UserInterface.Controls;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Client.RoundEnd;
 
 public sealed partial class RoundEndSummaryWindow

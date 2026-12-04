@@ -1,3 +1,4 @@
+// ReSharper disable once CheckNamespace
 namespace Content.Server.GameTicking;
 
 public sealed partial class RoundEndTextAppendEvent
