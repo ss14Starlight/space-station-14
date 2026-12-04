@@ -155,8 +155,8 @@
             HeadTop:
               sizeMaps:
                 32:
-                  sprite: _Starlight/Admeme/neomoth/bodyparts_displacements.rsi
-                  state: koni_head_helmet
+                  sprite: _Starlight/Mobs/Species/Felionoid/displacement.rsi
+                  state: head
       displacements:
         jumpsuit:
           sizeMaps:
@@ -189,11 +189,11 @@
               sprite: _Starlight/Admeme/neomoth/bodyparts_displacements.rsi
               state: koni_head
           whenHiding:
-            HeadTop: # helmets that hide the ears get ear-shaped bumps instead of holes
+            HeadTop: # helmets that hide the ears use the felionoid head map instead of cutting holes
               sizeMaps:
                 32:
-                  sprite: _Starlight/Admeme/neomoth/bodyparts_displacements.rsi
-                  state: koni_head_helmet
+                  sprite: _Starlight/Mobs/Species/Felionoid/displacement.rsi
+                  state: head
 
 # modified body so that it uses feline hands and feet. paws!!!
 - type: body

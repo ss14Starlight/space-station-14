@@ -20,10 +20,6 @@
         {
             "name": "koni_head",
             "directions": 4
-        },
-        {
-            "name": "koni_head_helmet",
-            "directions": 4
         }
     ]
 }
