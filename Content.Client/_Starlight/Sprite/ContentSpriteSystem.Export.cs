@@ -1,5 +1,6 @@
 using System.Numerics;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Client.Sprite;
 
 public sealed partial class ContentSpriteSystem
