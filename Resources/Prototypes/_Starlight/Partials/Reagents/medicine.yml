@@ -57,7 +57,7 @@
         conditions:
           # Soft Crit should also work
         - !type:MobStateCondition
-          mobstate: Critical
+          mobstate: SoftCritical
         - !type:ReagentCondition
           reagent: Epinephrine
           max: 20
