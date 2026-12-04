@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 namespace Content.Shared.Lathe;
 
 public sealed partial class LatheUpdateState

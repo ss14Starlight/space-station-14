@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 using Robust.Shared.Maths;
 
 namespace Content.Client.Lathe.UI;

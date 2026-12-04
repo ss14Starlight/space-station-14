@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 using Content.Server.Lathe.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Emag.Systems;

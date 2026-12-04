@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 using Robust.Shared.Timing;
 
 namespace Content.Client.Lathe.UI;
