@@ -328,11 +328,9 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             {
                 if (_markingManager.TryGetMarking(marking, out var markingPrototype))
                 {
-                    // Starlight start - markings moved by clothing go last, in their rule order, so they stack predictably.
                     if (TryGetClothingMarkingRule(entity, markingPrototype, out _, out var clothingOrder))
                         _deferredClothingMarkings.Add((clothingOrder, marking, markingPrototype));
                     else
-                    // Starlight end
                     ApplyMarking(markingPrototype, marking.MarkingColors, marking.IsGlowing, marking.Visible, entity); //starlight, glowing
                     if (markingPrototype.BodyPart == HumanoidVisualLayers.UndergarmentTop)
                         applyUndergarmentTop = false;
