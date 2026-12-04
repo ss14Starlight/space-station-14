@@ -98,9 +98,9 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
     /// <summary>
     /// For overlay to check if an entity can be seen.
     /// </summary>
-    public bool IsVisible(Entity<MetaDataComponent> ent, StatusIconData data)
+    public bool IsVisible(Entity<MetaDataComponent> ent, StatusIconData data, EntityUid? viewer = null) // Starlight
     {
-        var viewer = _playerManager.LocalSession?.AttachedEntity;
+        viewer ??= _playerManager.LocalSession?.AttachedEntity; // Starlight
 
         // Always show our icons to our entity
         if (viewer == ent.Owner)

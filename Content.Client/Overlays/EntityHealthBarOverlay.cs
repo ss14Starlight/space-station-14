@@ -20,7 +20,7 @@ namespace Content.Client.Overlays;
 /// <summary>
 /// Overlay that shows a health bar on mobs.
 /// </summary>
-public sealed class EntityHealthBarOverlay : Overlay
+public sealed partial class EntityHealthBarOverlay : Overlay // Starlight
 {
     private readonly IEntityManager _entManager;
     private readonly IPrototypeManager _prototype;
@@ -49,10 +49,29 @@ public sealed class EntityHealthBarOverlay : Overlay
         _spriteSystem = _entManager.System<SpriteSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
         _damageable = _entManager.System<DamageableSystem>();
+        InitializeStarlight(); // Starlight
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
+        // Starlight - start
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || !_showHealthBars.TryGetComponentsForViewer(viewer, out var hudComponents))
+            return;
+
+        var damageContainers = new HashSet<string>();
+        ProtoId<HealthBarIconPrototype>? statusIconId = null;
+        foreach (var component in hudComponents)
+        {
+            foreach (var damageContainerId in component.DamageContainers)
+            {
+                damageContainers.Add(damageContainerId);
+            }
+
+            statusIconId = component.HealthStatusIcon;
+        }
+        // Starlight - end
+
         var handle = args.WorldHandle;
         var rotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
@@ -60,7 +79,7 @@ public sealed class EntityHealthBarOverlay : Overlay
         const float scale = 1f;
         var scaleMatrix = Matrix3Helpers.CreateScale(new Vector2(scale, scale));
         var rotationMatrix = Matrix3Helpers.CreateRotation(-rotation);
-        _prototype.Resolve(StatusIcon, out var statusIcon);
+        _prototype.Resolve(statusIconId, out var statusIcon); // Starlight
 
         var query = _entManager.AllEntityQueryEnumerator<MobThresholdsComponent, MobStateComponent, DamageableComponent, SpriteComponent>();
         while (query.MoveNext(out var uid,
@@ -69,7 +88,7 @@ public sealed class EntityHealthBarOverlay : Overlay
             out var damageableComponent,
             out var spriteComponent))
         {
-            if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
+            if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon, viewer)) // Starlight
                 continue;
 
             // We want the stealth user to still be able to see his health bar himself
@@ -77,7 +96,7 @@ public sealed class EntityHealthBarOverlay : Overlay
                 xform.MapID != args.MapId)
                 continue;
 
-            if (damageableComponent.DamageContainerID == null || !DamageContainers.Contains(damageableComponent.DamageContainerID))
+            if (damageableComponent.DamageContainerID == null || !damageContainers.Contains(damageableComponent.DamageContainerID)) // Starlight
                 continue;
 
             // we use the status icon component bounds if specified otherwise use sprite
