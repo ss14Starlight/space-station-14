@@ -1,11 +1,4 @@
 Entries:
-- author: Wizden Team
-  changes:
-  - message: Paradox clones will no longer be slow when spawning.
-    type: Fix
-  id: 410696
-  time: '2026-11-19T21:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7323
 - author: neomoth
   changes:
   - message: Fix an error from VialCases trying to use a sprite that doesn't exist.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411095
   time: '2026-12-04T07:11:48.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7663
+- author: cloudzvv
+  changes:
+  - message: the new Suspicious Grey Trenchcoat is now in the job uplink for 3 TC, just dont tell the detective know about it!
+    type: Add
+  id: 411096
+  time: '2026-12-04T07:36:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7672
 Order: -1
