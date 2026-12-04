@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.Resist;
 
-public sealed class EscapeContainerSystem : EntitySystem
+public sealed partial class EscapeContainerSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private TagSystem _tag = default!;
