@@ -15,6 +15,9 @@
   id: fingerlessinsuls
 
 - type: Tag
+  id: HardsuitMercenary
+
+- type: Tag
   id: HardsuitMining
 
 # Used to define clothing that the security K9 can wear.
