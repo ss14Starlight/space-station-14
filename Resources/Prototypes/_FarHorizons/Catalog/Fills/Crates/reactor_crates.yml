@@ -40,11 +40,13 @@
   name: Heat Exchanger Rod Crate
   description: 4 steel heat exchanger rods for a nuclear reactor.
   components:
+  # Starlight-start
   - type: EntityTableContainerFill
     containers:
       entity_storage:
         id: SteelReactorHeatExchanger
         amount: 4
+  # Starlight-end
 
 - type: entity
   id: CrateNuclearFissionGenerator
@@ -55,6 +57,7 @@
   components:
   - type: AccessReader
     access: [["ChiefEngineer"]] # CE's choice to build the engine
+  # Starlight-start
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
@@ -68,3 +71,4 @@
           amount: 3
         - id: SheetSteel
           amount: 6 # This is just enough to make 8 steel gas exchangers and 8 steel heat exchangers
+  # Starlight-end

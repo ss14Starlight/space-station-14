@@ -4,6 +4,7 @@
   name: boxing box
   description: Want to set up an underground fight club or host a tournament amongst station crew? This order is for you!
   components:
+  # Starlight-start
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
@@ -16,3 +17,4 @@
           amount: 3
         - id: UniformShortsRedWithTop
           amount: 3
+  # Starlight-end

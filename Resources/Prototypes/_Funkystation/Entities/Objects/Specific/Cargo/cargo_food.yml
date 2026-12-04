@@ -4,11 +4,13 @@
   name: Happy Honk meal delivery
   description: Two fully loaded Happy Honk Big Bite burger meals, complete with cheesy fries, a bottle of Space Cola, a slice of apple pie and a toy!
   components:
+  # Starlight-start
   - type: EntityTableContainerFill
     containers:
       storagebase:
         id: FoodMealHappyHonkBigBite
         amount: 2
+  # Starlight-end
 
 - type: entity
   id: BoxFoodSoftdrinks
@@ -16,6 +18,7 @@
   name: softdrinks box
   description: A variety of sodas to complement a small party, without having to empty the soda machines. Includes 16 sodas.
   components:
+  # Starlight-start
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
@@ -34,3 +37,4 @@
           amount: 2
         - id: DrinkFourteenLokoCan
           amount: 2
+  # Starlight-end
