@@ -18,7 +18,7 @@ public sealed partial class ShowHungerIconsSystem : EquipmentHudSystem<ShowHunge
 
     private void OnGetStatusIconsEvent(EntityUid uid, HungerComponent component, ref GetStatusIconsEvent ev)
     {
-        if (!IsActiveForViewer(ev.Viewer)) // Starlight
+        if (!IsActive)
             return;
 
         if (_hunger.TryGetStatusIconPrototype(component, out var iconPrototype))

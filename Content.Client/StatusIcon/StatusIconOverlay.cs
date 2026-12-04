@@ -16,6 +16,8 @@ public sealed partial class StatusIconOverlay : Overlay
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _cfg = default!; // Starlight
+
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
@@ -30,17 +32,11 @@ public sealed partial class StatusIconOverlay : Overlay
         _sprite = _entity.System<SpriteSystem>();
         _transform = _entity.System<TransformSystem>();
         _statusIcon = _entity.System<StatusIconSystem>();
-        InitializeStarlight(); // Starlight
         _unshadedShader = _prototype.Index(UnshadedShader).Instance();
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        // Starlight - start
-        if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
-            return;
-        // Starlight - end
-
         var handle = args.WorldHandle;
 
         var eyeRot = args.Viewport.Eye?.Rotation ?? default;
@@ -62,7 +58,7 @@ public sealed partial class StatusIconOverlay : Overlay
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;
 
-            var icons = _statusIcon.GetStatusIcons(uid, meta, viewer); // Starlight
+            var icons = _statusIcon.GetStatusIcons(uid, meta);
             if (icons.Count == 0)
                 continue;
 
@@ -81,7 +77,7 @@ public sealed partial class StatusIconOverlay : Overlay
 
             foreach (var proto in icons)
             {
-                if (!_statusIcon.IsVisible((uid, meta), proto, viewer)) // Starlight
+                if (!_statusIcon.IsVisible((uid, meta), proto))
                     continue;
 
                 var curTime = _timing.RealTime;

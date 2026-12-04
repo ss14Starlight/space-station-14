@@ -24,4 +24,4 @@ public sealed partial class StatusIconComponent : Component
 /// </summary>
 /// <param name="StatusIcons"></param>
 [ByRefEvent]
-public partial record struct GetStatusIconsEvent(List<StatusIconData> StatusIcons); // Starlight
+public record struct GetStatusIconsEvent(List<StatusIconData> StatusIcons);
