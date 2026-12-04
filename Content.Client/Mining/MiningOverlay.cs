@@ -5,6 +5,7 @@ using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Client._Starlight.Computers.RemoteControl;
 
 namespace Content.Client.Mining;
 
@@ -18,7 +19,7 @@ public sealed partial class MiningOverlay : Overlay
 
     private readonly EntityQuery<SpriteComponent> _spriteQuery;
     private readonly EntityQuery<TransformComponent> _xformQuery;
-
+    private readonly RemoteControlInterface _remoteControl; // Starlight
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => false;
 
@@ -27,7 +28,6 @@ public sealed partial class MiningOverlay : Overlay
     public MiningOverlay()
     {
         IoCManager.InjectDependencies(this);
-        InitializeStarlight(); // Starlight
 
         _lookup = _entityManager.System<EntityLookupSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
@@ -35,6 +35,7 @@ public sealed partial class MiningOverlay : Overlay
 
         _spriteQuery = _entityManager.GetEntityQuery<SpriteComponent>();
         _xformQuery = _entityManager.GetEntityQuery<TransformComponent>();
+        _remoteControl = _entityManager.System<RemoteControlInterface>(); // Starlight
     }
 
     protected override void Draw(in OverlayDrawArgs args)

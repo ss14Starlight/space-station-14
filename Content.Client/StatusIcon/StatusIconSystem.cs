@@ -84,10 +84,13 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
         if (meta.EntityLifeStage >= EntityLifeStage.Terminating)
             return list;
 
+
         var ev = new GetStatusIconsEvent(list)
+        // Starlight-start
         {
-            Viewer = viewer ?? _playerManager.LocalSession?.AttachedEntity, // Starlight
+            Viewer = viewer ?? _playerManager.LocalSession?.AttachedEntity,
         };
+        // Starlight-end
         RaiseLocalEvent(uid, ref ev);
         return ev.StatusIcons;
     }
