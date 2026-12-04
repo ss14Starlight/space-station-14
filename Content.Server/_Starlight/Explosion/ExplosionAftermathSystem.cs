@@ -94,7 +94,7 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
         var chance = Math.Min(0.85f, MaxSmokeTiles / (float) _smokeCandidates.Count);
         foreach (var (tile, strength) in _smokeCandidates)
         {
-            if (!_random.Prob(chance * (0.5f + 0.5f * strength)))
+            if (!_random.Prob(chance * (0.5f + (0.5f * strength))))
                 continue;
 
             var coords = _map.GridTileToLocal(grid, grid.Comp, tile);
@@ -105,7 +105,7 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
             Dirty(smoke, cloud);
 
             var despawn = EnsureComp<TimedDespawnComponent>(smoke);
-            despawn.Lifetime = _random.NextFloat(8f, 14f) * (0.6f + 0.4f * strength);
+            despawn.Lifetime = _random.NextFloat(8f, 14f) * (0.6f + (0.4f * strength));
         }
     }
 
@@ -114,7 +114,7 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, tile);
         while (anchored.MoveNext(out var ent))
         {
             if (TryComp<AirtightComponent>(ent, out var airtight) && airtight.AirBlocked)

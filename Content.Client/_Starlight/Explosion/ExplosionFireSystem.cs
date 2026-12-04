@@ -129,7 +129,7 @@ public sealed partial class ExplosionFireSystem : EntitySystem
     private static float Smooth(float from, float to, float x)
     {
         var t = Math.Clamp((x - from) / (to - from), 0f, 1f);
-        return t * t * (3f - 2f * t);
+        return t * t * (3f - (2f * t));
     }
 
     /// <summary>
