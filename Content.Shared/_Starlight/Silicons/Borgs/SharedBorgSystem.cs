@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Standing;
@@ -28,7 +29,7 @@ public abstract partial class SharedBorgSystem
         // Puts the currently held items back into the selected module so they are handled below together with the rest.
         UnselectModule(chassis.AsNullable());
 
-        foreach (var moduleEnt in chassis.Comp.ModuleContainer.ContainedEntities)
+        foreach (var moduleEnt in chassis.Comp.ModuleContainer.ContainedEntities.ToArray())
         {
             if (!TryComp<ItemBorgModuleComponent>(moduleEnt, out var itemModule) ||
                 !_container.TryGetContainer(moduleEnt, itemModule.HoldingContainer, out var holding))
