@@ -1,13 +1,6 @@
 Entries:
 - author: neomoth
   changes:
-  - message: Fix an error from VialCases trying to use a sprite that doesn't exist.
-    type: Fix
-  id: 410697
-  time: '2026-11-19T22:54:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7338
-- author: neomoth
-  changes:
   - message: Fix an error from the impact bolt rifle from a missing sprite.
     type: Fix
   id: 410698
@@ -2799,4 +2792,11 @@ Entries:
   id: 411096
   time: '2026-12-04T07:36:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7672
+- author: Cloudzvv
+  changes:
+  - message: Removed ecronizer from uplink.
+    type: Remove
+  id: 411097
+  time: '2026-12-04T15:51:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7691
 Order: -1
