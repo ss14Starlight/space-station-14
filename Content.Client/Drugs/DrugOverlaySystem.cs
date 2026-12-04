@@ -29,36 +29,36 @@ public sealed partial class DrugOverlaySystem : EntitySystem
         SubscribeLocalEvent<SeeingRainbowsStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnPlayerDetached);
 
         _overlay = new();
-        InitializeStarlight(); // Starlight
     }
 
     private void OnRemoved(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        // Starlight - start
-        if (!_statusEffects.HasEffectComp<SeeingRainbowsStatusEffectComponent>(args.Target))
-            _overlay.RemoveViewer(args.Target);
+        if (_player.LocalEntity != args.Target)
+            return;
 
-        UpdateOverlayRegistration();
-        // Starlight - end
+        _overlay.Intoxication = 0;
+        _overlay.TimeTicker = 0;
+        _overlayMan.RemoveOverlay(_overlay);
     }
 
     private void OnApplied(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        // Starlight - start
-        if (IsViewportEntity(args.Target))
-            _overlay.ResetViewer(args.Target, _random.NextFloat(MathF.Tau));
+        if (_player.LocalEntity != args.Target)
+            return;
 
-        UpdateOverlayRegistration();
-        // Starlight - end
+        _overlay.Phase = _random.NextFloat(MathF.Tau); // random starting phase for movement effect
+        _overlayMan.AddOverlay(_overlay);
     }
 
-    private void OnPlayerAttached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args) => UpdateOverlayRegistration(); // Starlight
+    private void OnPlayerAttached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args)
+    {
+        _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnPlayerDetached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
     {
-        // Starlight - start
-        _overlay.RemoveViewer(ent.Owner);
-        UpdateOverlayRegistration();
-        // Starlight - end
+        _overlay.Intoxication = 0;
+        _overlay.TimeTicker = 0;
+        _overlayMan.RemoveOverlay(_overlay);
     }
 }

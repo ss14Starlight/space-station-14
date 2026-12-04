@@ -8,8 +8,10 @@ namespace Content.Client.Eye.Blinding;
 
 public sealed partial class BlindingSystem : EntitySystem
 {
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] ILightManager _lightManager = default!;
+
 
     private BlindOverlay _overlay = default!;
 
@@ -26,28 +28,35 @@ public sealed partial class BlindingSystem : EntitySystem
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(RoundRestartCleanup);
 
         _overlay = new();
-        InitializeStarlight(); // Starlight
     }
 
     private void OnPlayerAttached(EntityUid uid, BlindableComponent component, LocalPlayerAttachedEvent args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnPlayerDetached(EntityUid uid, BlindableComponent component, LocalPlayerDetachedEvent args)
     {
         _overlayMan.RemoveOverlay(_overlay);
         _lightManager.Enabled = true;
-        UpdateOverlayRegistration(); // Starlight
     }
 
     private void OnBlindInit(EntityUid uid, BlindableComponent component, ComponentInit args)
-        => UpdateOverlayRegistration(); // Starlight
+    {
+        if (_player.LocalEntity == uid)
+            _overlayMan.AddOverlay(_overlay);
+    }
 
     private void OnBlindShutdown(EntityUid uid, BlindableComponent component, ComponentShutdown args)
-        => UpdateOverlayRegistration(uid); // Starlight
+    {
+        if (_player.LocalEntity == uid)
+        {
+            _overlayMan.RemoveOverlay(_overlay);
+        }
+    }
 
     private void RoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
         _lightManager.Enabled = true;
-        _overlayMan.RemoveOverlay(_overlay); // Starlight
     }
 }

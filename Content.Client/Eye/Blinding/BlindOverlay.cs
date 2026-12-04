@@ -1,4 +1,5 @@
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Content.Shared.Eye.Blinding.Components;
@@ -11,6 +12,7 @@ namespace Content.Client.Eye.Blinding
         private static readonly ProtoId<ShaderPrototype> CircleShader = "CircleMask";
 
         [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private ILightManager _lightManager = default!;
 
@@ -25,26 +27,30 @@ namespace Content.Client.Eye.Blinding
         {
             IoCManager.InjectDependencies(this);
             ZIndex = -80; // Starlight
-            InitializeStarlight(); // Starlight
             _greyscaleShader = _prototypeManager.Index(GreyscaleShader).InstanceUnique();
             _circleMaskShader = _prototypeManager.Index(CircleShader).InstanceUnique();
         }
         protected override bool BeforeDraw(in OverlayDrawArgs args)
         {
-            // Starlight - start
-            if (!_remoteControl.TryGetViewportEntity(args, out var viewer, out _))
+            if (!_entityManager.TryGetComponent(_playerManager.LocalSession?.AttachedEntity, out EyeComponent? eyeComp))
                 return false;
 
-            if (!_entityManager.TryGetComponent<BlindableComponent>(viewer, out var blindComp))
+            if (args.Viewport.Eye != eyeComp.Eye)
+                return false;
+
+            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+
+            if (playerEntity == null)
+                return false;
+
+            if (!_entityManager.TryGetComponent<BlindableComponent>(playerEntity, out var blindComp))
                 return false;
 
             _blindableComponent = blindComp;
 
             var blind = _blindableComponent.IsBlind;
 
-            if (!_remoteControl.IsRemoteViewport(args)
-                && !blind
-                && _blindableComponent.LightSetup) // Turn FOV back on if we can see again
+            if (!blind && _blindableComponent.LightSetup) // Turn FOV back on if we can see again
             {
                 _lightManager.Enabled = true;
                 _blindableComponent.LightSetup = false;
@@ -53,7 +59,6 @@ namespace Content.Client.Eye.Blinding
             }
 
             return blind;
-            // Starlight - end
         }
 
         protected override void Draw(in OverlayDrawArgs args)
@@ -61,23 +66,24 @@ namespace Content.Client.Eye.Blinding
             if (ScreenTexture == null)
                 return;
 
-            // Starlight - start
-            if (!_remoteControl.TryGetViewportEntity(args, out var viewer, out var eye)
-                || !_entityManager.TryGetComponent<BlindableComponent>(viewer, out var blindable))
+            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+
+            if (playerEntity == null)
                 return;
 
-            if (!_remoteControl.IsRemoteViewport(args))
+            if (!_blindableComponent.GraceFrame)
             {
-                if (!blindable.GraceFrame)
-                {
-                    blindable.LightSetup = true; // Ok we touched the lights
-                    _lightManager.Enabled = false;
-                }
-
-                blindable.GraceFrame = false;
+                _blindableComponent.LightSetup = true; // Ok we touched the lights
+                _lightManager.Enabled = false;
+            } else
+            {
+                _blindableComponent.GraceFrame = false;
             }
 
-            _circleMaskShader?.SetParameter("Zoom", eye.Zoom.X);
+            if (_entityManager.TryGetComponent<EyeComponent>(playerEntity, out var content))
+            {
+                _circleMaskShader?.SetParameter("Zoom", content.Zoom.X);
+            }
 
             _greyscaleShader?.SetParameter("SCREEN_TEXTURE", ScreenTexture);
 
@@ -88,7 +94,6 @@ namespace Content.Client.Eye.Blinding
             worldHandle.UseShader(_circleMaskShader);
             worldHandle.DrawRect(viewport, Color.White);
             worldHandle.UseShader(null);
-            // Starlight - end
         }
     }
 }
