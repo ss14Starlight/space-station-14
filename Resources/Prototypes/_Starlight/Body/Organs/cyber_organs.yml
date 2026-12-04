@@ -134,7 +134,7 @@
       sprite: _Starlight/Objects/Specific/Medical/budget_cyber_organs.rsi
       state: tongue
     - type: OrganTongue
-      allowAllVocalEmotes: true
+      allowedEmotes: [ 'Chirp', 'Hisses', 'Squish', 'Bubble', 'Pop', 'Bubble', 'Pop', 'Purr', 'Growl', 'Trill', 'Scree', 'Call', 'Squawk', 'Bark', 'Snarl', 'Whine', 'Howl', 'Yip', 'Mew', 'Meow', 'Liss', 'Lurr', 'Rattle', "Marr", "Wurble", 'Chitter', 'Squeak', 'Click', 'ThavenHum', 'ThavenGlub', 'Squee', 'Snort', 'Sneeze', 'LagomorphSnore' ]
       sounds:
         Male: MaleAllEmotes
         Female: FemaleAllEmotes
