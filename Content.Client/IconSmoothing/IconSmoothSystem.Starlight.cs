@@ -55,21 +55,28 @@ public sealed partial class IconSmoothSystem
             _ => ((int) connections).ToString(),
         };
 
-        _sprite.LayerSetRsiState(sprite.AsNullable(), 0, ResolveLinearState(sprite, smooth, key));
+        _sprite.LayerSetRsiState(sprite.AsNullable(), 0, ResolveLinearState(sprite, 0, smooth.StateBase, smooth.StateSuffix, key));
+
+        foreach (var (layerKey, stateBase) in smooth.LinearLayers)
+        {
+            if (!_sprite.LayerMapTryGet(sprite.AsNullable(), layerKey, out var layer, false))
+                continue;
+
+            _sprite.LayerSetRsiState(sprite.AsNullable(), layer, ResolveLinearState(sprite, layer, stateBase, smooth.StateSuffix, key));
+        }
     }
 
-    private string ResolveLinearState(Entity<SpriteComponent> sprite, IconSmoothComponent smooth, string key)
+    private string ResolveLinearState(Entity<SpriteComponent> sprite, int layer, string stateBase, string suffix, string key)
     {
-        var suffix = smooth.StateSuffix;
         string[] candidates =
         [
-            $"{smooth.StateBase}{key}{suffix}",
-            $"{smooth.StateBase}{key}",
-            $"{smooth.StateBase}0{suffix}",
-            $"{smooth.StateBase}0",
+            $"{stateBase}{key}{suffix}",
+            $"{stateBase}{key}",
+            $"{stateBase}0{suffix}",
+            $"{stateBase}0",
         ];
 
-        if (_sprite.LayerGetEffectiveRsi(sprite.AsNullable(), 0) is not { } rsi)
+        if (_sprite.LayerGetEffectiveRsi(sprite.AsNullable(), layer) is not { } rsi)
             return candidates[0];
 
         foreach (var candidate in candidates)

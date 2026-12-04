@@ -40,466 +40,90 @@
     price: 250
 
 - type: entity
-  name: Wood Pew
-  suffix: End Left
-  id: PewEndLeft
+  name: wooden pew
+  id: Pew
   parent: PewBase
+  description: Put a few side by side and you get a proper pew row.
   components:
   - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/pew_end_left.rsi
-    state: base
+    sprite: _Starlight/Structures/Furniture/Benches/pew.rsi
+    state: pew_0
+  - type: IconSmooth
+    mode: Linear
+    key: Pew
+    base: pew_
   - type: Construction
     graph: BenchSL
-    node: pewLeft
+    node: pew
 
-- type: entity
-  name: Wood Pew
-  suffix: End Right
-  id: PewEndRight
-  parent: PewBase
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/pew_end_right.rsi
-    state: base
-  - type: Construction
-    graph: BenchSL
-    node: pewRight
-
-- type: entity
-  name: Wood Pew
-  suffix: Middle
-  id: PewMiddle
-  parent: PewBase
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/pew_middle.rsi
-    state: base
-  - type: Construction
-    graph: BenchSL
-    node: pewMid
-
-#region Bench White
-- type: entity
-  name: comfortable bench
-  id: BenchWhiteComfy
-  parent: BenchComfy
-  components:
-  - type: Construction
-    graph: BenchSL
-    node: whiteComfBench
-
-- type: entity
-  name: comfortable bench
-  suffix: Corner. White
-  id: BenchComfyCorner
-  parent: SeatBase
-  description: A bench with an extremely comfortable backrest.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_corner.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: BenchSL
-    node: whiteComfBenchCorner
-
-- type: entity
-  name: comfortable bench
-  suffix: End Left. White
-  id: BenchComfyEndLeft
-  parent: SeatBase
-  description: A bench with an extremely comfortable backrest.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_left.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: BenchSL
-    node: whiteComfBenchLeft
-
-- type: entity
-  name: comfortable bench
-  suffix: End Right. White
-  id: BenchComfyEndRight
-  parent: SeatBase
-  description: A bench with an extremely comfortable backrest.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_right.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: BenchSL
-    node: whiteComfBenchRight
-
-- type: entity
-  name: comfortable bench
-  suffix: Middle. White
-  id: BenchComfyMiddle
-  parent: SeatBase
-  description: A bench with an extremely comfortable backrest.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_middle.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: BenchSL
-    node: whiteComfBenchMid
-
-#region Bench Red
 - type: entity
   id: BenchRedComfy
-  suffix: Solo. Red
+  suffix: Red
   parent: BenchComfy
   components:
   - type: Sprite
     layers:
-    - state: bench_solo_base
+    - state: base_0
       color: "#767e82"
-    - state: bench_solo_cover
+    - state: cover_0
       color: "#8c4141"
+      map: [ "cover" ]
+  - type: IconSmooth
+    key: BenchComfyRed
   - type: Construction
     graph: Seat
     node: redComfBench
 
 - type: entity
-  id: BenchRedComfyCorner
-  suffix: Corner. Red
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_corner.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#8c4141"
-  - type: Construction
-    graph: BenchSL
-    node: redComfBenchCorner
-
-- type: entity
-  id: BenchRedComfyEndLeft
-  suffix: End Left. Red
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_left.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#8c4141"
-  - type: Construction
-    graph: BenchSL
-    node: redComfBenchLeft
-
-- type: entity
-  id: BenchRedComfyEndRight
-  suffix: End Right. Red
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_right.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#8c4141"
-  - type: Construction
-    graph: BenchSL
-    node: redComfBenchRight
-
-- type: entity
-  id: BenchRedComfyMiddle
-  suffix: Middle. Red
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_middle.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#8c4141"
-  - type: Construction
-    graph: BenchSL
-    node: redComfBenchMid
-
-#region Bench Blue
-- type: entity
   id: BenchBlueComfy
-  suffix: Solo. Blue
+  suffix: Blue
   parent: BenchComfy
   components:
   - type: Sprite
     layers:
-    - state: bench_solo_base
+    - state: base_0
       color: "#767e82"
-    - state: bench_solo_cover
+    - state: cover_0
       color: "#334e6d"
+      map: [ "cover" ]
+  - type: IconSmooth
+    key: BenchComfyBlue
   - type: Construction
     graph: Seat
     node: blueComfBench
 
 - type: entity
-  id: BenchBlueComfyCorner
-  suffix: Corner. Blue
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_corner.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#334e6d"
-  - type: Construction
-    graph: BenchSL
-    node: blueComfBenchCorner
-
-- type: entity
-  id: BenchBlueComfyEndLeft
-  suffix: End Left. Blue
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_left.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#334e6d"
-  - type: Construction
-    graph: BenchSL
-    node: blueComfBenchLeft
-
-- type: entity
-  id: BenchBlueComfyEndRight
-  suffix: End Right. Blue
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_right.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#334e6d"
-  - type: Construction
-    graph: BenchSL
-    node: blueComfBenchRight
-
-- type: entity
-  id: BenchBlueComfyMiddle
-  suffix: Middle. Blue
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_middle.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#334e6d"
-  - type: Construction
-    graph: BenchSL
-    node: blueComfBenchMid
-
-#region Bench Gray
-- type: entity
   id: BenchGrayComfy
-  suffix: Solo. Gray
+  suffix: Gray
   parent: BenchComfy
   components:
   - type: Sprite
     layers:
-    - state: bench_solo_base
+    - state: base_0
       color: "#767e82"
-    - state: bench_solo_cover
+    - state: cover_0
       color: "#767e82"
+      map: [ "cover" ]
+  - type: IconSmooth
+    key: BenchComfyGray
   - type: Construction
     graph: BenchSL
     node: grayComfBench
 
 - type: entity
-  id: BenchGrayComfyCorner
-  suffix: Corner. Gray
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_corner.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#767e82"
-  - type: Construction
-    graph: BenchSL
-    node: grayComfBenchCorner
-
-- type: entity
-  id: BenchGrayComfyEndLeft
-  suffix: End Left. Gray
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_left.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#767e82"
-  - type: Construction
-    graph: BenchSL
-    node: grayComfBenchLeft
-
-- type: entity
-  id: BenchGrayComfyEndRight
-  suffix: End Right. Gray
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_right.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#767e82"
-  - type: Construction
-    graph: BenchSL
-    node: grayComfBenchRight
-
-- type: entity
-  id: BenchGrayComfyMiddle
-  suffix: Middle. Gray
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_middle.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#767e82"
-  - type: Construction
-    graph: BenchSL
-    node: grayComfBenchMid
-
-#region Bench Green
-- type: entity
   id: BenchGreenComfy
-  suffix: Solo. Green
+  suffix: Green
   parent: BenchComfy
   components:
   - type: Sprite
     layers:
-    - state: bench_solo_base
+    - state: base_0
       color: "#767e82"
-    - state: bench_solo_cover
+    - state: cover_0
       color: "#3c9950"
+      map: [ "cover" ]
+  - type: IconSmooth
+    key: BenchComfyGreen
   - type: Construction
     graph: BenchSL
     node: greenComfBench
-
-- type: entity
-  id: BenchGreenComfyCorner
-  suffix: Corner. Green
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_corner.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#3c9950"
-  - type: Construction
-    graph: BenchSL
-    node: greenComfBenchCorner
-
-- type: entity
-  id: BenchGreenComfyEndLeft
-  suffix: End Left. Green
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_left.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#3c9950"
-  - type: Construction
-    graph: BenchSL
-    node: greenComfBenchLeft
-
-- type: entity
-  id: BenchGreenComfyEndRight
-  suffix: End Right. Green
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_end_right.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#3c9950"
-  - type: Construction
-    graph: BenchSL
-    node: greenComfBenchRight
-
-- type: entity
-  id: BenchGreenComfyMiddle
-  suffix: Middle. Green
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Benches/bench_middle.rsi
-    layers:
-    - state: base
-      color: "#767e82"
-    - state: cover
-      color: "#3c9950"
-  - type: Construction
-    graph: BenchSL
-    node: greenComfBenchMid

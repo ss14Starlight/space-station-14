@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base_0",
+      "directions": 4,
+      "copyright": "Taken from TG at commit https://github.com/tgstation/tgstation/commit/45b5bc20fbc0bdeb04e169f7aaa7ea8e14b4990b, edits by Conflee"
+    },
+    {
+      "name": "base_1",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "base_2",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "base_3",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "base_corner_left",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "base_corner_right",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "cover_0",
+      "directions": 4,
+      "copyright": "Taken from TG at commit https://github.com/tgstation/tgstation/commit/45b5bc20fbc0bdeb04e169f7aaa7ea8e14b4990b, edits by Conflee"
+    },
+    {
+      "name": "cover_1",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "cover_2",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "cover_3",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "cover_corner_left",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "cover_corner_right",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    }
+  ]
+}

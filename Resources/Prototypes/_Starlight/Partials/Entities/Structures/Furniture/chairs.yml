@@ -35,3 +35,25 @@
       - cobwebs
     ignoreReagents:
       - Fiber
+
+- type: !PartialOnly entity
+  id: SteelBench
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Benches/steel_bench.rsi
+    state: bench_0
+  - type: IconSmooth
+    mode: Linear
+    key: SteelBench
+    base: bench_
+
+- type: !PartialOnly entity
+  id: WoodenBench
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Benches/wooden_bench.rsi
+    state: bench_0
+  - type: IconSmooth
+    mode: Linear
+    key: WoodenBench
+    base: bench_
