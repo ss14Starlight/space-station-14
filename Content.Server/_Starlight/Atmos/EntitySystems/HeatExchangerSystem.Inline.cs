@@ -69,7 +69,7 @@ public sealed partial class HeatExchangerSystem : EntitySystem
         float a0 = tileLoss / MathF.Pow(Atmospherics.T20C, 4);
         float kR = comp.alpha * a0 * TdivQ;
         float dT2R = dTR * MathF.Pow((1f + (3f * kR * dt * dTRA * dTRA * dTRA)), -1f / 3f);
-        float dER = ((dTR - dT2R) / TdivQ) * coolingScale;
+        float dER = (dTR - dT2R) / TdivQ * coolingScale;
 
         _atmosphereSystem.AddHeat(air, -dER);
 
@@ -80,7 +80,7 @@ public sealed partial class HeatExchangerSystem : EntitySystem
             float dT = air.Temperature - environment.Temperature;
             float k = comp.K * TdivQ;
             float dT2 = dT * MathF.Exp(-k * dt);
-            float dE = ((dT - dT2) / TdivQ) * coolingScale;
+            float dE = (dT - dT2) / TdivQ * coolingScale;
             _atmosphereSystem.AddHeat(air, -dE);
             _atmosphereSystem.AddHeat(environment, dE);
         }
