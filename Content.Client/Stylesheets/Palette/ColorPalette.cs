@@ -25,7 +25,7 @@ public record ColorPalette(
     Color Text,
     Color TextDark,
 
-    Color? ProgressFill = null
+    Color? ProgressFill = null // Starlight
 )
 {
     /// <summary>
