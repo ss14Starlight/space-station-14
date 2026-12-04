@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/02/2026 17:20:16
-  entityCount: 32074
+  time: 12/04/2026 18:12:23
+  entityCount: 32073
 maps:
 - 1
 grids:
@@ -11551,7 +11551,7 @@ entities:
       pos: -13.5,17.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -481877.9
+      secondsUntilStateChange: -482113.94
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11576,7 +11576,7 @@ entities:
       pos: 29.5,19.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -477348.6
+      secondsUntilStateChange: -477584.62
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11796,7 +11796,7 @@ entities:
       pos: 39.5,29.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -433060.6
+      secondsUntilStateChange: -433296.62
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12253,7 +12253,7 @@ entities:
       pos: 12.5,81.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -397089.28
+      secondsUntilStateChange: -397325.3
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13070,7 +13070,7 @@ entities:
       pos: -17.5,32.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -168204.36
+      secondsUntilStateChange: -168440.39
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13234,7 +13234,7 @@ entities:
       pos: 53.5,55.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -377615.7
+      secondsUntilStateChange: -377851.72
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13447,7 +13447,7 @@ entities:
       pos: -17.5,73.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -150143.12
+      secondsUntilStateChange: -150379.16
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13953,7 +13953,7 @@ entities:
       pos: 40.5,6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -194029.83
+      secondsUntilStateChange: -194265.86
     - type: AccessReader
       accessListsOriginal: []
     - type: DeviceLinkSource
@@ -14101,7 +14101,7 @@ entities:
       pos: 46.5,38.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -170615.97
+      secondsUntilStateChange: -170852
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -14397,7 +14397,7 @@ entities:
       pos: 72.5,1.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -473991.53
+      secondsUntilStateChange: -474227.56
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -82336,6 +82336,19 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 29.5,35.5
+  - uid: 13410
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 40.5,-42.5
+    - type: BodyScanner
+      tableEntity: 23010
+    - type: DeviceLinkSource
+      linkedPorts:
+        23010:
+        - - BodyScannerSender
+          - BodyScannerReceiver
   - uid: 13562
     components:
     - type: Transform
@@ -82349,12 +82362,6 @@ entities:
         23009:
         - - BodyScannerSender
           - BodyScannerReceiver
-  - uid: 13563
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 41.5,-38.5
   - uid: 13564
     components:
     - type: Transform
@@ -157987,6 +157994,8 @@ entities:
     - type: Transform
       parent: 2
       pos: 39.5,-42.5
+    - type: OperatingTable
+      scanner: 13410
   - uid: 23011
     components:
     - type: Transform
@@ -183063,11 +183072,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 41.5,-40.5
-  - uid: 27026
-    components:
-    - type: Transform
-      parent: 2
-      pos: 40.5,-42.5
   - uid: 27027
     components:
     - type: Transform
