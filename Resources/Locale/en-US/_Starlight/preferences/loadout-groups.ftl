@@ -9,7 +9,6 @@ loadout-group-roboticist-shoes = Roboticist shoes
 loadout-group-roboticist-neck = Roboticist neck
 
 # Civilian
-loadout-group-assistant-glasses = Assistant glasses
 loadout-group-assistant-head = Assistant head
 loadout-group-assistant-backpack = Assistant backpack
 
@@ -105,6 +104,9 @@ loadout-group-mail-technician-trolley = Mail Technician trolley
 loadout-group-salvage-specialist-jumpsuit = Salvage Specialist jumpsuit
 loadout-group-salvage-lead-jumpsuit = Salvage Lead jumpsuit
 loadout-group-mining-specialist-jumpsuit = Mining Specialist jumpsuit
+loadout-group-mining-specialist-outerclothing = Mining Specialist outer clothing
+loadout-group-mining-specialist-shoes = Mining Specialist shoes
+loadout-group-mining-specialist-backpack = Mining Specialist backpack
 loadout-group-salvagelead-id = Salvage Lead ID
 loadout-group-mining-id = Mining Specialist ID
 loadout-group-salvage-id = Salvage Specialist ID
@@ -162,3 +164,4 @@ loadout-group-NanotrasenCareerTrainer-eyewear = NanoTrasen Career Trainer eyewea
 
 # Security
 loadout-group-warden-neck = Warden neck
+loadout-group-bartender-eyewear = Bartender eyewear

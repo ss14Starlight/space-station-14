@@ -292,6 +292,7 @@
   description: This implant has a tracking device attached to the suit sensor network, as well as a condition monitor for the expedition channel.
   categories: [ HideSpawnMenu ]
   components:
+    - type: ItgTrackingImplant
     - type: RattleOnTrigger
       targetUser: true
       radioChannel:
@@ -349,3 +350,16 @@
   components:
   - type: MindShieldImplant
     mindShieldStatusIcon: ITGMindShieldIcon
+
+- type: entity
+  parent: DeathRattleImplant
+  id: PollenDistressImplant
+  name: distress pollen
+  description: An organic communication implant that transmits distress signals through the Diona spore hivemind.
+  categories: [HideSpawnMenu]
+  components:
+    - type: RattleOnTrigger
+      radioChannel:
+        - SporeRadio
+      messages:
+        Dead: pollen-alert-pollen-dead
