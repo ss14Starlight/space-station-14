@@ -554,7 +554,7 @@
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseSalvageContraband, BaseMiningContraband]
   id: ClothingOuterHardsuitGoliathMining
-  name: goliath hardsuit
+  name: goliath mining hardsuit
   description: A lightweight hardsuit, adorned with a patchwork of thick, chitinous goliath hide.
   components:
     - type: Sprite
@@ -585,8 +585,8 @@
     - type: ToggleableClothing
       clothingPrototype: ClothingHeadHelmetHardsuitGoliathMining
     - type: Construction
-      graph: HardsuitGoliath
-      node: hardsuitGoliath
+      graph: HardsuitGoliathMining
+      node: hardsuitGoliathMining
     - type: Tag
       tags:
         - CorgiWearable
