@@ -1,6 +1,7 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Cuffs;
 using Content.Shared.Cuffs.Components;
+using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Shared.GameObjects;
@@ -29,8 +30,22 @@ public sealed class FunctionalHandCuffTest : GameTest
   - type: ComplexInteraction
 
 - type: entity
+  id: OneHandCuffDummy
+  components:
+  - type: Cuffable
+  - type: Hands
+    hands:
+      hand_right:
+        location: Right
+    sortedHands:
+    - hand_right
+  - type: ComplexInteraction
+  - type: DoAfter
+
+- type: entity
   id: FunctionalHandCuffsDummy
   components:
+  - type: Item
   - type: Handcuff
 ";
     // editorconfig-checker-enable
@@ -51,9 +66,9 @@ public sealed class FunctionalHandCuffTest : GameTest
             var cuffSys = entMan.System<CuffableSystem>();
             var handsSys = entMan.System<SharedHandsSystem>();
 
-            var target = entMan.SpawnEntity("FunctionalHandCuffDummy", map.MapCoords);
-            var cuffs = entMan.SpawnEntity("FunctionalHandCuffsDummy", map.MapCoords);
-            var secondCuffs = entMan.SpawnEntity("FunctionalHandCuffsDummy", map.MapCoords);
+            var target = entMan.Spawn("FunctionalHandCuffDummy", map.MapCoords);
+            var cuffs = entMan.Spawn("FunctionalHandCuffsDummy", map.MapCoords);
+            var secondCuffs = entMan.Spawn("FunctionalHandCuffsDummy", map.MapCoords);
             var cuffable = entMan.GetComponent<CuffableComponent>(target);
 
             handsSys.AddHand(target, "functional_test", HandLocation.Functional);
