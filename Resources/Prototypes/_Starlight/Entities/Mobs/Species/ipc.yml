@@ -89,7 +89,10 @@
   - type: DamagedSiliconAccent
     damageAtMaxCorruption: 100 # This should be the same value as MobThresholds - Critical.
     enableChargeCorruption: false
-  - type: CyborgSparkEffect
+  - type: ArmorSparkEffect
+    alwaysSparks: true
+    ricochetSoundCollection: armor_ricochet_cyborg
+    maxOffset: 0.3
   - type: WiresPanel
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]

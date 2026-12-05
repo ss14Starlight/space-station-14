@@ -225,6 +225,10 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _shaderInst.SetParameter("aberration", _impact.Aberration);
         _shaderInst.SetParameter("flash", _impact.Flash);
         _shaderInst.SetParameter("flashColor", _impact.FlashColor);
+        _shaderInst.SetParameter("wave0", _impact.Waves[0]);
+        _shaderInst.SetParameter("wave1", _impact.Waves[1]);
+        _shaderInst.SetParameter("wave2", _impact.Waves[2]);
+        _shaderInst.SetParameter("wave3", _impact.Waves[3]);
         _shaderInst.SetParameter("dust", lit ? _dust : 0f);
         args.WorldBounds.GetCorners(out var bottomLeft, out var bottomRight, out _, out var topLeft);
         _shaderInst.SetParameter("worldOrigin", bottomLeft);
@@ -308,6 +312,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         => !_grading.Current.IsIdentity
             || _impact.Aberration > 0f
             || _impact.Flash > 0f
+            || _impact.HasWaves
             || MathF.Abs(_brightness - 1f) > 0.001f
             || _nightVisionOn
             || _bloomOn
