@@ -1,11 +1,4 @@
 Entries:
-- author: Ohelig, mrjajkes
-  changes:
-  - message: Added a random vinyl spawner for mappers.
-    type: Add
-  id: 410704
-  time: '2026-11-20T04:09:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7344
 - author: Rhapsody (Pepta, Soothe)
   changes:
   - message: Modular HUDs now hide what modules are inside them similarly to headsets.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411103
   time: '2026-12-05T07:44:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7697
+- author: Rinary
+  changes:
+  - message: Fixed bug when after trying to escape from bag which is inside of borg, you're escaping "into" borg.
+    type: Fix
+  id: 411104
+  time: '2026-12-05T08:16:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7566
 Order: -1
