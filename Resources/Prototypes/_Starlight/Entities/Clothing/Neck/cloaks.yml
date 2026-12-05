@@ -730,3 +730,14 @@
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate.rsi
+
+- type: entity
+  parent: [ClothingNeckBase, BaseNanoTrasenContraband]
+  id: ClothingNeckCloakMagistrateCeremonial
+  name: magistrate's ceremonial cloak
+  description: A floor-length burgundy cloak with an ermine collar and the scales of justice in gold. Worn only by magistrates who have presided over enough trials to quote space law in their sleep.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi

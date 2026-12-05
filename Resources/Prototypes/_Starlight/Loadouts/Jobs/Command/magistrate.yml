@@ -43,6 +43,17 @@
   equipment:
     neck: ClothingNeckCloakMagistrate
 
+- type: loadout
+  id: MagistrateCeremonialCloak
+  equipment:
+    neck: ClothingNeckCloakMagistrateCeremonial
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobMagistrate
+        time: 144000 # 40hr
+
 #Headwear
 - type: loadout
   id: MagistrateHeadPwig
