@@ -281,10 +281,10 @@
     node: glasses
 
 - type: entity
-  parent: [ ClothingEyesBase, BaseSalvageContraband ]
+  parent: [ ClothingEyesModularHudGlasses, BaseSalvageContraband ]
   id: ClothingEyesGlassesSalvageMercenary
   name: scrapper glasses
-  description: Glasses made for salvaging. They provide protection from welding and flashes.
+  description: Glasses made for salvaging. The proprietary green lens provides innate protection from welding and flashes, while leaving room for additional modules.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
@@ -294,6 +294,29 @@
     - type: EyeProtection
     - type: IdentityBlocker
       coverage: EYES
+    - type: ModularHudVisuals
+      innateVisuals:
+        specular:
+          color: "#FFFFFF10"
+          priority: 1000
+      speciesWithDifferentClothing:
+      - arachnid
+      - moth
+      inhandExcludedLayers:
+        default:
+          - Frame
+          - Accent
+          - Lens
+          - Specular
+          - LensAccentMinor
+          - LensAccentMajor
+    - type: Item
+      sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
+      inhandVisuals:
+        left:
+        - state: inhand-left
+        right:
+        - state: inhand-right
 
 # Fashion
 - type: entity
