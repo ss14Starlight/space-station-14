@@ -6,11 +6,12 @@ using Robust.Shared.Input;
 namespace Content.Client._Starlight.Replay;
 
 // The engine's replay widget seeks on the slider's Use release, which is handled before the UIClick release that
-// ungrabs the slider. If the seek throws, the rest of that key-up is skipped, leaving the slider grabbed (it follows the
-// cursor) and UIClick held. Releasing all keys is the only public way to finish it.
+// ungrabs the slider. If the seek throws, the rest of that key-up is skipped, leaving the slider grabbed (it follows
+// the cursor) and UIClick held. Releasing all keys is the only public way to finish it.
 public sealed partial class ReplayObserverSystem
 {
     private Slider? _releasedSeekBar;
+    private Keyboard.Key _releasedSeekBarKey;
 
     private void InitializeSeekBar() => _input.FirstChanceOnKeyEvent += OnSeekBarKeyEvent;
 
@@ -33,6 +34,7 @@ public sealed partial class ReplayObserverSystem
             && _uiManager.ActiveScreen?.GetWidget<ReplayControlWidget>() is { TickSlider.Grabbed: true } widget)
         {
             _releasedSeekBar = widget.TickSlider;
+            _releasedSeekBarKey = args.Key;
         }
     }
 
@@ -42,17 +44,23 @@ public sealed partial class ReplayObserverSystem
             return;
 
         _releasedSeekBar = null;
-        if (!slider.Grabbed)
+
+        // UIClick still held after its key went up marks the unfinished release. A slider the seek removed from the
+        // screen also stays grabbed, harmlessly.
+        if (!slider.Grabbed || !IsUiClickKey(_releasedSeekBarKey, heldOnly: true))
             return;
 
         Log.Warning("Replay seek bar was still grabbed after its button was released; releasing held input.");
         _input.ReleaseAllKeys();
     }
 
-    private bool IsUiClickKey(Keyboard.Key key)
+    private bool IsUiClickKey(Keyboard.Key key, bool heldOnly = false)
     {
         foreach (var binding in _input.GetKeyBindings(EngineKeyFunctions.UIClick))
         {
+            if (heldOnly && binding.State != BoundKeyState.Down)
+                continue;
+
             if (key == binding.BaseKey || key == binding.Mod1 || key == binding.Mod2 || key == binding.Mod3)
                 return true;
         }
