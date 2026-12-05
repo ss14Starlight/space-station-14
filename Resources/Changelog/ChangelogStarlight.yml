@@ -1,165 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Added Speaker adverts to Radio CDs.
-    type: Add
-  id: 410702
-  time: '2026-11-20T03:45:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7336
-- author: Ohelig, mrjajkes
-  changes:
-  - message: Added a new vinyl "Law 2 Open Armory" by mrjajkes.
-    type: Add
-  id: 410703
-  time: '2026-11-20T04:09:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7344
-- author: Ohelig, mrjajkes
-  changes:
-  - message: Added a random vinyl spawner for mappers.
-    type: Add
-  id: 410704
-  time: '2026-11-20T04:09:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7344
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Modular HUDs now hide what modules are inside them similarly to headsets.
-    type: Tweak
-  id: 410705
-  time: '2026-11-20T17:18:47.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7358
-- author: Johnny
-  changes:
-  - message: Added lockable buttons for some factions that mappers can use.
-    type: Add
-  id: 410706
-  time: '2026-11-20T17:48:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7356
-- author: Ohelig
-  changes:
-  - message: Fixed the Interim Command Appointment form.
-    type: Fix
-  id: 410707
-  time: '2026-11-20T18:13:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7351
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) 2 rooms of Service Dorms.
-    type: Remove
-  id: 410708
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) New Clothing Room in Service Dorms.
-    type: Add
-  id: 410709
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) New Tools Room in Service Dorms.
-    type: Add
-  id: 410710
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Camera and Lights in Main Atmos Room.
-    type: Fix
-  id: 410711
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) More Maints Loot Lockers.
-    type: Add
-  id: 410712
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Minor fixes with Cameras.
-    type: Fix
-  id: 410713
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Citrea
-  changes:
-  - message: Xen'Kara are allowed to breathe in emergencies.
-    type: Fix
-  id: 410714
-  time: '2026-11-20T18:53:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7352
-- author: Citrea
-  changes:
-  - message: The elected Voice of the Queen can now actually hear the others.
-    type: Fix
-  id: 410715
-  time: '2026-11-20T18:53:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7352
-- author: Citrea
-  changes:
-  - message: You no longer crash on joining the server when compatability mode is on.
-    type: Fix
-  id: 410716
-  time: '2026-11-20T18:53:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7352
-- author: Citrea
-  changes:
-  - message: You can independently dye Xen'Kara teeth, as intended.
-    type: Fix
-  id: 410717
-  time: '2026-11-20T18:53:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7352
-- author: SirLutz
-  changes:
-  - message: Passive gates now have a red dot on the output side, bringing them in line with other pipe parts that have a defined flow direction.
-    type: Add
-  id: 410718
-  time: '2026-11-20T18:53:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7357
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed welding masks and goggles sometimes acting like they didn't provide welding protection for a moment before correcting themselves.
-    type: Fix
-  id: 410719
-  time: '2026-11-20T19:42:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7360
-- author: Swonki
-  changes:
-  - message: Changed VM97 spread from 5 to 3 rounds.
-    type: Tweak
-  id: 410720
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
-  - message: Changed VM97 Recharge time from 3 to 3.75.
-    type: Tweak
-  id: 410721
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
-  - message: Changed VM97, now it requires wielding.
-    type: Tweak
-  id: 410722
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
-  - message: Fixed EXTREMELY low accuracy for VM97.
-    type: Fix
-  id: 410723
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
-  - message: HoP no longer has salv lead access.
-    type: Fix
-  id: 410724
-  time: '2026-11-20T20:16:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7364
 - author: Rhapsody (Pepta, Soothe)
   changes:
   - message: Fixed criminal record icon HUD module briefly causing the wrong contraband status indicator to appear when inspecting the modular HUD it's in.
@@ -2799,4 +2638,165 @@ Entries:
   id: 411101
   time: '2026-12-04T22:40:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7703
+- author: Rinary
+  changes:
+  - message: Changed all starlight gun sounds volume to -1 dBTP, ~-15 LUFS.
+    type: Tweak
+  id: 411102
+  time: '2026-12-05T07:09:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7689
+- author: Rinary
+  changes:
+  - message: Changed borgs, now they drop all items on gib instead of crit.
+    type: Tweak
+  id: 411103
+  time: '2026-12-05T07:44:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7697
+- author: Rinary
+  changes:
+  - message: Fixed bug when after trying to escape from bag which is inside of borg, you're escaping "into" borg.
+    type: Fix
+  id: 411104
+  time: '2026-12-05T08:16:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7566
+- author: Rinary
+  changes:
+  - message: Changed explosions visual, now they look better.
+    type: Tweak
+  id: 411105
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Added concussion, now after explosions you will hear ring in your ears and you won't hear anything for some time (Volume can be adjusted).
+    type: Add
+  id: 411106
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Changed chemical smoke to better one.
+    type: Tweak
+  id: 411107
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Changed chemical foam to better one.
+    type: Tweak
+  id: 411108
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Fixed bug when explosion in space spawns smoke.
+    type: Fix
+  id: 411109
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Fixed bug where big and normal buckets was the same size. Now normal bucket has normal item size and 2x2 in inventory grid.
+    type: Fix
+  id: 411110
+  time: '2026-12-05T08:16:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7634
+- author: en2que
+  changes:
+  - message: Epinephrine now evenly heals 0.5 brute and burn per 0.5u while in softcrit, matching the current effect in critical.
+    type: Fix
+  id: 411111
+  time: '2026-12-05T08:57:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7710
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed lag when quickly pressing buttons on the ID card computer and access configurator interface. HoPs rejoice!
+    type: Fix
+  id: 411112
+  time: '2026-12-05T09:45:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7646
+- author: Way
+  changes:
+  - message: Security locker room redesigned.
+    type: Tweak
+  id: 411113
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Way
+  changes:
+  - message: Removed psyche office in Security and replaced it with a breakroom/canteen.
+    type: Tweak
+  id: 411114
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Way
+  changes:
+  - message: Redesigned the front area of Security, increased the size of Genpop holding slightly. replaced the single western door with turnstiles.
+    type: Tweak
+  id: 411115
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Way
+  changes:
+  - message: Added Robotics signs to Science for better navigation.
+    type: Fix
+  id: 411116
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Way
+  changes:
+  - message: Added Janicart and the Security and Command scooters.
+    type: Add
+  id: 411117
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Way
+  changes:
+  - message: Added more Oxygen cans to atmos.
+    type: Add
+  id: 411118
+  time: '2026-12-05T09:45:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Talirson
+  changes:
+  - message: Added inline atmospheric heat exchangers.
+    type: Add
+  id: 411119
+  time: '2026-12-05T10:19:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7382
+- author: Talirson
+  changes:
+  - message: Removed unused theta alert level.
+    type: Remove
+  id: 411120
+  time: '2026-12-05T10:45:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7685
+- author: Talirson
+  changes:
+  - message: Fixed battery weapons with alert level firing mode locks getting stuck on modes they don't have access to.
+    type: Fix
+  id: 411121
+  time: '2026-12-05T10:45:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7685
+- author: SirLutz
+  changes:
+  - message: DragonVomitSystem, and passive system that detects unwanted guests and ejects them adequately.
+    type: Add
+  id: 411122
+  time: '2026-12-05T10:45:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7653
+- author: baltdev
+  changes:
+  - message: New ghost theme, "Retro", unlocked after 100 hours of playtime.
+    type: Add
+  id: 411123
+  time: '2026-12-05T11:10:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7661
+- author: baltdev
+  changes:
+  - message: Ghost theme requirements now use the same system as job requirements under the hood.
+    type: Tweak
+  id: 411124
+  time: '2026-12-05T11:10:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7661
 Order: -1
