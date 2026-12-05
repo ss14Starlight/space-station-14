@@ -1,11 +1,4 @@
 Entries:
-- author: Tjmaxmillion
-  changes:
-  - message: Code Epsilon is no longer a rave.
-    type: Fix
-  id: 410730
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
 - author: VictoriaActual
   changes:
   - message: Added a search bar to the AAC tablet and made the window resizable.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411129
   time: '2026-12-05T20:19:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7707
+- author: chaoticevii
+  changes:
+  - message: Changed Thaven shove and disarm chance to be in-line with other species.
+    type: Tweak
+  id: 411130
+  time: '2026-12-05T20:42:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7699
 Order: -1
