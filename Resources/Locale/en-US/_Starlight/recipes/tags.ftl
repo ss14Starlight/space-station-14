@@ -20,3 +20,5 @@ construction-graph-tag-remote-signaller-adv = an advanced remote signaler
 drone-construction-guide-string = Insert a left and right cyborg arm into the drone shell.
 
 construction-graph-tag-mining-hardsuit = a mining hardsuit
+
+construction-graph-tag-honeycomb = honeycomb

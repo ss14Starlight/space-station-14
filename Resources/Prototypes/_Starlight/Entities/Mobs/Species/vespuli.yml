@@ -1,0 +1,86 @@
+- type: entity
+  save: false
+  name: Urist McBuzz
+  parent: [BaseMobSpeciesOrganic, BaseInventoryVespuli]
+  id: BaseMobVespuli
+  abstract: true
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Vespic
+    - Vibralink
+    understands:
+    - GalacticCommon
+    - Vespic
+    - Vibralink
+  - type: Absorbable
+  - type: Sericulture
+    action: ActionHoneyGather
+    productionLength: 2
+    entityProduced: Honeydrop
+    hungerCost: 20 # Should total to 5 total honey on full hunger...?
+  - type: HumanoidAppearance
+    species: Vespuli
+    hideLayersOnEquip:
+    - HeadTop
+    - Hair # Starlight
+  - type: Hunger
+  - type: Thirst
+  - type: Icon
+    sprite: _Starlight/Mobs/Species/Vespuli/parts.rsi
+    state: full
+  - type: Body
+    prototype: Vespuli
+    requiredLegs: 2
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Vespuli
+  - type: Speech
+    speechVerb: Vespuli
+    speechSounds: UnisexVespuli
+    allowedEmotes: ['Flap']
+  - type: TypingIndicator
+    proto: moth
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 5
+  - type: MeleeWeapon
+    animation: WeaponArcThrustOld
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Piercing: 5
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 300
+  - type: DamageVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#808A51"
+      Burn:
+        sprite: Mobs/Effects/burn_damage.rsi
+  - type: MothAccent
+  - type: Vocal
+    sounds:
+      Male: UnisexVespuli
+      Female: UnisexVespuli
+      Unsexed: UnisexVespuli
+  - type: BodyEmotes
+    soundsId: MothBodyEmotes
+  - type: Flammable
+    damage:
+      types:
+        Heat: 0.5
+  - type: SolutionManager
+    solutions:
+    - SolutionVespuliStinger
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 5
+  - type: VespuliTraceAction

@@ -1,0 +1,11 @@
+- type: entity
+  id: OrganVespuliEyes
+  parent: OrganHumanEyes
+  name: eyes
+  suffix: Vespuli
+  description: "Vespuli eyes are very big, to catch the light"
+  components:
+  - type: OrganVisualization
+    layer: Eyes
+    prototypes:
+      Default: MobVespuliEyes
