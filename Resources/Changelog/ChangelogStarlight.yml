@@ -1,13 +1,6 @@
 Entries:
 - author: Tjmaxmillion
   changes:
-  - message: Emergency lights no longer drain their internal battery while station grid power is active.
-    type: Fix
-  id: 410727
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
   - message: Fixed emergency light state transitions, APC loads, and color synchronization during alert level changes.
     type: Fix
   id: 410728
@@ -2799,4 +2792,11 @@ Entries:
   id: 411126
   time: '2026-12-05T19:49:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Romero/Littlemen
+  changes:
+  - message: New sprite for the stabproof helmet, space OSHA approved for all future vehicule crashes.
+    type: Tweak
+  id: 411127
+  time: '2026-12-05T19:49:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7659
 Order: -1
