@@ -1288,7 +1288,7 @@
 - type: entity
   parent: [ClothingHeadBase, BaseNanoTrasenContraband]
   id: ClothingHeadHatBeretNTR
-  name: nanotrasen representative's beret
+  name: NanoTrasen representative's beret
   description: A decorated beret awarded to the best paperpushers in NT.
   components:
     - type: Sprite
