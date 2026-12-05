@@ -1,11 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Added Speaker adverts to Radio CDs.
-    type: Add
-  id: 410702
-  time: '2026-11-20T03:45:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7336
 - author: Ohelig, mrjajkes
   changes:
   - message: Added a new vinyl "Law 2 Open Armory" by mrjajkes.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411101
   time: '2026-12-04T22:40:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7703
+- author: Rinary
+  changes:
+  - message: Changed all starlight gun sounds volume to -1 dBTP, ~-15 LUFS.
+    type: Tweak
+  id: 411102
+  time: '2026-12-05T07:09:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7689
 Order: -1
