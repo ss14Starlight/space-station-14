@@ -600,8 +600,12 @@ namespace Content.Server.GameTicking
                 listOfPlayerInfoFinal.Length,
                 listOfPlayerInfoFinal,
                 sound
-            );
-            roundEndMessageEvent.CardsText = textEv.CardsText; // Starlight-edit
+            )
+            // Starlight-start
+            {
+                CardsText = textEv.CardsText
+            };
+            // Starlight-end
             RaiseNetworkEvent(roundEndMessageEvent);
             RaiseLocalEvent(roundEndMessageEvent);
 
