@@ -11,8 +11,8 @@
       department: Command
       time: 5h # 5 hours
     - !type:RoleTimeRequirement
-      role: JobSalvageMedic
-      time: 2.5h # 2.5 hour
+      role: JobSalvageSpecialist
+      time: 10h # 10 hours
   icon: "JobIconSalvageLead"
   startingGear: SalvageLeadGear
   displayWeight: 5
