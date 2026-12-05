@@ -54,6 +54,10 @@ namespace Content.Client.Lathe.UI
                     _menu?.UpdateCategories();
                     _menu?.PopulateQueueList(msg.Queue);
                     _menu?.SetQueueInfo(msg.CurrentlyProducing);
+                    // Starlight start
+                    _menu?.SetProductionProgress(msg.ProductionStartTime, msg.ProductionLength);
+                    _menu?.SetLubeStatus(msg.HasReagentSpeed, msg.LubeActive, msg.LubeFactor, msg.LubePrintsLeft);
+                    // Starlight end
                     break;
             }
         }
