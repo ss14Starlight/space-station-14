@@ -57,7 +57,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         // Contested
         if (_handsSystem.IsHolding(container.Owner, ent, out _))
         {
-            AttemptEscape(ent, container.Owner);
+            AttemptEscape(ent, container.Owner, ent.Comp.BaseResistTime);
             return;
         }
 
@@ -73,13 +73,13 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         if (_tagSystem.HasTag(container.Owner, _personnelStorageTag)) AttemptEscape(ent, container.Owner);
     }
 
-    private void AttemptEscape(Entity<CanEscapeInventoryComponent> ent, EntityUid container)
+    private void AttemptEscape(Entity<CanEscapeInventoryComponent> ent, EntityUid container, float multiplier = 1)
     {
         if (TryGetEscapeDoAfter(ent, out _))
             return;
 
         var doAfterEventArgs =
-            new DoAfterArgs(EntityManager, ent, ent.Comp.BaseResistTime * ent.Comp.ResistMultiplier,
+            new DoAfterArgs(EntityManager, ent, multiplier * ent.Comp.ResistMultiplier,
                 new EscapeInventoryEvent(), ent, target: container)
             {
                 BreakOnMove = true, BreakOnDamage = true, NeedHand = false
