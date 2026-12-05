@@ -37,7 +37,7 @@
 
 - type: entity
   id: IndividualFirstAidKitNTNC
-  parent: SecurityMedkit
+  parent: NTNCMedkit
   suffix: Filled
   components:
     - type: EntityTableContainerFill
@@ -55,7 +55,7 @@
 
 - type: entity
   id: MultiFirstAidKitNTNC
-  parent: SecurityMedkit
+  parent: NTNCMedkit
   suffix: Filled
   components:
     - type: EntityTableContainerFill

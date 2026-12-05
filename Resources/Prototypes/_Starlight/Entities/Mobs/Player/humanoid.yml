@@ -65,7 +65,7 @@
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldBasic
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -87,7 +87,7 @@
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldEVA
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -99,7 +99,7 @@
         settings: default
       job: NTNCBlueShield
     - type: Loadout
-      prototypes: [NTNCHardsuitGear]
+      prototypes: [NTNCGearMarineEVA]
       roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:

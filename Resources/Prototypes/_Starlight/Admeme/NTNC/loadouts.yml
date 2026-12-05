@@ -34,6 +34,23 @@
     pocket1: IndividualFirstAidKitNTNC
 
 - type: startingGear
+  id: NTNCGearMarineEVA
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+
+- type: startingGear
   id: NTNCGearSL
   equipment:
     jumpsuit: ClothingUniformNTNCFatigues
