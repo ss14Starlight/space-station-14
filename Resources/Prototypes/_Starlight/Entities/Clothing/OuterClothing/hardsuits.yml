@@ -547,6 +547,51 @@
       tags:
         - CorgiWearable
         - Hardsuit
+        - WhitelistChameleon
+        - HardsuitMining
+
+#Goliath Hardsuit
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseSalvageContraband, BaseMiningContraband]
+  id: ClothingOuterHardsuitGoliathMining
+  name: goliath mining hardsuit
+  description: A lightweight hardsuit, adorned with a patchwork of thick, chitinous goliath hide.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/OuterClothing/Hardsuits/goliath_mining.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/OuterClothing/Hardsuits/goliath_mining.rsi
+    - type: PressureProtection
+      highPressureMultiplier: 0.2
+      lowPressureMultiplier: 1000
+    - type: ExplosionResistance
+      damageCoefficient: 0.2
+    - type: Pierceable
+      level: Metal
+    - type: Armor
+      modifiers:
+        coefficients: # Mining goliath stats lowered to reflect lowered cost to craft, and also reflect that its a mining hardsuit, not a combat hardsuit. It is still an upgrade to the advanced mining hardsuit, but nowhere near the blood-red-adjacency that the salvage goliath has.
+          Blunt: 0.65
+          Slash: 0.65
+          Piercing: 0.65
+          Heat: 0.6
+          Cold: 0.7
+          Radiation: 0.3
+          Caustic: 0.8
+    - type: ClothingSpeedModifier
+      walkModifier: 0.80
+      sprintModifier: 0.80
+    - type: HeldSpeedModifier
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHelmetHardsuitGoliathMining
+    - type: Construction
+      graph: HardsuitGoliathMining
+      node: hardsuitGoliathMining
+    - type: Tag
+      tags:
+        - CorgiWearable
+        - WhitelistChameleon
+        - Hardsuit
 
 # Golden
 
