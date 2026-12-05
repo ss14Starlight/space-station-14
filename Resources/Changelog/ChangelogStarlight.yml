@@ -1,18 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed criminal record icon HUD module briefly causing the wrong contraband status indicator to appear when inspecting the modular HUD it's in.
-    type: Fix
-  id: 410725
-  time: '2026-11-20T20:16:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7349
-- author: Johnny
-  changes:
-  - message: Added a new combat kit within the uplink that has patches and pills instead of autoinjectors and syringes.
-    type: Add
-  id: 410726
-  time: '2026-11-20T20:16:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7359
 - author: Tjmaxmillion
   changes:
   - message: Emergency lights no longer drain their internal battery while station grid power is active.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411124
   time: '2026-12-05T11:10:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7661
+- author: Sparlight
+  changes:
+  - message: Fixed replay seek bar sticking to the mouse.
+    type: Fix
+  id: 411125
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Sparlight
+  changes:
+  - message: Fixed the 'Jump to' replay button and field, so it actually works.
+    type: Fix
+  id: 411126
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
 Order: -1
