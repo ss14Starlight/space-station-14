@@ -1,39 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Modular HUDs now hide what modules are inside them similarly to headsets.
-    type: Tweak
-  id: 410705
-  time: '2026-11-20T17:18:47.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7358
-- author: Johnny
-  changes:
-  - message: Added lockable buttons for some factions that mappers can use.
-    type: Add
-  id: 410706
-  time: '2026-11-20T17:48:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7356
-- author: Ohelig
-  changes:
-  - message: Fixed the Interim Command Appointment form.
-    type: Fix
-  id: 410707
-  time: '2026-11-20T18:13:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7351
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) 2 rooms of Service Dorms.
-    type: Remove
-  id: 410708
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) New Clothing Room in Service Dorms.
-    type: Add
-  id: 410709
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
 - author: Hot Mic
   changes:
   - message: (Flotilla) New Tools Room in Service Dorms.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411104
   time: '2026-12-05T08:16:08.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7566
+- author: Rinary
+  changes:
+  - message: Changed explosions visual, now they look better.
+    type: Tweak
+  id: 411105
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Added concussion, now after explosions you will hear ring in your ears and you won't hear anything for some time (Volume can be adjusted).
+    type: Add
+  id: 411106
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Changed chemical smoke to better one.
+    type: Tweak
+  id: 411107
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Changed chemical foam to better one.
+    type: Tweak
+  id: 411108
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
+- author: Rinary
+  changes:
+  - message: Fixed bug when explosion in space spawns smoke.
+    type: Fix
+  id: 411109
+  time: '2026-12-05T08:16:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7631
 Order: -1
