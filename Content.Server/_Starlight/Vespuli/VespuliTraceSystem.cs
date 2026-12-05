@@ -96,7 +96,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 var trace = Spawn(component.TracePrototype, _transform.GetMapCoordinates(performer, xform: xform));
                 var traceComponent = Comp<VespuliTraceComponent>(trace);
                 traceComponent.Phrase = phrase;
-                traceComponent.Owner = performer;
+                traceComponent.OwnerUid = performer;
                 traceComponent.OwnerName = Name(performer);
                 ResetDespawnTimer(trace);
             });
@@ -114,7 +114,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
         var target = args.Tripper;
 
-        if (target == component.Owner)
+        if (target == component.OwnerUid)
             return;
 
         var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller) && smeller.Sniffing;
@@ -153,7 +153,5 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         => QueueDel(uid);
 
     private void ResetDespawnTimer(EntityUid uid, float lifetime = TraceDespawnTime)
-    {
-        EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;
-    }
+       => EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;
 }

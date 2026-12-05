@@ -14,7 +14,7 @@ public sealed partial class VespuliTraceComponent : Component
     public string Phrase = string.Empty;
 
     [AutoNetworkedField]
-    public EntityUid? Owner;
+    public EntityUid? OwnerUid;
 
     [AutoNetworkedField]
     public string OwnerName = string.Empty;
