@@ -26,8 +26,7 @@ public abstract partial class SharedCuffableSystem
                 continue;
 
             if (!_hands.TryGetHeldItem((target, hands), handId, out var held) ||
-                (!HasComp<UnremoveableComponent>(held) &&
-                 _hands.CanDropHeld(target, handId, checkActionBlocker: false)))
+                (!HasComp<UnremoveableComponent>(held) && _hands.CanDropHeld(target, handId, checkActionBlocker: false)))
                 return true;
         }
 
