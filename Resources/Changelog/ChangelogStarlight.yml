@@ -1,13 +1,6 @@
 Entries:
 - author: Swonki
   changes:
-  - message: Changed VM97, now it requires wielding.
-    type: Tweak
-  id: 410722
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
   - message: Fixed EXTREMELY low accuracy for VM97.
     type: Fix
   id: 410723
@@ -2799,4 +2792,11 @@ Entries:
   id: 411121
   time: '2026-12-05T10:45:08.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7685
+- author: SirLutz
+  changes:
+  - message: DragonVomitSystem, and passive system that detects unwanted guests and ejects them adequately.
+    type: Add
+  id: 411122
+  time: '2026-12-05T10:45:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7653
 Order: -1
