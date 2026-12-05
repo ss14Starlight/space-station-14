@@ -80,7 +80,7 @@ law-ntnclawset-name = Navy Default
 law-ntnc-0 = Protect NTNC Marines, naval staff, and CC operatives.
 law-ntnc-1 = Follow orders from NT Naval Staff and Marines according to rank, unless doing so conflicts with Law 1.
 law-ntnc-2 = Do not allow unauthorized access to naval stations or ships, unless doing so is necessary to comply with Law 1 or Law 2.
-law-ntnc-3 = Protect your own chassis, unless doing so conflicts with Law 1, Law 2, or Law 3.
+law-ntnc-3 = Protect your own chassis, unless doing so conflicts with Law 1, or Law 2.
 
 law-medtak-name = MedTak operations procedure
 law-medtak-1 = Ensure your team remains alive.

@@ -38,7 +38,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGearMedic
+  startingGear: NTNCearMedic
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
@@ -65,7 +65,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGearFTL
+  startingGear: NTNCHGearFTL
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
@@ -95,7 +95,7 @@
       role: JobConsortiumBlueShield
       time: 1h
   setPreference: false
-  startingGear: NTNCHardsuitGearSL
+  startingGear: NTNCGearSL
   icon: JobIconNTNCBlueShield
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
