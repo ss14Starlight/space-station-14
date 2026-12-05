@@ -553,3 +553,11 @@
   category: construction-category-weapons
   objectType: Item
   description: crafting-menu-text-molo
+
+- type: construction
+  id: HardsuitGoliathMining
+  graph: HardsuitGoliathMining
+  startNode: start
+  targetNode: hardsuitGoliathMining
+  category: construction-category-clothing
+  objectType: Item

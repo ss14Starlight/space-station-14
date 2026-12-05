@@ -14,6 +14,10 @@
             "directions": 4
         },
         {
+            "name": "koni_ears_inner",
+            "directions": 4
+        },
+        {
             "name": "generic_cat_ears",
             "directions": 4
         },
@@ -28,6 +32,10 @@
         {
             "name": "koni_wings",
             "directions": 4
-        }
+        },
+		{
+			"name": "koni_hair",
+			"directions": 4
+		}
     ]
 }
