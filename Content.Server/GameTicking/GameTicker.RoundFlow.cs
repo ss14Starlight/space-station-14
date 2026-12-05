@@ -611,6 +611,7 @@ namespace Content.Server.GameTicking
 
             _replayRoundPlayerInfo = listOfPlayerInfoFinal;
             _replayRoundText = roundEndText;
+            _replayCardsText = textEv.CardsText; // Starlight-edit
         }
 
         private async void SendRoundEndDiscordMessage()

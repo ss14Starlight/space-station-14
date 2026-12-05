@@ -50,6 +50,7 @@ public sealed partial class GameTicker
             // Set the round end player and text back to null to prevent it from writing the previous round's data.
             _replayRoundPlayerInfo = null;
             _replayRoundText = null;
+            _replayCardsText = null; // Starlight-edit
 
             if (!string.IsNullOrEmpty(tempDir))
             {
@@ -126,6 +127,7 @@ public sealed partial class GameTicker
         metadata["gamemode"] = new ValueDataNode(CurrentPreset != null ? Loc.GetString(CurrentPreset.ModeTitle) : string.Empty);
         metadata["roundEndPlayers"] = _serialman.WriteValue(_replayRoundPlayerInfo);
         metadata["roundEndText"] = new ValueDataNode(_replayRoundText);
+        WriteReplayCardsMetadata(metadata); // Starlight-edit
         metadata["server_id"] = new ValueDataNode(_cfg.GetCVar(CCVars.ServerId));
         metadata["server_name"] = new ValueDataNode(_cfg.GetCVar(CCVars.AdminLogsServerName));
         metadata["roundId"] = new ValueDataNode(RoundId.ToString());
