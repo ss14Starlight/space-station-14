@@ -37,12 +37,9 @@ public sealed partial class SpawnOnBatteryFullSystem : EntitySystem
         var spawns = _entityTable.GetSpawns(table);
         foreach (var spawn in spawns)
         {
-            Spawn(spawn, Transform(entity).Coordinates);
+            SpawnAttachedTo(spawn, Transform(entity).Coordinates); // Starlight
         }
     }
 
-    private void SpawnFromProto(EntityUid entity, EntProtoId proto)
-    {
-        Spawn(proto, Transform(entity).Coordinates);
-    }
+    private void SpawnFromProto(EntityUid entity, EntProtoId proto) => SpawnAttachedTo(proto, Transform(entity).Coordinates); // Starlight
 }
