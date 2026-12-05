@@ -1,11 +1,4 @@
 Entries:
-- author: VictoriaActual
-  changes:
-  - message: Added a search bar to the AAC tablet and made the window resizable.
-    type: Add
-  id: 410731
-  time: '2026-11-20T21:22:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7016
 - author: neomoth, conflee
   changes:
   - message: Added new sprites for the back equipped state of the Impact Bolt Rifle.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411130
   time: '2026-12-05T20:42:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7699
+- author: Rinary
+  changes:
+  - message: Fixed image export for non-standard weight/height again.
+    type: Fix
+  id: 411131
+  time: '2026-12-05T21:15:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7688
 Order: -1
