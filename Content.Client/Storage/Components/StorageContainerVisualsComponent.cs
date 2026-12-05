@@ -1,5 +1,4 @@
 ﻿using Content.Shared.Chemistry.Components;
-using Content.Shared.Storage;
 
 namespace Content.Client.Storage.Components;
 
