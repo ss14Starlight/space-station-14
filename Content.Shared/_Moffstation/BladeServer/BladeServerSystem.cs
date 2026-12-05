@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System.Collections.Immutable;
+using System.Linq;
+using Content.Shared._Moffstation.Extensions;
 using Content.Shared.Construction.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
@@ -9,13 +11,14 @@ using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Whitelist;
+using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Utility;
 
 namespace Content.Shared._Moffstation.BladeServer;
 
 /// This system handles behavior for <see cref="BladeServerRackComponent"/>s and <see cref="BladeServerComponent"/>s.
-public abstract partial class SharedBladeServerSystem : EntitySystem
+public abstract partial class BladeServerSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -26,6 +29,11 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
+    [Dependency] private EntityQuery<BladeServerComponent> _bladeServerQuery;
+    [Dependency] private EntityQuery<BladeServerRackComponent> _bladeServerRackQuery;
+    [Dependency] private EntityQuery<MachineBoardComponent> _machineBoardQuery;
+    [Dependency] private EntityQuery<BladeServerBoardComponent> _bladeServerBoardQuery;
+
     /// This whitelist allows only entities with <see cref="BladeServerComponent"/> to be inserted into the rack.
     private EntityWhitelist _slotWhitelist = new();
 
@@ -35,17 +43,6 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
         {
             Components = [_componentFactory.GetComponentName<BladeServerComponent>()],
         };
-
-        SubscribeLocalEvent<BladeServerRackComponent, AfterAutoHandleStateEvent>(AfterAutoHandleState);
-        SubscribeLocalEvent<BladeServerRackComponent, ComponentInit>(OnComponentInit);
-
-        SubscribeLocalEvent<BladeServerRackComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
-        SubscribeLocalEvent<BladeServerRackComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-        SubscribeLocalEvent<BladeServerRackComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<BladeServerRackComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<BladeServerRackComponent, LockToggledEvent>(OnLockToggled);
-
-        SubscribeLocalEvent<BladeServerRackComponent, ComponentRemove>(OnComponentRemove);
 
         Subs.BuiEvents<BladeServerRackComponent>(
             BladeServerRackUiKey.Key,
@@ -58,17 +55,46 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
                 subs.Event<BladeServerRackActivateInWorldMessage>(OnActivateInWorld);
             }
         );
-
-        SubscribeLocalEvent<BladeServerComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<BladeServerComponent, GettingPickedUpAttemptEvent>(OnGettingPickedUpAttempt);
-
-        SubscribeLocalEvent<BladeServerFrameComponent, InteractUsingEvent>(OnBladeServerFrameInteractUsing);
-        SubscribeLocalEvent<BladeServerBoardComponent, ExaminedEvent>(OnBladeServerBoardExamined);
-        SubscribeLocalEvent<BladeServerComponent, AccessibleOverrideEvent>(OnBladeServerAccessibleOverride); // Starlight
     }
 
-    private void OnComponentInit(Entity<BladeServerRackComponent> entity, ref ComponentInit args)
+    /// Tries to get the <see cref="BladeServerRackComponent"/> and <see cref="BladeSlot"/> which contains the given
+    /// blade server.
+    [PublicAPI] public (Entity<BladeServerRackComponent> rack, BladeSlot slot)? GetContainingRackAndSlot(
+        Entity<BladeServerComponent?> entity
+    )
     {
+        if (_bladeServerQuery.ResolveOrNull(entity) == null ||
+            !_container.IsEntityInContainer(entity) ||
+            Transform(entity).ParentUid is not { Valid: true } parent ||
+            _bladeServerRackQuery.ResolveOrNull(parent, logMissing: false) is not { } rack ||
+            GetContainingSlotOrNull(rack, entity) is not { } slot)
+            return null;
+
+        return (rack, slot);
+    }
+
+    /// Different from just "is powered" because this DOES NOT care about the rack itself being powered.
+    // Starlight begin - reviewdog
+    public bool? IsSlotPowerEnabled(Entity<BladeServerRackComponent?> entity, int slotIndex) =>
+        GetSlotOrNull(entity, slotIndex)?.IsPowerEnabled;
+    // Starlight end
+
+    /// Sets (or removes) the stripe color of the given blade server.
+    [PublicAPI] public void SetStripeColorOverride(Entity<BladeServerComponent?> entity, Color? color)
+    {
+        if (_bladeServerQuery.ResolveOrNull(entity) is not { } blade)
+            return;
+
+        blade.Comp.StripeColor = color;
+        _appearance.SetOrRemoveData(entity.Owner, BladeServerVisuals.StripeColor, color);
+        Dirty(entity);
+
+        if (GetContainingRackAndSlot(entity)?.rack is { } rack) UpdateVisuals(rack); // Starlight edit - reviewdog
+    }
+
+    [SubscribeLocalEvent]
+    // Starlight begin - reviewdog
+    private void OnComponentInit(Entity<BladeServerRackComponent> entity, ref ComponentInit args) =>
         // Fill slots in the rack based on the component's `StartingContents`
         InitializeSlots(
             entity,
@@ -76,8 +102,9 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
                 ? SpawnNextToOrDrop(proto, entity)
                 : null
         );
-    }
+    // Starlight end
 
+    [SubscribeLocalEvent]
     private void AfterAutoHandleState(Entity<BladeServerRackComponent> entity, ref AfterAutoHandleStateEvent args)
     {
         if (entity.Comp.NumSlots == entity.Comp.BladeSlots.Count)
@@ -93,28 +120,26 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
         UpdateUiAndVisuals(entity);
     }
 
+    // Starlight begin - reviewdog
+    [SubscribeLocalEvent]
     private void OnEntInserted(
         Entity<BladeServerRackComponent> entity,
-        ref EntInsertedIntoContainerMessage args)
-    {
+        ref EntInsertedIntoContainerMessage args) =>
         UpdateUiAndVisuals(entity);
-    }
 
-    private void OnEntRemoved(Entity<BladeServerRackComponent> entity, ref EntRemovedFromContainerMessage args)
-    {
+    [SubscribeLocalEvent]
+    private void OnEntRemoved(Entity<BladeServerRackComponent> entity, ref EntRemovedFromContainerMessage args) =>
         UpdateUiAndVisuals(entity);
-    }
 
-    private void OnPowerChanged(Entity<BladeServerRackComponent> entity, ref PowerChangedEvent args)
-    {
+    [SubscribeLocalEvent]
+    private void OnPowerChanged(Entity<BladeServerRackComponent> entity, ref PowerChangedEvent args) =>
         UpdateVisuals(entity);
-    }
 
-    private void OnLockToggled(Entity<BladeServerRackComponent> entity, ref LockToggledEvent args)
-    {
-        UpdateUi(entity);
-    }
+    [SubscribeLocalEvent]
+    private void OnLockToggled(Entity<BladeServerRackComponent> entity, ref LockToggledEvent args) => UpdateUi(entity);
+    // Starlight end
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<BladeServerRackComponent> entity, ref ExaminedEvent args)
     {
         if (entity.Comp.BladeSlots.All(it => it.Item == null))
@@ -159,51 +184,39 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
         using (args.PushGroup(nameof(BladeServerRackComponent)))
         {
             args.PushMarkup(Loc.GetString("moff-blade-server-rack-examine-multiple-start"));
+            // Starlight begin - reviewdog
             foreach (var slot in slots)
-            {
                 args.PushMarkup(
                     Loc.GetString("moff-blade-server-rack-examine-multiple-slot-line", ("slot", slot))
                 );
-            }
+            // Starlight end
         }
     }
 
-    private void OnComponentRemove(Entity<BladeServerRackComponent> entity, ref ComponentRemove args)
-    {
+    [SubscribeLocalEvent]
+    // Starlight begin - reviewdog
+    private void OnComponentRemove(Entity<BladeServerRackComponent> entity, ref ComponentRemove args) =>
         ClearSlots(entity);
-    }
+    // Starlight end
 
-    // Starlight Start
-    /// <summary>
     /// Allow interaction with blade servers that are inside a rack if the user is in range of the rack.
-    /// </summary>
-    private void OnBladeServerAccessibleOverride(Entity<BladeServerComponent> bladeServer, ref AccessibleOverrideEvent args)
+    [SubscribeLocalEvent]
+    private void OnBladeServerAccessibleOverride(
+        Entity<BladeServerComponent> bladeServer,
+        ref AccessibleOverrideEvent args
+    )
     {
-        // If already handled or already accessible, return
-        if (args.Handled || args.Accessible)
+        if (args.Handled || args.Accessible || args.Target != bladeServer.Owner)
             return;
 
-        // Check if the blade server (target) is what we're trying to access
-        if (args.Target != bladeServer.Owner)
-            return;
-
-        // Find the rack containing this blade server
-        foreach (var container in _container.GetContainingContainers(bladeServer.Owner))
-        {
-            // Check if the container owner is a blade server rack
-            if (!HasComp<BladeServerRackComponent>(container.Owner))
-                continue;
-
-            // Check if the user is in range of the rack
-            if (_interaction.InRangeUnobstructed(args.User, container.Owner))
-            {
-                args.Accessible = true;
-                args.Handled = true;
-                return;
-            }
-        }
+        // If the blade is in a rack, the blade is accessible if the rack is accessible.
+        // Starlight begin - reviewdog
+        if (GetContainingRackAndSlot(bladeServer.AsNullable())?.rack is not { } rack ||
+            !_interaction.InRangeUnobstructed(args.User, rack.Owner)) return;
+        args.Accessible = true;
+        args.Handled = true;
+        // Starlight end
     }
-    // Starlight End
 
     private void OnEjectPressed(Entity<BladeServerRackComponent> entity, ref BladeServerRackEjectPressedMessage args)
     {
@@ -242,26 +255,20 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
             GetSlotOrNull(entity.AsNullable(), args.Index) is not { } slot)
             return;
 
+        // Starlight begin - reviewdog
         if (slot.Item is { } slotEntity)
-        {
-            // Relay the usage to the entity in the slot.
-            if (!TryComp(entity, out TransformComponent? xform))
-                return;
-
             _interaction.UserInteraction(
                 args.Actor,
-                xform.Coordinates,
+                Transform(entity).Coordinates,
                 slotEntity,
                 // It's specifically in a container, so skip access checks.
                 // We checked that the server rack is accessible above.
                 checkAccess: false
             );
-        }
         else
-        {
             // The slot is empty, so try to insert what the user's holding into it.
             _itemSlots.TryInsertFromHand(entity, slot.Slot, args.Actor, excludeUserAudio: true);
-        }
+        // Starlight end
     }
 
 
@@ -277,17 +284,16 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
             GetSlotOrNull(entity.AsNullable(), args.Index)?.Item is not { } bladeServer)
             return;
 
+        // Starlight begin - reviewdog
         if (args.Alternate)
-        {
             _interaction.AltInteract(args.Actor, bladeServer);
-        }
         else
-        {
             _interaction.InteractionActivate(args.Actor, bladeServer);
-        }
+        // Starlight end
     }
 
     /// Sets the appearance data for new blade servers to make their stripe colors work.
+    [SubscribeLocalEvent]
     private void OnComponentInit(Entity<BladeServerComponent> entity, ref ComponentInit args)
     {
         if (entity.Comp.StripeColor is not { } stripeColor)
@@ -297,24 +303,16 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
     }
 
     /// This prevents blade servers from being picked up while inside a rack.
+    [SubscribeLocalEvent]
     private void OnGettingPickedUpAttempt(
         Entity<BladeServerComponent> entity,
         ref GettingPickedUpAttemptEvent args
     )
     {
-        if (_container.IsEntityInContainer(entity) &&
-            TryComp(entity, out TransformComponent? xform) &&
-            TryComp<BladeServerRackComponent>(xform.ParentUid, out var parentRack) &&
-            GetContainingSlotOrNull((xform.ParentUid, parentRack), entity) is { Ejecting: false })
-        {
+        // Starlight begin - reviewdog
+        if (GetContainingRackAndSlot(entity.AsNullable())?.slot is { Ejecting: false })
             args.Cancel();
-        }
-    }
-
-    /// Different from just "is powered" because this DOES NOT care about the rack itself being powered.
-    public bool? IsSlotPowerEnabled(Entity<BladeServerRackComponent?> entity, int slotIndex)
-    {
-        return GetSlotOrNull(entity, slotIndex)?.IsPowerEnabled;
+        // Starlight end
     }
 
     /// Tries to get the slot at <paramref name="slotIndex"/>. Returns null if the index is out of bounds.
@@ -340,19 +338,13 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
 
     /// Tries to find the <see cref="BladeSlot"/> in <paramref name="entity"/> which contains
     /// <paramref name="bladeServerEntity"/>. Returns null if no such slot exists.
+    // Starlight begin - reviewdog
     private static BladeSlot? GetContainingSlotOrNull(
         Entity<BladeServerRackComponent> entity,
         EntityUid bladeServerEntity
-    )
-    {
-        foreach (var slot in entity.Comp.BladeSlots)
-        {
-            if (slot.Item == bladeServerEntity)
-                return slot;
-        }
-
-        return null;
-    }
+    ) =>
+        entity.Comp.BladeSlots.FirstOrDefault(slot => slot.Item == bladeServerEntity);
+    // Starlight end
 
     /// <summary>
     /// <see cref="ClearSlots">Clears</see> and re-initializes <see cref="BladeServerRackComponent.BladeSlots"/> for
@@ -385,8 +377,10 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
 
             _itemSlots.AddItemSlot(entity, entity.Comp.BladeSlotName(idx), slot);
 
-            var inserted = getEntityToInsertForIndex(idx) is { } entityToInsert &&
-                           _itemSlots.TryInsert(entity, slot, entityToInsert, user: null);
+            // Starlight begin - reviewdog
+            if (getEntityToInsertForIndex(idx) is { } entityToInsert)
+                _itemSlots.TryInsert(entity, slot, entityToInsert, user: null);
+            // Starlight end
 
             entity.Comp.BladeSlots.Add(new BladeSlot(slot));
         }
@@ -416,8 +410,8 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
         UpdateVisuals(entity);
     }
 
-    private void UpdateUi(Entity<BladeServerRackComponent> entity)
-    {
+    // Starlight begin - reviewdog
+    private void UpdateUi(Entity<BladeServerRackComponent> entity) =>
         _ui.SetUiState(
             entity.Owner,
             BladeServerRackUiKey.Key,
@@ -432,7 +426,7 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
                     .ToList()
             )
         );
-    }
+    // Starlight end
 
     /// Synchs appearance data for <paramref name="entity"/>.
     private void UpdateVisuals(Entity<BladeServerRackComponent> entity)
@@ -440,36 +434,35 @@ public abstract partial class SharedBladeServerSystem : EntitySystem
         var rackPowered = _powerReceiver.IsPowered(entity.Owner);
 
         var data = entity.Comp.BladeSlots.Select((bladeSlot, idx) =>
-        {
-            if (bladeSlot.Item is not { } bladeServer ||
-                !TryComp<BladeServerComponent>(bladeServer, out var blade))
-                return null;
-
-            return new BladeServerRackSlotVisualData(
-                blade.StripeColor,
-                rackPowered && bladeSlot.IsPowerEnabled,
-                entity.Comp.BladeSlotSpritePixelOffsetToLayerOffset(idx)
-            );
-        });
+            _bladeServerQuery.ResolveOrNull(bladeSlot.Item) is { } blade
+                ? (BladeServerRackSlotVisualData?)new BladeServerRackSlotVisualData(
+                    blade.Comp.StripeColor,
+                    rackPowered && bladeSlot.IsPowerEnabled,
+                    entity.Comp.BladeSlotSpritePixelOffsetToLayerOffset(idx)
+                )
+                : null
+        );
 
         _appearance.SetData(
             entity.Owner,
             BladeServerRackVisuals.SlotsKey,
-            new BladeServerRackSlotVisualData.Group(data)
+            new BladeServerRackSlotVisualData.Group(data.ToImmutableArray())
         );
     }
 
     /// Gives a popup to users explaining why non-bladeserver boards don't fit.
+    [SubscribeLocalEvent]
     private void OnBladeServerFrameInteractUsing(Entity<BladeServerFrameComponent> entity, ref InteractUsingEvent args)
     {
-        if (HasComp<MachineBoardComponent>(args.Used) && !HasComp<BladeServerBoardComponent>(args.Used))
-        {
-            _popup.PopupPredictedCursor(Loc.GetString("moff-blade-server-frame-incompatible-board"), args.User);
-        }
+        // Starlight begin - reviewdog
+        if (_machineBoardQuery.HasComp(args.Used) && !_bladeServerBoardQuery.HasComp(args.Used))
+            _popup.PopupCursor(Loc.GetString("moff-blade-server-frame-incompatible-board"), args.User);
+        // Starlight end
     }
 
-    private void OnBladeServerBoardExamined(Entity<BladeServerBoardComponent> entity, ref ExaminedEvent args)
-    {
+    [SubscribeLocalEvent]
+    // Starlight begin - reviewdog
+    private void OnBladeServerBoardExamined(Entity<BladeServerBoardComponent> entity, ref ExaminedEvent args) =>
         args.PushMarkup(Loc.GetString("moff-blade-server-board-compatible-hint"));
-    }
+    // Starlight end
 }
