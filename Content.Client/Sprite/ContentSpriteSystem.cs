@@ -211,6 +211,8 @@ public sealed partial class ContentSpriteSystem : EntitySystem
                         image.SaveAsPng(file);
                     });
 
+                    queued.Texture.Dispose(); // Starlight-edit
+
                     _sawmill.Info($"Saved screenshot to {fullFileName}");
                     queued.Tcs.SetResult();
                 }
