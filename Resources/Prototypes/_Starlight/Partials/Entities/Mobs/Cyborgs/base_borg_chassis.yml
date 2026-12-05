@@ -43,7 +43,6 @@
   - type: Tag
     tags:
     - !Index:5 'SiliconEmotesFH'
-  - type: CyborgSparkEffect
   - type: StationAIShunt
   - type: BorgSwitchableSubtype
   - type: Crawler
