@@ -153,5 +153,5 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         => QueueDel(uid);
 
     private void ResetDespawnTimer(EntityUid uid, float lifetime = TraceDespawnTime)
-       => EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;
+        => EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;
 }
