@@ -83,4 +83,36 @@ public sealed class FunctionalHandCuffTest : GameTest
             });
         });
     }
+
+    [Test]
+    public async Task OneHandCuffsOnceAndRejectsAnotherAttempt()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var cuffSys = entMan.System<CuffableSystem>();
+            var handsSys = entMan.System<SharedHandsSystem>();
+            var target = entMan.Spawn("OneHandCuffDummy", map.MapCoords);
+            var user = entMan.Spawn("OneHandCuffDummy", map.MapCoords);
+            var cuffs = entMan.Spawn("FunctionalHandCuffsDummy", map.MapCoords);
+            var retryCuffs = entMan.Spawn("FunctionalHandCuffsDummy", map.MapCoords);
+            var cuffable = entMan.GetComponent<CuffableComponent>(target);
+            var userHands = entMan.GetComponent<HandsComponent>(user);
+            handsSys.DoPickup(user, "hand_right", retryCuffs, userHands);
+
+            Assert.That(cuffSys.TryAddNewCuffs(target, user, cuffs, cuffable), Is.True);
+            Assert.Multiple(() =>
+            {
+                Assert.That(cuffable.CuffedHandCount, Is.EqualTo(1));
+                Assert.That(cuffable.CanStillInteract, Is.False);
+            });
+
+            Assert.That(cuffSys.TryCuffing(user, target, retryCuffs), Is.True);
+            Assert.That(entMan.GetComponent<DoAfterComponent>(user).DoAfters, Has.Count.EqualTo(0));
+        });
+    }
 }

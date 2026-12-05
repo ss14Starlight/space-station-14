@@ -123,15 +123,14 @@ namespace Content.Shared.Cuffs
                 }
 
                 // We temporarily allow interactions so the cuffable system does not block itself.
-                // It's assumed that this will always be false.
-                // Otherwise they would not be trying to uncuff themselves.
+                var previousCanStillInteract = cuffable.CanStillInteract; // Starlight
                 cuffable.CanStillInteract = true;
                 Dirty(args.User, cuffable);
 
                 if (!_actionBlocker.CanInteract(args.User, args.User))
                     args.Cancelled = true;
 
-                cuffable.CanStillInteract = false;
+                cuffable.CanStillInteract = previousCanStillInteract; // Starlight
                 Dirty(args.User, cuffable);
             }
             else
@@ -586,7 +585,7 @@ namespace Content.Shared.Cuffs
             }
 
             // Starlight - start
-            if (GetCuffableHandCount(hands) == 0)
+            if (!HasCuffableHandAvailable(target, hands))
             {
                 _popup.PopupClient(Loc.GetString("handcuff-component-target-has-no-free-hands-error",
                     ("targetName", Identity.Name(target, EntityManager, user))), user, user);
