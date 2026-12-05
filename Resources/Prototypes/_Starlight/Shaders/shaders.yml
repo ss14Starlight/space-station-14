@@ -65,6 +65,7 @@
     NightVisionBoost: 2.0
     NightVisionThreshold: 0.3
     BlueTintIntensity: 0.6
+    NightVisionIntensity: 1
 
 - type: shader
   id: ThermalVisionScreenShader

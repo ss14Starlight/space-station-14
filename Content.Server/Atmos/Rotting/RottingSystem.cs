@@ -54,13 +54,20 @@ public sealed partial class RottingSystem : SharedRottingSystem
     /// <returns></returns>
     private float GetRotRate(EntityUid uid)
     {
+        // Starlight - Start
+        var Modifier = 1f;
+
         if (_container.TryGetContainingContainer((uid, null, null), out var container) &&
             TryComp<ProRottingContainerComponent>(container.Owner, out var rotContainer))
         {
-            return rotContainer.DecayModifier;
+            Modifier = rotContainer.DecayModifier;
         }
 
-        return 1f;
+        var ev = new RotRateModifierEvent(Modifier);
+        RaiseLocalEvent(uid, ref ev);
+
+        return ev.DecayModifier;
+        // Starlight - End
     }
 
     public override void Update(float frameTime)

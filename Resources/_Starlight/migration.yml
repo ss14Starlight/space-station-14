@@ -567,3 +567,7 @@ RandomSecurityCorpseSpawner: SLRandomSecurityCorpseSpawner
 RandomCommandCorpseSpawner: SLRandomCommandCorpseSpawner
 SpawnMobSyndicateFootSoldier: SLSpawnMobSyndicateFootSoldier
 SpawnMobSyndicateFootsoldierPilot: SLSpawnMobSyndicateFootSoldierPilot
+
+#2026/12/01 - Dark Station Update
+DarkRandom: DarkTile
+DarkGenerator: GeneratorBasic
