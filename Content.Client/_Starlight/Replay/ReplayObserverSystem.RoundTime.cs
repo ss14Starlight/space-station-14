@@ -118,8 +118,8 @@ public sealed partial class ReplayObserverSystem
     private void FinishSeek()
     {
         while (_replayPlayback.Replay is { } replay
-               && _replayPlayback.ScrubbingTarget is { } target
-               && replay.CurrentIndex < target)
+            && _replayPlayback.ScrubbingTarget is { } target
+            && replay.CurrentIndex < target)
         {
             var before = replay.CurrentIndex;
             _replayPlayback.SetIndex(target);
