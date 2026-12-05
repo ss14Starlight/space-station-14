@@ -91,7 +91,8 @@ public sealed partial class ContentSpriteSystem : EntitySystem
         var bounds = _sprite.GetLocalBounds((entity, spriteComp)).Translated(spriteComp.Offset);
 
         var halfExtents = Vector2.Max(Vector2.Abs(bounds.BottomLeft), Vector2.Abs(bounds.TopRight));
-        var pixelSize = halfExtents * 2f * EyeManager.PixelsPerMeter;
+        var supersample = GetExportSupersample(spriteComp.Scale);
+        var pixelSize = halfExtents * 2f * EyeManager.PixelsPerMeter * supersample;
 
         var size = new Vector2i(
             (int) MathF.Ceiling((pixelSize.X / 2f) - 0.001f) * 2,
@@ -104,7 +105,7 @@ public sealed partial class ContentSpriteSystem : EntitySystem
         var texture = _clyde.CreateRenderTarget(new Vector2i(size.X, size.Y), new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "export");
         var tcs = new TaskCompletionSource(cancelToken);
 
-        _control.QueuedTextures.Enqueue((texture, direction, entity, includeId, tcs));
+        _control.QueuedTextures.Enqueue((texture, direction, entity, includeId, supersample, tcs)); // Starlight-edit
 
         await tcs.Task;
     }
@@ -150,6 +151,7 @@ public sealed partial class ContentSpriteSystem : EntitySystem
             Direction Direction,
             EntityUid Entity,
             bool IncludeId,
+            int Supersample, // Starlight-edit
             TaskCompletionSource Tcs)> QueuedTextures = new();
 
         private ISawmill _sawmill;
@@ -179,7 +181,7 @@ public sealed partial class ContentSpriteSystem : EntitySystem
 
                     handle.RenderInRenderTarget(queued.Texture, () =>
                     {
-                        handle.DrawEntity(result.Entity, result.Texture.Size / 2, Vector2.One, Angle.Zero,
+                        handle.DrawEntity(result.Entity, result.Texture.Size / 2, new Vector2(result.Supersample), Angle.Zero, // Starlight-edit
                             overrideDirection: result.Direction);
                     }, Color.Transparent);
 
@@ -208,6 +210,8 @@ public sealed partial class ContentSpriteSystem : EntitySystem
 
                         image.SaveAsPng(file);
                     });
+
+                    queued.Texture.Dispose(); // Starlight-edit
 
                     _sawmill.Info($"Saved screenshot to {fullFileName}");
                     queued.Tcs.SetResult();
