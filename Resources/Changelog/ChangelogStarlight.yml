@@ -1,186 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed criminal record icon HUD module briefly causing the wrong contraband status indicator to appear when inspecting the modular HUD it's in.
-    type: Fix
-  id: 410725
-  time: '2026-11-20T20:16:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7349
-- author: Johnny
-  changes:
-  - message: Added a new combat kit within the uplink that has patches and pills instead of autoinjectors and syringes.
-    type: Add
-  id: 410726
-  time: '2026-11-20T20:16:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7359
-- author: Tjmaxmillion
-  changes:
-  - message: Emergency lights no longer drain their internal battery while station grid power is active.
-    type: Fix
-  id: 410727
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
-  - message: Fixed emergency light state transitions, APC loads, and color synchronization during alert level changes.
-    type: Fix
-  id: 410728
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
-  - message: Light fixtures with backup batteries no longer drain their cells when dimmed to zero during blackout alert levels.
-    type: Fix
-  id: 410729
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
-  - message: Code Epsilon is no longer a rave.
-    type: Fix
-  id: 410730
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: VictoriaActual
-  changes:
-  - message: Added a search bar to the AAC tablet and made the window resizable.
-    type: Add
-  id: 410731
-  time: '2026-11-20T21:22:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7016
-- author: neomoth, conflee
-  changes:
-  - message: Added new sprites for the back equipped state of the Impact Bolt Rifle.
-    type: Add
-  id: 410732
-  time: '2026-11-20T21:22:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7340
-- author: Swonki
-  changes:
-  - message: PKA modkit whitelist logic.
-    type: Fix
-  id: 410733
-  time: '2026-11-20T21:22:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7363
-- author: redmushie
-  changes:
-  - message: (Fland) Overhauled Atmospherics. Too much to list but it should be a lot better!
-    type: Tweak
-  id: 410734
-  time: '2026-11-20T21:56:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7321
-- author: redmushie
-  changes:
-  - message: (Fland) Overhauled TEG. It has a fuel injection line now.
-    type: Tweak
-  id: 410735
-  time: '2026-11-20T21:56:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7321
-- author: redmushie
-  changes:
-  - message: (Fland) Change Distro/Waste layers to match docking port standard.
-    type: Tweak
-  id: 410736
-  time: '2026-11-20T21:56:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7321
-- author: redmushie
-  changes:
-  - message: (Fland) Route distro, waste and HV to every docking port.
-    type: Add
-  id: 410737
-  time: '2026-11-20T21:56:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7321
-- author: FoxStellar
-  changes:
-  - message: Mortizol now has a proper Contraband Level, Tier 2 Medical Access.
-    type: Add
-  id: 410738
-  time: '2026-11-20T22:27:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7347
-- author: Floximo
-  changes:
-  - message: Light Sleep for Felinoids, making them able to "hear" their environment.
-    type: Add
-  id: 410739
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Felinoids require 2 minutes of rest per half hour to stay at full feline speed.
-    type: Add
-  id: 410740
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Felinoids purr if light sleeping and injured, slowly regenerating heat, cold,  blunt, slash, punct and blood loss, removing bleed.
-    type: Add
-  id: 410741
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Felinoids share their purring heal automatically while being carried, in awake or light sleeping state.
-    type: Add
-  id: 410742
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Pounce for Felinoids, adds the charged ability to jump into the hands of another person.
-    type: Add
-  id: 410743
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Felinoids can be pet while carried.
-    type: Add
-  id: 410744
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Felinoids runspeed is no longer affected by shoes.
-    type: Tweak
-  id: 410745
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Paw boots are now normal shoes.
-    type: Tweak
-  id: 410746
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: While asleep, all characters consume 1/3 of breathing gasses required.
-    type: Tweak
-  id: 410747
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: While asleep, all characters consume 1/3 of food/drink requirement.
-    type: Tweak
-  id: 410748
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: All Character can now store themself in bags, if those bags have enough space (requires time).
-    type: Tweak
-  id: 410749
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
-- author: Floximo
-  changes:
-  - message: Neo-Felinoid crit-range HP changed from 150 to 170.
-    type: Fix
-  id: 410750
-  time: '2026-11-20T23:02:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7199
 - author: Rinary
   changes:
   - message: Added RGB/HSL/Grayscale supports for color picker in body tab of character editor.
@@ -2799,4 +2617,186 @@ Entries:
   id: 411124
   time: '2026-12-05T11:10:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7661
+- author: Sparlight
+  changes:
+  - message: Fixed replay seek bar sticking to the mouse.
+    type: Fix
+  id: 411125
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Sparlight
+  changes:
+  - message: Fixed the 'Jump to' replay button and field, so it actually works.
+    type: Fix
+  id: 411126
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Romero/Littlemen
+  changes:
+  - message: New sprite for the stabproof helmet, space OSHA approved for all future vehicule crashes.
+    type: Tweak
+  id: 411127
+  time: '2026-12-05T19:49:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7659
+- author: Floximo
+  changes:
+  - message: Cuffs can now be used on 1 handed characters as well as characters holding things they could drop.
+    type: Tweak
+  id: 411128
+  time: '2026-12-05T20:19:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7707
+- author: Floximo
+  changes:
+  - message: Cuffs behave now persistent. The cuffed hands are tracked specifically.
+    type: Tweak
+  id: 411129
+  time: '2026-12-05T20:19:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7707
+- author: chaoticevii
+  changes:
+  - message: Changed Thaven shove and disarm chance to be in-line with other species.
+    type: Tweak
+  id: 411130
+  time: '2026-12-05T20:42:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7699
+- author: Rinary
+  changes:
+  - message: Fixed image export for non-standard weight/height again.
+    type: Fix
+  id: 411131
+  time: '2026-12-05T21:15:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7688
+- author: Yavuz
+  changes:
+  - message: Added the magistrate's cloak to the magistrate's loadout.
+    type: Add
+  id: 411132
+  time: '2026-12-05T21:15:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7712
+- author: Yavuz
+  changes:
+  - message: Added the magistrate's ceremonial cloak, a prestige option for magistrates with 40 hours in the role.
+    type: Add
+  id: 411133
+  time: '2026-12-05T21:15:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7712
+- author: Cvlancer
+  changes:
+  - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added station goals console to bridge.
+    type: Add
+  id: 411134
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added janicart to janitor.
+    type: Add
+  id: 411135
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Oasis) Removed windoors in mining tech room.
+    type: Remove
+  id: 411136
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Oasis) Removed a security vendor on gen pop island.
+    type: Remove
+  id: 411137
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Oasis) Fixed security maints doors being the wrong paint.
+    type: Fix
+  id: 411138
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Ming) Added a sink to janitors closet.
+    type: Add
+  id: 411139
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Ming) Added a crew monitor computer to the front of medical.
+    type: Add
+  id: 411140
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Ming) Added a janitors door to medicals janitor closet room.
+    type: Add
+  id: 411141
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Ming) Changed magistrates locker from bridge to near courthouse.
+    type: Tweak
+  id: 411142
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Ming) Fixed some missing tiles under doors.
+    type: Fix
+  id: 411143
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Orwell) Added a ATV to gas station.
+    type: Add
+  id: 411144
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Orwell) Added some walls to help prevent spacing against miners on gas station.
+    type: Add
+  id: 411145
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Orwell) Added a ton of NCT dispatch all around station.
+    type: Add
+  id: 411146
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Orwell) Changed kitchen freezer to use all freezer prototypes.
+    type: Fix
+  id: 411147
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Lagan) Added curtains to robotics surgery bay.
+    type: Add
+  id: 411148
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Lagan) Added a operating computer to IPC repair bay.
+    type: Add
+  id: 411149
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: Cvlancer
+  changes:
+  - message: (Lagan) Removed items from borg bar counter.
+    type: Remove
+  id: 411150
+  time: '2026-12-05T21:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7674
 Order: -1
