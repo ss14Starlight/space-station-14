@@ -36,6 +36,7 @@
   equipment:
     ears: ClothingHeadsetSalvageLead
     pocket1: ITGResourceReclaimer
+    belt: ClothingBeltMedicalEMT
 
 - type: chameleonOutfit
   id: SalvageMedicChameleonOutfit
