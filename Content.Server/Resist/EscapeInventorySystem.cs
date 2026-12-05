@@ -8,6 +8,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Movement.Events;
 using Content.Shared.Resist;
 using Content.Shared.Storage;
+using Content.Shared._Starlight.Resist;
 using Content.Shared.Tag;
 using Content.Shared.Vehicle.Systems;
 using Robust.Server.GameObjects;
@@ -24,10 +25,8 @@ public sealed partial class EscapeInventorySystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private VehicleSystem _vehicles = default!; // Starlight
     [Dependency] private SharedHandsSystem _handsSystem = default!;
-    [Dependency] private TagSystem _tagSystem = default!; // Starlight Edit
+    [Dependency] private EscapeContainerSystem _escapeContainer = default!; // Starlight Edit
     [Dependency] private TransformSystem _transformSystem = default!; // Starlight Edit
-
-    private static readonly ProtoId<TagPrototype> PersonnelStorageTag = "PersonnelStorage"; // Starlight
 
     public override void Initialize()
     {
@@ -72,7 +71,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         }
 
         // Uncontested - Escape from borg modules and such
-        if (_tagSystem.HasTag(container.Owner, PersonnelStorageTag))
+        if (_escapeContainer.IsPersonnelStorage(container))
         {
             AttemptEscape(uid, container.Owner, component);
         }
@@ -107,7 +106,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
 
         // Starlight edit start - Special handling for borg modules
         if (_containerSystem.TryGetContainingContainer((uid, null, null), out var container) &&
-            _tagSystem.HasTag(container.Owner, PersonnelStorageTag))
+            _escapeContainer.IsPersonnelStorage(container))
         {
             // Remove from the container and put on the floor
             _containerSystem.Remove((uid, Transform(uid)), container, reparent: false);
@@ -116,6 +115,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         else
         {
             _containerSystem.AttachParentToContainerOrGrid((uid, Transform(uid)));
+            DropIfTrapped(uid);
         }
         // Starlight edit end
         args.Handled = true;
