@@ -1,13 +1,6 @@
 Entries:
 - author: Ohelig, mrjajkes
   changes:
-  - message: Added a new vinyl "Law 2 Open Armory" by mrjajkes.
-    type: Add
-  id: 410703
-  time: '2026-11-20T04:09:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7344
-- author: Ohelig, mrjajkes
-  changes:
   - message: Added a random vinyl spawner for mappers.
     type: Add
   id: 410704
@@ -2799,4 +2792,11 @@ Entries:
   id: 411102
   time: '2026-12-05T07:09:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7689
+- author: Rinary
+  changes:
+  - message: Changed borgs, now they drop all items on gib instead of crit.
+    type: Tweak
+  id: 411103
+  time: '2026-12-05T07:44:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7697
 Order: -1
