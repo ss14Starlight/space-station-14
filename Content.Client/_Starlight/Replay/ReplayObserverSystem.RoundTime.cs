@@ -89,9 +89,43 @@ public sealed partial class ReplayObserverSystem
         else if (replay.Duration is { } duration && target > duration)
             target = duration;
 
-        _replayPlayback.SetTime(target);
-        message = Loc.GetString("replay-observer-jump-done", ("time", FormatRoundTime(target + (replay.StartTime - _roundStart))));
+        var shown = FormatRoundTime(target + (replay.StartTime - _roundStart));
+        var index = _replayPlayback.GetIndex(target);
+
+        // Uncaught, a failed seek would abort the key press or click that started the jump partway through.
+        try
+        {
+            _replayPlayback.SetIndex(index);
+            FinishSeek();
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Replay jump to {target} failed: {e}");
+        }
+
+        if (replay.CurrentIndex != index)
+        {
+            message = Loc.GetString("replay-observer-jump-failed", ("time", shown));
+            return false;
+        }
+
+        message = Loc.GetString("replay-observer-jump-done", ("time", shown));
         return true;
+    }
+
+    // SetIndex stops after replay.max_scrub_time and leaves the rest to ScrubbingTarget, which the engine's replay
+    // widget clears every frame, so a jump would stop near the checkpoint before its target.
+    private void FinishSeek()
+    {
+        while (_replayPlayback.Replay is { } replay
+               && _replayPlayback.ScrubbingTarget is { } target
+               && replay.CurrentIndex < target)
+        {
+            var before = replay.CurrentIndex;
+            _replayPlayback.SetIndex(target);
+            if (replay.CurrentIndex == before)
+                return;
+        }
     }
 
     private void UpdateRoundTimeWidget()
@@ -159,8 +193,9 @@ public sealed partial class ReplayObserverSystem
             return;
 
         TryJumpToRoundTime(text.Trim(), out var message);
-        if (_observer is { } observer && Exists(observer))
-            _popup.PopupEntity(message, observer);
+
+        // The jump can replace the observer, and a spectated mob isn't the observer.
+        _popup.PopupCursor(message);
 
         _jumpEdit?.ReleaseKeyboardFocus();
     }
