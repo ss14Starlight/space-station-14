@@ -1,18 +1,4 @@
 Entries:
-- author: neomoth, conflee
-  changes:
-  - message: Added new sprites for the back equipped state of the Impact Bolt Rifle.
-    type: Add
-  id: 410732
-  time: '2026-11-20T21:22:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7340
-- author: Swonki
-  changes:
-  - message: PKA modkit whitelist logic.
-    type: Fix
-  id: 410733
-  time: '2026-11-20T21:22:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7363
 - author: redmushie
   changes:
   - message: (Fland) Overhauled Atmospherics. Too much to list but it should be a lot better!
@@ -2799,4 +2785,18 @@ Entries:
   id: 411131
   time: '2026-12-05T21:15:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7688
+- author: Yavuz
+  changes:
+  - message: Added the magistrate's cloak to the magistrate's loadout.
+    type: Add
+  id: 411132
+  time: '2026-12-05T21:15:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7712
+- author: Yavuz
+  changes:
+  - message: Added the magistrate's ceremonial cloak, a prestige option for magistrates with 40 hours in the role.
+    type: Add
+  id: 411133
+  time: '2026-12-05T21:15:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7712
 Order: -1
