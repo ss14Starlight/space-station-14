@@ -253,5 +253,16 @@ ui-options-heat-haze-tooltip = The air shimmers over fires and burning things.
 ui-options-heat-haze-strength = Heat haze strength
 ui-options-dust-motes-strength = Dust motes strength
 
+## Graphics presets
+ui-options-graphics-preset = Graphics preset
+ui-options-graphics-preset-desc = Sets lighting, light bounce and screen effects at once. Auto starts high and lowers the preset if the frame rate stays low in game. Changing one of those options by hand switches to Custom.
+ui-options-graphics-preset-auto = Auto
+ui-options-graphics-preset-auto-current = Auto ({ $level })
+ui-options-graphics-preset-low = Low
+ui-options-graphics-preset-medium = Medium
+ui-options-graphics-preset-high = High
+ui-options-graphics-preset-ultra = Ultra
+ui-options-graphics-preset-custom = Custom
+
 ## Controls sections
 ui-options-function-sl-interact-with-other-hand = Interact with other hand
