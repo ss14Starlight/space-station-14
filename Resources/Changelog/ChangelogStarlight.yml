@@ -1,20 +1,6 @@
 Entries:
 - author: Swonki
   changes:
-  - message: Changed VM97 spread from 5 to 3 rounds.
-    type: Tweak
-  id: 410720
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
-  - message: Changed VM97 Recharge time from 3 to 3.75.
-    type: Tweak
-  id: 410721
-  time: '2026-11-20T19:42:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7361
-- author: Swonki
-  changes:
   - message: Changed VM97, now it requires wielding.
     type: Tweak
   id: 410722
@@ -2799,4 +2785,18 @@ Entries:
   id: 411119
   time: '2026-12-05T10:19:02.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7382
+- author: Talirson
+  changes:
+  - message: Removed unused theta alert level.
+    type: Remove
+  id: 411120
+  time: '2026-12-05T10:45:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7685
+- author: Talirson
+  changes:
+  - message: Fixed battery weapons with alert level firing mode locks getting stuck on modes they don't have access to.
+    type: Fix
+  id: 411121
+  time: '2026-12-05T10:45:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7685
 Order: -1
