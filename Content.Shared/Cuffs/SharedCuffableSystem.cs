@@ -177,9 +177,7 @@ namespace Content.Shared.Cuffs
         {
             // Starlight - start
             var cuffedHandCount = GetCuffedHandCount(uid, component);
-            var canInteract = cuffedHandCount == 0 ||
-                              !TryComp(uid, out HandsComponent? hands) ||
-                              GetCuffableHandCount(hands) > cuffedHandCount;
+            var canInteract = cuffedHandCount == 0 || !TryComp(uid, out HandsComponent? hands) || GetCuffableHandCount(hands) > cuffedHandCount;
             var interactionChanged = canInteract != component.CanStillInteract;
 
             if (!interactionChanged && cuffedHandCount == component.CuffedHandCount)
