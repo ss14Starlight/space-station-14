@@ -1,11 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed welding masks and goggles sometimes acting like they didn't provide welding protection for a moment before correcting themselves.
-    type: Fix
-  id: 410719
-  time: '2026-11-20T19:42:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7360
 - author: Swonki
   changes:
   - message: Changed VM97 spread from 5 to 3 rounds.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411118
   time: '2026-12-05T09:45:15.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7654
+- author: Talirson
+  changes:
+  - message: Added inline atmospheric heat exchangers.
+    type: Add
+  id: 411119
+  time: '2026-12-05T10:19:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7382
 Order: -1
