@@ -76,7 +76,7 @@
     soundRack:
       collection: CockPumpAction
   - type: ContainerComp
-    proto: shellShotgun
+    proto: ShellShotgun
     container: storagebase
   - type: Storage
     maxItemSize: Small
