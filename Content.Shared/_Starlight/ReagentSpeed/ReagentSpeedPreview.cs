@@ -35,7 +35,8 @@ public sealed partial class ReagentSpeedSystem
             factor *= 1f - reduction;
 
             var prints = (int) Math.Ceiling((available / ent.Comp.Cost).Float());
-            printsLeft = printsLeft == 0 ? prints : Math.Min(printsLeft, prints);
+            if (efficiency > 0)
+                printsLeft = printsLeft == 0 ? prints : Math.Min(printsLeft, prints);
         }
 
         return found && factor != 1f;
