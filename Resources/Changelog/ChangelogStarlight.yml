@@ -1,39 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed criminal record icon HUD module briefly causing the wrong contraband status indicator to appear when inspecting the modular HUD it's in.
-    type: Fix
-  id: 410725
-  time: '2026-11-20T20:16:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7349
-- author: Johnny
-  changes:
-  - message: Added a new combat kit within the uplink that has patches and pills instead of autoinjectors and syringes.
-    type: Add
-  id: 410726
-  time: '2026-11-20T20:16:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7359
-- author: Tjmaxmillion
-  changes:
-  - message: Emergency lights no longer drain their internal battery while station grid power is active.
-    type: Fix
-  id: 410727
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
-  - message: Fixed emergency light state transitions, APC loads, and color synchronization during alert level changes.
-    type: Fix
-  id: 410728
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
-- author: Tjmaxmillion
-  changes:
-  - message: Light fixtures with backup batteries no longer drain their cells when dimmed to zero during blackout alert levels.
-    type: Fix
-  id: 410729
-  time: '2026-11-20T20:48:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7326
 - author: Tjmaxmillion
   changes:
   - message: Code Epsilon is no longer a rave.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411124
   time: '2026-12-05T11:10:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7661
+- author: Sparlight
+  changes:
+  - message: Fixed replay seek bar sticking to the mouse.
+    type: Fix
+  id: 411125
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Sparlight
+  changes:
+  - message: Fixed the 'Jump to' replay button and field, so it actually works.
+    type: Fix
+  id: 411126
+  time: '2026-12-05T19:49:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7708
+- author: Romero/Littlemen
+  changes:
+  - message: New sprite for the stabproof helmet, space OSHA approved for all future vehicule crashes.
+    type: Tweak
+  id: 411127
+  time: '2026-12-05T19:49:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7659
+- author: Floximo
+  changes:
+  - message: Cuffs can now be used on 1 handed characters as well as characters holding things they could drop.
+    type: Tweak
+  id: 411128
+  time: '2026-12-05T20:19:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7707
+- author: Floximo
+  changes:
+  - message: Cuffs behave now persistent. The cuffed hands are tracked specifically.
+    type: Tweak
+  id: 411129
+  time: '2026-12-05T20:19:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7707
 Order: -1
