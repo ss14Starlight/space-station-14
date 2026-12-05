@@ -1,6 +1,39 @@
 - type: !PartialOnly entity
   id: BenchComfy
+  placement:
+    mode: SnapgridCenter
   components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Benches/comfy_bench.rsi
+    layers: !Clear
+    - state: base_0
+      color: "#767e82"
+    - state: cover_0
+      map: [ "cover" ]
+  - type: IconSmooth
+    mode: Linear
+    key: BenchComfy
+    base: base_
+    linearCorners: true
+    linearLayers:
+      cover: cover_
   - type: Construction
     graph: BenchSL
     node: whiteComfBench
+  - type: Anchorable
+
+- type: !PartialOnly entity
+  id: BenchColorfulComfy
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base_0
+      color: "#767e82"
+    - state: cover_0
+      map: [ "enum.DamageStateVisualLayers.Base", "cover" ]
+  - type: IconSmooth
+    key: BenchColorfulComfy
+  - type: RandomSprite
+    available: !Clear
+      - enum.DamageStateVisualLayers.Base:
+          cover_0: Rainbow
