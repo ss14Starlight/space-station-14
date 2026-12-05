@@ -156,6 +156,38 @@
       storagebase: !type:Container
         ents: [ ]
 
+- type: entity
+  parent: ClothingOuterWinterDutyOfficer
+  id: ClothingOuterWinterSecPlate
+  name: plated security winter coat
+  description: A plated winter coat designed to protect against ballistic weapons in cold temperature.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/OuterClothing/WinterCoats/coatplatewinter.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/OuterClothing/WinterCoats/coatplatewinter.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodWinterSecPlate
+  - type: Pierceable
+    level: Metal
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.80
+        Slash: 0.80
+        Piercing: 0.65
+        Heat: 0.90
+        Cold: 0.70
+  - type: ExplosionResistance
+    damageCoefficient: 1
+  - type: ZombificationResistance
+    zombificationResistanceCoefficient: 0.80
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot { }
+      storagebase: !type:Container
+        ents: [ ]
+
 # Command
 
 - type: entity
