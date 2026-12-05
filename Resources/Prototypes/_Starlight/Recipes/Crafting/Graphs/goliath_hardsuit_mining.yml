@@ -1,9 +1,10 @@
-﻿- type: !PartialOnly constructionGraph
-  id: HardsuitGoliath
-  graph: !Clear
+- type: constructionGraph
+  id: HardsuitGoliathMining
+  start: start
+  graph:
   - node: start
     edges:
-    - to: hardsuitGoliath
+    - to: hardsuitGoliathMining
       steps:
       - tag: HardsuitMining
         icon:
@@ -15,7 +16,7 @@
         amount: 5
         doAfter: 10
       - material: GoliathHide
-        amount: 12
+        amount: 9
         doAfter: 10
-  - node: hardsuitGoliath
+  - node: hardsuitGoliathMining
     entity: ClothingOuterHardsuitGoliathMining
