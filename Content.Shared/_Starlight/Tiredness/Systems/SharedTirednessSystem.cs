@@ -5,6 +5,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared._Starlight.Tiredness.Components;
 using Robust.Shared.Containers;
@@ -31,6 +32,7 @@ public abstract partial class SharedTirednessSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private readonly HashSet<EntityUid> _pendingMovementSpeedRefreshes = new();
     private float _updateAccumulator;
@@ -59,11 +61,15 @@ public abstract partial class SharedTirednessSystem : EntitySystem
             var isSleeping = HasComp<SleepingComponent>(uid);
             var tirednessDelta = isSleeping ? -updateTime * tiredness.SleepRecoveryMultiplier : updateTime;
             var newTirednessSeconds = Math.Clamp(oldTirednessSeconds + tirednessDelta, 0, maximumTirednessSeconds);
+            var becameFullyRested = isSleeping && oldTirednessSeconds > 0 && newTirednessSeconds == 0;
             if (newTirednessSeconds != oldTirednessSeconds)
             {
                 tiredness.CurrentTiredness = TimeSpan.FromSeconds(newTirednessSeconds);
                 DirtyField(uid, tiredness, nameof(TirednessComponent.CurrentTiredness));
             }
+
+            if (becameFullyRested && !_net.IsClient)
+                _popup.PopupEntity(Loc.GetString("tiredness-feel-rested"), uid, uid);
 
             if (oldMovementSpeedStage != GetTirednessMovementSpeedStage(newTirednessSeconds))
                 _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);

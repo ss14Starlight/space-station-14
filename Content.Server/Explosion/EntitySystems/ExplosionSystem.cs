@@ -31,7 +31,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared._Starlight.Camera; // Starlight | ES Screenshake
+using Content.Shared._Starlight.Camera;
+using Content.Server._Starlight.Explosion;
 
 namespace Content.Server.Explosion.EntitySystems;
 
@@ -58,7 +59,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
     [Dependency] private FlammableSystem _flammableSystem = default!;
     [Dependency] private DestructibleSystem _destructibleSystem = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
-    [Dependency] private ScreenshakeSystem _shake = default!; // Starlight | ES Screenshake
+    [Dependency] private ScreenshakeSystem _shake = default!; // Starlight-edit
+    [Dependency] private ExplosionAftermathSystem _aftermath = default!; // Starlight-edit
 
     private EntityQuery<FlammableComponent> _flammableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -376,10 +378,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
 
-        //Starlight begin | ES Screenshake
-        // smoke
-
-        SpawnSmokeInRadius(iterationIntensity.Count, pos, queued.TotalIntensity);
+        // Starlight-start
+        foreach (var grid in gridData.Values)
+            _aftermath.OnExplosionSpawned(grid.Grid, grid.TileLists, iterationIntensity);
 
         //For whatever bloody reason, sound system requires ENTITY coordinates.
         var mapEntityCoords = _transformSystem.ToCoordinates(_map.GetMap(pos.MapId), pos);
@@ -412,7 +413,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         // camera shake - moved down here since as far as i can tell there is zero reason it can't be here
         CameraShake(iterationIntensity, pos, queued);
-        //Starlight end
+        // Starlight-end
 
         _audio.PlayGlobal(farSound, farFilter, true, farSound.Params);
 
@@ -435,32 +436,6 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             _map,
             _damageableSystem,
             _tileHistoryQuery);
-    }
-
-    private void SpawnSmokeInRadius(float range, MapCoordinates epicenter, float totalIntensity)
-    {
-        var smokeCount = (int)(range / 2);
-
-        var xformSystem = IoCManager.Resolve<IEntityManager>().System<SharedTransformSystem>();
-
-        for (int i = 0; i < smokeCount; i++)
-        {
-            var angle = _robustRandom.NextDouble() * 2 * Math.PI;
-
-            var smokeDistance = _robustRandom.NextDouble() * range;
-
-            var offsetX = (float)(Math.Cos(angle) * smokeDistance);
-            var offsetY = (float)(Math.Sin(angle) * smokeDistance);
-
-            var smokePosition = new MapCoordinates(epicenter.Position + new Vector2(offsetX, offsetY), epicenter.MapId);
-
-            var distance = (smokePosition.Position - epicenter.Position).Length();
-
-            if (distance <= range)
-            {
-                EntityManager.SpawnEntity("Smoke", smokePosition);
-            }
-        }
     }
 
     //Starlight begin

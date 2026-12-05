@@ -189,6 +189,8 @@
     steps: 4
     zeroVisible: true
   - type: Lock
+    autoUnlock: true
+    autoLock: true
   - type: AccessReader
     access: [["Security"]]
   - type: BatteryAmmoProvider
@@ -215,6 +217,7 @@
         - psi
         - orange
         - delta
+        - omega
     - proto: RedLaserBeam
       fireCost: 66.6
       magState: lethal
@@ -228,6 +231,7 @@
         - psi
         - orange
         - delta
+        - omega
 
 - type: entity
   name: X-01 multiphase energy gun

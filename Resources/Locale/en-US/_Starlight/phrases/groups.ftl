@@ -14,7 +14,7 @@ aac-group-service = Service
 
 # Organizations
 aac-group-central-command = Central Command
-aac-group-nanotrasen = Nanotrasen
+aac-group-nanotrasen = NanoTrasen
 aac-group-interstellar-trade-guild = Interstellar Trade Guild
 
 # Common

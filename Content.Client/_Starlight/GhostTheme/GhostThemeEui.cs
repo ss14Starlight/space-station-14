@@ -42,6 +42,6 @@ public sealed partial class GhostThemeEui : BaseEui
 
         if (state is not GhostThemeEuiState ghostThemeState)
             return;
-        _window.UpdateThemes(ghostThemeState.AvailableThemes);
+        _window.UpdateThemes(ghostThemeState.ThemeStates);
     }
 }
