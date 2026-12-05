@@ -51,7 +51,7 @@ public sealed class GridPowerTests : GameTest
         new("/Maps/_Starlight/Ruins/Salv_Sus.yml"),
         new("/Maps/_Starlight/Salvage/Salv_Cargo_01.yml"),
         new("/Maps/_Starlight/Salvage/Salv_Cargo_02.yml"),
-        new("/Maps/_Starlight/Shuttles/Salvage/expeditioneer.yml"),
+        new("/Maps/_Starlight/Shuttles/Salvage/trekker.yml"),
 
         // Mining
         new("/Maps/_Starlight/Shuttles/Mining/asteroidcracker.yml"),
