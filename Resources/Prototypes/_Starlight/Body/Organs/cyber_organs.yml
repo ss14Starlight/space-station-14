@@ -136,9 +136,9 @@
     - type: OrganTongue
       allowedEmotes: [ 'Chirp', 'Hisses', 'Squish', 'Bubble', 'Pop', 'Bubble', 'Pop', 'Purr', 'Growl', 'Trill', 'Scree', 'Call', 'Squawk', 'Bark', 'Snarl', 'Whine', 'Howl', 'Yip', 'Mew', 'Meow', 'Liss', 'Lurr', 'Rattle', "Marr", "Wurble", 'Chitter', 'Squeak', 'Click', 'ThavenHum', 'ThavenGlub', 'Squee', 'Snort', 'Sneeze', 'LagomorphSnore' ]
       sounds:
-        Male: MaleAllEmotes
-        Female: FemaleAllEmotes
-        Unsexed: MaleAllEmotes
+        Male: NeoHumanMSounds
+        Female: NeoHumanFSounds
+        Unsexed: NeoHumanMSounds
 
 - type: entity
   id: BudgetCyberLiver
