@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) More Maints Loot Lockers.
-    type: Add
-  id: 410712
-  time: '2026-11-20T18:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7354
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Minor fixes with Cameras.
     type: Fix
   id: 410713
@@ -2799,4 +2792,11 @@ Entries:
   id: 411111
   time: '2026-12-05T08:57:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7710
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed lag when quickly pressing buttons on the ID card computer and access configurator interface. HoPs rejoice!
+    type: Fix
+  id: 411112
+  time: '2026-12-05T09:45:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7646
 Order: -1
