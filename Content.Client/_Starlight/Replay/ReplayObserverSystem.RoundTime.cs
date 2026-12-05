@@ -5,6 +5,7 @@ using Robust.Client.Replays.UI;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Serialization.Markdown.Value;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Starlight.Replay;
 
@@ -19,6 +20,10 @@ public sealed partial class ReplayObserverSystem
 
     // Far past any server's uptime. Replay times beyond it are corrupt, and adding them together could overflow.
     private static readonly TimeSpan _maxReplayTime = TimeSpan.FromDays(3650);
+
+    // Past this, a jump is reported unfinished; jumping again continues it. The catch-up only replays ticks after the
+    // nearest checkpoint, at most replay.checkpoint_interval (500 by default), so this matters for sparse checkpoints.
+    private static readonly TimeSpan _maxJumpCatchUp = TimeSpan.FromSeconds(2);
 
     private ReplayControlWidget? _roundTimeWidget;
     private Label? _roundTimeLabel;
@@ -105,6 +110,7 @@ public sealed partial class ReplayObserverSystem
 
         if (replay.CurrentIndex != index)
         {
+            Log.Warning($"Replay jump to {target} (index {index}) stopped at index {replay.CurrentIndex}.");
             message = Loc.GetString("replay-observer-jump-failed", ("time", shown));
             return false;
         }
@@ -117,7 +123,9 @@ public sealed partial class ReplayObserverSystem
     // widget clears every frame, so a jump would stop near the checkpoint before its target.
     private void FinishSeek()
     {
-        while (_replayPlayback.Replay is { } replay
+        var stopwatch = RStopwatch.StartNew();
+        while (stopwatch.Elapsed < _maxJumpCatchUp
+            && _replayPlayback.Replay is { } replay
             && _replayPlayback.ScrubbingTarget is { } target
             && replay.CurrentIndex < target)
         {
