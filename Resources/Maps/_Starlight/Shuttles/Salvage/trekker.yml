@@ -303,6 +303,13 @@ entities:
       pos: 0.5,4.5
     - type: Fixtures
       fixtures: {}
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      access:
+      - - Engineering
+      - - Salvage
+      - - SalvageLead
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 11

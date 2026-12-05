@@ -798,6 +798,13 @@ entities:
       pos: 2.5,-9.5
     - type: Fixtures
       fixtures: {}
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      access:
+      - - Engineering
+      - - Salvage
+      - - SalvageLead
   - uid: 25
     components:
     - type: Transform
@@ -806,6 +813,13 @@ entities:
       pos: -2.5,1.5
     - type: Fixtures
       fixtures: {}
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      access:
+      - - Engineering
+      - - Salvage
+      - - SalvageLead
   - uid: 26
     components:
     - type: Transform
@@ -813,6 +827,13 @@ entities:
       pos: -5.5,-7.5
     - type: Fixtures
       fixtures: {}
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      access:
+      - - Engineering
+      - - Salvage
+      - - SalvageLead
   - uid: 27
     components:
     - type: Transform
@@ -820,6 +841,13 @@ entities:
       pos: 2.5,-5.5
     - type: Fixtures
       fixtures: {}
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      access:
+      - - Engineering
+      - - Salvage
+      - - SalvageLead
 - proto: ATM
   entities:
   - uid: 28
