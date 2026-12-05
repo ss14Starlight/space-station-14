@@ -191,6 +191,11 @@ guide-entry-sl-assistant = Assistant
 guide-entry-abductors = Abductors
 guide-entry-terror-spiders = Terror Spiders
 guide-entry-devil = Devil
+guide-entry-vampires = Vampires
+guide-entry-vampire-hemomancer = Hemomancer
+guide-entry-vampire-umbrae = Umbrae
+guide-entry-vampire-dantalion = Dantalion
+guide-entry-vampire-gargantua = Gargantua
 
 guide-entry-sl-deepfried-recipes = Deep Fried
 guide-entry-sl-dough-recipes = Dough

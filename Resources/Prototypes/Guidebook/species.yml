@@ -3,30 +3,15 @@
   name: guide-entry-species
   text: "/ServerInfo/Guidebook/Mobs/Species.xml"
   children:
-  - Elf # Starlight
   - Arachnid
-  - Avali
-  - Cyclorite
   - Diona
-  - Doll #Starlight
   - Dwarf
-  - Felionoid
   - Human
-  - Lagomorph #Afterlight
-  - SlimePerson
   - Moth
-  - Resomi # Starlight, switched positions with Reptilian
-  - Reptilian # Starlight, switched positions with Resomi
-  - Rodentia #Starlight
-  - Sawians # Starlight
-  - Shadekin # Starlight
-  - Thaven #Starlight
+  - Reptilian
+  - SlimePerson
   - Vox
   - Vulpkanin
-  - Xeno #Starlight
-  - Neocyte # Starlight
-  - IPC #FH
-
 
 - type: guideEntry
   id: Arachnid
