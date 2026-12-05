@@ -348,6 +348,7 @@
   name: loadout-group-magistrate-neck
   minLimit: 0
   loadouts:
+    - MagistrateCloak
     - MagistrateMantle
 
 - type: loadoutGroup

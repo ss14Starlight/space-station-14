@@ -719,3 +719,14 @@
         - Recyclable
         - WhitelistChameleon
         - CorgiWearable
+
+- type: entity
+  parent: [ClothingNeckBase, BaseNanoTrasenContraband]
+  id: ClothingNeckCloakMagistrate
+  name: magistrate's cloak
+  description: A heavy black cloak lined in burgundy velvet, with the scales of justice stitched in gold across the back. Order in the court.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Neck/Cloaks/magistrate.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Neck/Cloaks/magistrate.rsi

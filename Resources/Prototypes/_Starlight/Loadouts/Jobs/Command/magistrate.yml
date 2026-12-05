@@ -37,6 +37,12 @@
   equipment:
     outerClothing: ClothingOuterCoatMagi
 
+#Neck
+- type: loadout
+  id: MagistrateCloak
+  equipment:
+    neck: ClothingNeckCloakMagistrate
+
 #Headwear
 - type: loadout
   id: MagistrateHeadPwig
