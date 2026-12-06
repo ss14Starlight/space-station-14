@@ -1,137 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: A new sleep icon shows now when a character is asleep, even if hidden in a container.
-    type: Add
-  id: 410795
-  time: '2026-11-23T12:48:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7390
-- author: Johnny
-  changes:
-  - message: Changed something.
-    type: Tweak
-  id: 410796
-  time: '2026-11-23T12:48:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7391
-- author: Citrea
-  changes:
-  - message: Resin windows can now be built from chitin.
-    type: Add
-  id: 410797
-  time: '2026-11-23T13:14:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7393
-- author: Citrea
-  changes:
-  - message: Xen'Kara accent now also hardens trailing C into K.
-    type: Tweak
-  id: 410798
-  time: '2026-11-23T13:14:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7393
-- author: Citrea
-  changes:
-  - message: Xen'Kara acid spit is now properly affected by pacifism.
-    type: Fix
-  id: 410799
-  time: '2026-11-23T13:14:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7393
-- author: Citrea
-  changes:
-  - message: Wizard spells are now properly affected by pacifism.
-    type: Fix
-  id: 410800
-  time: '2026-11-23T13:14:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7393
-- author: baltdev
-  changes:
-  - message: Added a construction recipe for structure-mounted wooden barricades.
-    type: Add
-  id: 410801
-  time: '2026-11-23T14:26:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7395
-- author: baltdev
-  changes:
-  - message: Nerfed structure-mounted wooden barricades to balance them relative to their other, more expensive counterpart.
-    type: Tweak
-  id: 410802
-  time: '2026-11-23T14:26:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7395
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Aielith's Haemostatic Glyph and Rejuvenating Seed spells once again work on reptilians.
-    type: Fix
-  id: 410803
-  time: '2026-11-23T14:51:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7397
-- author: VBlankFF
-  changes:
-  - message: Dantalion vampires get a thrall slot back when a thrall enters cryogenic storage.
-    type: Fix
-  id: 410804
-  time: '2026-11-23T18:59:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7398
-- author: Rinary, baltdev
-  changes:
-  - message: Overhauled how comfy chairs are handled. They should be less annoying to place now.
-    type: Tweak
-  id: 410805
-  time: '2026-11-23T19:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7389
-- author: Rinary, baltdev
-  changes:
-  - message: Added xeno comfy chairs.
-    type: Add
-  id: 410806
-  time: '2026-11-23T19:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7389
-- author: Rinary, baltdev
-  changes:
-  - message: Proper description for chitinous wax.
-    type: Add
-  id: 410807
-  time: '2026-11-23T19:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7389
-- author: SirLutz
-  changes:
-  - message: C4 and X4 can not be triggered while EOR pacified.
-    type: Add
-  id: 410808
-  time: '2026-11-24T14:44:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7408
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Organ pods now properly give organs again when sliced open.
-    type: Fix
-  id: 410809
-  time: '2026-11-24T19:51:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7405
-- author: VBlankFF
-  changes:
-  - message: Blood bond range increased from 3 to 8, and it now works through walls.
-    type: Tweak
-  id: 410810
-  time: '2026-11-24T19:51:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7409
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Chameleon clothing can no longer be eaten by moths.
-    type: Tweak
-  id: 410811
-  time: '2026-11-24T20:25:47.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7403
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Added prediction to carp rift and supply rift charge indicators on their tooltip.
-    type: Fix
-  id: 410812
-  time: '2026-11-24T20:59:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7386
-- author: Floximo
-  changes:
-  - message: Remote Controlled entities will now have an RC-Icon appearing on them while controlled.
-    type: Add
-  id: 410813
-  time: '2026-11-24T21:39:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7394
 - author: Talirson
   changes:
   - message: Fixed pluox/ulnit radiation reaction only occuring in pipe entities, and not working in tile atmospheres.
@@ -2799,4 +2666,137 @@ Entries:
   id: 411194
   time: '2026-12-06T21:50:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7701
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Xenoborgs and SubXenoborgs have returned to rotation!
+    type: Add
+  id: 411195
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Added a new shuttle for the main gamemode Xenoborgs, scaling up to 8 Xenoborgs. (Alpha only, since Beta/Epsilon gets SubXenoborg as their main form of Xenoborgs.).
+    type: Add
+  id: 411196
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Added the xenoborg crystal!
+    type: Add
+  id: 411197
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Added the xenoborg extractor which can produce the xenoborg crystal.
+    type: Add
+  id: 411198
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Engineer Xenoborgs now have their own unique modules.
+    type: Add
+  id: 411199
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Engi Xenoborg deflector module that creates a strong forcefield that blocks pathways and bullets. By August Sun.
+    type: Add
+  id: 411200
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Engi Xenoborg zap module that gives defensive shocks to anyone who comes in contact. By Samuka.
+    type: Add
+  id: 411201
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Engi Xenoborg oil gun module that shoots slippery and flammable oil vials. By Samuka.
+    type: Add
+  id: 411202
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Engi Xenoborg nanite gun module that heals friends and poisons foes. By Thug.
+    type: Add
+  id: 411203
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Heavy Xenoborg fire laser gun module that shoots 3 flaming beams. By August Sun.
+    type: Add
+  id: 411204
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Heavy Xenoborg guided missile launcher module that shoots a tracking rocket. By Samuka.
+    type: Add
+  id: 411205
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Heavy Xenoborg rocket launcher module that shoots destructive rockets. By Beck.
+    type: Add
+  id: 411206
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Heavy Xenoborg radiation module that passively irradiates nearby entities. By August Sun.
+    type: Add
+  id: 411207
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Scout Xenoborg bio knife module that allows you to deal poison damage to entities with specific metabolizers. By Beck.
+    type: Add
+  id: 411208
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: The recipes to make xenoborg chassis and xenoborg modules now uses xenoborg crystals instead of normal materials.
+    type: Tweak
+  id: 411209
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: The oil gun now ignites on melee hit.
+    type: Tweak
+  id: 411210
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: SubXenoborg can now only show up as a subgamemode in Dynamic, NukeOps, and Zombies.
+    type: Tweak
+  id: 411211
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Removed Wizard Duel from rotation. (And removed Brighteye from the AllAtOnce gamemodes finally...).
+    type: Remove
+  id: 411212
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
+- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
+  changes:
+  - message: Specific Xenoborg modules are now mutually exclusive with one-another.
+    type: Fix
+  id: 411213
+  time: '2026-12-06T22:23:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7681
 Order: -1
