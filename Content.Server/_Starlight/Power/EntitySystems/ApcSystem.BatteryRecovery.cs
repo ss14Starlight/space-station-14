@@ -59,7 +59,7 @@ public sealed partial class ApcSystem
         if (requiredOutput <= 0f ||
             battery.CurrentReceiving * battery.Efficiency >= requiredOutput ||
             (batteryCell.State != BatteryState.Empty &&
-             networkBattery.CurrentStorage > networkBattery.Capacity * BatteryRecoveryLowChargeFraction))
+                networkBattery.CurrentStorage > networkBattery.Capacity * BatteryRecoveryLowChargeFraction))
         {
             return;
         }
