@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Shared._Starlight.IconSmoothing;
 using Robust.Client.GameObjects;
 using Robust.Shared.Map.Components;
 
@@ -7,6 +8,8 @@ namespace Content.Client.IconSmoothing;
 
 public sealed partial class IconSmoothSystem
 {
+    [Dependency] private EntityQuery<LinearSmoothBlockComponent> _linearBlockQuery = default!;
+
     [Flags]
     private enum LinearConnections : byte
     {
@@ -33,18 +36,26 @@ public sealed partial class IconSmoothSystem
             var pos = _mapSystem.TileIndicesFor(grid.Owner, grid.Comp, xform.Coordinates);
             var rotation = CardinalRotation(xform);
 
+            var blocked = GetLinearBlock(sprite.Owner);
+
             if (smooth.LinearCorners)
-                corner = GetLinearCorner(grid, smooth, pos, rotation, smoothQuery);
+                corner = GetLinearCorner(grid, sprite.Owner, smooth, pos, rotation, smoothQuery);
 
             if (corner == LinearCorner.None)
             {
                 var right = RotatedOffset(rotation, new Vector2(1, 0));
 
-                if (LinearConnects(grid, smooth, pos, pos + right, rotation, smoothQuery))
+                if ((blocked & LinearSmoothSide.Right) == 0
+                    && LinearConnects(grid, smooth, pos, pos + right, rotation, smoothQuery))
+                {
                     connections |= LinearConnections.Right;
+                }
 
-                if (LinearConnects(grid, smooth, pos, pos - right, rotation, smoothQuery))
+                if ((blocked & LinearSmoothSide.Left) == 0
+                    && LinearConnects(grid, smooth, pos, pos - right, rotation, smoothQuery))
+                {
                     connections |= LinearConnections.Left;
+                }
             }
         }
 
@@ -99,11 +110,16 @@ public sealed partial class IconSmoothSystem
 
             var otherRotation = CardinalRotation(Transform(entity.Value));
             if (otherRotation.EqualsApprox(rotation))
+            {
+                if (IsLinearSideBlocked(entity.Value, other, otherRotation, pos))
+                    continue;
+
                 return true;
+            }
 
             if (smooth.LinearCorners
                 && other + RotatedOffset(otherRotation, new Vector2(0, -1)) == pos
-                && GetLinearCorner(grid, otherSmooth, other, otherRotation, smoothQuery) != LinearCorner.None)
+                && GetLinearCorner(grid, entity.Value, otherSmooth, other, otherRotation, smoothQuery) != LinearCorner.None)
             {
                 return true;
             }
@@ -112,9 +128,12 @@ public sealed partial class IconSmoothSystem
         return false;
     }
 
-    private LinearCorner GetLinearCorner(Entity<MapGridComponent> grid, IconSmoothComponent smooth, Vector2i pos,
-        Angle rotation, EntityQuery<IconSmoothComponent> smoothQuery)
+    private LinearCorner GetLinearCorner(Entity<MapGridComponent> grid, EntityUid uid, IconSmoothComponent smooth,
+        Vector2i pos, Angle rotation, EntityQuery<IconSmoothComponent> smoothQuery)
     {
+        if (GetLinearBlock(uid) != LinearSmoothSide.None)
+            return LinearCorner.None;
+
         var front = RotatedOffset(rotation, new Vector2(0, -1));
         var candidates = _mapSystem.GetAnchoredEntities(grid.Owner, grid.Comp, pos + front);
         while (candidates.MoveNext(out var entity))
@@ -122,11 +141,15 @@ public sealed partial class IconSmoothSystem
             if (!IsLinearMatch(smooth, entity.Value, smoothQuery, out _))
                 continue;
 
-            var side = RotatedOffset(CardinalRotation(Transform(entity.Value)), new Vector2(0, -1));
+            var sideRotation = CardinalRotation(Transform(entity.Value));
+            var side = RotatedOffset(sideRotation, new Vector2(0, -1));
             if (side == front || side == -front)
                 continue;
 
-            if (HasLinearPiece(grid, smooth, pos - side, rotation, smoothQuery))
+            if (IsLinearSideBlocked(entity.Value, pos + front, sideRotation, pos))
+                continue;
+
+            if (HasLinearPiece(grid, smooth, pos, pos - side, rotation, smoothQuery))
                 return LinearCorner.None;
 
             return side == RotatedOffset(rotation, new Vector2(1, 0)) ? LinearCorner.Right : LinearCorner.Left;
@@ -135,14 +158,15 @@ public sealed partial class IconSmoothSystem
         return LinearCorner.None;
     }
 
-    private bool HasLinearPiece(Entity<MapGridComponent> grid, IconSmoothComponent smooth, Vector2i pos, Angle rotation,
-        EntityQuery<IconSmoothComponent> smoothQuery)
+    private bool HasLinearPiece(Entity<MapGridComponent> grid, IconSmoothComponent smooth, Vector2i from, Vector2i pos,
+        Angle rotation, EntityQuery<IconSmoothComponent> smoothQuery)
     {
         var candidates = _mapSystem.GetAnchoredEntities(grid.Owner, grid.Comp, pos);
         while (candidates.MoveNext(out var entity))
         {
             if (IsLinearMatch(smooth, entity.Value, smoothQuery, out _)
-                && CardinalRotation(Transform(entity.Value)).EqualsApprox(rotation))
+                && CardinalRotation(Transform(entity.Value)).EqualsApprox(rotation)
+                && !IsLinearSideBlocked(entity.Value, pos, rotation, from))
             {
                 return true;
             }
@@ -157,6 +181,21 @@ public sealed partial class IconSmoothSystem
             && other.SmoothKey != null
             && other.Enabled
             && (other.SmoothKey == smooth.SmoothKey || smooth.AdditionalKeys.Contains(other.SmoothKey));
+
+    private LinearSmoothSide GetLinearBlock(EntityUid uid)
+        => _linearBlockQuery.TryComp(uid, out var block) ? block.Blocked : LinearSmoothSide.None;
+
+    private bool IsLinearSideBlocked(EntityUid uid, Vector2i pos, Angle rotation, Vector2i target)
+    {
+        var right = RotatedOffset(rotation, new Vector2(1, 0));
+        var delta = target - pos;
+
+        var side = delta == right ? LinearSmoothSide.Right
+            : delta == -right ? LinearSmoothSide.Left
+            : LinearSmoothSide.None;
+
+        return (GetLinearBlock(uid) & side) != 0;
+    }
 
     private static Angle CardinalRotation(TransformComponent xform)
         => xform.LocalRotation.GetCardinalDir().ToAngle();

@@ -17,6 +17,7 @@
     linearCorners: true
     linearLayers:
       cover: cover_
+  - type: LinearSmoothBlock
   - type: Construction
     graph: BenchSL
     node: whiteComfBench

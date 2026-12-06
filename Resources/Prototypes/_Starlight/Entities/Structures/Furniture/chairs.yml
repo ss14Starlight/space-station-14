@@ -91,6 +91,7 @@
     mode: Linear
     base: comfy_
     linearCorners: true
+  - type: LinearSmoothBlock
 
 - type: entity
   suffix: Gray

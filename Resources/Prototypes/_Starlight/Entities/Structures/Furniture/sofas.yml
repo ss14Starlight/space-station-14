@@ -12,6 +12,7 @@
     mode: Linear
     key: DinerBooth
     base: diner_
+  - type: LinearSmoothBlock
   - type: StaticPrice
     price: 70
   - type: Construction
@@ -32,6 +33,7 @@
     mode: Linear
     key: SofaFancy
     base: fancy_
+  - type: LinearSmoothBlock
   - type: StaticPrice
     price: 35
   - type: Construction

@@ -46,6 +46,7 @@
     mode: Linear
     key: SteelBench
     base: bench_
+  - type: LinearSmoothBlock
 
 - type: !PartialOnly entity
   id: WoodenBench
@@ -57,3 +58,4 @@
     mode: Linear
     key: WoodenBench
     base: bench_
+  - type: LinearSmoothBlock

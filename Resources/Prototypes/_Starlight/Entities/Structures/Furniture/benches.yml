@@ -52,6 +52,7 @@
     mode: Linear
     key: Pew
     base: pew_
+  - type: LinearSmoothBlock
   - type: Construction
     graph: BenchSL
     node: pew
