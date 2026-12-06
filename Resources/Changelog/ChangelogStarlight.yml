@@ -1,13 +1,6 @@
 Entries:
 - author: Floximo
   changes:
-  - message: Drag&Drop is now supported by remote control.
-    type: Add
-  id: 410764
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
   - message: The remote control interface is now no longer renamed by being inserted into or renaming a borg.
     type: Tweak
   id: 410765
@@ -2799,4 +2792,11 @@ Entries:
   id: 411163
   time: '2026-12-06T07:41:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: neomoth
+  changes:
+  - message: Adds an alert icon that can be clicked to stop escaping from a container. No more accidentally leaving someone's inventory because you fat fingered a movement key and had no way to cancel it.
+    type: Add
+  id: 411164
+  time: '2026-12-06T14:23:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7706
 Order: -1
