@@ -60,7 +60,7 @@ public sealed class GameRuleCooldownTest : GameTest
         components:
         -   type: SubGamemodes
             rules:
-            - id: {Rule}
+            -   id: {Rule}
                 prob: 1
 
     -   type: gamePreset
