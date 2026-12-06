@@ -1,13 +1,6 @@
 Entries:
 - author: DogeyOT
   changes:
-  - message: Recipes for Barozine, Respirazone.
-    type: Add
-  id: 410785
-  time: '2026-11-21T22:01:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7368
-- author: DogeyOT
-  changes:
   - message: Chem can now use Ultravasculine substituting Arithrazine and Hyronalin in production of chronexalin.
     type: Add
   id: 410786
@@ -2799,4 +2792,11 @@ Entries:
   id: 411184
   time: '2026-12-06T17:05:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7716
+- author: Rinary
+  changes:
+  - message: Changed railroad cards summary, now it showed in their own tab in round summaries so it won't take up 1-2 screens in main page.
+    type: Tweak
+  id: 411185
+  time: '2026-12-06T20:01:41.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7698
 Order: -1
