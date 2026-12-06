@@ -1,27 +1,6 @@
 Entries:
 - author: Floximo
   changes:
-  - message: Client crash on using mobile remote + plushy and writing a message shortly before disconnecting.
-    type: Fix
-  id: 410771
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: Quick crafting for plastic and wood.
-    type: Add
-  id: 410772
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Floximo
-  changes:
-  - message: Quick crafting for steel and steel rods got enhanced considerably, adding more recipes.
-    type: Add
-  id: 410773
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Floximo
-  changes:
   - message: ConveyorBeltAssembly now has now a use-action, placing construction ghosts directly.
     type: Add
   id: 410774
@@ -2799,4 +2778,25 @@ Entries:
   id: 411170
   time: '2026-12-06T14:44:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Caws
+  changes:
+  - message: (Hotel) Added Station Goals console to Bridge.
+    type: Add
+  id: 411171
+  time: '2026-12-06T15:43:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7718
+- author: Caws
+  changes:
+  - message: (Hotel) Added Medical Records console to Bridge.
+    type: Add
+  id: 411172
+  time: '2026-12-06T15:43:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7718
+- author: Caws
+  changes:
+  - message: (Hotel) Added a paperbin to the Bridge and moved Hamlet's cage and the document printer towards the center greenery area.
+    type: Tweak
+  id: 411173
+  time: '2026-12-06T15:43:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7718
 Order: -1
