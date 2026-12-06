@@ -4,7 +4,10 @@
   name: meowl crate
   description: A crate containing three of the deadliest beings known.
   components:
-  - type: StorageFill
-    contents:
-      - id: MobMeowl
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MobMeowl
         amount: 3
+  # Starlight-end
