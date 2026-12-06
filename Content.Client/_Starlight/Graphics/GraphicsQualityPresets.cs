@@ -36,7 +36,7 @@ public static class GraphicsQualityPresets
             => cfg.SetCVar(cvar, Get(level));
 
         public bool Matches(IConfigurationManager cfg, GraphicsQualityLevel level)
-            => AreEqual(cfg.GetCVar(cvar), Get(level)); 
+            => AreEqual(cfg.GetCVar(cvar), Get(level));
 
         public bool IsDefault(IConfigurationManager cfg)
             => AreEqual(cfg.GetCVar(cvar), cvar.DefaultValue);
