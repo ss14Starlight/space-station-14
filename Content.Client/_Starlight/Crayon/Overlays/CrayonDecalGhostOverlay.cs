@@ -1,5 +1,6 @@
 using Content.Client.Decals;
 using Content.Client.Decals.Overlays;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared.Decals;
 using Content.Shared.Interaction;
 using Robust.Client.GameObjects;
@@ -14,6 +15,7 @@ public sealed partial class CrayonDecalGhostOverlay : DecalPlacementOverlay
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private RemoteControlInterface _remoteControl = default!;
     private readonly SharedInteractionSystem _interaction;
     private readonly DecalPrototype? _decalPrototype;
     private readonly Angle _rotation;
@@ -30,13 +32,20 @@ public sealed partial class CrayonDecalGhostOverlay : DecalPlacementOverlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        if (_playerManager.LocalEntity is not { } player
+            || !_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || viewer != player)
+        {
+            return false;
+        }
+
         var mouseScreenPos = _inputManager.MouseScreenPosition;
         var mousePos = _eyeManager.PixelToMap(mouseScreenPos);
 
-        var player = _playerManager.LocalEntity;
-        if (player is null)
+        if (mousePos.MapId != args.MapId)
             return false;
-        return _interaction.InRangeUnobstructed(player.Value, mousePos);
+
+        return _interaction.InRangeUnobstructed(player, mousePos);
     }
 
     protected override void LoadDecal()

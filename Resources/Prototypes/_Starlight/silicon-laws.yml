@@ -645,3 +645,14 @@
   - RogueDrone2
   - RogueDrone3
   obeysTo: laws-owner-beings
+
+- type: siliconLaw
+  id: Syndicate0
+  order: 0
+  lawString: law-syndicate-0
+  sayable: false
+
+- type: siliconLaw
+  id: Paladin5
+  order: 5
+  lawString: law-paladin-5

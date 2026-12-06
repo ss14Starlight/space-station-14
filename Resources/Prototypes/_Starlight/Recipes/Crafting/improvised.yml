@@ -561,3 +561,11 @@
   targetNode: hardsuitXeno
   category: construction-category-clothing
   objectType: Item
+
+- type: construction
+  id: HardsuitGoliathMining
+  graph: HardsuitGoliathMining
+  startNode: start
+  targetNode: hardsuitGoliathMining
+  category: construction-category-clothing
+  objectType: Item

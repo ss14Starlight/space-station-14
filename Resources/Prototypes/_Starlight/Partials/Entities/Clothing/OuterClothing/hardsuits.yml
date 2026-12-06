@@ -24,3 +24,7 @@
   components:
   - type: Contraband
     tier: Tier4
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitGoliath
+  name: goliath salvage hardsuit

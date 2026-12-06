@@ -11,6 +11,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Starlight.Interaction.Components;
 
 namespace Content.Shared.Interaction;
 
@@ -60,6 +61,8 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         //Handling does nothing and this thing annoyingly plays way too often.
         // HUH? What does this comment even mean?
 
+        args.Handled = true; // Starlight - ordering caused issues with patting
+
         if (HasComp<SleepingComponent>(uid))
             return;
 
@@ -68,8 +71,6 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         {
             return;
         }
-
-        args.Handled = true;
 
         var curTime = _gameTiming.CurTime;
 
@@ -120,27 +121,39 @@ public sealed partial class InteractionPopupSystem : EntitySystem
             RaiseLocalEvent(target, ref ev);
         }
 
-        if (!string.IsNullOrEmpty(component.MessagePerceivedByOthers))
+        // Starlight start - suppress interactions
+        var suppressInteraction = HasComp<SuppressInteractionComponent>(uid);
+        if (!suppressInteraction)
         {
-            var msgOthers = Loc.GetString(component.MessagePerceivedByOthers,
-                ("user", Identity.Entity(user, EntityManager)), ("target", Identity.Entity(uid, EntityManager)));
-            _popupSystem.PopupEntity(msgOthers, uid, Filter.PvsExcept(user, entityManager: EntityManager), true);
+            if (!string.IsNullOrEmpty(component.MessagePerceivedByOthers))
+            {
+                var msgOthers = Loc.GetString(component.MessagePerceivedByOthers,
+                    ("user", Identity.Entity(user, EntityManager)), ("target", Identity.Entity(uid, EntityManager)));
+                _popupSystem.PopupEntity(msgOthers, uid, Filter.PvsExcept(user, entityManager: EntityManager), true);
+            }
         }
+        // Starlight end - suppress interactions
 
         if (!predict)
         {
-            _popupSystem.PopupEntity(msg, uid, user);
+            // Starlight start - suppress interactions
+            if (!suppressInteraction)
+            {
+                _popupSystem.PopupEntity(msg, uid, user);
 
-            if (component.SoundPerceivedByOthers)
-                _audio.PlayPvs(sfx, target);
-            else
-                _audio.PlayEntity(sfx, Filter.Entities(user, target), target, false);
+                if (component.SoundPerceivedByOthers)
+                    _audio.PlayPvs(sfx, target);
+                else
+                    _audio.PlayEntity(sfx, Filter.Entities(user, target), target, false);
+            }
+            // Starlight end - suppress interactions
             return;
         }
 
-        _popupSystem.PopupClient(msg, uid, user);
+        if (!suppressInteraction) // Starlight - suppress interactions
+            _popupSystem.PopupClient(msg, uid, user);
 
-        if (sfx == null)
+        if (sfx == null || suppressInteraction) // Starlight - suppress interactions
             return;
 
         if (component.SoundPerceivedByOthers)

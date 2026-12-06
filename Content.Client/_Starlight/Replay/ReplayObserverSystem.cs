@@ -69,6 +69,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         InitializeRoundSummary();
         InitializeViewer();
         InitializeAudio();
+        InitializeSeekBar();
     }
 
     public override void Shutdown()
@@ -81,6 +82,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         ShutdownRoundSummary();
         ShutdownViewer();
+        ShutdownSeekBar();
     }
 
     private void OnPlaybackStarted(MappingDataNode yamlMappingNode, List<object> objects) => ResetState();
@@ -119,6 +121,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         _refollowCore = null;
         _refollowOldEye = null;
         _radarAccumulator = 0f;
+        _releasedSeekBar = null;
         CloseSolutionWindows();
     }
 
@@ -138,6 +141,8 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         if (!IsReplayActive)
             return;
+
+        UpdateSeekBar();
 
         if (_pendingSetup is { } pending)
         {

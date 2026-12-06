@@ -2,10 +2,10 @@ using System.Numerics;
 using Content.Shared.Mining.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Client._Starlight.Computers.RemoteControl;
 
 namespace Content.Client.Mining;
 
@@ -13,14 +13,13 @@ public sealed partial class MiningOverlay : Overlay
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPlayerManager _player = default!;
     private readonly EntityLookupSystem _lookup;
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _xform;
 
     private readonly EntityQuery<SpriteComponent> _spriteQuery;
     private readonly EntityQuery<TransformComponent> _xformQuery;
-
+    private readonly RemoteControlInterface _remoteControl; // Starlight
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => false;
 
@@ -36,14 +35,17 @@ public sealed partial class MiningOverlay : Overlay
 
         _spriteQuery = _entityManager.GetEntityQuery<SpriteComponent>();
         _xformQuery = _entityManager.GetEntityQuery<TransformComponent>();
+        _remoteControl = _entityManager.System<RemoteControlInterface>(); // Starlight
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
 
-        if (_player.LocalEntity is not { } localEntity ||
-            !_entityManager.TryGetComponent<MiningScannerViewerComponent>(localEntity, out var viewerComp))
+        // Starlight - start
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || !_entityManager.TryGetComponent<MiningScannerViewerComponent>(viewer, out var viewerComp))
+        // Starlight - end
             return;
 
         if (viewerComp.LastPingLocation == null)
