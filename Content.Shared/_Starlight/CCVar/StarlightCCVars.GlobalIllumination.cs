@@ -14,7 +14,7 @@ public sealed partial class StarlightCCVars
     /// Number of rays cast by each pixel, from 4 to 32. More rays reduce noise.
     /// </summary>
     public static readonly CVarDef<int> GlobalIlluminationRays =
-        CVarDef.Create("lighting.gi_rays", 12, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("lighting.gi_rays", 8, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Whether bounce light is accumulated across frames. This greatly reduces noise and allows several bounces instead of one,
