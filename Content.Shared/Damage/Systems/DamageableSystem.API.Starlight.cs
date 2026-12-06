@@ -140,8 +140,6 @@ public sealed partial class DamageableSystem
 
     /// <summary>
     /// Will reduce the damage on the entity by <see cref="amount"/> as a percentage of the current damage as close as equally distributed among all damage types the entity has.
-    /// If one of the damage types of the entity is too low. it will heal that completly and distribute the excess healing among the other damage types.
-    /// If the <see cref="amount"/> is larger than the total damage of the entity then it just clears all damage.
     /// </summary>
     /// <param name="ent">entity to be healed</param>
     /// <param name="amount">how much to heal. value has to be negative to heal</param>
