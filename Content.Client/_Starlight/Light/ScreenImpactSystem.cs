@@ -1,12 +1,15 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Starlight.Audio;
 using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Client._Starlight.Explosion;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.Components;
 using Robust.Client.Graphics;
+using Robust.Shared.Map;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -22,6 +25,8 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     private RemoteControlInterface _remoteControl = default!;
+    [Dependency] private ExplosionFireSystem _explosionFire = default!;
+    [Dependency] private ConcussionSystem _concussion = default!;
 
     /// <summary>
     /// Seconds for the colour split to fade to about a third.
@@ -44,6 +49,26 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     private static readonly TimeSpan _attachGrace = TimeSpan.FromSeconds(1);
 
     private readonly Dictionary<EntityUid, ViewerImpactState> _viewerStates = [];
+
+    /// <summary>
+    /// Most shock waves drawn at once. Must match the wave uniforms in screen_postprocess.swsl.
+    /// </summary>
+    public const int MaxWaves = 4;
+
+    /// <summary>
+    /// How fast a shock wave front travels, in tiles per second.
+    /// </summary>
+    private const float WaveSpeed = 16f;
+
+    /// <summary>
+    /// Each shock wave as world centre in X and Y, distance to its front in tiles in Z, and bend strength in tiles
+    /// in W. The strength is already scaled by the player's setting and is 0 for unused slots.
+    /// </summary>
+    public readonly Vector4[] Waves = new Vector4[MaxWaves];
+
+    public bool HasWaves { get; private set; }
+
+    private readonly Wave[] _waves = new Wave[MaxWaves];
 
     private bool _enabled;
     private float _strength;
@@ -102,6 +127,9 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnExplosionStartup(Entity<ExplosionVisualsComponent> ent, ref ComponentStartup args)
     {
+        _explosionFire.StartBlast(ent.AsNullable());
+        _concussion.OnExplosion(ent.AsNullable());
+
         if (!_enabled)
             return;
 
@@ -110,6 +138,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
         if (_proto.TryIndex<ExplosionPrototype>(ent.Comp.ExplosionType, out var type))
             color = Color.FromSrgb(type.LightColor);
 
+        var radius = MathF.Max(ent.Comp.Intensity.Count, 1f);
         foreach (var viewer in _remoteControl.GetViewportEntities())
         {
             if (!TryComp<EyeComponent>(viewer, out var eyeComponent))
@@ -120,7 +149,6 @@ public sealed partial class ScreenImpactSystem : EntitySystem
                 continue;
 
             // The explosion reaches about as many tiles as it has intensity steps. The effect fades out at three times that.
-            var radius = MathF.Max(ent.Comp.Intensity.Count, 1f);
             var distance = (eye.Position.Position - epicenter.Position).Length();
             var reach = radius * 3f;
             if (distance >= reach)
@@ -130,6 +158,8 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             GetOrCreateViewerState(viewer);
             Kick(viewer, amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
         }
+
+        AddWave(epicenter, radius);
     }
 
     public (float Aberration, float Flash, Vector3 FlashColor) GetViewerEffects(EntityUid viewer)
@@ -138,6 +168,65 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             return (0f, 0f, Vector3.One);
 
         return (state.Aberration, state.Flash, state.FlashColor);
+    }
+
+    private void AddWave(MapCoordinates epicenter, float radius)
+    {
+        var slot = 0;
+        for (var i = 0; i < MaxWaves; i++)
+        {
+            if (_waves[i].Strength <= 0f)
+            {
+                slot = i;
+                break;
+            }
+
+            if (_waves[i].Start < _waves[slot].Start)
+                slot = i;
+        }
+
+        _waves[slot] = new Wave
+        {
+            Center = epicenter,
+            Start = _timing.RealTime,
+            MaxRadius = Math.Clamp(radius * 2.5f, 4f, 40f),
+            Strength = Math.Clamp(radius / 6f, 0.35f, 1f) * _strength,
+        };
+    }
+
+    public void UpdateWaves(MapId eyeMap)
+    {
+        var now = _timing.RealTime;
+        HasWaves = false;
+        for (var i = 0; i < MaxWaves; i++)
+        {
+            ref var wave = ref _waves[i];
+            Waves[i] = Vector4.Zero;
+            if (wave.Strength <= 0f)
+                continue;
+
+            var travelled = (float) (now - wave.Start).TotalSeconds * WaveSpeed;
+            if (travelled >= wave.MaxRadius)
+            {
+                wave.Strength = 0f;
+                continue;
+            }
+
+            if (wave.Center.MapId != eyeMap)
+                continue;
+
+            var left = 1f - (travelled / wave.MaxRadius);
+            Waves[i] = new Vector4(wave.Center.Position, travelled, wave.Strength * left * left);
+            HasWaves = true;
+        }
+    }
+
+    private struct Wave
+    {
+        public MapCoordinates Center;
+        public TimeSpan Start;
+        public float MaxRadius;
+        public float Strength;
     }
 
     private void Kick(EntityUid viewer, float aberration, float flash, Vector3 flashColor)
