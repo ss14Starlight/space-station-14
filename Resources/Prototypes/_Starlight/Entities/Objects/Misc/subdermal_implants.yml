@@ -227,7 +227,7 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: RadioImplantNanoTrasen
-  name: nanotrasen radio implant
+  name: NanoTrasen radio implant
   description: This implant grants access to the NanoTrasen channel without a headset. Only authorized for NanoTrasen personnel.
   categories: [ HideSpawnMenu ]
   components:
@@ -239,7 +239,7 @@
 - type: entity
   parent: DeathRattleImplant
   id: DeathRattleImplantNanoTrasen
-  name: nanotrasen death rattle implant
+  name: NanoTrasen death rattle implant
   description: This implant will inform the NanoTrasen radio channel should the user fall into critical condition or die.
   categories: [ HideSpawnMenu ]
   components:
@@ -292,6 +292,7 @@
   description: This implant has a tracking device attached to the suit sensor network, as well as a condition monitor for the expedition channel.
   categories: [ HideSpawnMenu ]
   components:
+    - type: ItgTrackingImplant
     - type: RattleOnTrigger
       targetUser: true
       radioChannel:

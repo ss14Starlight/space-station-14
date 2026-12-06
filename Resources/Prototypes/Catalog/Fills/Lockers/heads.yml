@@ -116,6 +116,10 @@
     #     - Sandbox # Starlight end
     - id: PlushieLizardJobCaptain
       prob: 0.02
+    - id: StationGoalsConsoleFlatpack # 16 because 15 is the max pop limit for Reach and Cog, 2 stations that Caws wants to exclude them.
+      conditions:
+      - !type:PlayerCountCondition
+        min: 16
 
 
 # No laser table + Laser table

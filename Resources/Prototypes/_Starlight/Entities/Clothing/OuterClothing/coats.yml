@@ -605,7 +605,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, ClothingOuterStorageBase, ClothingOuterBaseWarm ] # Blimpuf
   id: ClothingOuterCoatChefCentComm
-  name: centcomm chef's jacket
+  name: CentComm chef's jacket
   description: A distinct white and green jacket worn by the chefs at Central Command. Turns you into a walking advertisement.
   components:
   - type: Sprite
@@ -614,7 +614,7 @@
     sprite: _Starlight/Clothing/OuterClothing/Coats/chef-centcomm.rsi
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterRockerHeartBomber
   name: rocker's heart bomber
   description: Been good to know ya...
@@ -632,7 +632,7 @@
             shader: unshaded
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterJohnnySamuraiJacket
   name: johnny's samurai jacket
   description: Never fade away...
@@ -650,7 +650,7 @@
             shader: unshaded
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterEdgerunnerJacket
   name: edgerunner's jacket
   description: I'm dead, just like disco
@@ -723,3 +723,17 @@
           - state: equipped-OUTERCLOTHING
           - state: equipped-OUTERCLOTHING-unshaded
             shader: unshaded
+
+
+- type: entity
+  parent: [ClothingOuterCoatGreytiderTrenchcoat, BaseContrabandTier2]
+  id: ClothingOuterCoatSuspiciousTiderTrenchcoat
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.70
+        Piercing: 0.70
+        Heat: 0.80
+        Cold: 0.85
