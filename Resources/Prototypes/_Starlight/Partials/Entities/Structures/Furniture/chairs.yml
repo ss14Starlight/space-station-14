@@ -38,6 +38,7 @@
 
 - type: !PartialOnly entity
   id: SteelBench
+  suffix: Metamorphic
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Furniture/Benches/steel_bench.rsi
@@ -50,6 +51,7 @@
 
 - type: !PartialOnly entity
   id: WoodenBench
+  suffix: Metamorphic
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Furniture/Benches/wooden_bench.rsi

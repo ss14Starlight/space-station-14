@@ -94,7 +94,7 @@
   - type: LinearSmoothBlock
 
 - type: entity
-  suffix: Gray
+  suffix: Gray, Metamorphic
   id: ComfyChair
   parent: BaseComfyChair
   components:
@@ -109,7 +109,15 @@
     node: chairComfy
 
 - type: entity
-  suffix: White
+  id: ComfyChairSolo
+  parent: ComfyChair
+  suffix: Gray, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: White, Metamorphic
   id: ComfyChairWhite
   parent: BaseComfyChair
   components:
@@ -124,7 +132,15 @@
     node: chairComfyWhite
 
 - type: entity
-  suffix: Blue
+  id: ComfyChairWhiteSolo
+  parent: ComfyChairWhite
+  suffix: White, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: Blue, Metamorphic
   id: ComfyChairBlue
   parent: BaseComfyChair
   components:
@@ -139,7 +155,15 @@
     node: chairComfyBlue
 
 - type: entity
-  suffix: Red
+  id: ComfyChairBlueSolo
+  parent: ComfyChairBlue
+  suffix: Blue, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: Red, Metamorphic
   id: ComfyChairRed
   parent: BaseComfyChair
   components:
@@ -154,7 +178,15 @@
     node: chairComfyRed
 
 - type: entity
-  suffix: Green
+  id: ComfyChairRedSolo
+  parent: ComfyChairRed
+  suffix: Red, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: Green, Metamorphic
   id: ComfyChairGreen
   parent: BaseComfyChair
   components:
@@ -169,7 +201,15 @@
     node: chairComfyGreen
 
 - type: entity
-  suffix: Brown
+  id: ComfyChairGreenSolo
+  parent: ComfyChairGreen
+  suffix: Green, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: Brown, Metamorphic
   id: ComfyChairBrown
   parent: BaseComfyChair
   components:
@@ -184,7 +224,15 @@
     node: chairComfyBrown
 
 - type: entity
-  suffix: Xeno
+  id: ComfyChairBrownSolo
+  parent: ComfyChairBrown
+  suffix: Brown, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  suffix: Xeno, Metamorphic
   id: ComfyChairXeno
   parent: BaseComfyChair
   components:
@@ -201,6 +249,14 @@
   - type: Construction
     graph: ChairSL
     node: chairComfyXeno
+
+- type: entity
+  id: ComfyChairXenoSolo
+  parent: ComfyChairXeno
+  suffix: Xeno, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
 
 #endregion
 

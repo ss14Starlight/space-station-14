@@ -1,5 +1,6 @@
 - type: !PartialOnly entity
   id: BenchComfy
+  suffix: Metamorphic
   placement:
     mode: SnapgridCenter
   components:
@@ -25,6 +26,7 @@
 
 - type: !PartialOnly entity
   id: BenchColorfulComfy
+  suffix: Colorful, Metamorphic
   components:
   - type: Sprite
     layers: !Clear

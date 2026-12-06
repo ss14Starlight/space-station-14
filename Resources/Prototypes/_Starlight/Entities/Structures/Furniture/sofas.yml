@@ -2,6 +2,7 @@
 - type: entity
   name: diner booth
   id: DinerBooth
+  suffix: Metamorphic
   parent: ChairBase
   description: It looks like cheap plastic, and smells like fries.
   components:
@@ -19,10 +20,19 @@
     graph: SofaSL
     node: booth
 
+- type: entity
+  id: DinerBoothSolo
+  parent: DinerBooth
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
 #region Sofa Fancy
 - type: entity
   name: fancy sofa
   id: SofaFancy
+  suffix: Metamorphic
   parent: ChairBase
   description: It looks comfy.
   components:
@@ -39,3 +49,11 @@
   - type: Construction
     graph: SofaSL
     node: fancy
+
+- type: entity
+  id: SofaFancySolo
+  parent: SofaFancy
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both

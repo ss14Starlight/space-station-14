@@ -42,6 +42,7 @@
 - type: entity
   name: wooden pew
   id: Pew
+  suffix: Metamorphic
   parent: PewBase
   description: Put a few side by side and you get a proper pew row.
   components:
@@ -58,8 +59,16 @@
     node: pew
 
 - type: entity
+  id: PewSolo
+  parent: Pew
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
   id: BenchRedComfy
-  suffix: Red
+  suffix: Red, Metamorphic
   parent: BenchComfy
   components:
   - type: Sprite
@@ -76,8 +85,16 @@
     node: redComfBench
 
 - type: entity
+  id: BenchRedComfySolo
+  parent: BenchRedComfy
+  suffix: Red, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
   id: BenchBlueComfy
-  suffix: Blue
+  suffix: Blue, Metamorphic
   parent: BenchComfy
   components:
   - type: Sprite
@@ -94,8 +111,16 @@
     node: blueComfBench
 
 - type: entity
+  id: BenchBlueComfySolo
+  parent: BenchBlueComfy
+  suffix: Blue, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
   id: BenchGrayComfy
-  suffix: Gray
+  suffix: Gray, Metamorphic
   parent: BenchComfy
   components:
   - type: Sprite
@@ -112,8 +137,16 @@
     node: grayComfBench
 
 - type: entity
+  id: BenchGrayComfySolo
+  parent: BenchGrayComfy
+  suffix: Gray, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
   id: BenchGreenComfy
-  suffix: Green
+  suffix: Green, Metamorphic
   parent: BenchComfy
   components:
   - type: Sprite
@@ -128,3 +161,43 @@
   - type: Construction
     graph: BenchSL
     node: greenComfBench
+
+- type: entity
+  id: BenchGreenComfySolo
+  parent: BenchGreenComfy
+  suffix: Green, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  id: BenchComfySolo
+  parent: BenchComfy
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  id: BenchColorfulComfySolo
+  parent: BenchColorfulComfy
+  suffix: Colorful, Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  id: SteelBenchSolo
+  parent: SteelBench
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
+
+- type: entity
+  id: WoodenBenchSolo
+  parent: WoodenBench
+  suffix: Solo
+  components:
+  - type: LinearSmoothBlock
+    blocked: Both
