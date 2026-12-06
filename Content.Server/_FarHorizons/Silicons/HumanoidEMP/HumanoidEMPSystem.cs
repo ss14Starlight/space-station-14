@@ -51,12 +51,13 @@ public sealed partial class HumanoidEMPSystem : EntitySystem
 
     public void ApplyEffect(EntityUid ent, HumanoidEMPEffect effect)
     {
-        #region Starlight
+        // Starlight begin
         if (effect.KnockdownAmount > TimeSpan.Zero)
             _stunSystem.TryKnockdown(ent, effect.KnockdownAmount, false, true, false, true);
         if (effect.StunAmount > TimeSpan.Zero)
             _stunSystem.TryAddStunDuration(ent, effect.StunAmount);
         #endregion
+        // Starlight end
         foreach (var statusEffect in effect.AdditionalEffects)
             _status.TryAddStatusEffectDuration(ent, statusEffect.Key, out _, statusEffect.Value);
 
