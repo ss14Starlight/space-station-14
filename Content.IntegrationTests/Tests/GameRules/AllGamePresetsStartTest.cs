@@ -10,6 +10,8 @@ using Content.Shared.Antag;
 using Content.Shared.CCVar;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Xenoborgs.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 
@@ -228,6 +230,14 @@ public sealed class AllGamePresetsStartTest : AntagTest
 
                     actualCounts[actualAntag]++;
                     SAssertAntagInitialized(actualAntag, session);
+
+                    if (actualAntag.ID == "MothershipCore")
+                        Assert.That(SEntMan.HasComponent<MothershipCoreComponent>(session.AttachedEntity), Is.True,
+                            $"{session.Name} did not spawn as the mothership core.");
+                    else if (actualAntag.ID == "Xenoborg")
+                        Assert.That(SEntMan.HasComponent<XenoborgComponent>(session.AttachedEntity) &&
+                            SEntMan.HasComponent<BorgChassisComponent>(session.AttachedEntity), Is.True,
+                            $"{session.Name} did not spawn as a xenoborg.");
                 }
             }
 

@@ -36,3 +36,12 @@
   name: materials-chitin
   icon: { sprite: _Starlight/Objects/Materials/chitin.rsi, state: chitin }
   price: 0.2
+
+- type: material
+  id: CrushedPhosphorus
+  stackEntity: CrushedPhosphorus1
+  name: materials-crushed-phosphorus
+  unit: materials-unit-piece
+  icon: { sprite: _Starlight/Objects/Materials/phosphorus.rsi, state: phosphorus }
+  color: "#f5f58c"
+  price: 0
