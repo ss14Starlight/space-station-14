@@ -9,8 +9,11 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Content.Client.GameTicking.Managers;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared.Players.PlayTimeTracking;
 using Robust.Client.UserInterface;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Starlight.GhostTheme;
 
@@ -33,7 +36,10 @@ public sealed partial class GhostThemeWindow : DefaultWindow
 
     public Color _selectedColor = Color.White;
 
-    public HashSet<string> _availableThemes = [];
+    // Hardcoded default so we don't crash and burn if it shows before we get an update
+    public Dictionary<string, ThemeState> _themeStates = new([
+        new("None", new([], true))
+    ]);
     private string _searchFilter = "";
     private int _lastTabBeforeSearch = -1;
 
@@ -106,7 +112,10 @@ public sealed partial class GhostThemeWindow : DefaultWindow
         // GhostThemesContainer.RemoveAllChildren();
 
         if (!_preferencesManager.ServerDataLoaded)
+        {
+            Log.Warning("Server data is not loaded.");
             return;
+        }
 
         List<GhostThemePrototype> themes = new();
         List<GhostThemeCategoryPrototype> categories = new();
@@ -149,7 +158,8 @@ public sealed partial class GhostThemeWindow : DefaultWindow
         // Add tab buttons for each category, populate their lists.
         foreach (var (theme, category) in sorted)
         {
-            if (theme.Private && !_availableThemes.Contains(theme.ID))
+            if (!_themeStates.TryGetValue(theme.ID, out var state)) continue;
+            if (theme.Private && !state.Available)
                 continue;
 
             BoxContainer themeBox;
@@ -167,18 +177,23 @@ public sealed partial class GhostThemeWindow : DefaultWindow
             }
             else themeBox = (BoxContainer)tab.GetChild(0);
 
-            var ghostPicker = new GhostPicker(_sprites, theme.SpriteSpecifier.Sprite, theme.Name,
-                !_availableThemes.Contains(theme.ID));
-            var ghostPickerFilter = new GhostPicker(_sprites, theme.SpriteSpecifier.Sprite, theme.Name,
-                !_availableThemes.Contains(theme.ID));
+            var ghostPicker = new GhostPicker(_sprites, theme.SpriteSpecifier.Sprite, theme.Name, !state.Available);
+            var ghostPickerFilter = new GhostPicker(_sprites, theme.SpriteSpecifier.Sprite, theme.Name, !state.Available);
             themeBox.AddChild(ghostPicker);
             filterThemeBox.AddChild(ghostPickerFilter);
 
-            var tooltip = string.Join(", ", theme.Requirements.Select(x => x.GetRequirementDescription()));
-            ghostPicker.ToolTip = tooltip;
-            ghostPickerFilter.ToolTip = tooltip;
+            var tooltipControl = new Tooltip();
 
-            if (_availableThemes.Contains(theme.ID))
+            tooltipControl.SetMessage(FormattedMessage.FromMarkupPermissive(
+                state.Tooltips.Count == 0
+                    ? Loc.GetString("ghost-themes-noreq")
+                    : string.Join("\n", state.Tooltips.Select(t => t.ToMarkup()))
+            ));
+
+            ghostPicker.TooltipSupplier = _ => tooltipControl;
+            ghostPickerFilter.TooltipSupplier = _ => tooltipControl;
+
+            if (state.Available)
             {
                 ghostPicker.OnPressed += args =>
                 {
@@ -207,9 +222,9 @@ public sealed partial class GhostThemeWindow : DefaultWindow
             CategoryTabs.AddChild(categoryTabsDict[category]);
     }
 
-    public void UpdateThemes(HashSet<string> AvailableThemes)
+    public void UpdateThemes(Dictionary<string, ThemeState> ThemeStates)
     {
-        _availableThemes = AvailableThemes;
+        _themeStates = ThemeStates;
 
         ReloadGhostThemes();
         RefreshUI();

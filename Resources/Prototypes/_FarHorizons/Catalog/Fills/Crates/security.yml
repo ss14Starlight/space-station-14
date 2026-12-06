@@ -4,9 +4,12 @@
   name: security electric scooter crate
   description: A standard-issue electric scooter for apprehending criminals, or a poor substitute for exercise. Probably both.
   components:
-  - type: StorageFill
-    contents:
-      - id: VehicleScooterElectricSecurityFilled
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleScooterElectricSecurityFilled
+  # Starlight-end
 
 - type: entity
   id: CrateCommandScooterElectricTurbo
@@ -14,9 +17,12 @@
   name: turbo electric scooter crate
   description: Contains a turbo electric scooter with an upgraded motor.
   components:
-  - type: StorageFill
-    contents:
-      - id: VehicleScooterElectricTurboFilled
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleScooterElectricTurboFilled
+  # Starlight-end
 
 - type: entity
   id: CrateSecurityNTV
@@ -24,6 +30,9 @@
   name: ntv crate
   description: Contains a luxurious ATV.
   components:
-  - type: StorageFill
-    contents:
-      - id: VehicleATVNanoTrasenFilled
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleATVNanoTrasenFilled
+  # Starlight-end

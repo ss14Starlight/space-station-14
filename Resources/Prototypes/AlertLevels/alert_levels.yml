@@ -87,19 +87,6 @@
       forceEnableEmergencyLights: true
       shuttleTime: 1200
       dimmedLightMultiplier: 0.2
-    theta:
-      announcement: alert-level-theta-announcement
-      selectable: false
-      sound:
-        path: /Audio/_Starlight/StationEvents/Burn_The_Hive_by_Bolgarich.ogg
-        params:
-          volume: -2
-      disableSelection: true
-      color: "#741b47"
-      emergencyLightColor: "#741b47"
-      forceEnableEmergencyLights: true
-      shuttleTime: 1200
-      dimmedLightMultiplier: 0.2
     psi:
       announcement: alert-level-psi-announcement
       selectable: false

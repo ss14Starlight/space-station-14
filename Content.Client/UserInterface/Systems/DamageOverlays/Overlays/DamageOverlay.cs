@@ -1,7 +1,6 @@
 using System.Numerics;
 using Content.Shared.Mobs;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -15,38 +14,12 @@ public sealed partial class DamageOverlay : Overlay
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
     private readonly ShaderInstance _critShader;
     private readonly ShaderInstance _oxygenShader;
     private readonly ShaderInstance _bruteShader;
-
-    public MobState State = MobState.Alive;
-
-    /// <summary>
-    /// Handles the red pulsing overlay
-    /// </summary>
-    public float PainLevel = 0f;
-
-    private float _oldPainLevel = 0f;
-
-    /// <summary>
-    /// Handles the darkening overlay.
-    /// </summary>
-    public float OxygenLevel = 0f;
-
-    private float _oldOxygenLevel = 0f;
-
-    /// <summary>
-    /// Handles the white overlay when crit.
-    /// </summary>
-    public float CritLevel = 0f;
-
-    private float _oldCritLevel = 0f;
-
-    public float DeadLevel = 1f;
 
     public DamageOverlay()
     {
@@ -62,10 +35,10 @@ public sealed partial class DamageOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
-            return;
-
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Starlight - start
+        if (_remoteControl is not { } remoteControl
+            || !remoteControl.TryGetViewportEntity(args, out var viewer, out _)
+            || !_viewerStates.TryGetValue(viewer, out var state))
             return;
 
         /*
@@ -84,48 +57,48 @@ public sealed partial class DamageOverlay : Overlay
         var lastFrameTime = (float) _timing.FrameTime.TotalSeconds;
 
         // If they just died then lerp out the white overlay.
-        if (State != MobState.Dead)
+        if (state.State != MobState.Dead)
         {
-            DeadLevel = 1f;
+            state.DeadLevel = 1f;
         }
-        else if (!MathHelper.CloseTo(0f, DeadLevel, 0.001f))
+        else if (!MathHelper.CloseTo(0f, state.DeadLevel, 0.001f))
         {
-            var diff = -DeadLevel;
-            DeadLevel += GetDiff(diff, lastFrameTime);
+            var diff = -state.DeadLevel;
+            state.DeadLevel += GetDiff(diff, lastFrameTime);
         }
         else
         {
-            DeadLevel = 0f;
+            state.DeadLevel = 0f;
         }
 
-        if (!MathHelper.CloseTo(_oldPainLevel, PainLevel, 0.001f))
+        if (!MathHelper.CloseTo(state.OldPainLevel, state.PainLevel, 0.001f))
         {
-            var diff = PainLevel - _oldPainLevel;
-            _oldPainLevel += GetDiff(diff, lastFrameTime);
+            var diff = state.PainLevel - state.OldPainLevel;
+            state.OldPainLevel += GetDiff(diff, lastFrameTime);
         }
         else
         {
-            _oldPainLevel = PainLevel;
+            state.OldPainLevel = state.PainLevel;
         }
 
-        if (!MathHelper.CloseTo(_oldOxygenLevel, OxygenLevel, 0.001f))
+        if (!MathHelper.CloseTo(state.OldOxygenLevel, state.OxygenLevel, 0.001f))
         {
-            var diff = OxygenLevel - _oldOxygenLevel;
-            _oldOxygenLevel += GetDiff(diff, lastFrameTime);
+            var diff = state.OxygenLevel - state.OldOxygenLevel;
+            state.OldOxygenLevel += GetDiff(diff, lastFrameTime);
         }
         else
         {
-            _oldOxygenLevel = OxygenLevel;
+            state.OldOxygenLevel = state.OxygenLevel;
         }
 
-        if (!MathHelper.CloseTo(_oldCritLevel, CritLevel, 0.001f))
+        if (!MathHelper.CloseTo(state.OldCritLevel, state.CritLevel, 0.001f))
         {
-            var diff = CritLevel - _oldCritLevel;
-            _oldCritLevel += GetDiff(diff, lastFrameTime);
+            var diff = state.CritLevel - state.OldCritLevel;
+            state.OldCritLevel += GetDiff(diff, lastFrameTime);
         }
         else
         {
-            _oldCritLevel = CritLevel;
+            state.OldCritLevel = state.CritLevel;
         }
 
         /*
@@ -141,10 +114,10 @@ public sealed partial class DamageOverlay : Overlay
 
         // Makes debugging easier don't @ me
         float level = 0f;
-        level = _oldPainLevel;
+        level = state.OldPainLevel;
 
         // TODO: Lerping
-        if (level > 0f && _oldCritLevel <= 0f)
+        if (level > 0f && state.OldCritLevel <= 0f)
         {
             var pulseRate = 3f;
             var adjustedTime = time * pulseRate;
@@ -171,10 +144,10 @@ public sealed partial class DamageOverlay : Overlay
         }
         else
         {
-            _oldPainLevel = PainLevel;
+            state.OldPainLevel = state.PainLevel;
         }
 
-        level = State != MobState.Critical ? _oldOxygenLevel : 1f;
+        level = state.State != MobState.Critical ? state.OldOxygenLevel : 1f;
 
         if (level > 0f)
         {
@@ -190,7 +163,7 @@ public sealed partial class DamageOverlay : Overlay
             float critTime;
 
             // If in crit then just fix it; also pulse it very occasionally so they can see more.
-            if (_oldCritLevel > 0f)
+            if (state.OldCritLevel > 0f)
             {
                 var adjustedTime = time * 2f;
                 critTime = MathF.Max(0, MathF.Sin(adjustedTime) + 2 * MathF.Sin(2 * adjustedTime / 4f) + MathF.Sin(adjustedTime / 4f) - 3f);
@@ -220,7 +193,7 @@ public sealed partial class DamageOverlay : Overlay
             handle.DrawRect(viewport, Color.White);
         }
 
-        level = State != MobState.Dead ? _oldCritLevel : DeadLevel;
+        level = state.State != MobState.Dead ? state.OldCritLevel : state.DeadLevel;
 
         if (level > 0f)
         {
@@ -247,6 +220,7 @@ public sealed partial class DamageOverlay : Overlay
         }
 
         handle.UseShader(null);
+        // Starlight - end
     }
 
     private float GetDiff(float value, float lastFrameTime)
