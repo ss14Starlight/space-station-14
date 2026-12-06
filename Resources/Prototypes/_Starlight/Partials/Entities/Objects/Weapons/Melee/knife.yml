@@ -34,3 +34,10 @@
   - type: Tag
     tags:
       - CommieBasicWeapon
+
+- type: !PartialOnly entity
+  id: XenoborgBioKnife
+  components:
+  - type: BonusDamageOnMetabolism
+    excludedMetabolizers:
+    - !Remove Changeling
