@@ -1,11 +1,4 @@
 Entries:
-- author: DogeyOT
-  changes:
-  - message: Poly can be electrolysed for lithium, nitrogen and sodium.
-    type: Tweak
-  id: 410787
-  time: '2026-11-21T22:01:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7368
 - author: 0warie
   changes:
   - message: Fixed some guidebook additions showing hash tags instead of headings.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411186
   time: '2026-12-06T20:27:57.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7657
+- author: STARLIGHT TEAM
+  changes:
+  - message: Fixed vocal cyber tongue allowing you to mimic other humanoid species their vocals again.
+    type: Fix
+  id: 411187
+  time: '2026-12-06T21:12:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7704
 Order: -1
