@@ -6,79 +6,79 @@
     edges:
       - to: straight
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
       
       - to: straightAlt1
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: straightAlt2
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: bend
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: bendAlt1
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: bendAlt2
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
       
       - to: tJunction
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: tJunctionAlt1
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: tJunctionAlt2
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: fourway
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: fourwayAlt1
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: fourwayAlt2
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
       - to: manifold
         steps:
-          - material: Steel
+          - material: Plastic
             amount: 1
             doAfter: 1
 
@@ -91,7 +91,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -107,7 +107,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -123,7 +123,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -139,7 +139,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -155,7 +155,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -171,7 +171,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -187,7 +187,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -203,7 +203,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -219,7 +219,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -235,7 +235,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -251,7 +251,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -267,7 +267,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
@@ -283,7 +283,7 @@
         anchored: false
       completed:
       - !type:SpawnPrototype
-        prototype: SheetSteel1
+        prototype: SheetPlastic
         amount: 1
       - !type:DeleteEntity
       steps:
