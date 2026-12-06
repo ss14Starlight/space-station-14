@@ -22,7 +22,7 @@ public sealed partial class CuffableComponent : Component
     /// How many of this entity's hands are currently cuffed.
     /// </summary>
     [ViewVariables]
-    public int CuffedHandCount => Container.ContainedEntities.Count * 2;
+    public int CuffedHandCount { get; set; } // Starlight
 
     /// <summary>
     ///     Container of various handcuffs currently applied to the entity.
@@ -63,4 +63,3 @@ public sealed class CuffableComponentState : ComponentState
 
 [ByRefEvent]
 public readonly record struct CuffedStateChangeEvent;
-

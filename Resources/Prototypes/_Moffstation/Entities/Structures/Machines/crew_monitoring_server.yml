@@ -19,7 +19,6 @@
   - type: StationLimitedNetwork
   - type: ApcPowerReceiver
     powerLoad: 200
-  - type: ExtensionCableReceiver
   - type: WiresPanel
   - type: WiresVisuals
   - type: Appearance

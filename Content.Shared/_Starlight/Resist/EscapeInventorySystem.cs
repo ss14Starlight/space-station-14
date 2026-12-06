@@ -10,7 +10,6 @@ using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Resist;
 using Content.Shared.Storage;
-using Content.Shared.Tag;
 using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Containers;
@@ -26,12 +25,11 @@ public sealed partial class EscapeInventorySystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = null!;
     [Dependency] private VehicleSystem _vehicles = null!;
     [Dependency] private SharedHandsSystem _handsSystem = null!;
-    [Dependency] private TagSystem _tagSystem = null!;
+    [Dependency] private EscapeContainerSystem _escapeContainer = null!;
     [Dependency] private SharedTransformSystem _transformSystem = null!;
     [Dependency] private AlertsSystem _alert = null!;
     [Dependency] private INetManager _net = null!;
 
-    private static readonly ProtoId<TagPrototype> _personnelStorageTag = "PersonnelStorage";
     private static readonly ProtoId<AlertPrototype> _escapingAlertPrototype = "Escaping";
 
     [SubscribeLocalEvent]
@@ -70,7 +68,7 @@ public sealed partial class EscapeInventorySystem : EntitySystem
         }
 
         // Uncontested - Escape from borg modules and such
-        if (_tagSystem.HasTag(container.Owner, _personnelStorageTag)) AttemptEscape(ent, container.Owner);
+        if (_escapeContainer.IsPersonnelStorage(container)) AttemptEscape(ent, container.Owner);
     }
 
     private void AttemptEscape(Entity<CanEscapeInventoryComponent> ent, EntityUid container, float multiplier = 1)
@@ -106,14 +104,17 @@ public sealed partial class EscapeInventorySystem : EntitySystem
             return;
 
         if (_containerSystem.TryGetContainingContainer((ent, null, null), out var container) &&
-            _tagSystem.HasTag(container.Owner, _personnelStorageTag))
+            _escapeContainer.IsPersonnelStorage(container))
         {
             // Remove from the container and put on the floor
             _containerSystem.Remove((ent, Transform(ent)), container, reparent: false);
             _transformSystem.AttachToGridOrMap(ent, Transform(ent));
         }
         else
+        {
             _containerSystem.AttachParentToContainerOrGrid((ent, Transform(ent)));
+            DropIfTrapped(ent);
+        }
 
         args.Handled = true;
     }
@@ -142,6 +143,18 @@ public sealed partial class EscapeInventorySystem : EntitySystem
                 container.Owner, container.Owner);
 
         args.Handled = true;
+    }
+
+    private void DropIfTrapped(EntityUid uid)
+    {
+        if (!_containerSystem.TryGetContainingContainer((uid, null, null), out var container)
+            || !_escapeContainer.IsTrappedAfterEscape(uid, container))
+            return;
+
+        if (!_containerSystem.Remove((uid, Transform(uid)), container, reparent: false))
+            return;
+
+        _transformSystem.AttachToGridOrMap(uid, Transform(uid));
     }
 
     private bool TryGetEscapeDoAfter(EntityUid uid, [NotNullWhen(true)] out DoAfterId? id)
