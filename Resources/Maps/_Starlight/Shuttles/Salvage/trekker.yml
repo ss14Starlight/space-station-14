@@ -1151,8 +1151,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
   - uid: 159
     components:
     - type: Transform
@@ -1802,8 +1800,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
   - uid: 233
     components:
     - type: Transform
@@ -1815,8 +1811,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
   - uid: 234
     components:
     - type: Transform
@@ -1827,8 +1821,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
 - proto: GasVentScrubberAlt4
   entities:
   - uid: 235
@@ -1841,8 +1833,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
   - uid: 236
     components:
     - type: Transform
@@ -1854,8 +1844,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
   - uid: 237
     components:
     - type: Transform
@@ -1867,8 +1855,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
 - proto: GeneratorWallmountAPU
   entities:
   - uid: 238

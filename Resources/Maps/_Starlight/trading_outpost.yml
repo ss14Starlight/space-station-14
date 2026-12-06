@@ -6941,8 +6941,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 4
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 1011
@@ -7019,8 +7017,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 4
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 1018
