@@ -1,48 +1,6 @@
 Entries:
 - author: Floximo
   changes:
-  - message: The remote control interface is now no longer renamed by being inserted into or renaming a borg.
-    type: Tweak
-  id: 410765
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: Remote controlled entities now use the access privileges of the controller.
-    type: Tweak
-  id: 410766
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: SmartDispensers work now togehter with remote control.
-    type: Fix
-  id: 410767
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: All remote control windows are now opened in the right context.
-    type: Fix
-  id: 410768
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: Remote control keybinding issues got solved.
-    type: Fix
-  id: 410769
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: A bug with remote control window resizing was solved.
-    type: Fix
-  id: 410770
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
   - message: Client crash on using mobile remote + plushy and writing a message shortly before disconnecting.
     type: Fix
   id: 410771
@@ -2799,4 +2757,46 @@ Entries:
   id: 411164
   time: '2026-12-06T14:23:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7706
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Emagging a lathe now instantly updates the printable item list instead of requiring the player to close and re-open the UI to refresh it.
+    type: Fix
+  id: 411165
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Items with long names no longer shift the lathe UI around when in the build queue.
+    type: Fix
+  id: 411166
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Tooltips in the lathe UI now show the name of the item, as well as the time to print.
+    type: Tweak
+  id: 411167
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Items being printed in a lathe now show a progress bar in the build queue.
+    type: Tweak
+  id: 411168
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Lathes now show a lubrication indicator, indicating whether a lathe has been lubricated, the speed bonus, and for how many subsequent prints.
+    type: Tweak
+  id: 411169
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Some UIs, including the lathe UI and other UIs using progress bars, now adapt better to different themes.
+    type: Tweak
+  id: 411170
+  time: '2026-12-06T14:44:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7702
 Order: -1
