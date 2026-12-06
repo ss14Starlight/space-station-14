@@ -1,0 +1,8 @@
+- type: alert
+  id: Escaping
+  clickEvent: !type:EscapingInventoryAlertEvent  { }
+  icons:
+    - sprite: /Textures/_Starlight/Interface/Alerts/escaping.rsi
+      state: icon
+  name: alerts-escaping-name
+  description: alerts-escaping-description
