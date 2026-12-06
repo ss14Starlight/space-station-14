@@ -19,6 +19,10 @@ construction-graph-tag-remote-signaller-adv = an advanced remote signaler
 
 drone-construction-guide-string = Insert a left and right cyborg arm into the drone shell.
 
+construction-graph-tag-mercenary-hardsuit = Mercenary Hardsuit
+construction-graph-tag-empress-chitin = Empress Chitin
+
 construction-recipe-inline-heat-exchanger = inline radiator
 construction-recipe-inline-heat-exchanger-bend = inline radiator bend
+
 construction-graph-tag-mining-hardsuit = a mining hardsuit
