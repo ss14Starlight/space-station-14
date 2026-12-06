@@ -41,4 +41,34 @@ public sealed partial class StarlightCCVars
 
     public static readonly CVarDef<bool> ResetPresetAfterRestart =
         CVarDef.Create("game.reset_preset_after_restart", false);
+
+    /// <summary>
+    /// Whether players can call a vote to extend the pre-round lobby timer.
+    /// </summary>
+    public static readonly CVarDef<bool> VoteExtendLobbyEnabled =
+        CVarDef.Create("vote.extend_lobby_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How many seconds a successful lobby extension vote adds to the lobby timer.
+    /// </summary>
+    public static readonly CVarDef<int> VoteExtendLobbyTime =
+        CVarDef.Create("vote.extend_lobby_time", 120, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How many times the lobby can be extended by vote in a single lobby.
+    /// </summary>
+    public static readonly CVarDef<int> VoteExtendLobbyMaxExtensions =
+        CVarDef.Create("vote.extend_lobby_max_extensions", 2, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Ratio of "yes" votes required for the lobby extension vote to pass.
+    /// </summary>
+    public static readonly CVarDef<float> VoteExtendLobbyRequiredRatio =
+        CVarDef.Create("vote.extend_lobby_required_ratio", 0.5f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Duration of the lobby extension vote, in seconds.
+    /// </summary>
+    public static readonly CVarDef<int> VoteTimerExtendLobby =
+        CVarDef.Create("vote.timer_extend_lobby", 30, CVar.SERVERONLY);
 }
