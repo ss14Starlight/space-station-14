@@ -11,10 +11,7 @@
       time: 36000 # 10 hours
     - !type:RoleTimeRequirement
       role: JobParamedic
-      time: 5h # 2.5 hours
-    - !type:RoleTimeRequirement
-      role: JobChemist
-      time: 2.5h # 2.5 hours
+      time: 18000 # 2.5 hours
   icon: "JobIconSalvageMedic"
   startingGear: SalvageMedicGear
   supervisors: job-supervisors-itg
@@ -36,7 +33,6 @@
   equipment:
     ears: ClothingHeadsetSalvageLead
     pocket1: ITGResourceReclaimer
-    belt: ClothingBeltMedicalEMT
 
 - type: chameleonOutfit
   id: SalvageMedicChameleonOutfit
