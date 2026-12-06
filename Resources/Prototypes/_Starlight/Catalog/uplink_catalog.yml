@@ -104,7 +104,7 @@
   - !type:BuyerJobCondition
     whitelist:
     - Assistant
-    
+
 - type: listing
   id: UplinkEvilSuperSynthesizerInstrument
   name: uplink-evil-synthesizer-name
