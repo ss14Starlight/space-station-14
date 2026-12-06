@@ -61,7 +61,7 @@ public sealed class GameRuleCooldownTest : GameTest
         -   type: SubGamemodes
             rules:
             - id: {Rule}
-              prob: 1
+                prob: 1
 
     -   type: gamePreset
         id: {Preset}
