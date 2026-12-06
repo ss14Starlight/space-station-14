@@ -79,8 +79,15 @@ public abstract partial class SharedRemoteControlConsoleSystem
             && TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
             return;
 
-        if (_remoteActions.TryPerformAction(remoteEntity, action))
-            UpdateUi(uid, component);
+        if (!_remoteActions.TryPerformAction(remoteEntity, action))
+            return;
+
+        PredictRemoteAction(remoteEntity, action);
+        UpdateUi(uid, component);
+    }
+
+    protected virtual void PredictRemoteAction(EntityUid remoteEntity, EntityUid action)
+    {
     }
 
     protected virtual bool TryHandleRemoteBorgTypeAction(
@@ -105,6 +112,9 @@ public abstract partial class SharedRemoteControlConsoleSystem
         if (_remoteActions.TryPerformAction(remoteEntity, action, target, args.Coordinates))
             UpdateUi(uid, component);
     }
+
+    protected virtual bool ActivateRemoteAlert(EntityUid remoteEntity, EntityUid actor, AlertPrototype alert)
+        => _alerts.ActivateAlert(remoteEntity, actor, alert);
 
     private void OnRemoteInventory(EntityUid uid, RemoteControlConsoleComponent component,
         RemoteControlInventoryMessage args)
@@ -152,7 +162,7 @@ public abstract partial class SharedRemoteControlConsoleSystem
             || !_alerts.TryGet(args.Alert, out var alert))
             return;
 
-        if (_alerts.ActivateAlert(remoteEntity, alert))
+        if (ActivateRemoteAlert(remoteEntity, args.Actor, alert))
             UpdateUi(uid, component);
     }
 

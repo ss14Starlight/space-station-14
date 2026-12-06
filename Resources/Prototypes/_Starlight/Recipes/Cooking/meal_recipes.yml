@@ -1041,7 +1041,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTIceCream
-  name: nanotrasen ice cream
+  name: NanoTrasen ice cream
   result: FoodNTIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1056,7 +1056,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTMarineIceCream
-  name: nanotrasen marine ice cream
+  name: NanoTrasen marine ice cream
   result: FoodNTMarineIceCream
   deviceType: IceCreamMaker
   time: 5
