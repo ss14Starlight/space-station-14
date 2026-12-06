@@ -14,10 +14,10 @@ public sealed partial class DrunkOverlay
     private void InitializeStarlight()
         => _remoteControl = _entityManager.System<RemoteControlInterface>();
 
-    public void ResetViewer(EntityUid viewer, float phase)
+    public void EnsureViewer(EntityUid viewer, float phase)
     {
-        _boozePower[viewer] = 0f;
-        _phases[viewer] = phase;
+        _boozePower.TryAdd(viewer, 0f);
+        _phases.TryAdd(viewer, phase);
         _cachedScreenTextures.Remove(viewer);
     }
 
