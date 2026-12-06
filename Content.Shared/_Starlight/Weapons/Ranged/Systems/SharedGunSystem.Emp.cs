@@ -3,6 +3,7 @@ using Content.Shared.Examine;
 using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Prototypes;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.Weapons.Ranged.Systems;
 
 public abstract partial class SharedGunSystem
