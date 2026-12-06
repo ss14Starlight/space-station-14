@@ -56,15 +56,20 @@ public sealed partial class GraphicsTab
             button.AddItem(Loc.GetString("ui-options-graphics-preset-custom"), (int) GraphicsQualityLevel.Custom);
             button.OnItemSelected += args =>
             {
+                _resetRequested = false;
                 button.SelectId(args.Id);
                 ValueChanged();
             };
         }
 
+        private bool _resetRequested;
+
         private int _currentId => _manager.Auto ? AutoId : (int) _manager.Level;
 
         public override void LoadValue()
         {
+            _resetRequested = false;
+
             var auto = Loc.GetString("ui-options-graphics-preset-auto");
             if (_manager.Auto && _manager.Level != GraphicsQualityLevel.Custom)
             {
@@ -78,6 +83,7 @@ public sealed partial class GraphicsTab
 
         public override void SaveValue()
         {
+            _resetRequested = false;
             var id = _dropDown.Button.SelectedId;
             if (id == AutoId)
                 _manager.EnableAuto();
@@ -86,10 +92,13 @@ public sealed partial class GraphicsTab
         }
 
         public override void ResetToDefault()
-            => _dropDown.Button.SelectId(AutoId);
+        {
+            _resetRequested = true;
+            _dropDown.Button.SelectId(AutoId);
+        }
 
         public override bool IsModified()
-            => _dropDown.Button.SelectedId != _currentId;
+            => _resetRequested || _dropDown.Button.SelectedId != _currentId;
 
         public override bool IsModifiedFromDefault()
             => _dropDown.Button.SelectedId != AutoId;

@@ -33,19 +33,13 @@ public static class GraphicsQualityPresets
         };
 
         public void Apply(IConfigurationManager cfg, GraphicsQualityLevel level)
-        {
-            cfg.SetCVar(cvar, Get(level));
-        }
+            => cfg.SetCVar(cvar, Get(level));
 
         public bool Matches(IConfigurationManager cfg, GraphicsQualityLevel level)
-        {
-            return AreEqual(cfg.GetCVar(cvar), Get(level));
-        }
+            => AreEqual(cfg.GetCVar(cvar), Get(level)); 
 
         public bool IsDefault(IConfigurationManager cfg)
-        {
-            return AreEqual(cfg.GetCVar(cvar), cvar.DefaultValue);
-        }
+            => AreEqual(cfg.GetCVar(cvar), cvar.DefaultValue);
 
         public void Subscribe(IConfigurationManager cfg, Action onChanged)
         {

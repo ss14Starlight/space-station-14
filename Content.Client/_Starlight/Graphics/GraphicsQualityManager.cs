@@ -175,6 +175,7 @@ public sealed partial class GraphicsQualityManager
         if (entity != _lastEntity)
         {
             _lastEntity = entity;
+            _levelBeforeStep = null;
             RestartMeasuring(_warmupTime);
         }
 

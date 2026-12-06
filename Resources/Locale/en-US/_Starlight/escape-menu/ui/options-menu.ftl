@@ -255,7 +255,7 @@ ui-options-dust-motes-strength = Dust motes strength
 
 ## Graphics presets
 ui-options-graphics-preset = Graphics preset
-ui-options-graphics-preset-desc = Sets lighting, light bounce and screen effects at once. Auto starts high and lowers the preset if the frame rate stays low in game. Changing one of those options by hand switches to Custom.
+ui-options-graphics-preset-desc = Sets lighting quality, ambient occlusion, parallax quality, particle quality, footprint visibility, light bounce and screen effects at once. Auto starts high and lowers the preset if the frame rate stays low in game. Changing any of these options by hand switches to Custom.
 ui-options-graphics-preset-auto = Auto
 ui-options-graphics-preset-auto-current = Auto ({ $level })
 ui-options-graphics-preset-low = Low
