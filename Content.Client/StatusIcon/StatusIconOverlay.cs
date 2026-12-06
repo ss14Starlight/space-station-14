@@ -39,6 +39,7 @@ public sealed partial class StatusIconOverlay : Overlay
         // Starlight - start
         if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
             return;
+        _showHealthIcons.BeginStatusIconDraw();
         // Starlight - end
 
         var handle = args.WorldHandle;

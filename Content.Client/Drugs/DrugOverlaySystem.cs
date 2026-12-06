@@ -57,7 +57,10 @@ public sealed partial class DrugOverlaySystem : EntitySystem
     private void OnPlayerDetached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
     {
         // Starlight - start
-        _overlay.RemoveViewer(ent.Owner);
+        var viewer = args.Args.Entity;
+        if (!IsViewportEntity(viewer))
+            _overlay.RemoveViewer(viewer);
+
         UpdateOverlayRegistration();
         // Starlight - end
     }

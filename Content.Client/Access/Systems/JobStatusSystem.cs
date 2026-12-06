@@ -30,16 +30,18 @@ public sealed partial class JobStatusSystem : SharedJobStatusSystem
     private void OnGetStatusIconsEvent(Entity<JobStatusComponent> ent, ref GetStatusIconsEvent ev)
     {
         var canSeeJobStatus = CanSeeJobStatus(ent, ev.Viewer); // Starlight
+        // Starlight - start
+        var hudState = GetViewerHudState(ev.Viewer);
 
-        if (_showJobIcons.IsActiveForViewer(ev.Viewer) && canSeeJobStatus && ent.Comp.JobStatusIcon != null) // Starlight
+        if (hudState.JobIconsActive && canSeeJobStatus && ent.Comp.JobStatusIcon != null)
             ev.StatusIcons.Add(_prototype.Index(ent.Comp.JobStatusIcon));
 
-        if (_showCrewIcons.IsActiveForViewer(ev.Viewer) && canSeeJobStatus) // Starlight
-        {
-            if (_showCrewIcons.HasUncertainCrewBorderForViewer(ev.Viewer)) // Starlight
-                ev.StatusIcons.Add(_prototype.Index(CrewUncertainBorderIcon));
-            else if (ent.Comp.IsCrew)
-                ev.StatusIcons.Add(_prototype.Index(CrewBorderIcon));
-        }
+        if (!hudState.CrewIconsActive || !canSeeJobStatus) return;
+
+        if (hudState.HasUncertainCrewBorder)
+            ev.StatusIcons.Add(_prototype.Index(CrewUncertainBorderIcon));
+        else if (ent.Comp.IsCrew)
+            ev.StatusIcons.Add(_prototype.Index(CrewBorderIcon));
+        // Starlight - end
     }
 }

@@ -32,7 +32,7 @@ public sealed partial class DrunkSystem : SharedDrunkSystem
     private void OnStatusApplied(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectAppliedEvent args)
     {
         // Starlight - start
-        if (IsViewportEntity(args.Target))
+        if (IsViewportEntity(args.Target) && !_overlay.HasViewer(args.Target))
             _overlay.ResetViewer(args.Target, _random.NextFloat(MathF.Tau));
 
         UpdateOverlayRegistration();

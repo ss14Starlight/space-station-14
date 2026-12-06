@@ -21,6 +21,9 @@ public sealed partial class DrunkOverlay
         _cachedScreenTextures.Remove(viewer);
     }
 
+    public bool HasViewer(EntityUid viewer)
+        => _boozePower.ContainsKey(viewer) && _phases.ContainsKey(viewer);
+
     public void RemoveViewer(EntityUid viewer)
     {
         _boozePower.Remove(viewer);
