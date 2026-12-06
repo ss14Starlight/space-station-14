@@ -12,13 +12,13 @@ public sealed partial class MetabolizerSystem
     /// <summary>
     /// Checks metabolizers on an entity and its currently attached organs.
     /// </summary>
-    public bool BodyHasMetabolizer(EntityUid uid, ProtoId<MetabolizerTypePrototype> type)
+    public bool BodyHasMetabolizer(Entity<MetabolizerComponent?> body, ProtoId<MetabolizerTypePrototype> type)
     {
-        if (TryComp<MetabolizerComponent>(uid, out var metabolizer) &&
-            metabolizer.MetabolizerTypes?.Contains(type) == true)
+        if (Resolve(body, ref body.Comp, logMissing: false) &&
+            body.Comp.MetabolizerTypes?.Contains(type) == true)
             return true;
 
-        foreach (var (organ, _) in _body.GetBodyOrgans(uid))
+        foreach (var (organ, _) in _body.GetBodyOrgans(body.Owner))
         {
             if (TryComp<MetabolizerComponent>(organ, out var organMetabolizer) &&
                 organMetabolizer.MetabolizerTypes?.Contains(type) == true)

@@ -19,15 +19,13 @@ public sealed partial class AnchorOnlyOnStationSystem : EntitySystem
 
     private void OnGridSplit(ref GridSplitEvent args)
     {
-        var allGrids = args.NewGrids.ToList();
-
         var query = AllEntityQuery<AnchorOnlyOnStationComponent, TransformComponent>();
         while (query.MoveNext(out var ent, out var anchorOnlyOnStationComp, out var entXform))
         {
-            if (entXform.GridUid == null)
+            if (entXform.GridUid is not { } grid) // Starlight
                 continue;
 
-            if (!allGrids.Contains(entXform.GridUid.Value))
+            if (grid != args.Grid && !args.NewGrids.Contains(grid)) // Starlight
                 continue;
 
             if (_stationSystem.IsOnStation(ent, anchorOnlyOnStationComp.OnlyCountLargestGrid))
