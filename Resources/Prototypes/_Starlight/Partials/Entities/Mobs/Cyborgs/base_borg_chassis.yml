@@ -62,6 +62,7 @@
   - type: FootprintOwner
     printState: Tire
     alternateStepOffset: 0.15
+  - type: FirePatter
 
 - type: !PartialOnly 'entity'
   id: BaseXenoborgChassis
