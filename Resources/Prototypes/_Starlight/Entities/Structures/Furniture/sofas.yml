@@ -1,127 +1,59 @@
 #Diner Booth
 - type: entity
   name: diner booth
-  suffix: End Left
-  id: DinerEndLeft
-  parent: SeatBase
+  id: DinerBooth
+  suffix: Metamorphic
+  parent: ChairBase
   description: It looks like cheap plastic, and smells like fries.
   components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
   - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/diner_end_left.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
+    sprite: _Starlight/Structures/Furniture/Sofas/diner.rsi
+    state: diner_0
+  - type: IconSmooth
+    mode: Linear
+    key: DinerBooth
+    base: diner_
+  - type: LinearSmoothBlock
   - type: StaticPrice
     price: 70
   - type: Construction
     graph: SofaSL
-    node: boothLeft
+    node: booth
 
 - type: entity
-  name: diner booth
-  suffix: End Right
-  id: DinerEndRight
-  parent: SeatBase
-  description: It looks like cheap plastic, and smells like fries.
+  id: DinerBoothSolo
+  parent: DinerBooth
+  suffix: Solo
   components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/diner_end_right.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 70
-  - type: Construction
-    graph: SofaSL
-    node: boothRight
-
-- type: entity
-  name: diner booth
-  suffix: Middle
-  id: DinerMiddle
-  parent: SeatBase
-  description: It looks like cheap plastic, and smells like fries.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/diner_middle.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 70
-  - type: Construction
-    graph: SofaSL
-    node: boothMid
+  - type: LinearSmoothBlock
+    blocked: Both
 
 #region Sofa Fancy
 - type: entity
   name: fancy sofa
-  suffix: End Left
-  id: SofaFancyEndLeft
-  parent: SeatBase
+  id: SofaFancy
+  suffix: Metamorphic
+  parent: ChairBase
   description: It looks comfy.
   components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
   - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/fancy_end_left.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
+    sprite: _Starlight/Structures/Furniture/Sofas/fancy.rsi
+    state: fancy_0
+  - type: IconSmooth
+    mode: Linear
+    key: SofaFancy
+    base: fancy_
+  - type: LinearSmoothBlock
   - type: StaticPrice
     price: 35
   - type: Construction
     graph: SofaSL
-    node: fancyLeft
+    node: fancy
 
 - type: entity
-  name: fancy sofa
-  suffix: End Right
-  id: SofaFancyEndRight
-  parent: SeatBase
-  description: It looks comfy.
+  id: SofaFancySolo
+  parent: SofaFancy
+  suffix: Solo
   components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/fancy_end_right.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: SofaSL
-    node: fancyRight
-
-- type: entity
-  name: fancy sofa
-  suffix: Middle
-  id: SofaFancyMiddle
-  parent: SeatBase
-  description: It looks comfy.
-  components:
-  - type: Transform
-    anchored: true
-  - type: Rotatable
-  - type: Sprite
-    sprite: _Starlight/Structures/Furniture/Sofas/fancy_middle.rsi
-    state: base
-  - type: Physics
-    bodyType: Static
-  - type: StaticPrice
-    price: 35
-  - type: Construction
-    graph: SofaSL
-    node: fancyMid
+  - type: LinearSmoothBlock
+    blocked: Both
