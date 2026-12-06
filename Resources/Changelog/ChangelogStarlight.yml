@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Fixed bug when big markings had weird left/right shift.
-    type: Fix
-  id: 410755
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
   - message: Fixed bug when window in fullscreen mode can stay very very big when you're changing window size(doesn't adjust size with changing game window size).
     type: Fix
   id: 410756
@@ -2799,4 +2792,11 @@ Entries:
   id: 411154
   time: '2026-12-06T07:20:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7714
+- author: Floximo
+  changes:
+  - message: Remote control supports now contextual overlays (blinding, health bars, smelling are such overlays).
+    type: Add
+  id: 411155
+  time: '2026-12-06T07:41:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7662
 Order: -1
