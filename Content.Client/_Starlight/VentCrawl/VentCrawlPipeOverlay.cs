@@ -64,8 +64,11 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
             SpriteComponent,
             TransformComponent>();
 
-        while (query.MoveNext(out var uid, out _, out var sprite, out _))
+        while (query.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
+            if (xform.MapID != args.MapId)
+                continue;
+
             var wasVisible = sprite.Visible;
             if (!wasVisible && !_entityManager.HasComponent<SubFloorHideComponent>(uid))
                 continue;
@@ -79,12 +82,12 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
                     continue;
             }
 
-            var worldPos = _xformSys.GetWorldPosition(uid);
+            var worldPos = _xformSys.GetWorldPosition(xform);
 
             if (!args.WorldBounds.Contains(worldPos))
                 continue;
 
-            var worldRot = _xformSys.GetWorldRotation(uid);
+            var worldRot = _xformSys.GetWorldRotation(xform);
 
             var oldColor = sprite.Color;
             var oldLayerVisibility = new List<bool>();

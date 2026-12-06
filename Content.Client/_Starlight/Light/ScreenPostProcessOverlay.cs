@@ -170,10 +170,11 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (args.Viewport.Eye == null || !_remoteControl.TryGetViewportEntity(args, out var viewer))
+        var eye = args.Viewport.Eye;
+        if (eye == null || !_remoteControl.TryGetViewportEntity(args, out var viewer))
             return false;
 
-        return EmissionWanted() || ScreenEffectsWanted(viewer);
+        return EmissionWanted() || ScreenEffectsWanted(viewer, eye.Position.MapId);
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -195,7 +196,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         if (lit && EmissionWanted())
             DrawEmission(args);
 
-        if (!ScreenEffectsWanted(viewer))
+        if (!ScreenEffectsWanted(viewer, eye.Position.MapId))
         {
             DrawEmissionDebug(args);
             return;
@@ -226,6 +227,10 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _shaderInst.SetParameter("aberration", impact.Aberration);
         _shaderInst.SetParameter("flash", impact.Flash);
         _shaderInst.SetParameter("flashColor", impact.FlashColor);
+        _shaderInst.SetParameter("wave0", _impact.Waves[0]);
+        _shaderInst.SetParameter("wave1", _impact.Waves[1]);
+        _shaderInst.SetParameter("wave2", _impact.Waves[2]);
+        _shaderInst.SetParameter("wave3", _impact.Waves[3]);
         _shaderInst.SetParameter("dust", lit ? _dust : 0f);
         args.WorldBounds.GetCorners(out var bottomLeft, out var bottomRight, out _, out var topLeft);
         _shaderInst.SetParameter("worldOrigin", bottomLeft);
@@ -305,12 +310,14 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     private bool EmissionWanted()
         => _giOn && (_emissionOn || _starlightOn || _surfaceOn);
 
-    private bool ScreenEffectsWanted(EntityUid viewer)
+    private bool ScreenEffectsWanted(EntityUid viewer, MapId eyeMap)
     {
+        _impact.UpdateWaves(eyeMap);
         var impact = _impact.GetViewerEffects(viewer);
         return !_grading.GetCurrent(viewer).IsIdentity
             || impact.Aberration > 0f
             || impact.Flash > 0f
+            || _impact.HasWaves
             || MathF.Abs(_brightness - 1f) > 0.001f
             || _nightVisionOn
             || _bloomOn

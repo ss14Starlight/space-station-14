@@ -192,7 +192,6 @@
     - type: ActiveRadio
       channels:
       - Binary
-    - type: CyborgSparkEffect
     - type: StationAIShunt
     - type: ArmorSparkEffect
       alwaysSparks: true

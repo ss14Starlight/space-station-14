@@ -75,30 +75,10 @@
       "name": "ghost-firewraith",
       "directions": 4,
       "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ],
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
+        [0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1]
       ]
     },
     {
@@ -106,9 +86,10 @@
       "copyright": "Made by Conf for Starlight",
       "directions": 4
     },
-    {  "name": "ghost-moff",
-       "copyright": "Based off the moths and default ghost from tgstation, StygianEagle",
-       "directions": 4
+    {
+      "name": "ghost-moff",
+      "copyright": "Based off the moths and default ghost from tgstation, StygianEagle",
+      "directions": 4
     },
     {
       "name": "ghost-buff-rat-king",
@@ -144,12 +125,28 @@
       "name": "ghost-custodian",
       "copyright": "A custom item by AftrLite(Github), Modified by CrazyPhantom779(Github) to one layer",
       "directions": 4,
-      "delays": [[0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15], [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15], [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15], [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]]
+      "delays": [
+        [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+        [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+        [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+        [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+      ]
     },
     {
       "name": "ghost-architect",
       "copyright": "By Cvlancer, based on the default ghost",
       "directions": 4
+    },
+    {
+      "name": "ghost-retro",
+      "copyright": "By balt-dev",
+      "directions": 4,
+      "delays": [
+        [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+        [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+        [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+        [0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+      ]
     }
   ]
 }

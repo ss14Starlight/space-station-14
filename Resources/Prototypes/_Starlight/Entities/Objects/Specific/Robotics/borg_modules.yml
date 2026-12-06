@@ -761,7 +761,7 @@
   id: BorgModuleSyndicateAdvancedChemical
   parent: [ BaseBorgModuleMedical, BaseProviderBorgModule, BaseSyndicateContraband]
   name: syndicate advanced chemical cyborg module
-  description: A syndicate version of the advanced chemical module, including a gorlex hypospray.
+  description: A syndicate version of the advanced chemical module, including a Gorlex hypospray.
   components:
   - type: Sprite
     layers:

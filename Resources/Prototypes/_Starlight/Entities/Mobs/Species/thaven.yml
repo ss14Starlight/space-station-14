@@ -75,7 +75,9 @@
       - GalacticCommon
       - Thaveyan
       - Carptongue
-
+  - type: CombatMode
+    canDisarm: true
+    disarmFailChance: 0.5 # 50% chance
 - type: entity
   save: false
   name: Urist McEars

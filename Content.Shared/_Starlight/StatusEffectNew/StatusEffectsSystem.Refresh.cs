@@ -7,7 +7,7 @@ public sealed partial class StatusEffectsSystem
 {
     public bool TryRefreshStatusEffectDuration(EntityUid target, EntProtoId effectProto, TimeSpan duration)
     {
-        if (!TrySetStatusEffectDuration(target, effectProto, out var statusEffect, duration))
+        if (!TryUpdateStatusEffectDuration(target, effectProto, out var statusEffect, duration))
             return false;
 
         SetStatusEffectStartTime((statusEffect.Value, null), _timing.CurTime);

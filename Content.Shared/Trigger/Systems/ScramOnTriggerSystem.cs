@@ -32,6 +32,11 @@ public sealed partial class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTrigg
         if (TryComp<PullerComponent>(target, out var puller) && TryComp<PullableComponent>(puller.Pulling, out var pullable))
             _pulling.TryStopPull(puller.Pulling.Value, pullable);
 
+        // Starlight - start
+        if (!DropTargetFromHands(target))
+            return;
+        // Starlight - end
+
         _audio.PlayPredicted(ent.Comp.TeleportSound, ent, args.User);
 
         // Can't predict picking random grids and the target location might be out of PVS range.

@@ -1,4 +1,3 @@
-using System.Numerics;
 using Content.Shared.Actions.Components;
 using Content.Shared.Alert;
 using Content.Shared._Starlight.Computers.RemoteControl;
@@ -51,29 +50,13 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
         var sprayerXform = Transform(sprayer);
         var sprayerMapPosition = _transform.GetMapCoordinates(sprayerXform);
-        var throwing = sprayerXform.LocalRotation.ToWorldVec() * spray.SprayDistance;
-        var targetMapPosition = _transform.ToMapCoordinates(sprayerXform.Coordinates.Offset(throwing));
-        var diffPos = targetMapPosition.Position - sprayerMapPosition.Position;
-        if (diffPos == Vector2.Zero || !float.IsFinite(diffPos.X) || !float.IsFinite(diffPos.Y))
+        var targetMapPosition = SharedSpraySystem.CalculateSprayTargetMapCoordinates(sprayerXform, spray, _transform);
+        if (!SharedSpraySystem.TryCalculateSprayDirection(sprayerMapPosition, targetMapPosition, out _, out _, out var diffAngle))
             return;
 
-        var amount = Math.Max(Math.Min((solution.Volume / spray.TransferAmount).Int(), spray.VaporAmount), 1);
-        var spread = spray.VaporSpread / amount;
-        var diffAngle = diffPos.Normalized().ToAngle();
-        var impulse = Vector2.Zero;
-        for (var i = 0; i < amount; i++)
-        {
-            var rotation = new Angle(
-                diffAngle + Angle.FromDegrees(spread * i) -
-                Angle.FromDegrees(spread * (amount - 1) / 2));
-            impulse -= rotation.ToVec() * spray.PushbackAmount;
-        }
+        var impulse = SharedSpraySystem.CalculatePushbackImpulse(spray, solution.Volume, diffAngle);
 
-        var pushedEntity = sprayer;
-        if (_container.TryGetOuterContainer(sprayer, sprayerXform, out var container))
-            pushedEntity = container.Owner;
-
-        pushedEntity = _rideVehicles.GetRideVehicle(remoteEntity) ?? pushedEntity;
+        var pushedEntity = SharedSpraySystem.GetSprayRecoilTarget(sprayer, sprayerXform, remoteEntity, _container, _rideVehicles);
         _useDelay.TryResetDelay(sprayer);
         if (_gravity.IsWeightless(pushedEntity)
             && TryComp<PhysicsComponent>(pushedEntity, out var body))

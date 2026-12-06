@@ -15,7 +15,9 @@ public abstract partial class SharedGasTankSystem
         if (_net.IsClient && !IsClientSide(ent.Owner))
             return;
 
-        ent.Comp.TotalMoles = ent.Comp.Air?.TotalMoles ?? 0;
+        var air = ent.Comp.Air;
+        ent.Comp.TotalMoles = air?.TotalMoles ?? 0;
+        ent.Comp.TankPressure = air?.Pressure ?? 0;
         Dirty(ent);
     }
 
