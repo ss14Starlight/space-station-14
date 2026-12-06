@@ -1,39 +1,4 @@
 Entries:
-- author: 0warie
-  changes:
-  - message: Fixed some guidebook additions showing hash tags instead of headings.
-    type: Fix
-  id: 410788
-  time: '2026-11-23T12:17:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7385
-- author: MaxAlpine
-  changes:
-  - message: (Prism) added distro and waste sensors to the atmos network.
-    type: Add
-  id: 410789
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
-- author: MaxAlpine
-  changes:
-  - message: (Prism) added Smartfridge between botany and kitchen.
-    type: Add
-  id: 410790
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
-- author: MaxAlpine
-  changes:
-  - message: (Prism) added Breaking News console.
-    type: Add
-  id: 410791
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
-- author: MaxAlpine
-  changes:
-  - message: (Prism) changed starlight colour to be less bright when the lights are totally out.
-    type: Tweak
-  id: 410792
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
 - author: MaxAlpine
   changes:
   - message: (Prism) fixed lawdrobe and legaldrobe being in the wrong place (who named these things?).
@@ -2799,4 +2764,39 @@ Entries:
   id: 411187
   time: '2026-12-06T21:12:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7704
+- author: Hartlys
+  changes:
+  - message: Experiments now become thirsty 1.2x faster than base (was 3x).
+    type: Tweak
+  id: 411188
+  time: '2026-12-06T21:12:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7667
+- author: Hartlys
+  changes:
+  - message: partial rewrite of Experiment and Saiwan guidebook entries, to reduce potential confusion and further explain Experiment mechanics which were previously somewhat obfuscated.
+    type: Tweak
+  id: 411189
+  time: '2026-12-06T21:12:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7667
+- author: Hartlys
+  changes:
+  - message: Experiments now walk faster when nude, previously affected by the clothing speed reduction but not the base speed increase.
+    type: Fix
+  id: 411190
+  time: '2026-12-06T21:12:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7667
+- author: Hartlys
+  changes:
+  - message: Cyclorites now walk slower to match their guidebook entry.
+    type: Fix
+  id: 411191
+  time: '2026-12-06T21:12:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7667
+- author: Hartlys
+  changes:
+  - message: Cyclorite guidebook entry now mentions their reduced sprint speed to match their mechanics.
+    type: Fix
+  id: 411192
+  time: '2026-12-06T21:12:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7667
 Order: -1
