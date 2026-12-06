@@ -38,10 +38,7 @@
                     VerticalExpand="True"
                     HorizontalExpand="True"
                     SizeFlagsStretchRatio="4">
-                    <PanelContainer VerticalExpand="True">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" />
-                        </PanelContainer.PanelOverride>
+                    <PanelContainer VerticalExpand="True" StyleClasses="PanelDark">
                         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                             <BoxContainer
                                 Name="RecipeList"
@@ -77,6 +74,23 @@
                     Orientation="Horizontal"
                     Align="End"
                     HorizontalExpand="True">
+                    <BoxContainer Name="LubeStatusRow"
+                        Orientation="Horizontal"
+                        HorizontalExpand="True"
+                        VerticalAlignment="Center"
+                        Visible="False">
+                        <TextureRect Name="LubeIcon"
+                            TexturePath="/Textures/Interface/VerbIcons/spill.svg.192dpi.png"
+                            ToolTip="{Loc 'lathe-menu-lube-hint'}"
+                            MouseFilter="Stop"
+                            Stretch="KeepAspectCentered"
+                            SetSize="20 20" />
+                        <Label Name="LubeLabel"
+                            VerticalAlignment="Center"
+                            ToolTip="{Loc 'lathe-menu-lube-hint'}"
+                            MouseFilter="Stop"
+                            StyleClasses="LabelSubText FontSmall" />
+                    </BoxContainer>
                     <Button
                         Name="ServerListButton"
                         Text="{Loc 'lathe-menu-server-list'}"
@@ -93,10 +107,13 @@
                     <PanelContainer
                         VerticalExpand="True"
                         HorizontalExpand="True"
-                        SizeFlagsStretchRatio="3">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#408040" />
-                        </PanelContainer.PanelOverride>
+                        SizeFlagsStretchRatio="3"
+                        StyleClasses="PanelDark">
+                        <ProgressBar Name="FabricatingProgress" MinValue="0" MaxValue="1" Value="0">
+                            <ProgressBar.BackgroundStyleBoxOverride>
+                                <gfx:StyleBoxFlat BackgroundColor="#00000000" />
+                            </ProgressBar.BackgroundStyleBoxOverride>
+                        </ProgressBar>
                         <Label
                             RectClipContent="False"
                             HorizontalAlignment="Left"
@@ -109,8 +126,8 @@
                         <Label
                             Name="NameLabel"
                             RectClipContent="True"
-                            HorizontalAlignment="Left"
-                            Margin="130 0 0 0">
+                            Margin="130 0 0 0"
+                            ClipText="True">
                         </Label>
                         <Button
                             Name="DeleteFabricating"
@@ -137,10 +154,7 @@
             HorizontalExpand="True"
             Orientation="Vertical">
             <Label Text="{Loc 'lathe-menu-materials-title'}" Margin="5 5 5 5" HorizontalAlignment="Center"/>
-            <PanelContainer VerticalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" />
-                </PanelContainer.PanelOverride>
+            <PanelContainer VerticalExpand="True" StyleClasses="PanelDark">
                 <BoxContainer
                     Orientation="Vertical"
                     VerticalExpand="True"
