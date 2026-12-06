@@ -29,6 +29,12 @@ public sealed partial class GameTicker
     /// </summary>
     private void ReplayStartRound()
     {
+        // Starlight-start
+        _replayRoundPlayerInfo = null;
+        _replayRoundText = null;
+        _replayCardsText = null;
+        // Starlight-end
+
         try
         {
             if (!_cfg.GetCVar(CCVars.ReplayAutoRecord))
@@ -46,11 +52,6 @@ public sealed partial class GameTicker
             var recordPath = finalPath;
             var tempDir = _cfg.GetCVar(CCVars.ReplayAutoRecordTempDir);
             ResPath? moveToPath = null;
-
-            // Set the round end player and text back to null to prevent it from writing the previous round's data.
-            _replayRoundPlayerInfo = null;
-            _replayRoundText = null;
-            _replayCardsText = null; // Starlight-edit
 
             if (!string.IsNullOrEmpty(tempDir))
             {
