@@ -73,11 +73,15 @@ public sealed partial class ApcSystem
         PowerNetworkBatteryComponent battery)
     {
         EndBatteryRecovery(uid, apc, battery);
+        var networkBattery = battery.NetworkBattery;
         apc.BatteryRecoveryManualOverride =
             apc.MainBreakerEnabled &&
             (TryComp<BatteryComponent>(uid, out var batteryCell)
-                ? batteryCell.State == BatteryState.Empty
-                : battery.NetworkBattery.CurrentStorage <= 0f);
+                ? batteryCell.State == BatteryState.Empty ||
+                  (batteryCell.State == BatteryState.Neither &&
+                   networkBattery.Capacity > 0f &&
+                   networkBattery.CurrentStorage <= networkBattery.Capacity * BatteryRecoveryLowChargeFraction)
+                : networkBattery.CurrentStorage <= 0f);
         apc.NeedStateUpdate = true;
         battery.LoadingNetworkDemand = 0f;
     }
