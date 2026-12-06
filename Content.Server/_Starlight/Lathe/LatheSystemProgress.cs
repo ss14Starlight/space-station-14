@@ -36,9 +36,7 @@ public sealed partial class LatheSystem
     }
 
     private void OnSolutionChanged(Entity<LatheComponent> ent, ref SolutionChangedEvent args)
-    {
-        UpdateUserInterfaceState(ent.Owner, ent.Comp);
-    }
+        => UpdateUserInterfaceState(ent.Owner, ent.Comp);
 
     private void OnLatheEmagged(Entity<LatheComponent> ent, ref GotEmaggedEvent args)
     {

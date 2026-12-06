@@ -7,9 +7,7 @@ namespace Content.Shared.ReagentSpeed;
 public sealed partial class ReagentSpeedSystem
 {
     public bool HasReagentSpeed(Entity<ReagentSpeedComponent?> ent)
-    {
-        return Resolve(ent, ref ent.Comp, false);
-    }
+        => Resolve(ent, ref ent.Comp, false);
 
     public bool TryGetSpeedPreview(Entity<ReagentSpeedComponent?> ent, out float factor, out int printsLeft)
     {
