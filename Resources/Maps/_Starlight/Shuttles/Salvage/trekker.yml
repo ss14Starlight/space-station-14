@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 10:04:28
-  entityCount: 356
+  time: 12/06/2026 19:55:25
+  entityCount: 358
 maps: []
 grids:
 - 1
@@ -265,30 +265,30 @@ entities:
       fixtures: {}
 - proto: AirlockExternalShuttleLocked
   entities:
-  - uid: 5
+  - uid: 3
     components:
     - type: Transform
       parent: 1
       pos: 6.5,-5.5
-  - uid: 6
+  - uid: 4
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 4.5,10.5
-  - uid: 7
+  - uid: 5
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 5.5,10.5
-  - uid: 8
+  - uid: 6
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,-1.5
-  - uid: 9
+  - uid: 7
     components:
     - type: Transform
       parent: 1
@@ -296,12 +296,12 @@ entities:
       pos: 0.5,-2.5
 - proto: AirlockRetroSalvageLocked
   entities:
-  - uid: 3
+  - uid: 8
     components:
     - type: Transform
       parent: 1
       pos: 6.5,-1.5
-  - uid: 4
+  - uid: 9
     components:
     - type: Transform
       parent: 1
@@ -2253,6 +2253,13 @@ entities:
 
 
 
+- proto: PortableGeneratorPacman
+  entities:
+  - uid: 357
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,5.5
 - proto: Poweredlight
   entities:
   - uid: 291
@@ -2302,6 +2309,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.5,2.5
+- proto: SheetPlasma
+  entities:
+  - uid: 358
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5309124,5.7455144
 - proto: ShuttersNormalOpen
   entities:
   - uid: 299
