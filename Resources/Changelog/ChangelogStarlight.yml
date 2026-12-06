@@ -1,60 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when window in fullscreen mode can stay very very big when you're changing window size(doesn't adjust size with changing game window size).
-    type: Fix
-  id: 410756
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
-  - message: Fixed bug with special category, now it's attached to body so you can actually see it and add markings.
-    type: Fix
-  id: 410757
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Remove a random AI camera hanging in the hallway.
-    type: Remove
-  id: 410758
-  time: '2026-11-21T10:07:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7378
-- author: Johnny
-  changes:
-  - message: Added a grate within the construction menu.
-    type: Add
-  id: 410759
-  time: '2026-11-21T10:26:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7376
-- author: Johnny
-  changes:
-  - message: Changed grates so they can be deconstructed.
-    type: Tweak
-  id: 410760
-  time: '2026-11-21T10:26:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7376
-- author: Floximo
-  changes:
-  - message: Remote control can now handle heavy attack (swings).
-    type: Add
-  id: 410761
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: The remote control interface (brain-replacement) has now a visualization made by @redmushie.
-    type: Add
-  id: 410762
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
-- author: Floximo
-  changes:
-  - message: Remote control now supports auto-attack if enabled in options.
-    type: Add
-  id: 410763
-  time: '2026-11-21T11:00:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7241
 - author: Floximo
   changes:
   - message: Drag&Drop is now supported by remote control.
@@ -2799,4 +2743,60 @@ Entries:
   id: 411155
   time: '2026-12-06T07:41:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7662
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Added a new sprite for the xenoborg laser cannon.
+    type: Add
+  id: 411156
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Added new sprites for the xenoborg lasers.
+    type: Add
+  id: 411157
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Added engi xenoborg deflector field module. (New modules are not printable in this pr still.).
+    type: Add
+  id: 411158
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Added heavy xenoborg guided missile launcher + range finder module.
+    type: Add
+  id: 411159
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Added heavy xenoborg rocket module.
+    type: Add
+  id: 411160
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: There are now more item status in hands.
+    type: Add
+  id: 411161
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: The xenoborg laser cannon deals slightly less damage but has more shots per full charge.
+    type: Tweak
+  id: 411162
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
+- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
+  changes:
+  - message: Fixed bow and arrow shooting yourself.
+    type: Fix
+  id: 411163
+  time: '2026-12-06T07:41:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7680
 Order: -1
