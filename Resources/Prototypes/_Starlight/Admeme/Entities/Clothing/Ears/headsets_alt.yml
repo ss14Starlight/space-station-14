@@ -8,8 +8,9 @@
       key_slots:
         - EncryptionKeyNTNC
         - EncryptionKeyCommand
-        - EncryptionKeyCommon
         - EncryptionKeySecurity
+  - type: EncryptionKeyHolder
+    keySlots: 5
   - type: Sprite
     sprite: _Starlight/Admeme/Clothing/Ears/Headsets/ntnc.rsi
   - type: Clothing

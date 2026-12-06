@@ -1,0 +1,37 @@
+- type: entity
+  name: Individual First Aid Kit
+  description: A heavy-duty first aid kit with slots and hooks for medical supplies, but nothing else.
+  parent: BaseStorageItem
+  id: NTNCMedkit
+  components:
+    - type: Sprite
+      sprite: _Starlight/Admeme/Objects/ntnc_ifak.rsi
+      state: ifak
+    - type: Storage
+      maxItemSize: Small
+      whitelist:
+        tags:
+          - Bottle
+          - Brutepack
+          - Bloodpack
+          - Gauze
+          - Hypospray
+          - Ointment
+          - PillCanister
+          - PatchPack
+        components:
+          - Injector
+          - Pill
+          - ConditionalHealing
+      grid:
+        - 0,0,3,2
+    - type: Item
+      size: Normal
+      sprite: _Starlight/Admeme/Objects/ntnc_ifak.rsi
+      heldPrefix: ifak
+    - type: PhysicalComposition
+      materialComposition:
+        Plastic: 150
+    - type: Tag
+      tags:
+        - Medkit
