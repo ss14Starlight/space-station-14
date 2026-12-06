@@ -1,81 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: ConveyorBeltAssembly now has now a use-action, placing construction ghosts directly.
-    type: Add
-  id: 410774
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Floximo
-  changes:
-  - message: Quick crafting right click allows now to craft without closing the wheel or jumps to the crafting entry if its a placeable ghost.
-    type: Tweak
-  id: 410775
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Floximo
-  changes:
-  - message: Missing crafts got added for RCD and RPD.
-    type: Tweak
-  id: 410776
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Floximo
-  changes:
-  - message: Quick crafting supports now the alternate hotkey to switch between flipped types (control + mmb by default) like RPC/RPD.
-    type: Tweak
-  id: 410777
-  time: '2026-11-21T11:00:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7335
-- author: Talirson
-  changes:
-  - message: Added and mapped a wallmount replacement of the ticket vendor on ATS.
-    type: Add
-  id: 410778
-  time: '2026-11-21T11:20:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7372
-- author: Talirson
-  changes:
-  - message: Added and mapped an ID console that can only change accesses and ID icons that salvage has.
-    type: Add
-  id: 410779
-  time: '2026-11-21T11:20:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7372
-- author: Talirson
-  changes:
-  - message: Replaces the salvage lead clipboard with a new ITG-issued digiboard that has salvage job board functionality.
-    type: Add
-  id: 410780
-  time: '2026-11-21T11:20:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7372
-- author: Talirson
-  changes:
-  - message: Split mining and salvage tickets into two separate things, with a ratio of 10 mining tickets exchanged for every 1 salvage ticket at the mining ticket vendor.
-    type: Tweak
-  id: 410781
-  time: '2026-11-21T11:20:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7372
-- author: Talirson
-  changes:
-  - message: Added 5 ITG trackers and 5 ITG mindshields to the salvage ticket vendor.
-    type: Tweak
-  id: 410782
-  time: '2026-11-21T11:20:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7372
-- author: Ohelig
-  changes:
-  - message: Firelocks will no longer immediately close on your face if you open them with your Command/Engi/Paramedic access.
-    type: Fix
-  id: 410783
-  time: '2026-11-21T11:20:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7371
-- author: Swonki
-  changes:
-  - message: Keg Labelling.
-    type: Fix
-  id: 410784
-  time: '2026-11-21T12:14:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7373
 - author: DogeyOT
   changes:
   - message: Recipes for Barozine, Respirazone.
@@ -2799,4 +2722,81 @@ Entries:
   id: 411173
   time: '2026-12-06T15:43:01.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7718
+- author: Caws
+  changes:
+  - message: (Novo Lobster) Added Station Goals console to Bridge.
+    type: Add
+  id: 411174
+  time: '2026-12-06T16:08:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7719
+- author: Caws
+  changes:
+  - message: (Novo Lobster) Mapped 4 extra security winter coats and boots to the Security locker room.
+    type: Add
+  id: 411175
+  time: '2026-12-06T16:08:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7719
+- author: Caws
+  changes:
+  - message: (Silica) Added Station Goals console to Bridge.
+    type: Add
+  id: 411176
+  time: '2026-12-06T17:05:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7720
+- author: Caws
+  changes:
+  - message: (Silica) Moved Shipyard console to Captain's room.
+    type: Tweak
+  id: 411177
+  time: '2026-12-06T17:05:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7720
+- author: Caws
+  changes:
+  - message: (Silica) Fixed the Disposals tagger for the disposal bin by the Chief Engineer office.
+    type: Fix
+  id: 411178
+  time: '2026-12-06T17:05:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7720
+- author: Caws
+  changes:
+  - message: (Silica) Fixed a missing air vent in GenPop.
+    type: Fix
+  id: 411179
+  time: '2026-12-06T17:05:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7720
+- author: Caws
+  changes:
+  - message: (Silica) Removed an ATM that was like 3 tiles away from another ATM.
+    type: Remove
+  id: 411180
+  time: '2026-12-06T17:05:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7720
+- author: Caws
+  changes:
+  - message: (Serpentcrest) Added Station Goals console to Bridge.
+    type: Add
+  id: 411181
+  time: '2026-12-06T17:05:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7716
+- author: Caws
+  changes:
+  - message: (Serpentcrest) Added Breaking News console to Reporter.
+    type: Add
+  id: 411182
+  time: '2026-12-06T17:05:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7716
+- author: Caws
+  changes:
+  - message: (Serpentcrest) Anchored the two loose scrubbers by Evac (they were unanchored before).
+    type: Fix
+  id: 411183
+  time: '2026-12-06T17:05:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7716
+- author: Caws
+  changes:
+  - message: (Serpentcrest) The windoor in Mining is now Mining access (instead of Salvage access).
+    type: Fix
+  id: 411184
+  time: '2026-12-06T17:05:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7716
 Order: -1
