@@ -197,6 +197,24 @@
     hands:
     - item: LicoxideHypo # It's not that good. They can have it.
 
+- type: !PartialOnly 'entity'
+  id: XenoborgModuleHeavyRadioactive
+  components:
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+
+- type: !PartialOnly entity
+  id: XenoborgModuleGuidedMissileLauncher
+  components:
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+
 # Far Horizons
 - type: !PartialOnly entity
   id: BorgModuleAdvancedCleaning
