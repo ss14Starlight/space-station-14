@@ -122,6 +122,9 @@
       Primary: PlumbingDuctStraight
       Secondary: PlumbingDuctStraightAlt1
       Tertiary: PlumbingDuctStraightAlt2
+  - type: Construction
+    graph: DuctsPipesStarlight
+    node: straight
   - type: Item
     storedSprite:
       sprite: _Starlight/Structures/Piping/Plumbing/fluid_ducts.rsi
@@ -163,6 +166,9 @@
       Primary: PlumbingDuctBend
       Secondary: PlumbingDuctBendAlt1
       Tertiary: PlumbingDuctBendAlt2
+  - type: Construction
+    graph: DuctsPipesStarlight
+    node: bend
   - type: Item
     size: Small
     storedSprite:
@@ -203,6 +209,9 @@
       Primary: PlumbingDuctTJunction
       Secondary: PlumbingDuctTJunctionAlt1
       Tertiary: PlumbingDuctTJunctionAlt2
+  - type: Construction
+    graph: DuctsPipesStarlight
+    node: tJunction
   - type: Item
     storedSprite:
       sprite: _Starlight/Structures/Piping/Plumbing/fluid_ducts.rsi
@@ -242,6 +251,9 @@
       Primary: PlumbingDuctFourway
       Secondary: PlumbingDuctFourwayAlt1
       Tertiary: PlumbingDuctFourwayAlt2
+  - type: Construction
+    graph: DuctsPipesStarlight
+    node: fourway
   - type: Item
     size: Small
     storedSprite:
@@ -312,6 +324,9 @@
       Primary: PlumbingDuctManifold
       Secondary: PlumbingDuctManifoldAlt1
       Tertiary: PlumbingDuctManifoldAlt2
+  - type: Construction
+    graph: DuctsPipesStarlight
+    node: manifold
   - type: Item
     storedSprite:
       sprite: _Starlight/Structures/Piping/Plumbing/fluid_ducts.rsi
