@@ -1,6 +1,5 @@
 using Content.Shared.CCVar;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
@@ -14,9 +13,7 @@ public sealed partial class CP14BasePostProcessOverlay : Overlay
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private ILightManager _lightManager = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-
     public override bool RequestScreenTexture => true;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     private readonly ShaderInstance _basePostProcessShader;
@@ -34,18 +31,13 @@ public sealed partial class CP14BasePostProcessOverlay : Overlay
         if (!_configManager.GetCVar(CCVars.PostProcess))
             return false;
 
-        if (!_entityManager.TryGetComponent(_playerManager.LocalSession?.AttachedEntity, out EyeComponent? eyeComp))
+        // Starlight - start
+        if (!TryGetRemoteControl(out var remoteControl)
+            || !remoteControl.TryGetViewportEntity(args, out _, out var eyeComp))
             return false;
-
-        if (args.Viewport.Eye != eyeComp.Eye)
-            return false;
+        // Starlight - end
 
         if (!_lightManager.Enabled || !eyeComp.Eye.DrawLight) // SL Edit made visible to ghosts
-            return false;
-
-        var playerEntity = _playerManager.LocalSession?.AttachedEntity;
-
-        if (playerEntity == null)
             return false;
 
         return true;
@@ -58,8 +50,6 @@ public sealed partial class CP14BasePostProcessOverlay : Overlay
 
         if (args.Viewport.Eye == null)
             return;
-
-        var playerEntity = _playerManager.LocalSession?.AttachedEntity;
 
         var worldHandle = args.WorldHandle;
         var viewport = args.WorldBounds;
