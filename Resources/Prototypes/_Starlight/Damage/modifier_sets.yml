@@ -369,3 +369,10 @@
     Blunt: 0.9
     Slash: 0.9
     Cold: 1.3
+
+- type: damageModifierSet
+  id: Vespuli
+  coefficients:
+    Cold: 1.2
+    Heat: 0.7
+    Blunt: 1.2

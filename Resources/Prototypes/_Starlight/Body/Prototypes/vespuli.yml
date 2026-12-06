@@ -1,0 +1,57 @@
+﻿- type: body
+  id: Vespuli
+  name: "vespuli"
+  root: torso
+  slots:
+    head:
+      part: HeadVespuli
+      connections:
+      - torso
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganVespuliEyes # Starlight
+        tongue: OrganHumanTongue
+        eye_implant: null
+        brain_implant: null # 🌟Starlight🌟
+    torso:
+      part: TorsoVespuli
+      connections:
+      - right arm
+      - left arm
+      - right leg
+      - left leg
+      organs:
+        heart: OrganAnimalHeart
+        lungs: OrganHumanLungs
+        stomach: OrganAnimalStomach
+        liver: OrganAnimalLiver
+        kidneys: OrganHumanKidneys
+        cavity: null
+    right arm:
+      part: RightArmVespuli
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmVespuli
+      connections:
+      - left hand
+    right hand:
+      part: RightHandVespuli
+      organs: # 🌟Starlight🌟
+        hand_implant: null # 🌟Starlight🌟
+    left hand:
+      part: LeftHandVespuli
+      organs: # 🌟Starlight🌟
+        hand_implant: null # 🌟Starlight🌟
+    right leg:
+      part: RightLegVespuli
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegVespuli
+      connections:
+      - left foot
+    right foot:
+      part: RightFootVespuli
+    left foot:
+      part: LeftFootVespuli

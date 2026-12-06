@@ -1,0 +1,46 @@
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionVespuliStinger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Impedrezene
+        Quantity: 5
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Impedrezene
+        Quantity: 0.25
+
+- type: entity
+  id: VespuliTrace
+  name: pheromone trace
+  description: A scent marker left behind by vespuli.
+  categories: [HideSpawnMenu]
+  components:
+    - type: Transform
+      anchored: true
+    - type: Visibility
+      layer: 128 # VisibilityFlags.VespuliTrace
+    - type: Sprite
+      sprite: /Textures/_Starlight/Effects/vespulitrace.rsi
+      state: vespuli_trace
+      drawdepth: Effects
+      noRot: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape: !type:PhysShapeAabb
+            bounds: "-0.3,-0.3,0.3,0.3"
+          hard: false
+          layer:
+            - LowImpassable
+    - type: StepTrigger
+      requiredTriggeredSpeed: -1
+    - type: Speech
+    - type: VespuliTrace
+    - type: Clickable
