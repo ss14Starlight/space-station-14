@@ -1,34 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added RGB/HSL/Grayscale supports for color picker in body tab of character editor.
-    type: Add
-  id: 410751
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
-  - message: Readded groups from old loadout system to new UI.
-    type: Add
-  id: 410752
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
-  - message: Changed how looks locked loadout options in loadout tab of character editor, now it has locked icon so you can see locked items.
-    type: Tweak
-  id: 410753
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
-  - message: Changed body preview in body tab of character editor, now it's animated.
-    type: Tweak
-  id: 410754
-  time: '2026-11-21T09:47:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7367
-- author: Rinary
-  changes:
   - message: Fixed bug when big markings had weird left/right shift.
     type: Fix
   id: 410755
@@ -2799,4 +2771,32 @@ Entries:
   id: 411150
   time: '2026-12-05T21:36:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7674
+- author: adroithill
+  changes:
+  - message: Allowed NTSF Sextus operatives to be able to open doors normally.
+    type: Fix
+  id: 411151
+  time: '2026-12-06T07:20:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7714
+- author: adroithill
+  changes:
+  - message: Allowed NTSF Sextus operatives to be able to fly shuttles.
+    type: Fix
+  id: 411152
+  time: '2026-12-06T07:20:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7714
+- author: adroithill
+  changes:
+  - message: Allowed NTSF Sextus operatives to be able to have anomalies.
+    type: Fix
+  id: 411153
+  time: '2026-12-06T07:20:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7714
+- author: adroithill
+  changes:
+  - message: Gave NTSF Sextus operatives their footsteps back.
+    type: Fix
+  id: 411154
+  time: '2026-12-06T07:20:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7714
 Order: -1
