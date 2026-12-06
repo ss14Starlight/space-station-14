@@ -1,0 +1,7 @@
+- type: !PartialOnly guideEntry
+  id: Medical
+  department: Medical
+
+- type: !PartialOnly guideEntry
+  id: Medicine
+  color: "#96DAFF" # Advanced medicallight

@@ -1,7 +1,6 @@
 - type: guideEntry
   id: Antagonists
   name: guide-entry-antagonists
-  color: "#B02E26" # Starlight: Sixteen dark red
   text: "/ServerInfo/Guidebook/Antagonist/Antagonists.xml"
   children:
   - Traitors
@@ -14,15 +13,6 @@
   - SpaceNinja
   - Thieves
   - Wizard
-  # Starlight-start
-  - Abductors
-  - Brighteye
-  - CosmicCult # Stellar - Cosmic Cult
-  - Devil
-  - SELFAgent
-  - TerrorSpiders
-  - Vampires
-  # Starlight-end
   - Eeeps # imp
 
 - type: guideEntry

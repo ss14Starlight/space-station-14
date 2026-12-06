@@ -1,21 +1,15 @@
 - type: guideEntry
   id: NewPlayer
   name: guide-entry-newplayer
-  color: "#D6B16C" # Starlight: shared How to Play gold
   priority: 0
   text: "/ServerInfo/Guidebook/NewPlayer/NewPlayer.xml"
   children:
   - Controls
   - CharacterCreation
-  # Starlight-start
-  - RoleplayGuideIntro
-  - SS14
-  # Starlight-end
 
 - type: guideEntry
   id: Controls
   name: guide-entry-controls
-  priority: 1 # Starlight-edit
   text: "/ServerInfo/Guidebook/NewPlayer/Controls/Controls.xml"
   children:
   - Radio
@@ -28,12 +22,10 @@
 - type: guideEntry
   id: CharacterCreation
   name: guide-entry-charactercreation
-  priority: 2 # Starlight-edit
   text: "/ServerInfo/Guidebook/NewPlayer/CharacterCreation.xml"
   children:
   - YourFirstCharacter
   - Species
-  - Records # Starlight
 
 - type: guideEntry
   id: YourFirstCharacter
