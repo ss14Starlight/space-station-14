@@ -137,4 +137,64 @@ public sealed partial class DamageableSystem
         foreach (var modifier in mods.FlatReductions)
             ent.Comp.AdditiveModifiers.Remove((source, modifier.Key));
     }
+
+    /// <summary>
+    /// Will reduce the damage on the entity by <see cref="amount"/> as a percentage of the current damage as close as equally distributed among all damage types the entity has.
+    /// </summary>
+    /// <param name="ent">entity to be healed</param>
+    /// <param name="amount">how much to heal. value has to be negative to heal</param>
+    /// <param name="group">from which group to heal. if null, heal from all groups</param>
+    /// <param name="origin">who did the healing</param>
+    public DamageSpecifier HealPercent(
+        Entity<DamageableComponent?> ent,
+        FixedPoint2 amount,
+        ProtoId<DamageGroupPrototype>? group = null,
+        EntityUid? origin = null)
+    {
+        var damageChange = new DamageSpecifier();
+
+        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false) || amount >= 0)
+            return damageChange;
+
+        // Calculate the total amount that we're about to heal
+        var currentDamage = group == null ? GetPositiveDamage((ent, ent.Comp)) : GetPositiveDamage((ent, ent.Comp), group.Value);
+        var healAmount = currentDamage.GetTotal() * amount / 100;
+
+        // Get our total damage, or heal if we're below a certain amount.
+        if (!TryGetDamageGreaterThan((ent, ent.Comp), -healAmount, out var damage, group))
+            return ChangeDamage(ent, -damage, true, false, origin);
+
+        // make sure damageChange has the same damage types as damage
+        damageChange.DamageDict.EnsureCapacity(damage.DamageDict.Count);
+        foreach (var type in damage.DamageDict.Keys)
+        {
+            damageChange.DamageDict.Add(type, FixedPoint2.Zero);
+        }
+
+        var remaining = -healAmount;
+        var keys = damage.DamageDict.Keys.ToList();
+
+        var count = keys.Count;
+
+        // Iterate backwards since we're removing items.
+        for (var i = count - 1; i >= 0; i--)
+        {
+            var type = keys[i];
+            // This is the amount we're trying to heal
+            var heal = (damage.DamageDict[type] * -amount / 100) + FixedPoint2.Epsilon + damageChange.DamageDict[type];
+
+            if (heal >= remaining)
+            {
+                // Don't remove more than we can remove. Prevents us from healing more than we'd expect...
+                damageChange.DamageDict[type] -= remaining;
+                remaining = FixedPoint2.Zero;
+                break;
+            }
+
+            remaining -= heal;
+            damageChange.DamageDict[type] -= heal;
+        }
+
+        return ChangeDamage(ent, damageChange, true, false, origin);
+    }
 }
