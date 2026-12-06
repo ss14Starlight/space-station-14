@@ -11,6 +11,10 @@
       "name": "handcuff"
     },
 	  {
+      "name": "body-overlay-1",
+      "directions": 4
+    },
+	  {
       "name": "body-overlay-2",
       "directions": 4
     },

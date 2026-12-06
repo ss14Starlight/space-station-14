@@ -16,7 +16,7 @@ public sealed partial class StorageSystem : SharedStorageSystem
     {
         base.Initialize();
         SubscribeLocalEvent<StorageComponent, BeforeExplodeEvent>(OnExploded);
-        SubscribeLocalEvent<StorageFillComponent, MapInitEvent>(OnStorageFillMapInit);
+        // SubscribeLocalEvent<StorageFillComponent, MapInitEvent>(OnStorageFillMapInit); // Starlight-edit: fully migrated to EntityTableContainerFill
     }
 
     private void OnExploded(Entity<StorageComponent> ent, ref BeforeExplodeEvent args)

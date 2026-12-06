@@ -12,13 +12,14 @@ using Content.Client.RichText;
 
 namespace Content.Client.RoundEnd
 {
-    public sealed class RoundEndSummaryWindow : DefaultWindow
+    public sealed partial class RoundEndSummaryWindow : DefaultWindow // Starlight-edit
     {
         private readonly IEntityManager _entityManager;
         public int RoundId;
 
         public RoundEndSummaryWindow(string gm, string roundEnd, TimeSpan roundTimeSpan, int roundId,
-            RoundEndMessageEvent.RoundEndPlayerInfo[] info, IEntityManager entityManager)
+            RoundEndMessageEvent.RoundEndPlayerInfo[] info, IEntityManager entityManager,
+            string cardsText = "") // Starlight-edit
         {
             _entityManager = entityManager;
 
@@ -36,6 +37,10 @@ namespace Content.Client.RoundEnd
             var roundEndTabs = new TabContainer();
             roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
             roundEndTabs.AddChild(MakePlayerManifestTab(info));
+            // Starlight-start
+            if (!string.IsNullOrWhiteSpace(cardsText))
+                roundEndTabs.AddChild(MakeCardsTab(cardsText));
+            // Starlight-end
 
             ContentsContainer.AddChild(roundEndTabs);
 
