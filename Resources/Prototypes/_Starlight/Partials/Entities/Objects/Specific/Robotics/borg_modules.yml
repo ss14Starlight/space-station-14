@@ -182,6 +182,11 @@
     - !CombineIndex:2
       hand:
         emptyRepresentative: FloorTileItemXenoborg
+    - !CombineIndex:3
+      hand:
+        whitelist:
+          tags:
+          - MicroManipulatorStockPart
 
 - type: !PartialOnly entity
   id: XenoborgModuleLaser

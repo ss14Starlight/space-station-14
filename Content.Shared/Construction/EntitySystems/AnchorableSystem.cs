@@ -155,6 +155,15 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (args.Cancelled || args.Used is not { } used)
             return;
 
+        // Starlight start
+        if (TryComp<AnchorOnlyOnStationComponent>(uid, out var onlyOnStation) &&
+            !_stationSystem.IsOnStation(uid, onlyOnStation.OnlyCountLargestGrid))
+        {
+            _popup.PopupClient(Loc.GetString(onlyOnStation.PopupMessageAnchorFail), uid, args.User);
+            return;
+        }
+        // Starlight end
+
         var xform = Transform(uid);
         if (TryComp<PhysicsComponent>(uid, out var anchorBody) &&
             !TileFree(xform.Coordinates, anchorBody))
