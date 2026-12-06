@@ -1,10 +1,10 @@
-// ReSharper disable CheckNamespace
 using Content.Server._Starlight.Medical.Body.Systems;
 using Content.Shared._FarHorizons.Silicons.HumanoidEMP;
 using Content.Shared.Examine;
 using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Damage;
 
+// ReSharper disable CheckNamespace
 namespace Content.Server._FarHorizons.Silicons.HumanoidEMP;
 
 public sealed partial class HumanoidEMPSystem
