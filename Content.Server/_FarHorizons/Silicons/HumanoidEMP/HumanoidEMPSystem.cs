@@ -56,7 +56,6 @@ public sealed partial class HumanoidEMPSystem : EntitySystem
             _stunSystem.TryKnockdown(ent, effect.KnockdownAmount, false, true, false, true);
         if (effect.StunAmount > TimeSpan.Zero)
             _stunSystem.TryAddStunDuration(ent, effect.StunAmount);
-        #endregion
         // Starlight end
         foreach (var statusEffect in effect.AdditionalEffects)
             _status.TryAddStatusEffectDuration(ent, statusEffect.Key, out _, statusEffect.Value);

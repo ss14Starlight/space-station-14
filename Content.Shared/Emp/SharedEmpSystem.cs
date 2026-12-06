@@ -187,7 +187,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
 
     private void OnResistEmpAttempt(Entity<EmpResistanceComponent> ent, ref EmpAttemptEvent args)
     {
-        #region Starlight
+        // Starlight start
         // emp is ignored if the strength is below the minimum strength or if the entity has full immunity
         if (ent.Comp.StrengthMultiplier <= 0 || args.Strength < ent.Comp.MinimumStrength)
         {
@@ -208,7 +208,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
 
         if (cap < 1f)
             args.MaxBatteryDrainFraction = MathF.Min(args.MaxBatteryDrainFraction ?? 1f, cap);
-        #endregion
+        // Starlight end
     }
 }
 
