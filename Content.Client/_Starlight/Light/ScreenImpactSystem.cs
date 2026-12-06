@@ -139,6 +139,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             color = Color.FromSrgb(type.LightColor);
 
         var radius = MathF.Max(ent.Comp.Intensity.Count, 1f);
+        var hasEligibleViewport = false;
         foreach (var viewer in _remoteControl.GetViewportEntities())
         {
             if (!TryComp<EyeComponent>(viewer, out var eyeComponent))
@@ -147,6 +148,8 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             var eye = eyeComponent.Eye;
             if (eye.Position.MapId != epicenter.MapId)
                 continue;
+
+            hasEligibleViewport = true;
 
             // The explosion reaches about as many tiles as it has intensity steps. The effect fades out at three times that.
             var distance = (eye.Position.Position - epicenter.Position).Length();
@@ -159,7 +162,8 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             Kick(viewer, amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
         }
 
-        AddWave(epicenter, radius);
+        if (hasEligibleViewport)
+            AddWave(epicenter, radius);
     }
 
     public (float Aberration, float Flash, Vector3 FlashColor) GetViewerEffects(EntityUid viewer)
