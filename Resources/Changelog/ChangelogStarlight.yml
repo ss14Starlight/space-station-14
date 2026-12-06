@@ -1,18 +1,4 @@
 Entries:
-- author: MaxAlpine
-  changes:
-  - message: (Prism) fixed lawdrobe and legaldrobe being in the wrong place (who named these things?).
-    type: Fix
-  id: 410793
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
-- author: MaxAlpine
-  changes:
-  - message: (Prism) fixed button outside TEG burn chamber being unreachable.
-    type: Fix
-  id: 410794
-  time: '2026-11-23T12:17:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7384
 - author: Floximo
   changes:
   - message: A new sleep icon shows now when a character is asleep, even if hidden in a container.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411192
   time: '2026-12-06T21:12:35.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7667
+- author: Rinary
+  changes:
+  - message: Added graphics quality presets. Now you can pick preset from Low to Ultra instead of changing each setting by yourself.
+    type: Add
+  id: 411193
+  time: '2026-12-06T21:50:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7701
+- author: Rinary
+  changes:
+  - message: Added Auto-graphics quality preset picker, it measures your FPS and decides which Quality Preset better for you.
+    type: Add
+  id: 411194
+  time: '2026-12-06T21:50:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7701
 Order: -1
