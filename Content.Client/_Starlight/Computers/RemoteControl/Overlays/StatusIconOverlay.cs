@@ -8,9 +8,11 @@ namespace Content.Client.StatusIcon;
 public sealed partial class StatusIconOverlay
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private ShowHealthIconsSystem _showHealthIcons = default!;
     private RemoteControlInterface _remoteControl = default!;
 
     private void InitializeStarlight()
         => _remoteControl = _entity.System<RemoteControlInterface>();
+
+    private void ResetHealthIconCacheForDraw()
+        => _entity.SystemOrNull<ShowHealthIconsSystem>()?.BeginStatusIconDraw();
 }
