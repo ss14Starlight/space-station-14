@@ -1,137 +1,4 @@
 Entries:
-- author: Way
-  changes:
-  - message: Slightly altered the parallax art on Space Mall to better reflect how it's meant to look.
-    type: Tweak
-  id: 410816
-  time: '2026-11-25T05:25:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7416
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed being unable to perform brain surgery on laspi.
-    type: Fix
-  id: 410817
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed patients having open incisions after finishing brain surgery despite appearing to be "closed", requiring the surgeon to open and then close them again to fix.
-    type: Fix
-  id: 410818
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed surgery step completion sometimes desyncing from the server.
-    type: Fix
-  id: 410819
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Floximo
-  changes:
-  - message: ITG resource reclaimer, a way to track alive, crit and dead people with ITG tracking implant.
-    type: Add
-  id: 410820
-  time: '2026-11-25T14:46:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7401
-- author: Floximo
-  changes:
-  - message: The salvage medic starts with it. Additional ones can be bought for the seep price of 400 tickets.
-    type: Add
-  id: 410821
-  time: '2026-11-25T14:46:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7401
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Suit storage units can now be hacked, and locked/unlocked by the Station AI.
-    type: Tweak
-  id: 410822
-  time: '2026-11-25T15:09:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7396
-- author: baltdev
-  changes:
-  - message: Increased the amount of time it takes to hijack ATS from 200 to 360 seconds.
-    type: Tweak
-  id: 410823
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: baltdev
-  changes:
-  - message: The ATS hijack beacon now must be placed on an ATS buy/sell pallet.
-    type: Tweak
-  id: 410824
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: baltdev
-  changes:
-  - message: The amount of money hijacking ATS gives now scales based on each department's balance.
-    type: Tweak
-  id: 410825
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: d270rg
-  changes:
-  - message: Made sec shields (Laser, Riot, Ballistic) wearable in back slot, similar to some weapons.
-    type: Tweak
-  id: 410826
-  time: '2026-11-25T15:46:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7327
-- author: SirLutz
-  changes:
-  - message: raised DynamicLowpop colossus spawn population from 25 to 40, and spawntime from 25 minutes to 45 minutes.
-    type: Tweak
-  id: 410827
-  time: '2026-11-25T16:20:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7422
-- author: Rinary
-  changes:
-  - message: Fixed old bug with missing texture when downloading AI with monochrome customization into intellicard.
-    type: Fix
-  id: 410828
-  time: '2026-11-25T18:52:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7423
-- author: Rinary
-  changes:
-  - message: Fixed old bug when you able to toggle item in storage even if there's not enough room.
-    type: Fix
-  id: 410829
-  time: '2026-11-25T19:19:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7425
-- author: Rinary
-  changes:
-  - message: Fixed bug when being regular player you can see other ticket(s) in your window.
-    type: Fix
-  id: 410830
-  time: '2026-11-25T19:52:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7420
-- author: Rinary
-  changes:
-  - message: Fixed old bug when default module from destroyed borg can be inserted in another borg, but can't be ejected.
-    type: Fix
-  id: 410831
-  time: '2026-11-25T19:52:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7426
-- author: Rinary
-  changes:
-  - message: Fixed small checkbox for character activation in Character Editor.
-    type: Fix
-  id: 410832
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
-- author: Rinary
-  changes:
-  - message: Fixed small group buttons in loadout section of Character Editor.
-    type: Fix
-  id: 410833
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
-- author: Rinary
-  changes:
-  - message: Fixed incorrect background color when using Pop Out future in Character Editor.
-    type: Fix
-  id: 410834
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
 - author: Johnny
   changes:
   - message: Fixed paramedic visitor's locker.
@@ -2799,4 +2666,137 @@ Entries:
   id: 411215
   time: '2026-12-06T22:51:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7726
+- author: OJG
+  changes:
+  - message: (Refinery) Gunnery sergeant.
+    type: Add
+  id: 411216
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Station goals console.
+    type: Add
+  id: 411217
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) More cell chargers.
+    type: Add
+  id: 411218
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Breaking News Console.
+    type: Add
+  id: 411219
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Updated station radio equipment.
+    type: Tweak
+  id: 411220
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Rearranged lights and cameras in the AI core.
+    type: Tweak
+  id: 411221
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Every source of EMP now has power value attached to it.
+    type: Add
+  id: 411222
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP damage that inorganic body parts take (neocyte, IPC, cybernetics) now deal damage proportional to that limb.
+    type: Add
+  id: 411223
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP strength now modifies damage dealt by square root of its value (strength 9 EMP deals 3x the damage of strength 1 EMP).
+    type: Tweak
+  id: 411224
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP effects on humanoids now require specific strength to trigger. Glitching on eyes happen on any level, but blindness only starting from 6. Slowdown on legs will happen at 4, but knockdown only at 8 (3 and 7 for IPC). Items will drop from hand at 5..
+    type: Tweak
+  id: 411225
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP chem reaction has 0.5 strength per 1u of uranium used, rounded up, with hard cap at 10.
+    type: Tweak
+  id: 411226
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP grenades have strength of 10, projectile grenades/ion rifles - 8, Ling scream - 6, EMP implant/ninja suit/zeus fist - 5.
+    type: Tweak
+  id: 411227
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Add inspect text showing EMP strength to grenades, projectile grenades and ion rifles. Add description text showing EMP strength to ling scream.
+    type: Tweak
+  id: 411228
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) The Psychologist and Gunnery Sergeant have made their way to Bagel Station.
+    type: Add
+  id: 411229
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added Station goals.
+    type: Add
+  id: 411230
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added new radio host equipment.
+    type: Add
+  id: 411231
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added janicart, a security scooter, and 2 command scooters for Captain & NT Rep.
+    type: Add
+  id: 411232
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added breaking news console.
+    type: Add
+  id: 411233
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Virologist locker.
+    type: Add
+  id: 411234
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
 Order: -1
