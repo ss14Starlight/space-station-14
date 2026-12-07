@@ -11,7 +11,6 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Verbs;
 using Content.Server.Popups;
 using Content.Shared._Starlight.Language;
-using Content.Shared._Starlight.Language.Components;
 
 namespace Content.Server._FarHorizons.Tools.HandheldRadio;
 
@@ -163,11 +162,15 @@ public sealed partial class HandheldRadioSystem : EntitySystem
 
     private void OnListen(Entity<HandheldRadioComponent> ent, ref ListenEvent args)
     {
+        var language = args.Language ?? _language.GetLanguage(args.Source);
+        if (!language.SpeechOverride.AllowRadio)
+            return;
+
         if (_recentlySent.Add((ent.Comp.CurrentFrequency, args.Source, args.Message)))
-            RelayMessage(ent, args.Source, args.Message);
+            RelayMessage(ent, args.Source, args.Message, language);
     }
 
-    private void RelayMessage(Entity<HandheldRadioComponent> radio, EntityUid source, string message)
+    private void RelayMessage(Entity<HandheldRadioComponent> radio, EntityUid source, string message, LanguagePrototype language)
     {
         if (!_frequencyCache.TryGetValue(radio.Comp.CurrentFrequency, out var freq) ||
             freq == null ||
@@ -186,10 +189,12 @@ public sealed partial class HandheldRadioSystem : EntitySystem
             if (senderTf.MapID != targetTf.MapID && !targetRadio.Comp.RecievesFromAnyMap)
                 continue;
 
-            var name = Loc.GetString("speech-name-relay", ("speaker", Name(radio, targetMeta)), ("originalName", Name(source, sourceMeta)));
-            LanguagePrototype? language = null;
-            if (TryComp(source, out LanguageSpeakerComponent? sourceLang))
-                language = _language.GetLanguage((source, sourceLang));
+            var nameEvent = new TransformSpeakerNameEvent(source, Name(source, sourceMeta));
+            RaiseLocalEvent(source, nameEvent);
+
+            var name = Loc.GetString("speech-name-relay",
+                ("speaker", Name(targetRadio, targetMeta)),
+                ("originalName", nameEvent.VoiceName));
             _chat.TrySendInGameICMessage(targetRadio, message, InGameICChatType.Whisper, ChatTransmitRange.GhostRangeLimit, nameOverride: name, checkRadioPrefix: false, languageOverride: language);
         }
     }
