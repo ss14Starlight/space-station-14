@@ -14,7 +14,8 @@ public sealed partial class ApcSystem
         var apc = ent.Comp;
         apc.NeedStateUpdate = true;
 
-        if (args.NewState == BatteryState.Full ||
+        if (args.NewState == BatteryState.Empty ||
+            args.NewState == BatteryState.Full ||
             (args.OldState != BatteryState.Empty && args.NewState != BatteryState.Empty))
             apc.BatteryRecoveryManualOverride = false;
 
