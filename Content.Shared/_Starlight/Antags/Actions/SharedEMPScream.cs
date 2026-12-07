@@ -25,4 +25,9 @@ public sealed partial class EMPScreamEvent : InstantActionEvent
 
     [DataField]
     public SoundSpecifier? ScreamSound = new SoundPathSpecifier("/Audio/Effects/changeling_shriek.ogg");
+
+    /// <summary>
+    /// Strength of the scream's EMP pulse, used to select effects and scale damage on each target.
+    /// </summary>
+    [DataField] public int Strength = 1; // Far Horizons
 }
