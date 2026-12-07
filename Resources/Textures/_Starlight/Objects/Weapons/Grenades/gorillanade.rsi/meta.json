@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "State Based Copyright",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon",
+      "copyright": "Taken from goonstation at https://github.com/goonstation/goonstation/pull/13630. Inhands by TiniestShark (github), edited by Swonki for Ape Grenade"
+    },
+    {
+      "name": "primed",
+      "copyright": "Taken from goonstation at https://github.com/goonstation/goonstation/pull/13630. Inhands by TiniestShark (github), edited by Swonki for Ape Grenade"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4,
+      "copyright": "Taken from goonstation at https://github.com/goonstation/goonstation/pull/13630. Inhands by TiniestShark (github), edited by Swonki for Ape Grenade"
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4,
+      "copyright": "Taken from goonstation at https://github.com/goonstation/goonstation/pull/13630. Inhands by TiniestShark (github), edited by Swonki for Ape Grenade"
+    }
+  ]
+}
