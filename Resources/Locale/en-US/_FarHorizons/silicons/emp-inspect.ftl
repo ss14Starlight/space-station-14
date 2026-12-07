@@ -1,1 +1,1 @@
-emp-grenade-strength-description = It produces EMP pulse with strength of {$empStrength}
+emp-grenade-strength-description = It produces an EMP pulse with a strength of {$empStrength}.

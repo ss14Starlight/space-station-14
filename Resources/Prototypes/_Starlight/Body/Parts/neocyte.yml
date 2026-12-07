@@ -285,11 +285,11 @@
         Shock: 2
         Heat: 1
     thresholds:
-      3:
+      4:
         slowdownAmount: 2.5
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.5
-      7:
+      8:
         knockdownAmount: 0.25
 
 - type: entity
@@ -303,11 +303,11 @@
         Shock: 2
         Heat: 1
     thresholds:
-      3:
+      4:
         slowdownAmount: 2.5
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.5
-      7:
+      8:
         knockdownAmount: 0.25
 
 - type: entity
@@ -320,11 +320,11 @@
       types:
         Shock: 1
     thresholds:
-      3:
+      4:
         slowdownAmount: 2.5
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.5
-      7:
+      8:
         knockdownAmount: 0.25
 
 - type: entity
@@ -337,11 +337,11 @@
       types:
         Shock: 1
     thresholds:
-      3:
+      4:
         slowdownAmount: 2.5
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.5
-      7:
+      8:
         knockdownAmount: 0.25
 
 - type: entity

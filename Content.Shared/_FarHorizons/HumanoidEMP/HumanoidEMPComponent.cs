@@ -53,7 +53,14 @@ public sealed partial class HumanoidEMPEffect
 [RegisterComponent]
 public sealed partial class HumanoidEMPComponent : Component
 {
+    /// <summary>
+    /// Effects on the body at each pulse strength. The effects of all reached tiers are combined.
+    /// </summary>
     [DataField] public Dictionary<int, HumanoidEMPEffect> Thresholds = [];
+
+    /// <summary>
+    /// Damage from the body itself, added to part damage before scaling by the pulse strength.
+    /// </summary>
     [DataField] public DamageSpecifier BaseDamage = new();
 
     [DataField] public TimeSpan EffectCooldown = TimeSpan.FromSeconds(0);
