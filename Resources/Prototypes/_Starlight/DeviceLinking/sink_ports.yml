@@ -77,3 +77,8 @@
   id: AirlockCyclerDevice
   name: signal-port-name-airlock-cycler-device
   description: signal-port-description-airlock-cycler-device
+
+- type: sinkPort
+  id: ElevatorCall
+  name: signal-port-name-elevator-call
+  description: signal-port-description-elevator-call
