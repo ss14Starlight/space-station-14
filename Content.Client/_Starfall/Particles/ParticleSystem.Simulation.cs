@@ -161,7 +161,7 @@ public sealed partial class ParticleSystem
             case EmissionShapeType.Box:
             {
                 return new Vector2(_random.NextFloat(-shape.BoxExtents.X, shape.BoxExtents.X),
-                                   _random.NextFloat(-shape.BoxExtents.Y, shape.BoxExtents.Y));
+                                    _random.NextFloat(-shape.BoxExtents.Y, shape.BoxExtents.Y));
             }
             default:
                 return Vector2.Zero;

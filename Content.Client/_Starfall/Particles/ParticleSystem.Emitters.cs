@@ -401,7 +401,7 @@ public sealed partial class ParticleSystem
         long burstCount = 0;
         foreach (var burst in prototype.Bursts)
             burstCount += Math.Max(burst.Count, 0);
-        
+
         return (int)Math.Clamp(continuousCount + burstCount, 1L, AutomaticMaxCount);
     }
 

@@ -26,12 +26,12 @@ public sealed partial class ParticleSystem
         else if (prototype.EmissionRate < 0f)
             error = $"emissionRate cannot be negative (got {prototype.EmissionRate})";
         else if (!IsCurveValid(prototype.ColorOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.AlphaOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.SizeOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.SpeedOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.ForceOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.VelocityOverLifetime, static key => key.Time) ||
-                 !IsCurveValid(prototype.EmissionOverTime, static key => key.Time))
+                    !IsCurveValid(prototype.AlphaOverLifetime, static key => key.Time) ||
+                    !IsCurveValid(prototype.SizeOverLifetime, static key => key.Time) ||
+                    !IsCurveValid(prototype.SpeedOverLifetime, static key => key.Time) ||
+                    !IsCurveValid(prototype.ForceOverLifetime, static key => key.Time) ||
+                    !IsCurveValid(prototype.VelocityOverLifetime, static key => key.Time) ||
+                    !IsCurveValid(prototype.EmissionOverTime, static key => key.Time))
             error = "curve keys must be sorted and have times between 0 and 1";
 
         if (error == null)
