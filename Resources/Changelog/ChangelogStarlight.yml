@@ -1,13 +1,6 @@
 Entries:
 - author: Teddiousbear, Starverse.
   changes:
-  - message: NTNC Encryption Key to NTNC and NTSF Headsets.
-    type: Add
-  id: 410843
-  time: '2026-11-26T10:51:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7434
-- author: Teddiousbear, Starverse.
-  changes:
   - message: Adjusted NTNC Hardsuit Explo Resist to 65%.
     type: Tweak
   id: 410844
@@ -2799,4 +2792,11 @@ Entries:
   id: 411242
   time: '2026-12-07T21:22:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7734
+- author: hermitsabee
+  changes:
+  - message: Added the syndicate synthesizer, an alternative super synthesizer that can be acquired from the traitor uplink for 2 TC.
+    type: Add
+  id: 411243
+  time: '2026-12-07T21:47:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7723
 Order: -1
