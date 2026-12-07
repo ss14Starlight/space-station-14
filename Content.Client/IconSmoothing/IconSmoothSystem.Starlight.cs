@@ -131,9 +131,8 @@ public sealed partial class IconSmoothSystem
     private LinearCorner GetLinearCorner(Entity<MapGridComponent> grid, EntityUid uid, IconSmoothComponent smooth,
         Vector2i pos, Angle rotation, EntityQuery<IconSmoothComponent> smoothQuery)
     {
-        if (GetLinearBlock(uid) != LinearSmoothSide.None)
-            return LinearCorner.None;
-
+        var blocked = GetLinearBlock(uid);
+        var right = RotatedOffset(rotation, new Vector2(1, 0));
         var front = RotatedOffset(rotation, new Vector2(0, -1));
         var candidates = _mapSystem.GetAnchoredEntities(grid.Owner, grid.Comp, pos + front);
         while (candidates.MoveNext(out var entity))
@@ -146,13 +145,22 @@ public sealed partial class IconSmoothSystem
             if (side == front || side == -front)
                 continue;
 
+            var cornerSide = side == right ? LinearSmoothSide.Right : LinearSmoothSide.Left;
+            var oppositeSide = cornerSide == LinearSmoothSide.Right ? LinearSmoothSide.Left : LinearSmoothSide.Right;
+
+            if ((blocked & cornerSide) != 0)
+                continue;
+
             if (IsLinearSideBlocked(entity.Value, pos + front, sideRotation, pos))
                 continue;
 
-            if (HasLinearPiece(grid, smooth, pos, pos - side, rotation, smoothQuery))
+            if ((blocked & oppositeSide) == 0
+                && HasLinearPiece(grid, smooth, pos, pos - side, rotation, smoothQuery))
+            {
                 return LinearCorner.None;
+            }
 
-            return side == RotatedOffset(rotation, new Vector2(1, 0)) ? LinearCorner.Right : LinearCorner.Left;
+            return cornerSide == LinearSmoothSide.Right ? LinearCorner.Right : LinearCorner.Left;
         }
 
         return LinearCorner.None;
