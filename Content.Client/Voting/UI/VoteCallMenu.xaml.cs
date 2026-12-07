@@ -288,9 +288,7 @@ namespace Content.Client.Voting.UI
         public override string Command => "votemenu";
 
         public override void Execute(IConsoleShell shell, string argStr, string[] args)
-        {
-            new VoteCallWindow().OpenCentered(); // Starlight-edit
-        }
+            => new VoteCallWindow().OpenCentered(); // Starlight-edit
     }
 
     public record struct CreateVoteOption
