@@ -1,46 +1,4 @@
 Entries:
-- author: Way
-  changes:
-  - message: Slightly altered the parallax art on Space Mall to better reflect how it's meant to look.
-    type: Tweak
-  id: 410816
-  time: '2026-11-25T05:25:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7416
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed being unable to perform brain surgery on laspi.
-    type: Fix
-  id: 410817
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed patients having open incisions after finishing brain surgery despite appearing to be "closed", requiring the surgeon to open and then close them again to fix.
-    type: Fix
-  id: 410818
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed surgery step completion sometimes desyncing from the server.
-    type: Fix
-  id: 410819
-  time: '2026-11-25T05:25:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7412
-- author: Floximo
-  changes:
-  - message: ITG resource reclaimer, a way to track alive, crit and dead people with ITG tracking implant.
-    type: Add
-  id: 410820
-  time: '2026-11-25T14:46:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7401
-- author: Floximo
-  changes:
-  - message: The salvage medic starts with it. Additional ones can be bought for the seep price of 400 tickets.
-    type: Add
-  id: 410821
-  time: '2026-11-25T14:46:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7401
 - author: Rhapsody (Pepta, Soothe)
   changes:
   - message: Suit storage units can now be hacked, and locked/unlocked by the Station AI.
@@ -2799,4 +2757,46 @@ Entries:
   id: 411215
   time: '2026-12-06T22:51:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7726
+- author: OJG
+  changes:
+  - message: (Refinery) Gunnery sergeant.
+    type: Add
+  id: 411216
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Station goals console.
+    type: Add
+  id: 411217
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) More cell chargers.
+    type: Add
+  id: 411218
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Breaking News Console.
+    type: Add
+  id: 411219
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Updated station radio equipment.
+    type: Tweak
+  id: 411220
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: OJG
+  changes:
+  - message: (Refinery) Rearranged lights and cameras in the AI core.
+    type: Tweak
+  id: 411221
+  time: '2026-12-07T00:37:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7732
 Order: -1
