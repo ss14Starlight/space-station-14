@@ -54,6 +54,7 @@ public sealed class StereoTest : GameTest
             new ResPath("/Audio/_Starlight/Admeme/horror_announcement_cult_laugh.ogg"), // Global
             new ResPath("/Audio/_Starlight/Admeme/horror_announcement_cult.ogg"), // Global
             new ResPath("/Audio/_Starlight/Admeme/horror_announcement_cult_short.ogg"), // Global
+            new ResPath("/Audio/_Starlight/Admeme/TerminatedContracts.ogg"), // Global
         ];
 
     public List<ResPath> IgnoredPaths = [
