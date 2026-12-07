@@ -103,8 +103,6 @@ public sealed partial class ParticleSystem : EntitySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
     }
 
-    private void OnGlobalBudgetChanged(int budget) => _globalBudget = budget; // Starlight
-
     public override void Shutdown()
     {
         base.Shutdown();
@@ -124,10 +122,7 @@ public sealed partial class ParticleSystem : EntitySystem
             _globalBudget = QualityBudgets[quality];
     }
 
-    private void OnGlobalBudgetChanged(int budget)
-    {
-        _globalBudget = Math.Clamp(budget, 0, HardMaxParticles);
-    }
+    private void OnGlobalBudgetChanged(int budget) => _globalBudget = Math.Clamp(budget, 0, HardMaxParticles); // Starlight
 
     public override void FrameUpdate(float frameTime)
     {
