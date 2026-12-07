@@ -75,6 +75,11 @@
     capacity: 7
     soundRack:
       collection: CockPumpAction
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      firing_pin: !type:Container
+      storagebase: !type:Container
   - type: ContainerComp
     proto: ShellShotgun
     container: storagebase
