@@ -48,5 +48,7 @@
   copyright: "made by Vincolan"
   source: "https://github.com/VINCOLAN"
 
-
-
+- files: [TerminatedContracts.ogg]
+  license: "CC-BY-4.0" # As confirmed in original description
+  copyright: "Qntum31"
+  source: "https://www.youtube.com/watch?v=BSoKxlBxHMw"
