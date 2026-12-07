@@ -8,9 +8,9 @@
     FlashlightLantern: 6
     HandheldGPSBasic: 6
     RadioHandheld: 4
-    RadioHandheldExpedition: 6
     WeaponGrapplingGun: 8
     WeaponProtoKineticAccelerator: 10
+    VehicleMotorcycleFilled: 1 # Far Horizons
   emaggedInventory: # Blimpuf
     WeaponGrapplingGunSyndie: 1 # Blimpuf
     PickaxeDiamond: 1 # Blimpuf

@@ -77,3 +77,64 @@
   result: MagazinePistolSubMachineGunPPSH
   materials:
     Steel: 350
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDBase
+  result: MagazinePistolSubMachineGunBottomMountedDDBase
+  materials:
+    Steel: 65
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDHP
+  result: MagazinePistolSubMachineGunBottomMountedDDHP
+  materials:
+    Steel: 650
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDSP
+  result: MagazinePistolSubMachineGunBottomMountedDDSP
+  materials:
+    Steel: 650
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDFMJ
+  result: MagazinePistolSubMachineGunBottomMountedDDFMJ
+  materials:
+    Steel: 650
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDIncendiary
+  result: MagazinePistolSubMachineGunBottomMountedDDIncendiary
+  materials:
+    Steel: 65
+    Plastic: 660
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDUranium
+  result: MagazinePistolSubMachineGunBottomMountedDDUranium
+  materials:
+    Steel: 65
+    Plastic: 175
+    Uranium: 650
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDAP
+  result: MagazinePistolSubMachineGunBottomMountedDDAP
+  materials:
+    Steel: 180
+    Plastic: 180
+    Uranium: 650
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSubMachineGunBottomMountedDDImprovised
+  result: MagazinePistolSubMachineGunBottomMountedDDImprovised
+  materials:
+    Steel: 325

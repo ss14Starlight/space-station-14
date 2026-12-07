@@ -450,6 +450,11 @@
     - type: Tag
       tags:
         - Wizard
+        - CanPilot
+        - FootstepSound
+        - DoorBumpOpener
+        - AnomalyHost
+        - NotLabelable
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirst

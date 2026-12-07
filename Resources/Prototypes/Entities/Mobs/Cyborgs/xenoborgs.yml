@@ -1,51 +1,55 @@
 - type: entity
-  parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
+  parent:
+  - BaseXenoborgChassis
+  - BaseXenoborgTransponder
   id: XenoborgEngi
   name: engi xenoborg
-  suffix: No Brain # Starlight edit
-  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg chassis to grow their army. This one seems to be an engineering type, as it has more tools for supporting the other Xenoborgs.
+  suffix: with brain
+  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg
+    chassis to grow their army. This one seems to be an engineering type, as it has more tools for supporting the other Xenoborgs.
   components:
   - type: BorgTransponder
     name: engi xenoborg
     sprite:
-      sprite: Mobs/Silicon/Chassis/xeno_engi.rsi
-      state: borg
+      sprite: Mobs/Silicon/chassis.rsi
+      state: xenoborg_engi
   - type: Sprite
-    sprite: Mobs/Silicon/Chassis/xeno_engi.rsi #Starlight Borg RSI Atomization
     layers:
-    - state: borg
-    - state: borg_e
-      map: ["enum.BorgVisualLayers.Light"]
+    - state: xenoborg_engi
+    - state: xenoborg_engi_e
+      map:
+      - enum.BorgVisualLayers.Light
       shader: unshaded
       visible: false
-    - state: borg_l
+    - state: xenoborg_engi_l
       shader: unshaded
-      map: ["light"]
+      map:
+      - light
       visible: false
+    - state: electrified
+      sprite: Effects/electricity.rsi
+      shader: unshaded
+      visible: false
+      map:
+      - enum.ElectrifiedLayers.Sparks
   - type: BorgChassis
-    maxModules: 8 # Starlight
-    hasMindState: borg_e
-    noMindState: borg_e_r
+    maxModules: 7
+    hasMindState: xenoborg_engi_e
+    noMindState: xenoborg_engi_e_r
     moduleWhitelist:
       tags:
       - XenoborgModuleGeneric
       - XenoborgModuleEngi
-      - BorgModuleEngineering
-      - BorgModuleGeneric
   - type: ContainerFill
     containers:
-      # Starlight edit Start
-      # borg_brain:
-      # - MMIFilled
-      # Starlight edit End
+      borg_brain:
+      - MMIFilled
       borg_module:
       - XenoborgModuleBasic
-      - BorgModuleAdvancedTool
-      - BorgModuleConstruction
-      - XenoborgModuleRCD # Starlight
-      - BorgModuleCable
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
       - XenoborgModuleAccessBreaker
-      - XenoborgModuleFireExtinguisher
+      - XenoborgModuleTileGun
   - type: ShowElectrocutionHUD
   - type: ShowHealthBars
     damageContainers:
@@ -56,54 +60,63 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
+  - type: GenericVisualizer
+    visuals:
+      enum.ElectrifiedVisuals.ShowSparks:
+        enum.ElectrifiedLayers.Sparks:
+          True:
+            visible: true
+          False:
+            visible: false
 
 - type: entity
-  parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
+  parent:
+  - BaseXenoborgChassis
+  - BaseXenoborgTransponder
   id: XenoborgHeavy
   name: heavy xenoborg
-  suffix: No Brain # Starlight edit
-  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg chassis to grow their army. This type is has heavy lasers and is covered in thick armor plates. It may be tougher, but its speed matches its brawn.
+  suffix: with brain
+  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg
+    chassis to grow their army. This type has heavy lasers and is covered in thick armor plates. It may be tougher, but
+    its speed matches its brawn.
   components:
   - type: BorgTransponder
     name: heavy xenoborg
     sprite:
-      sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
-      state: borg
+      sprite: Mobs/Silicon/chassis.rsi
+      state: xenoborg_heavy
   - type: Sprite
-    sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi #Starlight Borg RSI Atomization
     layers:
-    - state: borg
-    - state: borg_e
-      map: ["enum.BorgVisualLayers.Light"]
+    - state: xenoborg_heavy
+    - state: xenoborg_heavy_e
+      map:
+      - enum.BorgVisualLayers.Light
       shader: unshaded
       visible: false
-    - state: borg_l
+    - state: xenoborg_heavy_l
       shader: unshaded
-      map: ["light"]
+      map:
+      - light
       visible: false
   - type: BorgChassis
     maxModules: 4
-    hasMindState: borg_e
-    noMindState: borg_e_r
+    hasMindState: xenoborg_heavy_e
+    noMindState: xenoborg_heavy_e_r
     moduleWhitelist:
       tags:
       - XenoborgModuleGeneric
       - XenoborgModuleHeavy
-  - type: MovementSpeedModifier # slower
-    baseWalkSpeed : 1.2
-    baseSprintSpeed : 2.2
-  - type: MovementAlwaysTouching # it flies in space by pure will power
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.2
+    baseSprintSpeed: 2.2
+  - type: MovementAlwaysTouching
   - type: FlashImmunity
-  - type: MobThresholds # tankier
+    showInExamine: false
+  - type: MobThresholds
     thresholds:
       0: Alive
-      150: Critical # Starlight
-      400: Dead # Same as destruction threshold. Borgs act exactly like crit when dead, except for ghosting on move # Starlight
+      250: Critical
+      750: Dead
     stateAlertDict:
       Alive: BorgHealth
       Critical: BorgCrit
@@ -112,25 +125,23 @@
     allowRevives: true
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 112 # Starlight crit * 0.75
+    - trigger: !type:DamageTrigger
+        damage: 190
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           path: /Audio/Machines/warning_buzzer_xenoborg.ogg
           params:
             volume: 5
-    - trigger:
-        !type:DamageTrigger
-        damage: 400 # Starlight
+    - trigger: !type:DamageTrigger
+        damage: 750
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          PinpointerMothershipPiece: # drop a piece of core pinpointer upon being destructed (4 pieces to make a core pinpointer)
+          PinpointerMothershipPiece:
             min: 1
             max: 1
       - !type:EmptyContainersBehaviour
@@ -139,13 +150,12 @@
         - borg_module
         - cell_slot
       - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+        acts:
+        - Destruction
   - type: ContainerFill
     containers:
-      # Starlight edit Start
-      # borg_brain:
-      # - MMIFilled
-      # Starlight edit End
+      borg_brain:
+      - MMIFilled
       borg_module:
       - XenoborgModuleBasic
       - XenoborgModuleTool
@@ -156,58 +166,56 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
-  parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
+  parent:
+  - BaseXenoborgChassis
+  - BaseXenoborgTransponder
   id: XenoborgScout
   name: scout xenoborg
-  suffix: No Brain # Starlight edit
-  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg chassis to grow their army. This is a scout type, its nimble thrusters allow it to move quickly through space.
+  suffix: with brain
+  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg
+    chassis to grow their army. This is a scout type, its nimble thrusters allow it to move quickly through space.
   components:
   - type: BorgTransponder
     name: scout xenoborg
     sprite:
-      sprite: Mobs/Silicon/Chassis/xeno_scout.rsi
-      state: borg
+      sprite: Mobs/Silicon/chassis.rsi
+      state: xenoborg_scout
   - type: Sprite
-    sprite: Mobs/Silicon/Chassis/xeno_scout.rsi #Starlight Borg RSI Atomization
     layers:
-      - state: borg
-      - state: borg_e
-        map: ["enum.BorgVisualLayers.Light"]
-        shader: unshaded
-        visible: false
-      - state: borg_l
-        shader: unshaded
-        map: ["light"]
-        visible: false
-  - type: FootstepModifier # it flies instead of walking
+    - state: xenoborg_scout
+    - state: xenoborg_scout_e
+      map:
+      - enum.BorgVisualLayers.Light
+      shader: unshaded
+      visible: false
+    - state: xenoborg_scout_l
+      shader: unshaded
+      map:
+      - light
+      visible: false
+  - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHoverXenoborg
-  - type: MovementAlwaysTouching # it flies in space with tiny thrusters
+  - type: MovementAlwaysTouching
   - type: FlashImmunity
+    showInExamine: false
   - type: BorgChassis
-    maxModules: 5 # Starlight
-    hasMindState: borg_e
-    noMindState: borg_e_r
+    maxModules: 4
+    hasMindState: xenoborg_scout_e
+    noMindState: xenoborg_scout_e_r
     moduleWhitelist:
       tags:
       - XenoborgModuleGeneric
       - XenoborgModuleScout
-  - type: MovementSpeedModifier # faster
-    baseWalkSpeed : 3
-    baseSprintSpeed : 6
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 6
   - type: ContainerFill
     containers:
-      # Starlight edit Start
-      # borg_brain:
-      # - MMIFilled
-      # Starlight edit End
+      borg_brain:
+      - MMIFilled
       borg_module:
       - XenoborgModuleBasic
       - XenoborgModuleTool
@@ -218,11 +226,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
@@ -299,22 +302,15 @@
       - MMI
       borg_module:
       - XenoborgModuleBasic
-      - BorgModuleAdvancedTool
-      - BorgModuleConstruction
-      - XenoborgModuleRCD # Starlight
-      - BorgModuleCable
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
       - XenoborgModuleAccessBreaker
-      - XenoborgModuleFireExtinguisher
+      - XenoborgModuleTileGun
   - type: ItemSlots
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHighPrinted
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: XenoborgHeavy
@@ -335,11 +331,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHighPrinted
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: XenoborgScout
@@ -360,11 +351,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHighPrinted
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: XenoborgStealth
@@ -386,8 +372,3 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHighPrinted
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End

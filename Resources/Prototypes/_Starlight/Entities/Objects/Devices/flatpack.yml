@@ -298,3 +298,18 @@
     - state: overlay
       color: "#9FED58"
     - state: icon-default
+
+- type: entity
+  parent: BaseFlatpack
+  id: StationGoalsConsoleFlatpack
+  name: station goals console flatpack
+  description: A flatpack used for constructing a Station Goals console.
+  components:
+  - type: Flatpack
+    entity: ComputerStationGoals
+  - type: Sprite
+    layers:
+    - state: base
+    - state: overlay
+      color: "#52B4E9"
+    - state: icon-default
