@@ -82,6 +82,7 @@ namespace Content.Server.Voting.Managers
                     break;
                 // Starlight-start
                 case StandardVoteType.ExtendLobby:
+                    timeoutVote = false;
                     CreateExtendLobbyVote(initiator);
                     break;
                 // Starlight-end

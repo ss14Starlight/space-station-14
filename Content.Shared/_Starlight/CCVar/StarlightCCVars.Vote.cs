@@ -55,10 +55,16 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("vote.extend_lobby_time", 120, CVar.SERVERONLY);
 
     /// <summary>
-    /// How many times the lobby can be extended by vote in a single lobby.
+    /// How many lobby extension votes can be called in a single lobby, whether they pass or not.
     /// </summary>
-    public static readonly CVarDef<int> VoteExtendLobbyMaxExtensions =
-        CVarDef.Create("vote.extend_lobby_max_extensions", 2, CVar.SERVERONLY);
+    public static readonly CVarDef<int> VoteExtendLobbyMaxCalls =
+        CVarDef.Create("vote.extend_lobby_max_calls", 2, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Cooldown in seconds before another lobby extension vote can be called.
+    /// </summary>
+    public static readonly CVarDef<int> VoteExtendLobbyCooldown =
+        CVarDef.Create("vote.extend_lobby_cooldown", 60, CVar.SERVERONLY);
 
     /// <summary>
     /// Ratio of "yes" votes required for the lobby extension vote to pass.

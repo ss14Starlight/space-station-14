@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client._Starlight.Voting;
 using Content.Client._Starlight.Voting.UI;
 using Content.Client.Gameplay;
 using Content.Shared.Administration;
@@ -194,15 +193,7 @@ namespace Content.Client.Voting.UI
 
             if (!isAvailable)
             {
-                // Starlight-start
-                if (timeout == TimeSpan.Zero
-                    && typeKey == StandardVoteType.ExtendLobby
-                    && _entityManager.System<ExtendLobbyVoteSystem>().GetBlockReasonText() is { } blockReason)
-                {
-                    VoteTypeTimeoutLabel.Text = blockReason;
-                }
-                else if (timeout == TimeSpan.Zero)
-                // Starlight-end
+                if (timeout == TimeSpan.Zero)
                 {
                     VoteTypeTimeoutLabel.Text = Loc.GetString("ui-vote-type-not-available");
                 }

@@ -71,7 +71,7 @@ public sealed partial class VoteCallWindow : BaseWindow
             _votekickReasonButton.AddItem(Loc.GetString(key), (int) reason);
 
         BuildTabs();
-        VoteTabs.OnTabChanged += _ => UpdateStatus();
+        VoteTabs.OnTabChanged += _ => OnTabChanged();
         SelectFirstAvailableTab();
 
         _state.OnStateChanged += OnStateChanged;
@@ -159,6 +159,14 @@ public sealed partial class VoteCallWindow : BaseWindow
         box.AddChild(_votekickNotTrustedLabel);
         box.AddChild(warning);
         return box;
+    }
+
+    private void OnTabChanged()
+    {
+        if (_currentType == StandardVoteType.Votekick)
+            _votingSystem.RequestVotePlayerList();
+
+        UpdateStatus();
     }
 
     private void SelectFirstAvailableTab()

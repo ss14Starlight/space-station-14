@@ -21,8 +21,17 @@ public sealed partial class ExtendLobbyVoteSystem : EntitySystem
 
     private static readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(1);
 
+    /// <summary>
+    /// How many extension votes were called in the current lobby, including failed ones.
+    /// </summary>
     [ViewVariables]
-    public int Extensions;
+    public int Calls;
+
+    /// <summary>
+    /// Increases every time a new lobby starts, so a vote can tell whether its lobby is still active.
+    /// </summary>
+    [ViewVariables]
+    public int LobbyId { get; private set; }
 
     [ViewVariables]
     public ExtendLobbyVoteBlockReason BlockReason { get; private set; } = ExtendLobbyVoteBlockReason.NotInLobby;
@@ -53,9 +62,9 @@ public sealed partial class ExtendLobbyVoteSystem : EntitySystem
         UpdateBlockReason();
     }
 
-    public void AddExtension()
+    public void AddCall()
     {
-        Extensions++;
+        Calls++;
         UpdateBlockReason();
     }
 
@@ -67,7 +76,7 @@ public sealed partial class ExtendLobbyVoteSystem : EntitySystem
         if (_ticker.RunLevel != GameRunLevel.PreRoundLobby || _ticker.LobbyCountdownEnd == TimeSpan.Zero)
             return ExtendLobbyVoteBlockReason.NotInLobby;
 
-        if (Extensions >= _cfg.GetCVar(StarlightCCVars.VoteExtendLobbyMaxExtensions))
+        if (Calls >= _cfg.GetCVar(StarlightCCVars.VoteExtendLobbyMaxCalls))
             return ExtendLobbyVoteBlockReason.LimitReached;
 
         if (_ticker.Paused)
@@ -96,7 +105,10 @@ public sealed partial class ExtendLobbyVoteSystem : EntitySystem
     private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
     {
         if (ev.New == GameRunLevel.PreRoundLobby)
-            Extensions = 0;
+        {
+            Calls = 0;
+            LobbyId++;
+        }
 
         UpdateBlockReason();
     }
