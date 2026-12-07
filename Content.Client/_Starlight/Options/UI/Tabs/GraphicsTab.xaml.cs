@@ -108,8 +108,7 @@ public sealed partial class GraphicsTab
         ColorGradingStrengthSlider.Visible = ColorGradingCheckBox.Pressed;
         GlobalIlluminationRaysSlider.Visible = GlobalIlluminationCheckBox.Pressed;
         GlobalIlluminationStarlightCheckBox.Visible = GlobalIlluminationCheckBox.Pressed;
-        if (_surfaceColorRow != null)
-            _surfaceColorRow.Visible = GlobalIlluminationCheckBox.Pressed;
+        _surfaceColorRow?.Visible = GlobalIlluminationCheckBox.Pressed;
         NightVisionStrengthSlider.Visible = NightVisionCheckBox.Pressed;
         VignetteStrengthSlider.Visible = VignetteCheckBox.Pressed;
         BloomSettings.Visible = BloomCheckBox.Pressed;
