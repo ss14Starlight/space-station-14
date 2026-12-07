@@ -16,6 +16,7 @@ using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared.NodeContainer;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 using Robust.Shared.Map;

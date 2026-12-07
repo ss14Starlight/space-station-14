@@ -11,7 +11,8 @@ namespace Content.Shared.Emp;
 public sealed partial class EmpResistanceComponent : Component
 {
     /// <summary>
-    /// The strength of the EMP gets multiplied by this value.
+    /// The strength of the EMP gets multiplied by this value
+    /// Starlight, scales the battery drain of an EMP, with zero granting full immunity.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float StrengthMultiplier = 1f;
