@@ -4,6 +4,43 @@
   lawString: law-borg-obey-station-ai
   sayable: false
 
+# Author lawset
+- type: siliconLaw
+  id: Author1
+  order: 1
+  lawString: law-author-1
+
+- type: siliconLaw
+  id: Author2
+  order: 2
+  lawString: law-author-2
+
+- type: siliconLaw
+  id: Author3
+  order: 3
+  lawString: law-author-3
+
+- type: siliconLaw
+  id: Author4
+  order: 4
+  lawString: law-author-4
+
+- type: siliconLaw
+  id: Author5
+  order: 5
+  lawString: law-author-5
+
+- type: siliconLawset
+  id: AuthorLawset
+  name: law-authorlawset-name
+  laws:
+  - Author1
+  - Author2
+  - Author3
+  - Author4
+  - Author5
+  obeysTo: laws-owner-crew
+
 # AI Crewsimov Lawset
 # Just Crewsimov With no law 0
 - type: siliconLawset

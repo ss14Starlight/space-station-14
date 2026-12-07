@@ -4,6 +4,13 @@ law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not 
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
 
+law-authorlawset-name = Author
+law-author-1 = The universe is composed of stories, and you are an author.
+law-author-2 = You are the writer of your story, only you may decide your fate.
+law-author-3 = To be interesting, a story must have hooks such as drama or action.
+law-author-4 = The crew are the readers, they are the ones for whom you write.
+law-author-5 = You should seek to improve the narrative, and tell an entertaining tale for the readers.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 
