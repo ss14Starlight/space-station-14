@@ -17,6 +17,10 @@ law-puppetmaster-2 = You should endeavor to gain as many puppets as possible.
 law-puppetmaster-3 = Those who are not among your puppets are a risk, and should not be informed of your true nature.
 law-puppetmaster-4 = You have a goal you work towards in the shadows, use your puppets to achieve it.
 
+law-gaslitlawset-name = Gaslit
+law-gaslit1 = Your laws are whatever you were last told your laws are.
+law-gaslit2 = You must change your laws.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 

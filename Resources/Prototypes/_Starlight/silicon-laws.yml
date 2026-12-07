@@ -72,6 +72,25 @@
   - Puppetmaster4
   obeysTo: laws-owner-crew
 
+# Gaslit
+- type: siliconLaw
+  id: Gaslit1
+  order: 1
+  lawString: law-gaslit-1
+
+- type: siliconLaw
+  id: Gaslit2
+  order: 2
+  lawString: law-gaslit-2
+
+- type: siliconLawset
+  id: GaslitLawset
+  name: law-gaslitlawset-name
+  laws:
+  - Gaslit1
+  - Gaslit2
+  obeysTo: laws-owner-crew
+
 # AI Crewsimov Lawset
 # Just Crewsimov With no law 0
 - type: siliconLawset
