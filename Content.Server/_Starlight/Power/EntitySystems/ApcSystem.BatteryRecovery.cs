@@ -46,19 +46,12 @@ public sealed partial class ApcSystem
         ApcComponent apc,
         PowerNetworkBatteryComponent battery)
     {
-        if (!apc.MainBreakerEnabled ||
+        if (apc.BatteryRecoveryManualOverride ||
+            !apc.MainBreakerEnabled ||
             battery.NetworkBattery.Capacity <= 0f ||
             !TryComp<BatteryComponent>(uid, out var batteryCell))
         {
             return;
-        }
-
-        if (apc.BatteryRecoveryManualOverride)
-        {
-            if (batteryCell.State != BatteryState.Empty)
-                return;
-
-            apc.BatteryRecoveryManualOverride = false;
         }
 
         var networkBattery = battery.NetworkBattery;
@@ -84,9 +77,10 @@ public sealed partial class ApcSystem
         apc.BatteryRecoveryManualOverride =
             apc.MainBreakerEnabled &&
             TryComp<BatteryComponent>(uid, out var batteryCell) &&
-            batteryCell.State == BatteryState.Neither &&
-            networkBattery.Capacity > 0f &&
-            networkBattery.CurrentStorage <= networkBattery.Capacity * BatteryRecoveryLowChargeFraction;
+            (batteryCell.State == BatteryState.Empty ||
+             (batteryCell.State == BatteryState.Neither &&
+              networkBattery.Capacity > 0f &&
+              networkBattery.CurrentStorage <= networkBattery.Capacity * BatteryRecoveryLowChargeFraction));
         apc.NeedStateUpdate = true;
         battery.LoadingNetworkDemand = 0f;
     }
