@@ -84,12 +84,23 @@
   materials:
     Cloth: 600
     Plasteel: 1900
+
 - type: latheRecipe
   id: KnuckleDustersTA
   result: ClothingHandsKnuckleDusters
   completetime: 60
   materials:
     Plasteel: 600
+
+- type: latheRecipe
+  id: SlicerAnvil
+  result: WeaponMakeshiftSlicer
+  completetime: 90
+  materials:
+    Plasteel: 600
+    Steel: 1500
+    Plastic: 600
+    Wood: 200
 
 # ARMOR
 - type: latheRecipe
