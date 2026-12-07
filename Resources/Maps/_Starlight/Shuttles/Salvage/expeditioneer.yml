@@ -2814,6 +2814,7 @@ entities:
     - type: AccessReader
       accessListsOriginal:
       - - Command
+      - - Salvage
     - type: Label
       currentLabel: Expeditioneer
     - type: NameModifier
@@ -2878,7 +2879,7 @@ entities:
       pos: -21.5,14.5
     - type: AccessReader
       accessListsOriginal:
-      - - Engineering
+      - - Salvage
     - type: Lock
       locked: False
     - type: EntityStorage
