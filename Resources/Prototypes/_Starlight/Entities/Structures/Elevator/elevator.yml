@@ -1,11 +1,11 @@
 - type: entity
   parent: Airlock
-  id: AirlockElevator
-  name: elevator door
-  description: elevator door
+  id: AirlockElevatorBase
+  abstract: true
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Doors/Airlocks/Standard/mining_cargo_3x1.rsi
+    snapCardinals: false
   - type: Fixtures
     fixtures:
       fix1:
@@ -24,10 +24,7 @@
     airBlocked: false
   - type: Occluder
     enabled: false
-  - type: NavMapBeacon
-    color: "#D4A017"
-  - type: AutoLinkReceiver
-    channel: ElevatorCall
+  - type: Docking
   - type: Paintable
     group: null
   - type: Destructible
@@ -51,6 +48,55 @@
     - Inedible
 
 - type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevator
+  name: elevator door
+  description: elevator door
+  components:
+  - type: Sprite
+    rotation: 3.141592653589793 rad
+  - type: NavMapBeacon
+    color: "#D4A017"
+  - type: DeviceLinkSink
+    ports:
+    - ElevatorCall
+  - type: AutoLinkReceiver
+    channel: ElevatorCall
+  - type: Elevator
+    cabin: /Maps/_Starlight/Elevator/lift_cabin.yml
+    outpost: /Maps/_Starlight/Elevator/mining_outpost.yml
+    biome: Lava
+    dungeons:
+    - Mineshaft
+    - LavaBrig
+
+- type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevatorCabin
+  name: elevator door
+  description: elevator door
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: ElevatorCabin
+  - type: DeviceLinkSink
+    ports:
+    - ElevatorCall
+  - type: AutoLinkReceiver
+    channel: ElevatorCall
+
+- type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevatorOutpost
+  name: elevator door
+  description: elevator door
+  components:
+  - type: Sprite
+    rotation: 3.141592653589793 rad
+  - type: NavMapBeacon
+    color: "#D4A017"
+
+- type: entity
   parent: SignalButton
   id: SignalButtonElevatorCall
   name: elevator call button
@@ -58,3 +104,43 @@
   components:
   - type: AutoLinkTransmitter
     channel: ElevatorCall
+
+- type: entity
+  parent: BaseStructure
+  id: ElevatorConsole
+  name: elevator console
+  description: Sends the elevator to the other floor. The screen shows where it is going.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Machines/elevator_console.rsi
+    layers:
+    - state: elevator-console
+    - state: idle
+      shader: unshaded
+      map: [ "enum.ElevatorConsoleLayers.Screen" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ElevatorConsoleVisuals.State:
+        enum.ElevatorConsoleLayers.Screen:
+          Idle: { state: idle }
+          Up: { state: up }
+          Down: { state: down }
+  - type: InteractionOutline
+  - type: UseDelay
+    delay: 0.5
+  - type: SignalSwitch
+    onPort: Pressed
+    offPort: Pressed
+    statusPort: Pressed
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: WirelessNetworkConnection
+    range: 200
+  - type: DeviceLinkSource
+    ports:
+    - Pressed
+  - type: AutoLinkTransmitter
+    channel: ElevatorCall
+  - type: Destructible
+    thresholds: []
