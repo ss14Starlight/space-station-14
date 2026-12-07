@@ -13,12 +13,12 @@ using Content.Server.Chat.Systems;
 
 namespace Content.Server.FarHorizons.Tools.HandheldRadio.Systems;
 
-public sealed class HandheldRadioSystem : EntitySystem
+public sealed partial class HandheldRadioSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly InteractionSystem _interaction = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private InteractionSystem _interaction = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     private Dictionary<float, HashSet<HandheldRadioComponent>> frequencyCache = new();
 
