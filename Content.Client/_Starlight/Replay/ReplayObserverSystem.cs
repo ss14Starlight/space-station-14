@@ -45,6 +45,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
     private bool _drawFov;
     private bool _drawLight = true;
     private bool _personalLight;
+    private bool _halfBright;
     private bool _ghostsVisible = true;
 
     public bool IsReplayActive => _replayPlayback.Replay != null;
@@ -61,21 +62,14 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         // Replay playback only runs Update for systems that opt in to running outside prediction.
         UpdatesOutsidePrediction = true;
 
-        SubscribeLocalEvent<ReplaySpectatorComponent, LocalPlayerAttachedEvent>(OnAttached);
-        SubscribeLocalEvent<ReplaySpectatorComponent, ToggleGhostsActionEvent>(OnToggleGhosts);
-        SubscribeLocalEvent<ReplaySpectatorComponent, ToggleGhostHearingActionEvent>(OnToggleHearing);
-        SubscribeLocalEvent<ReplaySpectatorComponent, ReplayTogglePlayerOverlayActionEvent>(OnTogglePlayerOverlay);
-        SubscribeLocalEvent<ReplaySpectatorComponent, ReplayToggleStatusIconsActionEvent>(OnToggleStatusIcons);
-        SubscribeLocalEvent<ReplaySpectatorComponent, ReplayToggleWeatherActionEvent>(OnToggleWeather);
-
         _replayPlayback.ReplayPlaybackStarted += OnPlaybackStarted;
         _replayPlayback.ReplayPlaybackStopped += OnPlaybackStopped;
         _replayPlayback.BeforeApplyState += OnBeforeApplyStateFollow;
 
         InitializeRoundSummary();
         InitializeViewer();
-        InitializeLaws();
         InitializeAudio();
+        InitializeSeekBar();
     }
 
     public override void Shutdown()
@@ -88,6 +82,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         ShutdownRoundSummary();
         ShutdownViewer();
+        ShutdownSeekBar();
     }
 
     private void OnPlaybackStarted(MappingDataNode yamlMappingNode, List<object> objects) => ResetState();
@@ -108,6 +103,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         _drawFov = false;
         _drawLight = true;
         _personalLight = false;
+        _halfBright = false;
         _ghostsVisible = true;
         _hearAll = true;
         _overlayEnabled = false;
@@ -116,14 +112,20 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         _statusIconsEnabled = true;
         _statusIconsShown = false;
         _statusIconsAction = null;
+        _factionIconsEnabled = false;
+        _factionIconsShown = false;
+        _factionIconsAction = null;
+        DetachRoundTimeControls();
         _viewing.Clear();
         _pendingViews.Clear();
         _refollowCore = null;
         _refollowOldEye = null;
         _radarAccumulator = 0f;
+        _releasedSeekBar = null;
         CloseSolutionWindows();
     }
 
+    [SubscribeLocalEvent]
     private void OnAttached(EntityUid uid, ReplaySpectatorComponent component, LocalPlayerAttachedEvent args)
     {
         // Spectated recorded mobs also get ReplaySpectatorComponent.
@@ -140,6 +142,8 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         if (!IsReplayActive)
             return;
 
+        UpdateSeekBar();
+
         if (_pendingSetup is { } pending)
         {
             _pendingSetup = null;
@@ -152,6 +156,8 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         UpdatePlayerOverlay(frameTime, IsHudHidden());
         UpdateStatusIcons();
+        UpdateFactionIcons();
+        UpdateRoundTimeWidget();
         EnsureStatusIconOverlay();
         UpdateActionsBarOffset();
         UpdateRadar(frameTime);
@@ -203,6 +209,7 @@ public sealed partial class ReplayObserverSystem : EntitySystem
         _statusIconsShown = false; // A fresh observer has none of the HUD components yet.
 
         AddWeatherAction(uid);
+        AddFactionIconsAction(uid);
 
         ApplyViewSettings(uid);
         _ghost.ToggleGhostVisibility(_ghostsVisible);
@@ -220,6 +227,8 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         if (_lights.TryGetLight(uid, out var light))
             _lights.SetEnabled(uid, _personalLight, light);
+
+        _ghost.SetHalfBright(_halfBright);
     }
 
     private void SaveViewSettings(EntityUid uid)
@@ -232,8 +241,11 @@ public sealed partial class ReplayObserverSystem : EntitySystem
 
         if (_lights.TryGetLight(uid, out var light))
             _personalLight = light.Enabled;
+
+        _halfBright = _ghost.HalfBright;
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleGhosts(EntityUid uid, ReplaySpectatorComponent component, ToggleGhostsActionEvent args)
     {
         // GhostSystem does the toggle and ignores handled events, so leave this unhandled.

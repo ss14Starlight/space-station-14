@@ -82,6 +82,7 @@
   - AssistantManagerOuterClothing
   - AssistantManagerShoes
   - Survival
+  - Glasses
   - Trinkets
   - Scarves
   - Pins
@@ -109,10 +110,10 @@
   id: JobMiningSpecialist
   groups:
   - GroupTankHarness # for Vox
-  - SalvageSpecialistBackpack
+  - MiningSpecialistBackpack
   - MiningSpecialistJumpsuit
-  - SalvageSpecialistOuterClothing
-  - SalvageSpecialistShoes
+  - MiningSpecialistOuterClothing
+  - MiningSpecialistShoes
   - MiningSpecialistPDA
   - Glasses
   - Survival

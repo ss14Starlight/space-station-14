@@ -1,3 +1,7 @@
+// Starlight-start
+// StorageFill is fully migrated to EntityTableContainerFill, so its fill logic is disabled.
+// See Content.Shared/Storage/Components/StorageFillComponent.cs.
+/*
 using System.Linq;
 using Content.Server.Spawners.Components;
 using Content.Shared.Item;
@@ -111,3 +115,5 @@ public sealed partial class StorageSystem
         }
     }
 }
+*/
+// Starlight-end

@@ -329,8 +329,6 @@
     maxAngle: 30
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/m90.ogg
-      params:
-        volume: 1
     angleIncrease: 3
     angleDecay: 10
     shotsPerBurst: 3
@@ -447,7 +445,7 @@
       map:
       - "enum.GunVisualLayers.Mag"
   - type: Clothing
-    sprite: _Starlight/Objects/Weapons/Guns/Rifles/m16.rsi
+    sprite: _Starlight/Objects/Weapons/Guns/Rifles/impact_bolt_rifle.rsi
   - type: Item
     size: Huge
     shape:
@@ -520,7 +518,7 @@
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/deagle.ogg
     minAngle: 6
     maxAngle: 20
-    angleIncrease: 1.5
+    angleIncrease: 3
     angleDecay: 12
   - type: GunWieldBonus
     minAngle: 0
@@ -553,3 +551,7 @@
       gun_chamber: !type:ContainerSlot ""
       firing_pin: !type:Container
   - type: Appearance
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true

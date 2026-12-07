@@ -1,28 +1,37 @@
 using System.Collections.Concurrent;
 using System.Linq;
+using Content.Server._Starlight.Silicons;
 using Content.Server._Starlight.TextToSpeech;
 using Content.Server.Chat.Systems;
 using Content.Server.Construction;
+using Content.Server.DeviceLinking.Systems;
 using Content.Server.Movement.Systems;
 using Content.Server.Popups;
+using Content.Server.Wires;
 using Content.Shared._Afterlight.Silicons.Borgs;
 using Content.Shared._DEN.QuickConstruction.Components;
 using Content.Shared._DEN.QuickConstruction.Events;
 using Content.Shared._Starlight.Chat;
 using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Hands;
+using Content.Shared._Starlight.Medical.Body.Events;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
+using Content.Shared.Alert;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Body.Organ;
 using Content.Shared.Chat;
 using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.CombatMode;
 using Content.Shared.Construction;
+using Content.Shared.Body.Systems;
+using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DragDrop;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
@@ -35,7 +44,6 @@ using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
-using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Power;
 using Content.Shared.Power.Components;
@@ -44,11 +52,14 @@ using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.StatusIcon.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
+using Content.Shared.Wires;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -59,15 +70,21 @@ using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 using static Content.Server.Chat.Systems.ChatSystem;
 // Starlight
 
 namespace Content.Server._Starlight.Computers.RemoteControl;
 
-public sealed partial class RemoteControlConsoleSystem : EntitySystem
+public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlConsoleSystem
 {
+    private const int PlayerPossessionRemoteControlPower = 50;
+
     private readonly HashSet<EntityUid> _pendingBorgRefreshes = new();
     private readonly HashSet<(EntityUid Console, EntityUid Chassis)> _pendingRemoteBorgActivations = new();
     private readonly HashSet<(EntityUid UiEntity, Enum UiKey, EntityUid Controller)> _pendingRemoteUiMirrors = new();
@@ -75,6 +92,11 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     private readonly HashSet<(EntityUid Console, EntityUid UiEntity, Enum UiKey, EntityUid Controller, EntityUid Remote)>
         _remoteUiMirrors = new();
     private readonly Dictionary<EntityUid, HashSet<EntityUid>> _remoteActionOverrides = new();
+    private readonly Dictionary<EntityUid, TimeSpan> _channelChangeAttempts = new();
+    private readonly Dictionary<EntityUid, (EntityUid RemoteEntity, Dictionary<AlertKey, AlertState> Alerts)>
+        _remoteAlertStateSnapshots = new();
+    private static readonly TimeSpan _remoteAlertStateSyncInterval = TimeSpan.FromSeconds(1);
+    private TimeSpan _nextRemoteAlertStateSync;
 
     private readonly Dictionary<EntityUid, (EntityUid Storage, EntityUid Controller, EntityUid Remote)>
         _remoteStorageUiActors = new();
@@ -96,12 +118,15 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedBorgSystem _borg = default!;
     [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private SharedRemoteControlConsoleSystem _sharedRemoteControl = default!;
+    [Dependency] private RemoteControlBrainSystem _remoteControlBrains = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private PopupSystem _popup = default!;
@@ -110,6 +135,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     [Dependency] private TTSSystem _tts = default!;
 
     [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private WiresSystem _wires = default!;
 
     // Dependency fields not read only. Ignore IDE0044.
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -117,31 +143,92 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
 
     public override void Initialize()
     {
+        base.Initialize();
+
+        SubscribeAllEvent<HeavyAttackEvent>(OnRemoteHeavyAttack);
         SubscribeAllEvent<TypingChangedEvent>(OnRemoteControllerTypingChanged);
         Subs.BuiEvents<RemoteControlConsoleComponent>(RemoteControlUIKey.Key,
             subs =>
             {
-                subs.Event<BoundUIClosedEvent>(OnUiClosed);
-                subs.Event<RemoteControlToggleMessage>(OnToggleControl);
-                subs.Event<RemoteControlToggleKnockdownMessage>(OnRemoteToggleKnockdown);
-                subs.Event<RemoteControlInteractionMessage>(OnRemoteInteraction);
+                subs.Event<RemoteControlCloseQuickConstructionMessage>(OnRemoteCloseQuickConstruction);
+                subs.Event<RemoteControlDragDropMessage>(OnRemoteDragDrop);
                 subs.Event<RemoteControlBuildConstructionMessage>(OnRemoteBuildConstruction);
                 subs.Event<RemoteControlBuildItemConstructionMessage>(OnRemoteBuildItemConstruction);
-                subs.Event<RemoteControlActionMessage>(OnRemoteAction);
-                subs.Event<RemoteControlTargetActionMessage>(OnRemoteTargetAction);
-                subs.Event<RemoteControlHandMessage>(OnRemoteHand);
-                subs.Event<RemoteControlInventoryMessage>(OnRemoteInventory);
+                subs.Event<RemoteControlOpenSettingsMessage>(OnOpenSettings);
             });
+        Subs.BuiEvents<RemoteControlConsoleComponent>(RemoteControlSettingsUIKey.Key,
+            subs => subs.Event<RemoteControlSetChannelMessage>(OnSetRemoteControlChannel));
         CommandBinds.Builder
             .BindBefore(ContentKeyFunctions.ToggleKnockdown,
                 new RemoteToggleKnockdownInputCmdHandler(this),
                 typeof(SharedStunSystem))
-            .BindBefore(ContentKeyFunctions.ReleasePulledObject,
-                new RemoteReleasePulledObjectInputCmdHandler(this),
-                typeof(PullingSystem))
             .Register<RemoteControlConsoleSystem>();
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
         _hands.OnHandSetActive += OnHandSetActive;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteControlConsoleInit(EntityUid uid, RemoteControlConsoleComponent component, ComponentInit args)
+        => _deviceLink.EnsureSourcePorts(uid, RemoteControlConsoleComponent.RemoteControlPort);
+
+    [SubscribeLocalEvent]
+    private void OnRemoteControlConsoleMapInit(Entity<RemoteControlConsoleComponent> entity, ref MapInitEvent args)
+    {
+        if (!TryComp<DeviceLinkSourceComponent>(entity.Owner, out var source))
+            return;
+
+        var linkedSinks = _deviceLink.GetLinkedSinks((entity.Owner, source), RemoteControlConsoleComponent.RemoteControlPort);
+        foreach (var sinkUid in linkedSinks)
+        {
+            if (!_deviceLink.GetLinks(entity.Owner, sinkUid, source).Contains((
+                    RemoteControlConsoleComponent.RemoteControlPort,
+                    RemoteControlBrainComponent.ControllablePort))
+                || !TryComp<RemoteControlBrainComponent>(sinkUid, out var brain))
+                continue;
+
+            CopyRemoteControlChannelAndDisconnect(entity.Owner, entity.Comp, sinkUid, brain);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteControlConsoleNewLink(EntityUid uid, RemoteControlConsoleComponent component, NewLinkEvent args)
+    {
+        if (args.Source != uid
+            || args.SourcePort != RemoteControlConsoleComponent.RemoteControlPort
+            || args.SinkPort != RemoteControlBrainComponent.ControllablePort
+            || !TryComp<RemoteControlBrainComponent>(args.Sink, out var brain))
+            return;
+
+        CopyRemoteControlChannelAndDisconnect(uid, component, args.Sink, brain);
+    }
+
+    private void CopyRemoteControlChannelAndDisconnect(
+        EntityUid consoleUid,
+        RemoteControlConsoleComponent console,
+        EntityUid brainUid,
+        RemoteControlBrainComponent brain)
+    {
+        if (!_remoteControlBrains.TryGetBrain(brain.Channel, out var registeredBrain)
+            || registeredBrain != brainUid)
+            return;
+
+        console.Channel = brain.Channel;
+        Dirty(consoleUid, console);
+        SetRemoteBrain((consoleUid, console), brainUid);
+        Timer.Spawn(TimeSpan.FromMilliseconds(1), () =>
+        {
+            if (TerminatingOrDeleted(consoleUid)
+                || TerminatingOrDeleted(brainUid)
+                || !TryComp<DeviceLinkSourceComponent>(consoleUid, out var source)
+                || !_deviceLink.GetLinks(consoleUid, brainUid, source).Contains((
+                    RemoteControlConsoleComponent.RemoteControlPort,
+                    RemoteControlBrainComponent.ControllablePort)))
+                return;
+
+            _deviceLink.ToggleLink(null, consoleUid, brainUid,
+                RemoteControlConsoleComponent.RemoteControlPort,
+                RemoteControlBrainComponent.ControllablePort);
+        });
     }
 
     [SubscribeLocalEvent]
@@ -238,14 +325,14 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
 
         if (args.User is not { } user
             || entity.Comp.Controller is not null
-            || !_actionBlocker.CanConsciouslyPerformAction(user)
-            || !_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
+            || !_actionBlocker.CanConsciouslyPerformAction(user))
         {
             args.Cancelled = true;
             return;
         }
 
-        if (!CanRemoteControlTarget(entity.Owner, remoteEntity, user, entity.Comp.PreviousRelayEntity))
+        if (_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity)
+            && !CanRemoteControlTarget(entity.Owner, remoteEntity, user, entity.Comp))
             args.Cancelled = true;
     }
 
@@ -258,26 +345,44 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         if (args.Activated)
         {
             if (args.User is not { } controller
-                || entity.Comp.Controller is not null
-                || !_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
+                || entity.Comp.Controller is not null)
                 return;
 
             entity.Comp.Users.Add(controller);
+            _ui.OpenUi((entity.Owner, null), RemoteControlSettingsUIKey.Key, controller);
+
+            if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
+                return;
+
             if (!SetController(entity.Owner, entity.Comp, controller, remoteEntity, false))
             {
-                entity.Comp.Users.Remove(controller);
-                DeactivateToyRemote(entity.Owner, entity.Comp);
+                RemoveRemoteUser(entity.Owner, entity.Comp, controller);
+                DeactivateToyRemote(entity.Owner, entity.Comp, controller);
             }
 
             return;
         }
 
-        if (entity.Comp.Controller is not { } activeController
-            || !_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var controlledEntity))
+        if (entity.Comp.Controller is not { } activeController)
+        {
+            foreach (var user in entity.Comp.Users.ToArray())
+            {
+                RemoveRemoteUser(entity.Owner, entity.Comp, user);
+                _ui.CloseUi((entity.Owner, null), RemoteControlSettingsUIKey.Key, user);
+            }
+
+            if (args.User is { } requestingUser)
+                _ui.CloseUi((entity.Owner, null), RemoteControlSettingsUIKey.Key, requestingUser);
+
+            return;
+        }
+
+        if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var controlledEntity))
             return;
 
         SetController(entity.Owner, entity.Comp, null, controlledEntity, false);
-        entity.Comp.Users.Remove(activeController);
+        RemoveRemoteUser(entity.Owner, entity.Comp, activeController);
+        _ui.CloseUi((entity.Owner, null), RemoteControlSettingsUIKey.Key, activeController);
     }
 
     public override void Shutdown()
@@ -315,11 +420,54 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnRemoteContainerInserted(EntGotInsertedIntoContainerMessage args)
-        => RefreshRemoteContainerState(args.Container.Owner);
+    {
+        if (HasComp<RemoteControlBrainComponent>(args.Entity)
+            && (args.Container.ID == "borg_brain"
+                || (TryComp<BorgChassisComponent>(args.Container.Owner, out var chassis)
+                    && args.Container == chassis.BrainContainer)))
+            SetRemoteControlInterfaceTarget(args.Container.Owner, args.Entity);
+
+        RefreshRemoteContainerState(args.Container.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteBrainInserted(Entity<RemoteControlBrainComponent> brain,
+        ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (!TryComp<BorgChassisComponent>(args.Container.Owner, out var chassis)
+            || args.Container != chassis.BrainContainer)
+            return;
+
+        UpdateRemoteControlledAppearance(brain.Owner);
+        UpdateRemoteControlledAppearance(args.Container.Owner);
+    }
 
     [SubscribeLocalEvent]
     private void OnRemoteContainerRemoved(EntGotRemovedFromContainerMessage args)
         => RefreshRemoteContainerState(args.Container.Owner);
+
+    [SubscribeLocalEvent]
+    private void OnRemoteBrainAddedToBody(Entity<RemoteControlBrainComponent> brain,
+        ref OrganAddedToBodyEvent args)
+    {
+        if (!_container.TryGetContainingContainer(brain.Owner, out var container)
+            || container.Owner != args.Part
+            || container.ID != SharedBodySystem.GetOrganContainerId("brain"))
+            return;
+
+        SetRemoteControlInterfaceTarget(args.Body, brain.Owner);
+        RefreshRemoteContainerState(args.Body);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteBrainRemovedFromBody(Entity<RemoteControlBrainComponent> brain,
+        ref OrganRemovedFromBodyEvent args)
+    {
+        if (!RemoveRemoteControlInterfaceTarget(args.OldBody, brain.Owner))
+            return;
+
+        CleanupRemoteBrainRemoval(args.OldBody, brain.Owner);
+    }
 
     [SubscribeLocalEvent]
     private void OnRemoteBorgModuleSelected(Entity<SelectableBorgModuleComponent> module,
@@ -347,32 +495,84 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     private void OnRemoteBrainRemoved(Entity<RemoteControlBrainComponent> brain,
         ref EntGotRemovedFromContainerMessage args)
     {
-        if (!TryComp<BorgChassisComponent>(args.Container.Owner, out var chassis)
-            || args.Container != chassis.BrainContainer)
-            return;
+        var target = args.Container.Owner;
+        if (!RemoveRemoteControlInterfaceTarget(target, brain.Owner))
+        {
+            if (!TryComp<OrganComponent>(brain.Owner, out var organ)
+                || organ.Body is not { } body
+                || !RemoveRemoteControlInterfaceTarget(body, brain.Owner))
+                return;
 
+            target = body;
+        }
+
+        CleanupRemoteBrainRemoval(target, brain.Owner);
+    }
+
+    private void CleanupRemoteBrainRemoval(EntityUid target, EntityUid brain)
+    {
         var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
         while (query.MoveNext(out var consoleUid, out var console))
         {
-            if (console.RemoteBrain != brain.Owner)
+            if (console.RemoteBrain != brain)
                 continue;
 
             Entity<RemoteControlConsoleComponent> consoleEntity = new(consoleUid, console);
             if (console.Controller is { } controller)
                 CloseMirroredStorageUis(consoleUid, controller);
 
-            if (!TerminatingOrDeleted(args.Container.Owner))
-                SetRemoteTypingState(args.Container.Owner, TypingIndicatorState.None);
-            CleanupUsers(consoleEntity, args.Container.Owner, false, false);
+            if (!TerminatingOrDeleted(target))
+                SetRemoteTypingState(target, TypingIndicatorState.None);
+            if (!TerminatingOrDeleted(target) && HasComp<RemoteControlControlledComponent>(target))
+                SetRemoteControlNpcState(target, false);
+            CleanupUsers(consoleEntity, target, false, false);
 
-            foreach (var user in console.Users)
-                if (_playerManager.TryGetSessionByEntity(user, out var session))
-                    _viewSubscriber.AddViewSubscriber(brain.Owner, session);
+            if (TerminatingOrDeleted(brain))
+            {
+                if (!TerminatingOrDeleted(consoleUid))
+                    SetDisconnectedState(consoleUid);
+            }
+            else
+            {
+                foreach (var user in console.Users)
+                    if (_playerManager.TryGetSessionByEntity(user, out var session))
+                        _viewSubscriber.AddViewSubscriber(brain, session);
 
-            RefreshRemoteState(consoleUid, console, brain.Owner);
+                RefreshRemoteState(consoleUid, console, brain);
+            }
+
             Dirty(consoleEntity);
         }
+
+        UpdateRemoteControlledAppearance(target);
+        UpdateRemoteControlledAppearance(brain);
     }
+
+    private void SetRemoteControlInterfaceTarget(EntityUid target, EntityUid brain)
+    {
+        var targetComponent = EnsureComp<RemoteControlInterfaceTargetComponent>(target);
+        if (targetComponent.RemoteBrain == brain)
+            return;
+
+        targetComponent.RemoteBrain = brain;
+        Dirty(target, targetComponent);
+    }
+
+    private bool RemoveRemoteControlInterfaceTarget(EntityUid target, EntityUid brain)
+    {
+        if (!TryComp<RemoteControlInterfaceTargetComponent>(target, out var targetComponent)
+            || targetComponent.RemoteBrain != brain)
+            return false;
+
+        RemComp<RemoteControlInterfaceTargetComponent>(target);
+        return true;
+    }
+
+    private bool IsRemoteControlBrainInstalledInTarget(EntityUid target, EntityUid brain)
+        => (TryComp<OrganComponent>(brain, out var organ)
+            && organ.Body == target)
+            || (_container.TryGetContainingContainer(brain, out var container)
+                && container.Owner == target);
 
     private void RefreshRemoteConsoleStates(EntityUid remoteEntity)
     {
@@ -389,21 +589,143 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnNewLink(Entity<RemoteControlConsoleComponent> entity, ref NewLinkEvent args)
+    private void OnRemoteConsoleStartup(Entity<RemoteControlConsoleComponent> entity, ref ComponentStartup args)
     {
-        if (args.Source != entity.Owner || !HasComp<RemoteControlBrainComponent>(args.Sink))
+        if (entity.Comp.Channel is { } channel && _remoteControlBrains.TryGetBrain(channel, out var brain))
+            SetRemoteBrain(entity, brain);
+
+        UpdateSettingsUiState(entity.Owner, entity.Comp);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteBrainChannelRegistered(RemoteControlBrainChannelRegisteredEvent args)
+    {
+        var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (console.Channel != args.Channel)
+                continue;
+
+            SetRemoteBrain((consoleUid, console), args.Brain);
+        }
+
+        if (!TryComp<RemoteControlBrainComponent>(args.Brain, out var brain)
+            || brain.Channel != args.Channel)
             return;
+
+        var linkedQuery = EntityQueryEnumerator<RemoteControlConsoleComponent, DeviceLinkSourceComponent>();
+        while (linkedQuery.MoveNext(out var consoleUid, out var console, out var source))
+        {
+            if (!_deviceLink.GetLinks(consoleUid, args.Brain, source).Contains((
+                    RemoteControlConsoleComponent.RemoteControlPort,
+                    RemoteControlBrainComponent.ControllablePort)))
+                continue;
+
+            CopyRemoteControlChannelAndDisconnect(consoleUid, console, args.Brain, brain);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteBrainChannelUnregistered(RemoteControlBrainChannelUnregisteredEvent args)
+    {
+        var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (console.RemoteBrain != args.Brain)
+                continue;
+
+            SetRemoteBrain((consoleUid, console), null);
+        }
+    }
+
+    private void OnOpenSettings(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlOpenSettingsMessage args)
+    {
+        if (!CanUseConsole(uid, component, args.Actor)
+            || !component.Users.Contains(args.Actor)
+            || !_ui.IsUiOpen((uid, null), RemoteControlUIKey.Key, args.Actor))
+            return;
+
+        _ui.OpenUi((uid, null), RemoteControlSettingsUIKey.Key, args.Actor);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnOpenScreen(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlOpenScreenMessage args)
+    {
+        if (!args.UiKey.Equals(RemoteControlSettingsUIKey.Key)
+            || !CanUseConsole(uid, component, args.Actor)
+            || !component.EnableRemoteView
+            || !_ui.HasUi(uid, RemoteControlUIKey.Key)
+            || !_ui.IsUiOpen((uid, null), RemoteControlSettingsUIKey.Key, args.Actor))
+            return;
+
+        _ui.OpenUi((uid, null), RemoteControlUIKey.Key, args.Actor);
+    }
+
+    private void OnSetRemoteControlChannel(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlSetChannelMessage args)
+    {
+        if (!CanUseConsole(uid, component, args.Actor)
+            || !_ui.IsUiOpen((uid, null), RemoteControlSettingsUIKey.Key, args.Actor))
+            return;
+
+        var now = _gameTiming.CurTime;
+        if (_channelChangeAttempts.TryGetValue(uid, out var lastAttempt)
+            && now - lastAttempt < TimeSpan.FromSeconds(1))
+        {
+            UpdateSettingsUiState(uid, component, string.Empty);
+            return;
+        }
+
+        _channelChangeAttempts[uid] = now;
+
+        int? channel = null;
+        if (args.Channel is { Length: > 0 } requestedChannel)
+        {
+            if (!RemoteControlChannel.TryParse(requestedChannel, out var parsedChannel))
+            {
+                UpdateSettingsUiState(uid, component, Loc.GetString("remote-control-settings-invalid-channel"));
+                return;
+            }
+
+            channel = parsedChannel;
+        }
+
+        component.Channel = channel;
+        Dirty(uid, component);
+
+        var brain = channel is { } requestedChannelValue
+                    && _remoteControlBrains.TryGetBrain(requestedChannelValue, out var foundBrain)
+            ? foundBrain
+            : (EntityUid?) null;
+        SetRemoteBrain((uid, component), brain);
+    }
+
+    private void SetRemoteBrain(Entity<RemoteControlConsoleComponent> entity, EntityUid? brain)
+    {
+        if (entity.Comp.RemoteBrain == brain)
+        {
+            UpdateSettingsUiState(entity.Owner, entity.Comp);
+            return;
+        }
 
         if (entity.Comp.RemoteBrain is not null
             && _sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var oldRemoteEntity))
-            CleanupUsers(entity, oldRemoteEntity, false);
+        {
+            CleanupUsers(entity, oldRemoteEntity, false, keepToyActive: true);
+            if (!TerminatingOrDeleted(oldRemoteEntity))
+                SetRemoteTypingState(oldRemoteEntity, TypingIndicatorState.None);
+        }
 
-        entity.Comp.RemoteBrain = args.Sink;
+        entity.Comp.RemoteBrain = brain;
         Dirty(entity);
 
-        if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
+        if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity)
+            || TerminatingOrDeleted(remoteEntity))
         {
             SetDisconnectedState(entity.Owner);
+            UpdateSettingsUiState(entity.Owner, entity.Comp);
             return;
         }
 
@@ -411,18 +733,90 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             if (_playerManager.TryGetSessionByEntity(user, out var session))
                 _viewSubscriber.AddViewSubscriber(remoteEntity, session);
 
+        TryStartToyRemoteControl(entity, remoteEntity);
         RefreshRemoteState(entity.Owner, entity.Comp, remoteEntity);
+        UpdateSettingsUiState(entity.Owner, entity.Comp);
     }
+
+    private void TryStartToyRemoteControl(Entity<RemoteControlConsoleComponent> entity, EntityUid remoteEntity)
+    {
+        if (entity.Comp.EnableRemoteView
+            || entity.Comp.Controller is not null
+            || !TryComp<ItemToggleComponent>(entity.Owner, out var toggle)
+            || !toggle.Activated)
+            return;
+
+        foreach (var user in entity.Comp.Users)
+        {
+            if (!_actionBlocker.CanConsciouslyPerformAction(user))
+                continue;
+
+            if (SetController(entity.Owner, entity.Comp, user, remoteEntity, false))
+                return;
+
+            RemoveRemoteUser(entity.Owner, entity.Comp, user);
+            DeactivateToyRemote(entity.Owner, entity.Comp, user);
+            return;
+        }
+    }
+
+    private void UpdateSettingsUiState(EntityUid uid, RemoteControlConsoleComponent component, string? error = null)
+    {
+        if (!HasComp<UserInterfaceComponent>(uid))
+            return;
+
+        var connected = component.RemoteBrain is { } brain
+                        && HasComp<RemoteControlBrainComponent>(brain)
+                        && _sharedRemoteControl.TryGetRemoteEntity((uid, component), out _)
+                        && !TerminatingOrDeleted(brain);
+        var channel = component.Channel is { } value && RemoteControlChannel.IsValid(value)
+            ? RemoteControlChannel.Format(value)
+            : string.Empty;
+
+        _ui.SetUiState(uid, RemoteControlSettingsUIKey.Key,
+            new RemoteControlSettingsBuiState
+            {
+                Channel = channel,
+                Connected = connected,
+                ControlAvailable = connected
+                    && (component.EnableRemoteView
+                        || !TryComp<ItemToggleComponent>(uid, out var toggle)
+                        || toggle.Activated),
+                CanOpenScreen = component.EnableRemoteView && _ui.HasUi(uid, RemoteControlUIKey.Key),
+                Controller = component.Controller is { } controller ? GetNetEntity(controller) : null,
+                Error = error
+            });
+    }
+
+    private bool CanUseConsole(EntityUid uid, RemoteControlConsoleComponent component, EntityUid actor)
+        => (!component.OwnerOnly || uid == actor)
+            && (component.RequiredAction is not { } requiredAction
+                || _actions.GetActions(actor).Any(action =>
+                    MetaData(action.Owner).EntityPrototype?.ID == requiredAction.Id));
 
     [SubscribeLocalEvent]
     private void OnUiOpen(EntityUid uid, RemoteControlConsoleComponent component, BoundUIOpenedEvent args)
     {
-        if (!args.UiKey.Equals(RemoteControlUIKey.Key))
+        if (!args.UiKey.Equals(RemoteControlSettingsUIKey.Key)
+            && !args.UiKey.Equals(RemoteControlUIKey.Key))
             return;
+
+        if (!CanUseConsole(uid, component, args.Actor))
+        {
+            _ui.CloseUi((uid, null), args.UiKey, args.Actor);
+            return;
+        }
+
+        if (args.UiKey.Equals(RemoteControlSettingsUIKey.Key))
+        {
+            UpdateSettingsUiState(uid, component);
+            return;
+        }
 
         var user = args.Actor;
 
-        component.Users.Add(user);
+        var newUser = component.Users.Add(user);
+        UpdateSettingsUiState(uid, component);
 
         if (!_sharedRemoteControl.TryGetRemoteEntity((uid, component), out var remoteEntity))
         {
@@ -430,13 +824,15 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             return;
         }
 
-        if (_playerManager.TryGetSessionByEntity(user, out var session))
+        if (newUser && _playerManager.TryGetSessionByEntity(user, out var session))
         {
             AddRemotePvsOverrides(remoteEntity, user, session);
             _viewSubscriber.AddViewSubscriber(remoteEntity, session);
         }
 
-        if (component.Controller is null && _actionBlocker.CanConsciouslyPerformAction(user))
+        if (component.Controller is null
+            && !_ui.IsUiOpen((uid, null), RemoteControlSettingsUIKey.Key, user)
+            && _actionBlocker.CanConsciouslyPerformAction(user))
             SetController(uid, component, user, remoteEntity);
 
         var actionEntities = component.EnableRemoteView
@@ -460,7 +856,8 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                         : Array.Empty<RemoteControlHandState>(),
                 Inventory = component.EnableRemoteView
                     ? GetRemoteInventory(remoteEntity)
-                    : Array.Empty<RemoteControlInventorySlotState>()
+                    : Array.Empty<RemoteControlInventorySlotState>(),
+                Alerts = UpdateRemoteAlertStateSnapshot(uid, component, remoteEntity)
             });
     }
 
@@ -471,18 +868,23 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         if (args.Handled
             || !_actionBlocker.CanConsciouslyPerformAction(uid)
             || !TryComp<RemoteControlConsoleComponent>(uid, out var console)
-            || !TryComp<StationAIShuntComponent>(args.Target, out _)
             || !_playerManager.TryGetSessionByEntity(uid, out var session)
             || (console.Controller is { } controller && controller != uid))
             return;
 
         var remoteBrain = args.Target;
-        if (TryComp<BorgChassisComponent>(args.Target, out var chassis))
+        if (TryComp<RemoteControlInterfaceTargetComponent>(args.Target, out var interfaceTarget))
         {
-            if (chassis.BrainContainer.ContainedEntity is not { } brain)
+            if (interfaceTarget.RemoteBrain is not { } brain
+                || !HasComp<RemoteControlBrainComponent>(brain)
+                || !IsRemoteControlBrainInstalledInTarget(args.Target, brain))
                 return;
 
             remoteBrain = brain;
+        }
+        else if (!HasComp<RemoteControlBrainComponent>(remoteBrain))
+        {
+            return;
         }
 
         var previousBrain = console.RemoteBrain;
@@ -504,11 +906,17 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         if (!_sharedRemoteControl.TryGetRemoteEntity(consoleEntity, out var remoteEntity))
         {
             console.RemoteBrain = null;
+            console.Channel = null;
             Dirty(uid, console);
+            UpdateSettingsUiState(uid, console);
             return;
         }
 
+        console.Channel = TryComp<RemoteControlBrainComponent>(remoteBrain, out var brainComponent)
+            ? brainComponent.Channel
+            : null;
         Dirty(uid, console);
+        UpdateSettingsUiState(uid, console);
         if (console.Users.Contains(uid))
         {
             AddRemotePvsOverrides(remoteEntity, uid, session);
@@ -525,7 +933,9 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     }
 
     private void SetDisconnectedState(EntityUid consoleUid)
-        => _ui.SetUiState(consoleUid, RemoteControlUIKey.Key,
+    {
+        _remoteAlertStateSnapshots.Remove(consoleUid);
+        _ui.SetUiState(consoleUid, RemoteControlUIKey.Key,
             new RemoteControlConsoleBuiState
             {
                 Connected = false,
@@ -534,13 +944,25 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                 Actions = Array.Empty<NetEntity>(),
                 SelectedAction = null,
                 Hands = Array.Empty<RemoteControlHandState>(),
-                Inventory = Array.Empty<RemoteControlInventorySlotState>()
+                Inventory = Array.Empty<RemoteControlInventorySlotState>(),
+                Alerts = new()
             });
+    }
+
+    [SubscribeLocalEvent]
+    private void OnControlToggleMessage(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlToggleMessage args)
+    {
+        if (args.UiKey.Equals(RemoteControlUIKey.Key))
+            OnToggleControl(uid, component, args);
+        else if (args.UiKey.Equals(RemoteControlSettingsUIKey.Key))
+            OnSettingsToggleControl(uid, component, args);
+    }
 
     private void OnToggleControl(EntityUid uid, RemoteControlConsoleComponent component,
         RemoteControlToggleMessage args)
     {
-        if (!component.Users.Contains(args.Actor))
+        if (!CanUseConsole(uid, component, args.Actor) || !component.Users.Contains(args.Actor))
             return;
 
         if (component.Controller == args.Actor)
@@ -548,16 +970,41 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             SetController(uid, component, null,
                 _sharedRemoteControl.TryGetRemoteEntity((uid, component), out var controlledRemote)
                     ? controlledRemote
-                    : null);
+                    : null,
+                keepToyActive: args.UiKey.Equals(RemoteControlSettingsUIKey.Key));
             return;
         }
 
         if (component.Controller != null
             || !_actionBlocker.CanConsciouslyPerformAction(args.Actor)
+            || (!component.EnableRemoteView
+                && TryComp<ItemToggleComponent>(uid, out var toggle)
+                && !toggle.Activated)
             || !_sharedRemoteControl.TryGetRemoteEntity((uid, component), out var remoteEntity))
+        {
+            UpdateSettingsUiState(uid, component);
             return;
+        }
 
         SetController(uid, component, args.Actor, remoteEntity);
+    }
+
+    private void OnSettingsToggleControl(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlToggleMessage args)
+    {
+        if (!CanUseConsole(uid, component, args.Actor)
+            || !_ui.IsUiOpen((uid, null), RemoteControlSettingsUIKey.Key, args.Actor))
+            return;
+
+        if (component.Users.Add(args.Actor)
+            && _sharedRemoteControl.TryGetRemoteEntity((uid, component), out var remoteEntity)
+            && _playerManager.TryGetSessionByEntity(args.Actor, out var session))
+        {
+            AddRemotePvsOverrides(remoteEntity, args.Actor, session);
+            _viewSubscriber.AddViewSubscriber(remoteEntity, session);
+        }
+
+        OnToggleControl(uid, component, args);
     }
 
     [SubscribeLocalEvent]
@@ -568,7 +1015,8 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         {
             if (console.Controller is not { } controller
                 || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var remoteEntity)
-                || remoteEntity != args.Entity)
+                || remoteEntity != args.Entity
+                || console.RemoteControlPower > PlayerPossessionRemoteControlPower)
                 continue;
 
             PopupRemoteControlMessage(
@@ -580,178 +1028,78 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         }
     }
 
-    private void OnRemoteAction(EntityUid uid, RemoteControlConsoleComponent component, RemoteControlActionMessage args)
+    protected override bool TryHandleRemoteBorgTypeAction(
+        EntityUid uid,
+        RemoteControlConsoleComponent component,
+        EntityUid remoteEntity,
+        EntityUid actor)
     {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
-            return;
+        if (!_playerManager.TryGetSessionByEntity(actor, out var controllerSession)
+            || controllerSession == null)
+            return false;
 
-        var action = GetEntity(args.Action);
-        var availableActions = GetRemoteActionEntities(remoteEntity);
-        if (!availableActions.Contains(action))
-            return;
-
-        var isBorgTypeAction = TryComp<InstantActionComponent>(action, out var instantAction)
-                                && instantAction.Event is BorgToggleSelectTypeEvent;
-        var hasBorgSwitchableType = TryComp<BorgSwitchableTypeComponent>(remoteEntity, out _);
-        var hasControllerSession = _playerManager.TryGetSessionByEntity(args.Actor, out var controllerSession);
-
-        if (isBorgTypeAction && hasBorgSwitchableType && hasControllerSession && controllerSession != null)
-        {
-            TrackRemoteUiRangeOverrideActor(
-                remoteEntity,
-                BorgSwitchableTypeUiKey.SelectBorgType,
-                args.Actor,
-                args.Actor,
-                remoteEntity);
-            _ui.OpenUi((remoteEntity, null), BorgSwitchableTypeUiKey.SelectBorgType, controllerSession!);
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        _actions.TryPerformAction(remoteEntity, action);
+        TrackRemoteUiRangeOverrideActor(
+            remoteEntity,
+            BorgSwitchableTypeUiKey.SelectBorgType,
+            actor,
+            actor,
+            remoteEntity);
+        _ui.OpenUi((remoteEntity, null), BorgSwitchableTypeUiKey.SelectBorgType, controllerSession);
+        RefreshRemoteState(uid, component, remoteEntity);
+        return true;
     }
 
-    private void OnRemoteToggleKnockdown(EntityUid uid, RemoteControlConsoleComponent component,
-        RemoteControlToggleKnockdownMessage args)
+    private void OnRemoteCloseQuickConstruction(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlCloseQuickConstructionMessage args)
     {
         if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity)
-            || !CanRemoteControlledEntityAct(remoteEntity))
+            || !TryGetEntity(args.Item, out EntityUid? itemEntity)
+            || itemEntity is not { } item
+            || !HasComp<QuickConstructableComponent>(item)
+            || !TryComp<HandsComponent>(remoteEntity, out var hands)
+            || _hands.GetActiveItem((remoteEntity, hands)) != item
+            || !_ui.IsUiOpen(item, QuickConstructionUiKey.Key, remoteEntity))
             return;
 
-        _stun.ToggleKnockdown(remoteEntity);
-    }
-
-    private void OnRemoteTargetAction(EntityUid uid, RemoteControlConsoleComponent component,
-        RemoteControlTargetActionMessage args)
-    {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
-            return;
-
-        var action = GetEntity(args.Action);
-        if (!GetRemoteActionEntities(remoteEntity).Contains(action)
-            || !HasComp<TargetActionComponent>(action))
-            return;
-
-        var target = args.Target is { } targetNet ? GetEntity(targetNet) : (EntityUid?)null;
-        _actions.TryPerformAction(remoteEntity, action, target, args.Coordinates);
-    }
-
-    private void OnRemoteInteraction(EntityUid uid, RemoteControlConsoleComponent component,
-        RemoteControlInteractionMessage args)
-    {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
-            return;
-
-        var target = args.Target is { } targetNet ? GetEntity(targetNet) : (EntityUid?)null;
-
-        if (args.Action == RemoteControlInteractionAction.Drop)
-        {
-            _hands.TryDrop(remoteEntity, GetCoordinates(args.Coordinates));
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.Action == RemoteControlInteractionAction.Throw)
-        {
-            EntityManager.System<PredictedHandsSystem>()
-                .ThrowHeldItem(remoteEntity, GetCoordinates(args.Coordinates));
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.Action == RemoteControlInteractionAction.Shoot)
-        {
-            if (TryComp<CombatModeComponent>(remoteEntity, out var shootCombatMode)
-                && shootCombatMode.IsInCombatMode
-                && EntityManager.System<SharedGunSystem>().TryGetGun(remoteEntity, out var gun)
-                && gun.Comp.UseKey != args.AltInteract)
-                EntityManager.System<SharedGunSystem>().AttemptShoot(remoteEntity, gun,
-                    GetCoordinates(args.Coordinates), target);
-
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.Action == RemoteControlInteractionAction.TryPull
-            && target is { } pullTarget)
-        {
-            _interaction.TryPullObject(remoteEntity, pullTarget);
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.Action == RemoteControlInteractionAction.MovePulledObject)
-        {
-            _pullController.MovePulledObject(
-                new Entity<PullerComponent?>(remoteEntity, null), GetCoordinates(args.Coordinates));
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.ActivateInWorld && target is { } activateTarget)
-        {
-            _interaction.InteractionActivate(remoteEntity, activateTarget, complexInteractions: true);
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        var activeItem = TryComp<HandsComponent>(remoteEntity, out var remoteHands)
-            ? _hands.GetActiveItem((remoteEntity, remoteHands))
-            : null;
-        if (target == remoteEntity && activeItem is { } heldItem)
-        {
-            if (args.AltInteract)
-                _hands.TryUseItemInHand(remoteEntity, true);
-            else
-                _interaction.UseInHandInteraction(remoteEntity, heldItem);
-
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (target is { } item
-            && TryComp<ItemComponent>(item, out var itemComp)
-            && itemComp.AllowDirectHandPickup
-            && !HasComp<ActivatableUIComponent>(item)
-            && TryComp<HandsComponent>(remoteEntity, out var hands)
-            && !_hands.TryGetActiveItem((remoteEntity, hands), out _)
-            && _interaction.InRangeAndAccessible(remoteEntity, item)
-            && _hands.TryPickupAnyHand(remoteEntity, item, handsComp: hands, item: itemComp))
-        {
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (!args.AltInteract
-            && target is { } attackTarget
-            && TryComp<CombatModeComponent>(remoteEntity, out var combatMode)
-            && combatMode.IsInCombatMode
-            && !HasComp<MapGridComponent>(attackTarget)
-            && !HasComp<MapComponent>(attackTarget)
-            && EntityManager.System<SharedMeleeWeaponSystem>()
-                .TryGetWeapon(remoteEntity, out var weaponUid, out var weapon))
-        {
-            EntityManager.System<SharedMeleeWeaponSystem>()
-                .AttemptLightAttack(remoteEntity, weaponUid, weapon, attackTarget);
-            RefreshRemoteState(uid, component, remoteEntity);
-            return;
-        }
-
-        if (args.PipeLayer is { } pipeLayer
-            && activeItem is { } rcdItem
-            && TryComp<RCDComponent>(rcdItem, out var rcd)
-            && (rcd.IsRpd || rcd.IsRPLD)
-            && rcd.CurrentMode == RpdMode.Free)
-        {
-            var selectedLayer = rcd.IsRPLD && pipeLayer > AtmosPipeLayer.Tertiary
-                ? AtmosPipeLayer.Tertiary
-                : pipeLayer;
-            EntityManager.System<RCDSystem>().SetSelectedLayer((rcdItem, rcd), selectedLayer);
-        }
-
-        _interaction.UserInteraction(remoteEntity, GetCoordinates(args.Coordinates), target, args.AltInteract);
+        _ui.CloseUi((item, null), QuickConstructionUiKey.Key, remoteEntity);
         RefreshRemoteState(uid, component, remoteEntity);
     }
+
+    private void OnRemoteDragDrop(EntityUid uid, RemoteControlConsoleComponent component,
+        RemoteControlDragDropMessage args)
+    {
+        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
+            return;
+
+        EntityManager.System<SharedDragDropSystem>().TryPerformDragDrop(
+            remoteEntity,
+            GetEntity(args.Dragged),
+            GetEntity(args.Target));
+        RefreshRemoteState(uid, component, remoteEntity);
+    }
+
+    private void OnRemoteHeavyAttack(HeavyAttackEvent ev, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } controller
+            || !TryComp<RemoteControlControllerComponent>(controller, out var controllerComponent))
+            return;
+
+        var melee = EntityManager.System<SharedMeleeWeaponSystem>();
+        foreach (var consoleUid in controllerComponent.Consoles)
+        {
+            if (!TryComp<RemoteControlConsoleComponent>(consoleUid, out var console)
+                || !console.EnableRemoteView
+                || !TryGetActionableControlledEntity((consoleUid, console), controller, out var remoteEntity)
+                || remoteEntity == controller)
+                continue;
+
+            if (melee.TryAttemptRemoteHeavyAttack(remoteEntity, ev, args.SenderSession))
+                return;
+        }
+    }
+
+    protected override ICommonSession? GetRemoteControllerSession(EntityUid controller)
+        => _playerManager.TryGetSessionByEntity(controller, out var session) ? session : null;
 
     private async void OnRemoteBuildConstruction(EntityUid uid, RemoteControlConsoleComponent component,
         RemoteControlBuildConstructionMessage args)
@@ -777,135 +1125,54 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             RefreshRemoteState(uid, component, remoteEntity);
     }
 
-    private void CycleRemoteActiveHand(Entity<HandsComponent?> remote)
-        => _hands.TryCycleActiveHand(remote);
-
-    private void OnRemoteHand(EntityUid uid, RemoteControlConsoleComponent component, RemoteControlHandMessage args)
+    protected override void OpenRemoteStorage(
+        EntityUid uid,
+        RemoteControlConsoleComponent component,
+        EntityUid remoteEntity,
+        EntityUid actor,
+        string slot)
     {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
+        if (!TryComp<InventoryComponent>(remoteEntity, out var inventory))
             return;
 
-        switch (args.Action)
+        if (_inventory.TryGetSlotEntity(remoteEntity, slot, out var item, inventory)
+            && item is { } storageItem
+            && TryComp<StorageComponent>(storageItem, out var storage))
         {
-            case RemoteControlHandAction.SetActive:
-                _hands.TrySetActiveHand(new Entity<HandsComponent?>(remoteEntity, null), args.Hand);
-                break;
-            case RemoteControlHandAction.Use:
-                _hands.TryUseItemInHand(remoteEntity, handName: args.Hand);
-                break;
-            case RemoteControlHandAction.Activate:
-                _hands.TryActivateItemInHand(remoteEntity, handName: args.Hand);
-                break;
-            case RemoteControlHandAction.AltUse:
-                _hands.TryUseItemInHand(remoteEntity, true, handName: args.Hand);
-                break;
-            case RemoteControlHandAction.MoveToActive:
-                _hands.TryMoveHeldEntityToActiveHand(remoteEntity, args.Hand);
-                break;
-            case RemoteControlHandAction.Drop:
-                _hands.TryDrop(remoteEntity, args.Hand);
-                break;
-            case RemoteControlHandAction.CycleActive:
-                CycleRemoteActiveHand(remoteEntity);
-                break;
-            case RemoteControlHandAction.CycleActiveReverse:
-                _hands.TryCycleActiveHandReverse(remoteEntity);
-                break;
-            case RemoteControlHandAction.InteractWithHand:
-                _hands.TryInteractHandWithActiveHand(remoteEntity, args.Hand);
-                break;
+            var wasOpen = _ui.IsUiOpen(storageItem, StorageComponent.StorageUiKey.Key, remoteEntity);
+            _storage.OpenStorageUI(storageItem, remoteEntity, storage, false);
+
+            if (!wasOpen && _ui.IsUiOpen(storageItem, StorageComponent.StorageUiKey.Key, remoteEntity))
+                TrackRemoteStorageUi(uid, storageItem, actor, remoteEntity);
         }
 
         RefreshRemoteState(uid, component, remoteEntity);
     }
 
-    private void OnRemoteInventory(EntityUid uid, RemoteControlConsoleComponent component,
-        RemoteControlInventoryMessage args)
-    {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity)
-            || !TryComp<InventoryComponent>(remoteEntity, out var inventory))
-            return;
-
-        switch (args.Action)
-        {
-            case RemoteControlInventoryAction.UseSlot:
-                UseRemoteSlot(remoteEntity, args.Slot, inventory);
-                break;
-            case RemoteControlInventoryAction.OpenStorage:
-                if (_inventory.TryGetSlotEntity(remoteEntity, args.Slot, out var item, inventory)
-                    && item is { } storageItem
-                    && TryComp<StorageComponent>(storageItem, out var storage))
-                {
-                    var wasOpen = _ui.IsUiOpen(storageItem, StorageComponent.StorageUiKey.Key, remoteEntity);
-                    _storage.OpenStorageUI(storageItem, remoteEntity, storage, false);
-
-                    if (!wasOpen && _ui.IsUiOpen(storageItem, StorageComponent.StorageUiKey.Key, remoteEntity))
-                        TrackRemoteStorageUi(uid, storageItem, args.Actor, remoteEntity);
-                }
-
-                break;
-        }
-
-        RefreshRemoteState(uid, component, remoteEntity);
-    }
-
-    private void UseRemoteSlot(EntityUid remoteEntity, string slot, InventoryComponent inventory)
-    {
-        if (!TryComp<HandsComponent>(remoteEntity, out var hands))
-            return;
-
-        var held = _hands.GetActiveItem((remoteEntity, hands));
-        _inventory.TryGetSlotEntity(remoteEntity, slot, out var item, inventory);
-
-        if (held is { } heldItem && item is { } slotItem)
-        {
-            _interaction.InteractUsing(remoteEntity, heldItem, slotItem, Transform(slotItem).Coordinates);
-            return;
-        }
-
-        if (item is { } equipped)
-        {
-            if (!_inventory.TryUnequip(remoteEntity, slot, out var removed, predicted: true,
-                    inventory: inventory, checkDoafter: true, triggerHandContact: true))
-                return;
-
-            _hands.PickupOrDrop(remoteEntity, removed.Value);
-            return;
-        }
-
-        if (held is { } heldEntity)
-            _inventory.TryEquip(remoteEntity, heldEntity, slot, predicted: true, inventory: inventory,
-                checkDoafter: true, triggerHandContact: true);
-    }
-
-    private bool TryGetActionableControlledEntity(Entity<RemoteControlConsoleComponent> console, EntityUid actor,
-        out EntityUid remoteEntity)
-    {
-        remoteEntity = default;
-        return console.Comp.Controller == actor
-                && _sharedRemoteControl.TryGetRemoteEntity(console.AsNullable(), out remoteEntity)
-                && CanRemoteControlledEntityAct(remoteEntity);
-    }
-
-    public bool TryGetControlledEntity(EntityUid actor, out EntityUid remoteEntity)
-        => _sharedRemoteControl.TryGetControlledEntity(actor, out remoteEntity);
-
-    /// <summary>
-    /// Checks whether the controlled remote entity is eligible to perform conscious actions.
-    /// </summary>
-    /// <remarks>
-    /// This delegates to the shared <c>ConsciousAttemptEvent</c>-based check and does not check whether the controller
-    /// can act.
-    /// </remarks>
-    /// <param name="remoteEntity">The controlled remote entity whose conscious-action eligibility is checked.</param>
-    /// <returns>
-    /// <see langword="true"/> if the remote entity can perform conscious actions; otherwise, <see langword="false"/>.
-    /// </returns>
-    public bool CanRemoteControlledEntityAct(EntityUid remoteEntity)
-        => _sharedRemoteControl.CanRemoteControlledEntityAct(remoteEntity);
-
-    public bool TryGetControllerForRemoteEntity(EntityUid remoteEntity, out EntityUid controller) =>
+    public override bool TryGetControllerForRemoteEntity(EntityUid remoteEntity, out EntityUid controller) =>
         TryFindConsole(remoteEntity, out _, out controller);
+
+    protected override void UpdateUi(EntityUid uid, RemoteControlConsoleComponent component)
+    {
+        if (TryGetRemoteEntity((uid, component), out var remoteEntity))
+            RefreshRemoteState(uid, component, remoteEntity);
+    }
+
+    protected override void MovePulledObject(EntityUid remoteEntity, EntityCoordinates coordinates)
+        => _pullController.MovePulledObject(new Entity<PullerComponent?>(remoteEntity, null), coordinates);
+
+    protected override void SetRemotePipeLayer(EntityUid item, AtmosPipeLayer pipeLayer)
+    {
+        if (!TryComp<RCDComponent>(item, out var rcd)
+            || (!rcd.IsRpd && !rcd.IsRPLD)
+            || rcd.CurrentMode != RpdMode.Free)
+            return;
+
+        var selectedLayer = rcd.IsRPLD && pipeLayer > AtmosPipeLayer.Tertiary
+            ? AtmosPipeLayer.Tertiary
+            : pipeLayer;
+        EntityManager.System<RCDSystem>().SetSelectedLayer((item, rcd), selectedLayer);
+    }
 
     [SubscribeLocalEvent]
     private void OnRemoteBorgTypeAction(BorgToggleSelectTypeEvent args)
@@ -957,6 +1224,16 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             && activatable.Key?.Equals(args.UiKey) == true
             && activatable.CurrentSingleUser == args.Actor)
             _activatableUi.SetCurrentSingleUser(entity.Owner, controller, activatable);
+
+        if (!_ui.IsUiOpen(entity.Owner, args.UiKey, controller))
+        {
+            RaiseNetworkEvent(
+                new RemoteControlBuiOpenedByRemoteActorEvent(
+                    GetNetEntity(entity.Owner),
+                    args.UiKey,
+                    GetNetEntity(args.Actor)),
+                controllerSession.Channel);
+        }
 
         TrackRemoteUiRangeOverrideActor(entity.Owner, args.UiKey, args.Actor, controller, args.Actor);
         TrackRemoteUiRangeOverrideActor(entity.Owner, args.UiKey, controller, controller, args.Actor);
@@ -1149,7 +1426,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnRemoteUiMessageAttempt(BoundUserInterfaceMessageAttempt args)
+    private void OnRemoteUiMessageAttempt(ref BoundUserInterfaceMessageAttempt args)
     {
         var pendingOpenKey = (args.Actor, args.Target, args.UiKey);
         _pendingRemoteUiOpenAttempts.Remove(pendingOpenKey);
@@ -1163,6 +1440,18 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             && args.Message is not CloseBoundInterfaceMessage)
         {
             args.Cancel();
+            return;
+        }
+
+        if (isController
+            && tracked
+            && args.UiKey is WiresUiKey
+            && args.Message is WiresActionMessage wireAction)
+        {
+            args.Cancel();
+            if (!_actionBlocker.CanInteract(remoteEntity, args.Target))
+                return;
+            _wires.TryDoRemoteWireAction(new Entity<WiresComponent?>(args.Target, null), remoteEntity, wireAction);
             return;
         }
 
@@ -1328,52 +1617,58 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         return false;
     }
 
+    [SubscribeLocalEvent]
+    private void OnRemoteUiClosed(EntityUid uid, RemoteControlConsoleComponent component, BoundUIClosedEvent args)
+    {
+        if (args.UiKey.Equals(RemoteControlUIKey.Key))
+            OnUiClosed(uid, component, args);
+        else if (args.UiKey.Equals(RemoteControlSettingsUIKey.Key))
+            OnSettingsUiClosed(uid, component, args);
+    }
+
     private void OnUiClosed(EntityUid uid, RemoteControlConsoleComponent component, BoundUIClosedEvent args)
     {
-        if (!args.Actor.Valid)
+        if (!args.Actor.Valid || _ui.IsUiOpen((uid, null), RemoteControlSettingsUIKey.Key, args.Actor))
             return;
 
-        if (!component.Users.Remove(args.Actor))
+        RemoveRemoteUser(uid, component, args.Actor);
+    }
+
+    private void OnSettingsUiClosed(EntityUid uid, RemoteControlConsoleComponent component, BoundUIClosedEvent args)
+    {
+        if (!args.Actor.Valid
+            || _ui.IsUiOpen((uid, null), RemoteControlUIKey.Key, args.Actor)
+            || (!component.EnableRemoteView
+                && TryComp<ItemToggleComponent>(uid, out var toggle)
+                && toggle.Activated))
             return;
 
-        if (component.Controller == args.Actor)
+        RemoveRemoteUser(uid, component, args.Actor);
+    }
+
+    private void RemoveRemoteUser(EntityUid uid, RemoteControlConsoleComponent component, EntityUid user)
+    {
+        if (!component.Users.Remove(user))
+            return;
+
+        if (component.Controller == user)
             SetController(uid, component, null,
                 _sharedRemoteControl.TryGetRemoteEntity((uid, component), out var controlledEntity)
                     ? controlledEntity
                     : null);
 
         if (_sharedRemoteControl.TryGetRemoteEntity((uid, component), out var remoteEntity)
-            && _playerManager.TryGetSessionByEntity(args.Actor, out var session))
+            && _playerManager.TryGetSessionByEntity(user, out var session))
         {
-            RemoveRemotePvsOverrides(remoteEntity, args.Actor, session);
+            RemoveRemotePvsOverrides(remoteEntity, user, session);
             _viewSubscriber.RemoveViewSubscriber(remoteEntity, session);
         }
 
-        if (!TryComp<RelayInputMoverComponent>(args.Actor, out var relay))
+        if (!TryComp<RelayInputMoverComponent>(user, out var relay))
             return;
 
         if (_sharedRemoteControl.TryGetBody((uid, component), out var body) && relay.RelayEntity == body)
-            RemComp(args.Actor, relay);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPortDisconnected(Entity<RemoteControlConsoleComponent> entity, ref PortDisconnectedEvent args)
-    {
-        if (args.Source != entity.Owner || entity.Comp.RemoteBrain != args.Sink || args.Port != "RemoteControl")
-            return;
-
-        if (_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
-        {
-            CleanupUsers(entity, remoteEntity, false);
-            SetRemoteTypingState(remoteEntity, TypingIndicatorState.None);
-        }
-
-        if (TryGetBorg(args.Sink, out var chassis))
-            DeactivateRemoteBorg(entity.Comp, chassis);
-
-        entity.Comp.RemoteBrain = null;
-        SetDisconnectedState(entity.Owner);
-        Dirty(entity);
+            RemComp(user, relay);
     }
 
     private bool TryGetBorg(EntityUid brain, out EntityUid chassis)
@@ -1394,11 +1689,9 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         console.BorgActivatedByRemote = false;
     }
 
-    private void UpdateRemoteBorgControlledAppearance(EntityUid? remoteEntity)
+    private void UpdateRemoteControlledAppearance(EntityUid? remoteEntity)
     {
-        if (remoteEntity is not { } chassis
-            || TerminatingOrDeleted(chassis)
-            || !TryComp<BorgChassisComponent>(chassis, out _))
+        if (remoteEntity is not { } remote || TerminatingOrDeleted(remote))
             return;
 
         var controlled = false;
@@ -1407,15 +1700,42 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         {
             if (console.Controller is null
                 || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var controlledEntity)
-                || controlledEntity != chassis)
+                || controlledEntity != remote)
                 continue;
 
             controlled = true;
             break;
         }
 
-        EnsureComp<AppearanceComponent>(chassis);
-        _appearance.SetData(chassis, BorgVisualsStarlight.RemoteControlled, controlled);
+        if (controlled)
+        {
+            EnsureComp<StatusIconComponent>(remote);
+            EnsureComp<RemoteControlActiveComponent>(remote);
+        }
+        else
+        {
+            RemComp<RemoteControlActiveComponent>(remote);
+        }
+
+        if (!TryComp<BorgChassisComponent>(remote, out var chassisComp))
+            return;
+
+        EnsureComp<AppearanceComponent>(remote);
+        _appearance.SetData(remote, BorgVisualsStarlight.RemoteControlled, controlled);
+
+        if (chassisComp.BrainContainer.ContainedEntity is { } brain)
+            UpdateRemoteBrainConnectedAppearance(brain, controlled);
+    }
+
+    private void UpdateRemoteBrainConnectedAppearance(EntityUid? brain, bool connected)
+    {
+        if (brain is not { } remoteBrain
+            || TerminatingOrDeleted(remoteBrain)
+            || !HasComp<RemoteControlBrainComponent>(remoteBrain))
+            return;
+
+        EnsureComp<AppearanceComponent>(remoteBrain);
+        _appearance.SetData(remoteBrain, RemoteControlBrainVisuals.Connected, connected);
     }
 
     private bool TryActivateRemoteBorg(RemoteControlConsoleComponent console, EntityUid chassis)
@@ -1483,7 +1803,10 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             if (!_playerManager.TryGetSessionByEntity(controller, out _))
                 continue;
 
-            _ui.OpenUi((uiEntity, null), uiKey, controller);
+            if (uiKey.Equals(StorageComponent.StorageUiKey.Key))
+                _storage.OpenRemoteStorageUiMirror(new Entity<StorageComponent?>(uiEntity, null), controller);
+            else
+                _ui.OpenUi((uiEntity, null), uiKey, controller);
 
             if (TryComp<UserInterfaceComponent>(uiEntity, out var uiComponent))
                 Dirty(uiEntity, uiComponent);
@@ -1507,6 +1830,13 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
 
         UpdatePendingRemoteBorgActivations();
         UpdateRemoteUiInteractionRanges();
+
+        // AlertsComponent is owner-only, so forward changes through active remote console UIs.
+        if (_gameTiming.CurTime >= _nextRemoteAlertStateSync)
+        {
+            _nextRemoteAlertStateSync = _gameTiming.CurTime + _remoteAlertStateSyncInterval;
+            UpdateRemoteAlertStates();
+        }
     }
 
     private void ReleaseControlIfInvalid(EntityUid user)
@@ -1525,6 +1855,9 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnConsoleShutdown(Entity<RemoteControlConsoleComponent> entity, ref ComponentShutdown args)
     {
+        _channelChangeAttempts.Remove(entity.Owner);
+        _remoteAlertStateSnapshots.Remove(entity.Owner);
+
         if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
         {
             UpdateControllerIndex(entity.Owner, entity.Comp.Controller, null);
@@ -1535,7 +1868,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     }
 
     private void CleanupUsers(Entity<RemoteControlConsoleComponent> entity, EntityUid remoteEntity,
-        bool clearUsers = true, bool clearController = true)
+        bool clearUsers = true, bool clearController = true, bool keepToyActive = false)
     {
         var controllingUser = entity.Comp.Controller;
         if (clearController && controllingUser is { } controller)
@@ -1550,10 +1883,15 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         {
             UpdateControllerIndex(entity.Owner, entity.Comp.Controller, null);
             entity.Comp.Controller = null;
-            UpdateRemoteBorgControlledAppearance(remoteEntity);
+            if (controllingUser is not null)
+                SetRemoteControlNpcState(remoteEntity, false);
+            UpdateRemoteControlledAppearance(remoteEntity);
+            if (controllingUser is not null)
+                UpdateRemoteBrainConnectedAppearance(entity.Comp.RemoteBrain, false);
             Dirty(entity);
             _pendingRemoteBorgActivations.RemoveWhere(pending => pending.Console == entity.Owner);
-            DeactivateToyRemote(entity.Owner, entity.Comp);
+            if (!keepToyActive)
+                DeactivateToyRemote(entity.Owner, entity.Comp);
         }
 
         foreach (var user in entity.Comp.Users)
@@ -1578,31 +1916,32 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
     }
 
     private bool SetController(EntityUid consoleUid, RemoteControlConsoleComponent component, EntityUid? controller,
-        EntityUid? remoteEntity, bool refreshUi = true)
+        EntityUid? remoteEntity, bool refreshUi = true, bool keepToyActive = false)
     {
         if (controller is { } controlRequester
             && remoteEntity is { } controlledEntity
-            && !CanRemoteControlTarget(consoleUid, controlledEntity, controlRequester, component.PreviousRelayEntity))
+            && (!CanRemoteControlTarget(consoleUid, controlledEntity, controlRequester, component)
+                || !IsKinematicControllerBody(controlledEntity)))
         {
             if (refreshUi)
                 RefreshRemoteState(consoleUid, component, controlledEntity);
 
+            UpdateSettingsUiState(consoleUid, component);
             return false;
         }
 
         if (controller is { } takeoverRequester
-            && remoteEntity is { } requestedRemoteEntity
-            && !component.CanForceRemoteControl)
+            && remoteEntity is { } requestedRemoteEntity)
         {
             var conflictQuery = EntityQueryEnumerator<RemoteControlConsoleComponent>();
             while (conflictQuery.MoveNext(out var otherConsoleUid, out var otherConsole))
             {
                 if (otherConsoleUid == consoleUid
-                    || otherConsole.Controller is not { } otherController
-                    || otherController == takeoverRequester
+                    || otherConsole.Controller is null
                     || !_sharedRemoteControl.TryGetRemoteEntity((otherConsoleUid, otherConsole),
                         out var otherRemoteEntity)
-                    || otherRemoteEntity != requestedRemoteEntity)
+                    || otherRemoteEntity != requestedRemoteEntity
+                    || component.RemoteControlPower > otherConsole.RemoteControlPower)
                     continue;
 
                 PopupRemoteControlMessage(
@@ -1613,6 +1952,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                 if (refreshUi)
                     RefreshRemoteState(consoleUid, component, requestedRemoteEntity);
 
+                UpdateSettingsUiState(consoleUid, component);
                 return false;
             }
         }
@@ -1691,9 +2031,16 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
 
         var controllerBeforeUpdate = component.Controller;
         component.Controller = controller;
-        UpdateRemoteBorgControlledAppearance(remoteEntity);
+        UpdateRemoteControlledAppearance(remoteEntity);
+        if (controllerBeforeUpdate is not null && controller is null)
+            UpdateRemoteBrainConnectedAppearance(component.RemoteBrain, false);
+
         UpdateControllerIndex(consoleUid, controllerBeforeUpdate, controller);
         Dirty(consoleUid, component);
+
+        if (remoteEntity is { } remoteNpcEntity
+            && (controllerBeforeUpdate is null) != (controller is null))
+            SetRemoteControlNpcState(remoteNpcEntity, controller is not null);
 
         if (controllerBeforeUpdate is { } disconnectedController
             && disconnectedController != controller
@@ -1704,7 +2051,8 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         if (controller is null)
         {
             _pendingRemoteBorgActivations.RemoveWhere(pending => pending.Console == consoleUid);
-            DeactivateToyRemote(consoleUid, component);
+            if (!keepToyActive)
+                DeactivateToyRemote(consoleUid, component, controllerBeforeUpdate);
         }
 
         if (controller is { } newController
@@ -1719,6 +2067,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         if (refreshUi && remoteEntity is { } refreshEntity)
             RefreshRemoteState(consoleUid, component, refreshEntity);
 
+        UpdateSettingsUiState(consoleUid, component);
         return true;
     }
 
@@ -1796,20 +2145,25 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         UntrackRemoteUiRangeOverrideActor(remoteEntity, uiKey, controller);
     }
 
+    private bool IsKinematicControllerBody(EntityUid entity)
+        => TryComp<PhysicsComponent>(entity, out var physics)
+            && physics.BodyType == BodyType.KinematicController;
+
     private bool CanRemoteControlTarget(
         EntityUid consoleUid,
         EntityUid remoteEntity,
         EntityUid controller,
-        EntityUid? previousRelayEntity)
+        RemoteControlConsoleComponent console)
     {
-        if (!HasComp<ActorComponent>(remoteEntity))
+        if (!HasComp<ActorComponent>(remoteEntity)
+            || console.RemoteControlPower > PlayerPossessionRemoteControlPower)
             return true;
 
         PopupRemoteControlMessage(
             Loc.GetString("remote-control-target-player-controlled"),
             consoleUid,
             controller,
-            previousRelayEntity);
+            console.PreviousRelayEntity);
         return false;
     }
 
@@ -1833,14 +2187,14 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         _popup.PopupEntity(message, popupEntity, recipient);
     }
 
-    private void DeactivateToyRemote(EntityUid consoleUid, RemoteControlConsoleComponent component)
+    private void DeactivateToyRemote(EntityUid consoleUid, RemoteControlConsoleComponent component, EntityUid? user = null)
     {
         if (component.EnableRemoteView
             || !TryComp<ItemToggleComponent>(consoleUid, out var toggle)
             || !toggle.Activated)
             return;
 
-        _itemToggle.TryDeactivate((consoleUid, toggle), predicted: false, showPopup: false);
+        _itemToggle.TryDeactivate((consoleUid, toggle), user, predicted: false, showPopup: false);
     }
 
     private void RefreshRemoteState(EntityUid consoleUid, RemoteControlConsoleComponent component,
@@ -1854,6 +2208,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
             ? GetRemoteActionEntities(remoteEntity)
             : new HashSet<EntityUid>();
         var quickConstructionItem = component.EnableRemoteView ? GetRemoteQuickConstructionItem(remoteEntity) : null;
+        var alerts = UpdateRemoteAlertStateSnapshot(consoleUid, component, remoteEntity);
         _ui.SetUiState(consoleUid, RemoteControlUIKey.Key,
             new RemoteControlConsoleBuiState
             {
@@ -1871,8 +2226,70 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                     component.EnableRemoteView
                         ? GetRemoteInventory(remoteEntity)
                         : Array.Empty<RemoteControlInventorySlotState>(),
-                SelectedAction = component.EnableRemoteView ? GetSelectedRemoteAction(remoteEntity) : null
+                SelectedAction = component.EnableRemoteView ? GetSelectedRemoteAction(remoteEntity) : null,
+                Alerts = alerts
             });
+    }
+
+    private void UpdateRemoteAlertStates()
+    {
+        var activeConsoles = new HashSet<EntityUid>();
+        var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (!console.EnableRemoteView
+                || console.Users.Count == 0
+                || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var remoteEntity)
+                || TerminatingOrDeleted(remoteEntity))
+                continue;
+
+            activeConsoles.Add(consoleUid);
+            var alerts = GetRemoteAlertStates(remoteEntity);
+            if (_remoteAlertStateSnapshots.TryGetValue(consoleUid, out var snapshot)
+                && snapshot.RemoteEntity == remoteEntity
+                && AlertStatesEqual(snapshot.Alerts, alerts))
+                continue;
+
+            RefreshRemoteState(consoleUid, console, remoteEntity);
+        }
+
+        foreach (var consoleUid in _remoteAlertStateSnapshots.Keys.Where(uid => !activeConsoles.Contains(uid)).ToArray())
+            _remoteAlertStateSnapshots.Remove(consoleUid);
+    }
+
+    private Dictionary<AlertKey, AlertState> UpdateRemoteAlertStateSnapshot(
+        EntityUid consoleUid,
+        RemoteControlConsoleComponent component,
+        EntityUid remoteEntity)
+    {
+        if (!component.EnableRemoteView)
+        {
+            _remoteAlertStateSnapshots.Remove(consoleUid);
+            return new();
+        }
+
+        var alerts = GetRemoteAlertStates(remoteEntity);
+        _remoteAlertStateSnapshots[consoleUid] = (remoteEntity, alerts);
+        return alerts;
+    }
+
+    private Dictionary<AlertKey, AlertState> GetRemoteAlertStates(EntityUid remoteEntity)
+        => TryComp<AlertsComponent>(remoteEntity, out var alerts)
+            ? new Dictionary<AlertKey, AlertState>(alerts.Alerts)
+            : new Dictionary<AlertKey, AlertState>();
+
+    private static bool AlertStatesEqual(
+        IReadOnlyDictionary<AlertKey, AlertState> first,
+        IReadOnlyDictionary<AlertKey, AlertState> second)
+    {
+        if (first.Count != second.Count)
+            return false;
+
+        foreach (var (key, state) in first)
+            if (!second.TryGetValue(key, out var other) || state != other)
+                return false;
+
+        return true;
     }
 
     private EntityUid? GetRemoteQuickConstructionItem(EntityUid remoteEntity)
@@ -1936,6 +2353,7 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                 Group = slot.SlotGroup,
                 TextureName = "Slots/" + slot.TextureName,
                 FullTextureName = slot.FullTextureName,
+                ButtonOffset = slot.UIWindowPosition,
                 Item = item is { } equipped ? GetNetEntity(equipped) : null,
                 HasStorage = item is { } storageItem && HasComp<StorageComponent>(storageItem)
             });
@@ -1950,30 +2368,6 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         var index = 0;
         foreach (var action in actionEntities.OrderBy(action => action.Id))
             result[index++] = GetNetEntity(action);
-
-        return result;
-    }
-
-    private HashSet<EntityUid> GetRemoteActionEntities(EntityUid remoteEntity)
-    {
-        var result = new HashSet<EntityUid>();
-        if (TryComp<ActionsComponent>(remoteEntity, out var actions))
-            foreach (var action in _actions.GetActions(remoteEntity, actions))
-                result.Add(action.Owner);
-
-        if (TryComp<BorgSwitchableTypeComponent>(remoteEntity, out var switchable)
-            && switchable.SelectTypeAction is { } selectTypeAction
-            && Exists(selectTypeAction))
-            result.Add(selectTypeAction);
-
-        if (!TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
-            return result;
-
-        foreach (var module in chassis.ModuleContainer.ContainedEntities)
-            if (TryComp<SelectableBorgModuleComponent>(module, out var selectable)
-                && selectable.ModuleSwapActionEntity is { } action
-                && Exists(action))
-                result.Add(action);
 
         return result;
     }
@@ -2111,7 +2505,19 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
                 && sourceXform.MapID == remoteXform.MapID
                 && sourceXform.Coordinates.TryDistance(EntityManager, remoteXform.Coordinates, out var controllerDistance)
                 && WithinListenerRange(remoteEntity, ev.VoiceRange, controllerDistance, ev.IsWhisper))
-                ev.Recipients.TryAdd(controllerSession, new ICChatRecipientData(controllerDistance, false, RemoteListener: remoteEntity));
+            {
+                bool? hideChatOverride = ev.Source == remoteEntity ? false : null;
+                var remoteRecipient = new ICChatRecipientData(
+                    controllerDistance,
+                    false,
+                    HideChatOverride: hideChatOverride,
+                    RemoteListener: remoteEntity);
+
+                if (ev.Source == remoteEntity)
+                    ev.Recipients[controllerSession] = remoteRecipient;
+                else
+                    ev.Recipients.TryAdd(controllerSession, remoteRecipient);
+            }
 
             if (console.Controller != ev.Source)
                 continue;
@@ -2143,5 +2549,6 @@ public sealed partial class RemoteControlConsoleSystem : EntitySystem
         var extendedRange = isWhisper ? range.WhisperMuffledRange : range.VoiceRange;
         return distance < Math.Max(baseRange, extendedRange);
     }
+
     #endregion
 }

@@ -123,3 +123,40 @@
         - id: CombustionTurbineOutletFlatpack
         - id: ComputerCombustionTurbineFlatpack
         - id: IgniterMachineCircuitboard
+
+- type: entity
+  id: CrateJerryCanFuel
+  parent: CrateEngineeringSecure
+  name: fuel jerry can crate
+  description: A crate containing a jerry can of welding fuel.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: JerryCanFuel
+
+- type: entity
+  id: CrateMeteorShieldSatellites
+  parent: CrateEngineeringSecure
+  name: meteor shield satellite crate
+  description: Three meteor shield satellites. Drag them out into space around the station and switch them on.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MeteorShieldSatellite
+          amount: 3
+
+- type: entity
+  id: CrateMeteorShieldConsole
+  parent: CrateEngineeringSecure
+  name: meteor shield control crate
+  description: The circuit board for a meteor shield control console.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MeteorShieldComputerCircuitboard

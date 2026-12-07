@@ -9,7 +9,9 @@
   - type: Appearance
   - type: Sprite
     sprite: _Starlight/Structures/Machines/StationRadio/stationradio.rsi
+    snapCardinals: true
     drawdepth: SmallObjects
+    offset: "0.0,0.3"
     layers:
     - state: icon
     - state: unlit
@@ -57,6 +59,7 @@
     - RadioShow
   - type: StationRadioReceiver
     toggleOnActivate: false
+  - type: StationAiWhitelist
   - type: ActivatableUI
     key: enum.StationRadioReceiverUiKey.Key
   - type: UserInterface

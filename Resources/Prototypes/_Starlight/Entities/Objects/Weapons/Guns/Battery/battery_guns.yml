@@ -189,8 +189,10 @@
     steps: 4
     zeroVisible: true
   - type: Lock
+    autoUnlock: true
+    autoLock: true
   - type: AccessReader
-    access: [["Security"], ["Cadet"]]
+    access: [["Security"]]
   - type: BatteryAmmoProvider
     proto: DisablerBolt
     fireCost: 50
@@ -215,6 +217,7 @@
         - psi
         - orange
         - delta
+        - omega
     - proto: RedLaserBeam
       fireCost: 66.6
       magState: lethal
@@ -228,6 +231,7 @@
         - psi
         - orange
         - delta
+        - omega
 
 - type: entity
   name: X-01 multiphase energy gun
@@ -441,12 +445,23 @@
     availableModes:
     - SemiAuto
     - FullAuto #Just allows people to hold down left click
+  - type: GunHeat
+    heatPerShot: 4000
   - type: Battery
     maxCharge: 1500 # ~2:30 minutes for recharge
     startingCharge: 1500
   - type: BatteryAmmoProvider
     proto: IgnitionRedLaser
     fireCost: 30
+  - type: ContainerContainer
+    containers:
+      firing_pin: !type:Container
+  - type: ContainerFill
+    containers:
+      firing_pin:
+      - FiringPinLaser
+  - type: FiringPinHolder
+    supportedPins: [ Laser ]
   - type: StaticPrice
     price: 300
 
@@ -1105,7 +1120,7 @@
   name: xenoborg bitterfrost cannon
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/xenoborg_laser_gun.rsi
+    sprite: Objects/Weapons/Guns/Battery/xenoborg_laser_cannon.rsi
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
@@ -1113,9 +1128,9 @@
       map: [ "enum.GunVisualLayers.MagUnshaded" ]
   - type: BatteryAmmoProvider
     proto: FreezeRay
-    fireCost: 125
+    fireCost: 100
   - type: BatterySelfRecharger
-    autoRechargeRate: 30
+    autoRechargeRate: 45
   # "remove" wield bonus and penalty so borgs can use it
   - type: GunWieldBonus
     minAngle: 0
@@ -1235,3 +1250,27 @@
     sprite: _Starlight/Objects/Weapons/Guns/Battery/frozentome.rsi
     slots:
     - Pocket
+
+- type: entity
+  id: WeaponLaser
+  parent: BaseWeaponBatterySmall
+  name: beam emitter
+  suffix: Debug
+  description: It looks old and weathered, what use is this?
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Pistols/beamemitter.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Guns/Pistols/beamemitter.rsi
+  - type: Gun
+    fireRate: 1
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/magnetic_shot.ogg
+  - type: BatteryAmmoProvider
+    proto: LaserBeamEmitter
+    fireCost: 250
+  - type: BatterySelfRecharger
+    autoRechargeRate: 100

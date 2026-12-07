@@ -1,3 +1,4 @@
+using Content.Shared._Moffstation.Clothing.ModularHud.Components; // Moffstation
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -35,6 +36,9 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
         SubscribeLocalEvent<T, InventoryRelayedEvent<RefreshEquipmentHudEvent<T>>>(OnRefreshEquipmentHud);
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+
+        SubscribeLocalEvent<T, EquipmentHudNeedsRefreshEvent>(OnEquipmentHudNeedsRefresh); // Moffstation - Modular HUDs
+        InitializeStarlight(); // Starlight
     }
 
     private void Update(RefreshEquipmentHudEvent<T> ev)
@@ -75,6 +79,8 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
     {
         if (_player.LocalSession?.AttachedEntity is null)
             Deactivate();
+
+        OnViewersUpdated(); // Starlight
     }
 
     private void OnCompEquip(Entity<T> ent, ref GotEquippedEvent args)
@@ -90,6 +96,7 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         Deactivate();
+        OnViewersUpdated(); // Starlight
     }
 
     protected virtual void OnRefreshEquipmentHud(Entity<T> ent, ref InventoryRelayedEvent<RefreshEquipmentHudEvent<T>> args)
@@ -106,7 +113,10 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
     protected void RefreshOverlay()
     {
         if (_player.LocalSession?.AttachedEntity is not { } entity)
+        {
+            OnViewersUpdated(); // Starlight
             return;
+        }
 
         var ev = new RefreshEquipmentHudEvent<T>(TargetSlots);
         RaiseLocalEvent(entity, ref ev);
@@ -115,5 +125,11 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
             Update(ev);
         else
             Deactivate();
+
+        OnViewersUpdated(); // Starlight
     }
+
+    // Moffstation - Begin - Modular HUDs
+    private void OnEquipmentHudNeedsRefresh(Entity<T> ent, ref EquipmentHudNeedsRefreshEvent args) => RefreshOverlay();
+    // Moffstation - End
 }

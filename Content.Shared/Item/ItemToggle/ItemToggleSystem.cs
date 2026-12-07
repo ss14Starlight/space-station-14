@@ -3,6 +3,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mech.Components; // Starlight Edit
 using Content.Shared.Popups;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Temperature;
 using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
@@ -28,13 +29,11 @@ public sealed partial class ItemToggleSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
 
-    private EntityQuery<ItemToggleComponent> _query;
+    [Dependency] private EntityQuery<ItemToggleComponent> _itemToggleQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<ItemToggleComponent>();
 
         SubscribeLocalEvent<ItemToggleComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<ItemToggleComponent, MapInitEvent>(OnMapInit);
@@ -129,7 +128,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// <returns>Same as <see cref="TrySetActive"/></returns>
     public bool Toggle(Entity<ItemToggleComponent?> ent, EntityUid? user = null, bool predicted = true, bool showPopup = true)
     {
-        if (!_query.Resolve(ent, ref ent.Comp, false))
+        if (!_itemToggleQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         return TrySetActive(ent, !ent.Comp.Activated, user, predicted, showPopup);
@@ -152,7 +151,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     public bool TryActivate(Entity<ItemToggleComponent?> ent, EntityUid? user = null, bool predicted = true, bool showPopup = true)
     {
-        if (!_query.Resolve(ent, ref ent.Comp, false))
+        if (!_itemToggleQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         var uid = ent.Owner;
@@ -175,7 +174,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
                 return false;
 
             if (predicted)
-                _audio.PlayPredicted(comp.SoundFailToActivate, uid, user);
+                _audio.PlayPredicted(comp.SoundFailToActivate, uid, EntityManager.GetPredictedAudioUser(user)); // Starlight
             else
                 _audio.PlayPvs(comp.SoundFailToActivate, uid);
 
@@ -199,7 +198,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     public bool TryDeactivate(Entity<ItemToggleComponent?> ent, EntityUid? user = null, bool predicted = true, bool showPopup = true)
     {
-        if (!_query.Resolve(ent, ref ent.Comp, false))
+        if (!_itemToggleQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         var uid = ent.Owner;
@@ -242,7 +241,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
         var soundToPlay = comp.SoundActivate;
         if (predicted)
         {
-            _audio.PlayPredicted(soundToPlay, uid, user);
+            _audio.PlayPredicted(soundToPlay, uid, EntityManager.GetPredictedAudioUser(user)); // Starlight
             if (showPopup && ent.Comp.PopupActivate != null && user != null)
                 _popup.PopupClient(Loc.GetString(ent.Comp.PopupActivate), user.Value, user.Value);
         }
@@ -270,7 +269,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
         var soundToPlay = comp.SoundDeactivate;
         if (predicted)
         {
-            _audio.PlayPredicted(soundToPlay, uid, user);
+            _audio.PlayPredicted(soundToPlay, uid, EntityManager.GetPredictedAudioUser(user)); // Starlight
             if (showPopup && ent.Comp.PopupDeactivate != null && user != null)
                 _popup.PopupClient(Loc.GetString(ent.Comp.PopupDeactivate), user.Value, user.Value);
         }
@@ -331,7 +330,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
 
     public bool IsActivated(Entity<ItemToggleComponent?> ent)
     {
-        if (!_query.Resolve(ent, ref ent.Comp, false))
+        if (!_itemToggleQuery.Resolve(ent, ref ent.Comp, false))
             return true; // assume always activated if no component
 
         return ent.Comp.Activated;
@@ -369,7 +368,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
         {
             var loop = comp.ActiveSound.Params.WithLoop(true);
             var stream = args.Predicted
-                ? _audio.PlayPredicted(comp.ActiveSound, uid, args.User, loop)
+                ? _audio.PlayPredicted(comp.ActiveSound, uid, EntityManager.GetPredictedAudioUser(args.User), loop) // Starlight
                 : _audio.PlayPvs(comp.ActiveSound, uid, loop);
             if (stream?.Entity is {} entity)
                 comp.PlayingStream = entity;

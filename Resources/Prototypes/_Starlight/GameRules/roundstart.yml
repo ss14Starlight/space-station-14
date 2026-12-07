@@ -41,6 +41,8 @@
       prob: 1
     - id: MeteorSwarmScheduler
       prob: 1
+    - id: WireCutScheduler
+      prob: 1
   - type: DynamicRuleCost
     cost: 0 # Free, since we want this to roll most of the time.
 
@@ -56,6 +58,8 @@
     - id: DynamicRampingEventScheduler
       prob: 1
     - id: MeteorSwarmScheduler
+      prob: 1
+    - id: WireCutScheduler
       prob: 1
   - type: DynamicRuleCost
     cost: 150 # It can have less since it's not *as* bad as the other two
@@ -106,6 +110,8 @@
     - id: DynamicStationEventScheduler
       prob: 1
     - id: MeteorSwarmScheduler
+      prob: 1
+    - id: WireCutScheduler
       prob: 1
     - id: BasicRoundstartVariation
       prob: 1
@@ -212,6 +218,8 @@
       prob: 0.20
     - id: SLChangelingLess
       prob: 0.20
+    - id: SubXenoborgs # I think there's interesting roleplay opportunity if Xenoborgs spawn. You could willingly choose to get borged to prevent infection. I want to see how this plays out.
+      prob: 0.05
     - id: SiliconLiberation # I mean technically there's nothing inherently wrong with them showing up.
       prob: 0.15
 
@@ -230,6 +238,8 @@
     - id: VampireLess
       prob: 0.15
     - id: SubWizard
+      prob: 0.05
+    - id: SubXenoborgs
       prob: 0.05
     # No SELF Agents in Nukie games because of the FREEmag = free guns!!!
 
@@ -295,3 +305,12 @@
     cooldown: 1
     presets:
     - CosmicCult
+
+# Xeno Democracy
+- type: entity
+  id: XenoDemocracy
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: XenoDemocracyRule

@@ -66,6 +66,8 @@
         - proto: CloningConsoleComputerCircuitboard
           cost: 5
           prob: 0.5
+        - proto: PKAUpgradeDamageExp
+          cost: 3
 #baseloot
         - proto: WaterTankHighCapacity
         - proto: WeldingFuelTankHighCapacity
@@ -130,7 +132,6 @@
           cost: 2
         - proto: TechnologyDiskRare
           cost: 5
-          prob: 0.25
         - proto: SheetPlastic
           cost: 2
         - proto: SheetPlasteel10
@@ -142,6 +143,8 @@
           cost: 5
         - proto: CloningConsoleComputerCircuitboard
           cost: 5
+        - proto: PKAUpgradeDamageExp
+          cost: 3
 #baseloot
         - proto: WaterTankHighCapacity
         - proto: WeldingFuelTankHighCapacity
@@ -232,6 +235,32 @@
           cost: 10
         - proto: CrateITGSurplus
           cost: 5
+        - proto: PKAUpgradeDamageExp
+          cost: 3
+        - proto: Weaponpkashotgun
+          cost: 10
+        - proto: PKAUpgradeRangeExp
+          cost: 5
+        - proto: PKAUpgradeFireRateExp
+          cost: 5
+        - proto: RightArmCyberMantisBlade
+          cost: 25
+          prob: 0.25
+        - proto: LeftArmCyberMantisBlade
+          cost: 25
+          prob: 0.25
+        - proto: RightArmCyberZeus
+          cost: 15
+          prob: 0.5
+        - proto: LeftArmCyberZeus
+          cost: 15
+          prob: 0.5
+        - proto: LeftArmCyberHerakles
+          cost: 15
+          prob: 0.5
+        - proto: RightArmCyberHerakles
+          cost: 15
+          prob: 0.5
 #baseloot
         - proto: WaterTankHighCapacity
         - proto: WeldingFuelTankHighCapacity
