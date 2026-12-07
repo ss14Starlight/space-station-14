@@ -58,14 +58,22 @@
   - type: Speech
     speechVerb: Robotic
   - type: Sprite
-    sprite: Objects/Devices/securityhandy.rsi
+    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
     layers:
-    - state: walkietalkie
-    - state: walkietalkie-on
-    state: walkietalkie
+    - state: security
+    - state: security-on
+      map: ['screen-layer']
+      visible: false
   - type: Item
     sprite: Objects/Devices/securityhandy.rsi
     heldPrefix: walkietalkie
   - type: Tag
     tags:
     - Radio
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        screen-layer:
+          True: { visible: true }
+          False: { visible: false }
