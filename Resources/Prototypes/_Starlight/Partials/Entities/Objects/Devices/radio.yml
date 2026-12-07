@@ -1,0 +1,71 @@
+# Far Horizons
+- type: !PartialOnly entity
+  id: RadioHandheld
+  components:
+  - type: !Remove TelecomExempt
+  - type: !Remove RadioMicrophone
+  - type: !Remove RadioSpeaker
+  - type: HandheldRadio
+    frequencyMin: 80.0
+    frequencyMax: 140.0
+    currentFrequency: 98.3
+    micEnabled: false
+    speakerEnabled: false
+    micListeningRange: 1.5
+    recievesFromAnyMap: false
+  - type: ActivatableUI
+    key: enum.HandheldRadioUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.HandheldRadioUiKey.Key:
+        type: HandheldRadioBoundUserInterface
+  - type: Sprite
+    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
+    state: !Remove
+    layers: !Clear
+    - state: frame
+    - state: screen
+      map: ["speaker"]
+      visible: false
+    - state: flap-closed
+      map: ["microphone"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.HandheldRadioVisuals.Microphone:
+        microphone:
+          True: {state: flap-open}
+          False: {state: flap-closed}
+      enum.HandheldRadioVisuals.Speaker:
+        speaker:
+          True: {visible: true}
+          False: {visible: false}
+  - type: Item
+    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
+    heldPrefix: radio
+
+# Far Horizons
+- type: !PartialOnly entity
+  id: RadioHandheldSecurity
+  parent: !Clear [ BaseItem, BaseSecurityContraband ]
+  components:
+  - type: TelecomExempt
+  - type: Speech
+    speechVerb: Robotic
+  - type: Sprite
+    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
+    layers: !Clear
+    - state: security
+    - state: security-on
+      map: ['screen-layer']
+      visible: false
+  - type: Tag
+    tags:
+    - Radio
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        screen-layer:
+          True: { visible: true }
+          False: { visible: false }

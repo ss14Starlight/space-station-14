@@ -1,86 +1,44 @@
-# Far Horizons edit: replace components with custom ones for separate handheld radio system
 - type: entity
   name: handheld radio
   description: A handy handheld radio.
   parent: BaseItem
   id: RadioHandheld
   components:
-  - type: HandheldRadio
-    frequencyMin: 80.0
-    frequencyMax: 140.0
-    currentFrequency: 98.3
-    micEnabled: false
-    speakerEnabled: false
-    micListeningRange: 1.5
-    recievesFromAnyMap: false
-  - type: ActivatableUI
-    key: enum.HandheldRadioUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.HandheldRadioUiKey.Key:
-        type: HandheldRadioBoundUserInterface
+  - type: TelecomExempt
+  - type: RadioMicrophone
+    broadcastChannel: Handheld
+  - type: RadioSpeaker
+    channels:
+    - Handheld
   - type: Speech
     speechVerb: Robotic
   - type: Sprite
-    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
+    sprite: Objects/Devices/communication.rsi
     layers:
-      - state: frame
-      - state: screen
-        map: ["speaker"]
-        visible: false
-      - state: flap-closed
-        map: ["microphone"]
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.HandheldRadioVisuals.Microphone:
-        microphone:
-          True: {state: flap-open}
-          False: {state: flap-closed}
-      enum.HandheldRadioVisuals.Speaker:
-        speaker:
-          True: {visible: true}
-          False: {visible: false}
+    - state: walkietalkie
+    - state: walkietalkie-on
+    state: walkietalkie
   - type: Item
-    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
-    heldPrefix: radio
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
   - type: Tag
     tags:
     - Radio
 
-# Far Horizons edit: remove handheld radio as base item
 - type: entity
   name: security radio
   description: A handy security radio.
-  parent: [BaseItem, BaseSecurityContraband]
+  parent: [ RadioHandheld, BaseSecurityContraband ]
   id: RadioHandheldSecurity
   components:
-  - type: TelecomExempt
   - type: RadioMicrophone
     broadcastChannel: Security
     listenRange: 1
   - type: RadioSpeaker
     channels:
     - Security
-  - type: Speech
-    speechVerb: Robotic
   - type: Sprite
-    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
-    layers:
-    - state: security
-    - state: security-on
-      map: ['screen-layer']
-      visible: false
+    sprite: Objects/Devices/securityhandy.rsi
   - type: Item
     sprite: Objects/Devices/securityhandy.rsi
     heldPrefix: walkietalkie
-  - type: Tag
-    tags:
-    - Radio
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.RadioDeviceVisuals.Broadcasting:
-        screen-layer:
-          True: { visible: true }
-          False: { visible: false }
