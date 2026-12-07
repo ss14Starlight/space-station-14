@@ -9,7 +9,7 @@
           - material: Plastic
             amount: 1
             doAfter: 1
-      
+
       - to: straightAlt1
         steps:
           - material: Plastic
@@ -39,7 +39,7 @@
           - material: Plastic
             amount: 1
             doAfter: 1
-      
+
       - to: tJunction
         steps:
           - material: Plastic
@@ -97,7 +97,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  
+
   - node: straightAlt1
     entity: PlumbingDuctStraightAlt1
     edges:
@@ -129,7 +129,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  
+
   - node: bend
     entity: PlumbingDuctBend
     edges:
@@ -145,7 +145,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  
+
   - node: bendAlt1
     entity: PlumbingDuctBendAlt1
     edges:
