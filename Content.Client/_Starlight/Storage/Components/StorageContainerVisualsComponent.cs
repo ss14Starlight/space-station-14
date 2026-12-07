@@ -1,5 +1,6 @@
 using Content.Shared.Storage;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Client.Storage.Components;
 
 public sealed partial class StorageContainerVisualsComponent
