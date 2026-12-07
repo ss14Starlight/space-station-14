@@ -1,46 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed old bug when you able to toggle item in storage even if there's not enough room.
-    type: Fix
-  id: 410829
-  time: '2026-11-25T19:19:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7425
-- author: Rinary
-  changes:
-  - message: Fixed bug when being regular player you can see other ticket(s) in your window.
-    type: Fix
-  id: 410830
-  time: '2026-11-25T19:52:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7420
-- author: Rinary
-  changes:
-  - message: Fixed old bug when default module from destroyed borg can be inserted in another borg, but can't be ejected.
-    type: Fix
-  id: 410831
-  time: '2026-11-25T19:52:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7426
-- author: Rinary
-  changes:
-  - message: Fixed small checkbox for character activation in Character Editor.
-    type: Fix
-  id: 410832
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
-- author: Rinary
-  changes:
-  - message: Fixed small group buttons in loadout section of Character Editor.
-    type: Fix
-  id: 410833
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
-- author: Rinary
-  changes:
-  - message: Fixed incorrect background color when using Pop Out future in Character Editor.
-    type: Fix
-  id: 410834
-  time: '2026-11-25T20:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7421
 - author: Johnny
   changes:
   - message: Fixed paramedic visitor's locker.
@@ -2799,4 +2757,46 @@ Entries:
   id: 411228
   time: '2026-12-07T10:47:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) The Psychologist and Gunnery Sergeant have made their way to Bagel Station.
+    type: Add
+  id: 411229
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added Station goals.
+    type: Add
+  id: 411230
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added new radio host equipment.
+    type: Add
+  id: 411231
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added janicart, a security scooter, and 2 command scooters for Captain & NT Rep.
+    type: Add
+  id: 411232
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Added breaking news console.
+    type: Add
+  id: 411233
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
+- author: wonderfulnewworld
+  changes:
+  - message: (Bagel) Virologist locker.
+    type: Add
+  id: 411234
+  time: '2026-12-07T10:47:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7730
 Order: -1
