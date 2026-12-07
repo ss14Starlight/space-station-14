@@ -1,53 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Suit storage units can now be hacked, and locked/unlocked by the Station AI.
-    type: Tweak
-  id: 410822
-  time: '2026-11-25T15:09:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7396
-- author: baltdev
-  changes:
-  - message: Increased the amount of time it takes to hijack ATS from 200 to 360 seconds.
-    type: Tweak
-  id: 410823
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: baltdev
-  changes:
-  - message: The ATS hijack beacon now must be placed on an ATS buy/sell pallet.
-    type: Tweak
-  id: 410824
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: baltdev
-  changes:
-  - message: The amount of money hijacking ATS gives now scales based on each department's balance.
-    type: Tweak
-  id: 410825
-  time: '2026-11-25T15:46:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7267
-- author: d270rg
-  changes:
-  - message: Made sec shields (Laser, Riot, Ballistic) wearable in back slot, similar to some weapons.
-    type: Tweak
-  id: 410826
-  time: '2026-11-25T15:46:20.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7327
-- author: SirLutz
-  changes:
-  - message: raised DynamicLowpop colossus spawn population from 25 to 40, and spawntime from 25 minutes to 45 minutes.
-    type: Tweak
-  id: 410827
-  time: '2026-11-25T16:20:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7422
-- author: Rinary
-  changes:
-  - message: Fixed old bug with missing texture when downloading AI with monochrome customization into intellicard.
-    type: Fix
-  id: 410828
-  time: '2026-11-25T18:52:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7423
 - author: Rinary
   changes:
   - message: Fixed old bug when you able to toggle item in storage even if there's not enough room.
@@ -2799,4 +2750,53 @@ Entries:
   id: 411221
   time: '2026-12-07T00:37:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7732
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Every source of EMP now has power value attached to it.
+    type: Add
+  id: 411222
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP damage that inorganic body parts take (neocyte, IPC, cybernetics) now deal damage proportional to that limb.
+    type: Add
+  id: 411223
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP strength now modifies damage dealt by square root of its value (strength 9 EMP deals 3x the damage of strength 1 EMP).
+    type: Tweak
+  id: 411224
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP effects on humanoids now require specific strength to trigger. Glitching on eyes happen on any level, but blindness only starting from 6. Slowdown on legs will happen at 4, but knockdown only at 8 (3 and 7 for IPC). Items will drop from hand at 5..
+    type: Tweak
+  id: 411225
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP chem reaction has 0.5 strength per 1u of uranium used, rounded up, with hard cap at 10.
+    type: Tweak
+  id: 411226
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: EMP grenades have strength of 10, projectile grenades/ion rifles - 8, Ling scream - 6, EMP implant/ninja suit/zeus fist - 5.
+    type: Tweak
+  id: 411227
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
+- author: wonderfulnewworld, princess_gurchi
+  changes:
+  - message: Add inspect text showing EMP strength to grenades, projectile grenades and ion rifles. Add description text showing EMP strength to ling scream.
+    type: Tweak
+  id: 411228
+  time: '2026-12-07T10:47:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7682
 Order: -1
