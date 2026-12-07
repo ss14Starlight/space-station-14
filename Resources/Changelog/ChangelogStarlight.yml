@@ -1,18 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Experimental fix to root cause of replay corruption.
-    type: Fix
-  id: 410841
-  time: '2026-11-26T07:53:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7431
-- author: Teddiousbear, Starverse.
-  changes:
-  - message: NTNC Encryption Key.
-    type: Add
-  id: 410842
-  time: '2026-11-26T10:51:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7434
 - author: Teddiousbear, Starverse.
   changes:
   - message: NTNC Encryption Key to NTNC and NTSF Headsets.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411240
   time: '2026-12-07T18:34:11.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7742
+- author: Darius
+  changes:
+  - message: (Prism) Added station goals computer.
+    type: Add
+  id: 411241
+  time: '2026-12-07T21:22:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7734
+- author: Darius
+  changes:
+  - message: (Prism) Tweaked bridge computers layout, better grouping related consoles.
+    type: Tweak
+  id: 411242
+  time: '2026-12-07T21:22:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7734
 Order: -1
