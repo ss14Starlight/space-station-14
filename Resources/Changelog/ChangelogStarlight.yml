@@ -1,13 +1,6 @@
 Entries:
 - author: STARLIGHT TEAM
   changes:
-  - message: (Toolshed commands) Add nullable parsing.
-    type: Add
-  id: 410840
-  time: '2026-11-26T07:53:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7431
-- author: STARLIGHT TEAM
-  changes:
   - message: Experimental fix to root cause of replay corruption.
     type: Fix
   id: 410841
@@ -2799,4 +2792,11 @@ Entries:
   id: 411239
   time: '2026-12-07T18:06:41.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7737
+- author: Floximo
+  changes:
+  - message: A rare bug, of pipes and power lines not connecting, was finally fixed.
+    type: Fix
+  id: 411240
+  time: '2026-12-07T18:34:11.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7742
 Order: -1
