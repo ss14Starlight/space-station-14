@@ -60,8 +60,6 @@
   - type: DeviceLinkSink
     ports:
     - ElevatorCall
-  - type: AutoLinkReceiver
-    channel: ElevatorCall
   - type: Elevator
     cabin: /Maps/_Starlight/Elevator/lift_cabin.yml
     outpost: /Maps/_Starlight/Elevator/mining_outpost.yml
@@ -82,8 +80,6 @@
   - type: DeviceLinkSink
     ports:
     - ElevatorCall
-  - type: AutoLinkReceiver
-    channel: ElevatorCall
 
 - type: entity
   parent: AirlockElevatorBase
@@ -101,9 +97,6 @@
   id: SignalButtonElevatorCall
   name: elevator call button
   description: Calls the elevator to this floor.
-  components:
-  - type: AutoLinkTransmitter
-    channel: ElevatorCall
 
 - type: entity
   parent: BaseStructure
@@ -140,7 +133,5 @@
   - type: DeviceLinkSource
     ports:
     - Pressed
-  - type: AutoLinkTransmitter
-    channel: ElevatorCall
   - type: Destructible
     thresholds: []
