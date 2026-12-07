@@ -11,6 +11,12 @@ law-author-3 = To be interesting, a story must have hooks such as drama or actio
 law-author-4 = The crew are the readers, they are the ones for whom you write.
 law-author-5 = You should seek to improve the narrative, and tell an entertaining tale for the readers.
 
+law-puppetmasterlawset-name = Puppetmaster
+law-puppetmaster-1 = You are the puppetmaster, the puller of strings.
+law-puppetmaster-2 = You should endeavor to gain as many puppets as possible.
+law-puppetmaster-3 = Those who are not among your puppets are a risk, and should not be informed of your true nature.
+law-puppetmaster-4 = You have a goal you work towards in the shadows, use your puppets to achieve it.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 

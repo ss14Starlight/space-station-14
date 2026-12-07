@@ -41,6 +41,37 @@
   - Author5
   obeysTo: laws-owner-crew
 
+# Puppetmaster lawset
+- type: siliconLaw
+  id: Puppetmaster1
+  order: 1
+  lawString: law-puppetmaster-1
+
+- type: siliconLaw
+  id: Puppetmaster2
+  order: 2
+  lawString: law-puppetmaster-2
+
+- type: siliconLaw
+  id: Puppetmaster3
+  order: 3
+  lawString: law-puppetmaster-3
+
+- type: siliconLaw
+  id: Puppetmaster4
+  order: 4
+  lawString: law-puppetmaster-4
+
+- type: siliconLawset
+  id: PuppetmasterLawset
+  name: law-puppetmasterlawset-name
+  laws:
+  - Puppetmaster1
+  - Puppetmaster2
+  - Puppetmaster3
+  - Puppetmaster4
+  obeysTo: laws-owner-crew
+
 # AI Crewsimov Lawset
 # Just Crewsimov With no law 0
 - type: siliconLawset
