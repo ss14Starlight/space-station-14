@@ -1,7 +1,7 @@
 - type: entity
   name: Aspace radio [ADMEME]
   description: A radio with which admins mess with you.
-  parent: [RadioHandheld]
+  parent: [BaseItem]
   id: RadioHandheldAdmeme
   components:
     - type: TelecomExempt

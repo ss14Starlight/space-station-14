@@ -22,3 +22,31 @@
   - type: Sprite
     sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
     state: radio-exped
+
+- type: entity
+  name: engineering radio
+  description: A handy engineering radio. Works even when telecommunications are down.
+  parent: [ BaseItem, BaseEngineeringContraband ]
+  id: RadioHandheldEngineering
+  components:
+  - type: TelecomExempt
+  - type: RadioMicrophone
+    broadcastChannel: Engineering
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Engineering
+  - type: Speech
+    speechVerb: Robotic
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+    layers:
+    - state: walkietalkie
+    - state: walkietalkie-on
+    state: walkietalkie
+  - type: Item
+    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+    heldPrefix: walkietalkie
+  - type: Tag
+    tags:
+    - Radio
