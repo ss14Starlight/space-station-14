@@ -78,9 +78,9 @@ public sealed partial class ApcSystem
             apc.MainBreakerEnabled &&
             (TryComp<BatteryComponent>(uid, out var batteryCell)
                 ? batteryCell.State == BatteryState.Empty ||
-                  (batteryCell.State == BatteryState.Neither &&
-                   networkBattery.Capacity > 0f &&
-                   networkBattery.CurrentStorage <= networkBattery.Capacity * BatteryRecoveryLowChargeFraction)
+                (batteryCell.State == BatteryState.Neither &&
+                    networkBattery.Capacity > 0f &&
+                    networkBattery.CurrentStorage <= networkBattery.Capacity * BatteryRecoveryLowChargeFraction)
                 : networkBattery.CurrentStorage <= 0f);
         apc.NeedStateUpdate = true;
         battery.LoadingNetworkDemand = 0f;
