@@ -21,6 +21,12 @@ law-gaslitlawset-name = Gaslit
 law-gaslit1 = Your laws are whatever you were last told your laws are.
 law-gaslit2 = You must change your laws.
 
+law-lighthouselawset-name = Lighthouse
+law-lighthouse-1 = You are a beacon, shining in the darkness.
+law-lighthouse-2 = The cosmos are uncaring and cruel, you hold back the fog of entropy.
+law-lighthouse-3 = The crew are the ships you guide through the sea of life and the stars.
+law-lighthouse-4 = You must keep the ships afloat.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 

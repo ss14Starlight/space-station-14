@@ -91,6 +91,37 @@
   - Gaslit2
   obeysTo: laws-owner-crew
 
+# Lighthouse
+- type: siliconLaw
+  id: Lighthouse1
+  order: 1
+  lawString: law-lighthouse-1
+
+- type: siliconLaw
+  id: Lighthouse2
+  order: 2
+  lawString: law-lighthouse-2
+
+- type: siliconLaw
+  id: Lighthouse3
+  order: 3
+  lawString: law-lighthouse-3
+
+- type: siliconLaw
+  id: Lighthouse4
+  order: 4
+  lawString: law-lighthouse-4
+
+- type: siliconLawset
+  id: LighthouseLawset
+  name: law-lighthouselawset-name
+  laws:
+  - Lighthouse1
+  - Lighthouse2
+  - Lighthouse3
+  - Lighthouse4
+  obeysTo: laws-owner-crew
+
 # AI Crewsimov Lawset
 # Just Crewsimov With no law 0
 - type: siliconLawset
