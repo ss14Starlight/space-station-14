@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Snapshots;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Client.Graphics;
@@ -23,6 +24,7 @@ public sealed partial class SnapshotCaptureViewfinderOverlay : Robust.Client.Gra
     private readonly SharedHandsSystem _hands;
     private readonly SharedTransformSystem _transform;
     private readonly ClientSnapshotCaptureSystem _capture;
+    private readonly RemoteControlInterface _remoteControl;
     private readonly EntityQuery<SnapshotCaptureComponent> _captureQuery;
 
     private static readonly Color _frameColor = Color.White.WithAlpha(0.9f);
@@ -41,8 +43,6 @@ public sealed partial class SnapshotCaptureViewfinderOverlay : Robust.Client.Gra
     /// </summary>
     private const float DimReach = 64f;
 
-    private Entity<SnapshotCaptureComponent>? _aimed;
-
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
     public SnapshotCaptureViewfinderOverlay()
@@ -51,27 +51,16 @@ public sealed partial class SnapshotCaptureViewfinderOverlay : Robust.Client.Gra
         _hands = _entityManager.System<SharedHandsSystem>();
         _transform = _entityManager.System<SharedTransformSystem>();
         _capture = _entityManager.System<ClientSnapshotCaptureSystem>();
+        _remoteControl = _entityManager.System<RemoteControlInterface>();
         _captureQuery = _entityManager.GetEntityQuery<SnapshotCaptureComponent>();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
-    {
-        _aimed = null;
-        if (_player.LocalEntity is not { } player
-            || _hands.GetActiveItem(player) is not { } item
-            || !_captureQuery.TryComp(item, out var capture)
-            || !capture.Aiming)
-        {
-            return false;
-        }
-
-        _aimed = (item, capture);
-        return true;
-    }
+        => TryGetAimedCapture(args, out _, out _);
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (_aimed is not { } capture || _player.LocalEntity is not { } player)
+        if (!TryGetAimedCapture(args, out var player, out var capture))
             return;
 
         var mouseScreen = _input.MouseScreenPosition;
@@ -108,6 +97,27 @@ public sealed partial class SnapshotCaptureViewfinderOverlay : Robust.Client.Gra
         handle.DrawRect(Box2.CenteredAround(middle, new Vector2(LineWidth, CrosshairLength * 2)), color);
 
         handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    private bool TryGetAimedCapture(
+        in OverlayDrawArgs args,
+        out EntityUid player,
+        out Entity<SnapshotCaptureComponent> capture)
+    {
+        player = default;
+        capture = default;
+
+        if (!_remoteControl.TryGetViewportEntity(args, out player)
+            || player != _player.LocalEntity
+            || _hands.GetActiveItem(player) is not { } item
+            || !_captureQuery.TryComp(item, out var captureComponent)
+            || !captureComponent.Aiming)
+        {
+            return false;
+        }
+
+        capture = (item, captureComponent);
+        return true;
     }
 
     /// <summary>

@@ -8,6 +8,49 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    private static readonly TimeSpan _nodeGroupPauseWarningInterval = TimeSpan.FromMinutes(1);
+
+    private TimeSpan? _nodeGroupPauseStartedAt;
+    private TimeSpan _nextNodeGroupPauseWarningAt;
+
+    private void UpdateNodeGroupPauseWatchdog()
+    {
+        if (!_nodeGroupSystem.PauseUpdating && !_pathfindingSystem.PauseUpdating)
+        {
+            _nodeGroupPauseStartedAt = null;
+            _nextNodeGroupPauseWarningAt = TimeSpan.Zero;
+            return;
+        }
+
+        if (_activeExplosion == null && _explosionQueue.Count == 0)
+        {
+            Log.Error($"Explosion updates were left paused with no active or queued explosion " +
+                $"(node groups: {_nodeGroupSystem.PauseUpdating}, pathfinding: {_pathfindingSystem.PauseUpdating}); resuming updates.");
+            _nodeGroupSystem.PauseUpdating = false;
+            _pathfindingSystem.PauseUpdating = false;
+            _nodeGroupPauseStartedAt = null;
+            _nextNodeGroupPauseWarningAt = TimeSpan.Zero;
+            return;
+        }
+
+        var now = _timing.RealTime;
+        if (_nodeGroupPauseStartedAt is not { } pauseStartedAt)
+        {
+            _nodeGroupPauseStartedAt = now;
+            _nextNodeGroupPauseWarningAt = now + _nodeGroupPauseWarningInterval;
+            return;
+        }
+
+        if (now < _nextNodeGroupPauseWarningAt)
+            return;
+
+        var pausedFor = now - pauseStartedAt;
+        Log.Warning($"Explosion processing has kept node group/pathfinding updates paused for {pausedFor:c} " +
+            $"(active explosion: {_activeExplosion != null}, queued explosions: {_explosionQueue.Count}, " +
+            $"node groups: {_nodeGroupSystem.PauseUpdating}, pathfinding: {_pathfindingSystem.PauseUpdating}).");
+        _nextNodeGroupPauseWarningAt = now + _nodeGroupPauseWarningInterval;
+    }
+
     private void AddExplosionCause(QueuedExplosion explosion, EntityUid? cause, EntityUid? internalBody)
     {
         if (cause is not { } causeUid)

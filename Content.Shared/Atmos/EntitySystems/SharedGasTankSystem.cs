@@ -75,6 +75,9 @@ public abstract partial class SharedGasTankSystem : EntitySystem
 
     private void OnGetActions(EntityUid uid, GasTankComponent component, GetItemActionsEvent args)
     {
+        if (!TryGetInternalsComp((uid, component), out _, out _, args.User))
+            return;
+
         args.AddAction(ref component.ToggleActionEntity, component.ToggleAction);
         Dirty(uid, component);
     }

@@ -159,7 +159,7 @@
   components:
   - type: ItemBorgModule
     hands:
-    - !CombineIndex:4 hand: # PowerCellHigh slot
+    - !CombineIndex:5 hand: # PowerCellHigh slot
         blacklist:
           tags:
           - MechReactor
@@ -173,6 +173,20 @@
           components:
           - Armor
           - Reflect
+
+- type: !PartialOnly entity
+  id: XenoborgModuleConstruction
+  components:
+  - type: ItemBorgModule
+    hands:
+    - !CombineIndex:2
+      hand:
+        emptyRepresentative: FloorTileItemXenoborg
+    - !CombineIndex:3
+      hand:
+        whitelist:
+          tags:
+          - MicroManipulatorStockPart
 
 - type: !PartialOnly entity
   id: XenoborgModuleLaser
@@ -189,6 +203,13 @@
     - item: XenoKnife
 
 - type: !PartialOnly entity
+  id: XenoborgModuleBurstFireLaser
+  components:
+  - type: ItemBorgModule
+    hands:
+    - item: XenoKnife
+
+- type: !PartialOnly entity
   id: XenoborgModuleHypo
   name: hypo xenoborg module
   description: Module with self-refilling hypos.
@@ -196,6 +217,28 @@
   - type: ItemBorgModule
     hands:
     - item: LicoxideHypo # It's not that good. They can have it.
+
+- type: !PartialOnly 'entity'
+  id: XenoborgModuleHeavyRadioactive
+  components:
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+
+- type: !PartialOnly entity
+  id: XenoborgModuleRocket
+  name: xenoborg rocket module
+
+- type: !PartialOnly entity
+  id: XenoborgModuleGuidedMissileLauncher
+  components:
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
 
 # Far Horizons
 - type: !PartialOnly entity

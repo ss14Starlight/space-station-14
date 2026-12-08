@@ -148,6 +148,7 @@
       symmetry: Left
     - type: MovementBodyPart
       sprintSpeed : 5.175
+      walkSpeed: 2.875
       maxDensity: 55
 
 - type: entity
@@ -166,6 +167,7 @@
       symmetry: Right
     - type: MovementBodyPart
       sprintSpeed : 5.175
+      walkSpeed: 2.875
       maxDensity: 55
 
 - type: entity
