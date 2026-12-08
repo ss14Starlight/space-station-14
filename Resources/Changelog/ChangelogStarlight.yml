@@ -1,25 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Removed "moaning" word from thavens.
-    type: Remove
-  id: 410850
-  time: '2026-11-26T12:41:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7439
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can place more then one web on tile staying between two tiles.
-    type: Fix
-  id: 410851
-  time: '2026-11-26T13:04:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7438
-- author: Johnny
-  changes:
-  - message: Max limit of traits increased from 10 to 20.
-    type: Tweak
-  id: 410852
-  time: '2026-11-26T16:50:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7461
 - author: Way
   changes:
   - message: Added color/brightness values to mostly every parallax for more plausible "Starlight" bounce lighting.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411249
   time: '2026-12-08T09:25:18.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7709
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Added crafting recipes for the straight, bend, t-junction, fourway and manifold fluid ducts.
+    type: Add
+  id: 411250
+  time: '2026-12-08T19:58:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7731
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Added uncrafting recipes for the straight, bend, t-junction, fourway and manifold fluid ducts.
+    type: Add
+  id: 411251
+  time: '2026-12-08T19:58:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7731
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Ducts now cost/give back one plastic when crafted/uncrafted.
+    type: Add
+  id: 411252
+  time: '2026-12-08T19:58:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7731
 Order: -1
