@@ -35,7 +35,7 @@ public sealed partial class HandheldRadioBoundUserInterface : BoundUserInterface
             frequency > radio.FrequencyMax ||
             frequency < radio.FrequencyMin)
             return;
-        
+
         SendPredictedMessage(new HandheldRadioFrequencyChange(frequency));
     }
 
