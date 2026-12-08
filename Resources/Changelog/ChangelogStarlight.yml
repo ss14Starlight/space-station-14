@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Fixed bug when non-active NPC can fall asleep.
-    type: Fix
-  id: 410859
-  time: '2026-11-26T21:43:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7465
-- author: Rinary
-  changes:
   - message: Fixed bug when you can't deconstruct comfortable benches.
     type: Fix
   id: 410860
@@ -2799,4 +2792,11 @@ Entries:
   id: 411258
   time: '2026-12-08T21:02:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7756
+- author: Hartlys
+  changes:
+  - message: Moved NTR pen sprite to fit within inventory slot bounding box.
+    type: Fix
+  id: 411259
+  time: '2026-12-08T21:32:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7749
 Order: -1
