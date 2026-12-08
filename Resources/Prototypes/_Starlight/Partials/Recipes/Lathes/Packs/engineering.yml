@@ -1,9 +1,4 @@
 - type: !PartialOnly latheRecipePack
-  id: ToolsStatic
-  recipes:
-  - RadioHandheld # Far Horizons
-
-- type: !PartialOnly latheRecipePack
   id: EngineeringBoardsStatic
   recipes:
   - CombustionTurbineComputerCircuitboard
