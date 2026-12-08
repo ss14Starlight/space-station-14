@@ -104,3 +104,13 @@
   - !type:BuyerJobCondition
     whitelist:
     - Assistant
+
+- type: listing
+  id: UplinkEvilSuperSynthesizerInstrument
+  name: uplink-evil-synthesizer-name
+  description: uplink-evil-synthesizer-desc
+  productEntity: EvilSuperSynthesizerInstrument
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkPointless

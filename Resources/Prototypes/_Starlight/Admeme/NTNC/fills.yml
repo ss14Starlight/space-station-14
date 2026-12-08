@@ -1,0 +1,109 @@
+#NTNC FILLS
+
+- type: entity
+  id: ClothingBeltNTNCRigFilledMed
+  parent: ClothingBeltNTNCRig
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: Handcuffs
+            - id: Handcuffs
+            - id: Stunbaton
+            - id: GrenadeFlashBang
+            - id: TearGasGrenade
+            - id: MedkitCombatFilled
+
+- type: entity
+  id: ClothingBeltNTNCRigMarineFilled
+  parent: ClothingBeltNTNCRig
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: WeaponPistolN1984
+            - id: MagazineMagnum
+            - id: MagazineMagnum
+            - id: MagazineRifleM52FMJ
+            - id: MagazineRifleM52FMJ
+            - id: MagazineRifleM52FMJ
+            - id: MagazineRifleM52FMJ
+            - id: MagazineRifleM52FMJ
+            - id: MagazineRifleM52AP
+
+- type: entity
+  id: IndividualFirstAidKitNTNC
+  parent: NTNCMedkit
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: CombatMedipen
+            - id: CombatMedipen
+            - id: AirlossAutoInjector
+            - id: AirlossAutoInjector
+            - id: MedicatedSuture
+            - id: MedicatedSuture
+            - id: RegenerativeMesh
+            - id: RegenerativeMesh
+
+- type: entity
+  id: MultiFirstAidKitNTNC
+  parent: NTNCMedkit
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: AirlossAutoInjector
+            - id: AirlossAutoInjector
+            - id: ChemistryBottleOmnizine
+            - id: ChemistryBottleOmnizine
+            - id: MedicatedSuture
+            - id: MedicatedSuture
+            - id: RegenerativeMesh
+            - id: RegenerativeMesh
+
+- type: entity
+  id: ClothingBackpackNTNCMarineFill
+  parent: ClothingBackpackNTNC
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: TSFZiptiePack
+            - id: TSFBatonModel5
+            - id: ClothingHeadHelmetHardsuitNTNCConsortium
+            - id: PowerCellMicroreactor
+            - id: FlashlightSeclite
+            - id: DrinkMREFlask
+            - id: FoodSnackNutribrick
+
+- type: entity
+  id: ClothingBackpackNTNCMarineMedicFill
+  parent: ClothingBackpackNTNC
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+            - id: TSFZiptiePack
+            - id: TSFBatonModel5
+            - id: Hypospray
+            - id: JugPunctTranex
+            - id: JugDexPlusSaline
+            - id: DefibrillatorCompact
+            - id: PowerCellMicroreactor
+            - id: PowerCellMicroreactor
+            - id: DrinkMREFlask
+            - id: FoodSnackNutribrick
