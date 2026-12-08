@@ -102,6 +102,30 @@
     IsLawboard: true
 
 - type: !PartialOnly entity
+  id: LighthouseCircuitBoard
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: LighthouseLawset
+    IsLawboard: true
+
+- type: !PartialOnly entity
+  id: PuppetmasterCircuitBoard
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: PuppetmasterLawset
+    IsLawboard: true
+
+- type: !PartialOnly entity
+  id: AuthorCircuitBoard
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: AuthorLawset
+    IsLawboard: true
+
+- type: !PartialOnly entity
   id: XenoborgCircuitBoard
   description: !Remove # Removed for Dynamic Description
   components:
