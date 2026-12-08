@@ -1,11 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can't deconstruct comfortable benches.
-    type: Fix
-  id: 410860
-  time: '2026-11-26T21:43:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7466
 - author: baltdev
   changes:
   - message: Resprited the Abyssium Ingot, Core, and Ore sprites.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411259
   time: '2026-12-08T21:32:40.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7749
+- author: Swonki
+  changes:
+  - message: Cybersun has discovered how to fit large simians into a device the size of a coke can. your personal uplink has been updated.
+    type: Add
+  id: 411260
+  time: '2026-12-08T21:55:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7740
 Order: -1
