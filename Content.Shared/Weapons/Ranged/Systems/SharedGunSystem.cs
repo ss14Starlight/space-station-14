@@ -250,6 +250,11 @@ public abstract partial class SharedGunSystem : EntitySystem
             Dirty(entity, dualWieldComp);
         }
 
+        // Starlight-start
+        if (TryGetRelayedGun(entity, out gun))
+            return true;
+        // Starlight-end
+
         if (_hands.GetActiveItem(entity) is { } held &&
             TryComp(held, out GunComponent? gunComp))
         {

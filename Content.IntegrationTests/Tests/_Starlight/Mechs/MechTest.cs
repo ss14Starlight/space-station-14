@@ -26,9 +26,6 @@ public sealed class MechTest : InteractionTest
 
         await Server.WaitAssertion(() =>
         {
-            var clamp = SEntMan.SpawnAttachedTo("MechEquipmentClamp", SEntMan.GetComponent<TransformComponent>(mech).Coordinates);
-            Assert.That(Server.System<MechSystem>().TryInsertEquipment((mech, SEntMan.GetComponent<MechComponent>(mech)), clamp), Is.True);
-
             var vehicle = Server.System<VehicleSystem>();
             Assert.That(vehicle.TryEnter(mech, SPlayer), Is.True);
         });

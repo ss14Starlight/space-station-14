@@ -1,0 +1,120 @@
+- type: entity
+  parent: [ BaseMechWeapon, BaseSecurityContraband ]
+  id: MechWeaponLaser
+  name: CH-PS "Firedart" laser
+  description: Standard laser of combat mechs. Powered by mech's power cell.
+  components:
+  - type: Sprite
+    state: mecha_firedart
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: BatteryAmmoProvider
+    proto: RedLaser
+    fireCost: 20
+
+- type: entity
+  parent: [ BaseMechWeapon, BaseSecurityContraband ]
+  id: MechWeaponHeavyLaser
+  name: CH-LC "Solaris" laser cannon
+  description: A heavy mounted laser cannon. Hits much harder than "Firedart", but fires slower and drains more power.
+  components:
+  - type: Sprite
+    state: mecha_solaris
+  - type: Gun
+    fireRate: 1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: BatteryAmmoProvider
+    proto: RedHeavyLaser
+    fireCost: 45
+
+- type: entity
+  parent: [ BaseMechWeapon, BaseSecurityContraband ]
+  id: MechWeaponDisabler
+  name: CH-PD disabler
+  description: A mounted non-lethal disabler for subduing intruders.
+  components:
+  - type: Sprite
+    state: mecha_disabler
+  - type: Gun
+    fireRate: 1.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: BatteryAmmoProvider
+    proto: BulletDisabler
+    fireCost: 20
+
+- type: entity
+  parent: [ BaseMechWeapon, BaseSecurityContraband ]
+  id: MechWeaponTaser
+  name: PBT "Pacifier" mounted taser
+  description: A mounted taser that knocks targets down.
+  components:
+  - type: Sprite
+    state: mecha_taser
+  - type: Gun
+    fireRate: 0.75
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: BatteryAmmoProvider
+    proto: TaserBolt
+    fireCost: 40
+
+- type: entity
+  parent: [ BaseMechWeapon, BaseSecurityContraband ]
+  id: MechWeaponScattershot
+  name: LBX AC 10 "Scattershot"
+  description: A mounted shotgun for close quarters. It prints its pellets from mech's power supply.
+  components:
+  - type: Sprite
+    state: mecha_scatter
+  - type: Gun
+    fireRate: 1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: BatteryAmmoProvider
+    proto: PelletShotgunSpread
+    fireCost: 50
+
+# Armor boosters
+
+- type: entity
+  parent: BaseMechEquipment
+  id: BaseMechArmorBooster
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Equipment/armor_booster.rsi
+  - type: Item
+    sprite: _Starlight/Objects/Specific/Mechs/Equipment/armor_booster.rsi
+    inhandVisuals: {}
+  - type: MechEquipment
+    selectable: false
+    mechWhitelist:
+      tags:
+      - MechCombat
+      - MechIndustrial
+
+- type: entity
+  parent: [ BaseMechArmorBooster, BaseSecurityContraband ]
+  id: MechArmorBoosterMelee
+  name: armor booster module (close combat)
+  description: Reactive plating that softens melee blows. Uses power from mech for every hit it absorbs.
+  components:
+  - type: Sprite
+    state: melee
+  - type: MechArmorPlating
+    modifiers: MechArmorBoosterMelee
+
+- type: entity
+  parent: [ BaseMechArmorBooster, BaseSecurityContraband ]
+  id: MechArmorBoosterRanged
+  name: armor booster module (ranged)
+  description: Reactive plating that deflects projectiles and lasers. Uses power from mech for every hit it absorbs.
+  components:
+  - type: Sprite
+    state: ranged
+  - type: MechArmorPlating
+    modifiers: MechArmorBoosterRanged

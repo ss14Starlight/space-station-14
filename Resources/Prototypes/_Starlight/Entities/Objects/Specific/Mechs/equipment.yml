@@ -22,3 +22,25 @@
   - type: ContainerContainer
     containers:
       mech-clamp-cargo: !type:Container
+
+- type: entity
+  parent: [ BaseMechEquipment, BaseCargoContraband ]
+  id: MechEquipmentDrill
+  name: exosuit drill
+  description: Equipment for working and combat mechs. Mines rock around the drilled spot, even when mech just walks into it, and breaks apart obstacles.
+  components:
+  - type: Sprite
+    state: mecha_drill
+  - type: MechEquipment
+    mechWhitelist:
+      tags:
+      - MechIndustrial
+      - MechCombat
+  - type: MechDrill
+    damage:
+      types:
+        Structural: 15
+    mobDamage:
+      types:
+        Piercing: 12
+        Blunt: 6
