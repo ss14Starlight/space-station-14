@@ -130,6 +130,7 @@
   parent: BaseObelisk
   id: FloraObelisk01
   name: obelisk
+  description: This probably says something important. Too bad you can't read it.
   components:
   - type: Sprite
     state: obelisk01
@@ -138,6 +139,7 @@
   parent: BaseObelisk
   id: FloraObelisk02
   name: obelisk
+  description: The top container is emitting a low hum. Best not to touch it.
   components:
   - type: Sprite
     state: obelisk02
@@ -146,6 +148,7 @@
   parent: BaseObelisk
   id: FloraObelisk03
   name: obelisk
+  description: You can't read the runes, but someone DEFINITELY scratched something out.
   components:
   - type: Sprite
     state: obelisk03
