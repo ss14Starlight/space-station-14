@@ -1,34 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Fixed bug when non-square tiles had square starlight.
-    type: Fix
-  id: 410846
-  time: '2026-11-26T12:14:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7379
-- author: Rinary
-  changes:
-  - message: Fixed bug when reflection worked even when reflection tile was covered with carpet(glass for example).
-    type: Fix
-  id: 410847
-  time: '2026-11-26T12:14:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7379
-- author: Rinary
-  changes:
-  - message: Fixed bug with color grading(i.e. small color tint based on area or current alert level), when it makes game too much dark.
-    type: Fix
-  id: 410848
-  time: '2026-11-26T12:14:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7379
-- author: Rinary
-  changes:
-  - message: Changed codeword "moaning" to "murmuring".
-    type: Tweak
-  id: 410849
-  time: '2026-11-26T12:41:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7439
-- author: Rinary
-  changes:
   - message: Removed "moaning" word from thavens.
     type: Remove
   id: 410850
@@ -2799,4 +2771,32 @@ Entries:
   id: 411245
   time: '2026-12-08T09:01:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7746
+- author: Teddiousbear
+  changes:
+  - message: Numerous new NTNC Ghost Roles.
+    type: Add
+  id: 411246
+  time: '2026-12-08T09:25:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7709
+- author: Teddiousbear
+  changes:
+  - message: adjusted in pocket protection to NTNC rig.
+    type: Tweak
+  id: 411247
+  time: '2026-12-08T09:25:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7709
+- author: Teddiousbear
+  changes:
+  - message: adjusted loophole logic in NTNC Borg lawset.
+    type: Tweak
+  id: 411248
+  time: '2026-12-08T09:25:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7709
+- author: Teddiousbear
+  changes:
+  - message: remove common from NTNC headset.
+    type: Tweak
+  id: 411249
+  time: '2026-12-08T09:25:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7709
 Order: -1
