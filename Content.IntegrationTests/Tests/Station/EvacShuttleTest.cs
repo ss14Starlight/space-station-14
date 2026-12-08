@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.GameTicking;
 using Content.Server.Shuttles.Components;
@@ -6,8 +8,12 @@ using Content.Server.Shuttles.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.Tag;
+using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Maths;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Station;
 
@@ -125,6 +131,44 @@ public sealed class EvacShuttleTest : GameTest
 
         // Round should be ending now
         Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
+
+        // Starlight - start
+        await server.WaitAssertion(() =>
+        {
+            ProtoId<TagPrototype> emergencyDockTag = "DockEmergency";
+            var dockingSystem = server.System<DockingSystem>();
+            var transformSystem = entMan.System<TransformSystem>();
+            var emergencyDockPositions = dockingSystem.GetDocks(saltern)
+                .Where(dock => entMan.TryGetComponent<PriorityDockComponent>(dock.Owner, out var priorityDock) &&
+                               priorityDock.Tag == emergencyDockTag)
+                .Select(dock => transformSystem.GetWorldPosition(server.Transform(dock.Owner)))
+                .ToArray();
+            Assert.That(emergencyDockPositions, Is.Not.Empty);
+
+            foreach (var shuttleDock in dockingSystem.GetDocks(shuttle))
+            {
+                entMan.RemoveComponent<DockingComponent>(shuttleDock.Owner);
+            }
+
+            var fallbackResult = evacSys.DockSingleEmergencyShuttle(station.Owner);
+            Assert.That(fallbackResult?.ResultType, Is.EqualTo(EmergencyShuttleSystem.ShuttleDockResultType.NoDock));
+
+            var shuttlePosition = transformSystem.GetWorldPosition(server.Transform(shuttle));
+            Assert.That(emergencyDockPositions.Min(position => Vector2.Distance(shuttlePosition, position)), Is.LessThan(140f));
+
+            var shuttleSystem = server.System<ShuttleSystem>();
+            var landingBounds = shuttleSystem.GetLandingAreaBounds(shuttle, shuttlePosition, Angle.Zero);
+            var intersectingGrids = new List<Entity<MapGridComponent>>();
+            server.System<SharedMapSystem>().FindGridsIntersecting(
+                salternXform.MapID,
+                landingBounds,
+                ref intersectingGrids,
+                approx: false,
+                includeMap: false);
+            Assert.That(intersectingGrids.Any(grid => grid.Owner != shuttle), Is.False,
+                "The emergency shuttle fallback overlapped another grid.");
+        });
+        // Starlight - end
 
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleDockTime, dockTime);
         pair.Server.CfgMan.SetCVar(CCVars.EmergencyShuttleEnabled, false);
