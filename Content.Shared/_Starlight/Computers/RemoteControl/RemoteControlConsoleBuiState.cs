@@ -13,6 +13,7 @@ public sealed class RemoteControlConsoleBuiState : BoundUserInterfaceState
     public required bool Connected { get; init; }
     public bool EnableRemoteView { get; init; } = true;
     public NetEntity? RemoteEntity { get; init; }
+    public bool RemoteEntityIsPilotingShuttle { get; init; }
     public NetEntity? Controller { get; init; }
     public NetEntity[] Actions { get; init; } = System.Array.Empty<NetEntity>();
     public NetEntity? SelectedAction { get; init; }
