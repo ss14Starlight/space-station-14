@@ -101,24 +101,27 @@
   - type: SiliconLawProvider
     IsLawboard: true
 
-- type: !PartialOnly entity
+- type: entity
   id: LighthouseCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   description: !Remove # Removed for Dynamic Description
   components:
   - type: SiliconLawProvider
     laws: LighthouseLawset
     IsLawboard: true
 
-- type: !PartialOnly entity
+- type: entity
   id: PuppetmasterCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   description: !Remove # Removed for Dynamic Description
   components:
   - type: SiliconLawProvider
     laws: PuppetmasterLawset
     IsLawboard: true
 
-- type: !PartialOnly entity
+- type: entity
   id: AuthorCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   description: !Remove # Removed for Dynamic Description
   components:
   - type: SiliconLawProvider
