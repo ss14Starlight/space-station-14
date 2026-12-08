@@ -1,0 +1,36 @@
+- type: entity
+  parent: BaseElectronics
+  id: BaseMechElectronics
+  abstract: true
+  components:
+  - type: Item
+    storedRotation: 0
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  parent: BaseMechElectronics
+  id: RipleyCentralElectronics
+  name: Ripley central control module
+  description: Electrical control center for Ripley APLU.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  - type: Tag
+    tags:
+    - RipleyCentralControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: RipleyPeripheralsElectronics
+  name: Ripley peripherals control module
+  description: Electrical peripherals control for Ripley APLU.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Tag
+    tags:
+    - RipleyPeripheralsControlModule
