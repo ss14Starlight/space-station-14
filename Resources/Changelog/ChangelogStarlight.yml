@@ -1,25 +1,4 @@
 Entries:
-- author: Way
-  changes:
-  - message: Added color/brightness values to mostly every parallax for more plausible "Starlight" bounce lighting.
-    type: Tweak
-  id: 410853
-  time: '2026-11-26T17:22:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7437
-- author: SirLutz
-  changes:
-  - message: Passive gate has recieved red dot on output sides, this time also for alternative layers.
-    type: Add
-  id: 410854
-  time: '2026-11-26T17:46:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7436
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can't bite anyone while cuffed.
-    type: Fix
-  id: 410855
-  time: '2026-11-26T18:06:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7429
 - author: baltdev, Floximo
   changes:
   - message: Unidentified corpses now may be most species (excluding Vox, IPCs, Experiments, and Neocytes), with up to 3 markings.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411252
   time: '2026-12-08T19:58:13.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7731
+- author: Rinary
+  changes:
+  - message: Added vote menu button to lobby.
+    type: Add
+  id: 411253
+  time: '2026-12-08T20:24:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7727
+- author: Rinary
+  changes:
+  - message: Added extend lobby time vote type, now players can call it to vote for extending lobby time! Only 2 per one lobby.
+    type: Add
+  id: 411254
+  time: '2026-12-08T20:24:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7727
+- author: Rinary
+  changes:
+  - message: Reworked vote menu.
+    type: Tweak
+  id: 411255
+  time: '2026-12-08T20:24:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7727
 Order: -1
