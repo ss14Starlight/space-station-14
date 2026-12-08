@@ -163,7 +163,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
     private void OnListen(Entity<HandheldRadioComponent> ent, ref ListenEvent args)
     {
         var language = args.Language ?? _language.GetLanguage(args.Source);
-        if (!language.SpeechOverride.AllowRadio)
+        if (!language.Speech.AllowRadio)
             return;
 
         if (_recentlySent.Add((ent.Comp.CurrentFrequency, args.Source, args.Message)))
