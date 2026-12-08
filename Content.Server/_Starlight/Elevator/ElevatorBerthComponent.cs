@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Starlight.Elevator;
 
 [RegisterComponent]
-public sealed partial class ElevatorCabinComponent : Component
+public sealed partial class ElevatorBerthComponent : Component
 {
     [DataField]
     public ProtoId<SinkPortPrototype> CallPort = "ElevatorCall";

@@ -20,7 +20,7 @@ public sealed partial class ElevatorSystem
             TryDepart(ent);
     }
 
-    private void OnCabinSignal(Entity<ElevatorCabinComponent> ent, ref SignalReceivedEvent args)
+    private void OnBerthSignal(Entity<ElevatorBerthComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port != ent.Comp.CallPort || ent.Comp.Elevator is not { } elevator)
             return;
@@ -45,9 +45,11 @@ public sealed partial class ElevatorSystem
 
         _docking.UndockDocks(cabin);
         _transform.SetCoordinates(cabin, new EntityCoordinates(EnsureTransit(ent), Vector2.Zero));
+
+        ent.Comp.AtBottom = !ent.Comp.AtBottom;
         ent.Comp.ArrivesAt = _timing.CurTime + ent.Comp.TravelTime;
 
-        SetConsoles(ent, ent.Comp.AtBottom ? ElevatorConsoleState.Up : ElevatorConsoleState.Down);
+        SetConsoles(ent, ent.Comp.AtBottom ? ElevatorConsoleState.Down : ElevatorConsoleState.Up);
     }
 
     private void SetConsoles(Entity<ElevatorComponent> ent, ElevatorConsoleState state)
@@ -87,7 +89,6 @@ public sealed partial class ElevatorSystem
             }
 
             elevator.ArrivesAt = null;
-            elevator.AtBottom = !elevator.AtBottom;
             Arrive((uid, elevator));
         }
     }
@@ -119,10 +120,9 @@ public sealed partial class ElevatorSystem
     }
 
     private EntityCoordinates CabinMiddle(EntityUid cabin)
-    {
-        var coords = Transform(cabin).Coordinates;
-        return TryComp<MapGridComponent>(cabin, out var grid) ? coords.Offset(grid.LocalAABB.Center) : coords;
-    }
+        => TryComp<MapGridComponent>(cabin, out var grid)
+            ? new EntityCoordinates(cabin, grid.LocalAABB.Center)
+            : Transform(cabin).Coordinates;
 
     private EntityUid? FindBerth(Entity<ElevatorComponent> ent)
     {
@@ -143,9 +143,7 @@ public sealed partial class ElevatorSystem
             return docks.Count > 0 ? docks[0].Owner : null;
         }
 
-        var berth = docks[0];
-        Log.Debug($"Berth for {ToPrettyString(ent)}: {ToPrettyString(berth)} anchored={Transform(berth).Anchored} rot={Transform(berth).LocalRotation} docked={berth.Comp.Docked}");
-        return berth.Owner;
+        return docks[0].Owner;
     }
 
     private void CollectTheFallen(Entity<ElevatorComponent> ent, EntityUid cabin)
@@ -182,19 +180,30 @@ public sealed partial class ElevatorSystem
         if (ent.Comp.CabinGrid is not { } cabin || TerminatingOrDeleted(cabin))
             return;
 
-        if (FindBerth(ent) is { } target && TryDock(cabin, target))
-        {
-            CollectTheFallen(ent, cabin);
-            SetConsoles(ent, ElevatorConsoleState.Idle);
+        if (Berth(ent, cabin))
             return;
-        }
 
-        Log.Error($"The cabin of {ToPrettyString(ent)} found no berth {(ent.Comp.AtBottom ? "at the outpost" : "at the top")}, sending it back up.");
+        Log.Error($"The cabin of {ToPrettyString(ent)} found no berth {(ent.Comp.AtBottom ? "at the outpost" : "at the top")}, sending it back.");
 
-        ent.Comp.AtBottom = false;
+        ent.Comp.AtBottom = !ent.Comp.AtBottom;
 
-        if (!TryDock(cabin, ent.Owner))
-            Log.Error($"The cabin of {ToPrettyString(ent)} could not return to the top either and is stuck in transit.");
+        if (Berth(ent, cabin))
+            return;
+
+        ent.Comp.AtBottom = !ent.Comp.AtBottom;
+        ent.Comp.ArrivesAt = _timing.CurTime + ent.Comp.RetryDelay;
+
+        Log.Error($"The cabin of {ToPrettyString(ent)} could not reach either berth; retrying in {ent.Comp.RetryDelay}.");
+    }
+
+    private bool Berth(Entity<ElevatorComponent> ent, EntityUid cabin)
+    {
+        if (FindBerth(ent) is not { } target || !TryDock(cabin, target))
+            return false;
+
+        CollectTheFallen(ent, cabin);
+        SetConsoles(ent, ElevatorConsoleState.Idle);
+        return true;
     }
 
     private EntityUid EnsureTransit(Entity<ElevatorComponent> ent)

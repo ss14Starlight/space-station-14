@@ -92,6 +92,7 @@ public sealed class ElevatorShaftJob : Job<EntityUid?>
         if (_loader.TryLoadGrid(mapId, _elevator.Comp.Outpost, out var outpost, offset: _elevator.Comp.OutpostOffset))
         {
             _elevator.Comp.OutpostGrid = outpost.Value.Owner;
+            AdoptBerths(outpost.Value.Owner);
 
             var bounds = _entManager.GetComponent<MapGridComponent>(outpost.Value.Owner).LocalAABB
                 .Translated(_elevator.Comp.OutpostOffset)
@@ -108,7 +109,17 @@ public sealed class ElevatorShaftJob : Job<EntityUid?>
         foreach (var configId in _elevator.Comp.Dungeons)
         {
             var offset = rotation.RotateVec(new Vector2(0f, distance));
-            await WaitAsyncTask(_dungeon.GenerateDungeonAsync(_proto.Index(configId), mapUid, grid, (Vector2i)offset, _seed));
+
+            try
+            {
+                await WaitAsyncTask(_dungeon.GenerateDungeonAsync(_proto.Index(configId), mapUid, grid, (Vector2i)offset, _seed));
+            }
+            catch
+            {
+                _entManager.DeleteEntity(mapUid);
+                throw;
+            }
+
             distance += _elevator.Comp.DungeonSpacing;
             rotation += Angle.FromDegrees(137);
         }
@@ -123,6 +134,17 @@ public sealed class ElevatorShaftJob : Job<EntityUid?>
         return mapUid;
     }
 
+    private void AdoptBerths(EntityUid outpost)
+    {
+        var children = _entManager.GetComponent<TransformComponent>(outpost).ChildEnumerator;
+
+        while (children.MoveNext(out var child))
+        {
+            if (_entManager.TryGetComponent<ElevatorBerthComponent>(child, out var berth))
+                berth.Elevator = _elevator.Owner;
+        }
+    }
+
     private void StripBiome(EntityUid mapUid, MapGridComponent grid, Box2 bounds)
     {
         var tiles = _map.GetLocalTilesIntersecting(mapUid, grid, bounds, false);
@@ -130,12 +152,7 @@ public sealed class ElevatorShaftJob : Job<EntityUid?>
 
         foreach (var tile in tiles)
         {
-            var anchored = _map.GetAnchoredEntitiesEnumerator(mapUid, grid, tile.GridIndices);
-
-            while (anchored.MoveNext(out var ent))
-            {
-                doomed.Add(ent.Value);
-            }
+            _map.GetAnchoredEntities((mapUid, grid), tile.GridIndices, doomed);
         }
 
         foreach (var ent in doomed)

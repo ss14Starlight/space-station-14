@@ -51,6 +51,9 @@ public sealed partial class ElevatorComponent : Component
     public TimeSpan TravelTime = TimeSpan.FromSeconds(12);
 
     [DataField]
+    public TimeSpan RetryDelay = TimeSpan.FromSeconds(5);
+
+    [DataField]
     public ProtoId<SinkPortPrototype> CallPort = "ElevatorCall";
 
     [DataField]

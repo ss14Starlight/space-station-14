@@ -25,6 +25,14 @@
   - type: Occluder
     enabled: false
   - type: Docking
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+    - AutoClose
+    - DoorBolt
+    - ElevatorCall
   - type: Paintable
     group: null
   - type: Destructible
@@ -51,15 +59,12 @@
   parent: AirlockElevatorBase
   id: AirlockElevator
   name: elevator door
-  description: elevator door
+  description: Shaft doors. They open onto the lift, when the lift is here.
   components:
   - type: Sprite
     rotation: 3.141592653589793 rad
   - type: NavMapBeacon
     color: "#D4A017"
-  - type: DeviceLinkSink
-    ports:
-    - ElevatorCall
   - type: Elevator
     cabin: /Maps/_Starlight/Elevator/lift_cabin.yml
     outpost: /Maps/_Starlight/Elevator/mining_outpost.yml
@@ -72,37 +77,29 @@
   parent: AirlockElevatorBase
   id: AirlockElevatorCabin
   name: elevator door
-  description: elevator door
+  description: The lift's own doors. They travel with the cabin.
   components:
   - type: ApcPowerReceiver
     needsPower: false
-  - type: ElevatorCabin
-  - type: DeviceLinkSink
-    ports:
-    - ElevatorCall
+  - type: ElevatorBerth
 
 - type: entity
   parent: AirlockElevatorBase
   id: AirlockElevatorOutpost
   name: elevator door
-  description: elevator door
+  description: Shaft doors at the bottom of the mineshaft.
   components:
   - type: Sprite
     rotation: 3.141592653589793 rad
   - type: NavMapBeacon
     color: "#D4A017"
-
-- type: entity
-  parent: SignalButton
-  id: SignalButtonElevatorCall
-  name: elevator call button
-  description: Calls the elevator to this floor.
+  - type: ElevatorBerth
 
 - type: entity
   parent: BaseStructure
   id: ElevatorConsole
   name: elevator console
-  description: Sends the elevator to the other floor. The screen shows where it is going.
+  description: Sends the elevator to the other floor, and calls it back when it is away. The screen shows where it is going.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Machines/elevator_console.rsi
