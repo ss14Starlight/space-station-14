@@ -228,8 +228,18 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         var now = _timing.CurTime;
         var query = EntityQueryEnumerator<FelionoidPounceComponent>();
-        while (query.MoveNext(out _, out var comp))
+        while (query.MoveNext(out var uid, out var comp))
         {
+            if (_net.IsClient
+                && comp.ChargingTarget is { } chargingTarget
+                && (!TryComp<DoAfterComponent>(uid, out var doAfterComp)
+                    || !doAfterComp.DoAfters.Values.Any(doAfter =>
+                        doAfter.Args.Event is FelionoidPounceDoAfterEvent
+                        && doAfter.Args.Target == chargingTarget)))
+            {
+                comp.ChargingTarget = null;
+            }
+
             if (comp.PouncingTarget == null || now < comp.PounceEndTime)
                 continue;
 
