@@ -1,11 +1,4 @@
 Entries:
-- author: baltdev
-  changes:
-  - message: Resprited the Abyssium Ingot, Core, and Ore sprites.
-    type: Tweak
-  id: 410861
-  time: '2026-11-26T21:43:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7469
 - author: Rinary
   changes:
   - message: Fixed bug when disabled shuttle call spams with announcements while zeds are winning.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411260
   time: '2026-12-08T21:55:13.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7740
+- author: Cloudzvv
+  changes:
+  - message: reduced the price of Suspicious Grey Trenchcoat.
+    type: Tweak
+  id: 411261
+  time: '2026-12-08T21:55:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7757
 Order: -1
