@@ -23,17 +23,17 @@ public sealed partial class ResonanceCascadeSchedulerComponent : Component
     public TimeSpan NextSpawnAt;
 
     [DataField]
-    public float InitialDelay = 300f;
+    public float InitialDelay = 900f;
 
     [DataField]
-    public float BaseInterval = 240f;
+    public float BaseInterval = 600f;
 
     [DataField]
-    public float MinimumInterval = 45f;
+    public float MinimumInterval = 360f;
 
     [DataField]
-    public float EscalationStep = 300f;
+    public float EscalationStep = 600f;
 
     [DataField]
-    public float EscalationMultiplier = 0.9f;
+    public float EscalationMultiplier = 0.85f;
 }
