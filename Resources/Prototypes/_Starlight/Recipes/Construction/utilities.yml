@@ -236,6 +236,26 @@
     - !type:NoUnstackableInTile
   alternativePrototypes: *GasInletSiphonAltProtos
 
+- type: construction
+  id: InlineHeatExchanger
+  name: construction-recipe-inline-heat-exchanger
+  graph: GasUnaryStarlight
+  startNode: start
+  targetNode: inlineradiator
+  category: construction-category-atmospherics
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  id: InlineHeatExchangerBend
+  name: construction-recipe-inline-heat-exchanger-bend
+  graph: GasUnaryStarlight
+  startNode: start
+  targetNode: inlinebendradiator
+  category: construction-category-atmospherics
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
 # region binary
 
 - type: construction
@@ -935,6 +955,184 @@
     - GasPipeTankTallAlt4
 
 # Tall gas tank END
+
+# pipe ducts
+- type: construction
+  id: PlumbingDuctStraight
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: straight
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctStraight
+    - PlumbingDuctStraightAlt1
+    - PlumbingDuctStraightAlt2
+
+
+- type: construction
+  id: PlumbingDuctStraightAlt1
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: straightAlt1
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctStraight
+    - PlumbingDuctStraightAlt1
+    - PlumbingDuctStraightAlt2
+
+- type: construction
+  id: PlumbingDuctStraightAlt2
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: straightAlt2
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctStraight
+    - PlumbingDuctStraightAlt1
+    - PlumbingDuctStraightAlt2
+
+
+- type: construction
+  id: PlumbingDuctBend
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: bend
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctBend
+    - PlumbingDuctBendAlt1
+    - PlumbingDuctBendAlt2
+
+- type: construction
+  id: PlumbingDuctBendAlt1
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: bendAlt1
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctBend
+    - PlumbingDuctBendAlt1
+    - PlumbingDuctBendAlt2
+
+- type: construction
+  id: PlumbingDuctBendAlt2
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: bendAlt2
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctBend
+    - PlumbingDuctBendAlt1
+    - PlumbingDuctBendAlt2
+
+- type: construction
+  id: PlumbingDuctTJunction
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: tJunction
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctTJunction
+    - PlumbingDuctTJunctionAlt1
+    - PlumbingDuctTJunctionAlt2
+
+- type: construction
+  id: PlumbingDuctTJunctionAlt1
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: tJunctionAlt1
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctTJunction
+    - PlumbingDuctTJunctionAlt1
+    - PlumbingDuctTJunctionAlt2
+
+- type: construction
+  id: PlumbingDuctTJunctionAlt2
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: tJunctionAlt2
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctTJunction
+    - PlumbingDuctTJunctionAlt1
+    - PlumbingDuctTJunctionAlt2
+
+- type: construction
+  id: PlumbingDuctFourway
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: fourway
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctFourway
+    - PlumbingDuctFourwayAlt1
+    - PlumbingDuctFourwayAlt2
+
+- type: construction
+  id: PlumbingDuctFourwayAlt1
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: fourwayAlt1
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctFourway
+    - PlumbingDuctFourwayAlt1
+    - PlumbingDuctFourwayAlt2
+
+- type: construction
+  id: PlumbingDuctFourwayAlt2
+  hide: true
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: fourwayAlt2
+  category: construction-category-utilities
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: true
+  alternativePrototypes:
+    - PlumbingDuctFourway
+    - PlumbingDuctFourwayAlt1
+    - PlumbingDuctFourwayAlt2
+
+- type: construction
+  id: PlumbingDuctManifold
+  graph: DuctsPipesStarlight
+  startNode: start
+  targetNode: manifold
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+# pipe ducts end
+
 
 # Airlock controller
 - type: construction

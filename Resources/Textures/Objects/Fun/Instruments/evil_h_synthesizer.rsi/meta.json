@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State-based copyright",
+  "states": [
+    {
+      "name": "evil-supersynth",
+	  "copyright": "https://github.com/vgstation-coders/vgstation13 at 8d9c91e19cb52713c7f7f1804c2b6f7203f8d331. Supersynth sprite made by moomoobeef, recolour by hermitsabee"
+    },
+    {
+      "name": "evil-super-inhand-left",
+	  "copyright": "https://github.com/vgstation-coders/vgstation13 at 8d9c91e19cb52713c7f7f1804c2b6f7203f8d331. Supersynth sprite made by moomoobeef, recolour by hermitsabee",
+      "directions": 4
+    },
+    {
+      "name": "evil-super-inhand-right",
+	  "copyright": "https://github.com/vgstation-coders/vgstation13 at 8d9c91e19cb52713c7f7f1804c2b6f7203f8d331. Supersynth sprite made by moomoobeef, recolour by hermitsabee",
+      "directions": 4
+    },
+    {
+      "name": "equipped-NECK",
+	  "copyright": "https://github.com/vgstation-coders/vgstation13 at 8d9c91e19cb52713c7f7f1804c2b6f7203f8d331. Supersynth sprite made by moomoobeef, recolour by hermitsabee",
+      "directions": 4
+    }
+  ]
+}

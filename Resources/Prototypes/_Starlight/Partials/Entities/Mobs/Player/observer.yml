@@ -1,5 +1,10 @@
 # shared parent between aghosts, replay spectators and normal observers
 - type: !PartialOnly entity
+  id: Incorporeal
+  components:
+  - type: ExcludeFromBounceLighting
+
+- type: !PartialOnly entity
   id: MobObserverBase
   components:
   - type: LanguageSpeaker

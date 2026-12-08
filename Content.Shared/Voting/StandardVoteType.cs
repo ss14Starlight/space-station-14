@@ -23,7 +23,14 @@ public enum StandardVoteType : byte
     /// <summary>
     /// Vote to kick a player.
     /// </summary>
-    Votekick
+    // Starlight-start
+    Votekick,
+
+    /// <summary>
+    /// Vote to extend the pre-round lobby timer.
+    /// </summary>
+    ExtendLobby
+    // Starlight-end
 }
 
 /// <summary>

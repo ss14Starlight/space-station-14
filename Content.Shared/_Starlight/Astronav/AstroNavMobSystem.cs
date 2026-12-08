@@ -18,7 +18,7 @@ public sealed partial class AstroNavMobSystem : EntitySystem
     {
         if (args.Handled || !TryComp<ActorComponent>(args.User, out var actor))
             return;
-        _uiSystem.TryToggleUi(args.User, RadarConsoleUiKey.Key, actor.PlayerSession);
+        _uiSystem.TryToggleUi(ent.Owner, RadarConsoleUiKey.Key, actor.PlayerSession);
         args.Handled = true;
     }
 }

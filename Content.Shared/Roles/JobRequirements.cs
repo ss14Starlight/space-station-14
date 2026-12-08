@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Starlight.Abstract.Conditions;
 using Content.Shared.Preferences;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -84,18 +85,6 @@ public static class JobRequirements
 /// <summary>
 /// Abstract class for playtime and other requirements for role gates.
 /// </summary>
-[ImplicitDataDefinitionForInheritors]
 [Serializable, NetSerializable]
-public abstract partial class JobRequirement
-{
-    [DataField]
-    public bool Inverted;
-
-    public abstract bool Check(
-        IEntityManager entManager,
-        ICommonSession? player,
-        IPrototypeManager protoManager,
-        HumanoidCharacterProfile? profile,
-        IReadOnlyDictionary<string, TimeSpan>? playTimes,
-        out FormattedMessage reason); // Starlight: Always return reason
-}
+// Starlight - moved fields to BaseRequirement, inheriting from it
+public abstract partial class JobRequirement : BaseRequirement;

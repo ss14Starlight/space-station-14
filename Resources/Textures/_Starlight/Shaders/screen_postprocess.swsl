@@ -31,6 +31,11 @@ uniform highp float aberration;
 // Strength and colour of a brief flash added over the view, used for nearby blasts.
 uniform highp float flash;
 uniform highp vec3 flashColor;
+// Explosion shock waves
+uniform highp vec4 wave0;
+uniform highp vec4 wave1;
+uniform highp vec4 wave2;
+uniform highp vec4 wave3;
 // Strength of the dust motes drifting in bright lamp light, 0 turns them off.
 uniform highp float dust;
 // How strongly hot air bends the view, 0 turns the heat haze off.
@@ -101,6 +106,19 @@ highp float fovVisibility(highp vec2 diff)
     return max(lit, variance / (variance + d * d));
 }
 
+highp vec2 shockWave(highp vec2 samplePos, highp vec2 world, highp vec4 wave)
+{
+    if (wave.w <= 0.0)
+        return samplePos;
+
+    highp vec2 fromCenter = world - wave.xy;
+    highp float dist = max(length(fromCenter), 0.001);
+    highp float x = (dist - wave.z) / 0.8;
+    highp float ring = x * exp(-x * x * 2.0);
+    highp vec2 bend = fromCenter / dist * ring * wave.w * 0.45;
+    return samplePos - vec2(dot(bend, worldAxisX) / dot(worldAxisX, worldAxisX), dot(bend, worldAxisY) / dot(worldAxisY, worldAxisY));
+}
+
 bool hardFovVisible(highp vec2 diff)
 {
     highp float angle = atan(diff.y, -diff.x) / PI;
@@ -131,6 +149,11 @@ void fragment()
             samplePos += tiles / vec2(length(worldAxisX), length(worldAxisY));
         }
     }
+
+    samplePos = shockWave(samplePos, world, wave0);
+    samplePos = shockWave(samplePos, world, wave1);
+    samplePos = shockWave(samplePos, world, wave2);
+    samplePos = shockWave(samplePos, world, wave3);
 
     highp vec4 screen = zTextureSpec(SCREEN_TEXTURE, samplePos);
     highp vec3 color = screen.rgb;
