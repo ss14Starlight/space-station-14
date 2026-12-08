@@ -1,5 +1,6 @@
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared.Shuttles.Components;
 using Content.Client.Viewport;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -306,19 +307,31 @@ public sealed partial class RemoteControlInterface : EntitySystem
 
     private void SetRemoteShuttleInputContext(bool enable)
     {
-        if (_remoteShuttleInputContextActive == enable)
+        var activeContext = _inputManager.Contexts.ActiveContext.Name;
+        if (_remoteShuttleInputContextActive == enable
+            && (!enable || activeContext == "shuttle"))
             return;
 
         if (enable)
         {
-            _previousInputContext = _inputManager.Contexts.ActiveContext.Name;
+            if (!_remoteShuttleInputContextActive)
+                _previousInputContext = activeContext;
+
             _inputManager.Contexts.SetActiveContext("shuttle");
             _remoteShuttleInputContextActive = true;
             return;
         }
 
-        if (_previousInputContext is { } previousContext)
-            _inputManager.Contexts.SetActiveContext(previousContext);
+        var restoreContext = _previousInputContext ?? "human";
+        if (_playerManager.LocalEntity is { } localEntity)
+        {
+            restoreContext =
+                TryComp<PilotComponent>(localEntity, out var pilot) && pilot.Console is not null
+                    ? "shuttle"
+                    : "human";
+        }
+
+        _inputManager.Contexts.SetActiveContext(restoreContext);
 
         _previousInputContext = null;
         _remoteShuttleInputContextActive = false;

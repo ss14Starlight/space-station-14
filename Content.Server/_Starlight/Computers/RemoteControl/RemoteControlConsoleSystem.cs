@@ -849,6 +849,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 Connected = true,
                 EnableRemoteView = component.EnableRemoteView,
                 RemoteEntity = GetNetEntity(remoteEntity),
+                RemoteEntityIsPilotingShuttle = IsRemoteEntityPilotingShuttle(remoteEntity),
                 Controller = component.Controller is { } controller ? GetNetEntity(controller) : null,
                 Actions = GetRemoteActions(actionEntities),
                 SelectedAction = component.EnableRemoteView ? GetSelectedRemoteAction(remoteEntity) : null,
