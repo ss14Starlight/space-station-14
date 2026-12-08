@@ -159,9 +159,37 @@
   - RipleyLLeg
   - RipleyRLeg
   - MechEquipmentClamp
+  - MechEquipmentDrill
+  - GygaxHarness
+  - GygaxHead
+  - GygaxLArm
+  - GygaxRArm
+  - GygaxLLeg
+  - GygaxRLeg
+  - GygaxArmorPlates
+  - DurandHarness
+  - DurandHead
+  - DurandLArm
+  - DurandRArm
+  - DurandLLeg
+  - DurandRLeg
+  - DurandArmorPlates
+  - MechWeaponLaser
+  - MechWeaponHeavyLaser
+  - MechWeaponDisabler
+  - MechWeaponTaser
+  - MechWeaponScattershot
+  - MechArmorBoosterMelee
+  - MechArmorBoosterRanged
 
 - type: latheRecipePack
   id: StarlightMechBoards
   recipes:
   - RipleyCentralElectronics
   - RipleyPeripheralsElectronics
+  - GygaxCentralElectronics
+  - GygaxPeripheralsElectronics
+  - GygaxTargetingElectronics
+  - DurandCentralElectronics
+  - DurandPeripheralsElectronics
+  - DurandTargetingElectronics

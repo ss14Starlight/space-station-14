@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Robust.Shared.Serialization;
 
@@ -43,4 +44,11 @@ public enum MechAssemblyVisuals : byte
 
 [Serializable, NetSerializable]
 public sealed partial class MechClampGrabDoAfterEvent : SimpleDoAfterEvent;
+
+/// <summary>
+/// Raised on server on entity hit by a mech drill.
+/// </summary>
+/// <param name="RockDamage">Damage that breaks rock which is mined by destruction instead of gathering.</param>
+[ByRefEvent]
+public record struct MechDrillHitEvent(EntityUid Mech, EntityUid Drill, int MineRadius, DamageSpecifier? RockDamage, bool Handled = false);
 

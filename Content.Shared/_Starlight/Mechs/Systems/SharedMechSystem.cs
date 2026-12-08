@@ -41,6 +41,9 @@ public abstract partial class SharedMechSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
+    public override void Initialize()
+        => InitializeCombat();
+
     [SubscribeLocalEvent]
     private void OnInit(Entity<MechComponent> ent, ref ComponentInit args)
         => ent.Comp.EquipmentContainer = _container.EnsureContainer<Container>(ent, ent.Comp.EquipmentContainerId);
@@ -167,7 +170,10 @@ public abstract partial class SharedMechSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnPowerCellChanged(Entity<MechComponent> ent, ref PowerCellChangedEvent args)
-        => UpdatePowered(ent);
+    {
+        UpdatePowered(ent);
+        RelayToPoweredEquipment(ent, ref args);
+    }
 
     [SubscribeLocalEvent]
     private void OnExamined(Entity<MechComponent> ent, ref ExaminedEvent args)

@@ -1,0 +1,546 @@
+# Gygax
+
+- type: entity
+  parent: [ BaseMech, BaseSecurityContraband ]
+  id: MechGygax
+  name: Gygax
+  description: A lightly armored but fast combat exosuit, built for security work. Its high mobility lets it close in or retreat quickly.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+    layers:
+    - state: base-open
+      map: [ "enum.VehicleVisuals.HasOperator" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.VehicleVisuals.HasOperator:
+        enum.VehicleVisuals.HasOperator:
+          True: { state: base }
+          False: { state: base-open }
+  - type: Mech
+    turnSound:
+      path: /Audio/_Starlight/Mechs/Steps/turn_light.ogg
+    maxEquipment: 4
+    maxIntegrity: 300
+    movementDrawRate: 4
+  - type: MechArmor
+    frontModifier: 0.8
+    sideModifier: 1
+    backModifier: 1.3
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: MechGygaxArmor
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyContainersBehaviour
+        containers:
+        - mech-pilot-slot
+        - mech-equipment
+        - cell_slot
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MechGygaxWreck:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MeleeWeapon
+    hidden: true
+    attackRate: 0.75
+    damage:
+      types:
+        Blunt: 25
+        Structural: 60
+    soundHit:
+      collection: MetalThud
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.2
+  - type: MobMover
+    stepSoundMoveDistanceWalking: 3.75
+    stepSoundMoveDistanceRunning: 5.25
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/_Starlight/Mechs/Steps/step_light.ogg
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - MechCombat
+  - type: Construction
+    graph: Gygax
+    node: gygax
+  - type: StaticPrice
+    price: 4000
+
+- type: entity
+  parent: MechGygax
+  id: MechGygaxFilled
+  suffix: Filled
+  components:
+  - type: Mech
+    startingEquipment:
+    - MechWeaponLaser
+    - MechWeaponDisabler
+  - type: ContainerFill
+    containers:
+      cell_slot:
+      - PowerCellHyper
+
+- type: entity
+  parent: BaseMechWreck
+  id: MechGygaxWreck
+  name: Gygax wreck
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+    state: base-broken
+  - type: Construction
+    graph: MechWreck
+    node: start
+
+- type: entity
+  parent: BaseMechPart
+  id: BaseGygaxPart
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: false
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+
+- type: entity
+  parent: BaseGygaxPart
+  id: BaseGygaxPartItem
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+
+- type: entity
+  parent: BaseGygaxPart
+  id: GygaxHarness
+  name: Gygax harness
+  description: Core of Gygax. Attach head and limbs to start assembly.
+  components:
+  - type: Appearance
+  - type: ItemMapper
+    mapLayers:
+      gygax_head+o:
+        whitelist:
+          tags:
+          - GygaxHead
+      gygax_l_arm+o:
+        whitelist:
+          tags:
+          - GygaxLArm
+      gygax_r_arm+o:
+        whitelist:
+          tags:
+          - GygaxRArm
+      gygax_l_leg+o:
+        whitelist:
+          tags:
+          - GygaxLLeg
+      gygax_r_leg+o:
+        whitelist:
+          tags:
+          - GygaxRLeg
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+  - type: ContainerContainer
+    containers:
+      mech-assembly-container: !type:Container
+  - type: MechAssemblyVisuals
+    statePrefix: gygax
+  - type: Sprite
+    state: gygax_harness+o
+    noRot: true
+  - type: PartAssembly
+    parts:
+      Gygax:
+      - GygaxHead
+      - GygaxLArm
+      - GygaxRArm
+      - GygaxLLeg
+      - GygaxRLeg
+    containerId: mech-assembly-container
+  - type: Construction
+    graph: Gygax
+    node: start
+
+- type: entity
+  parent: BaseGygaxPartItem
+  id: GygaxHead
+  name: Gygax head
+  description: Head of Gygax. It belongs on harness.
+  components:
+  - type: Sprite
+    state: gygax_head
+  - type: Tag
+    tags:
+    - GygaxHead
+
+- type: entity
+  parent: BaseGygaxPartItem
+  id: GygaxLArm
+  name: Gygax left arm
+  description: Left arm of Gygax. It belongs on harness.
+  components:
+  - type: Sprite
+    state: gygax_l_arm
+  - type: Tag
+    tags:
+    - GygaxLArm
+
+- type: entity
+  parent: BaseGygaxPartItem
+  id: GygaxRArm
+  name: Gygax right arm
+  description: Right arm of Gygax. It belongs on harness.
+  components:
+  - type: Sprite
+    state: gygax_r_arm
+  - type: Tag
+    tags:
+    - GygaxRArm
+
+- type: entity
+  parent: BaseGygaxPartItem
+  id: GygaxLLeg
+  name: Gygax left leg
+  description: Left leg of Gygax. It belongs on harness.
+  components:
+  - type: Sprite
+    state: gygax_l_leg
+  - type: Tag
+    tags:
+    - GygaxLLeg
+
+- type: entity
+  parent: BaseGygaxPartItem
+  id: GygaxRLeg
+  name: Gygax right leg
+  description: Right leg of Gygax. It belongs on harness.
+  components:
+  - type: Sprite
+    state: gygax_r_leg
+  - type: Tag
+    tags:
+    - GygaxRLeg
+
+- type: entity
+  parent: BaseItem
+  id: GygaxArmorPlates
+  name: Gygax armor plates
+  description: Armor plates for Gygax combat exosuit.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+    state: gygax_armor
+  - type: Item
+    size: Huge
+  - type: Tag
+    tags:
+    - GygaxArmorPlates
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMechGygax
+  name: Gygax spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+      state: base
+    - state: mechicon
+  - type: ConditionalSpawner
+    prototypes:
+    - MechGygaxFilled
+
+# Durand
+
+- type: entity
+  parent: [ BaseMech, BaseSecurityContraband ]
+  id: MechDurand
+  name: Durand
+  description: A slow but heavily armored combat exosuit. Its front plating shrugs off most small arms fire, and its punches send people flying.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+    layers:
+    - state: base-open
+      map: [ "enum.VehicleVisuals.HasOperator" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.VehicleVisuals.HasOperator:
+        enum.VehicleVisuals.HasOperator:
+          True: { state: base }
+          False: { state: base-open }
+  - type: Mech
+    turnSound:
+      path: /Audio/_Starlight/Mechs/Steps/turn_heavy.ogg
+    maxEquipment: 4
+    maxIntegrity: 450
+    movementDrawRate: 5
+  - type: MechArmor
+    frontModifier: 0.6
+    sideModifier: 0.9
+    backModifier: 1.2
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: MechDurandArmor
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 450
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyContainersBehaviour
+        containers:
+        - mech-pilot-slot
+        - mech-equipment
+        - cell_slot
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MechDurandWreck:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MeleeWeapon
+    hidden: true
+    attackRate: 0.75
+    damage:
+      types:
+        Blunt: 35
+        Structural: 100
+    soundHit:
+      collection: MetalThud
+  - type: MeleeThrowOnHit
+    speed: 12
+    distance: 2.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.6
+  - type: MobMover
+    stepSoundMoveDistanceWalking: 2.6
+    stepSoundMoveDistanceRunning: 4.1
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/_Starlight/Mechs/Steps/step_heavy.ogg
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - MechCombat
+  - type: Construction
+    graph: Durand
+    node: durand
+  - type: StaticPrice
+    price: 6000
+
+- type: entity
+  parent: MechDurand
+  id: MechDurandFilled
+  suffix: Filled
+  components:
+  - type: Mech
+    startingEquipment:
+    - MechWeaponHeavyLaser
+    - MechWeaponScattershot
+  - type: ContainerFill
+    containers:
+      cell_slot:
+      - PowerCellHyper
+
+- type: entity
+  parent: BaseMechWreck
+  id: MechDurandWreck
+  name: Durand wreck
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+    state: base-broken
+  - type: Construction
+    graph: MechWreck
+    node: start
+
+- type: entity
+  parent: BaseMechPart
+  id: BaseDurandPart
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: false
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+
+- type: entity
+  parent: BaseDurandPart
+  id: BaseDurandPartItem
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+
+- type: entity
+  parent: BaseDurandPart
+  id: DurandHarness
+  name: Durand harness
+  description: Core of the Durand. Attach head and limbs to start assembly.
+  components:
+  - type: Appearance
+  - type: ItemMapper
+    mapLayers:
+      durand_head+o:
+        whitelist:
+          tags:
+          - DurandHead
+      durand_l_arm+o:
+        whitelist:
+          tags:
+          - DurandLArm
+      durand_r_arm+o:
+        whitelist:
+          tags:
+          - DurandRArm
+      durand_l_leg+o:
+        whitelist:
+          tags:
+          - DurandLLeg
+      durand_r_leg+o:
+        whitelist:
+          tags:
+          - DurandRLeg
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+  - type: ContainerContainer
+    containers:
+      mech-assembly-container: !type:Container
+  - type: MechAssemblyVisuals
+    statePrefix: durand
+  - type: Sprite
+    state: durand_harness+o
+    noRot: true
+  - type: PartAssembly
+    parts:
+      Durand:
+      - DurandHead
+      - DurandLArm
+      - DurandRArm
+      - DurandLLeg
+      - DurandRLeg
+    containerId: mech-assembly-container
+  - type: Construction
+    graph: Durand
+    node: start
+
+- type: entity
+  parent: BaseDurandPartItem
+  id: DurandHead
+  name: Durand head
+  description: Head of the Durand. It belongs on harness.
+  components:
+  - type: Sprite
+    state: durand_head
+  - type: Tag
+    tags:
+    - DurandHead
+
+- type: entity
+  parent: BaseDurandPartItem
+  id: DurandLArm
+  name: Durand left arm
+  description: Left arm of the Durand. It belongs on harness.
+  components:
+  - type: Sprite
+    state: durand_l_arm
+  - type: Tag
+    tags:
+    - DurandLArm
+
+- type: entity
+  parent: BaseDurandPartItem
+  id: DurandRArm
+  name: Durand right arm
+  description: Right arm of the Durand. It belongs on harness.
+  components:
+  - type: Sprite
+    state: durand_r_arm
+  - type: Tag
+    tags:
+    - DurandRArm
+
+- type: entity
+  parent: BaseDurandPartItem
+  id: DurandLLeg
+  name: Durand left leg
+  description: Left leg of the Durand. It belongs on harness.
+  components:
+  - type: Sprite
+    state: durand_l_leg
+  - type: Tag
+    tags:
+    - DurandLLeg
+
+- type: entity
+  parent: BaseDurandPartItem
+  id: DurandRLeg
+  name: Durand right leg
+  description: Right leg of the Durand. It belongs on harness.
+  components:
+  - type: Sprite
+    state: durand_r_leg
+  - type: Tag
+    tags:
+    - DurandRLeg
+
+- type: entity
+  parent: BaseItem
+  id: DurandArmorPlates
+  name: Durand armor plates
+  description: Heavy armor plates for Durand combat exosuit.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+    state: durand_armor
+  - type: Item
+    size: Huge
+  - type: Tag
+    tags:
+    - DurandArmorPlates
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMechDurand
+  name: Durand spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+      state: base
+    - state: mechicon
+  - type: ConditionalSpawner
+    prototypes:
+    - MechDurandFilled

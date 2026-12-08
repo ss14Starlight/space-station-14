@@ -20,6 +20,8 @@
           True: { state: base }
           False: { state: base-open }
   - type: Mech
+    turnSound:
+      path: /Audio/_Starlight/Mechs/Steps/turn_engineering.ogg
     maxEquipment: 3
     maxIntegrity: 200
     movementDrawRate: 3
@@ -50,9 +52,12 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 3.2
+  - type: MobMover
+    stepSoundMoveDistanceWalking: 3
+    stepSoundMoveDistanceRunning: 4.5
   - type: FootstepModifier
     footstepSoundCollection:
-      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/Steps/step_engineering.ogg
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -72,6 +77,7 @@
   - type: Mech
     startingEquipment:
     - MechEquipmentClamp
+    - MechEquipmentDrill
   - type: ContainerFill
     containers:
       cell_slot:
