@@ -30,18 +30,6 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageMechClarke
-  productEntity: MechClarke
-  cost:
-    SalvageTicket: 700
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
   id: VendorSalvageClothingOuterHardsuitMaxim
   productEntity: ClothingOuterHardsuitMaxim
   cost:
@@ -154,18 +142,6 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageWeaponMechMelleDrill
-  productEntity: WeaponMechMelleDrill
-  cost:
-    SalvageTicket: 400
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
   id: VendorSalvageClothingShoesBootsMagSalvage
   productEntity: ClothingShoesBootsMagSalvage
   cost:
@@ -176,18 +152,6 @@
     - !type:ListingLimitedStockCondition
       stock: 5
     - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageWeaponMechMelleDrillDiamond
-  productEntity: WeaponMechMelleDrillDiamond
-  cost:
-    SalvageTicket: 800
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageFloodlight
@@ -539,7 +503,6 @@
     - SalvageSurplus
   conditions:
     - !type:BuyerAccessCondition
-
 
 - type: listing
   id: VendorSalvageMagazineBoltRifle

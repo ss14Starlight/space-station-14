@@ -22,12 +22,6 @@
       borg_module:
       - !Index:3 'XenoborgModuleRCD'
       - !Remove 'BorgModuleRCD'
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
   - type: ShowHealthBars
     damageContainers:
     - IPC
@@ -66,12 +60,6 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: !PartialOnly 'entity'
   id: XenoborgScout
@@ -94,12 +82,6 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: !PartialOnly entity
   id: XenoborgStealth
@@ -109,12 +91,6 @@
   id: XenoborgEngiPrinted
   suffix: Modules, MMI
   components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
   - type: ContainerFill
     containers:
       borg_module:
@@ -123,32 +99,11 @@
 - type: !PartialOnly entity
   id: XenoborgHeavyPrinted
   suffix: Modules, MMI
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: !PartialOnly entity
   id: XenoborgScoutPrinted
   suffix: Modules, MMI
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: !PartialOnly entity
   id: XenoborgStealthPrinted
   suffix: Modules, MMI
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor

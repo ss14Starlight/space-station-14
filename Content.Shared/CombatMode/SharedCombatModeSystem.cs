@@ -86,7 +86,6 @@ public abstract partial class SharedCombatModeSystem : EntitySystem
 
     private void SetMouseRotatorComponents(EntityUid uid, bool value)
     {
-        SetMechRotation(uid, value); // Starlight
         if (value)
         {
             EnsureComp<MouseRotatorComponent>(uid);

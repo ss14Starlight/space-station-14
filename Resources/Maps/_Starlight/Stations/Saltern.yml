@@ -35699,9 +35699,7 @@ entities:
       - ServiceBoards
       - ScienceBoards
       - CameraBoards
-      - MechBoards
       - ShuttleBoards
-      - StarlightMechBoards
       - StarlightLawboards
       - StarlightCircuitImprinterLootable
 - proto: CleanerDispenser

@@ -392,9 +392,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   id: PlayerBorgSyndicateStealthGhostRole
@@ -421,9 +418,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist:
-          tags:
-          - MechReactor
   - type: StartingMindRole
     mindRole: "MindRoleSiliconBrain"
     silent: true
@@ -458,9 +452,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   id: PlayerBorgSyndicateMedicalGhostRole
@@ -499,9 +490,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        blacklist:
-          tags:
-          - MechReactor
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -540,9 +528,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictHeavyXenoborg
@@ -581,9 +566,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictEngiXenoborg
@@ -620,9 +602,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictScoutXenoborg
@@ -660,9 +639,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictStealthXenoborg
@@ -719,9 +695,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   parent: PlayerBorgChassisTSFBattery
