@@ -126,6 +126,8 @@
     - NutimovCircuitBoard
     - JermovCircuitBoard
     - JanimovCircuitBoard
+    - AuthorCircuitBoard
+    - LighthouseCircuitBoard
 
 # Dangerous Lawboards (Emag only)
 - type: latheRecipePack
