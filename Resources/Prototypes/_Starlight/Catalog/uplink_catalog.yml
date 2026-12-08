@@ -95,6 +95,9 @@
   productEntity: ClothingOuterCoatSuspiciousTiderTrenchcoat
   cost:
     Telecrystal: 2
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
   categories:
   - UplinkJob
   conditions:
