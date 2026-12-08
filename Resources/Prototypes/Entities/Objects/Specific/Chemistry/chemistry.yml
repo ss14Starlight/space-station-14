@@ -93,6 +93,10 @@
   - type: StaticPrice
     price: 30
   - type: DnaSubstanceTrace
+  # Starlight-start
+  - type: DumpableSolution
+    solution: beaker
+  # Starlight-end
 
 - type: entity
   parent: [SolutionBeaker, SolutionSmall, BaseItem]
@@ -155,6 +159,10 @@
   - type: StaticPrice
     price: 30
   - type: DnaSubstanceTrace
+  # Starlight-start
+  - type: DumpableSolution
+    solution: beaker
+  # Starlight-end
 
 - type: entity
   name: beaker

@@ -98,6 +98,8 @@
   # SL-edit: start
   - type: ItemPrice
     priceCategory: miscellaneous
+  - type: DumpableSolution
+    solution: drink
   #SL-edit: end
 
 - type: entity

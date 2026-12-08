@@ -42,7 +42,10 @@
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
-
+  # Starlight-start
+  - type: DumpableSolution
+    solution: drink
+  # Starlight-end
 ## Misc bases
 
 # This drink is empty trash

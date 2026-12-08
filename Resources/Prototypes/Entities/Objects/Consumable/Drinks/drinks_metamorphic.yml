@@ -21,6 +21,10 @@
     metamorphicDefaultSprite:
       sprite: Objects/Consumable/Drinks/glass_clear.rsi
       state: icon
+  # Starlight-start
+  - type: DumpableSolution
+    solution: drink
+  # Starlight-end
 
 - type: entity
   parent: DrinkGlass

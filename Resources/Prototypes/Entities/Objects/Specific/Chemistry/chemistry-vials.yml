@@ -19,6 +19,10 @@
     tags:
     - Trash
     - CentrifugeCompatible # unique feature of vials
+  # Starlight-start
+  - type: DumpableSolution
+    solution: drink
+  # Starlight-end
 
 - type: entity
   abstract: true
