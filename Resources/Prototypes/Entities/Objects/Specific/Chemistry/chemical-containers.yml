@@ -19,10 +19,6 @@
   - type: Tag
     tags:
     - ChemDispensable
-  # Starlight-start
-  - type: DumpableSolution
-    solution: drink
-  # Starlight-end
 
 - type: entity
   parent: Jug
