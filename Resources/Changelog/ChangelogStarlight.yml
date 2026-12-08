@@ -1,11 +1,4 @@
 Entries:
-- author: Teddiousbear, Starverse.
-  changes:
-  - message: Adjusted NTNC Hardsuit Explo Resist to 65%.
-    type: Tweak
-  id: 410844
-  time: '2026-11-26T10:51:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7434
 - author: Rinary
   changes:
   - message: Fixed bug when you can see glow in regions that isn't in your FOV.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411243
   time: '2026-12-07T21:47:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7723
+- author: GooeySuuey
+  changes:
+  - message: Changed Anomaly Spawn Rate from very high to moderate for KesslerCascade.
+    type: Tweak
+  id: 411244
+  time: '2026-12-08T09:01:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7748
 Order: -1
