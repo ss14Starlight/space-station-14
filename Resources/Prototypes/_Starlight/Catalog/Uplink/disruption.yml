@@ -146,9 +146,9 @@
   productEntity: ApeGrenade
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 3
-  cost:
     Telecrystal: 5
+  cost:
+    Telecrystal: 8
   categories:
     - UplinkDisruption
   conditions:
