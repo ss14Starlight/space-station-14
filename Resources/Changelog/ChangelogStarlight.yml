@@ -1,13 +1,6 @@
 Entries:
 - author: baltdev, Floximo
   changes:
-  - message: Unidentified corpses now may be most species (excluding Vox, IPCs, Experiments, and Neocytes), with up to 3 markings.
-    type: Tweak
-  id: 410856
-  time: '2026-11-26T19:17:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7410
-- author: baltdev, Floximo
-  changes:
   - message: Unidentified corpses are now unrevivable, after discussion with maintainers.
     type: Tweak
   id: 410857
@@ -2799,4 +2792,11 @@ Entries:
   id: 411255
   time: '2026-12-08T20:24:59.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7727
+- author: Rinary
+  changes:
+  - message: Added new target icon, shown on humanoids for you if you have some objectives that target it, such as kill, teach a lesson or impersonate.
+    type: Add
+  id: 411256
+  time: '2026-12-08T20:25:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7755
 Order: -1
