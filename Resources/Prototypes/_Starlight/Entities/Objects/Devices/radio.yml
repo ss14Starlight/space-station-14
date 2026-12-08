@@ -25,3 +25,21 @@
   - type: Tag
     tags:
     - Radio
+
+- type: entity
+  name: engineering radio
+  description: A handy engineering radio. Works even when telecommunications are down.
+  parent: [ RadioHandheld, BaseEngineeringContraband ]
+  id: RadioHandheldEngineering
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Engineering
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Engineering
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+  - type: Item
+    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+    heldPrefix: walkietalkie

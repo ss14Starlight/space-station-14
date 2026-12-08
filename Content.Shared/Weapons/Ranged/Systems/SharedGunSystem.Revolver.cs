@@ -161,7 +161,7 @@ public partial class SharedGunSystem
             UpdateAmmoCount(ent);
             Dirty(ent);
 
-            Audio.PlayPredicted(ent.Comp.SoundInsert, ent, user);
+            PlayPredictedAudio(ent.Comp.SoundInsert, ent, user); // Starlight
             Popup(Loc.GetString("gun-revolver-insert"), ent, user);
             return true;
         }
@@ -180,7 +180,7 @@ public partial class SharedGunSystem
             ent.Comp.AmmoSlots[index] = insertEnt;
             Containers.Insert(insertEnt, ent.Comp.AmmoContainer);
             SetChamber(ent, insertEnt, index);
-            Audio.PlayPredicted(ent.Comp.SoundInsert, ent, user);
+            PlayPredictedAudio(ent.Comp.SoundInsert, ent, user); // Starlight
             Popup(Loc.GetString("gun-revolver-insert"), ent, user);
             UpdateRevolverAppearance(ent);
             UpdateAmmoCount(ent);
@@ -324,7 +324,7 @@ public partial class SharedGunSystem
 
         if (anyEmpty)
         {
-            Audio.PlayPredicted(ent.Comp.SoundEject, ent, user);
+            PlayPredictedAudio(ent.Comp.SoundEject, ent, user); // Starlight
             UpdateAmmoCount(ent, prediction: false);
             UpdateRevolverAppearance(ent);
             Dirty(ent);
@@ -338,13 +338,14 @@ public partial class SharedGunSystem
 
         var count = GetRevolverCount(ent.Comp);
         Appearance.SetData(ent, AmmoVisuals.HasAmmo, count != 0, appearance);
+        Appearance.SetData(ent, AmmoVisuals.IsFull, count == ent.Comp.Capacity, appearance);
         Appearance.SetData(ent, AmmoVisuals.AmmoCount, count, appearance);
         Appearance.SetData(ent, AmmoVisuals.AmmoMax, ent.Comp.Capacity, appearance);
     }
 
     protected virtual void SpinRevolver(Entity<RevolverAmmoProviderComponent> ent, EntityUid? user = null)
     {
-        Audio.PlayPredicted(ent.Comp.SoundSpin, ent, user);
+        PlayPredictedAudio(ent.Comp.SoundSpin, ent, user); // Starlight
         Popup(Loc.GetString("gun-revolver-spun"), ent, user);
     }
 
@@ -373,7 +374,7 @@ public partial class SharedGunSystem
                 if (chamber == true)
                 {
                     // Pretend it's always been there.
-                    ammoEnt = Spawn(ent.Comp.FillPrototype, args.Coordinates);
+                    ammoEnt = SpawnAtPosition(ent.Comp.FillPrototype, args.Coordinates);
 
                     if (!_netManager.IsClient)
                     {
@@ -396,7 +397,7 @@ public partial class SharedGunSystem
 
                 // Mark cartridge as spent and if it's caseless delete from the chamber slot.
                 SetCartridgeSpent(ammoEnt.Value, cartridge, true);
-                var spawned = Spawn(cartridge.Prototype, args.Coordinates);
+                var spawned = SpawnAtPosition(cartridge.Prototype, args.Coordinates);
                 args.Ammo.Add((spawned, EnsureComp<AmmoComponent>(spawned)));
 
                 if (cartridge.DeleteOnSpawn)

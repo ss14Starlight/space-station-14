@@ -52,7 +52,7 @@
   id: HijackTradeStationObjective
   components:
   - type: Objective
-    difficulty: 2 # It doesn't need to be *that* high
+    difficulty: 4.5
 
 - type: !PartialOnly entity
   id: RandomTraitorAliveObjective

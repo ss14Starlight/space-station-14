@@ -53,6 +53,14 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
 
     private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
     {
+        // Starlight-start
+        if (args.CanReach && !args.Handled && TryScrubSoot(ent, args.User, args.Target, args.ClickLocation))
+        {
+            args.Handled = true;
+            return;
+        }
+        // Starlight-end
+
         if (!args.CanReach || args.Handled || args.Target is not { } target)
             return;
 
