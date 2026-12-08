@@ -139,8 +139,7 @@ public sealed class EvacShuttleTest : GameTest
             var dockingSystem = server.System<DockingSystem>();
             var transformSystem = entMan.System<TransformSystem>();
             var emergencyDockPositions = dockingSystem.GetDocks(saltern)
-                .Where(dock => entMan.TryGetComponent<PriorityDockComponent>(dock.Owner, out var priorityDock) &&
-                               priorityDock.Tag == emergencyDockTag)
+                .Where(dock => entMan.TryGetComponent<PriorityDockComponent>(dock.Owner, out var priorityDock) && priorityDock.Tag == emergencyDockTag)
                 .Select(dock => transformSystem.GetWorldPosition(server.Transform(dock.Owner)))
                 .ToArray();
             Assert.That(emergencyDockPositions, Is.Not.Empty);
@@ -152,6 +151,7 @@ public sealed class EvacShuttleTest : GameTest
 
             var fallbackResult = evacSys.DockSingleEmergencyShuttle(station.Owner);
             Assert.That(fallbackResult?.ResultType, Is.EqualTo(EmergencyShuttleSystem.ShuttleDockResultType.NoDock));
+            Assert.That(shuttleXform.MapUid, Is.EqualTo(salternXform.MapUid));
 
             var shuttlePosition = transformSystem.GetWorldPosition(server.Transform(shuttle));
             Assert.That(emergencyDockPositions.Min(position => Vector2.Distance(shuttlePosition, position)), Is.LessThan(140f));
