@@ -1,14 +1,14 @@
 # Far Horizons edit: replace components with custom ones for separate handheld radio system
 - type: entity
   name: expedition radio
-  description: An advanced version of handheld radio. Features lower frequencies and a bluespace antenna for unlimited reception distance.
-  parent: [ RadioHandheld, BaseCargoContraband ]
+  description: An advanced handheld radio with a wider frequency range and a bluespace antenna for unlimited reception distance.
+  parent: [ BaseContrabandTier2, RadioHandheld, BaseSalvageContraband ]
   id: RadioHandheldExpedition
   components:
   - type: HandheldRadio
     frequencyMin: 60.0
-    frequencyMax: 140.0
-    currentFrequency: 78.9
+    frequencyMax: 150.0
+    currentFrequency: 148.9
     micEnabled: false
     speakerEnabled: false
     micListeningRange: 1.5
@@ -43,7 +43,7 @@
 - type: entity
   name: engineering radio
   description: A handy engineering radio. Works even when telecommunications are down.
-  parent: [ BaseItem, BaseEngineeringContraband ]
+  parent: [ BaseContrabandTier2, BaseItem, BaseEngineeringContraband ]
   id: RadioHandheldEngineering
   components:
   - type: TelecomExempt
@@ -63,6 +63,78 @@
     state: walkietalkie
   - type: Item
     sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+    heldPrefix: walkietalkie
+  - type: Tag
+    tags:
+    - Radio
+
+- type: entity
+  name: command radio
+  description: A handheld radio for the command channel. Works even when telecommunications are down.
+  parent: [ BaseContrabandTier2, BaseItem, BaseCommandContraband ]
+  id: RadioHandheldCommand
+  components:
+  - type: TelecomExempt
+  - type: RadioMicrophone
+    broadcastChannel: Command
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Command
+  - type: Speech
+    speechVerb: Robotic
+  - type: Sprite
+    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
+    layers:
+    - state: security
+    - state: security-on
+      map: ['screen-layer']
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        screen-layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
+    heldPrefix: walkietalkie
+  - type: Tag
+    tags:
+    - Radio
+
+- type: entity
+  name: freelancer radio
+  description: A handheld radio tuned to the freelance channel.
+  parent: BaseItem
+  id: RadioHandheldFreelance
+  components:
+  - type: TelecomExempt
+  - type: RadioMicrophone
+    broadcastChannel: Freelance
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Freelance
+  - type: Speech
+    speechVerb: Robotic
+  - type: Sprite
+    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
+    layers:
+    - state: mercenary
+    - state: mercenary-on
+      map: ['screen-layer']
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        screen-layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
     heldPrefix: walkietalkie
   - type: Tag
     tags:

@@ -4,6 +4,7 @@ using Content.Server._Starlight.Radio.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
+using Content.Shared._FarHorizons.Tools.HandheldRadio;
 using Content.Shared._Starlight.Chat;
 using Content.Shared._Starlight.Language;
 using Content.Shared._Starlight.Silicons.Borgs;
@@ -64,6 +65,7 @@ public sealed partial class RadioSystem : EntitySystem
         SubscribeLocalEvent<IntrinsicRadioTransmitterComponent, EncryptionChannelsChangedEvent>(OnTransmitterEncryptionChannelsChanged); // 🌟Starlight🌟
 
         _exemptQuery = GetEntityQuery<TelecomExemptComponent>();
+        _handheldRadioQuery = GetEntityQuery<HandheldRadioComponent>(); // Starlight
     }
 
     private void OnIntrinsicSpeak(EntityUid uid, IntrinsicRadioTransmitterComponent component, EntitySpokeEvent args)
@@ -225,8 +227,9 @@ public sealed partial class RadioSystem : EntitySystem
 
             if (!radio.ReceiveAllChannels)
             {
-                if (!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
-                                                             !intercom.SupportedChannels.Contains(channel.ID)))
+                if ((!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
+                    !intercom.SupportedChannels.Contains(channel.ID))) && // Starlight
+                    !IsTunedReceiver(receiver, channel.Frequency)) // Starlight
                     continue;
             }
 
@@ -345,9 +348,9 @@ public sealed partial class RadioSystem : EntitySystem
         {
             if (!radio.ReceiveAllChannels)
             {
-                if (radio.CustomChannels.All(c => c.Id != channel.Id) ||
-                    (TryComp<IntercomComponent>(receiver, out var intercom) &&
-                     intercom.CustomChannels.All(c => c.Id != channel.Id)))
+                if ((radio.CustomChannels.All(c => c.Id != channel.Id) ||
+                    (TryComp<IntercomComponent>(receiver, out var intercom) && intercom.CustomChannels.All(c => c.Id != channel.Id))) && // Starlight
+                    !IsTunedReceiver(receiver, channel.Frequency)) // Starlight
                     continue;
             }
 

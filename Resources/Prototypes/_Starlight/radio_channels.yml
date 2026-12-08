@@ -43,7 +43,7 @@
   id: Expedition
   name: chat-radio-expedition
   keycode: "o"
-  frequency: 1550
+  frequency: 1489
   color: "#963dca"
   # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
   longRange: true
@@ -72,7 +72,7 @@
   id: Blackstar
   name: chat-radio-blackstar
   keycode: "r"
-  frequency: 1452
+  frequency: 2452
   color: "#896e14"
   longRange: true
 
