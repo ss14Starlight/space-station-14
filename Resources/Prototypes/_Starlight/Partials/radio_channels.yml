@@ -42,3 +42,7 @@
 - type: !PartialOnly radioChannel
   id: Binary
   frequency: 2001
+
+- type: !PartialOnly radioChannel
+  id: Handheld
+  frequency: 2330

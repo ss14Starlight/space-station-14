@@ -101,14 +101,14 @@
     sprite: _Starlight/Interface/Radial/Radio/channel_icons.rsi
     state: syndicate
 
-# Far Horizons - handheld radios now use tunable frequencies
-# - type: radioChannel
-#   id: Handheld
-#   name: chat-radio-handheld
-#   frequency: 1330
-#   color: "#967101"
-#   # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
-#   longRange: true
+
+- type: radioChannel
+  id: Handheld
+  name: chat-radio-handheld
+  frequency: 1330
+  color: "#967101"
+  # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
+  longRange: true
 
 - type: radioChannel
   id: Binary
