@@ -18,6 +18,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -54,6 +55,8 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     {
         _action.RemoveAction(uid, comp.ActionEntity);
         comp.Pouncing = false;
+        comp.PounceStopThrowPending = false;
+        comp.PouncePendingHitTarget = null;
         comp.PounceEndTime = TimeSpan.Zero;
     }
 
@@ -100,10 +103,10 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnPounceCollide(Entity<FelionoidPounceComponent> ent, ref ThrowDoHitEvent args)
+    private void OnPounceCollide(Entity<FelionoidPounceComponent> ent, ref StartCollideEvent args)
     {
         var comp = ent.Comp;
-        var target = args.Target;
+        var target = args.OtherEntity;
         if (!comp.Pouncing
             || target == ent.Owner
             || !Exists(target)
@@ -111,19 +114,26 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             return;
 
         comp.Pouncing = false;
-        // StopThrow regenerates contacts, so defer it until the prediction contact pass completes.
+        // Defer impact handling and StopThrow until the physics contact pass completes.
         comp.PounceStopThrowPending = true;
+        comp.PouncePendingHitTarget = target;
         comp.PounceEndTime = TimeSpan.Zero;
         Dirty(ent.Owner, comp);
+    }
 
-        _chat.TryEmoteWithoutChat(target, "Scream");
-        var inCombatMode = _combatMode.IsInCombatMode(ent.Owner);
-        if (inCombatMode)
-            ApplyPounceClawEffects(ent.Owner, target);
-        else if (_hands.TryPickupAnyHand(target, ent.Owner, animate: false))
+    private void ResolvePounceHit(EntityUid pouncer, FelionoidPounceComponent comp, EntityUid target)
+    {
+        if (!Exists(target) || !HasComp<MobStateComponent>(target))
             return;
 
-        KnockdownPouncer(ent.Owner, comp);
+        _chat.TryEmoteWithoutChat(target, "Scream");
+        var inCombatMode = _combatMode.IsInCombatMode(pouncer);
+        if (inCombatMode)
+            ApplyPounceClawEffects(pouncer, target);
+        else if (_hands.TryPickupAnyHand(target, pouncer, animate: false))
+            return;
+
+        KnockdownPouncer(pouncer, comp);
         _stun.TryKnockdown(target, TimeSpan.FromSeconds(comp.KnockdownDuration), force: false);
     }
 
@@ -223,10 +233,14 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         {
             if (comp.PounceStopThrowPending)
             {
+                var target = comp.PouncePendingHitTarget;
                 comp.PounceStopThrowPending = false;
+                comp.PouncePendingHitTarget = null;
                 Dirty(uid, comp);
                 if (TryComp<ThrownItemComponent>(uid, out var thrown))
                     _thrown.StopThrow(uid, thrown);
+                if (target is { } hitTarget)
+                    ResolvePounceHit(uid, comp, hitTarget);
             }
 
             if (!comp.Pouncing || now < comp.PounceEndTime)
