@@ -148,3 +148,20 @@
   - ScrapperExoFabricatorMachineCircuitboard
   - RightArmBorg
   - LeftArmBorg
+
+# Mechs
+- type: latheRecipePack
+  id: StarlightMechParts
+  recipes:
+  - RipleyHarness
+  - RipleyLArm
+  - RipleyRArm
+  - RipleyLLeg
+  - RipleyRLeg
+  - MechEquipmentClamp
+
+- type: latheRecipePack
+  id: StarlightMechBoards
+  recipes:
+  - RipleyCentralElectronics
+  - RipleyPeripheralsElectronics
