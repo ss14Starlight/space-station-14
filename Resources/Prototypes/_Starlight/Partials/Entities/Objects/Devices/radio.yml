@@ -1,28 +1,20 @@
 # Far Horizons
 - type: !PartialOnly entity
   id: RadioHandheld
+  parent: !Clear [ BaseTunableHandheldRadio ]
   components:
   - type: !Remove TelecomExempt
   - type: !Remove RadioMicrophone
-  - type: RadioSpeaker
-    channels: !Clear []
-    toggleOnInteract: false
+  - type: !Remove RadioSpeaker
+  - type: !Remove Speech
+  - type: !Remove Item
+  - type: !Remove Tag
   - type: HandheldRadio
     frequencyMin: 80.0
     frequencyMax: 140.0
     currentFrequency: 98.3
-    micEnabled: false
-    speakerEnabled: false
-    micListeningRange: 1.5
-    recievesFromAnyMap: false
-  - type: ActivatableUI
-    key: enum.HandheldRadioUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.HandheldRadioUiKey.Key:
-        type: HandheldRadioBoundUserInterface
   - type: Sprite
-    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
+    sprite: !Remove
     state: !Remove
     layers: !Clear
     - state: frame
@@ -31,7 +23,6 @@
       visible: false
     - state: flap-closed
       map: ["microphone"]
-  - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.HandheldRadioVisuals.Microphone:
@@ -42,32 +33,19 @@
         speaker:
           True: {visible: true}
           False: {visible: false}
-  - type: Item
-    sprite: _FarHorizons/Objects/Devices/handheld_radio.rsi
-    heldPrefix: radio
 
 # Far Horizons
 - type: !PartialOnly entity
   id: RadioHandheldSecurity
-  parent: !Clear [ BaseContrabandTier2, BaseItem, BaseSecurityContraband ]
+  parent: !Clear [ BaseContrabandTier2, BaseFixedHandheldRadioScreen, BaseSecurityContraband ]
   components:
-  - type: TelecomExempt
-  - type: Speech
-    speechVerb: Robotic
+  - type: RadioMicrophone
+    listenRange: !Remove
+  - type: !Remove Item
   - type: Sprite
-    sprite: _FarHorizons/Objects/Devices/securityradio.rsi
+    sprite: !Remove
     layers: !Clear
     - state: syndicate
     - state: syndicate-on
       map: ['screen-layer']
       visible: false
-  - type: Tag
-    tags:
-    - Radio
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.RadioDeviceVisuals.Broadcasting:
-        screen-layer:
-          True: { visible: true }
-          False: { visible: false }
