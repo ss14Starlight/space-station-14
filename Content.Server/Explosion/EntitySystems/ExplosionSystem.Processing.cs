@@ -82,6 +82,8 @@ public sealed partial class ExplosionSystem
     /// </summary>
     public override void Update(float frameTime)
     {
+        UpdateNodeGroupPauseWatchdog(); // Starlight
+
         if (_activeExplosion == null && _explosionQueue.Count == 0)
             // nothing to do
             return;
@@ -104,7 +106,21 @@ public sealed partial class ExplosionSystem
                     break;
 
                 _queuedExplosions.Remove(queued);
-                _activeExplosion = SpawnExplosion(queued);
+                // Starlight - start
+                try
+                {
+                    _activeExplosion = SpawnExplosion(queued);
+                }
+                catch (Exception)
+                {
+                    if (_explosionQueue.Count > 0)
+                        throw;
+
+                    _nodeGroupSystem.PauseUpdating = false;
+                    _pathfindingSystem.PauseUpdating = false;
+                    throw;
+                }
+                // Starlight - end
 
                 // explosion spawning can be null if something somewhere went wrong. (e.g., negative explosion
                 // intensity).

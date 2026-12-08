@@ -148,10 +148,6 @@
         - id: TearGasGrenade
         - id: MedkitCombatFilled
 
-- type: entity
-  id: ClothingBeltNTNCRigFilledMed
-  parent: ClothingBeltNTNCRig
-
 # GMN webbings
 - type: entity
   id: ClothingOuterVestWebEliteFilledMAA
