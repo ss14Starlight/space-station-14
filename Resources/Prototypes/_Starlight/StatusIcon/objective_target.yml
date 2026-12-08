@@ -1,0 +1,6 @@
+- type: factionIcon
+  id: ObjectiveTargetIcon
+  priority: 12
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/objective_target_icon.rsi
+    state: target
