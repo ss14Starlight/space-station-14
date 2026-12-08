@@ -36,3 +36,18 @@ uplink-joke-stamps-desc = For if you really, REALLY, want to make fun of someone
 
 uplink-gorilla-grenade-name = Compressed Gorilla Grenade
 uplink-gorilla-grenade-desc = 3 gorillas compressed into a grenade, and no, they aren't friendly.
+
+uplink-weapon-workbench-name = Weapon Workbench Flatpack
+uplink-weapon-workbench-desc = A gunsmith's bench that fits receiver parts twice as fast as Nanotrasen's and crafts modules they don't sell, suppressors included. Takes two tiles.
+uplink-weapon-module-suppressor-name = Suppressor
+uplink-weapon-module-suppressor-desc = Screws onto the muzzle of most pistols, SMGs and rifles. Quiet shots, slightly slower bullets.
+uplink-weapon-module-reflex-name = Collimator Sight
+uplink-weapon-module-reflex-desc = A reflex sight for any picatinny rail. Tighter shots.
+uplink-weapon-module-scope-name = 4x Scope
+uplink-weapon-module-scope-desc = A rail scope that lets you look further down the hall while wielding.
+uplink-weapon-module-laser-name = Laser Sight
+uplink-weapon-module-laser-desc = An accessory-rail laser. One is good; don't bother with a pile of them.
+uplink-weapon-module-grip-name = Vertical Grip
+uplink-weapon-module-grip-desc = An underbarrel foregrip that keeps automatic fire on target.
+uplink-c20r-tactical-name = C-20r "Nightjar"
+uplink-c20r-tactical-desc = A C-20r already fitted with a suppressor, a collimator on a railed cover, a foregrip and a collapsible stock.

@@ -1,0 +1,43 @@
+- type: weaponModuleSlot
+  id: WeaponModuleMuzzle
+  name: weapon-module-slot-muzzle
+
+- type: weaponModuleSlot
+  id: WeaponModuleOptic
+  name: weapon-module-slot-optic
+
+- type: weaponModuleSlot
+  id: WeaponModuleMiniOptic
+  name: weapon-module-slot-mini-optic
+
+- type: weaponModuleSlot
+  id: WeaponModuleAccessory
+  name: weapon-module-slot-accessory
+
+- type: weaponModuleSlot
+  id: WeaponModuleGrip
+  name: weapon-module-slot-grip
+
+- type: weaponModuleSlot
+  id: WeaponModuleStock
+  name: weapon-module-slot-stock
+
+- type: weaponModuleSlot
+  id: WeaponModuleReceiverCover
+  name: weapon-module-slot-receiver-cover
+
+- type: weaponModuleSlot
+  id: WeaponModuleHandguard
+  name: weapon-module-slot-handguard
+
+- type: weaponModuleSlot
+  id: WeaponModuleKinetic
+  name: weapon-module-slot-kinetic
+
+- type: weaponModuleSlot
+  id: WeaponModuleBarrel
+  name: weapon-module-slot-barrel
+
+- type: weaponModuleSlot
+  id: WeaponModulePistolGrip
+  name: weapon-module-slot-pistol-grip

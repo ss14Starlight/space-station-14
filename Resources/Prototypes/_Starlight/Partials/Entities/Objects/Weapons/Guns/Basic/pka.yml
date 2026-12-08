@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: WeaponProtoKineticAccelerator
+  components:
+  - type: !Remove UpgradeableGun
+  - type: WeaponModuleSlots
+    maxImprovement: 0.5
+    freeMass: 0
+    slots:
+    - id: modkit_1
+      name: weapon-module-slot-kinetic
+      accepts: [ WeaponModuleKinetic ]
+    - id: modkit_2
+      name: weapon-module-slot-kinetic
+      accepts: [ WeaponModuleKinetic ]

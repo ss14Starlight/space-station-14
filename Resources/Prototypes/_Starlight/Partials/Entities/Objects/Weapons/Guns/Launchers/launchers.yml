@@ -24,6 +24,43 @@
 - type: !PartialOnly entity
   id: WeaponLauncherChinaLake
   description: A pump-action grenade launcher commonly used by the infamous Nuclear Operatives. PLOOP!
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/chinalake_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/chinalake_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: sight
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/chinalake_parts.rsi
+      map: [ "weapon-part-sight" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyChinaLake
+  - type: WeaponModuleSlots
+    freeMass: 2.5
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic ]
+      offset: 8, 7
+      startingModule: WeaponModuleChinaLakeSight
+      layer: weapon-part-sight
+      emptyModifiers:
+        MinAngle: -0.15
+        MaxAngle: -0.1
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, 0
+      startingModule: WeaponModuleChinaLakeStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4
 
 - type: !PartialOnly entity
   id: WeaponLauncherHydra

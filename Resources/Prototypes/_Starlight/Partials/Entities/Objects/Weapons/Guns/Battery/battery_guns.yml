@@ -146,3 +146,18 @@
     - abductor-gun-restricted-1
   - type: Item
     size: Large
+
+- type: !PartialOnly entity
+  id: WeaponLaserCarbine
+  components:
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: 3, 8
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 4, -3

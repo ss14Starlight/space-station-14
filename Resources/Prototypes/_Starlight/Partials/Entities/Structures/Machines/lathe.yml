@@ -294,3 +294,12 @@
          enum.ToggleableVisuals.Layer:
           True: { visible: true }
           False: { visible: false }
+
+- type: !PartialOnly entity
+  id: SecurityTechFab
+  components:
+  - type: Lathe
+    staticPacks:
+    - WeaponModulesStatic
+    dynamicPacks:
+    - WeaponModulesResearch

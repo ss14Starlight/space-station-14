@@ -1,0 +1,361 @@
+- type: entity
+  id: BaseWeaponModule
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  id: BaseWeaponModuleWorkbench
+  parent: BaseWeaponModule
+  abstract: true
+  components:
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 250
+
+# Receiver and barrel parts
+
+- type: entity
+  id: WeaponModuleRailCover
+  parent: BaseWeaponModuleWorkbench
+  name: railed receiver cover
+  description: A receiver cover with a full-length picatinny rail on top. Fitted at a weapon workbench.
+  components:
+  - type: Sprite
+    state: rail_cover
+  - type: WeaponModule
+    slotType: WeaponModuleReceiverCover
+    install: Workbench
+    installTime: 4
+    mass: 0.3
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: rail_cover-attached
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic, WeaponModuleAccessory ]
+      offset: -4, 4
+
+- type: entity
+  id: WeaponModuleHandguard
+  parent: BaseWeaponModuleWorkbench
+  name: railed handguard
+  description: A vented handguard with a side and a lower accessory rail. Replaces the factory handguard at a weapon workbench.
+  components:
+  - type: Sprite
+    state: handguard
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    install: Workbench
+    installTime: 4
+    mass: 0.5
+    modifiers:
+      AngleDecay: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: handguard-attached
+    slots:
+    - id: rail_side
+      name: weapon-module-slot-rail-side
+      accepts: [ WeaponModuleAccessory, WeaponModuleMiniOptic ]
+      offset: -1, -1
+    - id: rail_lower
+      name: weapon-module-slot-rail-lower
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 0, -5
+
+- type: entity
+  id: WeaponModuleExtendedBarrel
+  parent: BaseWeaponModuleWorkbench
+  name: extended barrel
+  description: A longer barrel. Faster projectiles and a tighter group, at the cost of handling.
+  components:
+  - type: Sprite
+    state: extended_barrel
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    install: Workbench
+    installTime: 4
+    mass: 0.8
+    modifiers:
+      ProjectileSpeed: 0.25
+      MaxAngle: 0.05
+      WieldDelay: -0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: extended_barrel-attached
+
+- type: entity
+  id: WeaponModuleStockLight
+  parent: BaseWeaponModuleWorkbench
+  name: collapsible stock
+  description: A light collapsible stock. Steadier aim without much weight.
+  components:
+  - type: Sprite
+    state: stock_light
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 0.6
+    modifiers:
+      AngleDecay: 0.15
+      CameraRecoil: 0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: stock_light-attached
+
+- type: entity
+  id: WeaponModuleStockHeavy
+  parent: BaseWeaponModuleWorkbench
+  name: fixed stock
+  description: A solid fixed stock. Soaks up recoil, but the weapon is slower to bring up.
+  components:
+  - type: Sprite
+    state: stock_heavy
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 1
+    modifiers:
+      AngleDecay: 0.25
+      CameraRecoil: 0.25
+      AngleIncrease: 0.1
+      WieldDelay: -0.2
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: stock_heavy-attached
+
+# Muzzle
+
+- type: entity
+  id: WeaponModuleCompensator
+  parent: BaseWeaponModule
+  name: muzzle compensator
+  description: Vents gas upward to keep the muzzle down.
+  components:
+  - type: Sprite
+    state: compensator
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    mass: 0.4
+    modifiers:
+      CameraRecoil: 0.3
+      AngleIncrease: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: compensator-attached
+
+- type: entity
+  id: WeaponModuleSuppressor
+  parent: [ BaseWeaponModule, BaseSyndicateContraband ]
+  name: suppressor
+  description: A threaded suppressor of Syndicate make. Muffles the shot, slows the bullet a little.
+  components:
+  - type: Sprite
+    state: syndicate_suppressor
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    mass: 0.6
+    installTime: 1
+    modifiers:
+      CameraRecoil: 0.1
+      ProjectileSpeed: -0.1
+    gunshotSound:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: suppressor-attached
+
+# Optics
+
+- type: entity
+  id: WeaponModuleRedDot
+  parent: BaseWeaponModule
+  name: red dot sight
+  description: A simple red dot sight for a picatinny rail.
+  components:
+  - type: Sprite
+    state: reddot
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    mass: 0.3
+    modifiers:
+      MaxAngle: 0.1
+      MinAngle: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: reddot-attached
+
+- type: entity
+  id: WeaponModuleReflex
+  parent: BaseWeaponModule
+  name: collimator sight
+  description: A reflex collimator. Quick to pick up the target with.
+  components:
+  - type: Sprite
+    state: reflex
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    mass: 0.3
+    modifiers:
+      MinAngle: 0.15
+      AngleIncrease: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: reflex-attached
+
+- type: entity
+  id: WeaponModuleMiniReflex
+  parent: BaseWeaponModule
+  name: mini collimator
+  description: A tiny backup collimator for a mini rail.
+  components:
+  - type: Sprite
+    state: reddot_small
+  - type: WeaponModule
+    slotType: WeaponModuleMiniOptic
+    category: optic
+    mass: 0.15
+    modifiers:
+      MinAngle: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: reddot_small-attached
+
+- type: entity
+  id: WeaponModuleScope
+  parent: BaseWeaponModule
+  name: 4x scope
+  description: A mid-range scope. Lets you look further while wielding.
+  components:
+  - type: Sprite
+    state: scope
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    mass: 0.8
+    scopeOffset: 3
+    modifiers:
+      MaxAngle: 0.1
+      MinAngle: 0.05
+      AngleDecay: -0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: scope-attached
+
+- type: entity
+  id: WeaponModuleSniperScope
+  parent: BaseWeaponModuleWorkbench
+  name: 10x scope
+  description: A heavy long-range scope with a mini rail on top for a backup sight. Zeroed at a weapon workbench.
+  components:
+  - type: Sprite
+    state: sniper_scope
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    install: Workbench
+    installTime: 5
+    mass: 1.5
+    scopeOffset: 7
+    modifiers:
+      MinAngle: 0.2
+      MaxAngle: 0.1
+      AngleDecay: -0.1
+      WieldDelay: -0.2
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: sniper_scope-attached
+    slots:
+    - id: mini_rail
+      name: weapon-module-slot-mini-rail
+      accepts: [ WeaponModuleMiniOptic ]
+      offset: 0, 6
+
+# Accessories and grips
+
+- type: entity
+  id: WeaponModuleLaserSight
+  parent: BaseWeaponModule
+  name: laser sight
+  description: A laser aiming module. Everyone can see the beam while it's on. One helps, a second barely does, a bunch just weighs the gun down.
+  components:
+  - type: Sprite
+    state: laser_sight
+  - type: WeaponModule
+    slotType: WeaponModuleAccessory
+    category: laser
+    laser: true
+    mass: 0.6
+    modifiers:
+      MinAngle: 0.15
+      MaxAngle: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: laser_sight-attached
+
+- type: entity
+  id: WeaponModuleVerticalGrip
+  parent: BaseWeaponModule
+  name: vertical grip
+  description: A foregrip that keeps the muzzle from climbing.
+  components:
+  - type: Sprite
+    state: vertical_grip
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: grip
+    mass: 0.4
+    modifiers:
+      AngleIncrease: 0.2
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: vertical_grip-attached
+
+- type: entity
+  id: WeaponModuleAngledGrip
+  parent: BaseWeaponModule
+  name: angled grip
+  description: An angled foregrip. Faster to recover aim and to shoulder the weapon.
+  components:
+  - type: Sprite
+    state: angled_grip
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: grip
+    mass: 0.4
+    modifiers:
+      AngleDecay: 0.2
+      WieldDelay: 0.2
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: angled_grip-attached
+
+# Pre-fitted
+
+- type: entity
+  id: WeaponSubMachineGunC20rTactical
+  parent: WeaponSubMachineGunC20r
+  name: C-20r "Nightjar"
+  description: A C-20r that came out of a Syndicate gunsmith's bench already kitted out with a suppressor, a collimator on a railed cover and a foregrip.
+  components:
+  - type: WeaponModulePreset
+    modules:
+      muzzle: WeaponModuleSuppressor
+      receiver_cover: WeaponModuleRailCover
+      receiver_cover/top_rail: WeaponModuleReflex
+      underbarrel: WeaponModuleVerticalGrip

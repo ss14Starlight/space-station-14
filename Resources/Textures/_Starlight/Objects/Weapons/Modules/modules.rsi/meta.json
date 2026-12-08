@@ -1,0 +1,203 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from cmss13-devs/cmss13 at commit 2eda215ec73ecbcfa4e2c3b0d51b47e68a5b7fe7 (icons/obj/items/weapons/guns/attachments/*.dmi), states renamed, laser beams removed from laser_sight states; syndicate_suppressor taken from discordia-space/CEV-Eris at commit 5f7847f26585d80505500be5a62e621022a56bf7 (icons/obj/guns/mods.dmi, \"silencer\").",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "rail_cover"
+        },
+        {
+            "name": "rail_cover-attached"
+        },
+        {
+            "name": "handguard"
+        },
+        {
+            "name": "handguard-attached"
+        },
+        {
+            "name": "reddot"
+        },
+        {
+            "name": "reddot-attached"
+        },
+        {
+            "name": "reflex"
+        },
+        {
+            "name": "reflex-attached"
+        },
+        {
+            "name": "reddot_small"
+        },
+        {
+            "name": "reddot_small-attached"
+        },
+        {
+            "name": "scope"
+        },
+        {
+            "name": "scope-attached"
+        },
+        {
+            "name": "sniper_scope"
+        },
+        {
+            "name": "sniper_scope-attached"
+        },
+        {
+            "name": "laser_sight"
+        },
+        {
+            "name": "laser_sight-attached"
+        },
+        {
+            "name": "vertical_grip"
+        },
+        {
+            "name": "vertical_grip-attached"
+        },
+        {
+            "name": "angled_grip"
+        },
+        {
+            "name": "angled_grip-attached"
+        },
+        {
+            "name": "suppressor-attached"
+        },
+        {
+            "name": "compensator"
+        },
+        {
+            "name": "compensator-attached"
+        },
+        {
+            "name": "extended_barrel"
+        },
+        {
+            "name": "extended_barrel-attached"
+        },
+        {
+            "name": "stock_light"
+        },
+        {
+            "name": "stock_light-attached"
+        },
+        {
+            "name": "stock_heavy"
+        },
+        {
+            "name": "stock_heavy-attached"
+        },
+        {
+            "name": "syndicate_suppressor"
+        },
+        {
+            "name": "flashlight"
+        },
+        {
+            "name": "flashlight-attached"
+        },
+        {
+            "name": "flashgrip"
+        },
+        {
+            "name": "flashgrip-attached"
+        },
+        {
+            "name": "gyro"
+        },
+        {
+            "name": "gyro-attached",
+            "delays": [
+                [
+                    0.6,
+                    0.6,
+                    0.6,
+                    0.6
+                ]
+            ]
+        },
+        {
+            "name": "laser_sight_micro"
+        },
+        {
+            "name": "laser_sight_micro-attached"
+        },
+        {
+            "name": "bayonet"
+        },
+        {
+            "name": "bayonet-attached"
+        },
+        {
+            "name": "heavy_barrel",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "heavy_barrel-attached",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "flash_hider"
+        },
+        {
+            "name": "flash_hider-attached"
+        },
+        {
+            "name": "holo_sight"
+        },
+        {
+            "name": "holo_sight-attached"
+        },
+        {
+            "name": "mini_scope"
+        },
+        {
+            "name": "mini_scope-attached"
+        },
+        {
+            "name": "stock_wire"
+        },
+        {
+            "name": "stock_wire-attached"
+        },
+        {
+            "name": "stock_tactical"
+        },
+        {
+            "name": "stock_tactical-attached"
+        },
+        {
+            "name": "stock_wood"
+        },
+        {
+            "name": "stock_wood-attached"
+        },
+        {
+            "name": "smg_brace"
+        },
+        {
+            "name": "smg_brace-attached"
+        }
+    ]
+}

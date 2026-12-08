@@ -97,6 +97,30 @@
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Revolvers/Dispatcher.rsi
+    layers:
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/dispatcher_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/dispatcher_parts.rsi
+      map: [ "weapon-part-barrel" ]
+  - type: Tag
+    tags:
+    - Sidearm
+    - WeaponFamilyDispatcher
+  - type: WeaponModuleSlots
+    freeMass: 1
+    slots:
+    - id: barrel
+      name: weapon-module-slot-barrel
+      accepts: [ WeaponModuleBarrel ]
+      offset: 10, 4
+      startingModule: WeaponModuleDispatcherBarrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.4
+        MinAngle: -0.5
+        MaxAngle: -0.5
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Revolvers/Dispatcher.rsi
   - type: Item

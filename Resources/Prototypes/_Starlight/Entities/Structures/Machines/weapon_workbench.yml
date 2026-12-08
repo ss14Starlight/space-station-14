@@ -1,0 +1,142 @@
+- type: entity
+  id: BaseWeaponWorkbench
+  parent: BaseStructureDynamic
+  abstract: true
+  name: weapon workbench
+  description: A gunsmith's bench. Clamp a weapon in it to fit receiver parts and craft modules straight onto it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: _Starlight/Structures/Machines/weapon_workbench.rsi
+    state: icon
+    offset: 0.5, 0
+    drawdepth: Objects
+  - type: InteractionOutline
+  - type: Climbable
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.3"
+        density: 100
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 4
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: WeaponWorkbench
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Sheet
+      - RawMaterial
+      - Ingot
+  - type: ItemSlots
+    slots:
+      weapon:
+        name: weapon-workbench-slot-weapon
+        insertSound: /Audio/Items/Handcuffs/cuff_end.ogg
+        ejectSound: /Audio/Items/Handcuffs/cuff_takeoff_end.ogg
+        whitelist:
+          components:
+          - WeaponModuleSlots
+  - type: ContainerContainer
+    containers:
+      weapon: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.WeaponWorkbenchUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.WeaponWorkbenchUiKey.Key:
+        type: WeaponWorkbenchBoundUserInterface
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  id: WeaponWorkbench
+  parent: [ BaseWeaponWorkbench, BaseSecurityContraband ]
+  name: security weapon workbench
+  description: A Nanotrasen gunsmith's bench. Clamp a weapon in it to fit receiver parts and craft modules straight onto it. Module recipes come from R&D. Requires security access.
+  components:
+  - type: WeaponWorkbench
+    timeMultiplier: 1
+    staticPacks:
+    - WeaponModulesStatic
+    dynamicPacks:
+    - WeaponModulesResearch
+  - type: Construction
+    graph: WeaponWorkbench
+    node: weaponWorkbench
+  - type: AccessReader
+    access: [ [ "Security" ] ]
+  - type: ActivatableUIRequiresAccess
+  - type: ResearchClient
+  - type: TechnologyDatabase
+  - type: UserInterface
+    interfaces:
+      enum.WeaponWorkbenchUiKey.Key:
+        type: WeaponWorkbenchBoundUserInterface
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+
+- type: entity
+  id: WeaponWorkbenchSyndicate
+  parent: [ BaseWeaponWorkbench, BaseSyndicateContraband ]
+  name: suspicious weapon workbench
+  description: A gunsmith's bench with the serial numbers filed off. Works faster than the Nanotrasen model and knows a few things it shouldn't.
+  components:
+  - type: Sprite
+    color: "#b07070"
+  - type: Construction
+    graph: WeaponWorkbench
+    node: weaponWorkbenchSyndicate
+  - type: WeaponWorkbench
+    timeMultiplier: 0.5
+    staticPacks:
+    - WeaponModulesStatic
+    - WeaponModulesResearch
+    - WeaponModulesSyndicate
+
+- type: entity
+  parent: [ BaseFlatpack, BaseSecurityContraband ]
+  id: WeaponWorkbenchFlatpack
+  name: weapon workbench flatpack
+  description: A flatpack used for constructing a security weapon workbench.
+  components:
+  - type: Flatpack
+    entity: WeaponWorkbench
+
+- type: entity
+  parent: [ BaseFlatpack, BaseSyndicateContraband ]
+  id: WeaponWorkbenchSyndicateFlatpack
+  name: suspicious workbench flatpack
+  description: A flatpack used for constructing a weapon workbench. The assembly instructions carry no company logo.
+  components:
+  - type: Flatpack
+    entity: WeaponWorkbenchSyndicate

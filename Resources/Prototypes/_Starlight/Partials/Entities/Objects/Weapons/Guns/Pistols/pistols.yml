@@ -59,3 +59,33 @@
   - type: Tag
     tags:
       - CommieBasicWeapon
+
+- type: !PartialOnly entity
+  id: WeaponPistolMk58
+  components:
+  - type: WeaponModuleSlots
+    freeMass: 1
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 12, 6
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleAccessory ]
+      offset: 2, 1
+
+- type: !PartialOnly entity
+  id: WeaponPistolViper
+  components:
+  - type: WeaponModuleSlots
+    freeMass: 1
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 12, 5
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleAccessory ]
+      offset: 2, 0

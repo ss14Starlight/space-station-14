@@ -27,8 +27,108 @@
     maxAngle: 0
 
 - type: !PartialOnly entity
-  id: WeaponRifleAk
+  id: WeaponRifleLecter
   components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/lecter_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/lecter_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: handguard
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/lecter_parts.rsi
+      map: [ "weapon-part-handguard" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
   - type: Tag
     tags:
-      - CommieAdvancedWeapon
+    - WeaponFamilyLecter
+  - type: WeaponModuleSlots
+    freeMass: 2.5
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 17, 4
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic, WeaponModuleAccessory ]
+      offset: -1, 8
+    - id: handguard
+      name: weapon-module-slot-handguard
+      accepts: [ WeaponModuleHandguard ]
+      offset: 4, 5
+      startingModule: WeaponModuleLecterHandguard
+      layer: weapon-part-handguard
+      emptyModifiers:
+        AngleDecay: -0.15
+        WieldDelay: -0.25
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, 4
+      startingModule: WeaponModuleLecterStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4
+
+- type: !PartialOnly entity
+  id: WeaponRifleAk
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: cover
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      map: [ "weapon-part-cover" ]
+    - state: handguard
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      map: [ "weapon-part-handguard" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Tag
+    tags:
+    - CommieAdvancedWeapon
+    - WeaponFamilyAk
+  - type: WeaponModuleSlots
+    freeMass: 2.5
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 17, 5
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: -2, 6
+      startingModule: WeaponModuleAkCover
+      layer: weapon-part-cover
+      emptyJamChance: 0.08
+    - id: handguard
+      name: weapon-module-slot-handguard
+      accepts: [ WeaponModuleHandguard ]
+      offset: 2, 6
+      startingModule: WeaponModuleAkHandguard
+      layer: weapon-part-handguard
+      emptyModifiers:
+        AngleDecay: -0.15
+        WieldDelay: -0.25
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, 5
+      startingModule: WeaponModuleAkStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4

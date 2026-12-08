@@ -34,9 +34,61 @@
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/sp91rc.rsi
     layers:
     - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
       map: ["enum.GunVisualLayers.Base"]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: rail
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      map: [ "weapon-part-rail" ]
+    - state: foregrip
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      map: [ "weapon-part-foregrip" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      map: [ "weapon-part-barrel" ]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+  - type: Tag
+    tags:
+    - WeaponFamilySp91rc
+  - type: WeaponModuleSlots
+    freeMass: 1.8
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 10, 2
+      startingModule: WeaponModuleSp91rcBarrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.1
+        MaxAngle: -0.1
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: 1, 6
+      startingModule: WeaponModuleSp91rcRail
+      layer: weapon-part-rail
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 9, -5
+      startingModule: WeaponModuleSp91rcForegrip
+      layer: weapon-part-foregrip
+      emptyModifiers:
+        AngleDecay: -0.15
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -14, 0
+      startingModule: WeaponModuleSp91rcStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.3
+        AngleDecay: -0.25
+        CameraRecoil: -0.3
   - type: Gun
     fireRate: 8
     burstFireRate: 8
@@ -139,9 +191,41 @@
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/PPSh59.rsi
     layers:
     - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ppsh59_parts.rsi
       map: ["enum.GunVisualLayers.Base"]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ppsh59_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ppsh59_parts.rsi
+      map: [ "weapon-part-barrel" ]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+  - type: Tag
+    tags:
+    - WeaponFamilyPpsh
+  - type: WeaponModuleSlots
+    freeMass: 1.8
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 10, 2
+      startingModule: WeaponModulePpshBarrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.1
+        MaxAngle: -0.1
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, -4
+      startingModule: WeaponModulePpshStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.3
+        AngleDecay: -0.25
+        CameraRecoil: -0.3
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/PPSh59.rsi
     quickEquip: false

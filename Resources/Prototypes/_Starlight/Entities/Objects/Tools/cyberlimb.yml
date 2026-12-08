@@ -312,13 +312,16 @@
       - Belt
     - type: UseDelay
       delay: 1
-    - type: UpgradeableGun
-      whitelist:
-        tags:
-        - PKAUpgrade
-    - type: ContainerContainer
-      containers:
-        upgrades: !type:Container
+    - type: WeaponModuleSlots
+      maxImprovement: 0.5
+      freeMass: 0
+      slots:
+      - id: modkit_1
+        name: weapon-module-slot-kinetic
+        accepts: [ WeaponModuleKinetic ]
+      - id: modkit_2
+        name: weapon-module-slot-kinetic
+        accepts: [ WeaponModuleKinetic ]
     - type: Tag
       tags:
         - CyberHandItem

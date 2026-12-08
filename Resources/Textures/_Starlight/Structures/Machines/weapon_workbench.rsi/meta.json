@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from discordia-space/CEV-Eris at commit 5f7847f26585d80505500be5a62e621022a56bf7 (icons/obj/structures/os_workbench.dmi), os_workbench and os_workbench2 joined into one 2-tile sprite.",
+    "size": {
+        "x": 64,
+        "y": 64
+    },
+    "states": [
+        {
+            "name": "icon"
+        }
+    ]
+}

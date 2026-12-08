@@ -61,3 +61,5 @@ research-technology-modular-hud-modules-medical-t2 = Medical HUD Modules
 research-technology-vehicle-basic-parts = Basic Vehicle Parts
 research-technology-vehicle-advanced-parts = Advanced Vehicle Parts
 research-technology-vehicle-security-parts = Security Vehicle Parts
+
+research-technology-weapon-modification = Weapon Modification

@@ -27,6 +27,34 @@
   radioChannels:
   - Security
 
+- type: technology
+  id: WeaponModification
+  name: research-technology-weapon-modification
+  icon:
+    sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+    state: scope
+  discipline: Arsenal
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - WeaponModuleReflex
+  - WeaponModuleMiniReflex
+  - WeaponModuleScope
+  - WeaponModuleSniperScope
+  - WeaponModuleLaserSight
+  - WeaponModuleExtendedBarrel
+  - WeaponModuleStockHeavy
+  - WeaponModuleGyro
+  - WeaponModuleHeavyBarrel
+  - WeaponModuleHoloSight
+  - WeaponModuleMiniScope
+  - WeaponModuleLaserSightMicro
+  - WeaponModuleStockTactical
+  - WeaponModuleStockWood
+  - WeaponModuleFlashGrip
+  radioChannels:
+  - Security
+
 # Tier 2
 - type: technology
   id: Paddy

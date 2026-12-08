@@ -1,0 +1,48 @@
+- type: !PartialOnly entity
+  id: BasePKAUpgrade
+  components:
+  - type: !Remove GunUpgrade
+
+- type: !PartialOnly entity
+  id: PKAUpgradeDamage
+  components:
+  - type: !Remove GunUpgrade
+  - type: !Remove GunUpgradeDamage
+  - type: WeaponModule
+    slotType: WeaponModuleKinetic
+    category: pka_damage
+    exclusive: true
+    mass: 0
+    installTime: 1
+    damage:
+      types:
+        Blunt: 10
+        Structural: 15
+
+- type: !PartialOnly entity
+  id: PKAUpgradeRange
+  components:
+  - type: !Remove GunUpgrade
+  - type: !Remove GunUpgradeSpeed
+  - type: WeaponModule
+    slotType: WeaponModuleKinetic
+    category: pka_range
+    exclusive: true
+    mass: 0
+    installTime: 1
+    modifiers:
+      ProjectileSpeed: 0.5
+
+- type: !PartialOnly entity
+  id: PKAUpgradeFireRate
+  components:
+  - type: !Remove GunUpgrade
+  - type: !Remove GunUpgradeFireRate
+  - type: WeaponModule
+    slotType: WeaponModuleKinetic
+    category: pka_fire_rate
+    exclusive: true
+    mass: 0
+    installTime: 1
+    modifiers:
+      FireRate: 0.5

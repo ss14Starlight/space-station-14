@@ -67,3 +67,23 @@
   cost: 6000
   category: cargoproduct-category-name-armory
   group: market
+
+- type: cargoProduct
+  id: ArmoryWeaponModules
+  icon:
+    sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+    state: reddot
+  product: CrateArmoryWeaponModules
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryWeaponWorkbench
+  icon:
+    sprite: _Starlight/Structures/Machines/weapon_workbench.rsi
+    state: icon
+  product: CrateArmoryWeaponWorkbench
+  cost: 1500
+  category: cargoproduct-category-name-armory
+  group: market

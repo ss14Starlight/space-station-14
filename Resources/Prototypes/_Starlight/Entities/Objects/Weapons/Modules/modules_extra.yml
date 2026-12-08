@@ -1,0 +1,296 @@
+# Lights
+
+- type: entity
+  id: WeaponModuleFlashlight
+  parent: BaseWeaponModule
+  name: rail flashlight
+  description: A weapon light for an accessory rail. Toggle it from the weapon's verbs.
+  components:
+  - type: Sprite
+    state: flashlight
+  - type: PointLight
+    enabled: false
+    mask: /Textures/Effects/LightMasks/cone.png
+    autoRot: true
+    radius: 5
+    energy: 1.2
+    softness: 1
+    color: "#fff2d6"
+    netsync: true
+  - type: WeaponModule
+    slotType: WeaponModuleAccessory
+    category: light
+    light: true
+    mass: 0.3
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: flashlight-attached
+
+- type: entity
+  id: WeaponModuleFlashGrip
+  parent: BaseWeaponModule
+  name: flashlight grip
+  description: A foregrip with a light built in. Less steadying than a proper grip.
+  components:
+  - type: Sprite
+    state: flashgrip
+  - type: PointLight
+    enabled: false
+    mask: /Textures/Effects/LightMasks/cone.png
+    autoRot: true
+    radius: 4.5
+    energy: 1
+    softness: 1
+    color: "#fff2d6"
+    netsync: true
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: grip
+    light: true
+    mass: 0.5
+    modifiers:
+      AngleIncrease: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: flashgrip-attached
+
+# Underbarrel
+
+- type: entity
+  id: WeaponModuleGyro
+  parent: BaseWeaponModuleWorkbench
+  name: gyroscopic stabilizer
+  description: A spinning underbarrel stabilizer. Keeps the weapon steady between shots, but it's heavy.
+  components:
+  - type: Sprite
+    state: gyro
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: grip
+    install: Workbench
+    installTime: 4
+    mass: 1.2
+    modifiers:
+      AngleDecay: 0.3
+      CameraRecoil: 0.2
+      WieldDelay: -0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: gyro-attached
+
+- type: entity
+  id: WeaponModuleLaserSightMicro
+  parent: BaseWeaponModule
+  name: compact laser sight
+  description: A small laser module for pistol rails. Weaker than the full-size one, but light.
+  components:
+  - type: Sprite
+    state: laser_sight_micro
+  - type: WeaponModule
+    slotType: WeaponModuleAccessory
+    category: laser
+    laser: true
+    mass: 0.25
+    modifiers:
+      MinAngle: 0.1
+      MaxAngle: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: laser_sight_micro-attached
+
+# Muzzle
+
+- type: entity
+  id: WeaponModuleBayonet
+  parent: BaseWeaponModule
+  name: bayonet
+  description: A blade for the muzzle. Better in melee, a little worse at shooting.
+  components:
+  - type: Sprite
+    state: bayonet
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    mass: 0.4
+    modifiers:
+      WieldDelay: -0.1
+    meleeDamage:
+      types:
+        Slash: 6
+        Piercing: 4
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: bayonet-attached
+
+- type: entity
+  id: WeaponModuleFlashHider
+  parent: BaseWeaponModule
+  name: flash hider
+  description: A slotted muzzle device. A bit less muzzle climb.
+  components:
+  - type: Sprite
+    state: flash_hider
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    mass: 0.3
+    modifiers:
+      CameraRecoil: 0.2
+      AngleIncrease: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: flash_hider-attached
+
+- type: entity
+  id: WeaponModuleHeavyBarrel
+  parent: BaseWeaponModuleWorkbench
+  name: heavy barrel
+  description: A thick barrel that hits harder and fires slower. Heavy.
+  components:
+  - type: Sprite
+    state: heavy_barrel
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    install: Workbench
+    installTime: 5
+    mass: 1.2
+    modifiers:
+      FireRate: -0.15
+      WieldDelay: -0.2
+    damage:
+      types:
+        Piercing: 3
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: heavy_barrel-attached
+
+# Optics
+
+- type: entity
+  id: WeaponModuleHoloSight
+  parent: BaseWeaponModule
+  name: holographic sight
+  description: A holographic sight. The best close-range optic, but bulkier than a red dot.
+  components:
+  - type: Sprite
+    state: holo_sight
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    mass: 0.45
+    modifiers:
+      MinAngle: 0.15
+      MaxAngle: 0.1
+      AngleIncrease: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: holo_sight-attached
+
+- type: entity
+  id: WeaponModuleMiniScope
+  parent: BaseWeaponModule
+  name: 2x mini scope
+  description: A short magnified sight. Looks a little further without the weight of a full scope.
+  components:
+  - type: Sprite
+    state: mini_scope
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: optic
+    mass: 0.5
+    scopeOffset: 1.5
+    modifiers:
+      MaxAngle: 0.1
+      MinAngle: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: mini_scope-attached
+
+# Stocks
+
+- type: entity
+  id: WeaponModuleStockWire
+  parent: BaseWeaponModuleWorkbench
+  name: wire stock
+  description: A minimal wire stock. Barely there, barely helps, but better than nothing.
+  components:
+  - type: Sprite
+    state: stock_wire
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 0.2
+    modifiers:
+      AngleDecay: 0.05
+      CameraRecoil: 0.05
+      WieldDelay: 0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: stock_wire-attached
+
+- type: entity
+  id: WeaponModuleStockTactical
+  parent: BaseWeaponModuleWorkbench
+  name: tactical stock
+  description: An adjustable polymer stock with a cheek rest.
+  components:
+  - type: Sprite
+    state: stock_tactical
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 0.8
+    modifiers:
+      AngleDecay: 0.2
+      CameraRecoil: 0.2
+      MinAngle: 0.05
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: stock_tactical-attached
+
+- type: entity
+  id: WeaponModuleStockWood
+  parent: BaseWeaponModuleWorkbench
+  name: wooden marksman stock
+  description: A heavy wooden stock for steady, aimed fire.
+  components:
+  - type: Sprite
+    state: stock_wood
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 1.1
+    modifiers:
+      MinAngle: 0.1
+      AngleDecay: 0.2
+      CameraRecoil: 0.25
+      WieldDelay: -0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: stock_wood-attached
+
+- type: entity
+  id: WeaponModuleSmgBrace
+  parent: BaseWeaponModuleWorkbench
+  name: SMG brace
+  description: A folding arm brace for compact weapons. Light and quick to shoulder.
+  components:
+  - type: Sprite
+    state: smg_brace
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: stock
+    install: Workbench
+    installTime: 3
+    mass: 0.35
+    modifiers:
+      AngleIncrease: 0.1
+      AngleDecay: 0.1
+      WieldDelay: 0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Modules/modules.rsi
+      state: smg_brace-attached

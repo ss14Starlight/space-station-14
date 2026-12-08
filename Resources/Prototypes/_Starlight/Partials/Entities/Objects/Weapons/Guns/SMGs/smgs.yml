@@ -88,3 +88,56 @@
     maxAngle: 26
     angleIncrease: 2
     angleDecay: 14
+
+- type: !PartialOnly entity
+  id: WeaponSubMachineGunDrozd
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/drozd_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: rail
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/drozd_parts.rsi
+      map: [ "weapon-part-rail" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyDrozd
+  - type: WeaponModuleSlots
+    freeMass: 1.8
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 16, 3
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: 3, 7
+      startingModule: WeaponModuleDrozdRail
+      layer: weapon-part-rail
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 5, -2
+
+- type: !PartialOnly entity
+  id: WeaponSubMachineGunC20r
+  components:
+  - type: WeaponModuleSlots
+    freeMass: 1.8
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 11, 4
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: 1, 8
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 0, -4

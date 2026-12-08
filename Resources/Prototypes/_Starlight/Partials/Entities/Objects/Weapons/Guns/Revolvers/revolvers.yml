@@ -13,3 +13,44 @@
     maxAngleDivider: 1.5
     minAngle: 0
     maxAngle: 0
+
+- type: !PartialOnly entity
+  id: WeaponRevolverInspector
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: grip
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      map: [ "weapon-part-grip" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      map: [ "weapon-part-barrel" ]
+  - type: Tag
+    tags:
+    - Sidearm # A child's tag list replaces the parent's, so the inherited one is repeated here.
+    - WeaponFamilyInspector
+  - type: WeaponModuleSlots
+    freeMass: 1
+    slots:
+    - id: barrel
+      name: weapon-module-slot-barrel
+      accepts: [ WeaponModuleBarrel ]
+      offset: 8, 5
+      startingModule: WeaponModuleInspectorBarrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.4
+        MinAngle: -0.5
+        MaxAngle: -0.5
+    - id: grip
+      name: weapon-module-slot-pistol-grip
+      accepts: [ WeaponModulePistolGrip ]
+      offset: -10, -2
+      startingModule: WeaponModuleInspectorGrip
+      layer: weapon-part-grip
+      emptyModifiers:
+        AngleIncrease: -0.3
+        CameraRecoil: -0.3

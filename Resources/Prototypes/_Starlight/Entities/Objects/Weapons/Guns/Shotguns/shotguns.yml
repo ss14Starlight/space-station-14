@@ -10,9 +10,40 @@
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/riot.rsi
     layers:
     - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/riot_parts.rsi
       map: ["enum.GunVisualLayers.Base"]
+    - state: rail
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/riot_parts.rsi
+      map: [ "weapon-part-rail" ]
+    - state: foregrip
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/riot_parts.rsi
+      map: [ "weapon-part-foregrip" ]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+  - type: Tag
+    tags:
+    - WeaponFamilyRiot
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 17, 2
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: -2, 4
+      startingModule: WeaponModuleRiotRail
+      layer: weapon-part-rail
+    - id: underbarrel
+      name: weapon-module-slot-underbarrel
+      accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
+      offset: 8, -4
+      startingModule: WeaponModuleRiotForegrip
+      layer: weapon-part-foregrip
+      emptyModifiers:
+        AngleDecay: -0.15
   - type: Gun
     spread: 35
     fireRate: .7
@@ -22,10 +53,6 @@
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/riot.rsi
   - type: GunRequiresWield
-# - type: Construction
-#   graph: ShotgunRiotSawn
-#   node: start
-#   deconstructionTarget: null
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -42,7 +69,7 @@
     containers:
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
-      firing_pin: !type:Container # starlight
+      firing_pin: !type:Container
   - type: ChamberMagazineAmmoProvider
   - type: MagazineVisuals
     magState: mag
@@ -65,9 +92,36 @@
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
     layers:
-    - state: icon
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/cshotgun_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: sling
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/cshotgun_parts.rsi
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/cshotgun_parts.rsi
+      map: [ "weapon-part-stock" ]
     - map: [ "enum.StorageContainerVisualLayers.Fill" ]
       visible: false
+  - type: Tag
+    tags:
+    - WeaponFamilyCombatShotgun
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 17, 3
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, 0
+      startingModule: WeaponModuleCombatShotgunStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
   - type: GunRequiresWield
@@ -109,6 +163,32 @@
     spread: 20
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cycler.rsi
+    layers:
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/cycler_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: handguard
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/cycler_parts.rsi
+      map: [ "weapon-part-handguard" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyCycler
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 15, 2
+    - id: handguard
+      name: weapon-module-slot-handguard
+      accepts: [ WeaponModuleHandguard ]
+      offset: 10, -3
+      startingModule: WeaponModuleCyclerHandguard
+      layer: weapon-part-handguard
+      emptyModifiers:
+        AngleDecay: -0.15
+        WieldDelay: -0.25
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cycler.rsi
   - type: GunRequiresWield

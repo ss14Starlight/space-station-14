@@ -1,0 +1,29 @@
+- type: constructionGraph
+  id: WeaponWorkbench
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+  - node: weaponWorkbench
+    entity: WeaponWorkbench
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyAllContainers {}
+      - !type:SpawnPrototype
+        prototype: WeaponWorkbenchFlatpack
+      steps:
+      - tool: Screwing
+        doAfter: 5
+  - node: weaponWorkbenchSyndicate
+    entity: WeaponWorkbenchSyndicate
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyAllContainers {}
+      - !type:SpawnPrototype
+        prototype: WeaponWorkbenchSyndicateFlatpack
+      steps:
+      - tool: Screwing
+        doAfter: 3

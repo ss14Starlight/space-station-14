@@ -1,0 +1,61 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:modules="clr-namespace:Content.Client._Starlight.Weapons.Ranged.Modules"
+                      MinSize="980 600"
+                      SetSize="1100 680">
+    <BoxContainer Orientation="Horizontal" Margin="8" SeparationOverride="8">
+        <ScrollContainer SetWidth="310" HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="0 0 6 0">
+                <PanelContainer StyleClasses="InsetPanel">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="4">
+                        <RichTextLabel Name="WeaponNameLabel" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                            <Button Name="EjectButton" Text="{Loc 'weapon-workbench-eject'}" HorizontalExpand="True" />
+                            <Button Name="InsertButton" Text="{Loc 'weapon-workbench-insert'}" HorizontalExpand="True" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer StyleClasses="InsetPanel">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="2">
+                        <Label Text="{Loc 'weapon-workbench-stats'}" StyleClasses="LabelKeyText" />
+                        <GridContainer Name="StatsGrid" Columns="3" HSeparationOverride="6" />
+                        <Control MinHeight="6" />
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'weapon-workbench-mass-label'}" StyleClasses="LabelKeyText" HorizontalExpand="True" />
+                            <Label Name="MassLabel" />
+                        </BoxContainer>
+                        <ProgressBar Name="MassBar" MinValue="0" MaxValue="1" SetHeight="6" />
+                        <RichTextLabel Name="PenaltyLabel" />
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer StyleClasses="InsetPanel">
+                    <BoxContainer Name="DetailBox" Orientation="Vertical" Margin="8" SeparationOverride="4" />
+                </PanelContainer>
+
+                <PanelContainer StyleClasses="InsetPanel">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="2">
+                        <Label Text="{Loc 'weapon-workbench-materials'}" StyleClasses="LabelKeyText" />
+                        <RichTextLabel Name="MaterialsLabel" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </ScrollContainer>
+
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+            <PanelContainer StyleClasses="SpritePreview" VerticalExpand="True">
+                <modules:WeaponLayoutControl Name="Layout" />
+                <RichTextLabel Name="EmptyLabel" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </PanelContainer>
+            <PanelContainer StyleClasses="InsetPanel" SetHeight="118">
+                <BoxContainer Orientation="Vertical" Margin="8 6" SeparationOverride="4">
+                    <Label Name="DrawerTitle" StyleClasses="LabelKeyText" ClipText="True" />
+                    <ScrollContainer VScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Name="ModuleGrid" Orientation="Horizontal" SeparationOverride="6" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -1,0 +1,458 @@
+- type: latheRecipe
+  abstract: true
+  parent: BaseWeaponRecipe
+  id: BaseWeaponModuleRecipe
+  completetime: 3
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleRailCover
+  result: WeaponModuleRailCover
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleHandguard
+  result: WeaponModuleHandguard
+  materials:
+    Steel: 300
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleRedDot
+  result: WeaponModuleRedDot
+  materials:
+    Steel: 100
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleVerticalGrip
+  result: WeaponModuleVerticalGrip
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAngledGrip
+  result: WeaponModuleAngledGrip
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleCompensator
+  result: WeaponModuleCompensator
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleStockLight
+  result: WeaponModuleStockLight
+  materials:
+    Steel: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleReflex
+  result: WeaponModuleReflex
+  materials:
+    Steel: 100
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleMiniReflex
+  result: WeaponModuleMiniReflex
+  materials:
+    Steel: 50
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleScope
+  result: WeaponModuleScope
+  materials:
+    Steel: 200
+    Glass: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSniperScope
+  result: WeaponModuleSniperScope
+  completetime: 6
+  materials:
+    Steel: 400
+    Glass: 600
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLaserSight
+  result: WeaponModuleLaserSight
+  materials:
+    Steel: 100
+    Glass: 100
+    Gold: 50
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleExtendedBarrel
+  result: WeaponModuleExtendedBarrel
+  completetime: 5
+  materials:
+    Steel: 600
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleStockHeavy
+  result: WeaponModuleStockHeavy
+  materials:
+    Steel: 400
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSuppressor
+  result: WeaponModuleSuppressor
+  materials:
+    Steel: 400
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleFlashlight
+  result: WeaponModuleFlashlight
+  materials:
+    Steel: 100
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleFlashHider
+  result: WeaponModuleFlashHider
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleBayonet
+  result: WeaponModuleBayonet
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleStockWire
+  result: WeaponModuleStockWire
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSmgBrace
+  result: WeaponModuleSmgBrace
+  materials:
+    Steel: 150
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkStock
+  result: WeaponModuleAkStock
+  materials:
+    Wood: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkCover
+  result: WeaponModuleAkCover
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkHandguard
+  result: WeaponModuleAkHandguard
+  materials:
+    Wood: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLecterStock
+  result: WeaponModuleLecterStock
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLecterHandguard
+  result: WeaponModuleLecterHandguard
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleGyro
+  result: WeaponModuleGyro
+  materials:
+    Steel: 400
+    Plastic: 200
+    Gold: 50
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleHeavyBarrel
+  result: WeaponModuleHeavyBarrel
+  materials:
+    Steel: 700
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleHoloSight
+  result: WeaponModuleHoloSight
+  materials:
+    Steel: 150
+    Glass: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleMiniScope
+  result: WeaponModuleMiniScope
+  materials:
+    Steel: 150
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLaserSightMicro
+  result: WeaponModuleLaserSightMicro
+  materials:
+    Steel: 50
+    Glass: 50
+    Gold: 25
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleStockTactical
+  result: WeaponModuleStockTactical
+  materials:
+    Steel: 200
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleStockWood
+  result: WeaponModuleStockWood
+  materials:
+    Wood: 400
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleFlashGrip
+  result: WeaponModuleFlashGrip
+  materials:
+    Plastic: 200
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleChinaLakeStock
+  result: WeaponModuleChinaLakeStock
+  materials:
+    Wood: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleChinaLakeSight
+  result: WeaponModuleChinaLakeSight
+  materials:
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleCombatShotgunStock
+  result: WeaponModuleCombatShotgunStock
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleCyclerHandguard
+  result: WeaponModuleCyclerHandguard
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleDispatcherBarrel
+  result: WeaponModuleDispatcherBarrel
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleDrozdRail
+  result: WeaponModuleDrozdRail
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleEnforcerBarrel
+  result: WeaponModuleEnforcerBarrel
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleEnforcerStock
+  result: WeaponModuleEnforcerStock
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorBarrel
+  result: WeaponModuleInspectorBarrel
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorGrip
+  result: WeaponModuleInspectorGrip
+  materials:
+    Wood: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleL6Barrel
+  result: WeaponModuleL6Barrel
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleL6Handguard
+  result: WeaponModuleL6Handguard
+  materials:
+    Steel: 200
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleL6Stock
+  result: WeaponModuleL6Stock
+  materials:
+    Plastic: 250
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModulePeacekeeperStock
+  result: WeaponModulePeacekeeperStock
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModulePeacekeeperHandguard
+  result: WeaponModulePeacekeeperHandguard
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModulePeacekeeperSight
+  result: WeaponModulePeacekeeperSight
+  materials:
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModulePpshBarrel
+  result: WeaponModulePpshBarrel
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModulePpshStock
+  result: WeaponModulePpshStock
+  materials:
+    Wood: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleKammererStock
+  result: WeaponModuleKammererStock
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleRiotRail
+  result: WeaponModuleRiotRail
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleRiotForegrip
+  result: WeaponModuleRiotForegrip
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcBarrel
+  result: WeaponModuleSp91rcBarrel
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcRail
+  result: WeaponModuleSp91rcRail
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcForegrip
+  result: WeaponModuleSp91rcForegrip
+  materials:
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcStock
+  result: WeaponModuleSp91rcStock
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorBarrelLong
+  result: WeaponModuleInspectorBarrelLong
+  materials:
+    Steel: 400
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorBarrelShort
+  result: WeaponModuleInspectorBarrelShort
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorGripHeavy
+  result: WeaponModuleInspectorGripHeavy
+  materials:
+    Plastic: 150

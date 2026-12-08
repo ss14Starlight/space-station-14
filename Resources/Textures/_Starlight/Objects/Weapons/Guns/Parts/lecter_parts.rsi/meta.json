@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original sprite by Emisse (GitHub), all altered sprites by https://github.com/august-sun. Magazine state sprites by RedBookcase on Github. Split into the receiver and its factory parts for weapon modules by Rinary.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "base"
+        },
+        {
+            "name": "bolt-open"
+        },
+        {
+            "name": "stock"
+        },
+        {
+            "name": "stock-icon"
+        },
+        {
+            "name": "handguard"
+        },
+        {
+            "name": "handguard-icon"
+        }
+    ]
+}

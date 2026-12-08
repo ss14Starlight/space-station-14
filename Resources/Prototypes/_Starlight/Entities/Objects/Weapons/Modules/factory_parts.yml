@@ -1,0 +1,621 @@
+- type: entity
+  id: BaseWeaponModuleFactory
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 60
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    install: Workbench
+    installTime: 3
+    mass: 0
+    usesBaseLayer: true
+
+# AKMS
+
+- type: entity
+  id: WeaponModuleAkStock
+  parent: BaseWeaponModuleFactory
+  name: AKMS wooden stock
+  description: The factory wooden stock of an AKMS.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
+  id: WeaponModuleAkCover
+  parent: BaseWeaponModuleFactory
+  name: AKMS receiver cover
+  description: The factory stamped receiver cover of an AKMS. No rail on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: cover-icon
+  - type: WeaponModule
+    slotType: WeaponModuleReceiverCover
+    category: factory_cover
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
+  id: WeaponModuleAkHandguard
+  parent: BaseWeaponModuleFactory
+  name: AKMS wooden handguard
+  description: The factory wooden handguard of an AKMS. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: handguard-icon
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+# Lecter
+
+- type: entity
+  id: WeaponModuleLecterStock
+  parent: BaseWeaponModuleFactory
+  name: Lecter stock
+  description: The factory stock of a Lecter rifle.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/lecter_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyLecter
+
+- type: entity
+  id: WeaponModuleLecterHandguard
+  parent: BaseWeaponModuleFactory
+  name: Lecter handguard
+  description: The factory handguard of a Lecter rifle. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/lecter_parts.rsi
+    state: handguard-icon
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyLecter
+
+# ChinaLake
+
+- type: entity
+  id: WeaponModuleChinaLakeStock
+  parent: BaseWeaponModuleFactory
+  name: china lake stock
+  description: The factory wooden stock of a china lake.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/chinalake_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyChinaLake
+
+- type: entity
+  id: WeaponModuleChinaLakeSight
+  parent: BaseWeaponModuleFactory
+  name: china lake ladder sight
+  description: The factory ladder sight of a china lake. Comes off to make room for an optic.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/chinalake_parts.rsi
+    state: sight-icon
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: factory_sight
+    gunWhitelist:
+      tags:
+      - WeaponFamilyChinaLake
+
+# CombatShotgun
+
+- type: entity
+  id: WeaponModuleCombatShotgunStock
+  parent: BaseWeaponModuleFactory
+  name: combat shotgun stock
+  description: The factory skeleton stock of a combat shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/cshotgun_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyCombatShotgun
+
+# Cycler
+
+- type: entity
+  id: WeaponModuleCyclerHandguard
+  parent: BaseWeaponModuleFactory
+  name: cycler handguard
+  description: The factory angled handguard of a cycler shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/cycler_parts.rsi
+    state: handguard-icon
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyCycler
+
+# Dispatcher
+
+- type: entity
+  id: WeaponModuleDispatcherBarrel
+  parent: BaseWeaponModuleFactory
+  name: dispatcher barrel
+  description: The factory barrel of a dispatcher revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/dispatcher_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilyDispatcher
+
+# Drozd
+
+- type: entity
+  id: WeaponModuleDrozdRail
+  parent: BaseWeaponModuleFactory
+  name: Drozd top rail
+  description: The factory top rail of a Drozd. Takes optics and accessories.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/drozd_parts.rsi
+    state: rail-icon
+  - type: WeaponModule
+    slotType: WeaponModuleReceiverCover
+    category: factory_cover
+    gunWhitelist:
+      tags:
+      - WeaponFamilyDrozd
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic, WeaponModuleAccessory ]
+      offset: 0, 2
+
+# Enforcer
+
+- type: entity
+  id: WeaponModuleEnforcerBarrel
+  parent: BaseWeaponModuleFactory
+  name: Enforcer choke
+  description: The factory muzzle choke of an Enforcer shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/enforcer_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    category: factory_muzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilyEnforcer
+
+- type: entity
+  id: WeaponModuleEnforcerStock
+  parent: BaseWeaponModuleFactory
+  name: Enforcer stock
+  description: The factory stock of an Enforcer shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/enforcer_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyEnforcer
+
+# Inspector
+
+- type: entity
+  id: WeaponModuleInspectorBarrel
+  parent: BaseWeaponModuleFactory
+  name: inspector barrel
+  description: The factory four-inch barrel of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGrip
+  parent: BaseWeaponModuleFactory
+  name: inspector wooden grip
+  description: The factory wooden grip of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-icon
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    category: factory_pistol_grip
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+# L6
+
+- type: entity
+  id: WeaponModuleL6Barrel
+  parent: BaseWeaponModuleFactory
+  name: L6 flash hider
+  description: The factory flash hider of an L6 SAW.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    category: factory_muzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilyL6
+
+- type: entity
+  id: WeaponModuleL6Handguard
+  parent: BaseWeaponModuleFactory
+  name: L6 handguard
+  description: The factory handguard of an L6 SAW. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+    state: handguard-icon
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyL6
+
+- type: entity
+  id: WeaponModuleL6Stock
+  parent: BaseWeaponModuleFactory
+  name: L6 stock
+  description: The factory stock of an L6 SAW.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyL6
+
+# Peacekeeper
+
+- type: entity
+  id: WeaponModulePeacekeeperStock
+  parent: BaseWeaponModuleFactory
+  name: peacekeeper stock
+  description: The factory stock of a peacekeeper launcher.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyPeacekeeper
+
+- type: entity
+  id: WeaponModulePeacekeeperHandguard
+  parent: BaseWeaponModuleFactory
+  name: peacekeeper handguard
+  description: The factory handguard of a peacekeeper launcher. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+    state: handguard-icon
+  - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyPeacekeeper
+
+- type: entity
+  id: WeaponModulePeacekeeperSight
+  parent: BaseWeaponModuleFactory
+  name: peacekeeper flip sight
+  description: The factory flip-up sight of a peacekeeper launcher. Comes off to make room for an optic.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+    state: sight-icon
+  - type: WeaponModule
+    slotType: WeaponModuleOptic
+    category: factory_sight
+    gunWhitelist:
+      tags:
+      - WeaponFamilyPeacekeeper
+
+# Ppsh
+
+- type: entity
+  id: WeaponModulePpshBarrel
+  parent: BaseWeaponModuleFactory
+  name: PPSh barrel shroud
+  description: The factory vented barrel shroud of a PPSh 59.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ppsh59_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    category: factory_muzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilyPpsh
+
+- type: entity
+  id: WeaponModulePpshStock
+  parent: BaseWeaponModuleFactory
+  name: PPSh wooden stock
+  description: The factory wooden stock of a PPSh 59.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ppsh59_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyPpsh
+
+# Kammerer
+
+- type: entity
+  id: WeaponModuleKammererStock
+  parent: BaseWeaponModuleFactory
+  name: Kammerer stock
+  description: The factory stock of a Kammerer shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/pump_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyKammerer
+
+# Riot
+
+- type: entity
+  id: WeaponModuleRiotRail
+  parent: BaseWeaponModuleFactory
+  name: riot shotgun top rail
+  description: The factory top rail of a riot shotgun. Takes optics and accessories.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/riot_parts.rsi
+    state: rail-icon
+  - type: WeaponModule
+    slotType: WeaponModuleReceiverCover
+    category: factory_cover
+    gunWhitelist:
+      tags:
+      - WeaponFamilyRiot
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic, WeaponModuleAccessory ]
+      offset: 0, 4
+
+- type: entity
+  id: WeaponModuleRiotForegrip
+  parent: BaseWeaponModuleFactory
+  name: riot shotgun foregrip
+  description: The factory tactical foregrip of a riot shotgun.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/riot_parts.rsi
+    state: foregrip-icon
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: factory_grip
+    gunWhitelist:
+      tags:
+      - WeaponFamilyRiot
+
+# Sp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcBarrel
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC barrel shroud
+  description: The factory barrel shroud of an SP-91-RC.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    category: factory_muzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcRail
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC top rail
+  description: The factory top rail of an SP-91-RC. Takes optics and accessories.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: rail-icon
+  - type: WeaponModule
+    slotType: WeaponModuleReceiverCover
+    category: factory_cover
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic, WeaponModuleAccessory ]
+      offset: 0, 3
+
+- type: entity
+  id: WeaponModuleSp91rcForegrip
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC foregrip
+  description: The factory foregrip of an SP-91-RC.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: foregrip-icon
+  - type: WeaponModule
+    slotType: WeaponModuleGrip
+    category: factory_grip
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcStock
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC stock
+  description: The factory wire stock of an SP-91-RC.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: stock-icon
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+
+# Inspector
+
+- type: entity
+  id: WeaponModuleInspectorBarrelLong
+  parent: BaseWeaponModuleFactory
+  name: inspector six-inch barrel
+  description: A longer barrel for the inspector. Faster rounds and a tighter group, but slower to bring up.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: barrel-long-icon
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    mass: 0.5
+    usesBaseLayer: false
+    modifiers:
+      ProjectileSpeed: 0.25
+      MinAngle: 0.15
+      MaxAngle: 0.15
+      WieldDelay: -0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: barrel-long-attached
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorBarrelShort
+  parent: BaseWeaponModuleFactory
+  name: inspector snub barrel
+  description: A snub barrel for the inspector. Quick in the hand, but the shots wander.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: barrel-short-icon
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    mass: 0.1
+    usesBaseLayer: false
+    modifiers:
+      AngleDecay: 0.2
+      WieldDelay: 0.25
+      MaxAngle: -0.15
+      ProjectileSpeed: -0.1
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: barrel-short-attached
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGripHeavy
+  parent: BaseWeaponModuleFactory
+  name: inspector rubber grip
+  description: A heavy rubberised grip for the inspector. Soaks up the kick.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-heavy-icon
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    mass: 0.4
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: grip-heavy-attached
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector

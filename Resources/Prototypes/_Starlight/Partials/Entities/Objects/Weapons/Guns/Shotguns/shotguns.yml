@@ -32,3 +32,79 @@
     maxAngle: 24
     angleIncrease: 5
     angleDecay: 10
+
+- type: !PartialOnly entity
+  id: WeaponShotgunKammerer
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/pump_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/pump_parts.rsi
+      map: [ "weapon-part-stock" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyKammerer
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 17, 2
+    - id: receiver_cover
+      name: weapon-module-slot-receiver-cover
+      accepts: [ WeaponModuleReceiverCover ]
+      offset: 1, 3
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -13, -2
+      startingModule: WeaponModuleKammererStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4
+
+- type: !PartialOnly entity
+  id: WeaponShotgunEnforcer
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/enforcer_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/enforcer_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/enforcer_parts.rsi
+      map: [ "weapon-part-barrel" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyEnforcer
+  - type: WeaponModuleSlots
+    freeMass: 2.2
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 14, 1
+      startingModule: WeaponModuleEnforcerBarrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.1
+        MaxAngle: -0.1
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -12, -2
+      startingModule: WeaponModuleEnforcerStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4

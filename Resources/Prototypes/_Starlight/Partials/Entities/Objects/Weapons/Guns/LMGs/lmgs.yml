@@ -19,3 +19,57 @@
     maxAngle: 14
     angleIncrease: 1
     angleDecay: 14
+
+- type: !PartialOnly entity
+  id: WeaponLightMachineGunL6
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: base
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: stock
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+      map: [ "weapon-part-stock" ]
+    - state: handguard
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+      map: [ "weapon-part-handguard" ]
+    - state: barrel
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/l6_parts.rsi
+      map: [ "weapon-part-barrel" ]
+    - state: mag-3
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyL6
+  - type: WeaponModuleSlots
+    freeMass: 3
+    slots:
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 20, 0
+      startingModule: WeaponModuleL6Barrel
+      layer: weapon-part-barrel
+      emptyModifiers:
+        ProjectileSpeed: -0.1
+        MaxAngle: -0.1
+    - id: handguard
+      name: weapon-module-slot-handguard
+      accepts: [ WeaponModuleHandguard ]
+      offset: 8, -2
+      startingModule: WeaponModuleL6Handguard
+      layer: weapon-part-handguard
+      emptyModifiers:
+        AngleDecay: -0.15
+        WieldDelay: -0.25
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -21, -2
+      startingModule: WeaponModuleL6Stock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4

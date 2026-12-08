@@ -114,3 +114,78 @@
     Telecrystal: 2
   categories:
     - UplinkPointless
+
+# Weapon modules
+
+- type: listing
+  id: UplinkWeaponWorkbenchSyndicate
+  name: uplink-weapon-workbench-name
+  description: uplink-weapon-workbench-desc
+  productEntity: WeaponWorkbenchSyndicateFlatpack
+  icon: { sprite: _Starlight/Structures/Machines/weapon_workbench.rsi, state: icon }
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWeaponModuleSuppressor
+  name: uplink-weapon-module-suppressor-name
+  description: uplink-weapon-module-suppressor-desc
+  productEntity: WeaponModuleSuppressor
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWeaponModuleReflex
+  name: uplink-weapon-module-reflex-name
+  description: uplink-weapon-module-reflex-desc
+  productEntity: WeaponModuleReflex
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWeaponModuleScope
+  name: uplink-weapon-module-scope-name
+  description: uplink-weapon-module-scope-desc
+  productEntity: WeaponModuleScope
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWeaponModuleLaserSight
+  name: uplink-weapon-module-laser-name
+  description: uplink-weapon-module-laser-desc
+  productEntity: WeaponModuleLaserSight
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: UplinkWeaponModuleVerticalGrip
+  name: uplink-weapon-module-grip-name
+  description: uplink-weapon-module-grip-desc
+  productEntity: WeaponModuleVerticalGrip
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkWeaponry
+
+# Experiment: does anyone buy a pre-modded gun over the parts?
+- type: listing
+  id: UplinkC20rTactical
+  name: uplink-c20r-tactical-name
+  description: uplink-c20r-tactical-desc
+  productEntity: WeaponSubMachineGunC20rTactical
+  icon: { sprite: /Textures/Objects/Weapons/Guns/SMGs/c20r.rsi, state: icon }
+  cost:
+    Telecrystal: 16
+  categories:
+  - UplinkWeaponry

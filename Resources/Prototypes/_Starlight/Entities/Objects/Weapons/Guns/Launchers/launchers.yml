@@ -88,7 +88,51 @@
     sprite: _Starlight/Objects/Weapons/Guns/Launchers/peacekeeper.rsi
     layers:
       - state: base
+        sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
         map: [ "enum.GunVisualLayers.Base" ]
+      - state: stock
+        sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+        map: [ "weapon-part-stock" ]
+      - state: handguard
+        sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+        map: [ "weapon-part-handguard" ]
+      - state: sight
+        sprite: _Starlight/Objects/Weapons/Guns/Parts/peacekeeper_parts.rsi
+        map: [ "weapon-part-sight" ]
+  - type: Tag
+    tags:
+    - WeaponFamilyPeacekeeper
+  - type: WeaponModuleSlots
+    freeMass: 2.5
+    slots:
+    - id: top_rail
+      name: weapon-module-slot-top-rail
+      accepts: [ WeaponModuleOptic, WeaponModuleMiniOptic ]
+      offset: -2, 5
+      startingModule: WeaponModulePeacekeeperSight
+      layer: weapon-part-sight
+      emptyModifiers:
+        MinAngle: -0.15
+        MaxAngle: -0.1
+    - id: handguard
+      name: weapon-module-slot-handguard
+      accepts: [ WeaponModuleHandguard ]
+      offset: 10, -4
+      startingModule: WeaponModulePeacekeeperHandguard
+      layer: weapon-part-handguard
+      emptyModifiers:
+        AngleDecay: -0.15
+        WieldDelay: -0.25
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -11, 0
+      startingModule: WeaponModulePeacekeeperStock
+      layer: weapon-part-stock
+      emptyModifiers:
+        AngleIncrease: -0.4
+        AngleDecay: -0.35
+        CameraRecoil: -0.4
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Launchers/peacekeeper.rsi
     slots:

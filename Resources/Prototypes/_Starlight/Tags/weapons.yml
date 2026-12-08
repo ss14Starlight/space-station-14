@@ -61,3 +61,48 @@
 
 - type: Tag
   id: ThermiteIgnitor
+
+- type: Tag
+  id: WeaponFamilyAk
+
+- type: Tag
+  id: WeaponFamilyChinaLake
+
+- type: Tag
+  id: WeaponFamilyCombatShotgun
+
+- type: Tag
+  id: WeaponFamilyCycler
+
+- type: Tag
+  id: WeaponFamilyDispatcher
+
+- type: Tag
+  id: WeaponFamilyDrozd
+
+- type: Tag
+  id: WeaponFamilyEnforcer
+
+- type: Tag
+  id: WeaponFamilyInspector
+
+- type: Tag
+  id: WeaponFamilyKammerer
+
+- type: Tag
+  id: WeaponFamilyL6
+
+- type: Tag
+  id: WeaponFamilyLecter
+
+- type: Tag
+  id: WeaponFamilyPeacekeeper
+
+- type: Tag
+  id: WeaponFamilyPpsh
+
+- type: Tag
+  id: WeaponFamilyRiot
+
+- type: Tag
+  id: WeaponFamilySp91rc
