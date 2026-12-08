@@ -149,6 +149,7 @@ public sealed partial class DamageableSystem
         Entity<DamageableComponent?> ent,
         FixedPoint2 amount,
         ProtoId<DamageGroupPrototype>? group = null,
+        bool ignoreResistances = true,
         EntityUid? origin = null)
     {
         var damageChange = new DamageSpecifier();
@@ -162,7 +163,7 @@ public sealed partial class DamageableSystem
 
         // Get our total damage, or heal if we're below a certain amount.
         if (!TryGetDamageGreaterThan((ent, ent.Comp), -healAmount, out var damage, group))
-            return ChangeDamage(ent, -damage, true, false, origin);
+            return ChangeDamage(ent, -damage, ignoreResistances, false, origin);
 
         // make sure damageChange has the same damage types as damage
         damageChange.DamageDict.EnsureCapacity(damage.DamageDict.Count);
@@ -195,6 +196,6 @@ public sealed partial class DamageableSystem
             damageChange.DamageDict[type] -= heal;
         }
 
-        return ChangeDamage(ent, damageChange, true, false, origin);
+        return ChangeDamage(ent, damageChange, ignoreResistances, false, origin);
     }
 }

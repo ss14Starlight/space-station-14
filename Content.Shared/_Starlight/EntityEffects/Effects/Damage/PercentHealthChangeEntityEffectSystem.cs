@@ -3,6 +3,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Localizations;
+using Content.Shared.Mobs;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.EntityEffects.Effects.Damage;
@@ -20,7 +21,7 @@ public sealed partial class PercentHealthChangeEntityEffectSystem : EntityEffect
     {
         foreach (var (group, amount) in args.Effect.Damage)
         {
-            _damageable.HealPercent(entity.AsNullable(), amount * args.Scale, group);
+            _damageable.HealPercent(entity.AsNullable(), amount * args.Scale, group, args.Effect.IgnoreResistances);
         }
     }
 }
@@ -47,8 +48,8 @@ public sealed partial class PercentHealthChange : EntityEffectBase<PercentHealth
         var deals = false;
 
         var damagableSystem = entSys.GetEntitySystem<DamageableSystem>();
-        var universalReagentDamageModifier = damagableSystem.UniversalReagentDamageModifier;
-        var universalReagentHealModifier = damagableSystem.UniversalReagentHealModifier;
+        var universalDamageModifier = damagableSystem.UniversalReagentDamageModifier * damagableSystem.UniversalAllDamageModifier;
+        var universalHealModifier = damagableSystem.UniversalReagentHealModifier * damagableSystem.UniversalAllHealModifier;
 
         foreach (var (group, amount) in Damage)
         {
@@ -61,11 +62,11 @@ public sealed partial class PercentHealthChange : EntityEffectBase<PercentHealth
             {
                 case < 0:
                     heals = true;
-                    mod = universalReagentHealModifier;
+                    mod = universalHealModifier;
                     break;
                 case > 0:
                     deals = true;
-                    mod = universalReagentDamageModifier;
+                    mod = universalDamageModifier;
                     break;
                 default:
                     continue; // Don't need to show damage types of 0...
