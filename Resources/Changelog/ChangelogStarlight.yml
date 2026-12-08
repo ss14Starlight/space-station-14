@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Fixed bug when you can see glow in regions that isn't in your FOV.
-    type: Fix
-  id: 410845
-  time: '2026-11-26T12:14:46.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7379
-- author: Rinary
-  changes:
   - message: Fixed bug when non-square tiles had square starlight.
     type: Fix
   id: 410846
@@ -2799,4 +2792,11 @@ Entries:
   id: 411244
   time: '2026-12-08T09:01:40.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7748
+- author: Rinary
+  changes:
+  - message: Fixed weird artifacts from new foam effects.
+    type: Fix
+  id: 411245
+  time: '2026-12-08T09:01:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7746
 Order: -1
