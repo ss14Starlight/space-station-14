@@ -79,7 +79,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             new FelionoidPounceDoAfterEvent(target),
             uid)
         {
-            BreakOnMove = false,
+            BreakOnMove = true,
         };
 
         if (!_doAfter.TryStartDoAfter(doAfter))
