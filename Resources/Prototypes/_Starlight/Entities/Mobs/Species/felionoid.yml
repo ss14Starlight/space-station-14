@@ -48,6 +48,7 @@
   - type:  HumanoidAppearance
     species: Felionoid
   - type: OwOAccent
+  - type: FelionoidPounce
   - type: MobThresholds
     thresholds:
       0: Alive

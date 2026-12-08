@@ -20,13 +20,28 @@ public sealed partial class FelionoidPounceComponent : Component
     [DataField] public float JumpSpeed = 15f;
 
     /// <summary>
-    /// How long a pounced target remains knocked down, in seconds.
+    /// The maximum distance of the pounce jump, in tiles.
     /// </summary>
-    [DataField] public float KnockdownDuration = 2f;
+    [DataField] public float JumpDistance = 7f;
 
-    [ViewVariables] public EntityUid? ChargingTarget;
+    /// <summary>
+    /// The time spent winding up before the pounce jump, in seconds.
+    /// </summary>
+    [DataField] public TimeSpan PounceDelay = TimeSpan.FromSeconds(1);
 
-    [ViewVariables] public EntityUid? PouncingTarget;
+    /// <summary>
+    /// How long the pouncer and tackled target remain knocked down, in seconds.
+    /// </summary>
+    [DataField] public float KnockdownDuration = 1.5f;
 
-    [ViewVariables] public TimeSpan PounceEndTime;
+    /// <summary>
+    /// The stamina damage taken when starting a pounce.
+    /// </summary>
+    [DataField] public float StaminaCost = 20f;
+
+    [ViewVariables, AutoNetworkedField] public bool Pouncing;
+
+    [ViewVariables, AutoNetworkedField] public bool PounceStopThrowPending;
+
+    [ViewVariables, AutoNetworkedField] public TimeSpan PounceEndTime;
 }
