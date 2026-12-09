@@ -1,18 +1,4 @@
 Entries:
-- author: RedSpeeds
-  changes:
-  - message: Added Xenoborg bodybags to store all non-brain items.
-    type: Add
-  id: 410864
-  time: '2026-11-26T23:04:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7197
-- author: Rinary
-  changes:
-  - message: Added ability to change job icon in radio for voice masks.
-    type: Add
-  id: 410865
-  time: '2026-11-27T09:32:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7435
 - author: Evgencheg
   changes:
   - message: Mimes stay silent after mute toxin wears off.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411263
   time: '2026-12-09T06:15:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7766
+- author: Floximo
+  changes:
+  - message: Secure Terminal Escape pod unlock delay changed from 90 to 60 seconds.
+    type: Tweak
+  id: 411264
+  time: '2026-12-09T06:55:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7767
+- author: Floximo
+  changes:
+  - message: Secure Terminal Escape pod unlock now announces that it will take a minute until the escape pods are ready for launch.
+    type: Fix
+  id: 411265
+  time: '2026-12-09T06:55:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7767
 Order: -1
