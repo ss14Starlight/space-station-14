@@ -1471,6 +1471,7 @@
     - state: xenoborg_stealth
     - state: icon-xenoborg-hypo2
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: NocturineHypoPlus
     - item: LicoxideHypoPlus

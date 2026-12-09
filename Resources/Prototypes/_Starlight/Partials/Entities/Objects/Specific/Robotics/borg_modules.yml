@@ -236,8 +236,31 @@
   description: Module with self-refilling hypos.
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: LicoxideHypo # It's not that good. They can have it.
+
+- type: !PartialOnly entity
+  id: XenoborgModuleChameleonProjector
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+    hands: !Clear
+    - item: ChameleonProjectorXenoborg
+
+- type: !PartialOnly entity
+  id: XenoborgModuleCloakDevice
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+    hands: !Clear
+    - item: CloakingDeviceXenoborg
+
+- type: !PartialOnly entity
+  id: XenoborgModuleSuperCloakDevice
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
 
 - type: !PartialOnly entity
   id: XenoborgModuleJammer

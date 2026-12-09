@@ -31,14 +31,20 @@ public abstract partial class SharedBorgSystem
         for (var i = 0; i < module.Comp.Hands.Count; i++)
         {
             var hand = module.Comp.Hands[i];
+            var droppable = IsDroppableHand(hand);
             if (hand.Item is not { } prototype ||
-                (IsDroppableHand(hand) && HasComp<BorgChassisResetComponent>(args.ChassisEnt)))
+                (droppable && HasComp<BorgChassisResetComponent>(args.ChassisEnt)))
             {
                 continue;
             }
 
-            if (PredictedTrySpawnInContainer(prototype, module.Owner, module.Comp.HoldingContainer, out var item))
-                module.Comp.StoredItems[$"{GetNetEntity(module.Owner)}-hand-{i}"] = item.Value;
+            if (!PredictedTrySpawnInContainer(prototype, module.Owner, module.Comp.HoldingContainer, out var item))
+                continue;
+
+            if (!droppable)
+                _tag.AddTag(item.Value, module.Comp.ModuleItemTag);
+
+            module.Comp.StoredItems[$"{GetNetEntity(module.Owner)}-hand-{i}"] = item.Value;
         }
 
         module.Comp.Spawned = true;

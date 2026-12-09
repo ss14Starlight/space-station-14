@@ -1,18 +1,19 @@
-using Content.Server.Silicons.Borgs;
 using Content.Shared._Starlight.Silicons.Borgs.Components;
 using Content.Shared.Actions;
 using Content.Shared.Emp;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Robust.Shared.Network;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 
-namespace Content.Server._Starlight.Silicons.Borgs;
+namespace Content.Shared._Starlight.Silicons.Borgs;
 
 public sealed partial class BorgModuleEmpSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedBorgSystem _borg = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -23,7 +24,7 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
         SubscribeLocalEvent<EmpDisruptibleBorgModuleComponent, EmpPulseEvent>(OnEmpPulse);
         SubscribeLocalEvent<EmpDisruptibleBorgModuleComponent, EmpDisabledRemovedEvent>(OnRecovered);
         SubscribeLocalEvent<EmpDisruptibleBorgModuleComponent, BorgModuleInstalledEvent>(
-            OnModuleInstalled, after: [typeof(BorgSystem)]);
+            OnModuleInstalled, after: [_borg.GetType()]);
         SubscribeLocalEvent<EmpDisruptibleBorgModuleComponent, BorgModuleUninstalledEvent>(OnModuleUninstalled);
     }
 
@@ -54,7 +55,7 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
         if (until <= now || TerminatingOrDeleted(chassis))
             return;
 
-        if (TryComp<ComponentBorgModuleComponent>(ent, out var provider))
+        if (_net.IsServer && TryComp<ComponentBorgModuleComponent>(ent, out var provider))
         {
             foreach (var name in ent.Comp.SuspendComponents)
             {
@@ -88,6 +89,9 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
 
     private void OnRecovered(Entity<EmpDisruptibleBorgModuleComponent> ent, ref EmpDisabledRemovedEvent args)
     {
+        if (!_net.IsServer)
+            return;
+
         if (TryComp<BorgModuleComponent>(ent, out var module) && module.InstalledEntity is { } chassis &&
             !TerminatingOrDeleted(chassis))
         {

@@ -16,10 +16,14 @@ public abstract partial class SharedEmpSystem
 
     private void InitializeEquipment()
     {
+        SubscribeLocalEvent<EmpImmuneComponent, EmpAttemptEvent>(OnEmpImmuneAttempt);
         SubscribeLocalEvent<BatteryComponent, EmpAttemptEvent>(OnSlottedCellEmpAttempt);
         SubscribeLocalEvent<EmpDisruptibleToggleComponent, EmpPulseEvent>(OnToggleEmpPulse);
         SubscribeLocalEvent<EmpDisruptibleToggleComponent, ItemToggleActivateAttemptEvent>(OnDisruptedToggleAttempt);
     }
+
+    private void OnEmpImmuneAttempt(Entity<EmpImmuneComponent> ent, ref EmpAttemptEvent args)
+        => args.Cancelled = true;
 
     private void OnSlottedCellEmpAttempt(Entity<BatteryComponent> ent, ref EmpAttemptEvent args)
     {
