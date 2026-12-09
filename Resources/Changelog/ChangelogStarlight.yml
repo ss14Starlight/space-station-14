@@ -1,18 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when disabled shuttle call spams with announcements while zeds are winning.
-    type: Fix
-  id: 410862
-  time: '2026-11-26T22:19:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7476
-- author: Rinary
-  changes:
-  - message: Fixed bug when you're able to pickup hardsuit helmet from cryo storage.
-    type: Fix
-  id: 410863
-  time: '2026-11-26T22:40:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7458
 - author: RedSpeeds
   changes:
   - message: Added Xenoborg bodybags to store all non-brain items.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411261
   time: '2026-12-08T21:55:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7757
+- author: Way
+  changes:
+  - message: (Saltern) Station Goals Computer is now mapped.
+    type: Add
+  id: 411262
+  time: '2026-12-09T06:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7766
+- author: Way
+  changes:
+  - message: (Saltern) Gave AI a very rundown solar as a secondary power source.
+    type: Add
+  id: 411263
+  time: '2026-12-09T06:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7766
 Order: -1
