@@ -1,20 +1,6 @@
 Entries:
 - author: Evgencheg
   changes:
-  - message: Mimes stay silent after mute toxin wears off.
-    type: Fix
-  id: 410866
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: Bible now shows the right message on unholy creatures.
-    type: Fix
-  id: 410867
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
   - message: AI can use station radios.
     type: Fix
   id: 410868
@@ -2799,4 +2785,18 @@ Entries:
   id: 411265
   time: '2026-12-09T06:55:06.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7767
+- author: Medtronic
+  changes:
+  - message: Combat Shotgun shell storage is no longer painted on.
+    type: Add
+  id: 411266
+  time: '2026-12-09T07:38:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7625
+- author: Medtronic
+  changes:
+  - message: Combat Shotgun sprite now reflects shell count.
+    type: Tweak
+  id: 411267
+  time: '2026-12-09T07:38:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7625
 Order: -1
