@@ -48,7 +48,7 @@ public sealed partial class ParticleSystem
         for (var i = 0; i < curve.Count; i++)
         {
             var time = getTime(curve[i]);
-            if (time is < 0f or > 1f || i > 0 && time < previous)
+            if (time is < 0f or > 1f || (i > 0 && time < previous))
                 return false;
             previous = time;
         }

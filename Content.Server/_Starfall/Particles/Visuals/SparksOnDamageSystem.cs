@@ -1,4 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Power.EntitySystems;
 using Content.Shared._Starfall.Particles.Visuals;
 using Content.Shared.Damage.Systems;
 using Robust.Shared.Audio.Systems;
@@ -15,6 +16,7 @@ public sealed partial class SparksOnDamageSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmosphere = null!;
     [Dependency] private SharedAudioSystem _audio = null!;
+    [Dependency] private PowerReceiverSystem _power = null!;
     [Dependency] private IRobustRandom _random = null!;
     [Dependency] private SharedTransformSystem _transform = null!;
     [Dependency] private IGameTiming _timing = null!;
@@ -36,7 +38,10 @@ public sealed partial class SparksOnDamageSystem : EntitySystem
         _expiredIgnitionSources.Clear();
         foreach (var (uid, ignitionEnds) in _activeIgnitionSources)
         {
-            if (_timing.CurTime >= ignitionEnds || !TryComp(uid, out SparksOnDamageComponent? sparks) || !TryComp(uid, out TransformComponent? xform))
+            if (_timing.CurTime >= ignitionEnds
+                || !_power.IsPowered(uid)
+                || !TryComp(uid, out SparksOnDamageComponent? sparks)
+                || !TryComp(uid, out TransformComponent? xform))
             {
                 _expiredIgnitionSources.Add(uid);
                 continue;
@@ -53,7 +58,9 @@ public sealed partial class SparksOnDamageSystem : EntitySystem
 
     private void OnDamageChanged(Entity<SparksOnDamageComponent> ent, ref DamageChangedEvent args) // Starlight, change back to DamageDealt when we get that wizden pr
     {
-        if (!args.DamageIncreased || !_random.Prob(Math.Clamp(ent.Comp.Chance, 0f, 1f))) // Starlight, change back to args.Damage.AnyPositive() when we get that wizden pr
+        if (!args.DamageIncreased // Starlight, change back to args.Damage.AnyPositive() when we get that wizden pr
+            || !_power.IsPowered(ent.Owner)
+            || !_random.Prob(Math.Clamp(ent.Comp.Chance, 0f, 1f)))
             return;
 
         _audio.PlayPvs(ent.Comp.Sound, ent.Owner);

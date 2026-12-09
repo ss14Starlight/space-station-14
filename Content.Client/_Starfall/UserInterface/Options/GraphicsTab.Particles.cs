@@ -7,10 +7,7 @@ namespace Content.Client.Options.UI.Tabs;
 
 public sealed partial class GraphicsTab
 {
-    private void AddStarfallParticleOptions()
-    {
-        Control.AddOption(new OptionParticleQuality(Control, _cfg, DropDownParticleQuality));
-    }
+    private void AddStarfallParticleOptions() => Control.AddOption(new OptionParticleQuality(Control, _cfg, DropDownParticleQuality));
 
     private sealed class OptionParticleQuality : BaseOption
     {
@@ -43,29 +40,14 @@ public sealed partial class GraphicsTab
             };
         }
 
-        public override void LoadValue()
-        {
-            _dropDown.Button.SelectId(_cfg.GetCVar(CCVars.ParticleQuality));
-        }
+        public override void LoadValue() => _dropDown.Button.SelectId(_cfg.GetCVar(CCVars.ParticleQuality));
 
-        public override void SaveValue()
-        {
-            _cfg.SetCVar(CCVars.ParticleQuality, _dropDown.Button.SelectedId);
-        }
+        public override void SaveValue() => _cfg.SetCVar(CCVars.ParticleQuality, _dropDown.Button.SelectedId);
 
-        public override void ResetToDefault()
-        {
-            _dropDown.Button.SelectId(QualityDefault);
-        }
+        public override void ResetToDefault() => _dropDown.Button.SelectId(QualityDefault);
 
-        public override bool IsModified()
-        {
-            return _dropDown.Button.SelectedId != _cfg.GetCVar(CCVars.ParticleQuality);
-        }
+        public override bool IsModified() => _dropDown.Button.SelectedId != _cfg.GetCVar(CCVars.ParticleQuality);
 
-        public override bool IsModifiedFromDefault()
-        {
-            return _dropDown.Button.SelectedId != QualityDefault;
-        }
+        public override bool IsModifiedFromDefault() => _dropDown.Button.SelectedId != QualityDefault;
     }
 }

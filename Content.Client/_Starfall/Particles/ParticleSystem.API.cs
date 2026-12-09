@@ -88,10 +88,7 @@ public sealed partial class ParticleSystem
     }
 
     /// <summary>Stops a running emitter by direct reference. Existing particles live out their lifetime.</summary>
-    public static void StopEffect(ActiveEmitter emitter)
-    {
-        emitter.Exhausted = true;
-    }
+    public static void StopEffect(ActiveEmitter emitter) => emitter.Exhausted = true;
 
     /// <summary>Updates the intensity multiplier on a running emitter by handle.</summary>
     public void UpdateIntensity(uint handle, float intensity)
@@ -103,15 +100,9 @@ public sealed partial class ParticleSystem
     }
 
     /// <summary>Updates the intensity multiplier on a running emitter by direct reference.</summary>
-    public static void UpdateIntensity(ActiveEmitter emitter, float intensity)
-    {
-        emitter.Intensity = Math.Max(intensity, 0f);
-    }
+    public static void UpdateIntensity(ActiveEmitter emitter, float intensity) => emitter.Intensity = Math.Max(intensity, 0f);
 
-    public IReadOnlyList<ActiveEmitter> GetEmitters()
-    {
-        return _emitters;
-    }
+    public IReadOnlyList<ActiveEmitter> GetEmitters() => _emitters;
 
     /// <summary>
     /// Immediately destroys all active emitters and kills every live particle.
@@ -129,15 +120,13 @@ public sealed partial class ParticleSystem
 
     /// <summary>Spawns a particle effect at a given map coordinate.</summary>
     public ActiveEmitter? SpawnEffect(ProtoId<ParticleEffectPrototype> effectId, MapCoordinates coords, EntityUid? attachedEntity = null, Color? colorOverride = null, ParticleRuntimeOverrides? overrides = null, Vector2? initialVelocity = null)
-    {
-        return SpawnEffect(effectId,
+        => SpawnEffect(effectId,
             coords,
             depth: 0,
             attachedEntity: attachedEntity,
             colorOverride: colorOverride,
             overrides: overrides,
             initialVelocity: initialVelocity);
-    }
 
     private ActiveEmitter? SpawnEffect(ProtoId<ParticleEffectPrototype> effectId, MapCoordinates coords, int depth, EntityUid? attachedEntity = null, Color? colorOverride = null, ParticleRuntimeOverrides? overrides = null, Vector2? initialVelocity = null)
     {
@@ -214,10 +203,7 @@ public sealed partial class ParticleSystem
     /// Patches runtime overrides on a live emitter by direct reference.
     /// Use this when you already have the <see cref="ActiveEmitter"/> from <see cref="SpawnEffect"/>.
     /// </summary>
-    public static void UpdateRuntime(ActiveEmitter emitter, ParticleRuntimeOverrides overrides)
-    {
-        ApplyOverrides(emitter, overrides);
-    }
+    public static void UpdateRuntime(ActiveEmitter emitter, ParticleRuntimeOverrides overrides) => ApplyOverrides(emitter, overrides);
 
     private static void ApplyOverrides(ActiveEmitter emitter, ParticleRuntimeOverrides src)
     {
@@ -274,8 +260,7 @@ public sealed partial class ParticleSystem
         EntityUid? attachedEntity = null)
     {
         var emitter = SpawnEffect(effectId, coords, attachedEntity);
-        if (emitter != null)
-            emitter.TargetEntity = targetEntity;
+        emitter?.TargetEntity = targetEntity;
         return emitter;
     }
 
@@ -289,8 +274,7 @@ public sealed partial class ParticleSystem
         EntityUid? attachedEntity = null)
     {
         var emitter = SpawnEffect(effectId, coords, attachedEntity);
-        if (emitter != null)
-            emitter.TargetPosition = targetWorldPosition;
+        emitter?.TargetPosition = targetWorldPosition;
         return emitter;
     }
 }

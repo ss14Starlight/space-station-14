@@ -57,10 +57,8 @@ public sealed partial class FlammableParticleSystem : EntitySystem
             state.SmokeEmitter = _particles.SpawnEffect(SmokeEffect, coords, ent.Owner);
             state.FireEmitter  = _particles.SpawnEffect(FireEffect,  coords, ent.Owner);
 
-            if (state.SmokeEmitter != null)
-                state.SmokeEmitter.Intensity = 1f;
-            if (state.FireEmitter != null)
-                state.FireEmitter.Intensity  = 1f;
+            state.SmokeEmitter?.Intensity = 1f;
+            state.FireEmitter?.Intensity = 1f;
 
             state.OnFire = true;
         }

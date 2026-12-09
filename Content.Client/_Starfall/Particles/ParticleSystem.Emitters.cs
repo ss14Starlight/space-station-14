@@ -20,7 +20,7 @@ public sealed partial class ParticleSystem
         {
             Proto = proto,
             MapCoords = coords,
-            Coordinates = _transform.ToCoordinates(coords),
+            Coordinates = GetEmitterCoordinates(proto, coords, attached),
             AttachedEntity = attached,
             Handle = _nextHandle++,
             SpawnOffset = proto.SpawnOffset,
@@ -37,6 +37,31 @@ public sealed partial class ParticleSystem
 
         return emitter;
     }
+
+    #region Starlight
+    // Grid emitters use the attachment's grid or the grid at the spawn point.
+    private EntityCoordinates GetEmitterCoordinates(ParticleEffectPrototype proto, MapCoordinates coords, EntityUid? attached)
+    {
+        if (proto.ResolvedSimulationSpace == ParticleSimulationSpace.Grid)
+        {
+            if (TryComp(attached, out TransformComponent? xform) && xform.MapID == coords.MapId && xform.GridUid is { } attachedGrid)
+                return _transform.ToCoordinates(attachedGrid, coords);
+
+            if (_mapSystem.TryFindGridAt(coords, out var grid, out _))
+                return _transform.ToCoordinates(grid, coords);
+        }
+
+        return _transform.ToCoordinates(coords);
+    }
+
+    private Vector2 ToEmitterSpace(ActiveEmitter emitter, Vector2 mapVector)
+    {
+        if (emitter.Proto.ResolvedSimulationSpace != ParticleSimulationSpace.Grid || mapVector == Vector2.Zero)
+            return mapVector;
+
+        return Vector2.TransformNormal(mapVector, _transform.GetInvWorldMatrix(emitter.Coordinates.EntityId));
+    }
+    #endregion
 
     private void TickEmitter(ActiveEmitter emitter, float dt, float eyeAngle)
     {
@@ -63,7 +88,7 @@ public sealed partial class ParticleSystem
 
                 newPos = attachedCoords.Position;
                 emitter.MapCoords = attachedCoords; // update both position AND MapId
-                emitter.Coordinates = _transform.ToCoordinates(attachedCoords);
+                emitter.Coordinates = GetEmitterCoordinates(proto, attachedCoords, attachedEnt);
             }
         }
 
@@ -95,8 +120,8 @@ public sealed partial class ParticleSystem
             var worldDir = targetWorldPos.Value - emitter.MapCoords.Position;
             if (worldDir.LengthSquared() > 0.0001f)
             {
-                // Convert world direction to screen-space direction to angle (0 = screen-up)
-                var screenDirection = RotateVector(worldDir, eyeAngle);
+                // Express the target direction in the emitter's simulation space before applying the eye rotation.
+                var screenDirection = RotateVector(ToEmitterSpace(emitter, worldDir), eyeAngle);
                 emitter.EffectiveEmitAngle = MathF.Atan2(screenDirection.X, screenDirection.Y);
             }
         }
@@ -292,11 +317,11 @@ public sealed partial class ParticleSystem
             p.LocalOffset += RotateVector(spawnOffset, eyeAngle);
         }
 
-        // InheritVelocity: convert emitter world velocity to screen space then add
+        // InheritVelocity: convert map velocity to the particle's coordinate space.
         if (inheritVel != 0f && emitter.EmitterVelocity != Vector2.Zero)
         {
-            var wv = emitter.EmitterVelocity * inheritVel;
-            p.Velocity += RotateVector(wv, eyeAngle);
+            var inheritedVelocity = ToEmitterSpace(emitter, emitter.EmitterVelocity * inheritVel); // Starlight
+            p.Velocity += RotateVector(inheritedVelocity, eyeAngle); // Starlight
         }
 
         if (simulationSpace != ParticleSimulationSpace.Local)
@@ -307,16 +332,11 @@ public sealed partial class ParticleSystem
                 // these coordinates are relative to the grid, shuttle rotation moves the nozzle
                 // position automatically on every subsequent draw.
                 var localOffset = Transform(offsetEnt).LocalRotation.RotateVec(spawnOffset);
-                p.SpawnCoordinates = new EntityCoordinates(
-                    emitter.Coordinates.EntityId,
-                    emitter.Coordinates.Position + localOffset);
+                p.SpawnCoordinates = emitter.Coordinates.Offset(localOffset);
             }
             else
             {
-                var spawnCoords = new MapCoordinates(
-                    emitter.MapCoords.Position + spawnOffset,
-                    emitter.MapCoords.MapId);
-                p.SpawnCoordinates = _transform.ToCoordinates(spawnCoords);
+                p.SpawnCoordinates = emitter.Coordinates.Offset(ToEmitterSpace(emitter, spawnOffset));
             }
 
             p.SpawnMapPosition = _transform.ToMapCoordinates(p.SpawnCoordinates).Position;

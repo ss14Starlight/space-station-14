@@ -100,7 +100,7 @@ public sealed partial class ParticleSystem
         var span = next.Time - prev.Time;
         if (span <= 0f)
             return prev.Value;
-        return prev.Value + (next.Value - prev.Value) * ((t - prev.Time) / span);
+        return prev.Value + ((next.Value - prev.Value) * ((t - prev.Time) / span));
     }
 
     public static Color SampleColorCurve(List<ColorCurveKey> curve, float t)
@@ -179,8 +179,8 @@ public sealed partial class ParticleSystem
         var fy = y - iy;
 
         // Smooth interpolation
-        fx = fx * fx * (3f - 2f * fx);
-        fy = fy * fy * (3f - 2f * fy);
+        fx = fx * fx * (3f - (2f * fx));
+        fy = fy * fy * (3f - (2f * fy));
 
         var a = SampleNoiseTable(ix,     iy);
         var b = SampleNoiseTable(ix + 1, iy);
@@ -188,11 +188,11 @@ public sealed partial class ParticleSystem
         var d = SampleNoiseTable(ix + 1, iy + 1);
 
         // ᓚᘏᗢ <(maths scare me what do these letters mean
-        return a + (b - a) * fx + (c - a) * fy + (d - b - c + a) * fx * fy;
+        return a + ((b - a) * fx) + ((c - a) * fy) + ((d - b - c + a) * fx * fy);
     }
 
     private static float SampleNoiseTable(int x, int y)
-        => NoiseTable[(x & (NoiseTableSize - 1)) + (y & (NoiseTableSize - 1)) * NoiseTableSize];
+        => NoiseTable[(x & (NoiseTableSize - 1)) + ((y & (NoiseTableSize - 1)) * NoiseTableSize)];
 
     private static float[] CreateNoiseTable()
     {
@@ -200,7 +200,7 @@ public sealed partial class ParticleSystem
         for (var y = 0; y < NoiseTableSize; y++)
         {
             for (var x = 0; x < NoiseTableSize; x++)
-                table[x + y * NoiseTableSize] = NoiseHash(x, y);
+                table[x + (y * NoiseTableSize)] = NoiseHash(x, y);
         }
         return table;
     }
@@ -208,9 +208,11 @@ public sealed partial class ParticleSystem
     // ᓚᘏᗢ <(random bullshit go (once, when the table is made, instead of per particle forever)
     private static float NoiseHash(int x, int y)
     {
-        var n = x + y * 57;
+        var n = x + (y * 57);
         n = (n << 13) ^ n;
-        return 1f - ((n * (n * n * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824f;
+        var polynomial = (n * n * 15731) + 789221;
+        var hash = ((n * polynomial) + 1376312589) & 0x7fffffff;
+        return 1f - (hash / 1073741824f);
     }
 
     #endregion

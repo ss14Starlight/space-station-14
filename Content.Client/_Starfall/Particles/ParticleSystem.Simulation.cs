@@ -15,8 +15,8 @@ public sealed partial class ParticleSystem
         var cos = MathF.Cos(radians);
         var sin = MathF.Sin(radians);
         return new Vector2(
-            vector.X * cos - vector.Y * sin,
-            vector.X * sin + vector.Y * cos);
+            (vector.X * cos) - (vector.Y * sin),
+            (vector.X * sin) + (vector.Y * cos));
     }
     private static void SimulateParticle(
         ParticleData p,
@@ -76,8 +76,8 @@ public sealed partial class ParticleSystem
         if (noiseStr > 0f)
         {
             var ageSec = p.Age;
-            var nx = ValueNoise(p.NoiseOffset.X + ageSec * noiseFreq, p.NoiseOffset.Y);
-            var ny = ValueNoise(p.NoiseOffset.X, p.NoiseOffset.Y + ageSec * noiseFreq);
+            var nx = ValueNoise(p.NoiseOffset.X + (ageSec * noiseFreq), p.NoiseOffset.Y);
+            var ny = ValueNoise(p.NoiseOffset.X, p.NoiseOffset.Y + (ageSec * noiseFreq));
             p.LocalOffset += new Vector2(nx, ny) * noiseStr * dt;
         }
 
