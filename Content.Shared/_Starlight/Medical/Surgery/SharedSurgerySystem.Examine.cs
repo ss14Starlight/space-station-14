@@ -28,6 +28,9 @@ public abstract partial class SharedSurgerySystem
             return;
 
         var message = new FormattedMessage();
+        message.AddMarkupOrThrow(Loc.GetString("surgery-examine-header"));
+        message.PushNewline();
+        message.PushNewline();
         var first = true;
         foreach (var tool in tools)
         {

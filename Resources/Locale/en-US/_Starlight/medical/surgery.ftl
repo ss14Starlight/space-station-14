@@ -1,5 +1,8 @@
 surgery-verb-perform = Perform Surgery
 surgery-examine-verb-text = Surgical Use
+surgery-examine-header =
+    This item can be used to perform surgery.
+    To begin, open the context menu and click "[bold]{ surgery-verb-perform }[/bold]" on a valid patient.
 surgery-examine-first = In surgery, it can be used as [color=yellow]{ $tool }[/color]. { $reliability }
 surgery-examine-first-standin = In surgery, it can be used as a stand-in for [color=yellow]{ $tool }[/color]. { $reliability }
 surgery-examine-also = It can also be used as [color=yellow]{ $tool }[/color]. { $reliability }

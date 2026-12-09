@@ -111,8 +111,15 @@ public abstract partial class SharedSurgerySystem
                     var tool = pool.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
                     if (tool == default)
                         continue;
+                    if (failTool is { } failStart && pool.Contains(failStart) && HasComp(failStart, reg.Component.GetType()))
+                        tool = failStart;
+                    var failApplies = failTool is { } failSel && failSel == tool && failReagent is not null;
                     if (!TryConsumeSelectedReagent(tool, failedStep.ReagentQuantity, failTool, failReagent))
+                    {
+                        if (failApplies)
+                            continue;
                         ConsumeStepReagent(tool, failedStep, failedStep.ReagentId.Value, failedStep.ReagentQuantity);
+                    }
                 }
             }
 
@@ -194,10 +201,14 @@ public abstract partial class SharedSurgerySystem
             || !TryComp(stepEnt, out SurgeryStepComponent? stepComp)) return;
 
         var pool = args.StartTools.Count == 0 ? args.Tools : args.StartTools;
+        var selected = args.SelectedTool;
         foreach (var reg in (ent.Comp.Tools ?? []).Values)
         {
             var tool = pool.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
             if (tool == default) return;
+
+            if (selected is { } startTool && pool.Contains(startTool) && HasComp(startTool, reg.Component.GetType()))
+                tool = startTool;
 
             var specificToolComp = AllComps(tool)
                 .OfType<ISurgeryToolComponent>();
@@ -218,8 +229,16 @@ public abstract partial class SharedSurgerySystem
 
             if (ent.Comp.ReagentId != null)
             {
-                if (!TryConsumeSelectedReagent(tool, ent.Comp.ReagentQuantity, args.SelectedTool, args.SelectedReagent))
+                var selectedApplies = selected is { } selTool && selTool == tool && args.SelectedReagent is not null;
+                if (!TryConsumeSelectedReagent(tool, ent.Comp.ReagentQuantity, selected, args.SelectedReagent))
+                {
+                    if (selectedApplies)
+                    {
+                        args.IsCancelled = true;
+                        return;
+                    }
                     ConsumeStepReagent(tool, ent.Comp, ent.Comp.ReagentId.Value, ent.Comp.ReagentQuantity);
+                }
             }
         }
 
@@ -530,7 +549,7 @@ public abstract partial class SharedSurgerySystem
                 duration *= toolSpeed;
                 if (startSound != null) _audio.PlayPvs(startSound, tool);
 
-                if(toolSuccessRate < SmallestSuccessRate)
+                if(toolSuccessRate <= SmallestSuccessRate)
                 {
                     SmallestSuccessRate = toolSuccessRate;
                     selectedTool = tool;
