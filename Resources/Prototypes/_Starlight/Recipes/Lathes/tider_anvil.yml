@@ -8,7 +8,7 @@
      Glass: 500
      Plastic: 350
      Cloth: 300
-     Plasteel: 8500
+     Plasteel: 850
 
 - type: latheRecipe
   id: SpearSteelTA
@@ -23,7 +23,7 @@
   result: UnfinishedPistolForged
   completetime: 90
   materials:
-     Steel: 450
+     Steel: 400
      Wood: 250
      Plastic: 50
      Plasteel: 100
@@ -75,7 +75,7 @@
   completetime: 90
   materials:
     Cloth: 300
-    Plasteel: 850
+    Plasteel: 750
 
 - type: latheRecipe
   id: GreatSwordTA
