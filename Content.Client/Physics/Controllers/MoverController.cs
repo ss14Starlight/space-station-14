@@ -27,6 +27,7 @@ public sealed partial class MoverController : SharedMoverController
     // who was active on the first substep. UpdateAfterSolve clears the used-set so we re-stamp it on
     // coasted substeps, else the client friction controller stops skipping our movers.
     private readonly List<EntityUid> _predictedUsed = new();
+    private readonly HashSet<EntityUid> _relayMovementVisited = []; // Starlight
     // Starlight end
 
     public override void Initialize()
@@ -61,11 +62,29 @@ public sealed partial class MoverController : SharedMoverController
         // Starlight end
     }
 
+    // Starlight - start
     private void OnUpdateRelayTargetPredicted(Entity<MovementRelayTargetComponent> entity, ref UpdateIsPredictedEvent args)
     {
-        if (entity.Comp.Source == _playerManager.LocalEntity)
-            args.IsPredicted = true;
+        if (_playerManager.LocalEntity is not { } localPlayer)
+            return;
+
+        var visited = new HashSet<EntityUid> { entity.Owner };
+        var source = entity.Comp.Source;
+        while (source.IsValid() && visited.Add(source))
+        {
+            if (source == localPlayer)
+            {
+                args.IsPredicted = true;
+                return;
+            }
+
+            if (!TryComp<MovementRelayTargetComponent>(source, out var relayTarget))
+                return;
+
+            source = relayTarget.Source;
+        }
     }
+    // Starlight - end
 
     private void OnUpdatePullablePredicted(Entity<PullableComponent> entity, ref UpdateIsPredictedEvent args)
     {
@@ -136,12 +155,22 @@ public sealed partial class MoverController : SharedMoverController
 
         _predictedUsed.Clear();
 
-        if (RelayQuery.TryGetComponent(player, out var relayMover))
+        // Starlight - start
+        _relayMovementVisited.Clear();
+        _relayMovementVisited.Add(player);
+        var current = player;
+        while (RelayQuery.TryGetComponent(current, out var relayMover))
         {
-            HandleClientsideMovement(relayMover.RelayEntity, moverFrameTime);
-            if (_substepGating && UsedMobMovement.TryGetValue(relayMover.RelayEntity, out var relayUsed) && relayUsed)
-                _predictedUsed.Add(relayMover.RelayEntity);
+            var relayEntity = relayMover.RelayEntity;
+            if (!relayEntity.IsValid() || !_relayMovementVisited.Add(relayEntity))
+                break;
+
+            HandleClientsideMovement(relayEntity, moverFrameTime);
+            if (_substepGating && UsedMobMovement.TryGetValue(relayEntity, out var relayUsed) && relayUsed)
+                _predictedUsed.Add(relayEntity);
+            current = relayEntity;
         }
+        // Starlight - end
 
         HandleClientsideMovement(player, moverFrameTime);
         if (_substepGating && UsedMobMovement.TryGetValue(player, out var playerUsed) && playerUsed)

@@ -120,8 +120,10 @@ public sealed partial class VehicleSystem
         if (HasOperator(vehicle.Owner) || CanOperate(vehicle.Owner, entering)) // Starlight
             return true;
 
-        _popup.PopupEntity(Loc.GetString(vehicle.Comp.EntryDeniedPopup, ("vehicle", vehicle.Owner)),
-            Identity.Entity(user, EntityManager));
+        // Starlight - start
+        _popup.PopupPredicted(Loc.GetString(vehicle.Comp.EntryDeniedPopup, ("vehicle", vehicle.Owner)),
+            Identity.Entity(user, EntityManager), null);
+        // Starlight - end
         return false;
     }
 

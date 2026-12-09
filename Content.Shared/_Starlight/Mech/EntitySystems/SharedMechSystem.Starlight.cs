@@ -12,8 +12,11 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Popups;
+using Content.Shared.Power.Components;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Repairable;
 using Content.Shared.Stunnable;
+using Content.Shared.Toggleable;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -29,6 +32,7 @@ public abstract partial class SharedMechSystem
 {
     [Dependency] private SharedAudioSystem _mechAudio = default!;
     [Dependency] private SharedPointLightSystem _mechLight = default!;
+    [Dependency] private SharedBatterySystem _mechBattery = default!;
 
     /// <summary>
     /// Resolves a mech operator without treating other vehicles as mechs.
@@ -105,6 +109,18 @@ public abstract partial class SharedMechSystem
 
     protected void SetInternalsAction(MechComponent comp)
         => _actions.SetToggled(comp.MechToggleInternalsActionEntity, comp.Internals);
+
+    [SubscribeLocalEvent]
+    private void OnToggleLight(Entity<MechComponent> ent, ref ToggleActionEvent args)
+    {
+        if (args.Handled || ent.Comp.BatterySlot.ContainedEntity is not { } battery ||
+            !TryComp<BatteryComponent>(battery, out var batteryComp) ||
+            _mechBattery.GetCharge((battery, batteryComp)) <= 0)
+            return;
+
+        args.Handled = true;
+        ToggleLight(ent, ent.Comp);
+    }
 
     public void ToggleLight(EntityUid uid, MechComponent comp)
     {

@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client.Stylesheets.Palette;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Mech;
@@ -23,6 +24,11 @@ public sealed partial class MechEquipmentSelectBoundUserInterface(EntityUid owne
 
         _menu = this.CreateWindow<SimpleRadialMenu>();
         Update();
+
+        var remoteContext = EntMan.System<RemoteControlInterface>().OpenRemoteRadialMenu(_menu);
+        if (remoteContext)
+            return;
+
         _menu.OpenOverMouseScreenPosition();
     }
 
