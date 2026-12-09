@@ -159,7 +159,8 @@ public sealed partial class DamageableSystem
 
         // Calculate the total amount that we're about to heal
         var currentDamage = group == null ? GetPositiveDamage((ent, ent.Comp)) : GetPositiveDamage((ent, ent.Comp), group.Value);
-        var healAmount = currentDamage.GetTotal() * amount / 100;
+        var healAmount = (FixedPoint2)((double)currentDamage.GetTotal() * (double)amount / 100.0);
+        healAmount = FixedPoint2.Max(healAmount, 0);
 
         // Get our total damage, or heal if we're below a certain amount.
         if (!TryGetDamageGreaterThan((ent, ent.Comp), -healAmount, out var damage, group))
@@ -182,7 +183,8 @@ public sealed partial class DamageableSystem
         {
             var type = keys[i];
             // This is the amount we're trying to heal
-            var heal = (damage.DamageDict[type] * -amount / 100) + FixedPoint2.Epsilon + damageChange.DamageDict[type];
+            var heal = (FixedPoint2)((double)damage.DamageDict[type] * (double)-amount / 100.0) + FixedPoint2.Epsilon + damageChange.DamageDict[type];
+            heal = FixedPoint2.Max(heal, 0);
 
             if (heal >= remaining)
             {
