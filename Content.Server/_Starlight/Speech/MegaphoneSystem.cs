@@ -20,12 +20,7 @@ public sealed partial class MegaphoneSystem : EntitySystem
 
     private const int MaxMessageLength = 150;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<RMCMegaphoneComponent, MegaphoneInputRequestedEvent>(OnMegaphoneInput);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMegaphoneInput(Entity<RMCMegaphoneComponent> megaphone, ref MegaphoneInputRequestedEvent args)
     {
         if (!TryComp<ActorComponent>(args.User, out var actor) ||

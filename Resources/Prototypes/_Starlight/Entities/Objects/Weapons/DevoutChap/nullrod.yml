@@ -155,6 +155,7 @@
     slotFlags:
     - HEAD
   - type: IgniteUserOnPray
+    fireStacks: 5
   - type: Prayable
 
 - type: entity

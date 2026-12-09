@@ -9,18 +9,13 @@ public sealed partial class IgniteUserOnPraySystem : EntitySystem
 {
     [Dependency] private FlammableSystem _flammable = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<IgniteUserOnPrayComponent, PrayerPerformedEvent>(OnPrayerPerformed);
-    }
-
-    private void OnPrayerPerformed(Entity<IgniteUserOnPrayComponent> ent, ref PrayerPerformedEvent args)
+    [SubscribeLocalEvent]
+    private void OnPrayerPerformed(Entity<IgniteUserOnPrayComponent> ent, ref PrayerPerformedEvent args) // Implementation of the IgniteUserOnPrayComponent. When the user prays using an entity with this component, they will be ignited with X stacks.
     {
         if (!TryComp<FlammableComponent>(args.User, out var flammable))
             return;
 
-        _flammable.AdjustFireStacks(args.User, 1f, flammable, ignite: true);
+        _flammable.AdjustFireStacks(args.User, ent.Comp.FireStacks, flammable, ignite: true);
     }
 }
 // End Starlight

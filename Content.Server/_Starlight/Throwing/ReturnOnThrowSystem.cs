@@ -9,29 +9,44 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Starlight.Throwing;
 
+/// <summary>
+/// Handles thrown entities that return to their thrower. Currently only used for the Athiest Fedora, can be used for other thrown items.
+/// <summary>
 public sealed partial class ReturnOnThrowSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ReturnOnThrowComponent, StopThrowEvent>(OnStopThrow);
-        SubscribeLocalEvent<ReturnOnThrowComponent, GotEquippedHandEvent>(OnGotEquipped);
-    }
+    private readonly HashSet<EntityUid> _returning = new();
+    private readonly List<EntityUid> _returningSnapshot = new();
+    private int _ticksSinceUpdate;
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<ReturnOnThrowComponent, PhysicsComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var component, out var physics, out var xform))
+        if (++_ticksSinceUpdate < 3)
+            return;
+
+        _ticksSinceUpdate = 0;
+        _returningSnapshot.Clear();
+        _returningSnapshot.AddRange(_returning);
+        foreach (var uid in _returningSnapshot)
         {
-            if (component.ReturnTarget is not { } target)
+            if (!TryComp(uid, out ReturnOnThrowComponent? component)
+                || !TryComp(uid, out PhysicsComponent? physics)
+                || !TryComp(uid, out TransformComponent? xform))
+            {
+                _returning.Remove(uid);
                 continue;
+            }
+
+            if (component.ReturnTarget is not { } target)
+            {
+                _returning.Remove(uid);
+                continue;
+            }
 
             if (!Exists(target) || !TryComp(target, out TransformComponent? targetXform))
             {
@@ -59,6 +74,7 @@ public sealed partial class ReturnOnThrowSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStopThrow(Entity<ReturnOnThrowComponent> ent, ref StopThrowEvent args)
     {
         if (args.User is not { } thrower || !Exists(thrower))
@@ -88,18 +104,22 @@ public sealed partial class ReturnOnThrowSystem : EntitySystem
             }
 
             component.ReturnTarget = thrower;
+            _returning.Add(item);
             _physics.SetBodyStatus(item, physics, BodyStatus.InAir);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnGotEquipped(Entity<ReturnOnThrowComponent> ent, ref GotEquippedHandEvent args)
     {
         ent.Comp.ReturnTarget = null;
+        _returning.Remove(ent.Owner);
     }
 
     private void StopReturning(EntityUid uid, ReturnOnThrowComponent component, PhysicsComponent physics)
     {
         component.ReturnTarget = null;
+        _returning.Remove(uid);
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
         _physics.SetBodyStatus(uid, physics, BodyStatus.OnGround);
     }

@@ -67,7 +67,7 @@
 - type: thiefBackpackSet
   id: CultistSet
   name: chaplain-backpack-category-cultist-name
-  description: Bring back the satanic panic with nothing more than a scary red book and a pair of gore-soaked scissors.
+  description: Bring back the satanic panic with nothing more than a pair of gore-soaked scissors.
   sprite:
     sprite: _Starlight/HolyObjects/unholyscissors.rsi
     state: icon
