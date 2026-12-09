@@ -38,7 +38,7 @@
 
 - type: !PartialOnly entity
   id: RadioImplantCentcomm
-  name: centcomm radio implant
+  name: CentComm radio implant
 
 - type: !PartialOnly entity
   id: DeathRattleImplantCentcomm
@@ -52,3 +52,7 @@
   components:
   - type: RemoveBolaOnTrigger
     targetUser: true
+
+- type: !PartialOnly entity
+  id: EmpImplant
+  description: This implant creates an electromagnetic pulse (strength 5) when activated. # Far Horizons

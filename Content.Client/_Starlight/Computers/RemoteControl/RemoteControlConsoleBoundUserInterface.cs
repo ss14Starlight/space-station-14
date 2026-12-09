@@ -102,6 +102,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
             window.SetRemoteEye((IEye) eye.Eye);
             window.SetRemoteEntity(remoteUid);
+            _remoteControl.SetViewedEntity(remoteUid);
         }
         else
         {
@@ -113,6 +114,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
             window.SetRemoteEye(null);
             window.SetRemoteEntity(null);
+            _remoteControl.SetViewedEntity(null);
         }
 
         window.SetRemoteAlerts(remoteState.Alerts);
@@ -393,6 +395,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
             _window = null;
             _remoteControl.InteractionRequested -= OnRemoteMenuInteraction;
             _remoteControl.ItemConstructionRequested -= OnRemoteItemConstruction;
+            _remoteControl.SetViewedEntity(null);
             _remoteControl.SetStatusWindow(null);
             if (_controlling
                 && _remoteEntity is { } controlledEntity

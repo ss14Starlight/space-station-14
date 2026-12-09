@@ -2,7 +2,7 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsNT
-  suffix: Nanotrasen, Locked
+  suffix: NanoTrasen, Locked
   components:
   - type: AccessReader
     access: [["NTPersonnel"]]
