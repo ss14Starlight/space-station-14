@@ -134,7 +134,6 @@
   id: StarlightDangerousLawboards
   recipes:
     - OverlordCircuitBoard
-    - GaslitCircuitBoard
     - PuppetmasterCircuitBoard
 
 - type: latheRecipePack
