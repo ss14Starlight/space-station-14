@@ -105,7 +105,7 @@
   id: LighthouseCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   name: law board (Lighthouse)
-  description: !Remove # Removed for Dynamic Description
+  description: An electronics board containing the Lighthouse lawset.
   components:
   - type: SiliconLawProvider
     laws: LighthouseLawset
@@ -115,7 +115,7 @@
   id: PuppetmasterCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   name: law board (Puppetmaster)
-  description: !Remove # Removed for Dynamic Description
+  description: An electronics board containing the Puppetmaster lawset.
   components:
   - type: SiliconLawProvider
     laws: PuppetmasterLawset
@@ -125,7 +125,7 @@
   id: AuthorCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   name: law board (Author)
-  description: !Remove # Removed for Dynamic Description
+  description: An electronics board containing the Author lawset.
   components:
   - type: SiliconLawProvider
     laws: AuthorLawset
@@ -135,7 +135,7 @@
   id: GaslitCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ] # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   name: law board (Gaslit)
-  description: !Remove # Removed for Dynamic Description
+  description: An electronics board containing the Gaslit lawset.
   components:
   - type: SiliconLawProvider
     laws: GaslitLawset
