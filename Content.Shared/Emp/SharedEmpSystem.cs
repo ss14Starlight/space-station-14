@@ -33,6 +33,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         SubscribeLocalEvent<EmpDisabledComponent, RejuvenateEvent>(OnRejuvenate);
 
         SubscribeLocalEvent<EmpResistanceComponent, EmpAttemptEvent>(OnResistEmpAttempt);
+        InitializeEquipment(); // Starlight
     }
 
     public static readonly EntProtoId EmpPulseEffectPrototype = "EffectEmpPulse";
@@ -117,7 +118,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
     /// <param name="duration">The duration of the EMP effects.</param>
     /// <param name="user">The player that caused the EMP. For prediction purposes.</param>
     /// <param name="strength">Strength of EMP pulse. Far Horizons</param>
-    /// <param name="maxBatteryDrainFraction">Optional cap on battery drain as a fraction of current charge. Starlight.</param>
+    /// <param name="maxBatteryDrainFraction">Optional cap on battery drain as a fraction of full battery capacity. Starlight.</param>
     /// <returns>If the entity was affected by the EMP.</returns>
     public bool DoEmpEffects(EntityUid uid, float energyConsumption, TimeSpan duration, EntityUid? user = null, int strength = 1, float? maxBatteryDrainFraction = null) // Far Horizons, Starlight
     {
@@ -148,7 +149,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
             return ev.Affected;
 
         var disabled = EnsureComp<EmpDisabledComponent>(uid);
-        disabled.DisabledUntil = Timing.CurTime + duration * durMultiplier;
+        disabled.DisabledUntil = Timing.CurTime + ev.Duration; // Starlight
         Dirty(uid, disabled);
 
         return ev.Affected;

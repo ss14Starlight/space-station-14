@@ -74,5 +74,5 @@ public sealed partial class EmpSystem : SharedEmpSystem
 
     private void OnCameraSetActive(EntityUid uid, EmpDisabledComponent component, ref SurveillanceCameraSetActiveAttemptEvent args) => args.Cancelled = true;
 
-    private void OnEmpAttempt(EntityUid uid, EmpImmuneComponent comp, EmpAttemptEvent args) => args.Cancelled = true;
+    private void OnEmpAttempt(EntityUid uid, EmpImmuneComponent comp, ref EmpAttemptEvent args) => args.Cancelled = true; // Starlight
 }

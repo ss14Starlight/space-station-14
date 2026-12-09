@@ -189,9 +189,28 @@
           - MicroManipulatorStockPart
 
 - type: !PartialOnly entity
+  id: XenoborgModuleDeflectorField
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleOilGun
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleNaniteGun
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
   id: XenoborgModuleLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoShiv
 
@@ -199,6 +218,7 @@
   id: XenoborgModuleHeavyLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoKnife
 
@@ -206,6 +226,7 @@
   id: XenoborgModuleBurstFireLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoKnife
 
@@ -230,10 +251,15 @@
 - type: !PartialOnly entity
   id: XenoborgModuleRocket
   name: xenoborg rocket module
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
 
 - type: !PartialOnly entity
   id: XenoborgModuleGuidedMissileLauncher
   components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
   - type: ComponentBorgModule
     components:
     - type: SimpleSpriteOverlay

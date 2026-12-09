@@ -1,6 +1,8 @@
 - type: !PartialOnly entity
   id: WeaponNaniteGun
   components:
+  - type: BallisticAmmoSelfRefiller
+    empRefillExtraPause: 10s
   - type: MeleeWeapon
     wideAnimationRotation: 90
     damage:

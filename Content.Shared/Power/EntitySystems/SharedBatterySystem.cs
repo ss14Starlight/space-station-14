@@ -59,13 +59,12 @@ public abstract partial class SharedBatterySystem : EntitySystem
     {
         args.Affected = true;
         // Starlight begin
-        // versatile emp drain
-        var battery = ent.AsNullable();
+        // Use the cell's full capacity for percentage drain.
         var drain = args.EnergyConsumption;
         if (args.MaxBatteryDrainFraction is { } fraction)
-            drain = MathF.Min(drain, GetCharge(battery) * fraction);
+            drain = MathF.Min(drain, ent.Comp.MaxCharge * fraction);
 
-        UseCharge(battery, drain);
+        UseCharge(ent.AsNullable(), drain);
         // Starlight end
     }
 

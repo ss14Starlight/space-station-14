@@ -423,6 +423,14 @@
       color: '#66b4fd'
 
 - type: entity
+  parent: EnergyShieldUnbreakable
+  id: EnergyShieldXenoborg
+  suffix: Xenoborg
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: EmpDisruptibleToggle
+
+- type: entity
   parent: BaseShield
   id: ChangelingShield
   name: organic shield

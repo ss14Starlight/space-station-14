@@ -1422,9 +1422,10 @@
     - state: xenoborg_scout
     - state: icon-xenoborg-sword3
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: CyborgEnergySwordBlue
-    - item: EnergyShieldUnbreakable
+    - item: EnergyShieldXenoborg
     - item: JetpackXenoborg
   - type: BorgModuleIcon
     icon: { sprite: _Starlight/Interface/Actions/actions_borg.rsi, state: xenoborg-sword3-module }
@@ -1446,6 +1447,7 @@
     - state: xenoborg_heavy
     - state: icon-xenoborg-laser3
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: WeaponLaserCannonXenoborgCold
     - item: KukriKnife

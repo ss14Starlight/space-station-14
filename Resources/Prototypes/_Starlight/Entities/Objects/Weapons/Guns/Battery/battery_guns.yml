@@ -378,8 +378,11 @@
     shape:
     - 0, 0, 3, 1
   - type: BatterySelfRecharger
-    autoRechargeRate: 40 #100sec+60Sec Pause
+    autoRechargeRate: 40
     autoRechargePauseTime: 60
+  - type: Battery
+    maxCharge: 1500
+    startingCharge: 1500
   - type: BatteryAmmoProvider
     proto: EmpPulse
     fireCost: 250
