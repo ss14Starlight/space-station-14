@@ -48,8 +48,8 @@ public sealed partial class PercentHealthChange : EntityEffectBase<PercentHealth
         var deals = false;
 
         var damagableSystem = entSys.GetEntitySystem<DamageableSystem>();
-        var universalReagentDamageModifier = damagableSystem.UniversalReagentDamageModifier * damagableSystem.UniversalAllDamageModifier;
-        var universalReagentHealModifier = damagableSystem.UniversalReagentHealModifier * damagableSystem.UniversalAllHealModifier;
+        var universalAllDamageModifier = damagableSystem.UniversalAllDamageModifier;
+        var universalAllHealModifier = damagableSystem.UniversalAllHealModifier;
 
         foreach (var (group, amount) in Damage)
         {
@@ -62,11 +62,11 @@ public sealed partial class PercentHealthChange : EntityEffectBase<PercentHealth
             {
                 case < 0:
                     heals = true;
-                    mod = universalReagentHealModifier;
+                    mod = universalAllHealModifier;
                     break;
                 case > 0:
                     deals = true;
-                    mod = universalReagentDamageModifier;
+                    mod = universalAllDamageModifier;
                     break;
                 default:
                     continue; // Don't need to show damage types of 0...
