@@ -118,11 +118,12 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 
     private void UpdateState(float frameTime)
     {
-        var query = EntityQueryEnumerator<ActivatedElectrifiedComponent, ElectrifiedComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var activated, out var electrified, out var transform))
+        var query = EntityQueryEnumerator<ActivatedElectrifiedComponent, TransformComponent>(); // Starlight, Clear sparks if a module loses its Electrified component.
+        while (query.MoveNext(out var uid, out var activated, out var transform)) // Starlight
         {
             activated.TimeLeft -= frameTime;
-            if (activated.TimeLeft <= 0 || !IsPowered(uid, electrified, transform))
+            if (activated.TimeLeft <= 0 || !TryComp<ElectrifiedComponent>(uid, out var electrified) || // Starlight
+                !IsPowered(uid, electrified, transform)) // Starlight
             {
                 _appearance.SetData(uid, ElectrifiedVisuals.ShowSparks, false);
                 RemComp<ActivatedElectrifiedComponent>(uid);

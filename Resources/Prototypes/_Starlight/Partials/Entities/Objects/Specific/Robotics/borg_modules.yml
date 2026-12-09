@@ -239,9 +239,29 @@
     hands:
     - item: LicoxideHypo # It's not that good. They can have it.
 
+- type: !PartialOnly entity
+  id: XenoborgModuleJammer
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleZap
+  components:
+  - type: EmpDisruptibleBorgModule
+    suspendComponents: [Electrified]
+
+- type: !PartialOnly entity
+  id: XenoborgModuleJump
+  components:
+  - type: EmpDisruptibleBorgModule
+    cooldownActions: [ActionJumpBoost]
+
 - type: !PartialOnly 'entity'
   id: XenoborgModuleHeavyRadioactive
   components:
+  - type: EmpDisruptibleBorgModule
+    suspendComponents: [RadiationSource, AmbientSound, SimpleSpriteOverlay]
   - type: ComponentBorgModule
     components:
     - type: SimpleSpriteOverlay

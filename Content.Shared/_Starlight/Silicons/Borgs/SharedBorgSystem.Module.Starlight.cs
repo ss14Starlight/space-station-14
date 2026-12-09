@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
 
@@ -6,6 +7,22 @@ namespace Content.Shared.Silicons.Borgs;
 
 public abstract partial class SharedBorgSystem
 {
+    /// <summary>
+    /// Gets the type of a component granted by the module.
+    /// </summary>
+    public bool TryGetGrantedComponentType(
+        Entity<ComponentBorgModuleComponent> module,
+        CompName name,
+        [NotNullWhen(true)] out Type? componentType)
+    {
+        componentType = null;
+        if (!module.Comp.Components.TryGetComponent(name, out var grant))
+            return false;
+
+        componentType = grant.GetType();
+        return true;
+    }
+
     private void OnItemModuleInstalled(Entity<ItemBorgModuleComponent> module, ref BorgModuleInstalledEvent args)
     {
         if (!module.Comp.SpawnItemsOnInstall || module.Comp.Spawned)
