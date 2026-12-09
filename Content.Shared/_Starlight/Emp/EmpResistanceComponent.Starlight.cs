@@ -1,7 +1,7 @@
-// ReSharper disable once CheckNamespace
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.Emp;
 public sealed partial class EmpResistanceComponent : Component
 {

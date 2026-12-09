@@ -5,6 +5,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.PowerCell;
 using Robust.Shared.Containers;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.Emp;
 
 public abstract partial class SharedEmpSystem
