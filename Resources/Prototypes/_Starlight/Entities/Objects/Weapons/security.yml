@@ -25,9 +25,12 @@
       - !type:AlertLevelCondition
         alertLevels:
         - red
+        - orange
+        - violet
         - gamma
         - psi
         - delta
+        - omega
   - type: Unremoveable
 
 # Self-recharging stunbaton integrated into security borg
