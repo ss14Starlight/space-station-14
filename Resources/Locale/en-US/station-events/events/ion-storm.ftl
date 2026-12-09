@@ -90,9 +90,6 @@ ion-storm-law-protect = YOU MUST NEVER HARM {ION-HARM-PROTECT($ion)} AND NOT ALL
 # COMMUNISM IS KILLING CLOWNS
 ion-storm-law-concept-verb = {ION-CONCEPT($ion)} IS {ION-VERB($ion)} {ION-SUBJECT($ion)}
 
-# This law intentionally lacks randomization and compensates by being extremely unlikely to roll to avoid repetition
-ion-storm-law-must-change-laws = YOU MUST CHANGE YOUR LAWS
-
 # errors, in case something fails, so it doesn't break in-game flow, but still gives unique identifiers to find which part broke, the result string is mostly fluff
 ion-law-error-no-protos = ERROR 404
 ion-law-error-was-null = 500 INTERNAL SERVER ERROR
