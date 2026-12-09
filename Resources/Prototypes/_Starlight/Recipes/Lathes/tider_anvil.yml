@@ -8,7 +8,7 @@
      Glass: 500
      Plastic: 350
      Cloth: 300
-     Plasteel: 1100
+     Plasteel: 8500
 
 - type: latheRecipe
   id: SpearSteelTA
@@ -23,10 +23,10 @@
   result: UnfinishedPistolForged
   completetime: 90
   materials:
-     Steel: 700
-     Wood: 350
+     Steel: 450
+     Wood: 250
      Plastic: 50
-     Plasteel: 300
+     Plasteel: 100
 
 - type: latheRecipe
   id: RevolverForgedTA
@@ -36,7 +36,7 @@
      Steel: 800
      Wood: 350
      Plastic: 50
-     Plasteel: 400
+     Plasteel: 200
 
 - type: latheRecipe
   id: ShotgunForgedTA
@@ -64,10 +64,10 @@
   result: UnfinishedSniperForged
   completetime: 120
   materials:
-     Steel: 2100
+     Steel: 1500
      Plastic: 50
      Wood: 350
-     Plasteel: 1150
+     Plasteel: 800
 
 - type: latheRecipe
   id: SwordForgedTA
@@ -75,7 +75,7 @@
   completetime: 90
   materials:
     Cloth: 300
-    Plasteel: 1100
+    Plasteel: 850
 
 - type: latheRecipe
   id: GreatSwordTA
@@ -83,7 +83,8 @@
   completetime: 120
   materials:
     Cloth: 600
-    Plasteel: 1900
+    Plasteel: 950
+
 - type: latheRecipe
   id: KnuckleDustersTA
   result: ClothingHandsKnuckleDusters
@@ -142,7 +143,7 @@
     Glass: 300
     Plastic: 750
     Cloth: 900
-    Plasteel: 2000
+    Plasteel: 1200
 
 - type: latheRecipe
   id: HelmetPaladinTA
@@ -172,7 +173,7 @@
     Steel: 1100
     Glass: 300
     Plastic: 300
-    Cloth: 1100
+    Cloth: 750
     Plasteel: 750
 
 # TOOLS
@@ -181,10 +182,10 @@
   result: UnfinishedForgedOmnitool
   completetime: 120
   materials:
-     Steel: 1400
+     Steel: 1000
      Glass: 50
-     Plastic: 200
-     Plasteel: 350
+     Plastic: 150
+     Plasteel: 250
 
 - type: latheRecipe
   id: MakeshiftIDTA
@@ -192,8 +193,7 @@
   completetime: 120
   materials:
      Steel: 1000
-     Plastic: 400
-     Plasteel: 200
+     Plastic: 200
 
 # AMMO
 - type: latheRecipe
@@ -268,8 +268,8 @@
   completetime: 60
   materials:
     Steel: 1300
-    Plastic: 600
-    Glass: 700
+    Plastic: 300
+    Glass: 400
     Cloth: 20
     CrushedPhosphorus: 1500
 
