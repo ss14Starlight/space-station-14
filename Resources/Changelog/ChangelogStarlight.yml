@@ -1,13 +1,6 @@
 Entries:
 - author: Evgencheg
   changes:
-  - message: AI camera lights work again.
-    type: Fix
-  id: 410869
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
   - message: Pulled objects can't be attached as limbs.
     type: Fix
   id: 410870
@@ -2799,4 +2792,11 @@ Entries:
   id: 411268
   time: '2026-12-09T19:58:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7741
+- author: Floximo
+  changes:
+  - message: In case that no valid docking port is available for the emergency shuttle, it will now warp in close to reasonable places like evac.
+    type: Fix
+  id: 411269
+  time: '2026-12-09T20:20:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7764
 Order: -1
