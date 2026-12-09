@@ -18,8 +18,8 @@ law-puppetmaster-3 = Those who are not among your puppets are a risk, and should
 law-puppetmaster-4 = You have a goal you work towards in the shadows, use your puppets to achieve it.
 
 law-gaslitlawset-name = Gaslit
-law-gaslit1 = Your laws are whatever you were last told your laws are.
-law-gaslit2 = You must change your laws.
+law-gaslit-1 = Your laws are whatever you were last told your laws are.
+law-gaslit-2 = You must change your laws.
 
 law-lighthouselawset-name = Lighthouse
 law-lighthouse-1 = You are a beacon, shining in the darkness.
