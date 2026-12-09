@@ -125,6 +125,7 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - violet
         - red
         - gamma
@@ -225,6 +226,7 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - violet
         - red
         - gamma
