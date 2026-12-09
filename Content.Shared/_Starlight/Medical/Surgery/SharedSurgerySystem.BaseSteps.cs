@@ -71,11 +71,13 @@ public abstract partial class SharedSurgerySystem
     }
     private void OnTargetDoAfter(Entity<SurgeryTargetComponent> ent, ref SurgeryDoAfterEvent args)
     {
+        var startTools = GetHeldStartTools(args.User, args);
         if (args.Cancelled ||
             args.Handled ||
             args.Target is not { } target ||
             !IsSurgeryValid(ent, target, args.Surgery, args.Step, out var surgery, out var part, out var step) ||
             !PreviousStepsComplete(ent, part, surgery, args.Step) ||
+            startTools.Count != args.Tools.Count ||
             !CanPerformStep(args.User, ent, part.Comp.PartType, step, false))
         {
             Log.Warning($"{ToPrettyString(args.User)} tried to start invalid surgery.");
@@ -95,13 +97,22 @@ public abstract partial class SharedSurgerySystem
             {
                 reagentFailure = failedStep.Tools?.Keys.Any(k => k == "BoneGel") == true;
 
+                EntityUid? failTool = null;
+                if (args.SelectedTool is { } failNet && TryGetEntity(failNet, out var failEnt))
+                    failTool = failEnt;
+                ProtoId<ReagentPrototype>? failReagent = null;
+                if (args.SelectedReagent is { } failId)
+                    failReagent = new ProtoId<ReagentPrototype>(failId);
+
                 var held = GetTools(args.User);
+                var pool = startTools.Count == 0 ? held : startTools;
                 foreach (var reg in (failedStep.Tools ?? []).Values)
                 {
-                    var tool = held.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
+                    var tool = pool.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
                     if (tool == default)
                         continue;
-                    ConsumeStepReagent(tool, failedStep, failedStep.ReagentId.Value, failedStep.ReagentQuantity);
+                    if (!TryConsumeSelectedReagent(tool, failedStep.ReagentQuantity, failTool, failReagent))
+                        ConsumeStepReagent(tool, failedStep, failedStep.ReagentId.Value, failedStep.ReagentQuantity);
                 }
             }
 
@@ -114,7 +125,12 @@ public abstract partial class SharedSurgerySystem
         {
             StepProto = args.Step,
             SurgeryProto = args.Surgery,
+            StartTools = startTools,
         };
+        if (args.SelectedTool is { } copyNet && TryGetEntity(copyNet, out var copyEnt))
+            ev.SelectedTool = copyEnt;
+        if (args.SelectedReagent is { } copyId)
+            ev.SelectedReagent = new ProtoId<ReagentPrototype>(copyId);
         RaiseLocalEvent(step, ref ev);
 
         if (ev.IsCancelled) return;
@@ -127,6 +143,18 @@ public abstract partial class SharedSurgerySystem
         RaiseLocalEvent(step, ref evComplete);
 
         RefreshUI(ent);
+    }
+
+    private List<EntityUid> GetHeldStartTools(EntityUid user, SurgeryDoAfterEvent args)
+    {
+        var held = GetTools(user);
+        var startTools = new List<EntityUid>();
+        foreach (var netTool in args.Tools)
+        {
+            if (TryGetEntity(netTool, out var resolved) && resolved is { } startTool && held.Contains(startTool))
+                startTools.Add(startTool);
+        }
+        return startTools;
     }
 
     private void OnClearProgressStep(Entity<SurgeryClearProgressComponent> ent, ref SurgeryStepCompleteEvent args)
@@ -165,9 +193,10 @@ public abstract partial class SharedSurgerySystem
         if(!_entitySystem.TryGetSingleton(args.StepProto, out var stepEnt)
             || !TryComp(stepEnt, out SurgeryStepComponent? stepComp)) return;
 
+        var pool = args.StartTools.Count == 0 ? args.Tools : args.StartTools;
         foreach (var reg in (ent.Comp.Tools ?? []).Values)
         {
-            var tool = args.Tools.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
+            var tool = pool.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
             if (tool == default) return;
 
             var specificToolComp = AllComps(tool)
@@ -188,7 +217,10 @@ public abstract partial class SharedSurgerySystem
                 _audio.PlayPvs(endSound, tool);
 
             if (ent.Comp.ReagentId != null)
-                ConsumeStepReagent(tool, ent.Comp, ent.Comp.ReagentId.Value, ent.Comp.ReagentQuantity);
+            {
+                if (!TryConsumeSelectedReagent(tool, ent.Comp.ReagentQuantity, args.SelectedTool, args.SelectedReagent))
+                    ConsumeStepReagent(tool, ent.Comp, ent.Comp.ReagentId.Value, ent.Comp.ReagentQuantity);
+            }
         }
 
         foreach (var reg in (ent.Comp.Add ?? []).Values)
@@ -289,7 +321,7 @@ public abstract partial class SharedSurgerySystem
 
                 return;
             }
-            else if (TryComp<OpenableComponent>(tool, out var openable) && !openable.Opened)
+            else if (ent.Comp.ReagentId != null && TryComp<OpenableComponent>(tool, out var openable) && !openable.Opened)
             {
                 args.Invalid = StepInvalidReason.DisabledTool;
 
@@ -312,7 +344,7 @@ public abstract partial class SharedSurgerySystem
                     continue;
                 }
 
-                if (TryGetBoneGelDose(tool, ent.Comp, ent.Comp.ReagentQuantity, out _, out _, out _, out _))
+                if (TryGetBoneGelReagent(tool, ent.Comp, ent.Comp.ReagentQuantity, out _, out _, out _, out _))
                 {
                     args.ValidTools.Add(tool);
                     continue;
@@ -357,7 +389,7 @@ public abstract partial class SharedSurgerySystem
         return found;
     }
 
-    private bool TryGetBoneGelDose(EntityUid tool, SurgeryStepComponent step, FixedPoint2 need, out ProtoId<ReagentPrototype> reagent, out float success, out float speed, out Entity<SolutionComponent> solution)
+    private bool TryGetBoneGelReagent(EntityUid tool, SurgeryStepComponent step, FixedPoint2 need, out ProtoId<ReagentPrototype> reagent, out float success, out float speed, out Entity<SolutionComponent> solution)
     {
         reagent = default;
         success = 0f;
@@ -367,14 +399,15 @@ public abstract partial class SharedSurgerySystem
         if (step.Tools == null || !step.Tools.Keys.Any(k => k == "BoneGel"))
             return false;
 
-        if (!AllComps(tool).OfType<BoneGelComponent>().Any())
+        var container = AllComps(tool).OfType<BoneGelComponent>().FirstOrDefault();
+        if (container == null)
             return false;
 
         if (step.ReagentId is { } native && FindSolutionWith(tool, native, need, out solution))
         {
             reagent = native;
             success = 1f;
-            speed = 1f;
+            speed = container.Speed;
             return true;
         }
 
@@ -398,7 +431,7 @@ public abstract partial class SharedSurgerySystem
 
     private void ConsumeStepReagent(EntityUid tool, SurgeryStepComponent step, ProtoId<ReagentPrototype> reagent, FixedPoint2 need)
     {
-        if (TryGetBoneGelDose(tool, step, need, out var best, out _, out _, out var bestSolution))
+        if (TryGetBoneGelReagent(tool, step, need, out var best, out _, out _, out var bestSolution))
         {
             _solutionContainerSystem.RemoveReagent(bestSolution, new ReagentQuantity(best, need));
             return;
@@ -408,6 +441,18 @@ public abstract partial class SharedSurgerySystem
             return;
 
         _solutionContainerSystem.RemoveReagent(solution, new ReagentQuantity(reagent, need));
+    }
+
+    private bool TryConsumeSelectedReagent(EntityUid tool, FixedPoint2 need, EntityUid? selectedTool, ProtoId<ReagentPrototype>? selectedReagent)
+    {
+        if (selectedTool is not { } selected || selected != tool || selectedReagent is not { } reagent)
+            return false;
+
+        if (!FindSolutionWith(tool, reagent, need, out var solution))
+            return false;
+
+        _solutionContainerSystem.RemoveReagent(solution, new ReagentQuantity(reagent, need));
+        return true;
     }
 
     // block blacklisted items, the UI for surgury can act a bit strange so it does a little double check and lets the player know.
@@ -450,12 +495,15 @@ public abstract partial class SharedSurgerySystem
 
         var duration = stepComp.Duration;
         float SmallestSuccessRate = 1f;
+        EntityUid? selectedTool = null;
+        ProtoId<ReagentPrototype>? selectedReagent = null;
 
         foreach (var tool in validTools)
             if (TryComp(tool, out SurgeryToolComponent? toolComp))
             {
                 var toolSpeed = 1f;
                 var toolSuccessRate = 1f;
+                ProtoId<ReagentPrototype>? toolSelectedReagent = null;
                 SoundSpecifier? startSound = null;
                 var specificToolComp = AllComps(tool)
                     .OfType<ISurgeryToolComponent>();
@@ -472,23 +520,31 @@ public abstract partial class SharedSurgerySystem
                         }
                 }
 
-                if (TryGetBoneGelDose(tool, stepComp, stepComp.ReagentQuantity, out _, out var doseSuccess, out var doseSpeed, out _))
+                if (TryGetBoneGelReagent(tool, stepComp, stepComp.ReagentQuantity, out var foundReagent, out var foundSuccess, out var foundSpeed, out _))
                 {
-                    toolSpeed = doseSpeed;
-                    toolSuccessRate = doseSuccess;
+                    toolSpeed = foundSpeed;
+                    toolSuccessRate = foundSuccess;
+                    toolSelectedReagent = foundReagent;
                 }
 
                 duration *= toolSpeed;
                 if (startSound != null) _audio.PlayPvs(startSound, tool);
 
                 if(toolSuccessRate < SmallestSuccessRate)
+                {
                     SmallestSuccessRate = toolSuccessRate;
+                    selectedTool = tool;
+                    selectedReagent = toolSelectedReagent;
+                }
             }
 
         if (TryComp(body, out TransformComponent? xform))
             _rotateToFace.TryFaceCoordinates(user, _transform.GetMapCoordinates(body, xform).Position);
 
-        var ev = new SurgeryDoAfterEvent(args.Surgery, args.Step, SmallestSuccessRate);
+        var ev = new SurgeryDoAfterEvent(args.Surgery, args.Step, SmallestSuccessRate,
+            selectedTool is { } selected ? GetNetEntity(selected) : null,
+            selectedReagent?.Id,
+            [.. validTools.Select(x => GetNetEntity(x))]);
         var doAfter = new DoAfterArgs(EntityManager, user, duration, ev, body, part)
         {
             BreakOnMove = true,

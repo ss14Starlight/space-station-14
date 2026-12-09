@@ -1,4 +1,5 @@
 ﻿using Content.Shared.DoAfter;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 // Based on the RMC14.
@@ -11,11 +12,17 @@ public sealed partial class SurgeryDoAfterEvent : SimpleDoAfterEvent
     public readonly EntProtoId Surgery;
     public readonly EntProtoId Step;
     public readonly float SuccessRate;
+    public readonly NetEntity? SelectedTool;
+    public readonly string? SelectedReagent;
+    public readonly List<NetEntity> Tools;
 
-    public SurgeryDoAfterEvent(EntProtoId surgery, EntProtoId step, float successRate)
+    public SurgeryDoAfterEvent(EntProtoId surgery, EntProtoId step, float successRate, NetEntity? selectedTool = null, string? selectedReagent = null, List<NetEntity>? tools = null)
     {
         Surgery = surgery;
         Step = step;
         SuccessRate = successRate;
+        SelectedTool = selectedTool;
+        SelectedReagent = selectedReagent;
+        Tools = tools ?? [];
     }
 }
