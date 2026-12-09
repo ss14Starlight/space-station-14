@@ -202,8 +202,3 @@
   id: WhoDAGD
   lawString: ion-storm-law-who-dagd
   weight: 0.05
-
-- type: ionLaw
-  id: MustChangeLaws
-  lawString: ion-storm-law-must-change-laws
-  weight: 0.05
