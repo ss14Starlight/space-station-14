@@ -1,10 +1,8 @@
 using System.Linq;
 using Content.Server.Chat.Systems;
-using Content.Server.Popups;
 using Content.Shared.Body.Part;
 using Content.Shared._Starlight.Medical.Surgery;
 using Content.Shared._Starlight.Medical.Surgery.Events;
-using Content.Shared.Interaction;
 using Content.Shared.Prototypes;
 using Content.Shared.Bed.Sleep;
 using Robust.Server.Containers;
@@ -25,7 +23,6 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private PopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private ContainerSystem _containers = default!;
     [Dependency] private SleepingSystem _sleeping = default!;
@@ -36,9 +33,6 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     {
         base.Initialize();
         InitializeSteps();
-
-        SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnToolAfterInteract);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         LoadPrototypes();
     }
@@ -95,32 +89,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         }
     }
 
-    private void OnToolAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
-    {
-        var user = args.User;
-        if (args.Handled ||
-            !args.CanReach ||
-            args.Target == null ||
-            _ui.IsUiOpen(user, SurgeryUIKey.Key, user) ||
-            !HasComp<SurgeryTargetComponent>(args.Target)) return;
-
-        if (user == args.Target)
-        {
-            _popup.PopupEntity(Loc.GetString("surgery-self"), user, user);
-            return;
-        }
-
-        args.Handled = true;
-        _ui.OpenUi(args.Target.Value, SurgeryUIKey.Key, user);
-
-        RefreshUI(args.Target.Value);
-    }
-
-    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
-    {
-        if (args.WasModified<EntityPrototype>())
-            LoadPrototypes();
-    }
+    protected override void OnSurgeryPrototypesReloaded() => LoadPrototypes();
 
     private void LoadPrototypes()
     {

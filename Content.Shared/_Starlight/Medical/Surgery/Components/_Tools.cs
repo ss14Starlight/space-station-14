@@ -1,4 +1,5 @@
 ﻿using Content.Shared.DeviceLinking;
+using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -66,6 +67,9 @@ public sealed partial class BoneGelComponent : Component, ISurgeryToolComponent
     [DataField]
     public SoundSpecifier? EndSound { get; private set; }
     //FarHorizons End
+
+    [DataField]
+    public ProtoId<ReagentPrototype>? SubstituteReagent { get; private set; }
 }
 
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]

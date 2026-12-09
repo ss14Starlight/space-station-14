@@ -2,12 +2,15 @@
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Buckle.Components;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared._Starlight.Medical.Surgery.Events;
 using Robust.Shared.Audio;
@@ -31,6 +34,27 @@ public abstract partial class SharedSurgerySystem
     };
 
     private static readonly ProtoId<TagPrototype> _surgeryCompatibleTag = "SurgeryCompatibleArmor";
+
+    private readonly Dictionary<ProtoId<ReagentPrototype>, (float Success, float Speed)> _boneGelSubstitutes = [];
+
+    private void RebuildBoneGelSubstituteRegistry()
+    {
+        _boneGelSubstitutes.Clear();
+
+        foreach (var proto in _verbPrototypes.EnumeratePrototypes<EntityPrototype>())
+        {
+            if (!proto.TryComp<BoneGelComponent>(out var boneGel, _compFactory)
+                || boneGel.SubstituteReagent is not { } reagent)
+                continue;
+
+            if (_boneGelSubstitutes.TryGetValue(reagent, out var existing)
+                && (existing.Success > boneGel.SuccessRate
+                    || (existing.Success == boneGel.SuccessRate && existing.Speed <= boneGel.Speed)))
+                continue;
+
+            _boneGelSubstitutes[reagent] = (boneGel.SuccessRate, boneGel.Speed);
+        }
+    }
 
     private void InitializeSteps()
     {
@@ -63,8 +87,26 @@ public abstract partial class SharedSurgerySystem
 
         if (!_random.Prob(args.SuccessRate))
         {
+            var reagentFailure = false;
+            if (args.SuccessRate < 1f
+                && _entitySystem.TryGetSingleton(args.Step, out var failedStepEnt)
+                && TryComp(failedStepEnt, out SurgeryStepComponent? failedStep)
+                && failedStep.ReagentId != null)
+            {
+                reagentFailure = failedStep.Tools?.Keys.Any(k => k == "BoneGel") == true;
+
+                var held = GetTools(args.User);
+                foreach (var reg in (failedStep.Tools ?? []).Values)
+                {
+                    var tool = held.FirstOrDefault(x => HasComp(x, reg.Component.GetType()));
+                    if (tool == default)
+                        continue;
+                    ConsumeStepReagent(tool, failedStep, failedStep.ReagentId.Value, failedStep.ReagentQuantity);
+                }
+            }
+
             if (_net.IsClient) return;
-            _popup.PopupEntity(Loc.GetString("surgery-hand-shook"), args.User, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString(reagentFailure ? "surgery-reagent-fail" : "surgery-hand-shook"), args.User, PopupType.SmallCaution);
             return;
         }
 
@@ -93,6 +135,7 @@ public abstract partial class SharedSurgerySystem
         progress.CompletedSteps.Clear();
         progress.CompletedSurgeries.Clear();
         progress.StartedSurgeries.Clear();
+        Dirty(args.Part, progress);
     }
     private void OnStepComplete(Entity<SurgeryStepComponent> ent, ref SurgeryStepCompleteEvent args)
     {
@@ -144,8 +187,8 @@ public abstract partial class SharedSurgerySystem
             if (_net.IsServer && TryComp(tool, out SurgeryToolComponent? toolComp) && endSound != null)
                 _audio.PlayPvs(endSound, tool);
 
-            if (ent.Comp.ReagentId != null && _solutionContainerSystem.TryGetSolution(tool, "drink", out var solution))
-                _solutionContainerSystem.RemoveReagent(solution.Value, new ReagentQuantity(ent.Comp.ReagentId, ent.Comp.ReagentQuantity));
+            if (ent.Comp.ReagentId != null)
+                ConsumeStepReagent(tool, ent.Comp, ent.Comp.ReagentId.Value, ent.Comp.ReagentQuantity);
         }
 
         foreach (var reg in (ent.Comp.Add ?? []).Values)
@@ -246,13 +289,35 @@ public abstract partial class SharedSurgerySystem
 
                 return;
             }
+            else if (TryComp<OpenableComponent>(tool, out var openable) && !openable.Opened)
+            {
+                args.Invalid = StepInvalidReason.DisabledTool;
+
+                if (reg.Component is ISurgeryToolComponent toolComp)
+                    args.Popup = Loc.GetString("surgery-popup-open-tool", ("tool", Loc.GetString(toolComp.ToolName)));
+
+                return;
+            }
             else if (TryComp<SurgeryItemSizeConditionComponent>(ent, out var itemSizeComp) && TryComp<ItemComponent>(tool, out var item) && _item.GetSizePrototype(item.Size) > _item.GetSizePrototype(itemSizeComp.Size))
             {
                 args.Invalid = StepInvalidReason.TooHigh;
                 return;
             }
-            else if (ent.Comp.ReagentId != null && _solutionContainerSystem.GetTotalPrototypeQuantity(tool, ent.Comp.ReagentId) < ent.Comp.ReagentQuantity)
+            else if (ent.Comp.ReagentId != null)
             {
+                var isBoneGelStep = ent.Comp.Tools?.Keys.Any(k => k == "BoneGel") == true;
+                if (!isBoneGelStep && _solutionContainerSystem.GetTotalPrototypeQuantity(tool, ent.Comp.ReagentId) >= ent.Comp.ReagentQuantity)
+                {
+                    args.ValidTools.Add(tool);
+                    continue;
+                }
+
+                if (TryGetBoneGelDose(tool, ent.Comp, ent.Comp.ReagentQuantity, out _, out _, out _, out _))
+                {
+                    args.ValidTools.Add(tool);
+                    continue;
+                }
+
                 args.Invalid = StepInvalidReason.NotEnoughReagent;
                 if (reg.Component is ISurgeryToolComponent toolComp)
                     args.Popup = Loc.GetString("surgery-popup-need-reagent", ("quantity", ent.Comp.ReagentQuantity),
@@ -263,6 +328,86 @@ public abstract partial class SharedSurgerySystem
 
             args.ValidTools.Add(tool);
         }
+    }
+
+    private bool TryGetBestBoneGelSubstitute(EntityUid tool, FixedPoint2 need, out ProtoId<ReagentPrototype> reagent, out float success, out float speed, out Entity<SolutionComponent> solution)
+    {
+        reagent = default;
+        success = 0f;
+        speed = 1f;
+        solution = default;
+
+        var found = false;
+        foreach (var (candidate, rate) in _boneGelSubstitutes)
+        {
+            if (!FindSolutionWith(tool, candidate, need, out var candidateSolution))
+                continue;
+
+            if (found && (success > rate.Success
+                || (success == rate.Success && speed <= rate.Speed)))
+                continue;
+
+            reagent = candidate;
+            success = rate.Success;
+            speed = rate.Speed;
+            solution = candidateSolution;
+            found = true;
+        }
+
+        return found;
+    }
+
+    private bool TryGetBoneGelDose(EntityUid tool, SurgeryStepComponent step, FixedPoint2 need, out ProtoId<ReagentPrototype> reagent, out float success, out float speed, out Entity<SolutionComponent> solution)
+    {
+        reagent = default;
+        success = 0f;
+        speed = 1f;
+        solution = default;
+
+        if (step.Tools == null || !step.Tools.Keys.Any(k => k == "BoneGel"))
+            return false;
+
+        if (!AllComps(tool).OfType<BoneGelComponent>().Any())
+            return false;
+
+        if (step.ReagentId is { } native && FindSolutionWith(tool, native, need, out solution))
+        {
+            reagent = native;
+            success = 1f;
+            speed = 1f;
+            return true;
+        }
+
+        return TryGetBestBoneGelSubstitute(tool, need, out reagent, out success, out speed, out solution);
+    }
+
+    private bool FindSolutionWith(EntityUid tool, ProtoId<ReagentPrototype> reagent, FixedPoint2 need, out Entity<SolutionComponent> solution)
+    {
+        foreach (var (_, soln) in _solutionContainerSystem.EnumerateSolutions(tool))
+        {
+            if (soln.Comp.Solution.GetTotalPrototypeQuantity(reagent) >= need)
+            {
+                solution = soln;
+                return true;
+            }
+        }
+
+        solution = default;
+        return false;
+    }
+
+    private void ConsumeStepReagent(EntityUid tool, SurgeryStepComponent step, ProtoId<ReagentPrototype> reagent, FixedPoint2 need)
+    {
+        if (TryGetBoneGelDose(tool, step, need, out var best, out _, out _, out var bestSolution))
+        {
+            _solutionContainerSystem.RemoveReagent(bestSolution, new ReagentQuantity(best, need));
+            return;
+        }
+
+        if (!FindSolutionWith(tool, reagent, need, out var solution))
+            return;
+
+        _solutionContainerSystem.RemoveReagent(solution, new ReagentQuantity(reagent, need));
     }
 
     // block blacklisted items, the UI for surgury can act a bit strange so it does a little double check and lets the player know.
@@ -327,6 +472,12 @@ public abstract partial class SharedSurgerySystem
                         }
                 }
 
+                if (TryGetBoneGelDose(tool, stepComp, stepComp.ReagentQuantity, out _, out var doseSuccess, out var doseSpeed, out _))
+                {
+                    toolSpeed = doseSpeed;
+                    toolSuccessRate = doseSuccess;
+                }
+
                 duration *= toolSpeed;
                 if (startSound != null) _audio.PlayPvs(startSound, tool);
 
@@ -342,7 +493,7 @@ public abstract partial class SharedSurgerySystem
         {
             BreakOnMove = true,
             DuplicateCondition = DuplicateConditions.SameTarget,
-            ForceNet = true,
+            BlockDuplicate = true,
             DistanceTarget = ent.Owner,
         };
         _doAfter.TryStartDoAfter(doAfter);
@@ -391,8 +542,8 @@ public abstract partial class SharedSurgerySystem
             {
                 if (!_entitySystem.TryGetSingleton(requirement, out var requiredEnt)
                     || !TryComp(requiredEnt, out SurgeryComponent? requiredComp)
-                    || !PreviousStepsComplete(body, part, (requiredEnt, requiredComp), step)
-                    && IsSurgeryValid(body, part, requirement, step, out _, out _, out _))
+                    || (!PreviousStepsComplete(body, part, (requiredEnt, requiredComp), step)
+                    && IsSurgeryValid(body, part, requirement, step, out _, out _, out _)))
                     return false;
             }
         }
