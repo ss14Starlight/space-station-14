@@ -15,7 +15,7 @@ public sealed partial class EmergencyShuttleSystem
     private const int EmergencyShuttleLandingSearchRings = 12;
     private const int EmergencyShuttleLandingSearchDirections = 32;
     private const float EmergencyShuttleLandingSearchStep = 8f;
-    private const float EmergencyShuttleLandingClearance = 2f;
+    internal const float EmergencyShuttleLandingClearance = 2f;
     private static readonly ProtoId<TagPrototype> _arrivalDockTag = "DockArrivals";
 
     private void TryPlaceEmergencyShuttleFallback(EntityUid stationUid, EntityUid shuttleUid, EntityUid targetGrid)
