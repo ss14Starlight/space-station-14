@@ -24,6 +24,7 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - red
         - orange
         - violet
