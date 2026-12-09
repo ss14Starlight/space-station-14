@@ -221,8 +221,7 @@ public abstract partial class SharedRemoteControlConsoleSystem
     }
 
     private bool IsBorgModuleSelectionAction(EntityUid action)
-        => TryComp<InstantActionComponent>(action, out var instantAction)
-           && instantAction.Event is BorgModuleActionSelectedEvent;
+        => TryComp<InstantActionComponent>(action, out var instantAction) && instantAction.Event is BorgModuleActionSelectedEvent;
 
     private void UseRemoteSlot(EntityUid remoteEntity, string slot, InventoryComponent inventory)
     {
