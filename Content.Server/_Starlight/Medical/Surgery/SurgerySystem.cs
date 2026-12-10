@@ -149,6 +149,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
 
         var msg = Loc.GetString("surgery-alt-open-hint");
         _chatManager.ChatMessageToOne(ChatChannel.Server, msg, msg, user, false, actor.PlayerSession.Channel);
+        RaiseNetworkEvent(new SurgeryAltOpenHintShown(), session.SenderSession);
     }
 
     private void LoadPrototypes()

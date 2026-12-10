@@ -18,6 +18,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     {
         base.Initialize();
         SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnStandInHintAfterInteract);
+        SubscribeNetworkEvent<SurgeryAltOpenHintShown>(OnSurgeryAltOpenHintShown);
     }
 
     private void OnStandInHintAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
@@ -36,9 +37,16 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         if (!IsStandInOnlyTool(ent.Owner))
             return;
 
+        RaiseNetworkEvent(new RequestSurgeryAltOpenHint(GetNetEntity(ent.Owner)));
+    }
+
+    private void OnSurgeryAltOpenHintShown(SurgeryAltOpenHintShown args)
+    {
+        if (_cfg.GetCVar(StarlightCCVars.SurgeryAltOpenHintSeen))
+            return;
+
         _cfg.SetCVar(StarlightCCVars.SurgeryAltOpenHintSeen, true);
         _cfg.SaveToFile();
-        RaiseNetworkEvent(new RequestSurgeryAltOpenHint(GetNetEntity(ent.Owner)));
     }
 
     [SubscribeLocalEvent]

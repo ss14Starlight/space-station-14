@@ -21,3 +21,6 @@ public sealed class RequestSurgeryAltOpenHint(NetEntity tool) : EntityEventArgs
 {
     public NetEntity Tool = tool;
 }
+
+[Serializable, NetSerializable]
+public sealed class SurgeryAltOpenHintShown : EntityEventArgs;
