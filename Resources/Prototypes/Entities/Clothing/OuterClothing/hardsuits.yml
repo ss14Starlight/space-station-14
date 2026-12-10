@@ -1105,7 +1105,7 @@
         Slash: 0.5
         Piercing: 0.5
         Heat: 0.5
-        Cold: 0.85
+        Cold: 0.85 #Starlight
         Radiation: 0.5
         Caustic: 0.5
 
