@@ -474,3 +474,19 @@
         tags:
         - Barricade
       guideString: construction-step-condition-no-barricade-in-tile
+
+- type: construction
+  id: ShuttleWindowDiagonal
+  name: construction-recipe-Shuttle-Window-Diagonal
+  graph: WindowDiagonal
+  startNode: start
+  targetNode: shuttleWindowDiagonal
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+
