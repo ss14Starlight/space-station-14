@@ -180,9 +180,9 @@
   - type: ItemBorgModule
     hands:
     - !Index:5
-      item: 'SprayPainterBorg'
+      item: SprayPainterBorg
     - !Index:6
-      item: 'RCDXeno'
+      item: RCDXeno
     - !Remove 'RCDRecharging'
 
 - type: !PartialOnly entity
