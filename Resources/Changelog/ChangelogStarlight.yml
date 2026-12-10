@@ -1,95 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when disabled shuttle call spams with announcements while zeds are winning.
-    type: Fix
-  id: 410862
-  time: '2026-11-26T22:19:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7476
-- author: Rinary
-  changes:
-  - message: Fixed bug when you're able to pickup hardsuit helmet from cryo storage.
-    type: Fix
-  id: 410863
-  time: '2026-11-26T22:40:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7458
-- author: RedSpeeds
-  changes:
-  - message: Added Xenoborg bodybags to store all non-brain items.
-    type: Add
-  id: 410864
-  time: '2026-11-26T23:04:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7197
-- author: Rinary
-  changes:
-  - message: Added ability to change job icon in radio for voice masks.
-    type: Add
-  id: 410865
-  time: '2026-11-27T09:32:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7435
-- author: Evgencheg
-  changes:
-  - message: Mimes stay silent after mute toxin wears off.
-    type: Fix
-  id: 410866
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: Bible now shows the right message on unholy creatures.
-    type: Fix
-  id: 410867
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: AI can use station radios.
-    type: Fix
-  id: 410868
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: AI camera lights work again.
-    type: Fix
-  id: 410869
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: Pulled objects can't be attached as limbs.
-    type: Fix
-  id: 410870
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
-  - message: Solar panels no longer stack at round start.
-    type: Fix
-  id: 410871
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can see item info in incorrect info panel.
-    type: Fix
-  id: 410872
-  time: '2026-11-28T06:38:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7463
-- author: Celestial3rror404
-  changes:
-  - message: Salicylic Acid, a brute chem that is stronger than Bic and functions as a painkiller, but only works when digested.
-    type: Add
-  id: 410873
-  time: '2026-11-28T06:38:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7404
-- author: Celestial3rror404
-  changes:
-  - message: Synthol, a burn chem that slowly cools you down to normal and treats a variety of burns, but only works when digested.
-    type: Add
-  id: 410874
-  time: '2026-11-28T06:38:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7404
 - author: Celestial3rror404
   changes:
   - message: Mint extract can now be processed in a chemical reaction to create menthol, a key ingredient in synthol.
@@ -2799,4 +2708,95 @@ Entries:
   id: 411261
   time: '2026-12-08T21:55:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7757
+- author: Way
+  changes:
+  - message: (Saltern) Station Goals Computer is now mapped.
+    type: Add
+  id: 411262
+  time: '2026-12-09T06:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7766
+- author: Way
+  changes:
+  - message: (Saltern) Gave AI a very rundown solar as a secondary power source.
+    type: Add
+  id: 411263
+  time: '2026-12-09T06:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7766
+- author: Floximo
+  changes:
+  - message: Secure Terminal Escape pod unlock delay changed from 90 to 60 seconds.
+    type: Tweak
+  id: 411264
+  time: '2026-12-09T06:55:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7767
+- author: Floximo
+  changes:
+  - message: Secure Terminal Escape pod unlock now announces that it will take a minute until the escape pods are ready for launch.
+    type: Fix
+  id: 411265
+  time: '2026-12-09T06:55:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7767
+- author: Medtronic
+  changes:
+  - message: Combat Shotgun shell storage is no longer painted on.
+    type: Add
+  id: 411266
+  time: '2026-12-09T07:38:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7625
+- author: Medtronic
+  changes:
+  - message: Combat Shotgun sprite now reflects shell count.
+    type: Tweak
+  id: 411267
+  time: '2026-12-09T07:38:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7625
+- author: Hartlys
+  changes:
+  - message: Brigmedic Hardsuit sprite for Vox.
+    type: Add
+  id: 411268
+  time: '2026-12-09T19:58:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7741
+- author: Floximo
+  changes:
+  - message: In case that no valid docking port is available for the emergency shuttle, it will now warp in close to reasonable places like evac.
+    type: Fix
+  id: 411269
+  time: '2026-12-09T20:20:57.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7764
+- author: STARLIGHT TEAM
+  changes:
+  - message: Yall know what time it is yeah? Its time for PRESENTS!!!
+    type: Add
+  id: 411270
+  time: '2026-12-10T02:34:37.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7776
+- author: Hartlys
+  changes:
+  - message: Centered fountain pen sprites to fit within the bounding box of an inventory slot.
+    type: Fix
+  id: 411271
+  time: '2026-12-10T06:36:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7780
+- author: Hartlys
+  changes:
+  - message: BSO hardsuit sprites for Reptilians.
+    type: Add
+  id: 411272
+  time: '2026-12-10T06:36:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7779
+- author: Floximo
+  changes:
+  - message: APC behave now much smarter in low power situations.
+    type: Add
+  id: 411273
+  time: '2026-12-10T07:10:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7715
+- author: Floximo
+  changes:
+  - message: APC refresh their icons now correctly, even if not directly watched.
+    type: Fix
+  id: 411274
+  time: '2026-12-10T07:10:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7715
 Order: -1

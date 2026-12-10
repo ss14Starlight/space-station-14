@@ -64,6 +64,10 @@
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/gun_shotgun_automatic.ogg
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
+    layers:
+    - state: icon
+    - map: [ "enum.StorageContainerVisualLayers.Fill" ]
+      visible: false
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
   - type: GunRequiresWield
@@ -71,6 +75,27 @@
     capacity: 7
     soundRack:
       collection: CockPumpAction
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      firing_pin: !type:Container
+      storagebase: !type:Container
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,3,0
+    whitelist:
+      tags:
+      - ShellShotgun
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: Appearance
+  - type: StorageContainerVisuals
+    Exact: true
+    maxFillLevels: 1
+    fillBaseName: fill-
 
 - type: entity
   name: cycler shotgun
