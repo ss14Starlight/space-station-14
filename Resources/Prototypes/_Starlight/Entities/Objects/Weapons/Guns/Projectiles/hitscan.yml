@@ -1729,7 +1729,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Cold: 20
+        Cold: 22
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
@@ -1909,7 +1909,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Cold: 50
+        Cold: 54
         Structural: 150
   - type: HitscanBasicVisuals
     muzzleFlash:
