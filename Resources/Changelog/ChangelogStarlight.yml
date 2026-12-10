@@ -1,13 +1,6 @@
 Entries:
 - author: Evgencheg
   changes:
-  - message: Pulled objects can't be attached as limbs.
-    type: Fix
-  id: 410870
-  time: '2026-11-27T17:11:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7572
-- author: Evgencheg
-  changes:
   - message: Solar panels no longer stack at round start.
     type: Fix
   id: 410871
@@ -2799,4 +2792,11 @@ Entries:
   id: 411269
   time: '2026-12-09T20:20:57.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7764
+- author: STARLIGHT TEAM
+  changes:
+  - message: Yall know what time it is yeah? Its time for PRESENTS!!!
+    type: Add
+  id: 411270
+  time: '2026-12-10T02:34:37.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7776
 Order: -1
