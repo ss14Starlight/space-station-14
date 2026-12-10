@@ -44,10 +44,7 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
             SuspendEffects(ent, args.ChassisEnt, disabled.DisabledUntil);
     }
 
-    private void OnModuleUninstalled(Entity<EmpDisruptibleBorgModuleComponent> ent, ref BorgModuleUninstalledEvent args)
-    {
-        ent.Comp.SuspendedComponents.Clear();
-    }
+    private void OnModuleUninstalled(Entity<EmpDisruptibleBorgModuleComponent> ent, ref BorgModuleUninstalledEvent args) => ent.Comp.SuspendedComponents.Clear();
 
     private void SuspendEffects(Entity<EmpDisruptibleBorgModuleComponent> ent, EntityUid chassis, TimeSpan until)
     {
