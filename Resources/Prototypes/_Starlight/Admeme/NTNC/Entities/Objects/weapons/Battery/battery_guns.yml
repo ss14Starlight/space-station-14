@@ -1,8 +1,8 @@
 - type: entity
-  name: prototype pulse lmg
+  name: MK-I Solstice
   parent: [BaseWeaponBattery, BaseGunWieldable, BaseCentcommContraband]
   id: WeaponPulseLMG
-  description: a pulse rifle with a bit more dakka.
+  description: a prototype pulse lmg.
   components:
   - type: Appearance
   - type: Sprite
