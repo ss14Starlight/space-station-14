@@ -22,7 +22,7 @@ borg-ui-charge-label = Charge: {$charge}%
 borg-ui-no-brain = No brain present
 borg-ui-remove-battery = Remove
 # Starlight start
-borg-ui-modules-label = Innate Modules:
+borg-ui-modules-label = Default Modules:
 # Starlight end
 borg-ui-module-counter = {$actual}/{$max}
 
