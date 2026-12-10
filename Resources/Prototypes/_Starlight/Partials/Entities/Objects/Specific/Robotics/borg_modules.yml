@@ -179,11 +179,10 @@
   components:
   - type: ItemBorgModule
     hands:
+    - !CombineIndex:5
+      item: RCDXeno
     - !Index:5
       item: SprayPainterBorg
-    - !Index:6
-      item: RCDXeno
-    - !Remove 'RCDRecharging'
 
 - type: !PartialOnly entity
   id: XenoborgModuleConstruction
