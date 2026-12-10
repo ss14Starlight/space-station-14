@@ -32,7 +32,6 @@
         Piercing: 0.9
         Shock: 0.8 #SL - same as engi suit
         Heat: 0.65 #SL
-        Cold: 0.85 #Starlight
         Caustic: 0.5 #SL - same as engi suit
         Radiation: 0.5
   - type: ClothingSpeedModifier
@@ -71,7 +70,6 @@
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
-        Cold: 0.85 #Starlight
         Shock: 0.8
         Caustic: 0.5
         Radiation: 0.2
@@ -109,7 +107,6 @@
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
-        Cold: 0.85 #Starlight
         Radiation: 0.3 #salv is supposed to have radiation hazards in the future
         Caustic: 0.8
   - type: ClothingSpeedModifier
@@ -152,7 +149,6 @@
         Piercing: 0.8
         # end region starlight
         Heat: 0.7
-        Cold: 0.85 #Starlight
         Radiation: 0.3
         Caustic: 0.7
   - type: ClothingSpeedModifier
@@ -190,7 +186,6 @@
         Slash: 0.65 #SL change: thick goliath plates! resistant to slashing
         Piercing: 0.5
         Heat: 0.7 #Goliath hide gets grilled instead of you
-        Cold: 0.85 #Starlight
         Radiation: 0.3
         Caustic: 0.7 # Starlight change: Goliath hide gets slagged instead of you
   - type: ClothingSpeedModifier
@@ -232,7 +227,6 @@
         Slash: 0.65
         Piercing: 0.65
         Heat: 0.6
-        Cold: 0.85 #Starlight
         Radiation: 0.3
         Caustic: 0.8
   - type: ClothingSpeedModifier
@@ -301,7 +295,6 @@
         Slash: 0.6
         Piercing: 0.6
         Heat: 0.7 # Starlight Edit
-        Cold: 0.85 #Starlight
         Caustic: 0.7
     staminaModifier: 0.7
   - type: ClothingSpeedModifier
@@ -341,7 +334,6 @@
         Slash: 0.6
         Piercing: 0.6 # Starlight edit
         Heat: 0.7 # Starlight Edit
-        Cold: 0.85 #Starlight
         Caustic: 0.7
     staminaModifier: 0.7
   - type: ZombificationResistance
@@ -387,7 +379,6 @@
         Slash: 0.5
         Piercing: 0.6
         Heat: 0.7 # Starlight Edit
-        Cold: 0.85 #Starlight
         Caustic: 0.7
     staminaModifier: 0.7
   - type: ClothingSpeedModifier
@@ -429,7 +420,6 @@
         Slash: 0.8
         Piercing: 0.6
         Heat: 0.5
-        Cold: 0.85 #Starlight
         Radiation: 0.5
         Caustic: 0.6
     staminaModifier: 0.6
@@ -474,7 +464,6 @@
         Slash: 0.8
         Piercing: 0.8
         Heat: 0.4
-        Cold: 0.75 #Starlight
         Radiation: 0.0
         Caustic: 0.7
   - type: ClothingSpeedModifier
@@ -550,7 +539,6 @@
         Slash: 0.8
         Piercing: 0.9
         Heat: 0.3
-        Cold: 0.85 #Starlight
         Radiation: 0.1
         Caustic: 0.2
   - type: ExplosionResistance
@@ -604,7 +592,6 @@
         Heat: 0.7 # Starlight Edit
         Radiation: 0.5
         Caustic: 0.6
-        Cold: 0.80 #Starlight
     staminaModifier: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -671,7 +658,6 @@
         Slash: 0.8
         Piercing: 0.9
         Heat: 0.9
-        Cold: 0.85 #Starlight
         Radiation: 0.5
         Caustic: 0.8
   - type: ClothingSpeedModifier
@@ -717,7 +703,6 @@
         Slash: 0.5
         Piercing: 0.5
         Heat: 0.5
-        Cold: 0.8 #Starlight
         Radiation: 0.5
         Caustic: 0.5
     # Starlight-start
@@ -792,7 +777,6 @@
         Slash: 0.6 #SL EDIT
         Piercing: 0.60 #SL EDIT
         Heat: 0.1 #SL EDIT
-        Cold: 0.85 #Starlight
         Radiation: 0.01
         Caustic: 0.5
     # Starlight-start
@@ -839,7 +823,6 @@
         Slash: 0.4
         Piercing: 0.3
         Heat: 0.5
-        Cold: 0.8 #Starlight
         Radiation: 0.25
         Caustic: 0.4
     # Starlight-start
@@ -888,7 +871,6 @@
         Slash: 0.2
         Piercing: 0.2
         Heat: 0.35 # Starlight edit: 0.2 -> 0.35
-        Cold: 0.75 #Starlight RIP temp gun meta
         Radiation: 0.2
         Caustic: 0.2
     # Starlight-start
@@ -939,7 +921,6 @@
         Slash: 0.6
         Piercing: 0.4
         Heat: 0.25
-        Cold: 0.80 #Starlight
         Radiation: 0.25
         Caustic: 0.75
   - type: ClothingSpeedModifier
@@ -980,7 +961,6 @@
         Slash: 0.95
         Piercing: 1
         Heat: 0.5
-        Cold: 0.85 #Starlight
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
@@ -1014,7 +994,6 @@
         Slash: 0.8
         Piercing: 0.9
         Heat: 0.4
-        Cold: 0.85 #Starlight
         Caustic: 0.75
   - type: ClothingSpeedModifier
     walkModifier: 0.6
@@ -1053,7 +1032,6 @@
         Slash: 0.55
         Piercing: 0.55
         Heat: 0.55
-        Cold: 0.8
         Caustic: 0.6
     staminaModifier: 0.5
     # Starlight-end
