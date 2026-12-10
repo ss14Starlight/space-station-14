@@ -54,3 +54,6 @@ borg-reset-chassis-popup = {CAPITALIZE($name)} reverts back to a blank chassis!
 borg-type-unselected-transponder = cyborg
 borg-type-unselected-name = Unselected
 borg-type-unselected-desc = A blank chassis that has not picked a type yet.
+
+# Modules
+borg-ui-swappable-modules-label = Swappable modules:

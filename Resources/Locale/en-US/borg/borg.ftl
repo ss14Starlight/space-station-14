@@ -21,7 +21,9 @@ borg-ui-menu-title = Cyborg Interface
 borg-ui-charge-label = Charge: {$charge}%
 borg-ui-no-brain = No brain present
 borg-ui-remove-battery = Remove
-borg-ui-modules-label = Modules:
+# Starlight start
+borg-ui-modules-label = Innate Modules:
+# Starlight end
 borg-ui-module-counter = {$actual}/{$max}
 
 # Transponder
