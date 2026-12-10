@@ -156,6 +156,7 @@ public sealed partial class ExplosionSystem
                 var comp = EnsureComp<TimedDespawnComponent>(_activeExplosion.VisualEnt);
                 comp.Lifetime = _cfg.GetCVar(CCVars.ExplosionPersistence);
                 _appearance.SetData(_activeExplosion.VisualEnt, ExplosionAppearanceData.Progress, int.MaxValue);
+                _aftermath.OnExplosionFinished(_activeExplosion.VisualEnt); // Starlight
                 _activeExplosion = null;
             }
 #if EXCEPTION_TOLERANCE

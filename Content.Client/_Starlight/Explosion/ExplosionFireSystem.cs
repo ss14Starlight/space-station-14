@@ -16,13 +16,17 @@ public sealed partial class ExplosionFireSystem : EntitySystem
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ParticleSystem _particles = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     private static readonly ProtoId<ParticleEffectPrototype> SparksEffect = "ExplosionSparks";
     private static readonly ProtoId<ParticleEffectPrototype> DebrisEffect = "ExplosionDebris";
 
     private const float SweepTime = 0.45f;
-    private const float TileLifetime = 5f;
+    private const float DefaultTileLifetime = 5f;
     private const float FullIntensity = 6f;
+    private const float SmokeBuildTime = 0.4f;
+    private const float FireAfterglowLifetime = 3f;
+    private const float FireAfterglowIntensity = 0.4f;
 
     public readonly List<Blast> Blasts = new();
 
@@ -51,10 +55,34 @@ public sealed partial class ExplosionFireSystem : EntitySystem
         var now = _timing.CurTime;
         for (var i = Blasts.Count - 1; i >= 0; i--)
         {
-            if (now < Blasts[i].End)
+            var blast = Blasts[i];
+            if (blast.End == null)
+            {
+                if (!Exists(blast.VisualEntity))
+                {
+                    blast.Field.Dispose();
+                    Blasts.RemoveAt(i);
+                    continue;
+                }
+
+                if (!_appearance.TryGetData(blast.VisualEntity, ExplosionAppearanceData.Progress, out int progress)
+                    || progress != int.MaxValue)
+                {
+                    continue;
+                }
+
+                if (blast.SmokeUntilFinished)
+                    blast.CompletedAfterStart = (float) (now - blast.Start).TotalSeconds;
+
+                blast.End = blast.SmokeUntilFinished
+                    ? now + TimeSpan.FromSeconds(FireAfterglowLifetime)
+                    : now + TimeSpan.FromSeconds(DefaultTileLifetime);
+            }
+
+            if (now < blast.End.Value)
                 continue;
 
-            Blasts[i].Field.Dispose();
+            blast.Field.Dispose();
             Blasts.RemoveAt(i);
         }
     }
@@ -73,24 +101,29 @@ public sealed partial class ExplosionFireSystem : EntitySystem
             return;
 
         Vector3? tint = null;
-        if (_proto.TryIndex<ExplosionPrototype>(comp.ExplosionType, out var type) && type.FireColor is { } fireColor)
+        var smokeUntilFinished = false;
+        if (_proto.TryIndex<ExplosionPrototype>(comp.ExplosionType, out var type))
         {
-            var linear = Color.FromSrgb(fireColor);
-            tint = new Vector3(linear.R, linear.G, linear.B);
+            if (type.FireColor is { } fireColor)
+            {
+                var linear = Color.FromSrgb(fireColor);
+                tint = new Vector3(linear.R, linear.G, linear.B);
+            }
+
+            smokeUntilFinished = type.SmokeUntilExplosionFinished;
         }
 
         var ringDelay = Math.Clamp(SweepTime / count, 0.01f, 0.035f);
         var start = _timing.CurTime;
-        var end = start + TimeSpan.FromSeconds((count * ringDelay) + TileLifetime);
 
         foreach (var (grid, tiles) in comp.Tiles)
         {
-            Blasts.Add(new Blast(comp.Epicenter.MapId, grid, Matrix3x2.Identity, 1, tiles, comp.Intensity, start, end, ringDelay, tint));
+            Blasts.Add(new Blast(ent.Owner, comp.Epicenter.MapId, grid, Matrix3x2.Identity, 1, tiles, comp.Intensity, start, null, ringDelay, smokeUntilFinished, tint));
         }
 
         if (comp.SpaceTiles != null)
         {
-            Blasts.Add(new Blast(comp.Epicenter.MapId, null, comp.SpaceMatrix, comp.SpaceTileSize, comp.SpaceTiles, comp.Intensity, start, end, ringDelay, tint));
+            Blasts.Add(new Blast(ent.Owner, comp.Epicenter.MapId, null, comp.SpaceMatrix, comp.SpaceTileSize, comp.SpaceTiles, comp.Intensity, start, null, ringDelay, smokeUntilFinished, tint));
         }
 
         // Bigger blasts throw more sparks further.
@@ -119,10 +152,29 @@ public sealed partial class ExplosionFireSystem : EntitySystem
         var burn = MathF.Exp(-MathF.Max(age - 0.05f, 0f) / (0.25f + (0.4f * strength)));
         var heat = strength * flare * burn;
 
+        var afterglowFade = 1f;
+        if (blast.CompletedAfterStart is { } completedAfterStart)
+        {
+            var afterglowAge = sinceStart - completedAfterStart;
+            afterglowFade = Math.Clamp(1f - (afterglowAge / FireAfterglowLifetime), 0f, 1f);
+        }
+
+        if (blast.SmokeUntilFinished && age >= SmokeBuildTime)
+            heat = Math.Max(heat, FireAfterglowIntensity * afterglowFade);
+
         // Open-space blasts render fire only, so they produce no smoke.
+        // Configured cover smoke and fire hold until completion, then fade together.
+        var smokeAge = MathF.Min(age, blast.SmokeUntilFinished ? SmokeBuildTime : DefaultTileLifetime);
+        var smokeStrength = blast.SmokeUntilFinished ? 1f : strength;
+        var smokeDecay = blast.SmokeUntilFinished
+            ? 1f
+            : MathF.Exp(-MathF.Max(smokeAge - SmokeBuildTime, 0f) / 1.4f);
+        if (blast.SmokeUntilFinished)
+            smokeDecay *= afterglowFade;
+
         var smoke = blast.Grid is null
             ? 0f
-            : strength * Smooth(0.05f, 0.4f, age) * MathF.Exp(-MathF.Max(age - 0.4f, 0f) / 1.4f) * 0.9f;
+            : smokeStrength * Smooth(0.05f, SmokeBuildTime, smokeAge) * smokeDecay * 0.9f;
         return (heat, smoke);
     }
 
@@ -136,6 +188,7 @@ public sealed partial class ExplosionFireSystem : EntitySystem
     /// Tiles of one explosion on one grid, or in open space when <see cref="Grid"/> is null.
     /// </summary>
     public sealed class Blast(
+        EntityUid visualEntity,
         MapId map,
         EntityUid? grid,
         Matrix3x2 spaceMatrix,
@@ -143,10 +196,12 @@ public sealed partial class ExplosionFireSystem : EntitySystem
         Dictionary<int, List<Vector2i>> tiles,
         List<float> intensity,
         TimeSpan start,
-        TimeSpan end,
+        TimeSpan? end,
         float ringDelay,
+        bool smokeUntilFinished,
         Vector3? tint)
     {
+        public readonly EntityUid VisualEntity = visualEntity;
         public readonly MapId Map = map;
         public readonly EntityUid? Grid = grid;
         public readonly Matrix3x2 SpaceMatrix = spaceMatrix;
@@ -154,8 +209,10 @@ public sealed partial class ExplosionFireSystem : EntitySystem
         public readonly Dictionary<int, List<Vector2i>> Tiles = tiles;
         public readonly List<float> Intensity = intensity;
         public readonly TimeSpan Start = start;
-        public readonly TimeSpan End = end;
+        public TimeSpan? End = end;
         public readonly float RingDelay = ringDelay;
+        public readonly bool SmokeUntilFinished = smokeUntilFinished;
+        public float? CompletedAfterStart;
         public readonly Vector3? Tint = tint;
         public readonly TileField Field = new();
     }
