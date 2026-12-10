@@ -26,6 +26,12 @@
   - type: BatteryAmmoProvider
     proto: RedLaserBeam
     fireCost: 5
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: RedLaserBeam
+      fireCost: 5
+    - proto: DestroyBeam
+      fireCost: 150
   - type: Battery
     maxCharge: 3000
     startingCharge: 3000
