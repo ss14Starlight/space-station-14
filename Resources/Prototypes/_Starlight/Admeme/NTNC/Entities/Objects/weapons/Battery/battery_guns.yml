@@ -32,10 +32,6 @@
       fireCost: 5
     - proto: DestroyBeam
       fireCost: 30
-  - type: GunFireModeSounds
-    sounds:
-      2:
-        path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
   - type: Battery
     maxCharge: 3000
     startingCharge: 3000
