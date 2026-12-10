@@ -58,6 +58,14 @@
               amount: 2
               doAfter: 4
 
+        - to: miningWindowDiagonal
+          steps: 
+            - material: MetalRod
+              amount: 4
+            - material: ReinforcedGlass
+              amount: 2
+              doAfter: 4
+
 
     - node: shuttleWindowDiagonal
       entity: ShuttleWindowDiagonal
@@ -70,6 +78,37 @@
             - !type:GivePrototype
               prototype: SheetPlasteel1
               amount: 2
+            - !type:DeleteEntity {}
+          steps:
+          #To-Do: Add deconstruct visuals
+            - tool: Welding
+              doAfter: 6
+            - tool: Screwing
+              doAfter: 2
+            - tool: Prying
+              doAfter: 3
+            - tool: Welding
+              doAfter: 5
+            - tool: Screwing
+              doAfter: 1
+            - tool: Prying
+              doAfter: 2
+            - tool: Welding
+              doAfter: 4
+            - tool: Anchoring
+              doAfter: 1
+
+    - node: miningWindowDiagonal
+      entity: MiningWindowDiagonal
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: SheetRGlass1
+              amount: 2
+            - !type:GivePrototype
+              prototype: PartRodMetal1
+              amount: 4
             - !type:DeleteEntity {}
           steps:
           #To-Do: Add deconstruct visuals

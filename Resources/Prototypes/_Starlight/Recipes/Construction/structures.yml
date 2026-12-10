@@ -477,7 +477,7 @@
 
 - type: construction
   id: ShuttleWindowDiagonal
-  name: construction-recipe-Shuttle-Window-Diagonal
+  name: construction-recipe-shuttle-window-diagonal
   graph: WindowDiagonal
   startNode: start
   targetNode: shuttleWindowDiagonal
@@ -490,3 +490,32 @@
     - !type:EmptyOrWindowValidInTile
     - !type:NoWindowsInTile
 
+- type: construction
+  id: MiningWindowDiagonal
+  name: construction-recipe-mining-window-diagonal
+  graph: WindowDiagonal
+  startNode: start
+  targetNode: miningWindowDiagonal
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+
+- type: construction
+  id: MiningWindow
+  name: construction-recipe-mining-window
+  graph: Window
+  startNode: start
+  targetNode: miningWindow
+  category: construction-category-structures
+  canBuildInImpassable: true
+  conditions:
+    - !type:EmptyOrWindowValidInTile
+    - !type:NoWindowsInTile
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
