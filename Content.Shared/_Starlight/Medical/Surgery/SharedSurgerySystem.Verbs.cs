@@ -13,7 +13,6 @@ namespace Content.Shared._Starlight.Medical.Surgery;
 
 public abstract partial class SharedSurgerySystem
 {
-    [Dependency] private IPrototypeManager _verbPrototypes = default!;
     [Dependency] private SharedUserInterfaceSystem _sharedUi = default!;
 
     private readonly List<SurgeryToolUse> _surgeryToolUses = [];
@@ -50,7 +49,7 @@ public abstract partial class SharedSurgerySystem
     {
         _surgeryToolUses.Clear();
 
-        foreach (var proto in _verbPrototypes.EnumeratePrototypes<EntityPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (!proto.TryComp<SurgeryComponent>(out var surgery, _compFactory))
                 continue;
@@ -58,7 +57,7 @@ public abstract partial class SharedSurgerySystem
             var tools = new HashSet<Type>();
             foreach (var stepId in surgery.Steps)
             {
-                if (!_verbPrototypes.TryIndex<EntityPrototype>(stepId, out var stepProto)
+                if (!ProtoMan.TryIndex<EntityPrototype>(stepId, out var stepProto)
                     || !stepProto.TryComp<SurgeryStepComponent>(out var step, _compFactory)
                     || step.Tools == null)
                     continue;
@@ -144,6 +143,33 @@ public abstract partial class SharedSurgerySystem
 
         return false;
     }
+
+    public bool IsStandInOnlyTool(EntityUid tool)
+        => IsStandInOnly(AllComps(tool).OfType<ISurgeryToolComponent>());
+
+    public bool HasOnlyStandInTools(EntityUid user, out EntityUid? standInTool)
+    {
+        standInTool = null;
+        if (!TryComp<HandsComponent>(user, out var hands))
+            return false;
+
+        foreach (var held in _hands.EnumerateHeld((user, hands)))
+        {
+            var comps = AllComps(held).OfType<ISurgeryToolComponent>().ToList();
+            if (comps.Count == 0)
+                continue;
+
+            if (!IsStandInOnly(comps))
+                return false;
+
+            standInTool ??= held;
+        }
+
+        return standInTool is not null;
+    }
+
+    private static bool IsStandInOnly(IEnumerable<ISurgeryToolComponent> comps)
+        => comps.Any() && comps.All(t => t.SuccessRate < 1f);
 
     private void OpenSurgeryUi(EntityUid user, EntityUid target)
     {

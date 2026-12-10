@@ -1,10 +1,15 @@
 using System.Linq;
+using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
+using Content.Server.Popups;
 using Content.Shared.Body.Part;
 using Content.Shared._Starlight.Medical.Surgery;
 using Content.Shared._Starlight.Medical.Surgery.Events;
+using Content.Shared.Interaction;
 using Content.Shared.Prototypes;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Chat;
+using Robust.Shared.Player;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
@@ -22,7 +27,9 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     [Dependency] private BodySystem _body = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private PopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private ContainerSystem _containers = default!;
     [Dependency] private SleepingSystem _sleeping = default!;
@@ -33,6 +40,9 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     {
         base.Initialize();
         InitializeSteps();
+
+        SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnToolAfterInteract);
+        SubscribeNetworkEvent<SetSurgeryUiAccessEvent>(OnSetSurgeryUiAccess);
 
         LoadPrototypes();
     }
@@ -90,6 +100,53 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     }
 
     protected override void OnSurgeryPrototypesReloaded() => LoadPrototypes();
+
+    private void OnSetSurgeryUiAccess(SetSurgeryUiAccessEvent args, EntitySessionEventArgs session)
+    {
+        if (session.SenderSession.AttachedEntity is not { } player)
+            return;
+
+        var comp = EnsureComp<SurgeryUiAccessComponent>(player);
+        comp.Alternative = args.Alternative;
+        Dirty(player, comp);
+    }
+
+    private void OnToolAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
+    {
+        var user = args.User;
+        if (args.Handled ||
+            !args.CanReach ||
+            args.Target == null ||
+            _ui.IsUiOpen(user, SurgeryUIKey.Key, user) ||
+            !HasComp<SurgeryTargetComponent>(args.Target)) return;
+
+        if (user == args.Target)
+        {
+            _popup.PopupEntity(Loc.GetString("surgery-self"), user, user);
+            return;
+        }
+
+        if (TryComp<SurgeryUiAccessComponent>(user, out var access) && access.Alternative)
+            return;
+
+        args.Handled = true;
+        _ui.OpenUi(args.Target.Value, SurgeryUIKey.Key, user);
+
+        RefreshUI(args.Target.Value);
+    }
+
+    protected override void OnRequestSurgeryAltOpenHint(Entity<SurgeryTargetComponent> ent, ref RequestSurgeryAltOpenHintBuiMsg args)
+    {
+        var user = args.Actor;
+        if (!TryGetEntity(args.Tool, out var tool)
+            || tool is not { } resolvedTool
+            || !IsStandInOnlyTool(resolvedTool)
+            || !TryComp<ActorComponent>(user, out var actor))
+            return;
+
+        var msg = Loc.GetString("surgery-alt-open-hint");
+        _chatManager.ChatMessageToOne(ChatChannel.Server, msg, msg, user, false, actor.PlayerSession.Channel);
+    }
 
     private void LoadPrototypes()
     {

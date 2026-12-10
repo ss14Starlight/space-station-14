@@ -23,3 +23,9 @@ public sealed class SurgeryStepChosenBuiMsg : BoundUserInterfaceMessage
     public required EntProtoId Surgery { get; init; }
     public required EntProtoId Step { get; init; }
 }
+
+[Serializable, NetSerializable]
+public sealed class RequestSurgeryAltOpenHintBuiMsg : BoundUserInterfaceMessage
+{
+    public required NetEntity Tool { get; init; }
+}

@@ -1,4 +1,5 @@
 surgery-verb-perform = Perform Surgery
+surgery-self = You can't perform surgery on yourself!
 surgery-examine-verb-text = Surgical Use
 surgery-examine-header =
     This item can be used to perform surgery.
@@ -16,6 +17,7 @@ surgery-tool-reliability-very-low = It carries a [color=lightblue]very high risk
 surgery-tool-reliability-abysmal = It carries an [color=lightblue]extremely high risk of failure[/color].
 surgery-hand-shook = Because of a carelessly chosen tool, your hand shook. You need to start this step all over again!
 surgery-reagent-fail = Because of a carelessly chosen reagent, it didn't bond properly! You need to start this step all over again!
+surgery-alt-open-hint = Did you accidentally open the surgery UI? To stop opening the menu when left-clicking with tools, enable [bold]"{ ui-options-surgery-alternative-access }"[/bold] under { ui-options-title } > { ui-options-tab-misc } > { ui-options-general-surgery }.
 
 surgery-ui-window-title = Surgery
 surgery-ui-window-title-part = Surgery - { $part }
