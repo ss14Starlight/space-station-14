@@ -179,8 +179,10 @@
   components:
   - type: ItemBorgModule
     hands:
-    - !Index:5 'SprayPainterBorg'
-    - !Index:6 'RCDXeno'
+    - !Index:5
+      item: 'SprayPainterBorg'
+    - !Index:6
+      item: 'RCDXeno'
     - !Remove 'RCDRecharging'
 
 - type: !PartialOnly entity

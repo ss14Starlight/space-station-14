@@ -185,11 +185,11 @@ public sealed partial class BorgMenu : FancyWindow
             // Starlight start
             if(moduleComponent.DefaultModule)
             {
-                SwappableModuleContainer.AddChild(control);
+                ModuleContainer.AddChild(control);
             }
             else
             {
-                ModuleContainer.AddChild(control);
+                SwappableModuleContainer.AddChild(control);
             }
             // Starlight end
             _modules.Add(module);
