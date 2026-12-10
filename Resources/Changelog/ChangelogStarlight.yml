@@ -1,20 +1,6 @@
 Entries:
 - author: Celestial3rror404
   changes:
-  - message: Salicylic Acid, a brute chem that is stronger than Bic and functions as a painkiller, but only works when digested.
-    type: Add
-  id: 410873
-  time: '2026-11-28T06:38:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7404
-- author: Celestial3rror404
-  changes:
-  - message: Synthol, a burn chem that slowly cools you down to normal and treats a variety of burns, but only works when digested.
-    type: Add
-  id: 410874
-  time: '2026-11-28T06:38:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7404
-- author: Celestial3rror404
-  changes:
   - message: Mint extract can now be processed in a chemical reaction to create menthol, a key ingredient in synthol.
     type: Tweak
   id: 410875
@@ -2799,4 +2785,18 @@ Entries:
   id: 411272
   time: '2026-12-10T06:36:15.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7779
+- author: Floximo
+  changes:
+  - message: APC behave now much smarter in low power situations.
+    type: Add
+  id: 411273
+  time: '2026-12-10T07:10:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7715
+- author: Floximo
+  changes:
+  - message: APC refresh their icons now correctly, even if not directly watched.
+    type: Fix
+  id: 411274
+  time: '2026-12-10T07:10:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7715
 Order: -1
