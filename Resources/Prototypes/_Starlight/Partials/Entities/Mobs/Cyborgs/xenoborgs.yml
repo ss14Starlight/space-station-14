@@ -12,22 +12,20 @@
     - !CombineIndex:0 state: borg
     - !CombineIndex:1 state: borg_e
     - !CombineIndex:2 state: borg_l
-  - type: BorgChassis
-    maxModules: 8
-    hasMindState: borg_e
-    noMindState: borg_e_r
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-      borg_module:
-      - !Index:3 'XenoborgModuleRCD'
-      - !Remove 'BorgModuleRCD'
   - type: ItemSlots
     slots:
       cell_slot:
         blacklist:
           tags:
           - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
   - type: ShowHealthBars
     damageContainers:
     - IPC
@@ -66,6 +64,10 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
   - type: ItemSlots
     slots:
       cell_slot:
@@ -94,6 +96,11 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleSpaceMovement
   - type: ItemSlots
     slots:
       cell_slot:
@@ -104,6 +111,12 @@
 - type: !PartialOnly entity
   id: XenoborgStealth
   suffix: Empty Chassis
+  components:
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleChameleonProjector
 
 - type: !PartialOnly entity
   id: XenoborgEngiPrinted
@@ -115,10 +128,11 @@
         blacklist:
           tags:
           - MechReactor
-  - type: ContainerFill
-    containers:
-      borg_module:
-      - !Index:3 XenoborgModuleRCD
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
 
 - type: !PartialOnly entity
   id: XenoborgHeavyPrinted
@@ -130,6 +144,10 @@
         blacklist:
           tags:
           - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
 
 - type: !PartialOnly entity
   id: XenoborgScoutPrinted
@@ -141,6 +159,11 @@
         blacklist:
           tags:
           - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleSpaceMovement
 
 - type: !PartialOnly entity
   id: XenoborgStealthPrinted
@@ -152,3 +175,8 @@
         blacklist:
           tags:
           - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleChameleonProjector
