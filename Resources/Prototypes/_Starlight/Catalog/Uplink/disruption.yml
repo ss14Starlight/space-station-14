@@ -17,19 +17,6 @@
           - NukeOpsUplink
 
 - type: listing
-  id: UplinkEcronizer
-  name: uplink-ecronizer-name
-  description: uplink-ecronizer-desc
-  productEntity: Ecronizer
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 2
-  cost:
-    Telecrystal: 4
-  categories:
-    - UplinkDisruption
-
-- type: listing
   id: UplinkLubeGrenade
   name: uplink-lube-grenade-name
   description: uplink-lube-grenade-desc
@@ -151,3 +138,18 @@
     blacklist:
       components:
       - SurplusBundle
+
+- type: listing
+  id: UplinkGorillaGrenade
+  name: uplink-gorilla-grenade-name
+  description: uplink-gorilla-grenade-desc
+  productEntity: ApeGrenade
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 5
+  cost:
+    Telecrystal: 8
+  categories:
+    - UplinkDisruption
+  conditions:
+    - !type:StoreWhitelistCondition

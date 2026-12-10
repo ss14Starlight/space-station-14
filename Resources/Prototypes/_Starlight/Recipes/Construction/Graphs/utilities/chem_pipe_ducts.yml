@@ -1,0 +1,291 @@
+- type: constructionGraph
+  id: DuctsPipesStarlight
+  start: start
+  graph:
+  - node: start
+    edges:
+      - to: straight
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: straightAlt1
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: straightAlt2
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: bend
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: bendAlt1
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: bendAlt2
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: tJunction
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: tJunctionAlt1
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: tJunctionAlt2
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: fourway
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: fourwayAlt1
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: fourwayAlt2
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+      - to: manifold
+        steps:
+          - material: Plastic
+            amount: 1
+            doAfter: 1
+
+  - node: straight
+    entity: PlumbingDuctStraight
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: straightAlt1
+    entity: PlumbingDuctStraightAlt1
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: straightAlt2
+    entity: PlumbingDuctStraightAlt2
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: bend
+    entity: PlumbingDuctBend
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: bendAlt1
+    entity: PlumbingDuctBendAlt1
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: bendAlt2
+    entity: PlumbingDuctBendAlt2
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: tJunction
+    entity: PlumbingDuctTJunction
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: tJunctionAlt1
+    entity: PlumbingDuctTJunctionAlt1
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: tJunctionAlt2
+    entity: PlumbingDuctTJunctionAlt2
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: fourway
+    entity: PlumbingDuctFourway
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: fourwayAlt1
+    entity: PlumbingDuctFourwayAlt1
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: fourwayAlt2
+    entity: PlumbingDuctFourwayAlt2
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+  - node: manifold
+    entity: PlumbingDuctManifold
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Welding
+        doAfter: 1

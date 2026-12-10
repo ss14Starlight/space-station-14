@@ -26,13 +26,13 @@ public sealed class StorageBoundUserInterface : BoundUserInterface
         _window = IoCManager.Resolve<IUserInterfaceManager>()
             .GetUIController<StorageUIController>()
             .CreateStorageWindow(this);
-        EntMan.System<RemoteControlInterface>().TryEmbedWindow(this, _window); // Starlight
 
         if (EntMan.TryGetComponent(Owner, out StorageComponent? storage))
         {
             _window.UpdateContainer((Owner, storage));
         }
 
+        EntMan.System<RemoteControlInterface>().TryEmbedWindow(this, _window); // Starlight
         _window.OnClose += Close;
         _window.FlagDirty();
     }
@@ -44,12 +44,15 @@ public sealed class StorageBoundUserInterface : BoundUserInterface
 
     public void Reclaim()
     {
-        if (_window == null)
+        // Starlight - start
+        if (_window is not { } window)
             return;
 
-        _window.OnClose -= Close;
-        _window.Orphan();
+        window.OnClose -= Close;
+        if (!window.Disposed)
+            window.Orphan();
         _window = null;
+        // Starlight - end
     }
 
     protected override void Dispose(bool disposing)

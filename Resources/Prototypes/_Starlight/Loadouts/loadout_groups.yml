@@ -348,6 +348,8 @@
   name: loadout-group-magistrate-neck
   minLimit: 0
   loadouts:
+    - MagistrateCloak
+    - MagistrateCeremonialCloak
     - MagistrateMantle
 
 - type: loadoutGroup
@@ -744,6 +746,8 @@
   - CommonSatchel
   - CommonDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: MiningSpecialistPDA

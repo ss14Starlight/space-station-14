@@ -22,6 +22,7 @@ using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -29,6 +30,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 using PullableComponent = Content.Shared.Movement.Pulling.Components.PullableComponent;
 using PullerComponent = Content.Shared.Movement.Pulling.Components.PullerComponent;
 using Content.Shared._ES.Sparks;
@@ -37,9 +39,11 @@ namespace Content.Server.Electrocution;
 
 public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 {
+    [Dependency] private VehicleSystem _rideVehicles = default!; // Starlight
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private MeleeWeaponSystem _meleeWeapon = default!;
@@ -215,15 +219,20 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         if (!_random.Prob(electrified.Probability))
             return false;
 
+        if (electrified.ShockDelay != null && electrified.NextShock > _timing.CurTime)
+            return false;
+
         EnsureComp<ActivatedElectrifiedComponent>(uid);
         _appearance.SetData(uid, ElectrifiedVisuals.ShowSparks, true);
 
+        targetUid = _rideVehicles.GetExposedOperatorOrSelf(targetUid); // Starlight
         siemens *= electrified.SiemensCoefficient;
         if (!DoCommonElectrocutionAttempt(targetUid, uid, ref siemens) || siemens <= 0)
             return false; // If electrocution would fail, do nothing.
 
         var targets = new List<(EntityUid entity, int depth)>();
         GetChainedElectrocutionTargets(targetUid, targets);
+        var shockedAnyTarget = false; // Starlight, apply cooldown if any target in the chain is shocked
         if (!electrified.RequirePower || electrified.UsesApcPower)
         {
             var lastRet = true;
@@ -238,7 +247,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     true,
                     electrified.SiemensCoefficient
                 );
+                shockedAnyTarget |= lastRet; // Starlight
             }
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
+
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }
@@ -267,7 +280,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     TimeSpan.FromSeconds(electrified.ShockTime * MathF.Pow(RecursiveTimeMultiplier, depth) * timeScalar),
                     true,
                     electrified.SiemensCoefficient);
+                shockedAnyTarget |= lastRet; // Starlight
             }
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
+
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }

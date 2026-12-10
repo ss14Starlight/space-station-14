@@ -1,6 +1,8 @@
 - type: !PartialOnly entity
   id: BaseMech
   components:
+  - type: FootprintOwner
+    alternateStepOffset: 0.2
   - type: !Remove AirFilter
   - type: !Remove AirIntake
   - type: !Remove AtmosDevice

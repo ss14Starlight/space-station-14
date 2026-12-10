@@ -1,0 +1,39 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: Abductor
+
+- type: Tag
+  id: AbductorScientist
+
+- type: Tag
+  id: AdminSpawnedPlayer # Signifies that this player entity was spawned via the "Spawn here" admin verb.
+
+- type: Tag
+  id: BypassUserTagChecks
+
+- type: Tag
+  id: CantBecomeRevolutionary
+
+- type: Tag
+  id: CantInteract
+
+- type: Tag
+  id: Ghost
+
+- type: Tag
+  id: IgnoreMele
+
+- type: Tag
+  id: Inedible # Prevents something from being eaten using DevourSystem, but only if on the direct target (e.g. doesn't apply if in inventory of target)
+
+- type: Tag
+  id: LoneOpsUplink
+
+- type: Tag
+  id: Nexus
+
+- type: Tag
+  id: StutterImmune
+
+- type: Tag
+  id: Wizard

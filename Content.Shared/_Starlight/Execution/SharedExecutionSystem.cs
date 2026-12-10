@@ -1,12 +1,9 @@
-using Content.Shared.ActionBlocker;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
-using Content.Shared.Execution;
 using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
@@ -18,105 +15,126 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Starlight.Execution;
+// ReSharper disable CheckNamespace
+namespace Content.Shared.Execution;
 
-/// <summary>
-///     Predicted verbs for violently murdering cuffed or crit creatures.
-/// </summary>
-public sealed partial class SharedExecutionSystem : EntitySystem
+public sealed partial class SharedExecutionSystem
 {
-    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedGunSystem _gunSystem = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
 
     private static readonly ProtoId<ToolQualityPrototype> SlicingQuality = "Slicing";
 
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
+    /// <summary>
+    /// Settings used for weapons that can execute but have no <see cref="ExecutionComponent"/>.
+    /// </summary>
+    private static readonly ExecutionComponent DefaultExecution = new();
 
-        SubscribeLocalEvent<ToolComponent, GetVerbsEvent<UtilityVerb>>(OnGetInteractionVerbsMelee);
-        SubscribeLocalEvent<GunComponent, GetVerbsEvent<UtilityVerb>>(OnGetInteractionVerbsGun);
+    /// <summary>
+    /// Returns the execution settings of the weapon, or the defaults if it has none.
+    /// </summary>
+    public ExecutionComponent GetExecutionSettings(EntityUid weapon)
+        => CompOrNull<ExecutionComponent>(weapon) ?? DefaultExecution;
+
+    /// <summary>
+    /// True if the weapon uses the Starlight execution flow instead of the upstream one.
+    /// </summary>
+    public bool HasStarlightExecution(EntityUid weapon)
+        => HasComp<GunComponent>(weapon) || _tool.HasQuality(weapon, SlicingQuality);
+
+    public bool CanBeExecutedWithMelee(EntityUid weapon, EntityUid victim, EntityUid user)
+    {
+        if (!CanBeExecuted(victim, user))
+            return false;
+
+        if (!TryComp<ToolComponent>(weapon, out var tool) || !_tool.HasQuality(weapon, SlicingQuality, tool))
+            return false;
+
+        // We must be able to actually hurt people with the weapon
+        if (!TryComp<MeleeWeaponComponent>(weapon, out var melee) || melee.Damage.GetTotal() <= FixedPoint2.Zero)
+            return false;
+
+        return true;
     }
 
-    private void OnGetInteractionVerbsMelee(EntityUid uid, ToolComponent comp, GetVerbsEvent<UtilityVerb> args)
+    public bool CanBeExecutedWithGun(EntityUid weapon, EntityUid victim, EntityUid user)
+    {
+        if (!CanBeExecuted(victim, user))
+            return false;
+
+        // We must be able to actually fire the gun
+        if (!TryComp<GunComponent>(weapon, out var gun) || !_gun.CanShoot(gun))
+            return false;
+
+        if (_appearance.TryGetData(weapon, AmmoVisuals.BoltClosed, out bool boltClosed) && !boltClosed)
+            return false;
+
+        return true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGetInteractionVerbsMelee(Entity<ToolComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
     {
         if (args.Hands == null || args.Using == null || !args.CanAccess || !args.CanInteract ||
-            !_toolSystem.HasQuality(uid, SlicingQuality, comp))
+            !_tool.HasQuality(ent, SlicingQuality, ent.Comp))
             return;
 
         var attacker = args.User;
-        var weapon = args.Using!.Value;
+        var weapon = args.Using.Value;
         var victim = args.Target;
 
         if (!CanBeExecutedWithMelee(weapon, victim, attacker))
             return;
 
-        UtilityVerb verb = new()
-        {
-            Act = () => TryStartExecutionDoAfter(weapon, victim, attacker),
-            Impact = LogImpact.High,
-            Text = attacker == victim ? Loc.GetString("suicide-verb-name") : Loc.GetString("execution-verb-name"),
-            Message = attacker == victim ? Loc.GetString("suicide-verb-message") : Loc.GetString("execution-verb-message"),
-        };
-
-        args.Verbs.Add(verb);
+        args.Verbs.Add(CreateExecutionVerb(attacker, victim, () => TryStartMeleeExecutionDoAfter(weapon, victim, attacker)));
     }
 
-    private void OnGetInteractionVerbsGun(EntityUid uid, GunComponent comp, GetVerbsEvent<UtilityVerb> args)
+    [SubscribeLocalEvent]
+    private void OnGetInteractionVerbsGun(Entity<GunComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
     {
         if (args.Hands == null || args.Using == null || !args.CanAccess || !args.CanInteract)
             return;
 
         var attacker = args.User;
-        var weapon = args.Using!.Value;
+        var weapon = args.Using.Value;
         var victim = args.Target;
 
         if (!CanBeExecutedWithGun(weapon, victim, attacker))
             return;
 
-        UtilityVerb verb = new()
-        {
-            Act = () => TryStartGunExecutionDoafter(weapon, victim, attacker),
-            Impact = LogImpact.High,
-            Text = attacker == victim ? Loc.GetString("suicide-verb-name") : Loc.GetString("execution-verb-name"),
-            Message = attacker == victim ? Loc.GetString("suicide-verb-message") : Loc.GetString("execution-verb-message"),
-        };
-
-        args.Verbs.Add(verb);
+        args.Verbs.Add(CreateExecutionVerb(attacker, victim, () => TryStartGunExecutionDoAfter(weapon, victim, attacker)));
     }
 
-    private void TryStartExecutionDoAfter(EntityUid weapon, EntityUid victim, EntityUid attacker)
+    private UtilityVerb CreateExecutionVerb(EntityUid attacker, EntityUid victim, Action act)
+    {
+        var self = attacker == victim;
+        return new UtilityVerb
+        {
+            Act = act,
+            Impact = LogImpact.High,
+            Text = Loc.GetString(self ? "suicide-verb-name" : "execution-verb-name"),
+            Message = Loc.GetString(self ? "suicide-verb-message" : "execution-verb-message"),
+        };
+    }
+
+    private void TryStartMeleeExecutionDoAfter(EntityUid weapon, EntityUid victim, EntityUid attacker)
     {
         if (!CanBeExecutedWithMelee(weapon, victim, attacker))
             return;
 
+        var settings = GetExecutionSettings(weapon);
+
         if (attacker == victim)
-        {
-            ShowExecutionStartPopup(ExecutionComponent.InternalSelfMeleeExecutionMessage, ExecutionComponent.ExternalSelfMeleeExecutionMessage, attacker, victim, weapon);
-        }
+            ShowPredictedExecutionPopup(settings.InternalSelfExecutionMessage, settings.ExternalSelfExecutionMessage, attacker, victim, weapon);
         else
-        {
-            ShowExecutionStartPopup(ExecutionComponent.InternalMeleeExecutionMessage, ExecutionComponent.ExternalMeleeExecutionMessage, attacker, victim, weapon);
-        }
+            ShowPredictedExecutionPopup(settings.InternalMeleeExecutionMessage, settings.ExternalMeleeExecutionMessage, attacker, victim, weapon);
 
-        var doAfter =
-            new DoAfterArgs(EntityManager, attacker, ExecutionComponent.MeleeDoAfterDuration, new ExecutionDoAfterEvent(), weapon, target: victim, used: weapon)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                NeedHand = true
-            };
-
-        _doAfter.TryStartDoAfter(doAfter);
+        StartExecutionDoAfter(weapon, victim, attacker, settings.DoAfterDuration);
     }
 
-    private void TryStartGunExecutionDoafter(EntityUid weapon, EntityUid victim, EntityUid attacker)
+    private void TryStartGunExecutionDoAfter(EntityUid weapon, EntityUid victim, EntityUid attacker)
     {
         if (!CanBeExecutedWithGun(weapon, victim, attacker))
             return;
@@ -137,84 +155,68 @@ public sealed partial class SharedExecutionSystem : EntitySystem
             return;
         }
 
-        if (attacker == victim)
-        {
-            ShowExecutionStartPopup(ExecutionComponent.InternalSelfGunExecutionMessage, ExecutionComponent.ExternalSelfGunExecutionMessage, attacker, victim, weapon);
-        }
-        else
-        {
-            ShowExecutionStartPopup(ExecutionComponent.InternalGunExecutionMessage, ExecutionComponent.ExternalGunExecutionMessage, attacker, victim, weapon);
-        }
+        var settings = GetExecutionSettings(weapon);
 
-        var doAfter =
-            new DoAfterArgs(EntityManager, attacker, ExecutionComponent.GunDoAfterDuration, new ExecutionDoAfterEvent(), weapon, target: victim, used: weapon)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                NeedHand = true
-            };
+        if (attacker == victim)
+            ShowPredictedExecutionPopup(settings.InternalSelfGunExecutionMessage, settings.ExternalSelfGunExecutionMessage, attacker, victim, weapon);
+        else
+            ShowPredictedExecutionPopup(settings.InternalGunExecutionMessage, settings.ExternalGunExecutionMessage, attacker, victim, weapon);
+
+        StartExecutionDoAfter(weapon, victim, attacker, settings.GunDoAfterDuration);
+    }
+
+    private void StartExecutionDoAfter(EntityUid weapon, EntityUid victim, EntityUid attacker, float duration)
+    {
+        var doAfter = new DoAfterArgs(EntityManager, attacker, duration, new ExecutionDoAfterEvent(), weapon, target: victim, used: weapon)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true
+        };
 
         _doAfter.TryStartDoAfter(doAfter);
     }
 
-    public bool CanBeExecutedWithAny(EntityUid victim, EntityUid attacker)
+    [SubscribeLocalEvent]
+    private void OnMeleeExecutionDoAfter(Entity<ToolComponent> ent, ref ExecutionDoAfterEvent args)
     {
-        // No point executing someone if they can't take damage
-        if (!HasComp<DamageableComponent>(victim))
-            return false;
+        if (args.Handled || args.Cancelled || args.Used == null || args.Target == null)
+            return;
 
-        // You can't execute something that cannot die
-        if (!TryComp<MobStateComponent>(victim, out var mobState))
-            return false;
+        if (!TryComp<MeleeWeaponComponent>(ent, out var melee))
+            return;
 
-        // You're not allowed to execute dead people (no fun allowed)
-        if (_mobState.IsDead(victim, mobState))
-            return false;
+        var attacker = args.User;
+        var victim = args.Target.Value;
+        var weapon = args.Used.Value;
 
-        // You must be able to attack people to execute
-        if (!_actionBlocker.CanAttack(attacker, victim))
-            return false;
+        if (!CanBeExecutedWithMelee(weapon, victim, attacker))
+            return;
 
-        // The victim must be incapacitated to be executed
-        if (victim != attacker && _actionBlocker.CanInteract(victim, null))
-            return false;
+        var settings = GetExecutionSettings(weapon);
 
-        // All checks passed
-        return true;
+        if (attacker == victim)
+        {
+            if (!TryComp<DamageableComponent>(victim, out var damageable))
+                return;
+
+            _audio.PlayPredicted(melee.HitSound, victim, victim);
+            _suicide.ApplyLethalDamage((victim, damageable), melee.Damage);
+            ShowPredictedExecutionPopup(settings.CompleteInternalSelfExecutionMessage, settings.CompleteExternalSelfExecutionMessage, victim, victim, weapon);
+        }
+        else
+        {
+            _damageable.TryChangeDamage(victim, melee.Damage * settings.DamageMultiplier, true);
+            ShowPredictedExecutionPopup(settings.CompleteInternalMeleeExecutionMessage, settings.CompleteExternalMeleeExecutionMessage, attacker, victim, weapon);
+        }
+
+        args.Handled = true;
     }
 
-    public bool CanBeExecutedWithMelee(EntityUid weapon, EntityUid victim, EntityUid user)
-    {
-        if (!CanBeExecutedWithAny(victim, user))
-            return false;
-
-        if (!TryComp<ToolComponent>(weapon, out var tool) || !_toolSystem.HasQuality(weapon, SlicingQuality, tool))
-            return false;
-
-        // We must be able to actually hurt people with the weapon
-        if (!TryComp<MeleeWeaponComponent>(weapon, out var melee) || melee.Damage.GetTotal() <= FixedPoint2.Zero)
-            return false;
-
-        return true;
-    }
-
-    public bool CanBeExecutedWithGun(EntityUid weapon, EntityUid victim, EntityUid user)
-    {
-        if (!CanBeExecutedWithAny(victim, user))
-            return false;
-
-        // We must be able to actually fire the gun
-        if (!TryComp<GunComponent>(weapon, out var gun) || !_gunSystem.CanShoot(gun))
-            return false;
-
-        if (_appearanceSystem.TryGetData(weapon, AmmoVisuals.BoltClosed, out bool boltClosed))
-            if (!boltClosed)
-                return false;
-
-        return true;
-    }
-
-    private void ShowExecutionStartPopup(string internalLocString, string externalLocString, EntityUid attacker, EntityUid victim, EntityUid weapon)
+    /// <summary>
+    /// Shows the internal message to the attacker and the external one to everyone else around.
+    /// </summary>
+    public void ShowPredictedExecutionPopup(string internalLocString, string externalLocString, EntityUid attacker, EntityUid victim, EntityUid weapon)
     {
         var internalMsg = Loc.GetString(internalLocString, ("attacker", Identity.Entity(attacker, EntityManager)), ("victim", Identity.Entity(victim, EntityManager)), ("weapon", weapon));
         var externalMsg = Loc.GetString(externalLocString, ("attacker", Identity.Entity(attacker, EntityManager)), ("victim", Identity.Entity(victim, EntityManager)), ("weapon", weapon));

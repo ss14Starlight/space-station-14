@@ -49,6 +49,7 @@ namespace Content.Client.Examine
 
         private Popup? _examineTooltipOpen;
         private ScreenCoordinates _popupPos;
+        private ScreenCoordinates? _examineScreenPosition; // Starlight
         private CancellationTokenSource? _requestCancelTokenSource;
         private int _idCounter;
 
@@ -184,15 +185,20 @@ namespace Content.Client.Examine
             // since there's probably one open already if it's coming in from the server.
             var entity = GetEntity(ev.EntityUid);
 
+            // Starlight - start
             OpenTooltip(player.Value, entity, out _, out _, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget,
-                _examiningEntity, _examineTooltipRoot, _examineTooltipPopupContainer); // Starlight
+                _examiningEntity, _examineTooltipRoot, _examineTooltipPopupContainer,
+                screenPosition: ev.Id == 0 ? null : _examineScreenPosition);
+            // Starlight - end
             UpdateTooltipInfo(player.Value, entity, ev.Message, ev.Verbs, getVerbs: false);
         }
 
         public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor)
         {
+            // Starlight - start
             OpenTooltip(player, target, out _, out _, centerAtCursor, examiner: _examiningEntity,
-                uiRoot: _examineTooltipRoot, popupContainer: _examineTooltipPopupContainer); // Starlight
+                uiRoot: _examineTooltipRoot, popupContainer: _examineTooltipPopupContainer);
+            // Starlight - end
             UpdateTooltipInfo(player, target, message, getVerbs: getVerbs);
         }
 
@@ -204,7 +210,8 @@ namespace Content.Client.Examine
         public void OpenTooltip(EntityUid player, EntityUid target, out RichTextLabel? nameLabel, out string? name,
             bool centeredOnCursor = true, bool openAtOldTooltip = true, bool knowTarget = true,
             EntityUid? examiner = null, UIRoot? uiRoot = null, // Starlight: optional examiner and uiRoot support
-            PopupContainer? popupContainer = null) // Starlight: optional window-local popup container
+            PopupContainer? popupContainer = null, // Starlight: optional window-local popup container
+            ScreenCoordinates? screenPosition = null) // Starlight: optional event position for popout windows
         {
             // Close any examine tooltip that might already be opened
             // Before we do that, save its position. We'll prioritize opening any new popups there if
@@ -228,6 +235,16 @@ namespace Content.Client.Examine
             {
                 _popupPos = oldTooltipPos.Value;
             }
+            // Starlight - start
+            else if (screenPosition is { } cursorPosition)
+            {
+                _popupPos = _userInterfaceManager.ScreenToUIPosition(cursorPosition);
+            }
+            else if (popupContainer != null && TryGetRemoteTooltipPosition(target, examiner, centeredOnCursor, out var remotePosition))
+            {
+                _popupPos = remotePosition;
+            }
+            // Starlight - end
             else if (centeredOnCursor)
             {
                 _popupPos = _userInterfaceManager.MousePositionScaled;
@@ -466,7 +483,8 @@ namespace Content.Client.Examine
 
         public void DoExamine(EntityUid entity, bool centeredOnCursor = true, EntityUid? userOverride = null,
             UIRoot? uiRoot = null, // Starlight: uiRoot support
-            PopupContainer? popupContainer = null) // Starlight: window-local popup support
+            PopupContainer? popupContainer = null, // Starlight: window-local popup support
+            ScreenCoordinates? screenPosition = null) // Starlight: event position for window-local popups
         {
             var playerEnt = userOverride ?? _playerManager.LocalEntity;
             if (playerEnt == null)
@@ -477,10 +495,14 @@ namespace Content.Client.Examine
                 popupContainer = _remoteControl.GetExaminePopupContainer(examiner);
             // Starlight - end
 
+            _examineScreenPosition = screenPosition; // Starlight
             FormattedMessage message;
 
+            // Starlight - start
             OpenTooltip(playerEnt.Value, entity, out var label, out var name, centeredOnCursor, false,
-                examiner: userOverride, uiRoot: uiRoot, popupContainer: popupContainer); // Starlight
+                examiner: userOverride, uiRoot: uiRoot, popupContainer: popupContainer,
+                screenPosition: screenPosition);
+            // Starlight - end
 
             // Always update tooltip info from client first.
             // If we get it wrong, server will correct us later anyway.

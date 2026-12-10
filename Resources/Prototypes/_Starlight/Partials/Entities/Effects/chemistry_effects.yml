@@ -1,0 +1,29 @@
+- type: !PartialOnly entity
+  id: Smoke
+  components:
+  - type: !Remove Occluder
+  - type: Sprite
+    visible: false
+  - type: SmokeCloud
+
+- type: !PartialOnly entity
+  id: TearGasSmoke
+  components:
+  - type: Sprite
+    visible: false
+  - type: SmokeCloud
+    density: 0.6
+    color: "#c8c4b0"
+
+- type: !PartialOnly entity
+  id: TearGasSmokeWhite
+  components:
+  - type: SmokeCloud
+    color: "#e8e8e8"
+
+- type: !PartialOnly entity
+  id: Foam
+  components:
+  - type: Sprite
+    visible: false
+  - type: FoamCloud
