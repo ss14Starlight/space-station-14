@@ -20,6 +20,7 @@ public sealed class GameRuleCooldownTest : GameTest
 {
     private const string Rule = "TestSharedCooldownRule";
     private const string Dynamic = "TestSharedCooldownDynamic";
+    private const string SubgamemodeRule = "TestSharedCooldownSubgamemodeRule";
     private const string Preset = "TestSharedCooldownPreset";
     private const string OtherPreset = "TestSharedCooldownOtherPreset";
     private const string ZombieSourceWeights = "TestZombieSequenceSourceWeights";
@@ -52,6 +53,15 @@ public sealed class GameRuleCooldownTest : GameTest
                 id: {Rule}
                 conditions:
                 - !type:HasBudgetCondition
+
+    -   type: entity
+        id: {SubgamemodeRule}
+        parent: BaseGameRule
+        components:
+        -   type: SubGamemodes
+            rules:
+            -   id: {Rule}
+                prob: 1
 
     -   type: gamePreset
         id: {Preset}
@@ -288,6 +298,31 @@ public sealed class GameRuleCooldownTest : GameTest
         });
     }
 
+    [Test]
+    public async Task GameruleCooldownSubgamemodeTest()
+    {
+        var ticker = Server.System<GameTicker>();
+        var cooldowns = Server.System<DynamicRuleCooldownSystem>();
+        await Server.WaitPost(() => cooldowns.ApplyRuleCooldown(new EntProtoId(Rule)));
+        await RestartRound();
+
+        await Server.WaitAssertion(() =>
+        {
+            cooldowns.BeginRound(SProtoMan.Index(new ProtoId<GamePresetPrototype>(Preset)));
+            Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId(Rule)));
+            ticker.AddGameRule(SubgamemodeRule);
+            Assert.That(ticker.IsGameRuleAdded(Rule), Is.False);
+
+            cooldowns.BeginRound(SProtoMan.Index(new ProtoId<GamePresetPrototype>("TestSharedCooldownBypass")));
+            ticker.AddGameRule(SubgamemodeRule);
+            Assert.That(ticker.IsGameRuleAdded(Rule), Is.True);
+        });
+
+        await RestartRound();
+        await Server.WaitPost(() => cooldowns.EnsureRoundInitialized(dynamicRound: false));
+        await RestartRound();
+    }
+
     [TestCase("AllerAtOnce")]
     public async Task GameruleCooldownAllAtOnceTest(string presetId)
     {
@@ -314,9 +349,10 @@ public sealed class GameRuleCooldownTest : GameTest
             Assert.That(cooldowns.BypassCooldowns, Is.False);
             Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("Nukeops")));
             Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("DynamicKesslerSyndromeEventScheduler")));
+            Assert.That(cooldowns.CurrentRuleCooldowns, Does.Contain(new EntProtoId("SubXenoborgs")));
             Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("Nukeops"), out _), Is.True);
-            Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("WizardDuel"), out var wizardRemaining), Is.True);
-            Assert.That(wizardRemaining, Is.EqualTo(2));
+            Assert.That(cooldowns.TryGetPresetCooldown(new ProtoId<GamePresetPrototype>("Xenoborgs"), out var xenoborgsRemaining), Is.True);
+            Assert.That(xenoborgsRemaining, Is.EqualTo(1));
         });
     }
 

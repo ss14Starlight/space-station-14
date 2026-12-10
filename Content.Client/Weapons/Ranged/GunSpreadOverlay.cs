@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Weapons.Ranged;
 
-public sealed class GunSpreadOverlay : Overlay
+public sealed partial class GunSpreadOverlay : Overlay // Starlight
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -29,6 +29,7 @@ public sealed class GunSpreadOverlay : Overlay
         _player = player;
         _guns = system;
         _transform = transform;
+        InitializeStarlight(); // Starlight
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -37,11 +38,15 @@ public sealed class GunSpreadOverlay : Overlay
 
         var player = _player.LocalEntity;
 
-        if (player == null ||
-            !_entManager.TryGetComponent<TransformComponent>(player, out var xform))
+        // Starlight - start
+        if (player == null
+            || !_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || viewer != player.Value
+            || !_entManager.TryGetComponent<TransformComponent>(player, out var xform))
         {
             return;
         }
+        // Starlight - end
 
         var mapPos = _transform.GetMapCoordinates(player.Value, xform: xform);
 

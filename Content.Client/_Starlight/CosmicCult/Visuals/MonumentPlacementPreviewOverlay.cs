@@ -1,7 +1,7 @@
 using System.Numerics;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -18,11 +18,12 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
     private static readonly ProtoId<ShaderPrototype> _unshadedShaderId = "unshaded";
 
     private readonly IEntityManager _ent;
-    private readonly IPlayerManager _player;
+    private readonly RemoteControlInterface _remoteControl;
     private readonly SpriteSystem _sprite;
     private readonly SharedMapSystem _map;
     private readonly MonumentPlacementPreviewSystem _preview;
     private readonly IGameTiming _timing;
+    private EntityUid _performer;
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
     private readonly ShaderInstance _saturationShader;
@@ -53,14 +54,20 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
     //also I kinda want wrappers around the dog ass existing arbitrary rendering methods
 
     //evil huge ctor because doing iocmanager stuff was killing the client for some reason
-    public MonumentPlacementPreviewOverlay(IEntityManager entityManager, IPlayerManager playerManager, IPrototypeManager protoMan, IGameTiming timing, int tier)
+    public MonumentPlacementPreviewOverlay(
+        IEntityManager entityManager,
+        IPrototypeManager protoMan,
+        IGameTiming timing,
+        int tier,
+        EntityUid performer)
     {
         _ent = entityManager;
-        _player = playerManager;
+        _remoteControl = _ent.System<RemoteControlInterface>();
         _sprite = _ent.System<SpriteSystem>();
         _map = _ent.System<SharedMapSystem>();
         _preview = _ent.System<MonumentPlacementPreviewSystem>();
         _timing = timing;
+        _performer = performer;
 
         _saturationShader = protoMan.Index(_saturationShaderId).InstanceUnique();
         _saturationShader.SetParameter("tileSize", new Vector2(96, 96));
@@ -81,9 +88,12 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
 
     //this might get wierd if the player managed to leave the grid they put the monument on? theoretically not a concern because it can't be placed too close to space.
     //shouldn't crash due to the comp checks, though.
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+        => _remoteControl.TryGetViewportEntity(args, out var viewer) && viewer == _performer;
+
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_ent.TryGetComponent<TransformComponent>(_player.LocalEntity, out var transformComp))
+        if (!_ent.TryGetComponent<TransformComponent>(_performer, out var transformComp))
             return;
 
         if (!_ent.TryGetComponent<MapGridComponent>(transformComp.GridUid, out var grid))
@@ -127,7 +137,7 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
         if (!LockPlacement)
         {
             //set the colour based on if the target tile is valid or not
-            color = _preview.VerifyPlacement(transformComp, out var snappedCoords) ? Color.White.WithAlpha(outlineAlphaModulate * Alpha) : Color.Gray.WithAlpha(outlineAlphaModulate * 0.5f * Alpha);
+            color = _preview.VerifyPlacement((_performer, transformComp), out var snappedCoords) ? Color.White.WithAlpha(outlineAlphaModulate * Alpha) : Color.Gray.WithAlpha(outlineAlphaModulate * 0.5f * Alpha);
             _lastPos = snappedCoords; //update the position
         }
         else
@@ -151,4 +161,5 @@ public sealed class MonumentPlacementPreviewOverlay : Robust.Client.Graphics.Ove
         worldHandle.DrawTexture(_sprite.Frame0(_starTex), _lastPos.Position - new Vector2(1.5f, 0.5f), color);
         worldHandle.UseShader(null);
     }
+    public void SetPerformer(EntityUid performer) => _performer = performer;
 }

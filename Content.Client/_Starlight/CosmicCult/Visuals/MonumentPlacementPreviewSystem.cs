@@ -7,7 +7,6 @@ using Content.Shared._Starlight.CosmicCult.Components;
 using Content.Shared._Starlight.CosmicCult;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -26,7 +25,6 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IOverlayManager _overlay = default!;
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private TransformSystem _transform = default!;
@@ -52,9 +50,10 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         if (_cachedOverlay == null || _cancellationTokenSource == null)
             return;
 
-        if (!VerifyPlacement(Transform(performer), out _))
+        if (!VerifyPlacement((performer, null), out _))
             return;
 
+        _cachedOverlay.SetPerformer(performer);
         _cachedOverlay.LockPlacement = true;
         _cancellationTokenSource.Cancel(); //cancel the previous timer
 
@@ -78,9 +77,13 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
 
     //duplicated from the ability check, minus the station check because that can't be done clientside afaik?
     //and no popups because they're done in the ability check as well
-    public bool VerifyPlacement(TransformComponent xform, out EntityCoordinates outPos)
+    public bool VerifyPlacement(Entity<TransformComponent?> performer, out EntityCoordinates outPos)
     {
         outPos = new EntityCoordinates();
+        var performerUid = performer.Owner;
+        TransformComponent? xform = null;
+        if (!Resolve(performerUid, ref xform))
+            return false;
 
         //MAKE SURE WE'RE STANDING ON A GRID
         if (!TryComp(xform.GridUid, out MapGridComponent? grid))
@@ -103,7 +106,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         var box = new Box2(pos.Position + new Vector2(-1.4f, -0.4f), pos.Position + new Vector2(1.4f, 0.4f));
 
         //CHECK FOR ENTITY AND ENVIRONMENTAL INTERSECTIONS
-        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, _player.LocalEntity))
+        if (_lookup.AnyLocalEntitiesIntersecting(xform.GridUid.Value, box, LookupFlags.Dynamic | LookupFlags.Static, performerUid))
             return false;
 
         //if all of those aren't false, return true
@@ -121,6 +124,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         //not a great solution but I'm not sure if a Real:tm: (also not entirely sure what a Real:tm: fix would be here tbh? hooking into ActionAttemptEvent?) fix would actually work here? need to investigate.
         if (_cachedOverlay != null && _cancellationTokenSource != null)
         {
+            _cachedOverlay.SetPerformer(args.User);
             _cancellationTokenSource.Cancel();
 
             _cancellationTokenSource = new CancellationTokenSource();
@@ -142,7 +146,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         _cancellationTokenSource = new CancellationTokenSource();
         //it's probably inefficient to make a new one every time, but this'll be happening like four times a round maybe
         //massive ctor because iocmanager hates me
-        _cachedOverlay = new MonumentPlacementPreviewOverlay(EntityManager, _player, _proto, _timing, ent.Comp.Tier);
+        _cachedOverlay = new MonumentPlacementPreviewOverlay(EntityManager, _proto, _timing, ent.Comp.Tier, args.User);
         _overlay.AddOverlay(_cachedOverlay);
 
         StartTimers(confirmableAction, _cancellationTokenSource, _cachedOverlay);
