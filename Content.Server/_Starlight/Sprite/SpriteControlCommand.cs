@@ -11,6 +11,8 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Markdown;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Toolshed;
 using Robust.Shared.Utility;
 
@@ -22,6 +24,7 @@ public sealed partial class SpriteControlCommand : ToolshedCommand
 {
     [Dependency] private IAdminManager _admin = null!;
     [Dependency] private ISerializationManager _ser = null!;
+    [Dependency] private IPrototypeManager _proto = null!;
 
     [CommandImplementation("setsource")]
     public EntityUid SetBySourceEntity([PipedArgument] EntityUid uid, EntityUid? sourceUid) =>
@@ -155,18 +158,45 @@ public sealed partial class SpriteControlCommand : ToolshedCommand
     {
         specifier = null;
         if (yaml is null) return true; // return true because null is valid, false is just if malformed.
-        var document = DataNodeParser.ParseYamlStream(new StringReader(yaml)).First();
-        var node = document.Root;
-        var errors = _ser.ValidateNode<SpriteSpecifier>(node).GetErrors().ToList();
-        if (errors.Count > 0)
+
+        try
         {
-            foreach (var error in errors)
-                CommandMarkup.Error(ctx, $"{error.Node.Start}: {error.ErrorReason}");
-            CommandMarkup.Error(ctx, "Unable to parse sprite specifier.");
+            var document = DataNodeParser.ParseYamlStream(new StringReader(yaml)).FirstOrDefault();
+            if (document?.Root is not { } node)
+            {
+                CommandMarkup.Error(ctx, "Unable to parse sprite specifier: empty input.");
+                return false;
+            }
+
+            if (node is MappingDataNode mapping && !mapping.Has("entity"))
+            {
+                if (!mapping.TryGet("sprite", out var spriteNode) || spriteNode is not ValueDataNode spriteValue
+                    || !spriteValue.Value.EndsWith(".rsi"))
+                {
+                    CommandMarkup.Error(ctx, "Unable to parse sprite specifier: missing/invalid 'sprite' node (must end in .rsi).");
+                    return false;
+                }
+
+                if (!mapping.TryGet("state", out var stateNode) || stateNode is not ValueDataNode)
+                {
+                    CommandMarkup.Error(ctx, "Unable to parse sprite specifier: missing/invalid 'state' node.");
+                    return false;
+                }
+            }
+
+            specifier = _ser.Read<SpriteSpecifier>(node, notNullableOverride: true);
+        }
+        catch (Exception e)
+        {
+            CommandMarkup.Error(ctx, $"Unable to parse sprite specifier: {e.Message}");
             return false;
         }
 
-        specifier = _ser.Read<SpriteSpecifier>(node, notNullableOverride: true);
-        return true;
+        if (specifier is not SpriteSpecifier.EntityPrototype proto ||
+            _proto.HasIndex<EntityPrototype>(proto.EntityPrototypeId)) return true;
+        CommandMarkup.Error(ctx, $"Unable to parse sprite specifier: unknown entity prototype '{proto.EntityPrototypeId}'.");
+        specifier = null;
+        return false;
+
     }
 }
