@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: OreBox
+  components:
+  - type: Construction
+    graph: OreBox
+    node: orebox
