@@ -20,7 +20,6 @@ using Robust.Shared.Serialization.Manager;
 using System.Linq;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared._Starlight.Medical.Surgery.Components;
-using Robust.Shared.Configuration;
 
 namespace Content.Shared._Starlight.Medical.Surgery;
 // Based on the RMC14.
@@ -44,7 +43,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private StarlightEntitySystem _entitySystem = default!;
-    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
 

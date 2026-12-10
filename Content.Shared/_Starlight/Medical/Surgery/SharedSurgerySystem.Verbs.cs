@@ -27,7 +27,6 @@ public abstract partial class SharedSurgerySystem
     private void InitializeVerbs()
     {
         SubscribeLocalEvent<SurgeryTargetComponent, GetVerbsEvent<InteractionVerb>>(AddSurgeryVerb);
-        SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnStandInHintAfterInteract);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnVerbsPrototypesReloaded);
         RebuildSurgeryToolCache();
         RebuildBoneGelSubstituteRegistry();
@@ -151,30 +150,6 @@ public abstract partial class SharedSurgerySystem
 
     private static bool IsStandInOnly(IEnumerable<ISurgeryToolComponent> comps)
         => comps.Any() && comps.All(t => t.SuccessRate < 1f);
-
-    private void OnStandInHintAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
-    {
-        if (!_net.IsClient)
-            return;
-
-        var user = args.User;
-        if (args.Handled
-            || !args.CanReach
-            || args.Target == null
-            || !HasComp<SurgeryTargetComponent>(args.Target)
-            || user == args.Target)
-            return;
-
-        if (_cfg.GetCVar(StarlightCCVars.SurgeryAltOpenHintSeen))
-            return;
-
-        if (!IsStandInOnlyTool(ent.Owner))
-            return;
-
-        _cfg.SetCVar(StarlightCCVars.SurgeryAltOpenHintSeen, true);
-        _cfg.SaveToFile();
-        RaiseNetworkEvent(new RequestSurgeryAltOpenHint(GetNetEntity(ent.Owner)));
-    }
 
     private void OpenSurgeryUi(EntityUid user, EntityUid target)
     {
