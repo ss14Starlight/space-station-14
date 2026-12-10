@@ -33,6 +33,8 @@ construction-recipe-cell-bars-broken = cell bars (broken)
 construction-recipe-shuttle-window-diagonal = shuttle window (diagonal)
 construction-recipe-mining-window-diagonal = mining shuttle window (diagonal)
 construction-recipe-mining-window = mining shuttle window
+construction-recipe-mining-wall = mining shuttle wall
+construction-recipe-diagonal-mining-wall = mining shuttle wall (diagonal)
 
 ## Lights
 construction-recipe-floor-light = floor light

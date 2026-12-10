@@ -1,11 +1,10 @@
-# TO WHOEVER IS READING THIS CODE TO PARTIAL A RECIPE GRAPH
-# IF YOU ARE MODIFYING A NODE'S EDGES YOU MUST INCLUDE THE OLD EDGES OR ELSE THEY WILL BE DELETED
 - type: !PartialOnly constructionGraph
   id: Window
   start: start
   graph:
     - node: start
       edges:
+      #original start node edges
         - to: plasmaWindow
           steps:
             - material: PlasmaGlass
