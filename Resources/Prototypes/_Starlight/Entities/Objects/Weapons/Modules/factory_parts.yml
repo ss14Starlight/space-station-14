@@ -243,40 +243,6 @@
       tags:
       - WeaponFamilyEnforcer
 
-# Inspector
-
-- type: entity
-  id: WeaponModuleInspectorBarrel
-  parent: BaseWeaponModuleFactory
-  name: inspector barrel
-  description: The factory four-inch barrel of an inspector revolver.
-  components:
-  - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
-    state: barrel-icon
-  - type: WeaponModule
-    slotType: WeaponModuleBarrel
-    category: factory_barrel
-    gunWhitelist:
-      tags:
-      - WeaponFamilyInspector
-
-- type: entity
-  id: WeaponModuleInspectorGrip
-  parent: BaseWeaponModuleFactory
-  name: inspector wooden grip
-  description: The factory wooden grip of an inspector revolver.
-  components:
-  - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
-    state: grip-icon
-  - type: WeaponModule
-    slotType: WeaponModulePistolGrip
-    category: factory_pistol_grip
-    gunWhitelist:
-      tags:
-      - WeaponFamilyInspector
-
 # L6
 
 - type: entity
@@ -540,6 +506,37 @@
       - WeaponFamilySp91rc
 
 # Inspector
+- type: entity
+  id: WeaponModuleInspectorBarrel
+  parent: BaseWeaponModuleFactory
+  name: inspector barrel
+  description: The factory four-inch barrel of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGrip
+  parent: BaseWeaponModuleFactory
+  name: inspector wooden grip
+  description: The factory wooden grip of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-icon
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    category: factory_pistol_grip
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
 
 - type: entity
   id: WeaponModuleInspectorBarrelLong
@@ -598,8 +595,8 @@
 - type: entity
   id: WeaponModuleInspectorGripHeavy
   parent: BaseWeaponModuleFactory
-  name: inspector rubber grip
-  description: A heavy rubberised grip for the inspector. Soaks up the kick.
+  name: HVY-DTY inspector grip
+  description: A heavy rubberised grip by HVY-DTY for the inspector. Soaks up the kick.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
@@ -619,3 +616,82 @@
     gunWhitelist:
       tags:
       - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGripLight
+  parent: BaseWeaponModuleFactory
+  name: Lite-Arms inspector grip
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-light
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    mass: 0.4
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: grip-light
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorStockLight
+  parent: BaseWeaponModuleFactory
+  name: Lite-Arms inspector stock
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: stock-light
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolStock
+    mass: 0.3
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.25
+      WieldDelay: -0.5
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: stock-light
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: HVY-DTY inspector stock
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: stock-heavy
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolStock
+    mass: 0.6
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.25
+      WieldDelay: -0.5
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: stock-heavy
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+

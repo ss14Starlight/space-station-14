@@ -46,6 +46,9 @@
   - WeaponModuleInspectorBarrelLong
   - WeaponModuleInspectorBarrelShort
   - WeaponModuleInspectorGripHeavy
+  - WeaponModuleInspectorGripLight
+  - WeaponModuleInspectorStockLight
+  - WeaponModuleInspectorStockHeavy
 
 - type: latheRecipePack
   id: WeaponModulesResearch
