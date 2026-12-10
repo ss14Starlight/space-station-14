@@ -12,6 +12,9 @@
     - !CombineIndex:0 state: borg
     - !CombineIndex:1 state: borg_e
     - !CombineIndex:2 state: borg_l
+  - type: BorgChassis
+    hasMindState: borg_e
+    noMindState: borg_e_r
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
