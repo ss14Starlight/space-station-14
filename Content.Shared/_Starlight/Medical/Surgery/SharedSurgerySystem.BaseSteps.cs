@@ -83,11 +83,7 @@ public abstract partial class SharedSurgerySystem
         SubscribeLocalEvent<SurgeryStepComponent, SurgeryCanPerformStepEvent>(OnCanPerformStep);
         SubscribeLocalEvent<SurgeryStepAttachLimbEffectComponent, SurgeryCanPerformStepEvent>(OnStepAttachCanPerform);
 
-        Subs.BuiEvents<SurgeryTargetComponent>(SurgeryUIKey.Key, subs =>
-        {
-            subs.Event<SurgeryStepChosenBuiMsg>(OnSurgeryTargetStepChosen);
-            subs.Event<RequestSurgeryAltOpenHintBuiMsg>(OnRequestSurgeryAltOpenHint);
-        });
+        Subs.BuiEvents<SurgeryTargetComponent>(SurgeryUIKey.Key, subs => subs.Event<SurgeryStepChosenBuiMsg>(OnSurgeryTargetStepChosen));
     }
     private void OnTargetDoAfter(Entity<SurgeryTargetComponent> ent, ref SurgeryDoAfterEvent args)
     {
@@ -495,10 +491,6 @@ public abstract partial class SharedSurgerySystem
 
         args.Invalid = StepInvalidReason.MissingLimb;
         args.Popup = Loc.GetString("surgery-popup-cant-attach", ("item", Name(itemId)));
-    }
-
-    protected virtual void OnRequestSurgeryAltOpenHint(Entity<SurgeryTargetComponent> ent, ref RequestSurgeryAltOpenHintBuiMsg args)
-    {
     }
 
     private void OnSurgeryTargetStepChosen(Entity<SurgeryTargetComponent> ent, ref SurgeryStepChosenBuiMsg args)

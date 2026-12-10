@@ -31,5 +31,6 @@ public sealed partial class SurgeryOptionsCard : BoxContainer
             return;
 
         row.AddOptionCheckBox(StarlightCCVars.SurgeryAlternativeUiAccess, SurgeryAlternativeAccessCheckBox).LoadValue();
+        row.ValueChanged();
     }
 }

@@ -1,11 +1,9 @@
 using Content.Client.Administration.UI.CustomControls;
 using Content.Client.Hands.Systems;
-using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.Medical.Body.Part;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared._Starlight.Medical.Surgery;
-using Content.Shared.Hands.Components;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -14,7 +12,6 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Containers;
-using Robust.Shared.Configuration;
 using static Robust.Client.UserInterface.Control;
 using Content.Shared._Starlight.Medical.Surgery.Components;
 using Content.Shared._Starlight;
@@ -29,7 +26,6 @@ public sealed partial class SurgeryBui : BoundUserInterface
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _game = default!;
-    [Dependency] private IConfigurationManager _cfg = default!;
 
     private readonly StarlightEntitySystem _entitySystem;
     private readonly SurgerySystem _system;
@@ -143,23 +139,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
         RefreshUI();
 
         if (!_window.IsOpen)
-        {
             _window.OpenCentered();
-            SendHintIfEligible();
-        }
-    }
-
-    private void SendHintIfEligible()
-    {
-        if (_cfg.GetCVar(StarlightCCVars.SurgeryAltOpenHintSeen)
-            || _player.LocalEntity is not { } user
-            || !_system.HasOnlyStandInTools(user, out var tool)
-            || tool is not { } standIn)
-            return;
-
-        _cfg.SetCVar(StarlightCCVars.SurgeryAltOpenHintSeen, true);
-        _cfg.SaveToFile();
-        SendMessage(new RequestSurgeryAltOpenHintBuiMsg { Tool = _entities.GetNetEntity(standIn) });
     }
 
     private void TryInitWindow()

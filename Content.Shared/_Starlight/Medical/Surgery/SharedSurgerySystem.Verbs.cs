@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.Medical.Surgery.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -26,6 +27,7 @@ public abstract partial class SharedSurgerySystem
     private void InitializeVerbs()
     {
         SubscribeLocalEvent<SurgeryTargetComponent, GetVerbsEvent<InteractionVerb>>(AddSurgeryVerb);
+        SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnStandInHintAfterInteract);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnVerbsPrototypesReloaded);
         RebuildSurgeryToolCache();
         RebuildBoneGelSubstituteRegistry();
@@ -147,29 +149,32 @@ public abstract partial class SharedSurgerySystem
     public bool IsStandInOnlyTool(EntityUid tool)
         => IsStandInOnly(AllComps(tool).OfType<ISurgeryToolComponent>());
 
-    public bool HasOnlyStandInTools(EntityUid user, out EntityUid? standInTool)
-    {
-        standInTool = null;
-        if (!TryComp<HandsComponent>(user, out var hands))
-            return false;
-
-        foreach (var held in _hands.EnumerateHeld((user, hands)))
-        {
-            var comps = AllComps(held).OfType<ISurgeryToolComponent>().ToList();
-            if (comps.Count == 0)
-                continue;
-
-            if (!IsStandInOnly(comps))
-                return false;
-
-            standInTool ??= held;
-        }
-
-        return standInTool is not null;
-    }
-
     private static bool IsStandInOnly(IEnumerable<ISurgeryToolComponent> comps)
         => comps.Any() && comps.All(t => t.SuccessRate < 1f);
+
+    private void OnStandInHintAfterInteract(Entity<SurgeryToolComponent> ent, ref AfterInteractEvent args)
+    {
+        if (!_net.IsClient)
+            return;
+
+        var user = args.User;
+        if (args.Handled
+            || !args.CanReach
+            || args.Target == null
+            || !HasComp<SurgeryTargetComponent>(args.Target)
+            || user == args.Target)
+            return;
+
+        if (_cfg.GetCVar(StarlightCCVars.SurgeryAltOpenHintSeen))
+            return;
+
+        if (!IsStandInOnlyTool(ent.Owner))
+            return;
+
+        _cfg.SetCVar(StarlightCCVars.SurgeryAltOpenHintSeen, true);
+        _cfg.SaveToFile();
+        RaiseNetworkEvent(new RequestSurgeryAltOpenHint(GetNetEntity(ent.Owner)));
+    }
 
     private void OpenSurgeryUi(EntityUid user, EntityUid target)
     {

@@ -15,3 +15,9 @@ public sealed class SetSurgeryUiAccessEvent(bool alternative) : EntityEventArgs
 {
     public bool Alternative = alternative;
 }
+
+[Serializable, NetSerializable]
+public sealed class RequestSurgeryAltOpenHint(NetEntity tool) : EntityEventArgs
+{
+    public NetEntity Tool = tool;
+}

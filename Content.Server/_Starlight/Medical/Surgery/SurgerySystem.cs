@@ -43,6 +43,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
 
         SubscribeLocalEvent<SurgeryToolComponent, AfterInteractEvent>(OnToolAfterInteract);
         SubscribeNetworkEvent<SetSurgeryUiAccessEvent>(OnSetSurgeryUiAccess);
+        SubscribeNetworkEvent<RequestSurgeryAltOpenHint>(OnRequestSurgeryAltOpenHint);
 
         LoadPrototypes();
     }
@@ -135,9 +136,11 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         RefreshUI(args.Target.Value);
     }
 
-    protected override void OnRequestSurgeryAltOpenHint(Entity<SurgeryTargetComponent> ent, ref RequestSurgeryAltOpenHintBuiMsg args)
+    private void OnRequestSurgeryAltOpenHint(RequestSurgeryAltOpenHint args, EntitySessionEventArgs session)
     {
-        var user = args.Actor;
+        if (session.SenderSession.AttachedEntity is not { } user)
+            return;
+
         if (!TryGetEntity(args.Tool, out var tool)
             || tool is not { } resolvedTool
             || !IsStandInOnlyTool(resolvedTool)
