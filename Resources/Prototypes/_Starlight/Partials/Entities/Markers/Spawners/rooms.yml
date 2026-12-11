@@ -5,9 +5,9 @@
   - type: EntityTableSpawner
     table: !type:AllSelector
       children:
-      - !CombineIndex:0 id: WeaponPistolN1984 # Recolored, steal target.
-      - !CombineIndex:0 id: MagazineMagnum
-      - !CombineIndex:0 id: MagazineMagnum
+      - !CombineIndex:0 id: null
+      - !Remove id: MagazinePistolSubMachineGunTopMounted
+      - !Remove id: MagazinePistolSubMachineGunTopMounted
   - type: Sprite
     layers:
-    - !CombineIndex:1 sprite: Objects/Weapons/Guns/Pistols/N1984.rsi
+    - !CombineIndex:1 sprite: _Starlight/Objects/Weapons/Guns/SMGs/wt550r.rsi
