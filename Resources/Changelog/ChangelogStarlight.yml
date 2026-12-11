@@ -1,25 +1,4 @@
 Entries:
-- author: Celestial3rror404
-  changes:
-  - message: Mint extract can now be processed in a chemical reaction to create menthol, a key ingredient in synthol.
-    type: Tweak
-  id: 410875
-  time: '2026-11-28T06:38:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7404
-- author: Rinary
-  changes:
-  - message: Fixed criminal card too frequent.
-    type: Fix
-  id: 410876
-  time: '2026-11-28T07:05:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7564
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can insert markup in cargo slip.
-    type: Fix
-  id: 410877
-  time: '2026-11-28T07:05:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7534
 - author: Rinary
   changes:
   - message: Fixed bug when EMP on neocytes can increate all effects length to infinite.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411274
   time: '2026-12-10T07:10:15.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7715
+- author: Hot Mic
+  changes:
+  - message: All Laundry Machines from Commands' Locker.
+    type: Remove
+  id: 411275
+  time: '2026-12-11T09:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7793
+- author: Hot Mic
+  changes:
+  - message: All Techlathes from Commands' Locker.
+    type: Remove
+  id: 411276
+  time: '2026-12-11T09:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7793
+- author: Hot Mic
+  changes:
+  - message: Replace Station Goals Flatpack with Station Console circuitboard in Captain's Locker.
+    type: Tweak
+  id: 411277
+  time: '2026-12-11T09:47:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7793
 Order: -1
