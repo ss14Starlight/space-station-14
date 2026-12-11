@@ -130,4 +130,34 @@
       inverted: true
     - !type:TraitRequirement
       traits:
+        - lizardborn
+      inverted: true
+    - !type:TraitRequirement
+      traits:
         - Unrevivable
+
+- type: trait
+  id: lizardborn
+  name: trait-ethnicity-reptilian-lizardborn-name
+  description: trait-ethnicity-reptilian-lizardborn-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:RemCompsEffect
+      components:
+        - type: ThickScales
+    - !type:RemCompsEffect
+      components:
+        - type: FireBreath
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+    - !type:TraitRequirement
+      traits:
+        - Drakari
+      inverted: true
+    - !type:TraitRequirement
+      traits:
+        - Amphibii
+      inverted: true
