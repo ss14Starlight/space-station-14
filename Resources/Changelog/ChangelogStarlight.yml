@@ -1,53 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can use embedded projectiles(such as flare gun) to use them as pushoff in space to have free jetpack.
-    type: Fix
-  id: 410890
-  time: '2026-11-28T10:12:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7503
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Teach a Lesson targets entering cryogenic storage or becoming catatonic now count as completing the objective.
-    type: Tweak
-  id: 410891
-  time: '2026-11-28T10:12:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7440
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Curtains no longer prevent doors from automatically closing. The curtains must rise!
-    type: Fix
-  id: 410892
-  time: '2026-11-28T10:43:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7495
-- author: neomoth
-  changes:
-  - message: The CC zombie takeover condition now spawns and detonates a nuke on Central Command should it be overrun by zombies and all CBURN and CC staff fall and get zombified.
-    type: Tweak
-  id: 410893
-  time: '2026-11-28T10:43:58.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7584
-- author: Scarlet.
-  changes:
-  - message: Added NPCspeech component.
-    type: Add
-  id: 410894
-  time: '2026-11-28T11:07:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7472
-- author: Rinary
-  changes:
-  - message: Fixed bug when mousetrap instantly kills any light-weight mob. However it still kills mouses properly.
-    type: Fix
-  id: 410895
-  time: '2026-11-28T11:32:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7502
-- author: baltdev
-  changes:
-  - message: Increased ATS hijack difficulty to 4.5 to reflect recent changes.
-    type: Tweak
-  id: 410896
-  time: '2026-11-28T20:01:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7602
 - author: Way
   changes:
   - message: (Sepultum) New custom background parallax.
@@ -2799,4 +2750,53 @@ Entries:
   id: 411289
   time: '2026-12-11T11:02:04.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7783
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Tools that can be used for surgery now have a new icon on their inspect panel that tells you what it can be used for in surgery, if it's a stand-in for a proper surgery tool, and approximately how likely it is to succeed.
+    type: Add
+  id: 411290
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: New setting in the game options that changes the surgery menu to be It opened by right clicking while holding a valid surgery tool in any hand and selecting "Perform Surgery". This option only appears while holding tools that can be used to perform surgery on the target.
+    type: Tweak
+  id: 411291
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Bottle of bone gel capacity has been increased to 60u.
+    type: Tweak
+  id: 411292
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Bone gel now works like a regular container; it can be spilled, refilled, used to apply reagents to walls, etc.
+    type: Tweak
+  id: 411293
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: The success rate of the bone gel surgery step is now determined by the reagent used rather than the container used.
+    type: Tweak
+  id: 411294
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Bone gel now properly subtracts reagent when used.
+    type: Fix
+  id: 411295
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Stand-ins for bone gel (like space glue bottles, condiment bottles, etc.) now work with their own reagents instead of only with bone gel.
+    type: Fix
+  id: 411296
+  time: '2026-12-11T11:25:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7769
 Order: -1
