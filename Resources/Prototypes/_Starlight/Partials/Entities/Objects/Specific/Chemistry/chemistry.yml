@@ -1,4 +1,17 @@
 - type: !PartialOnly entity
+  id: BaseBeaker
+  components:
+  - type: DumpableSolution
+    solution: beaker
+
+- type: entity
+  id: BaseBeakerMetallic
+  components:
+  - type: DumpableSolution
+    solution: beaker
+
+
+- type: !PartialOnly entity
   id: BluespaceBeaker
   components:
     - type: Solution
