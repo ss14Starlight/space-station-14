@@ -1,6 +1,7 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Starlight.Reptilian.Components;
 
@@ -9,7 +10,7 @@ namespace Content.Shared._Starlight.Reptilian.Components;
 /// them to absorb liquids through their skin. Additionally, normal injections
 /// are much more effective due to the thinner and permeable skin.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class AmphibiiPorousComponent : Component
 {
     /// <summary>
