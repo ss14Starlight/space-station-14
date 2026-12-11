@@ -1,5 +1,7 @@
 using Content.Client.Chat.Managers;
 using Content.Client.RichText;
+using Content.Client.Stylesheets;
+using Content.Client._Starlight.Stylesheets;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
 using Content.Shared.Silicons.Laws;
@@ -11,7 +13,7 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared._Starlight.Radio; //Starlight
+using Content.Shared._Starlight.Radio;
 
 namespace Content.Client.Silicons.Laws.Ui;
 
@@ -22,10 +24,20 @@ public sealed partial class LawDisplay : Control
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private IStylesheetManager _styleMan = default!; // Starlight
+
+    private StyleTheme? ActiveTheme => (_styleMan as StylesheetManager)?.CurrentTheme; // Starlight
 
     private static readonly TimeSpan PressCooldown = TimeSpan.FromSeconds(3);
 
     private readonly Dictionary<Button, TimeSpan> _nextAllowedPress = new();
+    //Starlight start
+    private readonly Button? _localButton;
+    private Color _appliedMuted = Color.DarkGray;
+    private readonly FormattedMessage _lawIdentifierMsg = default!;
+    private readonly FormattedMessage _lawDescriptionMsg = default!;
+    private Color? _appliedText;
+    //Starlight end
 
     public LawDisplay(EntityUid uid, SiliconLaw law, HashSet<ProtoId<RadioChannelPrototype>>? radioChannels, HashSet<CustomRadioChannelData>? customRadioChannels) //Starlight edit
     {
@@ -38,8 +50,14 @@ public sealed partial class LawDisplay : Control
         var lawIdentifierPlaintext = FormattedMessage.RemoveMarkupPermissive(lawIdentifier);
         var lawDescriptionPlaintext = FormattedMessage.RemoveMarkupPermissive(lawDescription);
 
-        LawNumberLabel.SetMessage(FormattedMessage.FromMarkupPermissive(lawIdentifier), UserFormattableTags.SiliconAllowedTags);
-        LawLabel.SetMessage(FormattedMessage.FromMarkupPermissive(lawDescription), UserFormattableTags.SiliconAllowedTags);
+        //Starlight start
+        _lawIdentifierMsg = FormattedMessage.FromMarkupPermissive(lawIdentifier);
+        _lawDescriptionMsg = FormattedMessage.FromMarkupPermissive(lawDescription);
+        var proto = ActiveTheme?.Proto;
+        _appliedText = proto?.TextTooltip ?? proto?.Text;
+        LawNumberLabel.SetMessage(_lawIdentifierMsg, UserFormattableTags.SiliconAllowedTags, _appliedText);
+        LawLabel.SetMessage(_lawDescriptionMsg, UserFormattableTags.SiliconAllowedTags, _appliedText);
+        //Starlight end
 
         // If you can't talk, you can't state your laws...
         if (!_entityManager.TryGetComponent<SpeechComponent>(uid, out var speech) || speech.SpeechSounds is null || !law.Sayable)
@@ -48,7 +66,7 @@ public sealed partial class LawDisplay : Control
         var localButton = new Button
         {
             Text = Loc.GetString("hud-chatbox-select-channel-Local"),
-            Modulate = Color.DarkGray,
+            Modulate = ActiveTheme?.Proto.TextDisabled ?? Color.DarkGray, //Starlight
             StyleClasses = { "chatSelectorOptionButton" },
             MinHeight = 35,
             MinWidth = 75,
@@ -63,6 +81,10 @@ public sealed partial class LawDisplay : Control
         };
 
         LawAnnouncementButtons.AddChild(localButton);
+        //Starlight start
+        _localButton = localButton;
+        _appliedMuted = localButton.Modulate;
+        //Starlight end
 
         //Starlight begin
         if (radioChannels is not null)
@@ -139,6 +161,23 @@ public sealed partial class LawDisplay : Control
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        //Starlight start
+        var muted = ActiveTheme?.Proto.TextDisabled ?? Color.DarkGray;
+        if (_localButton is not null && muted != _appliedMuted)
+        {
+            _appliedMuted = muted;
+            _localButton.Modulate = muted;
+        }
+
+        Color? text = ActiveTheme?.Proto is { } p ? p.TextTooltip ?? p.Text : null;
+        if (text != _appliedText)
+        {
+            _appliedText = text;
+            LawNumberLabel.SetMessage(_lawIdentifierMsg, UserFormattableTags.SiliconAllowedTags, text);
+            LawLabel.SetMessage(_lawDescriptionMsg, UserFormattableTags.SiliconAllowedTags, text);
+        }
+        //Starlight end
 
         var curTime = _timing.CurTime;
         foreach (var (button, nextPress) in _nextAllowedPress)
