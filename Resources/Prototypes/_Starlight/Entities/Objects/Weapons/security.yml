@@ -3,7 +3,7 @@
   id: WeaponPistolPDW9TaserBorg
   name: PDW-9 integrated taser
   parent: WeaponPistolPDW9
-  description: A self-recharging PDW-9 taser integrated directly into a security cyborg's chassis. Lethal mode requires Code Red or higher.
+  description: A self-recharging PDW-9 taser integrated directly into a security cyborg's chassis. Lethal mode requires Code Blue or higher.
   components:
   - type: StationGridMemory
   - type: Battery
@@ -24,10 +24,14 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - red
+        - orange
+        - violet
         - gamma
         - psi
         - delta
+        - omega
   - type: Unremoveable
 
 # Self-recharging stunbaton integrated into security borg
