@@ -119,10 +119,10 @@
         - type: AmphibiiPorous
     - !type:RemCompsEffect
       components:
-        - type: ThickScales
+        - ThickScales
     - !type:RemCompsEffect
       components:
-        - type: FireBreath
+        - FireBreath
   requirements:
     - !type:SpeciesRequirement
       species:
