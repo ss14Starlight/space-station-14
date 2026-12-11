@@ -19,6 +19,7 @@ public sealed partial class MoodDisplay : Control
     private readonly ThavenMood _mood;
     private readonly bool _shared;
     private Color? _appliedText;
+    private Color? _appliedMuted;
 
     public MoodDisplay(ThavenMood mood, bool shared)
     {
@@ -28,7 +29,7 @@ public sealed partial class MoodDisplay : Control
         _mood = mood;
         _shared = shared;
         var moodProto = ActiveTheme?.Proto;
-        RefreshText(moodProto?.TextTooltip ?? moodProto?.Text);
+        RefreshText(moodProto?.TextTooltip ?? moodProto?.Text, moodProto?.TextMuted);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -37,15 +38,17 @@ public sealed partial class MoodDisplay : Control
 
         var moodProto = ActiveTheme?.Proto;
         var text = moodProto?.TextTooltip ?? moodProto?.Text;
-        if (text != _appliedText)
-            RefreshText(text);
+        var muted = moodProto?.TextMuted;
+        if (text != _appliedText || muted != _appliedMuted)
+            RefreshText(text, muted);
     }
 
-    private void RefreshText(Color? text)
+    private void RefreshText(Color? text, Color? muted)
     {
         _appliedText = text;
+        _appliedMuted = muted;
 
-        var mutedHex = (ActiveTheme?.Proto.TextMuted ?? Color.Gray).ToHexNoAlpha();
+        var mutedHex = (muted ?? Color.Gray).ToHexNoAlpha();
 
         var name = _mood.GetLocName();
         if (_shared)
