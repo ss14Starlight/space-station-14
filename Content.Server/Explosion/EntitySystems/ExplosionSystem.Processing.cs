@@ -1003,8 +1003,8 @@ sealed class Explosion
 
                     // Starlight - start
                     tileRemoved = tileUpdateList.Count > tileUpdateCount
-                                  && tileUpdateList[^1].Item1 == tileIndices
-                                  && tileUpdateList[^1].Item2.IsEmpty;
+                                    && tileUpdateList[^1].Item1 == tileIndices
+                                    && tileUpdateList[^1].Item2.IsEmpty;
                     // Starlight - end
                 }
 
