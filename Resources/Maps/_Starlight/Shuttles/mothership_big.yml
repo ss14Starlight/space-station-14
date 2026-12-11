@@ -6160,7 +6160,7 @@ entities:
     components:
     - type: MetaData
       name: biomechanical gas tower
-      desc: The surface is strewn full of green bubbles that gurgle and burst out in waves of gas. Your unsure what your looking at, but you know that it shouldn't exist.
+      desc: The surface is strewn full of green bubbles that gurgle and burst out in waves of gas. You're unsure what you are looking at, but you know that it shouldn't exist.
     - type: Transform
       parent: 1
       pos: 8.5,-17.5
@@ -6178,7 +6178,7 @@ entities:
     components:
     - type: MetaData
       name: biomechnaical gas tower
-      desc: The surface is strewn full of green bubbles that gurgle and burst out in waves of gas. Your unsure what your looking at, but you know that it shouldn't exist.
+      desc: The surface is strewn full of green bubbles that gurgle and burst out in waves of gas. You're unsure what you are looking at, but you know that it shouldn't exist.
     - type: Transform
       parent: 1
       pos: 32.5,-17.5
