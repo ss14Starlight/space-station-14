@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Firelocks no longer crush you.
-    type: Remove
-  id: 410901
-  time: '2026-11-28T21:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7604
-- author: wonderfulnewworld
-  changes:
   - message: Shortened firelock wire names.
     type: Tweak
   id: 410902
@@ -2799,4 +2792,11 @@ Entries:
   id: 411300
   time: '2026-12-11T15:43:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7785
+- author: STAR~Verse
+  changes:
+  - message: Replaced NTNCBlueShield.png to new image.
+    type: Tweak
+  id: 411301
+  time: '2026-12-11T16:51:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7623
 Order: -1
