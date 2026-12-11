@@ -561,17 +561,17 @@
 
 # Rare species, even rarer languages // Should cost: 3
 - type: trait
-  id: Amphibii
-  name: trait-language-amphibii-name
-  description: trait-language-amphibii-desc
+  id: Phibia
+  name: trait-language-phibia-name
+  description: trait-language-phibia-desc
   category: LanguageTraits
   cost: 3
   effects:
     - !type:LanguageEffect
       languagesSpoken:
-        - Amphibii
+        - AmphibiiLanguage
       languagesUnderstood:
-        - Amphibii
+        - AmphibiiLanguage
   requirements:
     - !type:TraitsRequirement
       traits:

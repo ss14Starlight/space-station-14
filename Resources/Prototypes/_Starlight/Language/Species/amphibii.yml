@@ -1,5 +1,5 @@
 ﻿- type: language
-  id: Amphibii
+  id: AmphibiiLanguage
   icon: LanguageIconAmphibii
   chatPrefix: amp
   speech:

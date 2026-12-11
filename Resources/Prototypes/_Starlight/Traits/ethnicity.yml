@@ -99,9 +99,9 @@
   effects:
     - !type:LanguageEffect
       languagesSpoken:
-        - Amphibii
+        - AmphibiiLanguage
       languagesUnderstood:
-        - Amphibii
+        - AmphibiiLanguage
       removeLanguagesSpoken:
         - Draconic
       removeLanguagesUnderstood:
