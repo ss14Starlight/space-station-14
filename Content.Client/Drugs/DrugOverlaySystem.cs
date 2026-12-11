@@ -29,36 +29,39 @@ public sealed partial class DrugOverlaySystem : EntitySystem
         SubscribeLocalEvent<SeeingRainbowsStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnPlayerDetached);
 
         _overlay = new();
+        InitializeStarlight(); // Starlight
     }
 
     private void OnRemoved(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        if (_player.LocalEntity != args.Target)
-            return;
+        // Starlight - start
+        if (!_statusEffects.HasEffectComp<SeeingRainbowsStatusEffectComponent>(args.Target))
+            _overlay.RemoveViewer(args.Target);
 
-        _overlay.Intoxication = 0;
-        _overlay.TimeTicker = 0;
-        _overlayMan.RemoveOverlay(_overlay);
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
     private void OnApplied(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        if (_player.LocalEntity != args.Target)
-            return;
+        // Starlight - start
+        if (IsViewportEntity(args.Target))
+            _overlay.ResetViewer(args.Target, _random.NextFloat(MathF.Tau));
 
-        _overlay.Phase = _random.NextFloat(MathF.Tau); // random starting phase for movement effect
-        _overlayMan.AddOverlay(_overlay);
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
-    private void OnPlayerAttached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args)
-    {
-        _overlayMan.AddOverlay(_overlay);
-    }
+    private void OnPlayerAttached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args) => UpdateOverlayRegistration(); // Starlight
 
     private void OnPlayerDetached(Entity<SeeingRainbowsStatusEffectComponent> ent, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
     {
-        _overlay.Intoxication = 0;
-        _overlay.TimeTicker = 0;
-        _overlayMan.RemoveOverlay(_overlay);
+        // Starlight - start
+        var viewer = args.Args.Entity;
+        if (!IsViewportEntity(viewer))
+            _overlay.RemoveViewer(viewer);
+
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 }
