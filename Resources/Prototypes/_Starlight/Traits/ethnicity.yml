@@ -131,6 +131,3 @@
       traits:
         - Drakari
       inverted: true
-    - !type:TraitRequirement
-      traits:
-        - Unrevivable
