@@ -127,7 +127,7 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
-    - !type:TraitRequirement
+    - !type:TraitsRequirement
       traits:
         - Drakari
       inverted: true
