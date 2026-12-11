@@ -251,6 +251,6 @@
   id: LanguageIconAmphibii
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
-    state: amphibii
+    state: phibia
   allowSelection: false
 
