@@ -73,11 +73,7 @@ public sealed class PlumbingDuctBreakageTest : GameTest
             Assert.That(entityManager.EntityExists(entities[0]), Is.False);
             Assert.That(entityManager.EntityExists(entities[1]), Is.False);
 
-            var ductDestructible = entityManager.GetComponent<DestructibleComponent>(entities[2]);
-            var ductTransform = entityManager.GetComponent<TransformComponent>(entities[2]);
-            Assert.That(ductDestructible.IsBroken, Is.True);
-            Assert.That(ductTransform.Anchored, Is.False);
-            Assert.That(entityManager.IsQueuedForDeletion(entities[2]), Is.False);
+            Assert.That(entityManager.EntityExists(entities[2]), Is.False);
 
             var brokenPrototypes = new HashSet<string>();
             var metadataQuery = entityManager.EntityQueryEnumerator<MetaDataComponent>();

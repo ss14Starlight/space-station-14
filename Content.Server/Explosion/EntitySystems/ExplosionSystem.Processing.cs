@@ -227,7 +227,7 @@ public sealed partial class ExplosionSystem
         float currentIntensity,
         EntityUid? cause, // Starlight
         HashSet<EntityUid> internalBodies, // Starlight
-        Dictionary<EntityUid, TransformComponent?> deferredPipeDamage) // Starlight
+        Dictionary<EntityUid, DeferredPipeDamageInfo> deferredPipeDamage) // Starlight
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
@@ -249,7 +249,7 @@ public sealed partial class ExplosionSystem
             // Starlight - start
             if (ShouldDeferPlumbingDuctDamage(uid, id))
             {
-                deferredPipeDamage.TryAdd(uid, xform);
+                deferredPipeDamage.TryAdd(uid, new DeferredPipeDamageInfo(new DamageSpecifier(damage), throwForce, xform));
                 continue;
             }
             // Starlight - end
@@ -268,7 +268,7 @@ public sealed partial class ExplosionSystem
             // Starlight - start
             if (ShouldDeferPlumbingDuctDamage(entity, id))
             {
-                deferredPipeDamage.TryAdd(entity, null);
+                deferredPipeDamage.TryAdd(entity, new DeferredPipeDamageInfo(new DamageSpecifier(damage), throwForce, null));
                 continue;
             }
             // Starlight - end
@@ -729,7 +729,7 @@ sealed class Explosion
     ///     the explosion trigger chunk regeneration & shuttle-system processing every tick.
     /// </summary>
     private readonly Dictionary<Entity<MapGridComponent>, List<(Vector2i, Tile)>> _tileUpdateDict = new();
-    private readonly Dictionary<EntityUid, TransformComponent?> _deferredPipeDamage = new(); // Starlight
+    private readonly Dictionary<EntityUid, ExplosionSystem.DeferredPipeDamageInfo> _deferredPipeDamage = new(); // Starlight
 
     // Entity Queries
     private readonly EntityQuery<TransformComponent> _xformQuery;
@@ -956,10 +956,6 @@ sealed class Explosion
 
                 // damage entities on the tile. Also figures out whether there are any solid entities blocking the floor
                 // from being destroyed.
-                // Starlight - start
-                // Defer nuclear duct damage until the floor break result is known.
-                _deferredPipeDamage.Clear();
-                // Starlight - end
                 var canDamageFloor = _system.ExplodeTile(_currentLookup,
                     (currentGrid.Owner, currentGrid.Comp1),
                     _currentEnumerator.Current,
@@ -976,9 +972,6 @@ sealed class Explosion
                     _deferredPipeDamage); // Starlight
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
-                // Starlight - start
-                var tileRemoved = false;
-                // Starlight - end
                 if (canDamageFloor)
                 {
                     var tileIndices = _currentEnumerator.Current;
@@ -989,9 +982,6 @@ sealed class Explosion
                         _currentChunk = (chunk, chunkIndices);
                     }
 
-                    // Starlight - start
-                    var tileUpdateCount = tileUpdateList.Count;
-                    // Starlight - end
                     _system.DamageFloorTile(tileRef,
                         _currentIntensity * _tileBreakScale,
                         _maxTileBreak,
@@ -1000,35 +990,7 @@ sealed class Explosion
                         ExplosionType,
                         currentGrid.Comp2,
                         ref _currentChunk);
-
-                    // Starlight - start
-                    tileRemoved = tileUpdateList.Count > tileUpdateCount
-                                    && tileUpdateList[^1].Item1 == tileIndices
-                                    && tileUpdateList[^1].Item2.IsEmpty;
-                    // Starlight - end
                 }
-
-                // Starlight - start
-                if (!tileRemoved)
-                {
-                    foreach (var (uid, xform) in _deferredPipeDamage)
-                    {
-                        if (_entMan.EntityExists(uid) && !_entMan.IsQueuedForDeletion(uid))
-                        {
-                            _system.ProcessDeferredPipeDamage(
-                                uid,
-                                Epicenter,
-                                _currentDamage,
-                                _currentThrowForce,
-                                ExplosionType.ID,
-                                xform,
-                                ExplosionType.FireStacks,
-                                Cause,
-                                InternalBodies);
-                        }
-                    }
-                }
-                // Starlight - end
             }
             else
             {
@@ -1050,6 +1012,28 @@ sealed class Explosion
             if (!MoveNext())
                 break;
         }
+
+        // Starlight - start
+        // Apply recorded hits before tile cleanup can move affected ducts.
+        foreach (var (uid, deferredDamage) in _deferredPipeDamage)
+        {
+            if (_entMan.EntityExists(uid) && !_entMan.IsQueuedForDeletion(uid))
+            {
+                _system.ProcessDeferredPipeDamage(
+                    uid,
+                    Epicenter,
+                    deferredDamage.Damage,
+                    deferredDamage.ThrowForce,
+                    ExplosionType.ID,
+                    deferredDamage.Xform,
+                    ExplosionType.FireStacks,
+                    Cause,
+                    InternalBodies);
+            }
+        }
+
+        _deferredPipeDamage.Clear();
+        // Starlight - end
 
         // Update damaged/broken tiles on the grid.
         SetTiles();

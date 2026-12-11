@@ -20,6 +20,11 @@ public sealed partial class ExplosionSystem
 
     public bool IsApplyingExplosionTileChanges { get; internal set; }
 
+    internal readonly record struct DeferredPipeDamageInfo(
+        DamageSpecifier Damage,
+        float ThrowForce,
+        TransformComponent? Xform);
+
     internal bool ShouldDeferPlumbingDuctDamage(EntityUid uid, string explosionPrototype)
         => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
             && _tags.HasTag(uid, PlumbingDuctTag)
