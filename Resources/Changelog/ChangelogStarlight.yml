@@ -1,13 +1,6 @@
 Entries:
 - author: Way
   changes:
-  - message: (Sepultum) Removed duplicate entities and stacked walls on top of eachother.
-    type: Fix
-  id: 410898
-  time: '2026-11-28T20:25:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7599
-- author: Way
-  changes:
   - message: (Sepultum) various decals tweaked in the map.
     type: Tweak
   id: 410899
@@ -2799,4 +2792,11 @@ Entries:
   id: 411297
   time: '2026-12-11T15:23:13.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7796
+- author: Floximo
+  changes:
+  - message: Missing overlays got added to true remote and are context sensitive.
+    type: Add
+  id: 411298
+  time: '2026-12-11T15:43:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7717
 Order: -1
