@@ -114,6 +114,9 @@
               Cold: 1.25
           coldTemperatureMultiplier: 1.25
           coldThresholdShift: 30
+    - !type:AddCompsEffect
+      components:
+        - type: AmphibiiPorous
     - !type:RemCompsEffect
       components:
         - type: ThickScales
