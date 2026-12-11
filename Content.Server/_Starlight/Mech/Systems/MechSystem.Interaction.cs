@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Server._Starlight.Computers.RemoteControl;
-using Content.Server.Silicons.Borgs;
 using Content.Shared.Atmos.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
@@ -11,7 +10,6 @@ using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
-using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
@@ -32,7 +30,6 @@ public sealed partial class MechSystem
     [Dependency] private SharedPopupSystem _mechPopup = default!;
     [Dependency] private SharedWiresSystem _mechWires = default!;
     [Dependency] private RemoteControlConsoleSystem _remoteControlConsole = default!;
-    [Dependency] private BorgSystem _borg = default!;
 
     private static readonly ProtoId<ToolQualityPrototype> _pryingQuality = "Prying";
 
@@ -45,8 +42,6 @@ public sealed partial class MechSystem
             RemComp<NpcFactionMemberComponent>(mech);
         if (args.NewOperator is { } pilot)
         {
-            if (TryComp<BorgChassisComponent>(pilot, out var borg))
-                _borg.UnselectModule((pilot, borg));
             _remoteControlConsole.RefreshRemoteConsoleStates(pilot);
             _ui.CloseUis(mech.Owner);
             _mechFactions.Up(pilot, mech);

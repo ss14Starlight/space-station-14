@@ -25,8 +25,8 @@ public sealed partial class MechEquipmentSelectBoundUserInterface(EntityUid owne
         _menu = this.CreateWindow<SimpleRadialMenu>();
         Update();
 
-        var remoteContext = EntMan.System<RemoteControlInterface>().OpenRemoteRadialMenu(_menu);
-        if (remoteContext)
+        var remoteControl = EntMan.System<RemoteControlInterface>();
+        if (remoteControl.IsControlledEntityOrActiveItem(Owner) && remoteControl.OpenRemoteRadialMenu(_menu))
             return;
 
         _menu.OpenOverMouseScreenPosition();

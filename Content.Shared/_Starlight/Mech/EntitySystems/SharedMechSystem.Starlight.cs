@@ -15,6 +15,8 @@ using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Repairable;
+using Content.Shared.Silicons.Borgs;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Toggleable;
 using Content.Shared.Vehicle;
@@ -33,6 +35,7 @@ public abstract partial class SharedMechSystem
     [Dependency] private SharedAudioSystem _mechAudio = default!;
     [Dependency] private SharedPointLightSystem _mechLight = default!;
     [Dependency] private SharedBatterySystem _mechBattery = default!;
+    [Dependency] private SharedBorgSystem _borg = default!;
 
     /// <summary>
     /// Resolves a mech operator without treating other vehicles as mechs.
@@ -75,6 +78,9 @@ public abstract partial class SharedMechSystem
 
         if (args.NewOperator is not { } pilot)
             return;
+
+        if (TryComp<BorgChassisComponent>(pilot, out var borg))
+            _borg.UnselectModule((pilot, borg));
 
         if (TryComp<CombatModeComponent>(pilot, out var combat) && combat.IsInCombatMode)
             EnsureComp<NoRotateOnMoveComponent>(mech);

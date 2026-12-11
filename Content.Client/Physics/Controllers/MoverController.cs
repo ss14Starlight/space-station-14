@@ -158,6 +158,10 @@ public sealed partial class MoverController : SharedMoverController
         // Starlight - start
         _relayMovementVisited.Clear();
         _relayMovementVisited.Add(player);
+        HandleClientsideMovement(player, moverFrameTime);
+        if (_substepGating && UsedMobMovement.TryGetValue(player, out var playerUsed) && playerUsed)
+            _predictedUsed.Add(player);
+
         var current = player;
         while (RelayQuery.TryGetComponent(current, out var relayMover))
         {
@@ -172,9 +176,6 @@ public sealed partial class MoverController : SharedMoverController
         }
         // Starlight - end
 
-        HandleClientsideMovement(player, moverFrameTime);
-        if (_substepGating && UsedMobMovement.TryGetValue(player, out var playerUsed) && playerUsed)
-            _predictedUsed.Add(player);
         // Starlight end
     }
 
