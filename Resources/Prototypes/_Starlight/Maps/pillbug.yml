@@ -1,0 +1,86 @@
+- type: gameMap
+  id: StarlightPillbug
+  mapName: 'Pillbug'
+  mapPath: /Maps/_Starlight/Stations/Pillbug.yml
+  minPlayers: 60
+  maxPlayers: 350
+  stations:
+    StarlightPillbug:
+      stationProto: StandardNanotrasenStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '{0} Pillbug {1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: 'OT'
+        - type: StationEmergencyShuttle
+          emergencyShuttlePath: /Maps/_Starlight/Shuttles/Evac/emergency_ming.yml
+        - type: StationJobs
+          availableJobs:
+            #service
+            Captain: [ 1, 1 ]
+            HeadOfPersonnel: [ 1, 1 ]
+            Bartender: [ 4, 4 ]
+            Botanist: [ 3, 3 ]
+            Chef: [ 4, 4 ]
+            Janitor: [ 4, 4 ]
+            Chaplain: [ 1, 1 ]
+            Librarian: [ 2, 2 ]
+            Lawyer: [ 2, 2 ]
+            ServiceWorker: [ 5, 5 ]
+            Reporter: [ 2, 2 ]
+            RadioHost: [ 2, 2 ]
+            #engineering
+            ChiefEngineer: [ 1, 1 ]
+            AtmosphericTechnician: [ 4, 4 ]
+            StationEngineer: [ 6, 6 ]
+            TechnicalAssistant: [ 4, 4 ]
+            #medical
+            ChiefMedicalOfficer: [ 1, 1 ]
+            Chemist: [ 3, 3 ]
+            MedicalDoctor: [ 6, 6 ]
+            Paramedic: [ 2, 2 ]
+            MedicalIntern: [ 3, 3 ]
+            Psychologist: [ 1, 1 ]
+            Surgeon: [ 2, 2 ]
+            #science
+            ResearchDirector: [ 1, 1 ]
+            Scientist: [ 6, 6 ]
+            ResearchAssistant: [ 4, 4 ]
+            Roboticist: [ 3, 3 ]
+            #security
+            HeadOfSecurity: [ 1, 1 ]
+            GunnerySergeant: [ 1, 1 ]
+            Warden: [ 1, 1 ]
+            DutyOfficer: [ 2, 2 ]
+            SecurityOfficer: [ 12, 12 ]
+            SecurityCadet: [ 6, 6 ]
+            Brigmedic: [ 2, 2 ]
+            Detective: [ 2, 2 ]
+            K9: [ 2, 2 ]
+            #supply
+            Quartermaster: [ 1, 1 ]
+            SalvageSpecialist: [ 4, 4 ]
+            MiningSpecialist: [ 4, 4 ]
+            SalvageMedic: [ 1, 1 ]
+            CargoTechnician: [ 6, 6 ]
+            MailTech: [ 2, 2 ]
+            SalvageLead: [ 1, 1 ]
+            #civilian
+            AssistantManager: [ 2, 2 ]
+            Assistant: [ -1, -1 ]
+            Clown: [ 1, 1 ]
+            Mime: [ 1, 1 ]
+            Musician: [ 2, 2 ]
+            Performer: [ 5, 5 ]
+            Boxer: [ 3, 3 ]
+            #silicon
+            StationAi: [ 1, 1 ]
+            Borg: [ 5, 5 ]
+            #law
+            Magistrate: [ 1, 1 ]
+            IAA: [ 2, 2 ]
+            #Representatives
+            BlueShield: [ 1, 1 ]
+            NanoTrasenRepresentative: [ 1, 1 ]
+            NanotrasenCareerTrainer: [ 2, 2 ]
