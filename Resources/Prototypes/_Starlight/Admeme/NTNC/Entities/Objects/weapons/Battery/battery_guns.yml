@@ -1,0 +1,55 @@
+- type: entity
+  name: MK-I Solstice
+  parent: [BaseWeaponBattery, BaseGunWieldable, BaseCentcommContraband]
+  id: WeaponPulseLMG
+  description: a prototype pulse lmg.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Admeme/NTNC/Weapons/pulselmg.rsi
+    layers:
+    - state: icon
+  - type: Lock
+  - type: AccessReader
+    access: [[ "CentralCommand" ]]
+  - type: Clothing
+    sprite: _Starlight/Admeme/NTNC/Weapons/pulselmg.rsi
+  - type: Item
+    size: Ginormous
+  - type: Gun
+    selectedMode: FullAuto
+    fireRate: 3
+    availableModes:
+      - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: BatteryAmmoProvider
+    proto: RedLaserBeam
+    fireCost: 5
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: RedLaserBeam
+      fireCost: 5
+    - proto: DestroyBeam
+      fireCost: 150
+  - type: Battery
+    maxCharge: 3000
+    startingCharge: 3000
+  - type: ContainerContainer
+    containers:
+      firing_pin: !type:Container
+  - type: ContainerFill
+    containers:
+      firing_pin:
+      - FiringPinAdvancedLaser
+  - type: FiringPinHolder
+    supportedPins: [ AdvancedLaser ]
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 0.85
+  - type: HeldSpeedModifier
+    walkModifier: 1
+    sprintModifier: 0.85
+  - type: GunRequiresWield
+  - type: GunHeat
+    heatPerShot: 2500

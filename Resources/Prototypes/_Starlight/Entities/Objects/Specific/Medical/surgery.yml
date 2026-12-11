@@ -18,7 +18,7 @@
   - type: Solution
     id: container
     solution:
-      maxVol: 30
+      maxVol: 60
   - type: MixableSolution
     solution: container
   - type: SolutionTransfer
@@ -30,6 +30,10 @@
   - type: DrainableSolution
     solution: container
   - type: ExaminableSolution
+    solution: container
+  - type: Spillable
+    solution: container
+  - type: SolutionItemStatus
     solution: container
   - type: UserInterface
     interfaces:
@@ -258,10 +262,10 @@
   - type: Solution
     id: container
     solution:
-      maxVol: 30
+      maxVol: 60
       reagents:
       - ReagentId: BoneGel
-        Quantity: 30
+        Quantity: 60
 
 - type: entity
   name: bone gel
