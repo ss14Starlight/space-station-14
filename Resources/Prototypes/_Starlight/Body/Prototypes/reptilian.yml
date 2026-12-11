@@ -22,7 +22,7 @@
       - right leg
       - left leg
       organs:
-        heart: OrganReptilianHeart
+        heart: OrganAnimalHeart
         lungs: OrganHumanLungs
         stomach: OrganReptilianStomach
         liver: OrganAnimalLiver

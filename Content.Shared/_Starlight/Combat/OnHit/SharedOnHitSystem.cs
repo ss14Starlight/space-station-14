@@ -78,7 +78,7 @@ public abstract partial class SharedOnHitSystem : EntitySystem
         {
             var target = _rideVehicles.GetExposedOperatorOrSelf(hit); // Starlight
             // Check for target-specific immunity (like hardsuit immunity)
-            var targetAttempt = new InjectOnHitAttemptEvent(false, args.User, ent.Owner);
+            var targetAttempt = new InjectOnHitAttemptEvent(false, args.User);
             RaiseLocalEvent(target, ref targetAttempt, true);
             if (targetAttempt.Cancelled)
                 continue;
