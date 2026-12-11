@@ -20,8 +20,7 @@ public sealed partial class ExplosionSystem
     public bool IsApplyingExplosionTileChanges { get; internal set; }
 
     internal bool ShouldDeferPlumbingDuctDamage(EntityUid uid, string explosionPrototype)
-        => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
-           && _tags.HasTag(uid, PlumbingDuctTag);
+        => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal) && _tags.HasTag(uid, PlumbingDuctTag);
 
     internal void ProcessDeferredPipeDamage(
         EntityUid uid,
