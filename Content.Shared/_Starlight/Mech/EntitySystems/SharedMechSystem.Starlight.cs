@@ -74,13 +74,18 @@ public abstract partial class SharedMechSystem
             foreach (var equipment in mech.Comp.EquipmentContainer.ContainedEntities.ToArray())
                 RaiseLocalEvent(equipment, ref exited);
             RaiseLocalEvent(oldPilot, ref exited);
+            if (TryComp<BorgChassisComponent>(oldPilot, out var oldBorg))
+                _borg.RestoreModuleSelectionAfterMech((oldPilot, oldBorg));
         }
 
         if (args.NewOperator is not { } pilot)
             return;
 
         if (TryComp<BorgChassisComponent>(pilot, out var borg))
+        {
+            _borg.StoreModuleSelectionBeforeMech((pilot, borg));
             _borg.UnselectModule((pilot, borg));
+        }
 
         if (TryComp<CombatModeComponent>(pilot, out var combat) && combat.IsInCombatMode)
             EnsureComp<NoRotateOnMoveComponent>(mech);

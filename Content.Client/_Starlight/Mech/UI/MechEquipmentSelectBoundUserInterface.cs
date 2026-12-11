@@ -4,6 +4,7 @@ using Content.Client.UserInterface.Controls;
 using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.Equipment.Components;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared._Starlight.Mech.Equipment.EntitySystems;
 using Robust.Client.UserInterface;
 using Robust.Shared.Utility;
@@ -26,7 +27,10 @@ public sealed partial class MechEquipmentSelectBoundUserInterface(EntityUid owne
         Update();
 
         var remoteControl = EntMan.System<RemoteControlInterface>();
-        if (remoteControl.IsControlledEntityOrActiveItem(Owner) && remoteControl.OpenRemoteRadialMenu(_menu))
+        var isRemotePilot = remoteControl.ControlledEntity is { } controlledEntity
+            && EntMan.System<VehicleSystem>().GetOperatorOrNull(Owner) == controlledEntity;
+        if ((remoteControl.IsControlledEntityOrActiveItem(Owner) || isRemotePilot)
+            && remoteControl.OpenRemoteRadialMenu(_menu))
             return;
 
         _menu.OpenOverMouseScreenPosition();
