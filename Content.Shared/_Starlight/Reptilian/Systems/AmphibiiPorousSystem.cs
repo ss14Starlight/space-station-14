@@ -37,7 +37,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             return;
 
         args.DoAfterTime *= ent.Comp.InjectTimeMultiplier;
-        _popup.PopupClient(Loc.GetString("thick-scales-syringe-slow",
+        _popup.PopupClient(Loc.GetString("porous-syringe-faster",
                 ("target", Identity.Entity(ent, EntityManager))),
             ent,
             args.User,
