@@ -17,3 +17,6 @@ trait-ethnicity-reptilian-drakari-desc = You descend from ancient reptilian clan
 
 trait-ethnicity-reptilian-amphibii-name = Amphibii
 trait-ethnicity-reptilian-amphibii-desc = You descend from a long lost lineage crashed on a world who turned to taking on traits from the natives to survive. Having lost your fiercer draconic heritage, you and your kin bare more in common with salamanders such as axolotls. Amphibii generally have weak hearts rendering them unable to be defibrillated, though you may have had this fixed through surgery or other means. A ruthless and aggressive culture, the ones who escape their homeworld are either misfits or the most ruthless of the bunch. Unlike most reptilians, your native language is Phibia, a distant descendant of a more ancient reptilian language.
+
+trait-ethnicity-reptilian-lizardborn-name = Lizardborn
+trait-ethnicity-reptilian-lizardborn-desc = Your ancestors have lost the blood of dragons, and you cannot breathe fire. At the same time, you lack the weaknesses of your more amphibious kin as well. You exist in the middle ground, lacking both the unique extremes of either.
