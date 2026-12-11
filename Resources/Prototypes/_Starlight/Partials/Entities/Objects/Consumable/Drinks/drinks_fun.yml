@@ -5,6 +5,7 @@
   - type: BoneGel
     successRate: 0.4 # really not ideal, but in a pinch...
     speed: 1.5
+    substituteReagent: SpaceGlue
     startSound:
       path: /Audio/Items/Medical/ointment_begin.ogg
     endSound:
