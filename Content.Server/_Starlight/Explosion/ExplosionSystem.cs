@@ -4,6 +4,7 @@ using Content.Shared.Body.Part;
 using Content.Shared.Implants.Components;
 using Content.Shared.Damage;
 using Content.Shared.Tag;
+using Content.Server.Destructible;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -20,7 +21,9 @@ public sealed partial class ExplosionSystem
     public bool IsApplyingExplosionTileChanges { get; internal set; }
 
     internal bool ShouldDeferPlumbingDuctDamage(EntityUid uid, string explosionPrototype)
-        => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal) && _tags.HasTag(uid, PlumbingDuctTag);
+        => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
+            && _tags.HasTag(uid, PlumbingDuctTag)
+            && (!TryComp<DestructibleComponent>(uid, out var destructible) || !destructible.IsBroken);
 
     internal void ProcessDeferredPipeDamage(
         EntityUid uid,
