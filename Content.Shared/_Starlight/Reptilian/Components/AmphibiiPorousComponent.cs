@@ -30,8 +30,28 @@ public sealed partial class AmphibiiPorousComponent : Component
     public bool BlockRemoteInjection = false;
 
     /// <summary>
-    /// Items in the starting gear that get swapped on spawn, since injectors are useless on thick scales.
+    /// The puddle that is currently affecting this entity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? PuddleEntity;
+
+    /// <summary>
+    /// The time at which the next absorption metabolism will occur.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
+    [AutoPausedField]
+    public TimeSpan NextUpdate;
+
+    /// <summary>
+    /// The max rate (in reagent units per transfer) at which chemicals are transferred from the puddle to the absorbing entity.
     /// </summary>
     [DataField]
-    public Dictionary<EntProtoId, EntProtoId> StartingGearReplacements = new();
+    public FixedPoint2 TransferRate = 1.0;
+
+    /// <summary>
+    /// The frequency of which chemicals are transferred from the puddle to the absorbing entity.
+    /// </summary>
+    [DataField]
+    public TimeSpan TransferFrequency = TimeSpan.FromSeconds(1);
+
 }
