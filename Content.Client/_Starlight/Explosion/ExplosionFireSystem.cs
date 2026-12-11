@@ -164,7 +164,9 @@ public sealed partial class ExplosionFireSystem : EntitySystem
 
         // Open-space blasts render fire only, so they produce no smoke.
         // Configured cover smoke and fire hold until completion, then fade together.
-        var smokeAge = MathF.Min(age, blast.SmokeUntilFinished ? SmokeBuildTime : DefaultTileLifetime);
+        var smokeAge = blast.SmokeUntilFinished
+            ? MathF.Min(age, SmokeBuildTime)
+            : age;
         var smokeStrength = blast.SmokeUntilFinished ? 1f : strength;
         var smokeDecay = blast.SmokeUntilFinished
             ? 1f

@@ -3,9 +3,9 @@ using Content.Server.Atmos.Piping.Components;
 using Content.Server.Construction.Components;
 using Content.Server.Destructible;
 using Content.Server.Destructible.Thresholds.Behaviors;
+using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Destructible;
 using Content.Shared.Disposal.Tube;
-using Content.Shared.Explosion;
 using Content.Shared.Tag;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
@@ -15,16 +15,19 @@ namespace Content.Server._Starlight.Explosion;
 public sealed partial class ExplosionPipeCleanupSystem : EntitySystem
 {
     private static readonly ProtoId<TagPrototype> _plumbingDuctTag = "PlumbingDuct";
-    private const string NuclearRoundEndExplosionId = "NuclearRoundEnd";
 
     [Dependency] private DestructibleSystem _destructible = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
 
     [SubscribeLocalEvent(before: [typeof(SharedTransformSystem)])]
     private void OnTileChanged(ref TileChangedEvent args)
     {
+        if (!_explosion.IsApplyingExplosionTileChanges)
+            return;
+
         var emptyTiles = new HashSet<Vector2i>();
         foreach (var change in args.Changes)
         {
@@ -38,47 +41,20 @@ public sealed partial class ExplosionPipeCleanupSystem : EntitySystem
         var gridUid = args.Entity.Owner;
         var grid = args.Entity.Comp;
         var pipesToBreak = new HashSet<EntityUid>();
-
-        var gasPipes = EntityQueryEnumerator<AtmosUnsafeUnanchorComponent, TransformComponent>();
-        while (gasPipes.MoveNext(out var uid, out _, out var xform))
+        var candidates = _lookup.GetLocalEntitiesIntersecting(gridUid, emptyTiles, LookupFlags.Uncontained);
+        foreach (var uid in candidates)
         {
-            if (IsOnRemovedTile(xform, gridUid, grid, emptyTiles))
-                pipesToBreak.Add(uid);
-        }
+            if (!TryComp(uid, out TransformComponent? xform) || !IsOnRemovedTile(xform, gridUid, grid, emptyTiles))
+                continue;
 
-        var disposalPipes = EntityQueryEnumerator<DisposalTubeComponent, TransformComponent>();
-        while (disposalPipes.MoveNext(out var uid, out _, out var xform))
-        {
-            if (IsOnRemovedTile(xform, gridUid, grid, emptyTiles))
-                pipesToBreak.Add(uid);
-        }
-
-        var plumbingDucts = EntityQueryEnumerator<TagComponent, TransformComponent>();
-        while (plumbingDucts.MoveNext(out var uid, out _, out var xform))
-        {
-            if (_tags.HasTag(uid, _plumbingDuctTag) && IsOnRemovedTile(xform, gridUid, grid, emptyTiles))
+            if (HasComp<AtmosUnsafeUnanchorComponent>(uid)
+                || HasComp<DisposalTubeComponent>(uid)
+                || _tags.HasTag(uid, _plumbingDuctTag))
                 pipesToBreak.Add(uid);
         }
 
         foreach (var uid in pipesToBreak.ToArray())
             BreakOrDelete(uid);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnGetExplosionResistance(Entity<TagComponent> ent, ref GetExplosionResistanceEvent args)
-    {
-        if (string.Equals(args.ExplosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
-            && _tags.HasTag(ent.Owner, _plumbingDuctTag))
-        {
-            args.DamageCoefficient = 0;
-        }
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPlumbingDuctBreakage(Entity<TagComponent> ent, ref BreakageEventArgs args)
-    {
-        if (_tags.HasTag(ent.Owner, _plumbingDuctTag) && Transform(ent.Owner).Anchored)
-            _transform.Unanchor(ent.Owner);
     }
 
     private void BreakOrDelete(EntityUid uid)
@@ -88,9 +64,7 @@ public sealed partial class ExplosionPipeCleanupSystem : EntitySystem
 
         if (TryComp<ConstructionComponent>(uid, out var construction)
             && string.Equals(construction.Node, "broken", StringComparison.OrdinalIgnoreCase))
-        {
             return;
-        }
 
         if (TryComp<DestructibleComponent>(uid, out var destructible))
         {
@@ -107,9 +81,7 @@ public sealed partial class ExplosionPipeCleanupSystem : EntitySystem
                 if (Exists(uid)
                     && !EntityManager.IsQueuedForDeletion(uid)
                     && TryComp(uid, out DestructibleComponent? broken))
-                {
                     broken.IsBroken = true;
-                }
 
                 return;
             }
