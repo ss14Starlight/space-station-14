@@ -89,3 +89,8 @@
   id: Xeno
   name: species-name-xeno
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Xeno.xml"
+
+- type: guideEntry
+  id: Amphibii
+  name: species-name-amphibii
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Amphibii.xml"
