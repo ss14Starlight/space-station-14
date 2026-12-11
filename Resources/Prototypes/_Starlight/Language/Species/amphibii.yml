@@ -1,6 +1,6 @@
 ﻿- type: language
   id: Amphibii
-  icon: LanguageIconCommunist
+  icon: LanguageIconAmphibii
   chatPrefix: amp
   speech:
     color: "#FF9CB8"
