@@ -96,6 +96,9 @@
   id: WeaponFamilyLecter
 
 - type: Tag
+  id: WeaponFamilyLaserCarbine
+
+- type: Tag
   id: WeaponFamilyPeacekeeper
 
 - type: Tag

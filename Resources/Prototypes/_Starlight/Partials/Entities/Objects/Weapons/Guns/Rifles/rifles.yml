@@ -125,7 +125,7 @@
     - id: stock
       name: weapon-module-slot-stock
       accepts: [ WeaponModuleStock ]
-      offset: -12, 5
+      offset: -11, 1
       startingModule: WeaponModuleAkStock
       layer: weapon-part-stock
       emptyModifiers:

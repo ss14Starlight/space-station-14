@@ -56,10 +56,10 @@
   - type: WeaponModuleSlots
     freeMass: 1.8
     slots:
-    - id: muzzle
-      name: weapon-module-slot-muzzle
-      accepts: [ WeaponModuleMuzzle ]
-      offset: 10, 2
+    - id: barrel
+      name: weapon-module-slot-barrel
+      accepts: [ WeaponModuleBarrel ]
+      offset: 13, 0
       startingModule: WeaponModuleSp91rcBarrel
       layer: weapon-part-barrel
       emptyModifiers:
@@ -82,7 +82,7 @@
     - id: stock
       name: weapon-module-slot-stock
       accepts: [ WeaponModuleStock ]
-      offset: -14, 0
+      offset: -19, 1
       startingModule: WeaponModuleSp91rcStock
       layer: weapon-part-stock
       emptyModifiers:

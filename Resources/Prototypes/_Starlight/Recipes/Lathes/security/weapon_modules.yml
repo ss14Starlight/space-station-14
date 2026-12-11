@@ -183,6 +183,20 @@
   materials:
     Wood: 150
 
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkStockHeavy
+  result: WeaponModuleAkStockHeavy
+  materials:
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkHandguardHeavy
+  result: WeaponModuleAkHandguardHeavy
+  materials:
+    Plastic: 500
+
 # Lecter
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
@@ -434,6 +448,13 @@
 
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcBarrelLong
+  result: WeaponModuleSp91rcBarrelLong
+  materials:
+    Steel: 400
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
   id: WeaponModuleSp91rcRail
   result: WeaponModuleSp91rcRail
   materials:
@@ -452,6 +473,14 @@
   result: WeaponModuleSp91rcStock
   materials:
     Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcStockHeavy
+  result: WeaponModuleSp91rcStockHeavy
+  materials:
+    Steel: 400
+    Plastic: 200
 
 # Inspector
 - type: latheRecipe
@@ -497,3 +526,13 @@
   materials:
     Steel: 400
     Plastic: 200
+
+# Laser Carbine
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLaserCarbineMuzzleSplitLens
+  result: WeaponModuleLaserCarbineMuzzleSplitLens
+  materials:
+    Glass: 600
+    Plastic: 100

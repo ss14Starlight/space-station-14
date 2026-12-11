@@ -150,6 +150,9 @@
 - type: !PartialOnly entity
   id: WeaponLaserCarbine
   components:
+  - type: Tag
+    tags:
+    - WeaponFamilyLaserCarbine
   - type: WeaponModuleSlots
     freeMass: 2.2
     slots:
@@ -161,3 +164,7 @@
       name: weapon-module-slot-underbarrel
       accepts: [ WeaponModuleGrip, WeaponModuleAccessory ]
       offset: 4, -3
+    - id: muzzle
+      name: weapon-module-slot-muzzle
+      accepts: [ WeaponModuleMuzzle ]
+      offset: 0, 0

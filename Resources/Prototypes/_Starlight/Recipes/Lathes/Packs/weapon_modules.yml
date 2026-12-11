@@ -14,8 +14,10 @@
   - WeaponModuleStockWire
   - WeaponModuleSmgBrace
   - WeaponModuleAkStock
+  - WeaponModuleAkStockHeavy
   - WeaponModuleAkCover
   - WeaponModuleAkHandguard
+  - WeaponModuleAkHandguardHeavy
   - WeaponModuleLecterStock
   - WeaponModuleLecterHandguard
   - WeaponModuleChinaLakeStock
@@ -40,15 +42,18 @@
   - WeaponModuleRiotRail
   - WeaponModuleRiotForegrip
   - WeaponModuleSp91rcBarrel
+  - WeaponModuleSp91rcBarrelLong
   - WeaponModuleSp91rcRail
   - WeaponModuleSp91rcForegrip
   - WeaponModuleSp91rcStock
+  - WeaponModuleSp91rcStockHeavy
   - WeaponModuleInspectorBarrelLong
   - WeaponModuleInspectorBarrelShort
   - WeaponModuleInspectorGripHeavy
   - WeaponModuleInspectorGripLight
   - WeaponModuleInspectorStockLight
   - WeaponModuleInspectorStockHeavy
+  - WeaponModuleLaserCarbineMuzzleSplitLens
 
 - type: latheRecipePack
   id: WeaponModulesResearch

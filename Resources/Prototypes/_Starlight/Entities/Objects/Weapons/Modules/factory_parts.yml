@@ -49,6 +49,25 @@
       - WeaponFamilyAk
 
 - type: entity
+  id: WeaponModuleAkStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: AKMS heavy stock
+  description: The factory wooden stock of an AKMS.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: stock-heavy
+  - type: WeaponModule
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      state: stock-heavy
+    slotType: WeaponModuleStock
+    category: factory_stock
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
   id: WeaponModuleAkHandguard
   parent: BaseWeaponModuleFactory
   name: AKMS wooden handguard
@@ -58,6 +77,26 @@
     sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
     state: handguard-icon
   - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
+  id: WeaponModuleAkHandguardHeavy
+  parent: BaseWeaponModuleFactory
+  name: AKMS heavy handguard
+  description: The factory wooden handguard of an AKMS. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: handguard-heavy
+  - type: WeaponModule
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      state: handguard-heavy
+      offset: 0, 0
     slotType: WeaponModuleHandguard
     category: factory_handguard
     gunWhitelist:
@@ -446,8 +485,28 @@
     sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
     state: barrel-icon
   - type: WeaponModule
-    slotType: WeaponModuleMuzzle
-    category: factory_muzzle
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcBarrelLong
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC extended barrel shroud
+  description: Longer barrel and shroud.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: barrel-long
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    usesBaseLayer: false
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      state: barrel-long
     gunWhitelist:
       tags:
       - WeaponFamilySp91rc
@@ -504,6 +563,31 @@
     gunWhitelist:
       tags:
       - WeaponFamilySp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: HVY-DTY SP-91-RC stock
+  description: A heavy stock for the SP-91-RC.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: stock-heavy
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    usesBaseLayer: false
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      state: stock-heavy
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+    slots:
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -32, 1
 
 # Inspector
 - type: entity
@@ -694,4 +778,22 @@
       tags:
       - WeaponFamilyInspector
 
+# Laser Carbine
 
+- type: entity
+  id: WeaponModuleLaserCarbineMuzzleSplitLens
+  parent: BaseWeaponModuleFactory
+  name: laser carbine lens splitter
+  description: Uses a lens to split the light beam from the gun into multiple beams, but it draws more power and heats the gun quicker.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/laser_carbine_parts.rsi
+    state: muzzle-lenssplitter
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilyLaserCarbine
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/laser_carbine_parts.rsi
+      state: muzzle-lenssplitter
