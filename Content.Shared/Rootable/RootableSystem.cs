@@ -242,7 +242,7 @@ public sealed partial class RootableSystem : EntitySystem
             if (!_puddleQuery.HasComponent(entContact))
                 continue;
 
-            ent.Comp.PuddleEntity = ent;
+            ent.Comp.PuddleEntity = entContact;
             return; // New puddle found, no need to continue.
         }
 

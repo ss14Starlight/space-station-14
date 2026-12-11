@@ -5,21 +5,43 @@ using Content.Shared._Starlight.Reptilian.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Events;
 using Content.Shared.Chemistry.Prototypes;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Fluids.Components;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Body.Components;
+using Content.Shared.Chemistry;
+using Content.Shared.Database;
+using Content.Shared.FixedPoint;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Reptilian.Systems;
 
 
-// Largely copied from ThickScalesSystem, but with the opposite effect: injectors are faster on amphibii.
+// Largely a mix of repurposed and recycled code from RootableSystem and ThickScalesSystem, 
+// modified to suit the amphibii's porous skin and unique injection properties.
 public sealed partial class AmphibiiPorousSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+
+    // Some stuff taken from rootablesystem before returning to handling the modified injection stuff
+        public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<AmphibiiPorousComponent, StartCollideEvent>(OnStartCollide);
+        SubscribeLocalEvent<AmphibiiPorousComponent, EndCollideEvent>(OnEndCollide);
+    }
 
     private bool IsInstantInjector(EntityUid injector)
         => TryComp<InjectorComponent>(injector, out var comp)
@@ -29,7 +51,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnInjectorDoAfterTime(Entity<AmphibiiPorousComponent> ent, ref InjectorMobDoAfterTimeEvent args)
     {
-        // Drawing blood works as usual, only pushing reagents in is expedited.
+        // Largely copied from ThickScalesSystem, but with the opposite effect: injectors are faster on amphibii.
         if (!args.Mode.Behavior.HasFlag(InjectorBehavior.Inject) && !args.Mode.Behavior.HasFlag(InjectorBehavior.Dynamic))
             return;
 
@@ -43,4 +65,102 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             args.User,
             PopupType.SmallCaution);
     }
+
+    // Diona rootablesystem code starts getting recycled around here-ish
+
+    /// <summary>
+    /// Update cycle for amphibii porous skin absorption from puddles. This is similar to the RootableSystem's absorption logic, but tailored for amphibii.
+    /// </summary>
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<AmphibiiPorousComponent, BloodstreamComponent>();
+        var curTime = _timing.CurTime;
+        while (query.MoveNext(out var uid, out var porous, out var bloodstream))
+        {
+            if (porous.PuddleEntity == null || curTime < porous.NextUpdate || !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp))
+                continue;
+
+            porous.NextUpdate += porous.TransferFrequency;
+            Dirty(uid, porous);
+            PuddleReact((uid, porous, bloodstream), (porous.PuddleEntity.Value, puddleComp!));
+        }
+    }
+
+    /// <summary>
+    /// Determines if the puddle is set up properly and if so, moves on to reacting.
+    /// </summary>
+    private void PuddleReact(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<PuddleComponent> puddleEntity)
+    {
+        if (!_solutionContainer.ResolveSolution(puddleEntity.Owner, puddleEntity.Comp.SolutionName, ref puddleEntity.Comp.Solution, out var solution) ||
+            solution.Contents.Count == 0)
+        {
+            return;
+        }
+
+        ReactWithEntity(ent, puddleEntity, solution);
+    }
+
+    /// <summary>
+    /// These two are puddle collision handling for amphibii, detecting puddle collision pretty much.
+    /// </summary>
+    private void OnStartCollide(Entity<AmphibiiPorousComponent> ent, ref StartCollideEvent args)
+    {
+        if (!_puddleQuery.HasComp(args.OtherEntity))
+            return;
+
+        ent.Comp.PuddleEntity = args.OtherEntity;
+
+        if (ent.Comp.NextUpdate < _timing.CurTime) // To prevent constantly moving to new puddles resetting the timer.
+            ent.Comp.NextUpdate = _timing.CurTime;
+
+        Dirty(ent);
+    }
+
+    private void OnEndCollide(Entity<AmphibiiPorousComponent> ent, ref EndCollideEvent args)
+    {
+        if (ent.Comp.PuddleEntity != args.OtherEntity)
+            return;
+
+        var exists = Exists(args.OtherEntity);
+
+        if (!_physicsQuery.TryComp(ent, out var body))
+            return;
+
+        foreach (var entContact in _physics.GetContactingEntities(ent, body))
+        {
+            if (exists && entContact == args.OtherEntity)
+                continue;
+
+            if (!_puddleQuery.HasComponent(entContact))
+                continue;
+
+            ent.Comp.PuddleEntity = ent;
+            return; // New puddle found, no need to continue.
+        }
+
+        ent.Comp.PuddleEntity = null;
+        Dirty(ent);
+    }
+
+    /// <summary>
+    /// Attempt to transfer an amount of the solution to the ent's bloodstream.
+    /// </summary>
+    private void ReactWithEntity(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<PuddleComponent> puddleEntity, Solution solution)
+    {
+        if (!_solutionContainer.ResolveSolution(ent.Owner, ent.Comp2.BloodSolutionName, ref ent.Comp2.BloodSolution, out var bloodSolution) || bloodSolution.AvailableVolume <= 0)
+            return;
+
+        var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
+        var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
+        var transferSolution = _solutionContainer.SplitSolution(puddleEntity.Comp.Solution!.Value, transferAmount);
+
+        _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
+
+        // Log solution addition by puddle.
+        if (_blood.TryAddToBloodstream((ent, ent.Comp2), transferSolution))
+            _logger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(ent):target} absorbed puddle {SharedSolutionContainerSystem.ToPrettyString(transferSolution)}");
+    }
+
 }
