@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Fixed bug when you can see loneop shuttle as target station on station map.
-    type: Fix
-  id: 410889
-  time: '2026-11-28T09:37:47.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7569
-- author: Rinary
-  changes:
   - message: Fixed bug when you can use embedded projectiles(such as flare gun) to use them as pushoff in space to have free jetpack.
     type: Fix
   id: 410890
@@ -2799,4 +2792,11 @@ Entries:
   id: 411288
   time: '2026-12-11T10:40:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7773
+- author: Johnny
+  changes:
+  - message: Changed RTG's to be explosive in their radioactive state.
+    type: Tweak
+  id: 411289
+  time: '2026-12-11T11:02:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7783
 Order: -1
