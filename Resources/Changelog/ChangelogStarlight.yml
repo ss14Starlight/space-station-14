@@ -1,18 +1,4 @@
 Entries:
-- author: Way
-  changes:
-  - message: (Sepultum) various decals tweaked in the map.
-    type: Tweak
-  id: 410899
-  time: '2026-11-28T20:25:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7599
-- author: Caws
-  changes:
-  - message: Fixed the SP-91-RC showing the wrong fire rate when being examined. It would show a fire rate of 13 despite actually having a fire rate of 8. The gun was not changed, just the Examine text is now accurate.
-    type: Fix
-  id: 410900
-  time: '2026-11-28T20:25:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7600
 - author: wonderfulnewworld
   changes:
   - message: Firelocks no longer crush you.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411298
   time: '2026-12-11T15:43:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7717
+- author: Twinkyeater2000
+  changes:
+  - message: Added consistent ERT, NTSF, and admeme hardsuit cold resistance.
+    type: Tweak
+  id: 411299
+  time: '2026-12-11T15:43:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7785
+- author: Twinkyeater2000
+  changes:
+  - message: Moved a starlight edit out of the upstream folder and into partials.
+    type: Tweak
+  id: 411300
+  time: '2026-12-11T15:43:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7785
 Order: -1
