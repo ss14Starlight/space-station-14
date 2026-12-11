@@ -117,6 +117,9 @@
     - !type:AddCompsEffect
       components:
         - type: AmphibiiPorous
+    - !type:AddCompsEffect
+      components:
+        - type: AmphibiiRegen
     - !type:RemCompsEffect
       components:
         - ThickScales

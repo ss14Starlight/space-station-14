@@ -14,7 +14,7 @@ public sealed partial class AmphibiiRegenSystem : EntitySystem
 
     private static readonly ProtoId<DamageTypePrototype> HeatDamageType = "Heat";
     private static readonly ProtoId<DamageTypePrototype> ColdDamageType = "Cold";
-        private static readonly ProtoId<DamageTypePrototype> ShockDamageType = "Shock";
+    private static readonly ProtoId<DamageTypePrototype> ShockDamageType = "Shock";
     private static readonly ProtoId<DamageTypePrototype> CausticDamageType = "Caustic";
     private static readonly ProtoId<DamageTypePrototype> ToxinDamageType = "Poison";
     private static readonly ProtoId<DamageTypePrototype> BruteDamageType = "Blunt";
