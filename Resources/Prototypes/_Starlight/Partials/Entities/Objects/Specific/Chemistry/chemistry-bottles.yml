@@ -5,3 +5,5 @@
     priceCategory: miscellaneous
   - type: DumpableSolution
     solution: drink
+  - type: ItemPrice
+    priceCategory: miscellaneous
