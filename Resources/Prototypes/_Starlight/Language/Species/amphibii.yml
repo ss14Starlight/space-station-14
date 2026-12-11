@@ -1,0 +1,23 @@
+﻿- type: language
+  id: Amphibii
+  icon: LanguageIconCommunist
+  chatPrefix: amp
+  speech:
+    color: "#FF9CB8"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - glub
+    - bur
+    - blu
+    - glu
+    - lur
+    - pop
+    - OOoooOO
+    - oo
+    - gloo
+    - bloo
+    - skroo
+    - oos

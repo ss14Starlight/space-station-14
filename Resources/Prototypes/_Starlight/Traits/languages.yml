@@ -558,3 +558,23 @@
         - NeoResomi
         - Experiment
       inverted: true
+
+# Rare species, even rarer languages // Should cost: 3
+- type: trait
+  id: Amphibii
+  name: trait-language-amphibii-name
+  description: trait-language-amphibii-desc
+  category: LanguageTraits
+  cost: 3
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken:
+        - Amphibii
+      languagesUnderstood:
+        - Amphibii
+  requirements:
+    - !type:TraitsRequirement
+      traits:
+        - Iterator
+        - Amphibii
+      inverted: true

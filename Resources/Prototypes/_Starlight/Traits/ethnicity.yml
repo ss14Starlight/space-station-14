@@ -89,3 +89,39 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+
+- type: trait
+  id: Amphibii
+  name: trait-ethnicity-reptilian-amphibii-name
+  description: trait-ethnicity-reptilian-amphibii-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken:
+        - Amphibii
+      languagesUnderstood:
+        - Amphibii
+      removeLanguagesSpoken:
+        - Draconic
+      removeLanguagesUnderstood:
+        - Draconic
+    - !type:AddCompsEffect
+      components:
+        - type: TemperatureSensitive
+          modifiers:
+            coefficients:
+              Cold: 1.25
+          coldTemperatureMultiplier: 1.25
+          coldThresholdShift: 30
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+    - !type:TraitRequirement
+      traits:
+        - Drakari
+      inverted: true
+    - !type:TraitRequirement
+      traits:
+        - Unrevivable
