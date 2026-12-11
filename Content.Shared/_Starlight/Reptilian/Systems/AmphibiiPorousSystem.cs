@@ -35,7 +35,17 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
 
     // Some stuff taken from rootablesystem before returning to handling the modified injection stuff
-        public override void Initialize()
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedAdminLogManager _logger = default!;
+    [Dependency] private ReactiveSystem _reactive = default!;
+    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+
+    [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    
+    public override void Initialize()
     {
         base.Initialize();
 
@@ -136,7 +146,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             if (!_puddleQuery.HasComponent(entContact))
                 continue;
 
-            ent.Comp.PuddleEntity = ent;
+            ent.Comp.PuddleEntity = entContact;
             return; // New puddle found, no need to continue.
         }
 
