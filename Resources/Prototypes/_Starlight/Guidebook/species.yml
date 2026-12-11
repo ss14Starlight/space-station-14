@@ -93,4 +93,4 @@
 - type: guideEntry
   id: Amphibii
   name: species-name-amphibii
-  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Amphibii.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/SubMobs/Amphibii.xml"
