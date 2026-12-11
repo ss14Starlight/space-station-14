@@ -134,7 +134,7 @@
       traits:
         - Drakari
       inverted: true
-    - !type:TraitRequirement
+    - !type:TraitsRequirement
       traits:
         - lizardborn
       inverted: true
@@ -156,11 +156,11 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
-    - !type:TraitRequirement
+    - !type:TraitsRequirement
       traits:
         - Drakari
       inverted: true
-    - !type:TraitRequirement
+    - !type:TraitsRequirement
       traits:
         - Amphibii
       inverted: true
