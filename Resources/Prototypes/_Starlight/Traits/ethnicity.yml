@@ -114,6 +114,12 @@
               Cold: 1.25
           coldTemperatureMultiplier: 1.25
           coldThresholdShift: 30
+    - !type:RemCompsEffect
+      components:
+        - type: ThickScales
+    - !type:RemCompsEffect
+      components:
+        - type: FireBreath
   requirements:
     - !type:SpeciesRequirement
       species:
