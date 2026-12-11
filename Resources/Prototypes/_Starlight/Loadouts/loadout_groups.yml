@@ -171,6 +171,7 @@
   - SyndieCap
   - GreyFedoraA
   - SolidHeadband
+  - AssistantTacticalMaidHeadband
   - GreytideBizarreAdventures
   - BrimHat
   - FeatheredHat
@@ -809,6 +810,8 @@
   - BotanistHead
   - BotanistBandana
   - ChefHead
+  - ServiceWorkerSolidHeadband
+  - ServiceWorkerTacticalMaidHeadband
 
 - type: loadoutGroup
   id: ServiceWorkerJumpsuit
