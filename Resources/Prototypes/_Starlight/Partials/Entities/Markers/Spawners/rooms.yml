@@ -5,9 +5,7 @@
   - type: EntityTableSpawner
     table: !type:AllSelector
       children:
-      - !CombineIndex:0 id: null
-      - !Remove id: MagazinePistolSubMachineGunTopMounted
-      - !Remove id: MagazinePistolSubMachineGunTopMounted
+      - !CombineIndex:0 id: WeaponSubMachineGunWt550r
   - type: Sprite
     layers:
     - !CombineIndex:1 sprite: _Starlight/Objects/Weapons/Guns/SMGs/wt550r.rsi
