@@ -113,7 +113,7 @@
             coefficients:
               Cold: 1.25
           coldTemperatureMultiplier: 1.25
-          coldThresholdShift: 30
+          coldThresholdShift: 20
     - !type:AddCompsEffect
       components:
         - type: AmphibiiPorous
