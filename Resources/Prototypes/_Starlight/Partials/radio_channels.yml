@@ -1,0 +1,48 @@
+# Keep these channels above the tunable handheld radio range.
+- type: !PartialOnly radioChannel
+  id: Common
+  frequency: 2459
+
+- type: !PartialOnly radioChannel
+  id: CentCom
+  frequency: 2337
+
+- type: !PartialOnly radioChannel
+  id: Command
+  frequency: 2353
+
+- type: !PartialOnly radioChannel
+  id: Engineering
+  frequency: 2357
+
+- type: !PartialOnly radioChannel
+  id: Medical
+  frequency: 2355
+
+- type: !PartialOnly radioChannel
+  id: Science
+  frequency: 2351
+
+- type: !PartialOnly radioChannel
+  id: Security
+  frequency: 2359
+
+- type: !PartialOnly radioChannel
+  id: Service
+  frequency: 2349
+
+- type: !PartialOnly radioChannel
+  id: Supply
+  frequency: 2347
+
+- type: !PartialOnly radioChannel
+  id: Syndicate
+  frequency: 2213
+
+- type: !PartialOnly radioChannel
+  id: Binary
+  frequency: 2001
+
+- type: !PartialOnly radioChannel
+  id: Handheld
+  frequency: 2330

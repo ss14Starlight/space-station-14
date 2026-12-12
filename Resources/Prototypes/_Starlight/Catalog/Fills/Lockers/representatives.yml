@@ -19,6 +19,7 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetAltRepresentative
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: LuxuryPen
         - id: BoxFolderClipboardFilled
         - id: PrinterDocFlatpack
@@ -57,6 +58,7 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetMagistrate
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: BookSpaceLaw
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard

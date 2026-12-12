@@ -1,12 +1,44 @@
 - type: !PartialOnly entityTable
+  id: LockerFillCaptainNoLaser
+  table:
+    children:
+    - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
+  id: LockerFillHeadOfPersonnel
+  table:
+    children:
+    - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
   id: LockerFillChiefEngineerNoHardsuit
   table:
     children:
     - id: HudModuleThermalSight
     - id: RadioHandheldEngineering
+    - id: RadioHandheldCommand
 
 - type: !PartialOnly entityTable
   id: LockerFillChiefMedicalOfficerNoHardsuit
   table:
     children:
     - id: HudModuleSolutionScanner
+    - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
+  id: LockerFillResearchDirectorNoHardsuit
+  table:
+    children:
+    - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
+  id: LockerFillHeadOfSecurityNoHardsuit
+  table:
+    children:
+    - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
+  id: LockerFillQuarterMaster
+  table:
+    children:
+    - id: RadioHandheldCommand

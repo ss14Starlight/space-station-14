@@ -1,13 +1,10 @@
 - type: entity
   name: handheld station radio
   description: Listen to those sweet tunes, on the go!
-  parent: BaseItem # Can't inherit RadioHandheld because this needs to not inherit the microphone
+  parent: BaseHandheldRadio
   id: RadioHandheldStation
   components:
     - type: TelecomExempt
-    - type: Tag
-      tags:
-        - Radio
     - type: Sprite
       sprite: _Starlight/Objects/Devices/handheld_station_radio.rsi
       layers:

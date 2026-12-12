@@ -1,0 +1,51 @@
+# Far Horizons
+- type: !PartialOnly entity
+  id: RadioHandheld
+  parent: !Clear [ BaseTunableHandheldRadio ]
+  components:
+  - type: !Remove TelecomExempt
+  - type: !Remove RadioMicrophone
+  - type: !Remove RadioSpeaker
+  - type: !Remove Speech
+  - type: !Remove Item
+  - type: !Remove Tag
+  - type: HandheldRadio
+    frequencyMin: 80.0
+    frequencyMax: 140.0
+    currentFrequency: 98.3
+  - type: Sprite
+    sprite: !Remove
+    state: !Remove
+    layers: !Clear
+    - state: frame
+    - state: screen
+      map: ["speaker"]
+      visible: false
+    - state: flap-closed
+      map: ["microphone"]
+  - type: GenericVisualizer
+    visuals:
+      enum.HandheldRadioVisuals.Microphone:
+        microphone:
+          True: {state: flap-open}
+          False: {state: flap-closed}
+      enum.HandheldRadioVisuals.Speaker:
+        speaker:
+          True: {visible: true}
+          False: {visible: false}
+
+# Far Horizons
+- type: !PartialOnly entity
+  id: RadioHandheldSecurity
+  parent: !Clear [ BaseContrabandTier2, BaseFixedHandheldRadioScreen, BaseSecurityContraband ]
+  components:
+  - type: RadioMicrophone
+    listenRange: !Remove
+  - type: !Remove Item
+  - type: Sprite
+    sprite: !Remove
+    layers: !Clear
+    - state: syndicate
+    - state: syndicate-on
+      map: ['screen-layer']
+      visible: false
