@@ -1,7 +1,9 @@
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared.Shuttles.Components;
 using Content.Client.Viewport;
 using Robust.Client.Graphics;
+using Robust.Client.Input;
 using Robust.Client.Physics;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
@@ -19,9 +21,12 @@ namespace Content.Client._Starlight.Computers.RemoteControl;
 public sealed partial class RemoteControlInterface : EntitySystem
 {
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     private IUserInterfaceManager? _uiManager;
     private RemoteControlConsoleWindow? _window;
+    private string? _previousInputContext;
+    private bool _remoteShuttleInputContextActive;
     private TimeSpan _nextRemoteAlertUpdate;
     private readonly List<PendingBuiWindowOpen> _pendingBuiWindowOpens = [];
     private readonly List<PendingRemoteBuiOpen> _pendingRemoteBuiOpens = [];
@@ -88,6 +93,8 @@ public sealed partial class RemoteControlInterface : EntitySystem
 
     public override void Shutdown()
     {
+        SetRemoteShuttleInputContext(false);
+
         if (_uiManager is { } uiManager)
             uiManager.WindowRoot.OnChildAdded -= OnWindowRootChildAdded;
 
@@ -263,12 +270,18 @@ public sealed partial class RemoteControlInterface : EntitySystem
             window.UpdateRemoteMeleeAttackHolds();
     }
 
-    public void SetControlledEntity(EntityUid? entity, IEye? eye = null, IViewportControl? viewport = null)
+    public void SetControlledEntity(
+        EntityUid? entity,
+        IEye? eye = null,
+        IViewportControl? viewport = null,
+        bool isPilotingShuttle = false)
     {
+        var useShuttleInputContext = entity is not null && isPilotingShuttle;
         if (ControlledEntity == entity)
         {
             ControlledEye = eye;
             ControlledViewport = viewport;
+            SetRemoteShuttleInputContext(useShuttleInputContext);
             return;
         }
 
@@ -286,9 +299,42 @@ public sealed partial class RemoteControlInterface : EntitySystem
         if (entity is null)
             RemoteMousePosition = null;
 
+        SetRemoteShuttleInputContext(useShuttleInputContext);
         ControlledEntityChanged?.Invoke(entity);
         if (previousViewportEntity != RemoteViewportEntity)
             RemoteViewportEntityChanged?.Invoke(RemoteViewportEntity);
+    }
+
+    private void SetRemoteShuttleInputContext(bool enable)
+    {
+        var activeContext = _inputManager.Contexts.ActiveContext.Name;
+        if (_remoteShuttleInputContextActive == enable
+            && (!enable || activeContext == "shuttle"))
+            return;
+
+        if (enable)
+        {
+            if (!_remoteShuttleInputContextActive)
+                _previousInputContext = activeContext;
+
+            _inputManager.Contexts.SetActiveContext("shuttle");
+            _remoteShuttleInputContextActive = true;
+            return;
+        }
+
+        var restoreContext = _previousInputContext ?? "human";
+        if (_playerManager.LocalEntity is { } localEntity)
+        {
+            restoreContext =
+                TryComp<PilotComponent>(localEntity, out var pilot) && pilot.Console is not null
+                    ? "shuttle"
+                    : "human";
+        }
+
+        _inputManager.Contexts.SetActiveContext(restoreContext);
+
+        _previousInputContext = null;
+        _remoteShuttleInputContextActive = false;
     }
 
     public bool TryEmbedWindow(EntityUid owner, BaseWindow window)

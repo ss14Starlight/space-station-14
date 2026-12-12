@@ -557,6 +557,9 @@ public sealed partial class SLMoverController : SharedMoverController
 
     protected override void HandleShuttleInput(EntityUid uid, ShuttleButtons button, ushort subTick, bool state)
     {
+        while (RelayQuery.TryComp(uid, out var relay) && relay.Running)
+            uid = relay.RelayEntity;
+
         if (!TryComp<PilotComponent>(uid, out var pilot) || pilot.Console == null)
             return;
 
