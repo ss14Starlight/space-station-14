@@ -152,7 +152,7 @@
       traits:
         - ColdSensitive
         - HeatSensitive
-      inverted: false
+      inverted: true
 
 - type: trait
   id: lizardborn
