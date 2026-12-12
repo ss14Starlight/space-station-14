@@ -137,9 +137,10 @@
     molsPerSecondPerUnitMass: 0.0005
   - type: Speech
     speechVerb: LargeMob
+    speechSounds: UnisexXeno # Starlight
   - type: Xeno # Starlight, component for inheritance
   - type: AntagImmune # Starlight, this is an obscure interaction that happens because they have hands
-    # Starlight start
+    # Starlight start - Emote sound effects
   - type: Vocal
     sounds:
       Male: UnisexXeno
