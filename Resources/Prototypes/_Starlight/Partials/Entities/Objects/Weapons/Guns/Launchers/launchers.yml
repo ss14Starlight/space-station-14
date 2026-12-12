@@ -82,6 +82,18 @@
         staminaMultiplier: 18
 
 - type: !PartialOnly entity
+  id: WeaponGuidedMissileLauncherXenoborg
+  components:
+  - type: BallisticAmmoSelfRefiller
+    empRefillExtraPause: 10s
+
+- type: !PartialOnly entity
+  id: WeaponRocketLauncherXenoborg
+  components:
+  - type: BallisticAmmoSelfRefiller
+    empRefillExtraPause: 10s
+
+- type: !PartialOnly entity
   id: WeaponGrapplingGun
   description: A gun with a steel frame and brass fittings. The hook is securely fitted into the barrel.
   components:

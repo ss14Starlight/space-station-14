@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: NocturineHypo
+  components:
+  - type: SolutionRegeneration
+    empRegenPause: 10s

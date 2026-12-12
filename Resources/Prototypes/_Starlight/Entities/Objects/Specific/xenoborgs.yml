@@ -12,6 +12,7 @@
       - ReagentId: Licoxide
         Quantity: 8
   - type: SolutionRegeneration
+    empRegenPause: 10s
     generated:
       reagents:
       - ReagentId: Licoxide
@@ -31,6 +32,7 @@
       - ReagentId: Licoxide
         Quantity: 12
   - type: SolutionRegeneration
+    empRegenPause: 10s
     generated:
       reagents:
       - ReagentId: Licoxide
@@ -50,6 +52,7 @@
       - ReagentId: Nocturine
         Quantity: 18
   - type: SolutionRegeneration
+    empRegenPause: 10s
     generated:
       reagents:
       - ReagentId: Nocturine
@@ -69,10 +72,28 @@
       - ReagentId: MuteToxin
         Quantity: 8
   - type: SolutionRegeneration
+    empRegenPause: 10s
     generated:
       reagents:
       - ReagentId: MuteToxin
         Quantity: 0.2
+
+- type: entity
+  parent: ChameleonProjectorNoBattery
+  id: ChameleonProjectorXenoborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ItemToggle
+    onActivate: false
+    onUse: false
+  - type: EmpDisruptibleToggle
+
+- type: entity
+  parent: CloakingDevice
+  id: CloakingDeviceXenoborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EmpDisruptibleToggle
 
 - type: entity
   parent: [ BaseXenoborgContraband, BaseStorageItem, BaseBagOpenClose ]

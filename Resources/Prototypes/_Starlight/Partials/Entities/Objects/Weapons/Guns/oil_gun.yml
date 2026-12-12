@@ -1,5 +1,7 @@
 - type: !PartialOnly entity
   id: WeaponOilGun
   components:
+  - type: RechargeBasicEntityAmmo
+    empRechargePause: 10s
   - type: IgnitionSource
     igniteOnMelee: true

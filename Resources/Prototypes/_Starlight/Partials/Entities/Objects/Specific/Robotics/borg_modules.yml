@@ -189,9 +189,28 @@
           - MicroManipulatorStockPart
 
 - type: !PartialOnly entity
+  id: XenoborgModuleDeflectorField
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleOilGun
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleNaniteGun
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
   id: XenoborgModuleLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoShiv
 
@@ -199,6 +218,7 @@
   id: XenoborgModuleHeavyLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoKnife
 
@@ -206,6 +226,7 @@
   id: XenoborgModuleBurstFireLaser
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: XenoKnife
 
@@ -215,12 +236,55 @@
   description: Module with self-refilling hypos.
   components:
   - type: ItemBorgModule
+    spawnItemsOnInstall: true
     hands:
     - item: LicoxideHypo # It's not that good. They can have it.
+
+- type: !PartialOnly entity
+  id: XenoborgModuleChameleonProjector
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+    hands: !Clear
+    - item: ChameleonProjectorXenoborg
+
+- type: !PartialOnly entity
+  id: XenoborgModuleCloakDevice
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+    hands: !Clear
+    - item: CloakingDeviceXenoborg
+
+- type: !PartialOnly entity
+  id: XenoborgModuleSuperCloakDevice
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleJammer
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
+  id: XenoborgModuleZap
+  components:
+  - type: EmpDisruptibleBorgModule
+    suspendComponents: [Electrified]
+
+- type: !PartialOnly entity
+  id: XenoborgModuleJump
+  components:
+  - type: EmpDisruptibleBorgModule
+    cooldownActions: [ActionJumpBoost]
 
 - type: !PartialOnly 'entity'
   id: XenoborgModuleHeavyRadioactive
   components:
+  - type: EmpDisruptibleBorgModule
+    suspendComponents: [RadiationSource, AmbientSound, SimpleSpriteOverlay]
   - type: ComponentBorgModule
     components:
     - type: SimpleSpriteOverlay
@@ -230,10 +294,15 @@
 - type: !PartialOnly entity
   id: XenoborgModuleRocket
   name: xenoborg rocket module
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
 
 - type: !PartialOnly entity
   id: XenoborgModuleGuidedMissileLauncher
   components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
   - type: ComponentBorgModule
     components:
     - type: SimpleSpriteOverlay
