@@ -20,18 +20,6 @@ public sealed partial class AmphibiiPorousComponent : Component
     public float InjectTimeMultiplier = 0.5f;
 
     /// <summary>
-    /// Whether instant injectors (hyposprays, hypopens, jet injectors) are blocked entirely.
-    /// </summary>
-    [DataField]
-    public bool BlockInstantInjectors = false;
-
-    /// <summary>
-    /// Whether darts, injecting projectiles and injecting melee weapons are blocked entirely.
-    /// </summary>
-    [DataField]
-    public bool BlockRemoteInjection = false;
-
-    /// <summary>
     /// The puddle that is currently affecting this entity.
     /// </summary>
     [DataField, AutoNetworkedField]
