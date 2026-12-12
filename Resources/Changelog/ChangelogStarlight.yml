@@ -1,13 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Changed Bluespace Harvester sprite to better one.
-    type: Tweak
-  id: 410908
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
   - message: Changed Bluespace Harvester User Interface to look better and work better with UI rework.
     type: Tweak
   id: 410909
@@ -2799,4 +2792,11 @@ Entries:
   id: 411307
   time: '2026-12-12T10:46:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7270
+- author: Tjmaxmillion
+  changes:
+  - message: Wording on Permit SOP.
+    type: Fix
+  id: 411308
+  time: '2026-12-12T11:11:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7752
 Order: -1
