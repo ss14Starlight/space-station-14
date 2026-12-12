@@ -571,6 +571,11 @@
   order: 3
   lawString: law-ntnc-3
 
+- type: siliconLaw
+  id: NTNC4
+  order: 4
+  lawString: law-ntnc-4
+
 - type: siliconLawset
   id: NTNCLawset
   name: law-ntnclawset-name
@@ -580,6 +585,7 @@
   - NTNC1
   - NTNC2
   - NTNC3
+  - NTNC4
   obeysTo: laws-owner-centcom
 
 # Xenoroach laws
