@@ -148,6 +148,11 @@
       traits:
         - lizardborn
       inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - ColdSensitive
+        - HeatSensitive
+      inverted: false
 
 - type: trait
   id: lizardborn
