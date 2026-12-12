@@ -10,7 +10,6 @@
   - type: DumpableSolution
     solution: beaker
 
-
 - type: !PartialOnly entity
   id: BluespaceBeaker
   components:

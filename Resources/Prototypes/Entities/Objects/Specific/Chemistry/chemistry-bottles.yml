@@ -96,7 +96,6 @@
         acts: [ "Destruction" ]
   - type: DnaSubstanceTrace
 
-
 - type: entity
   parent: BaseChemistryEmptyBottle
   id: ChemistryEmptyBottle01

@@ -42,6 +42,7 @@
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
+
 ## Misc bases
 
 # This drink is empty trash
