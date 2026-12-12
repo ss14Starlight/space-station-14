@@ -1,27 +1,6 @@
 Entries:
 - author: Rinary
   changes:
-  - message: Added station goals. Now station command can vote and pick up to 2 station goals at once, station can complete them for reward. After completing goal you can pick another one.
-    type: Add
-  id: 410905
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
-  - message: Added BSA(Bluespace artillery).
-    type: Add
-  id: 410906
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
-  - message: Added Meteor shield satellites, alternatives of point defense but for station, will protect from meteors. Requires active goal to appear in cargo market.
-    type: Add
-  id: 410907
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
   - message: Changed Bluespace Harvester sprite to better one.
     type: Tweak
   id: 410908
@@ -2799,4 +2778,25 @@ Entries:
   id: 411304
   time: '2026-12-12T09:53:48.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7803
+- author: Tjmaxmillion
+  changes:
+  - message: Added Executive Authority (Captain and NTR) authorization option to the Secure Terminal self-destruct request.
+    type: Tweak
+  id: 411305
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
+- author: Tjmaxmillion
+  changes:
+  - message: Allowed the Station AI to co-authorize Emergency Maintenance Access requests.
+    type: Tweak
+  id: 411306
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
+- author: Tjmaxmillion
+  changes:
+  - message: Cleaned up redundant access tags across Secure Terminal requests.
+    type: Tweak
+  id: 411307
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
 Order: -1
