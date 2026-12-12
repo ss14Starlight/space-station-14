@@ -137,4 +137,63 @@ public sealed partial class DamageableSystem
         foreach (var modifier in mods.FlatReductions)
             ent.Comp.AdditiveModifiers.Remove((source, modifier.Key));
     }
+
+    /// <summary>
+    /// Will reduce the damage on the entity by <see cref="amount"/> as a percentage of the current damage.
+    /// </summary>
+    public DamageSpecifier HealPercent(
+        Entity<DamageableComponent?> ent,
+        FixedPoint2 amount,
+        ProtoId<DamageGroupPrototype>? group = null,
+        bool ignoreResistances = true,
+        EntityUid? origin = null)
+    {
+        var damageChange = new DamageSpecifier();
+
+        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false) || amount >= 0)
+            return damageChange;
+
+        // Calculate the total amount that we're about to heal
+        var currentDamage = group == null ? GetPositiveDamage((ent, ent.Comp)) : GetPositiveDamage((ent, ent.Comp), group.Value);
+        var healAmount = (FixedPoint2)((double)currentDamage.GetTotal() * (double)amount / 100.0);
+        healAmount = FixedPoint2.Min(healAmount, 0);
+
+        // Get our total damage, or heal if we're below a certain amount.
+        if (!TryGetDamageGreaterThan((ent, ent.Comp), -healAmount, out var damage, group))
+            return ChangeDamage(ent, -damage, ignoreResistances, false, origin);
+
+        // make sure damageChange has the same damage types as damage
+        damageChange.DamageDict.EnsureCapacity(damage.DamageDict.Count);
+        foreach (var type in damage.DamageDict.Keys)
+        {
+            damageChange.DamageDict.Add(type, FixedPoint2.Zero);
+        }
+
+        var remaining = -healAmount;
+        var keys = damage.DamageDict.Keys.ToList();
+
+        var count = keys.Count;
+
+        // Iterate backwards since we're removing items.
+        for (var i = count - 1; i >= 0; i--)
+        {
+            var type = keys[i];
+            // This is the amount we're trying to heal
+            var heal = (FixedPoint2)((double)damage.DamageDict[type] * (double)-amount / 100.0) + FixedPoint2.Epsilon + damageChange.DamageDict[type];
+            heal = FixedPoint2.Max(heal, 0);
+
+            if (heal >= remaining)
+            {
+                // Don't remove more than we can remove. Prevents us from healing more than we'd expect...
+                damageChange.DamageDict[type] -= remaining;
+                remaining = FixedPoint2.Zero;
+                break;
+            }
+
+            remaining -= heal;
+            damageChange.DamageDict[type] -= heal;
+        }
+
+        return ChangeDamage(ent, damageChange, ignoreResistances, false, origin);
+    }
 }
