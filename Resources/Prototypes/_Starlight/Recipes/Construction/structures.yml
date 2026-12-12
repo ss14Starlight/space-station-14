@@ -474,3 +474,27 @@
         tags:
         - Barricade
       guideString: construction-step-condition-no-barricade-in-tile
+
+
+- type: construction
+  id: HoneyCombWall
+  name: construction-honeycomb-wall
+  graph: HoneyCombWall
+  startNode: start
+  targetNode: honeyCombWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: HoneycombFloorTile
+  name: tiles-honeycomb-floor
+  graph: HoneycombFloorTile
+  startNode: start
+  targetNode: honeycombFloorTile
+  category: construction-category-tiles
+  objectType: Item
