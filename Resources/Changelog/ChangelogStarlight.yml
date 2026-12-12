@@ -1,13 +1,6 @@
 Entries:
 - author: Reestock
   changes:
-  - message: Expedition radios are no longer available to mining specialists.
-    type: Tweak
-  id: 410912
-  time: '2026-11-29T08:13:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7483
-- author: Reestock
-  changes:
   - message: PKA modkits now cost fewer materials to fabricate.
     type: Tweak
   id: 410913
@@ -2799,4 +2792,11 @@ Entries:
   id: 411311
   time: '2026-12-12T19:27:26.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7801
+- author: Cvlancer
+  changes:
+  - message: Fixed janicart, ATV and SEC ATV to be symmetrical with player sprites.
+    type: Fix
+  id: 411312
+  time: '2026-12-12T19:27:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7806
 Order: -1
