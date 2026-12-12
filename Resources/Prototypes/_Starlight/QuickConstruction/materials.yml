@@ -135,6 +135,8 @@
   icon: { sprite: Structures/Furniture/Tables/counterwood.rsi, state: full }
   constructionEntries:
     - TableCounterWood
+    - OreBox
+    - CrateCoffin
   categoryEntries:
     - WoodSeating
     - WoodPews

@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: ShuttleWindowDiagonal
+  components:
+  - type: Construction
+    graph: WindowDiagonal
+    node: shuttleWindowDiagonal

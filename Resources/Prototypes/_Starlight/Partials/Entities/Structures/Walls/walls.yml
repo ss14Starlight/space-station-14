@@ -33,3 +33,17 @@
       - cobwebs
     ignoreReagents:
       - Fiber
+
+- type: !PartialOnly entity
+  id: WallMining
+  components:
+  - type: Construction
+    graph: Girder
+    node: miningWall
+
+- type: !PartialOnly entity
+  id: WallMiningDiagonal
+  components:
+  - type: Construction
+    graph: Girder
+    node: diagonalminingWall
