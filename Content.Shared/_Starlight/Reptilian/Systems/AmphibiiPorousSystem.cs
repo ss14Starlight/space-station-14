@@ -44,7 +44,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
     [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    
+
     public override void Initialize()
     {
         base.Initialize();
