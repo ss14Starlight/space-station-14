@@ -567,3 +567,35 @@ RandomSecurityCorpseSpawner: SLRandomSecurityCorpseSpawner
 RandomCommandCorpseSpawner: SLRandomCommandCorpseSpawner
 SpawnMobSyndicateFootSoldier: SLSpawnMobSyndicateFootSoldier
 SpawnMobSyndicateFootsoldierPilot: SLSpawnMobSyndicateFootSoldierPilot
+
+# 2026-12-04 - Benches and sofas moved to the Linear icon smoothing
+BenchWhiteComfy: BenchComfy
+BenchComfyCorner: BenchComfy
+BenchComfyEndLeft: BenchComfy
+BenchComfyEndRight: BenchComfy
+BenchComfyMiddle: BenchComfy
+BenchRedComfyCorner: BenchRedComfy
+BenchRedComfyEndLeft: BenchRedComfy
+BenchRedComfyEndRight: BenchRedComfy
+BenchRedComfyMiddle: BenchRedComfy
+BenchBlueComfyCorner: BenchBlueComfy
+BenchBlueComfyEndLeft: BenchBlueComfy
+BenchBlueComfyEndRight: BenchBlueComfy
+BenchBlueComfyMiddle: BenchBlueComfy
+BenchGrayComfyCorner: BenchGrayComfy
+BenchGrayComfyEndLeft: BenchGrayComfy
+BenchGrayComfyEndRight: BenchGrayComfy
+BenchGrayComfyMiddle: BenchGrayComfy
+BenchGreenComfyCorner: BenchGreenComfy
+BenchGreenComfyEndLeft: BenchGreenComfy
+BenchGreenComfyEndRight: BenchGreenComfy
+BenchGreenComfyMiddle: BenchGreenComfy
+PewEndLeft: Pew
+PewEndRight: Pew
+PewMiddle: Pew
+DinerEndLeft: DinerBooth
+DinerEndRight: DinerBooth
+DinerMiddle: DinerBooth
+SofaFancyEndLeft: SofaFancy
+SofaFancyEndRight: SofaFancy
+SofaFancyMiddle: SofaFancy
