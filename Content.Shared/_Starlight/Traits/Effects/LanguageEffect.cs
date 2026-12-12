@@ -43,7 +43,7 @@ public sealed partial class LanguageEffect : BaseTraitEffect
 
         // Skip removal for librarians so as to not fuck with their ability
         // to speak and understand every language.
-        if (mindSystem.GetMind(ctx.Player) is { } mind && jobSystem.MindTryGetJob(mind, out var job) && job.ID == "Librarian"){
+        if (!(mindSystem.GetMind(ctx.Player) is { } mind && jobSystem.MindTryGetJob(mind, out var job) && job.ID == "Librarian")){
             if (RemoveLanguagesSpoken is not null)
                 foreach (var lang in RemoveLanguagesSpoken)
                     language.RemoveLanguage(ctx.Player, lang, true, false);
@@ -52,7 +52,7 @@ public sealed partial class LanguageEffect : BaseTraitEffect
                 foreach (var lang in RemoveLanguagesUnderstood)
                     language.RemoveLanguage(ctx.Player, lang, false, true);
         }
-        
+
         if (LanguagesSpoken is not null)
             foreach (var lang in LanguagesSpoken)
                 language.AddLanguage(ctx.Player, lang, true, false);
