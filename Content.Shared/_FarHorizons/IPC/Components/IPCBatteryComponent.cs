@@ -11,7 +11,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._FarHorizons.Silicons.IPC.Components;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class IPCBatteryComponent : Component
 {
     [DataField]
@@ -29,7 +29,7 @@ public sealed partial class IPCBatteryComponent : Component
     [DataField]
     public ProtoId<AlertPrototype> ChargeCritical = "IPCBatteryCrit";
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public List<EntProtoId> DrainAllowedTargets = [];
 
     [DataField]

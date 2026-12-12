@@ -13,7 +13,6 @@ using Content.Shared.Alert;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Tag;
-using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -66,17 +65,5 @@ public sealed partial class IPCSystem : SharedIPCSystem
 
         InitializeUI();
         InitializeWeld();
-
-        SubscribeLocalEvent<GetVerbsEvent<Verb>>(AddVerbs);
-    }
-
-    private void AddVerbs(GetVerbsEvent<Verb> ev)
-    {
-        if (!ev.CanAccess || !ev.CanInteract)
-            return;
-
-        AddBrainVerbs(ev);
-        AddReviveVerbs(ev);
-        AddRadioVerbs(ev);
     }
 }

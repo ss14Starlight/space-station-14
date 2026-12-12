@@ -2,7 +2,6 @@ using Content.Shared._FarHorizons.Silicons.IPC.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Radio.Components;
 using Content.Shared.Roles;
-using Content.Shared.Verbs;
 using Content.Shared.Wires;
 using Robust.Shared.Containers;
 
@@ -81,24 +80,5 @@ public sealed partial class IPCSystem
             return;
 
         Del(ear.ContainedEntities[0]);
-    }
-
-    private void AddRadioVerbs(GetVerbsEvent<Verb> ev){
-        if (!ev.CanInteract || !ev.CanAccess ||
-            !TryComp<IPCRadioComponent>(ev.Target, out var radio) ||
-            radio.EncryptionKeysContainer.ContainedEntities.Count < 1 ||
-            !TryComp<WiresPanelComponent>(ev.Target, out var wires) ||
-            !wires.Open)
-            return;
-
-        var verb = new Verb
-        {
-            Text = Loc.GetString("ipc-verb-eject-encryption-keys"),
-            Category = VerbCategory.Eject,
-            IconEntity = GetNetEntity(radio.EncryptionKeysContainer.ContainedEntities[0]),
-            Act = () => EjectEncryptionKeys(ev.Target, ev.User),
-        };
-
-        ev.Verbs.Add(verb);
     }
 }

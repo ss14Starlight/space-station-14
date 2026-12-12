@@ -1,13 +1,19 @@
 using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Lock;
+using Content.Shared.Mind;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
+using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -29,12 +35,20 @@ public abstract partial class SharedIPCSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _state = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<GetVerbsEvent<AlternativeVerb>>(AddAltVerbs);
+        SubscribeLocalEvent<GetVerbsEvent<Verb>>(AddIPCVerbs);
 
         SetupThermals();
         SetupBrain();
@@ -50,6 +64,16 @@ public abstract partial class SharedIPCSystem : EntitySystem
             return;
         AddLockAltVerbs(ev);
         AddBatteryAltVerbs(ev);
+    }
+
+    private void AddIPCVerbs(GetVerbsEvent<Verb> ev)
+    {
+        if (!ev.CanAccess || !ev.CanInteract)
+            return;
+
+        AddBrainVerbs(ev);
+        AddReviveVerbs(ev);
+        AddRadioVerbs(ev);
     }
 
     public override void Update(float frameTime)
