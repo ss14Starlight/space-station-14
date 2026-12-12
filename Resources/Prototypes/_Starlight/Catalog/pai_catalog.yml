@@ -331,7 +331,7 @@
   conditions:
     - !type:ListingLimitedStockCondition
       stock: 1
-  
+
 - type: listing
   id: CygniStandard
   name: language-CygniStandard-name
