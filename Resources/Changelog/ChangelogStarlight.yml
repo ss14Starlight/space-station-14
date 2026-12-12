@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: Shortened firelock wire names.
-    type: Tweak
-  id: 410902
-  time: '2026-11-28T21:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7604
 - author: Pastres
   changes:
   - message: Added Vox sprites for gunnery sergeant hardsuit.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411301
   time: '2026-12-11T16:51:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7623
+- author: Tytos
+  changes:
+  - message: (Serpentcrest) Fixed floor decals that would be unintentionally erased by space cleaner & cleanades.
+    type: Fix
+  id: 411302
+  time: '2026-12-12T09:28:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7760
 Order: -1
