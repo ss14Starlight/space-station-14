@@ -26,7 +26,7 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Starlight.Reptilian.Systems;
 
 
-// Largely a mix of repurposed and recycled code from RootableSystem and ThickScalesSystem, 
+// Largely a mix of repurposed and recycled code from RootableSystem and ThickScalesSystem,
 // modified to suit the amphibii's porous skin and unique injection properties.
 public sealed partial class AmphibiiPorousSystem : EntitySystem
 {
@@ -172,5 +172,4 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         if (_blood.TryAddToBloodstream((ent, ent.Comp2), transferSolution))
             _logger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(ent):target} absorbed puddle {SharedSolutionContainerSystem.ToPrettyString(transferSolution)}");
     }
-
 }
