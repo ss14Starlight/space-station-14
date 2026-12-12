@@ -1,4 +1,4 @@
-- type: !Partial entity
+- type: !PartialOnly entity
   id: BaseChemistryEmptyBottle
   components:
   - type: ItemPrice
