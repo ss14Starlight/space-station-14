@@ -1,18 +1,4 @@
 Entries:
-- author: Reestock
-  changes:
-  - message: PKA modkits now cost fewer materials to fabricate.
-    type: Tweak
-  id: 410913
-  time: '2026-11-29T08:13:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7483
-- author: Reestock
-  changes:
-  - message: Goliath hardsuits are now made from mining hardsuits instead of spationaut hardsuits.
-    type: Tweak
-  id: 410914
-  time: '2026-11-29T08:13:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7483
 - author: Teddiousbear, Rose Willowbee
   changes:
   - message: Salvage /Lead headsets!!.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411312
   time: '2026-12-12T19:27:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7806
+- author: Swonki
+  changes:
+  - message: The ITG has deployed a new ATS model.
+    type: Add
+  id: 411313
+  time: '2026-12-12T19:48:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7713
+- author: Swonki
+  changes:
+  - message: The warranty on the expeditioneer expired after being lost on too many expeditions, salvage has been issued the new "Trekker" parasitic shuttle. Charge it regularly.
+    type: Add
+  id: 411314
+  time: '2026-12-12T19:48:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7713
 Order: -1
