@@ -57,7 +57,7 @@
   id: Reptilian
   name: species-name-reptilian
   text: "/ServerInfo/Guidebook/Mobs/Reptilian.xml"
-  children:
+  children: # Starlight
   - Amphibii # Starlight
 
 - type: guideEntry
