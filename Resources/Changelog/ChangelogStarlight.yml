@@ -1,18 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Changed Bluespace Harvester User Interface to look better and work better with UI rework.
-    type: Tweak
-  id: 410909
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed the Monument not being able to be activated if it had finished corrupting the surrounded area... this meant that if you waited too long to activate it, it would never work, and that re-arms after disarming it would most likely fail.
-    type: Fix
-  id: 410910
-  time: '2026-11-29T01:08:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7601
 - author: Reestock
   changes:
   - message: Mining specialists no longer use assets from salvage where cargo themed replacements are available.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411308
   time: '2026-12-12T11:11:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7752
+- author: Floximo
+  changes:
+  - message: Remote Control supports now the hotkeys for in hand use and its alternate.
+    type: Add
+  id: 411309
+  time: '2026-12-12T19:27:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7753
+- author: Floximo
+  changes:
+  - message: Remote Control supports now remote controlling a shuttle while remote controlling another entity that initiates that.
+    type: Add
+  id: 411310
+  time: '2026-12-12T19:27:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7753
 Order: -1
