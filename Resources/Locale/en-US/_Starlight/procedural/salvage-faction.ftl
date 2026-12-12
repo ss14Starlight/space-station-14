@@ -4,3 +4,4 @@ salvage-faction-worms = Worms
 salvage-faction-elder = [REDACTED]
 salvage-faction-silicon = Derelict Silicon
 salvage-faction-argocyte = Argocytes
+salvage-faction-hive = Xenonid Hive
