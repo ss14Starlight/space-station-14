@@ -257,3 +257,54 @@
   - type: Construction
     graph: WeaponSlicerGraph
     node: slicer
+
+- type: entity
+  parent: [BaseItem, BaseMajorContraband, BaseGunWieldable]
+  id: WeaponRebarCrossbow
+  name: magnetic crossbow
+  description: pew
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/crossbow.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/crossbow.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Item
+    size: Large
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 1
+    maxAngle: 10
+    minAngle: 0
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+  - type: BallisticAmmoInteractLoader
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - RebarAmmo
+    capacity: 1
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/energycrossbow_reload.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: StaticPrice
+    price: 1000
+  - type: GunRequiresWield

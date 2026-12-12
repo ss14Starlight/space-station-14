@@ -123,6 +123,9 @@
   id: PowerCageOmega
 
 - type: Tag
+  id: RebarAmmo
+
+- type: Tag
   id: ShellShotgunImprovised
 
 - type: Tag
