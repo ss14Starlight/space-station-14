@@ -67,6 +67,10 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         if (TryComp<InjectionPortComponent>(ent, out var port) && port.BypassScales)
             return;
+        
+        if (args.Mode.InjectOnUse){
+            return;
+        }
 
         args.DoAfterTime *= ent.Comp.InjectTimeMultiplier;
         _popup.PopupClient(Loc.GetString("porous-syringe-faster",
