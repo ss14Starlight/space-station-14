@@ -4,6 +4,8 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Robust.Shared.Prototypes;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 
 namespace Content.Shared._Starlight.Reptilian.Systems;
 
@@ -29,6 +31,17 @@ public sealed partial class AmphibiiRegenSystem : EntitySystem
         while (query.MoveNext(out var uid, out var regen))
         {
             if (curTime < regen.NextUpdate){
+                continue;
+            }
+
+            // Skip dead entities, we don't want to let corpses regenerate damage.
+            // It'd make... very little sense for a dead amphibii to heal itself
+            // back to health, even though it is incredibly slow and they won't return
+            // to life this means you could theoretically treat one by using a stasis bed
+            // and time as a corpse if you were smart. Would be a very niche case, but
+            // I felt it best to exclude.
+            if (TryComp<MobStateComponent>(uid, out var mobState) && mobState.CurrentState == MobState.Dead)
+            {
                 continue;
             }
 
