@@ -40,7 +40,7 @@
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
-    state: cover-icon
+    state: cover
   - type: WeaponModule
     slotType: WeaponModuleReceiverCover
     category: factory_cover
@@ -75,7 +75,7 @@
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
-    state: handguard-icon
+    state: handguard
   - type: WeaponModule
     slotType: WeaponModuleHandguard
     category: factory_handguard
