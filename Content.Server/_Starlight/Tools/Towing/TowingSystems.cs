@@ -8,7 +8,6 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
-using Content.Shared.Verbs;
 using Robust.Server.Physics;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -18,12 +17,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Starlight.Tools.Towing;
 
-public sealed partial class TowingSystem : EntitySystem
+public sealed partial class TowingSystem : SharedTowingSystem
 {
     private static readonly EntProtoId HitchHook = "HitchHook";
 
     [Dependency] private JointSystem _joint = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
@@ -33,31 +31,11 @@ public sealed partial class TowingSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<TowingRopeComponent, GetVerbsEvent<UtilityVerb>>(OnAddTieVerb);
-        SubscribeLocalEvent<TiedComponent, GetVerbsEvent<AlternativeVerb>>(OnAddUntieVerb);
-        SubscribeLocalEvent<HitchComponent, GetVerbsEvent<AlternativeVerb>>(OnAddHitchVerb);
+        base.Initialize();
         SubscribeLocalEvent<TowingRopeComponent, TieUpDoAfter>(OnTieUpDoAfter);
         SubscribeLocalEvent<TiedComponent, UnTieDoAfter>(OnUntieDoAfter);
         SubscribeLocalEvent<HandsComponent, DeployHitchDoAfter>(OnDeployHitchDoAfter);
         SubscribeLocalEvent<TiedComponent, JointRemovedEvent>(OnJointRemoved);
-    }
-
-    private void OnAddTieVerb(EntityUid uid, TowingRopeComponent component, GetVerbsEvent<UtilityVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null || args.Target == uid ||
-            (HasComp<TiedComponent>(uid) && component.FirstEnd == null) || !CanTieTo(args.Target))
-            return;
-
-        args.Verbs.Add(new UtilityVerb
-        {
-            Text = Loc.GetString("towing-rope-tie"),
-            Act = () => _doAfter.TryStartDoAfter(new DoAfterArgs(
-                EntityManager, args.User, component.TieUpTime, new TieUpDoAfter(), uid, target: args.Target, used: uid)
-            {
-                BreakOnMove = true,
-                NeedHand = true,
-            }),
-        });
     }
 
     private void OnTieUpDoAfter(Entity<TowingRopeComponent> rope, ref TieUpDoAfter args)
@@ -90,26 +68,6 @@ public sealed partial class TowingSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnAddUntieVerb(EntityUid uid, TiedComponent component, GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null || component.Joint == null)
-            return;
-
-        var joint = component.Joint;
-        args.Verbs.Add(new AlternativeVerb
-        {
-            Text = Loc.GetString("towing-rope-untie"),
-            Act = () => _doAfter.TryStartDoAfter(new DoAfterArgs(
-                EntityManager, args.User, component.UntieTime, new UnTieDoAfter(joint.ID), uid, target: uid)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                NeedHand = true,
-                BreakOnHandChange = true,
-            }),
-        });
-    }
-
     private void OnUntieDoAfter(Entity<TiedComponent> ent, ref UnTieDoAfter args)
     {
         if (args.Cancelled || args.Handled || ent.Comp.Joint?.ID != args.JointId)
@@ -117,25 +75,6 @@ public sealed partial class TowingSystem : EntitySystem
 
         Unlink(ent);
         args.Handled = true;
-    }
-
-    private void OnAddHitchVerb(EntityUid uid, HitchComponent component, GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null || !CanTieTo(uid))
-            return;
-
-        args.Verbs.Add(new AlternativeVerb
-        {
-            Text = Loc.GetString("towing-hitch-deploy"),
-            Act = () => _doAfter.TryStartDoAfter(new DoAfterArgs(
-                EntityManager, args.User, component.HitchDeploy, new DeployHitchDoAfter(), args.User, target: uid)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                NeedHand = true,
-                BreakOnHandChange = true,
-            }),
-        });
     }
 
     private void OnDeployHitchDoAfter(Entity<HandsComponent> ent, ref DeployHitchDoAfter args)
@@ -207,6 +146,7 @@ public sealed partial class TowingSystem : EntitySystem
         var tied = EnsureComp<TiedComponent>(uid);
         tied.AttachedTo = other;
         tied.Joint = joint;
+        tied.JointId = joint.ID;
         _movementSpeed.RefreshMovementSpeedModifiers(uid);
     }
 
