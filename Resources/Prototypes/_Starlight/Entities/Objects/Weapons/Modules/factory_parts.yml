@@ -40,10 +40,29 @@
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
-    state: cover-icon
+    state: cover
   - type: WeaponModule
     slotType: WeaponModuleReceiverCover
     category: factory_cover
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
+  id: WeaponModuleAkStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: AKMS heavy stock
+  description: The factory wooden stock of an AKMS.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: stock-heavy
+  - type: WeaponModule
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      state: stock-heavy
+    slotType: WeaponModuleStock
+    category: factory_stock
     gunWhitelist:
       tags:
       - WeaponFamilyAk
@@ -56,8 +75,28 @@
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
-    state: handguard-icon
+    state: handguard
   - type: WeaponModule
+    slotType: WeaponModuleHandguard
+    category: factory_handguard
+    gunWhitelist:
+      tags:
+      - WeaponFamilyAk
+
+- type: entity
+  id: WeaponModuleAkHandguardHeavy
+  parent: BaseWeaponModuleFactory
+  name: AKMS heavy handguard
+  description: The factory wooden handguard of an AKMS. No rails on it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+    state: handguard-heavy
+  - type: WeaponModule
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/ak_parts.rsi
+      state: handguard-heavy
+      offset: 0, 0
     slotType: WeaponModuleHandguard
     category: factory_handguard
     gunWhitelist:
@@ -242,40 +281,6 @@
     gunWhitelist:
       tags:
       - WeaponFamilyEnforcer
-
-# Inspector
-
-- type: entity
-  id: WeaponModuleInspectorBarrel
-  parent: BaseWeaponModuleFactory
-  name: inspector barrel
-  description: The factory four-inch barrel of an inspector revolver.
-  components:
-  - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
-    state: barrel-icon
-  - type: WeaponModule
-    slotType: WeaponModuleBarrel
-    category: factory_barrel
-    gunWhitelist:
-      tags:
-      - WeaponFamilyInspector
-
-- type: entity
-  id: WeaponModuleInspectorGrip
-  parent: BaseWeaponModuleFactory
-  name: inspector wooden grip
-  description: The factory wooden grip of an inspector revolver.
-  components:
-  - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
-    state: grip-icon
-  - type: WeaponModule
-    slotType: WeaponModulePistolGrip
-    category: factory_pistol_grip
-    gunWhitelist:
-      tags:
-      - WeaponFamilyInspector
 
 # L6
 
@@ -480,8 +485,28 @@
     sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
     state: barrel-icon
   - type: WeaponModule
-    slotType: WeaponModuleMuzzle
-    category: factory_muzzle
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+
+- type: entity
+  id: WeaponModuleSp91rcBarrelLong
+  parent: BaseWeaponModuleFactory
+  name: SP-91-RC extended barrel shroud
+  description: Longer barrel and shroud.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: barrel-long
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    usesBaseLayer: false
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      state: barrel-long
     gunWhitelist:
       tags:
       - WeaponFamilySp91rc
@@ -539,7 +564,63 @@
       tags:
       - WeaponFamilySp91rc
 
+- type: entity
+  id: WeaponModuleSp91rcStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: HVY-DTY SP-91-RC stock
+  description: A heavy stock for the SP-91-RC.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+    state: stock-heavy
+  - type: WeaponModule
+    slotType: WeaponModuleStock
+    category: factory_stock
+    usesBaseLayer: false
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/sp91rc_parts.rsi
+      state: stock-heavy
+    gunWhitelist:
+      tags:
+      - WeaponFamilySp91rc
+    slots:
+    - id: stock
+      name: weapon-module-slot-stock
+      accepts: [ WeaponModuleStock ]
+      offset: -32, 1
+
 # Inspector
+- type: entity
+  id: WeaponModuleInspectorBarrel
+  parent: BaseWeaponModuleFactory
+  name: inspector barrel
+  description: The factory four-inch barrel of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: barrel-icon
+  - type: WeaponModule
+    slotType: WeaponModuleBarrel
+    category: factory_barrel
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGrip
+  parent: BaseWeaponModuleFactory
+  name: inspector wooden grip
+  description: The factory wooden grip of an inspector revolver.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-icon
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    category: factory_pistol_grip
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
 
 - type: entity
   id: WeaponModuleInspectorBarrelLong
@@ -598,8 +679,8 @@
 - type: entity
   id: WeaponModuleInspectorGripHeavy
   parent: BaseWeaponModuleFactory
-  name: inspector rubber grip
-  description: A heavy rubberised grip for the inspector. Soaks up the kick.
+  name: HVY-DTY inspector grip
+  description: A heavy rubberised grip by HVY-DTY for the inspector. Soaks up the kick.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
@@ -619,3 +700,100 @@
     gunWhitelist:
       tags:
       - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorGripLight
+  parent: BaseWeaponModuleFactory
+  name: Lite-Arms inspector grip
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: grip-light
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolGrip
+    mass: 0.4
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.15
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: grip-light
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorStockLight
+  parent: BaseWeaponModuleFactory
+  name: Lite-Arms inspector stock
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: stock-light
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolStock
+    mass: 0.3
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.25
+      WieldDelay: -0.5
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: stock-light
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+- type: entity
+  id: WeaponModuleInspectorStockHeavy
+  parent: BaseWeaponModuleFactory
+  name: HVY-DTY inspector stock
+  description: Lorum Ipsum
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+    state: stock-heavy
+  - type: StaticPrice
+    price: 150
+  - type: WeaponModule
+    slotType: WeaponModulePistolStock
+    mass: 0.6
+    usesBaseLayer: false
+    modifiers:
+      CameraRecoil: 0.25
+      AngleIncrease: 0.25
+      WieldDelay: -0.5
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/inspector_parts.rsi
+      state: stock-heavy
+    gunWhitelist:
+      tags:
+      - WeaponFamilyInspector
+
+# Laser Carbine
+
+- type: entity
+  id: WeaponModuleLaserCarbineMuzzleSplitLens
+  parent: BaseWeaponModuleFactory
+  name: laser carbine lens splitter
+  description: Uses a lens to split the light beam from the gun into multiple beams, but it draws more power and heats the gun quicker.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Parts/laser_carbine_parts.rsi
+    state: muzzle-lenssplitter
+  - type: WeaponModule
+    slotType: WeaponModuleMuzzle
+    gunWhitelist:
+      tags:
+      - WeaponFamilyLaserCarbine
+    overlay:
+      sprite: _Starlight/Objects/Weapons/Guns/Parts/laser_carbine_parts.rsi
+      state: muzzle-lenssplitter

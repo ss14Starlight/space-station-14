@@ -17,6 +17,9 @@
             "name": "stock"
         },
         {
+            "name": "stock-heavy"
+        },
+        {
             "name": "stock-icon"
         },
         {
@@ -27,6 +30,9 @@
         },
         {
             "name": "handguard"
+        },
+        {
+            "name": "handguard-heavy"
         },
         {
             "name": "handguard-icon"

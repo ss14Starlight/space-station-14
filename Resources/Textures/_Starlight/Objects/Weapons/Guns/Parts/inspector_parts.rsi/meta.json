@@ -38,10 +38,19 @@
             "name": "grip-heavy-attached"
         },
         {
+            "name": "grip-light"
+        },
+        {
             "name": "grip-heavy-icon"
         },
         {
             "name": "grip-icon"
+        },
+        {
+            "name": "stock-light"
+        },
+        {
+            "name": "stock-heavy"
         }
     ]
 }

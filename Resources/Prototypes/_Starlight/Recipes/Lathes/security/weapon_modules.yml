@@ -4,6 +4,7 @@
   id: BaseWeaponModuleRecipe
   completetime: 3
 
+# Universal
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleRailCover
@@ -160,6 +161,7 @@
     Steel: 150
     Plastic: 100
 
+# AK
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleAkStock
@@ -183,6 +185,21 @@
 
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkStockHeavy
+  result: WeaponModuleAkStockHeavy
+  materials:
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleAkHandguardHeavy
+  result: WeaponModuleAkHandguardHeavy
+  materials:
+    Plastic: 500
+
+# Lecter
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
   id: WeaponModuleLecterStock
   result: WeaponModuleLecterStock
   materials:
@@ -195,6 +212,7 @@
   materials:
     Plastic: 150
 
+# Advanced universal
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleGyro
@@ -260,6 +278,7 @@
     Plastic: 200
     Glass: 100
 
+# China Lake
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleChinaLakeStock
@@ -274,6 +293,7 @@
   materials:
     Steel: 100
 
+# Combat shotgun
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleCombatShotgunStock
@@ -281,6 +301,7 @@
   materials:
     Steel: 200
 
+# Cycler
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleCyclerHandguard
@@ -288,6 +309,7 @@
   materials:
     Plastic: 150
 
+# Dispatcher
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleDispatcherBarrel
@@ -295,6 +317,7 @@
   materials:
     Steel: 300
 
+# Drozd
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleDrozdRail
@@ -302,6 +325,7 @@
   materials:
     Steel: 200
 
+# Enforcer
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleEnforcerBarrel
@@ -316,6 +340,7 @@
   materials:
     Plastic: 200
 
+# Inspector
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleInspectorBarrel
@@ -330,6 +355,7 @@
   materials:
     Wood: 100
 
+# L6
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleL6Barrel
@@ -352,6 +378,7 @@
   materials:
     Plastic: 250
 
+# Peacekeeper
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModulePeacekeeperStock
@@ -373,6 +400,7 @@
   materials:
     Steel: 100
 
+# PPSh
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModulePpshBarrel
@@ -387,6 +415,7 @@
   materials:
     Wood: 200
 
+# Kammerer
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleKammererStock
@@ -394,6 +423,7 @@
   materials:
     Plastic: 200
 
+# Riot shotgun
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleRiotRail
@@ -408,12 +438,20 @@
   materials:
     Plastic: 150
 
+# SP-91-RC
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
   id: WeaponModuleSp91rcBarrel
   result: WeaponModuleSp91rcBarrel
   materials:
     Steel: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcBarrelLong
+  result: WeaponModuleSp91rcBarrelLong
+  materials:
+    Steel: 400
 
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
@@ -438,6 +476,15 @@
 
 - type: latheRecipe
   parent: BaseWeaponModuleRecipe
+  id: WeaponModuleSp91rcStockHeavy
+  result: WeaponModuleSp91rcStockHeavy
+  materials:
+    Steel: 400
+    Plastic: 200
+
+# Inspector
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
   id: WeaponModuleInspectorBarrelLong
   result: WeaponModuleInspectorBarrelLong
   materials:
@@ -456,3 +503,36 @@
   result: WeaponModuleInspectorGripHeavy
   materials:
     Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorGripLight
+  result: WeaponModuleInspectorGripLight
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorStockLight
+  result: WeaponModuleInspectorStockLight
+  materials:
+    Steel: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleInspectorStockHeavy
+  result: WeaponModuleInspectorStockHeavy
+  materials:
+    Steel: 400
+    Plastic: 200
+
+# Laser Carbine
+
+- type: latheRecipe
+  parent: BaseWeaponModuleRecipe
+  id: WeaponModuleLaserCarbineMuzzleSplitLens
+  result: WeaponModuleLaserCarbineMuzzleSplitLens
+  materials:
+    Glass: 600
+    Plastic: 100

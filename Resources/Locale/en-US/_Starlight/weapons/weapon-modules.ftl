@@ -44,6 +44,7 @@ weapon-module-slot-handguard = Handguard
 weapon-module-slot-kinetic = Modkit
 weapon-module-slot-barrel = Barrel
 weapon-module-slot-pistol-grip = Pistol grip
+weapon-module-slot-pistol-stock = Pistol stock
 weapon-module-slot-underbarrel = Underbarrel
 weapon-module-slot-top-rail = Top rail
 weapon-module-slot-mini-rail = Mini rail

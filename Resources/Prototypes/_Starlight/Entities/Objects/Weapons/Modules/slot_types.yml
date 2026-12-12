@@ -41,3 +41,7 @@
 - type: weaponModuleSlot
   id: WeaponModulePistolGrip
   name: weapon-module-slot-pistol-grip
+
+- type: weaponModuleSlot
+  id: WeaponModulePistolStock
+  name: weapon-module-slot-pistol-stock

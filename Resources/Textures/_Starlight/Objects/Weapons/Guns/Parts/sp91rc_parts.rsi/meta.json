@@ -17,6 +17,9 @@
             "name": "barrel"
         },
         {
+            "name": "barrel-long"
+        },
+        {
             "name": "barrel-icon"
         },
         {
@@ -36,6 +39,9 @@
         },
         {
             "name": "stock-icon"
+        },
+        {
+            "name": "stock-heavy"
         }
     ]
 }

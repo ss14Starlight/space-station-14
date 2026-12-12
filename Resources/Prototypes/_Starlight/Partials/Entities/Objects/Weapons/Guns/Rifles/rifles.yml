@@ -116,7 +116,7 @@
     - id: handguard
       name: weapon-module-slot-handguard
       accepts: [ WeaponModuleHandguard ]
-      offset: 2, 6
+      offset: 0, 0
       startingModule: WeaponModuleAkHandguard
       layer: weapon-part-handguard
       emptyModifiers:
@@ -125,7 +125,7 @@
     - id: stock
       name: weapon-module-slot-stock
       accepts: [ WeaponModuleStock ]
-      offset: -12, 5
+      offset: 0, 0
       startingModule: WeaponModuleAkStock
       layer: weapon-part-stock
       emptyModifiers:
