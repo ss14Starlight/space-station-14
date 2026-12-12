@@ -1,18 +1,4 @@
 Entries:
-- author: Teddiousbear, Rose Willowbee
-  changes:
-  - message: Salvage /Lead headsets!!.
-    type: Add
-  id: 410915
-  time: '2026-11-29T11:36:28.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7609
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
-  - message: Added wheelchairs and the janicart. Coming to a station near you!
-    type: Add
-  id: 410916
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
 - author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
   changes:
   - message: You can now ride around in office chairs.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411314
   time: '2026-12-12T19:48:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7713
+- author: Phantomcreator42
+  changes:
+  - message: pAIs can now learn cygni standard for 5 memory cost.
+    type: Tweak
+  id: 411315
+  time: '2026-12-12T21:52:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7808
+- author: Phantomcreator42
+  changes:
+  - message: Corrected typos in cygni standard description.
+    type: Fix
+  id: 411316
+  time: '2026-12-12T21:52:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7808
 Order: -1
