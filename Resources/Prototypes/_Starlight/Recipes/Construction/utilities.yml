@@ -959,6 +959,7 @@
 # pipe ducts
 - type: construction
   id: PlumbingDuctStraight
+  name: construction-recipe-fluid-duct-straight
   graph: DuctsPipesStarlight
   startNode: start
   targetNode: straight
@@ -1002,6 +1003,7 @@
 
 - type: construction
   id: PlumbingDuctBend
+  name: construction-recipe-fluid-duct-bend
   graph: DuctsPipesStarlight
   startNode: start
   targetNode: bend
@@ -1043,6 +1045,7 @@
 
 - type: construction
   id: PlumbingDuctTJunction
+  name: construction-recipe-fluid-duct-T-junction
   graph: DuctsPipesStarlight
   startNode: start
   targetNode: tJunction
@@ -1084,6 +1087,7 @@
 
 - type: construction
   id: PlumbingDuctFourway
+  name: construction-recipe-fluid-duct-fourway
   graph: DuctsPipesStarlight
   startNode: start
   targetNode: fourway
@@ -1125,6 +1129,7 @@
 
 - type: construction
   id: PlumbingDuctManifold
+  name: construction-recipe-fluid-duct-manifold
   graph: DuctsPipesStarlight
   startNode: start
   targetNode: manifold
