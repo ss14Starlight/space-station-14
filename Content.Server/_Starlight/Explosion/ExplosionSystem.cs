@@ -2,12 +2,46 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Implants.Components;
+using Content.Shared.Damage;
+using Content.Shared.Tag;
+using Content.Server.Destructible;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    private const string NuclearRoundEndExplosionId = "NuclearRoundEnd";
+    private static readonly ProtoId<TagPrototype> PlumbingDuctTag = "PlumbingDuct";
+
+    [Dependency] private TagSystem _tags = default!;
+
+    public bool IsApplyingExplosionTileChanges { get; internal set; }
+
+    internal readonly record struct DeferredPipeDamageInfo(
+        DamageSpecifier Damage,
+        float ThrowForce,
+        TransformComponent? Xform);
+
+    internal bool ShouldDeferPlumbingDuctDamage(EntityUid uid, string explosionPrototype)
+        => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
+            && _tags.HasTag(uid, PlumbingDuctTag)
+            && (!TryComp<DestructibleComponent>(uid, out var destructible) || !destructible.IsBroken);
+
+    internal void ProcessDeferredPipeDamage(
+        EntityUid uid,
+        MapCoordinates epicenter,
+        DamageSpecifier? damage,
+        float throwForce,
+        string id,
+        TransformComponent? xform,
+        float? fireStacks,
+        EntityUid? cause,
+        HashSet<EntityUid> internalBodies)
+        => ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, internalBodies);
+
     private static readonly TimeSpan _nodeGroupPauseWarningInterval = TimeSpan.FromMinutes(1);
 
     private TimeSpan? _nodeGroupPauseStartedAt;

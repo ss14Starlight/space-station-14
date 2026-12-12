@@ -1,6 +1,7 @@
 using Content.Server.Atmos.Components;
 using Content.Shared._Starlight.Explosion;
 using Content.Shared._Starlight.Explosion.Components;
+using Content.Shared.Explosion.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -21,12 +22,35 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
     private const int MaxSootTiles = 40000;
 
     private readonly List<(Vector2i Tile, float Strength)> _smokeCandidates = new();
+    private readonly Dictionary<EntityUid, List<EntityUid>> _smokeByExplosion = new();
 
-    public void OnExplosionSpawned(Entity<MapGridComponent> grid, Dictionary<int, List<Vector2i>> tileLists, List<float> intensity)
+    public void OnExplosionSpawned(
+        EntityUid explosionVisual,
+        Entity<MapGridComponent> grid,
+        Dictionary<int, List<Vector2i>> tileLists,
+        List<float> intensity,
+        float smokeAmountMultiplier,
+        bool smokeUntilExplosionFinished)
     {
         AddSoot(grid, tileLists, intensity);
-        SpawnSmoke(grid, tileLists, intensity);
+        SpawnSmoke(explosionVisual, grid, tileLists, intensity, smokeAmountMultiplier, smokeUntilExplosionFinished);
     }
+
+    public void OnExplosionFinished(EntityUid explosionVisual)
+    {
+        if (!_smokeByExplosion.Remove(explosionVisual, out var smokeEntities))
+            return;
+
+        foreach (var smoke in smokeEntities)
+        {
+            if (Exists(smoke) && !EntityManager.IsQueuedForDeletion(smoke))
+                QueueDel(smoke);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnExplosionVisualShutdown(Entity<ExplosionVisualsComponent> ent, ref ComponentShutdown args)
+        => OnExplosionFinished(ent.Owner);
 
     public bool CleanTile(EntityUid gridUid, Vector2i tile, byte amount = 255)
         => _soot.CleanTile(gridUid, tile, amount);
@@ -67,7 +91,13 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
             Dirty(grid, soot);
     }
 
-    private void SpawnSmoke(Entity<MapGridComponent> grid, Dictionary<int, List<Vector2i>> tileLists, List<float> intensity)
+    private void SpawnSmoke(
+        EntityUid explosionVisual,
+        Entity<MapGridComponent> grid,
+        Dictionary<int, List<Vector2i>> tileLists,
+        List<float> intensity,
+        float smokeAmountMultiplier,
+        bool smokeUntilExplosionFinished)
     {
         _smokeCandidates.Clear();
         foreach (var (iteration, tiles) in tileLists)
@@ -91,7 +121,10 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
         if (_smokeCandidates.Count == 0)
             return;
 
-        var chance = Math.Min(0.85f, MaxSmokeTiles / (float) _smokeCandidates.Count);
+        var chance = Math.Clamp(
+            MaxSmokeTiles * smokeAmountMultiplier / _smokeCandidates.Count,
+            0f,
+            0.85f);
         foreach (var (tile, strength) in _smokeCandidates)
         {
             if (!_random.Prob(chance * (0.5f + (0.5f * strength))))
@@ -99,6 +132,14 @@ public sealed partial class ExplosionAftermathSystem : EntitySystem
 
             var coords = _map.GridTileToLocal(grid, grid.Comp, tile);
             var smoke = SpawnAttachedTo(SmokePrototype, coords);
+
+            if (smokeUntilExplosionFinished)
+            {
+                if (!_smokeByExplosion.TryGetValue(explosionVisual, out var smokeEntities))
+                    _smokeByExplosion.Add(explosionVisual, smokeEntities = new List<EntityUid>());
+
+                smokeEntities.Add(smoke);
+            }
 
             var cloud = EnsureComp<SmokeCloudComponent>(smoke);
             cloud.Density = Math.Clamp(strength * _random.NextFloat(0.75f, 1.1f), 0.35f, 1f);
