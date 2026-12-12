@@ -90,7 +90,7 @@
     size: Small
   - type: Storage
     grid:
-    - 0,0,2,1
+    - 0,0,5,1
   # 🌟Starlight - Start🌟
     whitelist:
       components:
@@ -103,7 +103,7 @@
     containers:
       storagebase:
         id: Matchstick
-        amount: 6
+        amount: 12
   - type: ItemCounter
     count:
       tags: [Matchstick]
