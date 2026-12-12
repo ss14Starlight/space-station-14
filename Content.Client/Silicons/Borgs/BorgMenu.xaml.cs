@@ -139,10 +139,22 @@ public sealed partial class BorgMenu : FancyWindow
     {
         if (!_entity.TryGetComponent(Entity, out BorgChassisComponent? chassis))
             return;
-
+        // Starlight start
+        var defaultModules = 0;
+        foreach (var module in chassis.ModuleContainer.ContainedEntities)
+        {
+            var moduleComponent = _entity.GetComponent<BorgModuleComponent>(module);
+            if(moduleComponent.DefaultModule)
+            {
+                defaultModules++;
+            }
+        }
+        // Starlight end
         ModuleCounter.Text = Loc.GetString("borg-ui-module-counter",
-            ("actual", chassis.ModuleCount),
-            ("max", chassis.MaxModules));
+        // Starlight start
+            ("actual", chassis.ModuleCount-defaultModules),
+            ("max", chassis.MaxModules-defaultModules));
+        // Starlight end
 
         if (chassis.ModuleContainer.Count == _modules.Count)
         {
@@ -160,6 +172,7 @@ public sealed partial class BorgMenu : FancyWindow
         }
 
         ModuleContainer.Children.Clear();
+        SwappableModuleContainer.Children.Clear();//Starlight
         _modules.Clear();
         foreach (var module in chassis.ModuleContainer.ContainedEntities)
         {
@@ -169,7 +182,16 @@ public sealed partial class BorgMenu : FancyWindow
             {
                 RemoveModuleButtonPressed?.Invoke(module);
             };
-            ModuleContainer.AddChild(control);
+            // Starlight start
+            if(moduleComponent.DefaultModule)
+            {
+                ModuleContainer.AddChild(control);
+            }
+            else
+            {
+                SwappableModuleContainer.AddChild(control);
+            }
+            // Starlight end
             _modules.Add(module);
         }
     }

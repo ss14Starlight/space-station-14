@@ -175,6 +175,16 @@
           - Reflect
 
 - type: !PartialOnly entity
+  id: XenoborgModuleAdvancedTool
+  components:
+  - type: ItemBorgModule
+    hands:
+    - !CombineIndex:5
+      item: RCDXeno
+    - !Index:5
+      item: SprayPainterBorg
+
+- type: !PartialOnly entity
   id: XenoborgModuleConstruction
   components:
   - type: ItemBorgModule
