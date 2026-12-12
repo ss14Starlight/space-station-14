@@ -67,7 +67,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         if (TryComp<InjectionPortComponent>(ent, out var port) && port.BypassScales)
             return;
-        
+
         if (args.Mode.InjectOnUse){
             return;
         }
