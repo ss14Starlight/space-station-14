@@ -1228,3 +1228,189 @@
   - type: Clothing
     sprite: _Starlight/Clothing/Uniforms/Jumpsuit/salvagemedic.rsi
 
+
+# Sleek black turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckBlack
+  name: sleek black turtleneck
+  description: A fitted black turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#545461"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#545461"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#545461"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#545461"
+      - state: trousers-equipped-INNERCLOTHING
+
+# Sleek grey turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckGrey
+  name: sleek grey turtleneck
+  description: A fitted grey turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#a3a3ab"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#a3a3ab"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#a3a3ab"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#a3a3ab"
+      - state: trousers-equipped-INNERCLOTHING
+
+# Sleek navy turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckNavy
+  name: sleek navy turtleneck
+  description: A fitted navy turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#3c4e8c"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3c4e8c"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#3c4e8c"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#3c4e8c"
+      - state: trousers-equipped-INNERCLOTHING
+
+# Sleek burgundy turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckBurgundy
+  name: sleek burgundy turtleneck
+  description: A fitted burgundy turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#8c2a3a"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#8c2a3a"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#8c2a3a"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#8c2a3a"
+      - state: trousers-equipped-INNERCLOTHING
+
+# Sleek forest green turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckGreen
+  name: sleek forest green turtleneck
+  description: A fitted forest green turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#4e7046"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#4e7046"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#4e7046"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#4e7046"
+      - state: trousers-equipped-INNERCLOTHING
+
+# Sleek camel turtleneck
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitSleekTurtleneckCamel
+  name: sleek camel turtleneck
+  description: A fitted camel turtleneck with a folded collar, worn untucked over slim black trousers. Proof that waiting around for a job can still be done in style.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    layers:
+    - state: icon
+      color: "#c4a070"
+    - state: trousers-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#c4a070"
+      - state: trousers-inhand-left
+      right:
+      - state: inhand-right
+        color: "#c4a070"
+      - state: trousers-inhand-right
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpsuit/sleek_turtleneck.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#c4a070"
+      - state: trousers-equipped-INNERCLOTHING
