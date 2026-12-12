@@ -14,3 +14,9 @@ trait-ethnicity-elf-cave-desc = While the other kindreds of aielith squabbled ov
 
 trait-ethnicity-reptilian-drakari-name = Drakari
 trait-ethnicity-reptilian-drakari-desc = You descend from ancient reptilian clans whose traditions claim an ancestry stretching back to dragons themselves. Whether those stories are history or myth has been argued for centuries, but their influence upon your people is undeniable. Drakari culture values kinship, strength, hospitality, and the preservation of old stories, with many families maintaining traditions that predate humanity's arrival in the stars. Your native language is an archaic dialect of Sinta'Unathi (in other words, Draconic), though most Drakari speak Galactic Common fluently.
+
+trait-ethnicity-reptilian-amphibii-name = Amphibii
+trait-ethnicity-reptilian-amphibii-desc = You descend from a long lost lineage crashed on a world who turned to taking on traits from the natives to survive. Having lost your fiercer draconic heritage, you and your kin bare more in common with salamanders such as axolotls. Amphibii generally have weak hearts rendering them unable to be defibrillated, though you may have had this fixed through surgery or other means. A ruthless and aggressive culture, the ones who escape their homeworld are either misfits or the most ruthless of the bunch. Unlike most reptilians, your native language is Phibia, a distant descendant of a more ancient reptilian language.
+
+trait-ethnicity-reptilian-lizardborn-name = Lizardborn
+trait-ethnicity-reptilian-lizardborn-desc = Your ancestors have lost the blood of dragons, and you cannot breathe fire. At the same time, you lack the weaknesses of your more amphibious kin as well. You exist in the middle ground, lacking the unique extremes of either.

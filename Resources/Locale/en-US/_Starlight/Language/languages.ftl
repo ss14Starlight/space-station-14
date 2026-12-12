@@ -168,3 +168,6 @@ language-Penguin-description = Squawk!
 
 language-Spore-name = Spores
 language-Spore-description = Communication over fungal spores.
+
+language-AmphibiiLanguage-name = Phibia
+language-AmphibiiLanguage-description = The language of the amphibii, this tongue is spoken among the fragile descendants of those lizardfolk who took to the rivers and oceans rather than stay purely bound to the land and stars.

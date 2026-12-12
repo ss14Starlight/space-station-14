@@ -315,3 +315,19 @@
   conditions:
     - !type:ListingLimitedStockCondition
       stock: 1
+
+- type: listing
+  id: AmphibiiLanguage
+  name: language-AmphibiiLanguage-name
+  description: language-AmphibiiLanguage-description
+  productLanguage: AmphibiiLanguage
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: phibia
+  cost:
+    SiliconMemory: 5
+  categories:
+    - Languages
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 1
