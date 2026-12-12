@@ -1,0 +1,39 @@
+- type: !PartialOnly guideEntry
+  id: Chemicals
+  department: Medical
+
+- type: !PartialOnly guideEntry
+  id: Elements
+  color: "#B3B3B3" # Advanced neutralmedium
+
+- type: !PartialOnly guideEntry
+  id: Narcotics
+  color: "#CA7EF2" # Advanced salvagelight
+
+- type: !PartialOnly guideEntry
+  id: Pyrotechnic
+  color: "#FFA647" # Advanced engineeringlight
+
+- type: !PartialOnly guideEntry
+  id: Toxins
+  color: "#80C71F" # Sixteen lime
+
+- type: !PartialOnly guideEntry
+  id: Foods
+  color: "#D69949" # Advanced cargolight
+
+- type: !PartialOnly guideEntry
+  id: Botanical
+  color: "#3EB388" # Departmental atmospherics, opaque
+
+- type: !PartialOnly guideEntry
+  id: Biological
+  color: "#F38BAA" # Sixteen pink
+
+- type: !PartialOnly guideEntry
+  id: Special
+  color: "#F98AFF" # Advanced sciencemedium
+
+- type: !PartialOnly guideEntry
+  id: Others
+  color: "#999999" # Advanced neutraldark

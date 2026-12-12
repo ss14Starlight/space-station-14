@@ -2,7 +2,7 @@
   id: SOP
   name: guide-entry-sl-sop-intro
   color: "#98B6BD" # SOP steel blue
-  text: "/ServerInfo/Guidebook/StarlightSOP/sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/sop-intro.xml"
   priority: 3
   children:
     - general-sop
@@ -13,7 +13,7 @@
   id: general-sop
   name: guide-entry-sl-general-sop-intro
   color: "#ACB784" # General procedures olive
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/general-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/general-sop-intro.xml"
   priority: 1
   children:
     - alert-levels
@@ -27,7 +27,7 @@
   id: alert-levels
   name: guide-entry-sl-alert-levels
   color: "#FED83D" # Sixteen yellow
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/alert-levels.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/alert-levels.xml"
   priority: 1
   children:
     - code-green
@@ -44,56 +44,56 @@
   id: code-green
   name: guide-entry-sl-code-green
   color: Green
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-green.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-green.xml"
   priority: 1
 
 - type: guideEntry
   id: code-blue
   name: guide-entry-sl-code-blue
   color: DodgerBlue
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-blue.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-blue.xml"
   priority: 2
 
 - type: guideEntry
   id: code-red
   name: guide-entry-sl-code-red
   color: Red
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-red.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-red.xml"
   priority: 3
 
 - type: guideEntry
   id: code-gamma
   name: guide-entry-sl-code-gamma
   color: PaleVioletRed
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-gamma.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-gamma.xml"
   priority: 4
 
 - type: guideEntry
   id: code-delta
   name: guide-entry-sl-code-delta
   color: DarkRed
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-delta.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-delta.xml"
   priority: 5
 
 - type: guideEntry
   id: code-yellow
   name: guide-entry-sl-code-yellow
   color: Yellow
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-yellow.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-yellow.xml"
   priority: 6
 
 - type: guideEntry
   id: code-orange
   name: guide-entry-sl-code-orange
   color: "#FF8119"
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-orange.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-orange.xml"
   priority: 7
 
 - type: guideEntry
   id: code-violet
   name: guide-entry-sl-code-violet
   color: Violet
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/Alerts/code-violet.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/Alerts/code-violet.xml"
   priority: 8
 
 
@@ -102,7 +102,7 @@
   id: emergency-sops
   name: guide-entry-sl-emergency-sops
   color: "#FF5C5C" # Advanced securitylight
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/EmergencySOPs/emergency-sops.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/EmergencySOPs/emergency-sops.xml"
   priority: 2
   children:
     - emergency-response-teams
@@ -113,14 +113,14 @@
   id: emergency-response-teams
   name: guide-entry-sl-emergency-response-teams
   department: CentralCommand
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/EmergencySOPs/emergency-response-teams.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/EmergencySOPs/emergency-response-teams.xml"
   priority: 1
 
 - type: guideEntry
   id: emergency-shuttle
   name: guide-entry-sl-emergency-shuttle
   color: "#9FED58" # Advanced servicemedium
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/EmergencySOPs/emergency-shuttle.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/EmergencySOPs/emergency-shuttle.xml"
   priority: 2
 
 
@@ -129,7 +129,7 @@
   id: miscellaneous-clarifications
   name: guide-entry-sl-miscellaneous-clarifications
   color: "#D69949" # Advanced cargolight
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/MiscellaneousClarifications/miscellaneous-clarifications.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/MiscellaneousClarifications/miscellaneous-clarifications.xml"
   priority: 3
   children:
     - line-of-succesion
@@ -140,14 +140,14 @@
   id: line-of-succesion
   name: guide-entry-sl-line-of-succesion
   department: Command
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/MiscellaneousClarifications/line-of-succesion.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/MiscellaneousClarifications/line-of-succesion.xml"
   priority: 1
 
 - type: guideEntry
   id: command-clarifications
   name: guide-entry-sl-command-clarifications
   department: Command
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/MiscellaneousClarifications/command-clarifications.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/MiscellaneousClarifications/command-clarifications.xml"
   priority: 2
 
 
@@ -156,7 +156,7 @@
   id: non-crew-policies
   name: guide-entry-sl-non-crew-policies
   color: "#78ACB4" # Non-crew policies muted teal
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NonCrewPolicies/non-crew-policies.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NonCrewPolicies/non-crew-policies.xml"
   priority: 4
   children:
     - docking-and-visitors
@@ -166,13 +166,13 @@
 - type: guideEntry
   id: docking-and-visitors
   name: guide-entry-sl-docking-and-visitors
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NonCrewPolicies/docking-and-visitors.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NonCrewPolicies/docking-and-visitors.xml"
   priority: 1
 
 - type: guideEntry
   id: vessels
   name: guide-entry-sl-vessels
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NonCrewPolicies/vessels.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NonCrewPolicies/vessels.xml"
   priority: 2
 
 
@@ -181,7 +181,7 @@
   id: nanotrasen-staff-handling-policies
   name: guide-entry-sl-nanotrasen-staff-handling-policies
   department: Representatives
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/nanotrasen-staff-handling-policies.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/nanotrasen-staff-handling-policies.xml"
   priority: 5
   children:
     - cause-for-demotion
@@ -193,31 +193,31 @@
 - type: guideEntry
   id: cause-for-demotion
   name: guide-entry-sl-cause-for-demotion
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/cause-for-demotion.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/cause-for-demotion.xml"
   priority: 1
 
 - type: guideEntry
   id: firing-demotion-policies
   name: guide-entry-sl-firing-demotion-policies
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/firing-demotion-policies.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/firing-demotion-policies.xml"
   priority: 2
 
 - type: guideEntry
   id: hiring-transfer-policies
   name: guide-entry-sl-hiring-transfer-policies
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/hiring-transfer-policies.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/hiring-transfer-policies.xml"
   priority: 3
 
 - type: guideEntry
   id: money-accounts-and-space-credits
   name: guide-entry-sl-money-accounts-and-space-credits
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/money-accounts-and-space-credits.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/money-accounts-and-space-credits.xml"
   priority: 4
 
 - type: guideEntry
   id: vote-of-no-confidence
   name: guide-entry-sl-vote-of-no-confidence
-  text: "/ServerInfo/Guidebook/StarlightSOP/GeneralSOP/NanotrasenStaffHandlingPolicies/vote-of-no-confidence.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/GeneralSOP/NanotrasenStaffHandlingPolicies/vote-of-no-confidence.xml"
   priority: 5
 
 
@@ -227,7 +227,7 @@
   id: departmental-sop
   name: guide-entry-sl-departmental-sop-intro
   color: "#9DAAC1" # Departmental overview slate
-  text: "/ServerInfo/Guidebook/StarlightSOP/departmental-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/departmental-sop-intro.xml"
   priority: 2
   children:
     - command-sop
@@ -246,7 +246,7 @@
   id: command-sop
   name: guide-entry-sl-command-sop-intro
   department: Command
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/command-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/command-sop-intro.xml"
   priority: 1
   children:
     - captain
@@ -258,26 +258,26 @@
 - type: guideEntry
   id: general-command-staff
   name: guide-entry-sl-general-command-staff
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/general-command-staff.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/general-command-staff.xml"
   priority: 1
 
 - type: guideEntry
   id: captain
   name: guide-entry-sl-captain
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/captain.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/captain.xml"
   priority: 2
 
 - type: guideEntry
   id: ai
   name: guide-entry-sl-ai
   department: Silicon
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/ai.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/ai.xml"
   priority: 3
 
 - type: guideEntry
   id: secure-terminal
   name: guide-entry-sl-secure-terminal
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/SecureTerminal/secure-terminal.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/SecureTerminal/secure-terminal.xml"
   priority: 4
   children:
     - secure-terminal-ert
@@ -288,25 +288,25 @@
 - type: guideEntry
   id: secure-terminal-ert
   name: guide-entry-sl-secure-terminal-ert
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/SecureTerminal/secure-terminal-ert.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/SecureTerminal/secure-terminal-ert.xml"
   priority: 1
 
 - type: guideEntry
   id: secure-terminal-alerts
   name: guide-entry-sl-secure-terminal-alerts
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/SecureTerminal/secure-terminal-alerts.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/SecureTerminal/secure-terminal-alerts.xml"
   priority: 2
 
 - type: guideEntry
   id: secure-terminal-armories
   name: guide-entry-sl-secure-terminal-armories
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/SecureTerminal/secure-terminal-armories.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/SecureTerminal/secure-terminal-armories.xml"
   priority: 3
 
 - type: guideEntry
   id: secure-terminal-misc
   name: guide-entry-sl-secure-terminal-misc
-  text: "/ServerInfo/Guidebook/StarlightSOP/CommandSOP/SecureTerminal/secure-terminal-misc.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CommandSOP/SecureTerminal/secure-terminal-misc.xml"
   priority: 4
 
 
@@ -315,7 +315,7 @@
   id: security-sop-intro
   name: guide-entry-sl-security-sop-intro
   department: Security
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/security-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/security-sop-intro.xml"
   priority: 2
   children:
   - security-sop-cadet
@@ -337,68 +337,68 @@
 - type: guideEntry
   id: security-sop-cadet
   name: guide-entry-sl-security-sop-cadet
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Cadet.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Cadet.xml"
   priority: 1
 
 - type: guideEntry
   id: security-sop-securityofficer
   name: guide-entry-sl-security-sop-securityofficer
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SecurityOfficer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/SecurityOfficer.xml"
   priority: 2
 
 - type: guideEntry
   id: security-sop-dutyofficer
   name: guide-entry-sl-security-sop-dutyofficer
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/DutyOfficer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/DutyOfficer.xml"
   priority: 3
 
 - type: guideEntry
   id: security-sop-detective
   name: guide-entry-sl-security-sop-detective
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Detective.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Detective.xml"
   priority: 4
 
 - type: guideEntry
   id: security-sop-brigmedic
   name: guide-entry-sl-security-sop-brigmedic
   color: "#FFA647" # Advanced engineeringlight
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Brigmedic.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Brigmedic.xml"
   priority: 5
 
 - type: guideEntry
   id: security-sop-warden
   name: guide-entry-sl-security-sop-warden
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Warden.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Warden.xml"
   priority: 6
 
 - type: guideEntry
   id: security-sop-gunnerysergeant
   name: guide-entry-sl-security-sop-gunnerysergeant
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/GunnerySergeant.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/GunnerySergeant.xml"
   priority: 7
 
 - type: guideEntry
   id: security-sop-headofsecurity
   name: guide-entry-sl-security-sop-headofsecurity
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/HeadOfSecurity.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/HeadOfSecurity.xml"
   priority: 8
 
 - type: guideEntry
   id: security-sop-prisonertreatment
   name: guide-entry-sl-security-sop-prisonertreatment
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/PrisonerTreatment.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/PrisonerTreatment.xml"
   priority: 9
 
 - type: guideEntry
   id: security-sop-parole
   name: guide-entry-sl-security-sop-parole
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Parole.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Parole.xml"
   priority: 10
 
 - type: guideEntry
   id: security-sop-permitacquisition
   name: guide-entry-sl-security-sop-permitacquisition
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Permits/PermitAcquisition.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Permits/PermitAcquisition.xml"
   priority: 11
   children:
   - security-sop-permitacquisition-examples
@@ -406,13 +406,13 @@
 - type: guideEntry
   id: security-sop-permitacquisition-examples
   name: guide-entry-sl-security-sop-permitacquisition-examples
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Permits/PermitExamples.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/Permits/PermitExamples.xml"
   priority: 1
 
 - type: guideEntry
   id: security-sop-specialsituations
   name: guide-entry-sl-security-sop-specialsituations
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SpecialSituations.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/SpecialSituations.xml"
   priority: 12
   children:
   - security-sop-enemy-of-corporation
@@ -422,38 +422,38 @@
 - type: guideEntry
   id: security-sop-enemy-of-corporation
   name: guide-entry-sl-security-sop-enemy-of-corporation
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SpecialSituations/EnemyOfCorporation.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/SpecialSituations/EnemyOfCorporation.xml"
   priority: 1
 
 - type: guideEntry
   id: security-sop-induced-mutiny
   name: guide-entry-sl-security-sop-induced-mutiny
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SpecialSituations/InducedMutiny.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/SpecialSituations/InducedMutiny.xml"
   priority: 2
 
 - type: guideEntry
   id: security-sop-hostage-situations
   name: guide-entry-sl-security-sop-hostage-situations
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SpecialSituations/HostageSituations.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/SpecialSituations/HostageSituations.xml"
   priority: 3
 
 - type: guideEntry
   id: security-sop-criminal-status
   name: guide-entry-sl-security-sop-criminal-status
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/CriminalStatus.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/CriminalStatus.xml"
   priority: 13
 
 - type: guideEntry
   id: security-sop-k9
   name: guide-entry-sl-security-sop-k9
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/K9.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SecuritySOP/K9.xml"
   priority: 14
 
 - type: guideEntry
   id: nano-trasen-employee-sop-intro
   name: guide-entry-sl-nano-trasen-employee-sop-intro
   department: Representatives
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-intro.xml"
   priority: 4
   children:
       - nano-trasen-employee-sop-genproc-intro
@@ -463,7 +463,7 @@
 - type: guideEntry
   id: nano-trasen-employee-sop-genproc-intro
   name: guide-entry-sl-nano-trasen-employee-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-genproc-intro.xml"
   priority: 1
   children:
       - nano-trasen-employee-sop-safety-protocol
@@ -472,14 +472,14 @@
 - type: guideEntry
   id: nano-trasen-employee-sop-safety-protocol
   name: guide-entry-sl-nano-trasen-employee-sop-safety-protocol
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-safety-protocol.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-safety-protocol.xml"
   priority: 1
 
 
 - type: guideEntry
   id: nano-trasen-employee-sop-staff-intro
   name: guide-entry-sl-nano-trasen-employee-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-staff-intro.xml"
   priority: 2
   children:
       - nano-trasen-employee-sop-nt-rep
@@ -492,7 +492,7 @@
 - type: guideEntry
   id: nano-trasen-employee-sop-nt-rep
   name: guide-entry-sl-nano-trasen-employee-sop-nt-rep
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-nt-rep.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-nt-rep.xml"
   priority: 1
   children:
       - CombinationLocks
@@ -500,7 +500,7 @@
 - type: guideEntry
   id: nano-trasen-employee-sop-bso
   name: guide-entry-sl-nano-trasen-employee-sop-bso
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-bso.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-bso.xml"
   priority: 2
 
 - type: guideEntry
@@ -508,7 +508,7 @@
   name: guide-entry-sl-nano-trasen-employee-sop-magistrate
   department: Law
   color: "#C45C8B" # Muted Law rose
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-magistrate.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-magistrate.xml"
   priority: 3
 
 - type: guideEntry
@@ -516,20 +516,20 @@
   name: guide-entry-sl-nano-trasen-employee-sop-iaa
   department: Law
   color: "#C45C8B" # Muted Law rose
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-iaa.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-iaa.xml"
   priority: 4
 
 - type: guideEntry
   id: nano-trasen-employee-sop-nct
   name: guide-entry-sl-nano-trasen-employee-sop-nct
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-nct.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-nct.xml"
   priority: 5
 
 - type: guideEntry
   id: engineering-sop-intro
   name: guide-entry-sl-engineering-sop-intro
   department: Engineering
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-intro.xml"
   priority: 5
   children:
       - engineering-sop-genproc-intro
@@ -539,7 +539,7 @@
 - type: guideEntry
   id: engineering-sop-genproc-intro
   name: guide-entry-sl-engineering-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-genproc-intro.xml"
   priority: 1
   children:
       - engineering-sop-power-generation
@@ -549,20 +549,20 @@
 - type: guideEntry
   id: engineering-sop-power-generation
   name: guide-entry-sl-engineering-sop-power-generation
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-power-generation.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-power-generation.xml"
   priority: 1
 
 - type: guideEntry
   id: engineering-sop-station-damage
   name: guide-entry-sl-engineering-sop-station-damage
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-station-damage.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-station-damage.xml"
   priority: 2
 
 
 - type: guideEntry
   id: engineering-sop-staff-intro
   name: guide-entry-sl-engineering-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-staff-intro.xml"
   priority: 2
   children:
       - engineering-sop-chief-engineer
@@ -574,25 +574,25 @@
 - type: guideEntry
   id: engineering-sop-chief-engineer
   name: guide-entry-sl-engineering-sop-chief-engineer
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-chief-engineer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-chief-engineer.xml"
   priority: 1
 
 - type: guideEntry
   id: engineering-sop-station-engineer
   name: guide-entry-sl-engineering-sop-station-engineer
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-station-engineer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-station-engineer.xml"
   priority: 2
 
 - type: guideEntry
   id: engineering-sop-atmos-tech
   name: guide-entry-sl-engineering-sop-atmos-tech
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-atmos-tech.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-atmos-tech.xml"
   priority: 3
 
 - type: guideEntry
   id: engineering-sop-technical-assistant
   name: guide-entry-sl-engineering-sop-technical-assistant
-  text: "/ServerInfo/Guidebook/StarlightSOP/EngineeringSOP/engineering-sop-technical-assistant.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/EngineeringSOP/engineering-sop-technical-assistant.xml"
   priority: 4
 
 
@@ -601,7 +601,7 @@
   id: cargo-sop-intro
   name: guide-entry-sl-cargo-sop-intro
   department: Cargo
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/cargo-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/cargo-sop-intro.xml"
   priority: 6
   children:
     - cargo-sop-genproc-intro
@@ -611,7 +611,7 @@
 - type: guideEntry
   id: cargo-sop-genproc-intro
   name: guide-entry-sl-cargo-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/cargo-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/cargo-sop-genproc-intro.xml"
   priority: 1
   children:
     - cargo-sop-handlingorders
@@ -620,7 +620,7 @@
 - type: guideEntry
   id: cargo-sop-handlingorders
   name: guide-entry-sl-cargo-sop-handlingorders
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/HandlingOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/HandlingOrders.xml"
   priority: 1
   children:
     - cargo-sop-preapprovedmaterials
@@ -634,44 +634,44 @@
 - type: guideEntry
   id: cargo-sop-preapprovedmaterials
   name: guide-entry-sl-cargo-sop-preapprovedmaterials
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/PreApprovedMaterials.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/PreApprovedMaterials.xml"
   priority: 1
 
 - type: guideEntry
   id: cargo-sop-handlingorders-engineering
   name: guide-entry-sl-cargo-sop-handlingorders-engineering
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/EngineeringOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/EngineeringOrders.xml"
   priority: 2
 
 - type: guideEntry
   id: cargo-sop-handlingorders-security
   name: guide-entry-sl-cargo-sop-handlingorders-security
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/SecurityOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/SecurityOrders.xml"
   priority: 3
 
 - type: guideEntry
   id: cargo-sop-handlingorders-science
   name: guide-entry-sl-cargo-sop-handlingorders-science
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/ScienceOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/ScienceOrders.xml"
   priority: 4
 
 - type: guideEntry
   id: cargo-sop-handlingorders-medical
   name: guide-entry-sl-cargo-sop-handlingorders-medical
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/MedicalOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/MedicalOrders.xml"
   priority: 5
 
 - type: guideEntry
   id: cargo-sop-handlingorders-service
   name: guide-entry-sl-cargo-sop-handlingorders-service
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/ServiceOrders.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/ServiceOrders.xml"
   priority: 6
 
 
 - type: guideEntry
   id: cargo-sop-staff-intro
   name: guide-entry-sl-cargo-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/cargo-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/cargo-sop-staff-intro.xml"
   priority: 2
   children:
     - cargo-sop-cargotechnician
@@ -683,25 +683,25 @@
 - type: guideEntry
   id: cargo-sop-cargotechnician
   name: guide-entry-sl-cargo-sop-cargotechnician
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/CargoTechnician.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/CargoTechnician.xml"
   priority: 1
 
 - type: guideEntry
   id: cargo-sop-mailtechnician
   name: guide-entry-sl-cargo-sop-mailtechnician
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/MailTechnician.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/MailTechnician.xml"
   priority: 2
 
 - type: guideEntry
   id: cargo-sop-miningspecialist
   name: guide-entry-sl-cargo-sop-miningspecialist
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/MiningSpecialist.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/MiningSpecialist.xml"
   priority: 3
 
 - type: guideEntry
   id: cargo-sop-quartermaster
   name: guide-entry-sl-cargo-sop-quartermaster
-  text: "/ServerInfo/Guidebook/StarlightSOP/CargoSOP/Quartermaster.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/CargoSOP/Quartermaster.xml"
   priority: 5
 
 
@@ -709,7 +709,7 @@
   id: salvage-sop-intro
   name: guide-entry-sl-salvage-sop-intro
   department: ITG
-  text: "/ServerInfo/Guidebook/StarlightSOP/SalvageSOP/salvage-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SalvageSOP/salvage-sop-intro.xml"
   priority: 6
   children:
     - salvage-sop-salvagers
@@ -717,7 +717,7 @@
 - type: guideEntry
   id: salvage-sop-salvagers
   name: guide-entry-sl-salvage-sop-salvagers
-  text: "/ServerInfo/Guidebook/StarlightSOP/SalvageSOP/salvage-sop-salvagers.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/SalvageSOP/salvage-sop-salvagers.xml"
   priority: 1
 
 
@@ -726,7 +726,7 @@
   id: medical-sop-intro
   name: guide-entry-sl-medical-sop-intro
   department: Medical
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/medical-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/medical-sop-intro.xml"
   priority: 7
   children:
       - medical-sop-genproc-intro
@@ -736,7 +736,7 @@
 - type: guideEntry
   id: medical-sop-genproc-intro
   name: guide-entry-sl-medical-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/medical-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/medical-sop-genproc-intro.xml"
   priority: 1
   children:
       - medical-sop-contrabandchemicals
@@ -749,7 +749,7 @@
 - type: guideEntry
   id: medical-sop-contrabandchemicals
   name: guide-entry-sl-medical-sop-contrabandchemicals
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/ContrabandChemicals.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/ContrabandChemicals.xml"
   priority: 1
   children:
       - medical-sop-chemsminorcontraband
@@ -760,44 +760,44 @@
 - type: guideEntry
   id: medical-sop-chemsminorcontraband
   name: guide-entry-sl-medical-sop-chemsminorcontraband
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/ChemsMinorContraband.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/ChemsMinorContraband.xml"
   priority: 1
 
 - type: guideEntry
   id: medical-sop-chemsmajorcontraband
   name: guide-entry-sl-medical-sop-chemsmajorcontraband
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/ChemsMajorContraband.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/ChemsMajorContraband.xml"
   priority: 2
 
 - type: guideEntry
   id: medical-sop-chemssyndicatecontraband
   name: guide-entry-sl-medical-sop-chemssyndicatecontraband
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/ChemsSyndicateContraband.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/ChemsSyndicateContraband.xml"
   priority: 3
 
 
 - type: guideEntry
   id: medical-sop-medicalbay
   name: guide-entry-sl-medical-sop-medicalbay
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/MedicalBay.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/MedicalBay.xml"
   priority: 2
 
 - type: guideEntry
   id: medical-sop-patientcare
   name: guide-entry-sl-medical-sop-patientcare
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/PatientCare.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/PatientCare.xml"
   priority: 3
 
 - type: guideEntry
   id: medical-sop-deceasedpatientcare
   name: guide-entry-sl-medical-sop-deceasedpatientcare
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/DeceasedPatientCare.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/DeceasedPatientCare.xml"
   priority: 4
 
 - type: guideEntry
   id: medical-sop-violetalertprotocol
   name: guide-entry-sl-medical-sop-violetalertprotocol
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/VioletAlertProtocol.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/VioletAlertProtocol.xml"
   priority: 3
 
 
@@ -805,7 +805,7 @@
 - type: guideEntry
   id: medical-sop-staff-intro
   name: guide-entry-sl-medical-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/medical-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/medical-sop-staff-intro.xml"
   priority: 2
   children:
       - medical-sop-chiefmedicalofficer
@@ -820,43 +820,43 @@
 - type: guideEntry
   id: medical-sop-chiefmedicalofficer
   name: guide-entry-sl-medical-sop-chiefmedicalofficer
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/ChiefMedicalOfficer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/ChiefMedicalOfficer.xml"
   priority: 1
 
 - type: guideEntry
   id: medical-sop-surgeon
   name: guide-entry-sl-medical-sop-surgeon
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/Surgeon.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/Surgeon.xml"
   priority: 2
 
 - type: guideEntry
   id: medical-sop-medicaldoctor
   name: guide-entry-sl-medical-sop-medicaldoctor
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/MedicalDoctor.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/MedicalDoctor.xml"
   priority: 3
 
 - type: guideEntry
   id: medical-sop-medicalintern
   name: guide-entry-sl-medical-sop-medicalintern
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/MedicalIntern.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/MedicalIntern.xml"
   priority: 4
 
 - type: guideEntry
   id: medical-sop-paramedic
   name: guide-entry-sl-medical-sop-paramedic
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/Paramedic.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/Paramedic.xml"
   priority: 5
 
 - type: guideEntry
   id: medical-sop-psychologist
   name: guide-entry-sl-medical-sop-psychologist
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/Psychologist.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/Psychologist.xml"
   priority: 6
 
 - type: guideEntry
   id: medical-sop-chemist
   name: guide-entry-sl-medical-sop-chemist
-  text: "/ServerInfo/Guidebook/StarlightSOP/MedicalSOP/Chemist.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/MedicalSOP/Chemist.xml"
   priority: 7
 
 
@@ -865,7 +865,7 @@
   id: science-sop-intro
   name: guide-entry-sl-science-sop-intro
   department: Science
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/science-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/science-sop-intro.xml"
   priority: 8
   children:
       - science-sop-genproc-intro
@@ -876,7 +876,7 @@
 - type: guideEntry
   id: science-sop-genproc-intro
   name: guide-entry-sl-science-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/science-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/science-sop-genproc-intro.xml"
   priority: 1
   children:
       - science-sop-researchguidelines
@@ -885,7 +885,7 @@
 - type: guideEntry
   id: science-sop-researchguidelines
   name: guide-entry-sl-science-sop-researchguidelines
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/researchguidelines.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/researchguidelines.xml"
   priority: 2
   children:
       - science-sop-anomalyresearch
@@ -895,19 +895,19 @@
 - type: guideEntry
   id: science-sop-anomalyresearch
   name: guide-entry-sl-science-sop-anomalyresearch
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/anomalyresearch.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/anomalyresearch.xml"
   priority: 1
 
 - type: guideEntry
   id: science-sop-artifactresearch
   name: guide-entry-sl-science-sop-artifactresearch
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/artifactresearch.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/artifactresearch.xml"
   priority: 2
 
 - type: guideEntry
   id: science-sop-itemdistribution
   name: guide-entry-sl-science-sop-itemdistribution
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/itemdistribution.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/itemdistribution.xml"
   priority: 1
 
 
@@ -915,7 +915,7 @@
 - type: guideEntry
   id: science-sop-staff-intro
   name: guide-entry-sl-science-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/science-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/science-sop-staff-intro.xml"
   priority: 2
   children:
       - science-sop-researchdirector
@@ -927,32 +927,32 @@
 - type: guideEntry
   id: science-sop-researchdirector
   name: guide-entry-sl-science-sop-researchdirector
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/researchdirector.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/researchdirector.xml"
   priority: 1
 
 - type: guideEntry
   id: science-sop-scientist
   name: guide-entry-sl-science-sop-scientist
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/scientist.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/scientist.xml"
   priority: 2
 
 - type: guideEntry
   id: science-sop-researchassistant
   name: guide-entry-sl-science-sop-researchassistant
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/researchassistant.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/researchassistant.xml"
   priority: 3
 
 - type: guideEntry
   id: science-sop-roboticist
   name: guide-entry-sl-science-sop-roboticist
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/roboticist.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/roboticist.xml"
   priority: 4
 
 
 - type: guideEntry
   id: science-sop-appendix
   name: guide-entry-sl-science-sop-appendix
-  text: "/ServerInfo/Guidebook/StarlightSOP/ScienceSOP/science-sop-appendix.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ScienceSOP/science-sop-appendix.xml"
   priority: 3
 
 
@@ -960,7 +960,7 @@
   id: service-sop-intro
   name: guide-entry-sl-service-sop-intro
   department: Civilian
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/service-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/service-sop-intro.xml"
   priority: 9
   children:
     - service-sop-genproc-intro
@@ -971,14 +971,14 @@
 - type: guideEntry
   id: service-sop-genproc-intro
   name: guide-entry-sl-service-sop-genproc-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/service-sop-genproc-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/service-sop-genproc-intro.xml"
   priority: 1
 
 
 - type: guideEntry
   id: service-sop-staff-intro
   name: guide-entry-sl-service-sop-staff-intro
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/service-sop-staff-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/service-sop-staff-intro.xml"
   priority: 2
   children:
     - service-sop-headofpersonnel
@@ -989,7 +989,7 @@
 - type: guideEntry
   id: service-sop-headofpersonnel
   name: guide-entry-sl-service-sop-headofpersonnel
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/HeadOfPersonnel.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/HeadOfPersonnel.xml"
   priority: 1
 
 - type: guideEntry
@@ -997,20 +997,20 @@
   name: guide-entry-sl-service-sop-lawyer
   department: Law
   color: "#C45C8B" # Muted Law rose
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/Lawyer.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/Lawyer.xml"
   priority: 2
 
 - type: guideEntry
   id: service-sop-reporter
   name: guide-entry-sl-service-sop-reporter
-  text: "/ServerInfo/Guidebook/StarlightSOP/ServiceSOP/Reporter.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/ServiceSOP/Reporter.xml"
   priority: 3
 
 - type: guideEntry
   id: assistant-sop-intro
   name: guide-entry-sl-assistant-sop-staff-intro
   department: Civilian
-  text: "/ServerInfo/Guidebook/StarlightSOP/AssistantSOP/assistant-sop-intro.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/AssistantSOP/assistant-sop-intro.xml"
   priority: 8
   children:
       - assistant-sop-assistantmanager
@@ -1019,11 +1019,11 @@
 - type: guideEntry
   id: assistant-sop-assistantmanager
   name: guide-entry-sl-assistant-sop-assistantmanager
-  text: "/ServerInfo/Guidebook/StarlightSOP/AssistantSOP/AssistantManager.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/AssistantSOP/AssistantManager.xml"
   priority: 1
 
 - type: guideEntry
   id: assistant-sop-assistant
   name: guide-entry-sl-assistant
-  text: "/ServerInfo/Guidebook/StarlightSOP/AssistantSOP/Assistant.xml"
+  text: "/ServerInfo/_Starlight/Guidebook/SOP/AssistantSOP/Assistant.xml"
   priority: 2

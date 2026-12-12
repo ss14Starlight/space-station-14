@@ -1,0 +1,23 @@
+- type: !PartialOnly guideEntry
+  id: References
+  color: "#C6B59A" # References sandstone
+
+- type: !PartialOnly guideEntry
+  id: Drinks
+  color: "#D69949" # Shared food and drink recipe color
+
+- type: !PartialOnly guideEntry
+  id: FoodRecipes
+  color: "#D69949" # Advanced cargolight
+  children:
+  - !Index:3 DoughRecipes
+  - !Index:13 DeepFriedRecipes
+  - !Index:14 IceCreamRecipes
+
+- type: !PartialOnly guideEntry
+  id: Writing
+  color: "#A8B8D0" # Writing slate blue
+
+- type: !PartialOnly guideEntry
+  id: Lawsets
+  department: Silicon

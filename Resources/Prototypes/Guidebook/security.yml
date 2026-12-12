@@ -1,14 +1,11 @@
 - type: guideEntry
   id: Security
   name: guide-entry-security
-  department: Security # Starlight
   text: "/ServerInfo/Guidebook/Security/Security.xml"
   children:
   - Forensics
   - Defusal
   - CriminalRecords
-  - StirStir #SL Edit
-  - AmmoTypes #SL Edit
 
 - type: guideEntry
   id: Forensics
