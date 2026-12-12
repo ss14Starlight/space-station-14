@@ -106,6 +106,14 @@
     head: ClothingHeadHatSolidHeadband
 
 - type: loadout
+  id: AssistantTacticalMaidHeadband
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: MasterGrey
+  equipment:
+    head: ClothingHeadHatTacticalMaidHeadband
+
+- type: loadout
   id: GreytideBizarreAdventures
   effects:
   - !type:GroupLoadoutEffect
