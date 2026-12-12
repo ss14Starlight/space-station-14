@@ -102,9 +102,8 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
             specie = profile.CustomSpecieName + " (" + profile.Species + ")";
         /// Starlight - End
 
-        CreateGeneralRecord(station, idUid.Value, Name(player), profile.Age, specie, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records); // Starlight Edited (profile.Species -> specie, profile.Name -> Name(player) so the record matches the ID card's name)
+        CreateGeneralRecord(station, idUid.Value, Name(player), profile.Age, specie, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records, player); // Starlight Edited (profile.Species -> specie, profile.Name -> Name(player) so the record matches the ID card's name; pass the mob)
     }
-
 
     /// <summary>
     ///     Create a general record to store in a station's record set.
@@ -144,7 +143,8 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         string? mobFingerprint,
         string? dna,
         HumanoidCharacterProfile? profile, // Starlight-edit: optional.
-        StationRecordsComponent records)
+        StationRecordsComponent records,
+        EntityUid? mobUid = null) // Starlight-edit
     {
         if (!_prototypeManager.TryIndex<JobPrototype>(jobId, out var jobPrototype))
             throw new ArgumentException($"Invalid job prototype ID: {jobId}");
@@ -154,6 +154,10 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         if (GetRecordByName(station, name, records) is {} id)
         {
             SetIdKey(idUid, new StationRecordKey(id, station));
+            // Starlight-start
+            if (mobUid != null && TryGetRecord<GeneralStationRecord>(new StationRecordKey(id, station), out var existing, records))
+                existing.Entity = GetNetEntity(mobUid);
+            // Starlight-end
             return;
         }
 
@@ -169,7 +173,7 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
             DisplayPriority = jobPrototype.RealDisplayWeight,
             Fingerprint = mobFingerprint,
             DNA = dna,
-            Entity = GetNetEntity(idUid) // Starlight
+            Entity = GetNetEntity(mobUid) // Starlight
         };
 
         var key = AddRecordEntry(station, record);
