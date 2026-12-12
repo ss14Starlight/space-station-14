@@ -89,6 +89,14 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+    - !type:TraitsRequirement
+      traits:
+        - Amphibii
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - lizardborn
+      inverted: true
 
 - type: trait
   id: Amphibii
