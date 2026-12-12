@@ -45,6 +45,7 @@ public sealed partial class AmphibiiRegenSystem : EntitySystem
 
             // Schedule the next regeneration tick
             regen.NextUpdate = curTime + regen.RegenFrequency;
+            Dirty(uid, regen);
         }
     }
 }
