@@ -124,6 +124,11 @@ ui-options-chat-stacking = Stack repeated chat messages
 ui-options-chat-stacking-tooltip = Collapse identical recent chat messages into one line with a repeat counter.
 ui-options-chat-stacking-history = Chat stacking history
 ui-options-chat-stacking-disabled = Disabled
+ui-options-general-surgery = Surgery
+ui-options-surgery-alternative-access = Alternative surgery UI access
+ui-options-surgery-alternative-access-tooltip =
+    Disable accessing the surgery UI through left-clicking with an appropriate item, instead requiring right-clicking then
+    selecting "{ surgery-verb-perform }" from the context menu. Helpful to avoid accidentally bringing the surgery UI up.
 
 ## Admin
 

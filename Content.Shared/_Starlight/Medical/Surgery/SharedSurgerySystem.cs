@@ -52,6 +52,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         InitializeSteps();
         InitializeConditions();
+        InitializeVerbs();
+        InitializeExamine();
     }
 
     public bool IsSurgeryValid

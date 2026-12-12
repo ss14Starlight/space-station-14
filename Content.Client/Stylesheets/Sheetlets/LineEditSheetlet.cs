@@ -32,6 +32,10 @@ public sealed class LineEditSheetlet<T> : Sheetlet<T> where T : PalettedStyleshe
             E<TextEdit>()
                 .Pseudo(TextEdit.StylePseudoClassPlaceholder)
                 .Prop("font-color", Color.Gray),
+            //Starlight start
+            E<TextEdit>()
+                .Prop("font-color", sheet.PrimaryPalette.Text),
+            // Starlight end
         ];
     }
 }

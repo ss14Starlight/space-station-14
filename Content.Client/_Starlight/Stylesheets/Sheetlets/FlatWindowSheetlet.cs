@@ -56,7 +56,7 @@ public sealed class FlatWindowSheetlet : Sheetlet<NanotrasenStylesheet>
                     .WithContentMargin(StyleBox.Margin.Left, 8)),
                 Panel(StyleClass.BackgroundPanelOpenRight, BackgroundBox(proto.Background, proto.Border)
                     .WithContentMargin(StyleBox.Margin.Right, 8)),
-                E<PanelContainer>().Class("BackgroundDark").Panel(FlatBox.Fill(proto.Background)),
+                E<PanelContainer>().Class("BackgroundDark").Panel(FlatBox.Fill(proto.Surface)),
             ]);
         }
 
@@ -64,7 +64,7 @@ public sealed class FlatWindowSheetlet : Sheetlet<NanotrasenStylesheet>
         {
             rules.Add(E<PanelContainer>()
                 .Class("BackgroundDark")
-                .Panel(FlatBox.Fill(sheet.SecondaryPalette.BackgroundDark)));
+                .Panel(FlatBox.Fill(proto.Background)));
         }
 
         if (proto.WindowBackground is {} windowBackground)

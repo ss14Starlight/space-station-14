@@ -75,7 +75,7 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
             _overlay.AddOverlay(new StatusIconOverlay());
     }
 
-    public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null)
+    public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null, EntityUid? viewer = null) // Starlight
     {
         var list = new List<StatusIconData>();
         if (!Resolve(uid, ref meta))
@@ -84,7 +84,13 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
         if (meta.EntityLifeStage >= EntityLifeStage.Terminating)
             return list;
 
-        var ev = new GetStatusIconsEvent(list);
+
+        var ev = new GetStatusIconsEvent(list)
+        // Starlight-start
+        {
+            Viewer = viewer ?? _playerManager.LocalSession?.AttachedEntity,
+        };
+        // Starlight-end
         RaiseLocalEvent(uid, ref ev);
         return ev.StatusIcons;
     }
@@ -92,9 +98,9 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
     /// <summary>
     /// For overlay to check if an entity can be seen.
     /// </summary>
-    public bool IsVisible(Entity<MetaDataComponent> ent, StatusIconData data)
+    public bool IsVisible(Entity<MetaDataComponent> ent, StatusIconData data, EntityUid? viewer = null) // Starlight
     {
-        var viewer = _playerManager.LocalSession?.AttachedEntity;
+        viewer ??= _playerManager.LocalSession?.AttachedEntity; // Starlight
 
         // Always show our icons to our entity
         if (viewer == ent.Owner)
