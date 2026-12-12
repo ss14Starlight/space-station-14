@@ -59,7 +59,6 @@ public abstract partial class SharedMechSystem : EntitySystem
     {
         if (!args.CanAccess ||
             !args.CanInteract ||
-            component.Broken ||
             Vehicle.HasOperator(uid))
             return;
 
