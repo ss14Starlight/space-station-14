@@ -156,9 +156,6 @@
   effects:
     - !type:RemCompsEffect
       components:
-        - ThickScales
-    - !type:RemCompsEffect
-      components:
         - FireBreath
   requirements:
     - !type:SpeciesRequirement
