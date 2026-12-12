@@ -89,6 +89,7 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+        - NeoReptilian
     - !type:TraitsRequirement
       traits:
         - Amphibii
@@ -138,6 +139,7 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+        - NeoReptilian
     - !type:TraitsRequirement
       traits:
         - Drakari
@@ -161,6 +163,7 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+        - NeoReptilian
     - !type:TraitsRequirement
       traits:
         - Drakari
