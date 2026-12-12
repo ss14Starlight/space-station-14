@@ -7,7 +7,6 @@
     containers:
       borg_brain:
       - MMIFilled
-      borg_module: !Remove ''
 
 - type: entity
   parent: XenoborgHeavy
@@ -18,7 +17,6 @@
     containers:
       borg_brain:
       - MMIFilled
-      borg_module: !Remove ''
 
 - type: entity
   parent: XenoborgScout
@@ -29,7 +27,6 @@
     containers:
       borg_brain:
       - MMIFilled
-      borg_module: !Remove ''
 
 - type: entity
   parent: XenoborgStealth
@@ -40,7 +37,6 @@
     containers:
       borg_brain:
       - MMIFilled
-      borg_module: !Remove ''
 
 
 - type: entity
