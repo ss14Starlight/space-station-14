@@ -1,46 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: Shortened firelock wire names.
-    type: Tweak
-  id: 410902
-  time: '2026-11-28T21:23:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7604
-- author: Pastres
-  changes:
-  - message: Added Vox sprites for gunnery sergeant hardsuit.
-    type: Add
-  id: 410903
-  time: '2026-11-28T22:07:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7455
-- author: GooeySuuey
-  changes:
-  - message: Reworked KesslerSyndrome into KesslerCascade. Periodically spawning escalating series of supercrit anoms alongside meteor storms.
-    type: Add
-  id: 410904
-  time: '2026-11-28T22:35:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7578
-- author: Rinary
-  changes:
-  - message: Added station goals. Now station command can vote and pick up to 2 station goals at once, station can complete them for reward. After completing goal you can pick another one.
-    type: Add
-  id: 410905
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
-  - message: Added BSA(Bluespace artillery).
-    type: Add
-  id: 410906
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
-- author: Rinary
-  changes:
-  - message: Added Meteor shield satellites, alternatives of point defense but for station, will protect from meteors. Requires active goal to appear in cargo market.
-    type: Add
-  id: 410907
-  time: '2026-11-29T00:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7400
 - author: Rinary
   changes:
   - message: Changed Bluespace Harvester sprite to better one.
@@ -2799,4 +2757,46 @@ Entries:
   id: 411301
   time: '2026-12-11T16:51:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7623
+- author: Tytos
+  changes:
+  - message: (Serpentcrest) Fixed floor decals that would be unintentionally erased by space cleaner & cleanades.
+    type: Fix
+  id: 411302
+  time: '2026-12-12T09:28:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7760
+- author: Yavuz
+  changes:
+  - message: Service workers can now pick the solid headband and the tactical maid headband in their loadout.
+    type: Add
+  id: 411303
+  time: '2026-12-12T09:53:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7803
+- author: Yavuz
+  changes:
+  - message: Assistants can now pick the tactical maid headband in their loadout.
+    type: Add
+  id: 411304
+  time: '2026-12-12T09:53:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7803
+- author: Tjmaxmillion
+  changes:
+  - message: Added Executive Authority (Captain and NTR) authorization option to the Secure Terminal self-destruct request.
+    type: Tweak
+  id: 411305
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
+- author: Tjmaxmillion
+  changes:
+  - message: Allowed the Station AI to co-authorize Emergency Maintenance Access requests.
+    type: Tweak
+  id: 411306
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
+- author: Tjmaxmillion
+  changes:
+  - message: Cleaned up redundant access tags across Secure Terminal requests.
+    type: Tweak
+  id: 411307
+  time: '2026-12-12T10:46:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7270
 Order: -1

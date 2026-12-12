@@ -4,7 +4,7 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/06/2026 14:12:24
+  time: 12/08/2026 19:30:51
   entityCount: 30506
 maps:
 - 1
@@ -573,15 +573,9 @@ entities:
             3655: -42,23
             3656: -42,25
             4625: 12,4
-        - node:
-            id: Arrows
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 4.71238898038469 rad
-          decals:
-            1007: 40,14
-            1008: 40,10
-            1009: 40,6
+            5201: 40,10
+            5202: 40,6
+            5203: 40,14
         - node:
             id: Basalt1
             color: '#FFFFFFFF'
@@ -4183,15 +4177,9 @@ entities:
           decals:
             1856: -67.26604,8.535896
             1857: -67.26604,21.500822
-        - node:
-            id: StandClear
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 1.5707963267948966 rad
-          decals:
-            1004: 41,6
-            1005: 41,10
-            1006: 41,14
+            5204: 41,6
+            5205: 41,10
+            5206: 41,14
         - node:
             id: ThreeQuarterTileOverlayGreyscale
             color: '#EFB34196'
@@ -4383,20 +4371,20 @@ entities:
             3508: 7,39
             3509: 7,38
             4635: -38,33
+            5192: 40,15
+            5193: 40,14
+            5194: 40,13
+            5195: 40,11
+            5196: 40,10
+            5197: 40,9
+            5198: 40,5
+            5199: 40,6
+            5200: 40,7
         - node:
             id: WarnLineE
             color: '#FFFFFFFF'
             cleanable: True
           decals:
-            990: 40,15
-            991: 40,14
-            992: 40,13
-            993: 40,11
-            994: 40,10
-            995: 40,9
-            996: 40,7
-            997: 40,5
-            998: 40,6
             1024: 50,19
         - node:
             id: WarnLineGreyscaleE
@@ -13182,14 +13170,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 51.5,39.5
-- proto: AirlockMaintSalvageLocked
-  entities:
-  - uid: 540
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 33.5,-47.5
 - proto: AirlockMedical
   entities:
   - uid: 541
@@ -13814,6 +13794,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -1.5,-31.5
+  - uid: 10865
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,-47.5
 - proto: AirlockSyndicateGlass
   entities:
   - uid: 644
@@ -60831,6 +60816,11 @@ entities:
       pos: -4.350046,-0.8219223
 - proto: Catwalk
   entities:
+  - uid: 540
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,-46.5
   - uid: 9382
     components:
     - type: Transform
@@ -68869,11 +68859,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 41.5,-34.5
-  - uid: 10865
-    components:
-    - type: Transform
-      parent: 2
-      pos: 33.5,-46.5
   - uid: 10866
     components:
     - type: Transform
