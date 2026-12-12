@@ -71,7 +71,6 @@ public sealed class ItemThrowingTest : InteractionTest
         AssertComp<ThrownItemComponent>(hasComp: false, egg);
         Assert.That(Comp<PhysicsComponent>(egg).BodyStatus, Is.Not.EqualTo(BodyStatus.InAir));
     }
-
     /// <summary>
     /// Check that a physics can handle deleting a thrown entity. As to why this exists, see
     /// https://github.com/space-wizards/RobustToolbox/pull/4746
@@ -108,4 +107,3 @@ public sealed class ItemThrowingTest : InteractionTest
         AssertDeleted(pen);
     }
 }
-
