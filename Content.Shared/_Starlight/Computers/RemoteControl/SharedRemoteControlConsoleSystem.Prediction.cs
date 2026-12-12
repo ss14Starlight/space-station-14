@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared.Alert;
 using Content.Shared._Starlight.Hands;
+using Content.Shared._Starlight.Mech.Components;
 using Content.Shared._Starlight.Weapons.DualWield;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
@@ -10,6 +11,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
+using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Silicons.Borgs.Components;
@@ -17,6 +19,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Vehicle.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -66,18 +69,28 @@ public abstract partial class SharedRemoteControlConsoleSystem
 
     private void OnRemoteAction(EntityUid uid, RemoteControlConsoleComponent component, RemoteControlActionMessage args)
     {
-        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
+        if (component.Controller != args.Actor)
+            return;
+
+        if (!TryGetRemoteEntity((uid, component), out var remoteEntity))
+            return;
+
+        if (!CanRemoteControlledEntityAct(remoteEntity))
             return;
 
         var action = GetEntity(args.Action);
-        if (!GetRemoteActionEntities(remoteEntity).Contains(action))
+        var remoteActions = GetRemoteActionEntities(remoteEntity);
+
+        if (!remoteActions.Contains(action))
             return;
 
         if (TryComp<InstantActionComponent>(action, out var instantAction)
             && instantAction.Event is BorgToggleSelectTypeEvent
-            && HasComp<BorgSwitchableTypeComponent>(remoteEntity)
-            && TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
-            return;
+            && HasComp<BorgSwitchableTypeComponent>(remoteEntity))
+        {
+            if (TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
+                return;
+        }
 
         if (!_remoteActions.TryPerformAction(remoteEntity, action))
             return;
@@ -178,16 +191,24 @@ public abstract partial class SharedRemoteControlConsoleSystem
     protected HashSet<EntityUid> GetRemoteActionEntities(EntityUid remoteEntity)
     {
         var result = new HashSet<EntityUid>();
+        var hideBorgModuleActions =
+            TryComp<VehicleOperatorComponent>(remoteEntity, out var vehicleOperator)
+            && vehicleOperator.Vehicle is { } vehicle
+            && HasComp<MechComponent>(vehicle);
+
         if (TryComp<ActionsComponent>(remoteEntity, out var actions))
             foreach (var action in _remoteActions.GetActions(remoteEntity, actions))
-                result.Add(action.Owner);
+            {
+                if (!hideBorgModuleActions || !IsBorgModuleSelectionAction(action.Owner))
+                    result.Add(action.Owner);
+            }
 
         if (TryComp<BorgSwitchableTypeComponent>(remoteEntity, out var switchable)
             && switchable.SelectTypeAction is { } selectTypeAction
             && Exists(selectTypeAction))
             result.Add(selectTypeAction);
 
-        if (!TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
+        if (hideBorgModuleActions || !TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
             return result;
 
         foreach (var module in chassis.ModuleContainer.ContainedEntities)
@@ -198,6 +219,9 @@ public abstract partial class SharedRemoteControlConsoleSystem
 
         return result;
     }
+
+    private bool IsBorgModuleSelectionAction(EntityUid action)
+        => TryComp<InstantActionComponent>(action, out var instantAction) && instantAction.Event is BorgModuleActionSelectedEvent;
 
     private void UseRemoteSlot(EntityUid remoteEntity, string slot, InventoryComponent inventory)
     {
