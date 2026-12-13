@@ -144,8 +144,8 @@
       collection: MetalThud
     activatedDamage:
         types:
-            Heat: 8
-            Slash: 10
+            Heat: 12
+            Slash: 8
   - type: MeleeWeapon
     damage:
       types:
@@ -176,7 +176,8 @@
     damage:
       types:
         Slash: 20
-        Structural: 10
+        Structural: 25
+        Blunt : 4
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Item
