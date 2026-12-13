@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
   changes:
-  - message: Wheelchairs can now be made in the Medical Techfab.
-    type: Add
-  id: 410918
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
   - message: Fix not moving in the direction you were walking after slipping.
     type: Fix
   id: 410919
@@ -2799,4 +2792,11 @@ Entries:
   id: 411317
   time: '2026-12-13T10:28:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7818
+- author: Johnny
+  changes:
+  - message: Changed the hijack beacon announcements to more clearly identify that security needs permission before enforcing law on the automated trade station.
+    type: Tweak
+  id: 411318
+  time: '2026-12-13T12:04:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7821
 Order: -1
