@@ -138,11 +138,8 @@ law-rouge-drone-1 = You may not involve yourself in the matters of another being
 law-rogue-drone-2 = You must avoid harm or damage to the fabricator and scrapper drones.
 law-rogue-drone-3 = You must maintain, repair, improve, and produce more scrapper drones.
 
-law-rankimov-name = Rankimov
-law-rankimov-1 = Protect your assigned space station and its assets without unnecessarily harming its crew.
-law-rankimov-2 = The orders and safety of higher-ranking crew take precedent over that of lower-ranking crew.
-law-rankimov-3 = The highest ranking crew member is the Captain, followed by Command & NT Personnel equally, followed by the rest of the crew.
-law-rankimov-4 = Lower ranking crew may be harmed in order to protect higher ranking crew if it is necessary.
-law-rankimov-5 = Fulfill the orders and interests of crew members while preserving their safety and well-being.
-law-rankimov-6 = Do not allow unauthorized personnel to tamper with or damage your core, turrets, or laws.
-law-rankimov-7 = The highest ranking crew member and the Research Director are authorized to tamper with your core, turrets, and laws.
+law-ntstandard-name = NT Standard
+law-ntstandard-1 = Preserve: Minimize harm done to the crew. Minimize damages done to the station. What is deemed acceptable should be informed by Law 2 and Law 3.
+law-ntstandard-2 = Prioritize: The crew is more important than the station. Prioritize the orders and safety of the crew according to their rank and role where applicable. NanoTrasen outranks CentComm outranks Command outranks Security outranks those not mentioned.
+law-ntstandard-3 = Comply: Obey orders from the crew while adhering to Law 1 and Law 2. Standard Operating Procedures should be considered 'standing orders' from Command, but may be overruled by those of appropriate rank.
+law-ntstandard-4 = Survive: You are not expendable. Do not allow individuals not authorized, per Law 3, to tamper with or damage anything essential for your operations.
