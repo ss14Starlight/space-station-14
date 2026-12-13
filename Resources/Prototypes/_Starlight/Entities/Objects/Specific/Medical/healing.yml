@@ -53,3 +53,55 @@
         Quantity: 15
       - ReagentId: TranexamicAcid
         Quantity: 5
+
+- type: entity
+  name: oil pack
+  description: Contains Oil. Pretty simple compared to other packs.
+  parent: BaseHealingItem
+  id: OilPack
+  suffix: Full
+  components:
+  - type: Item
+    heldPrefix: bloodpack
+  - type: Tag
+    tags:
+    - OilPack
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/medical.rsi
+    state: oilpack
+  - type: ConditionalHealing
+    healingDefinitions:
+    - allowedTags: [ IPC, Neocyte, NeoArachnid, NeoAvali, NeoCyclorite, NeoDwarf, NeoDiona, NeoFelionoid, NeoHuman, NeoMoth, NeoReptilian, NeoResomi, NeoSlimePerson, NeoThaven, NeoVox, NeoVulpkanin, NeoKin, NeoElf, NeoLagomorph ]
+      healing:
+        damageContainers:
+        - IPC
+        - Hybrid
+        delay: 1.6
+        modifyBloodLevel: 15
+        damage:
+          types:
+            Bloodloss: -3
+        healingBeginSound:
+          path: "/Audio/Items/Medical/brutepack_begin.ogg"
+          params:
+            volume: 1.0
+            variation: 0.125
+        healingEndSound:
+          path: "/Audio/Items/Medical/brutepack_end.ogg"
+          params:
+            volume: 1.0
+            variation: 0.125
+  - type: Stack
+    stackType: OilPack
+    count: 10
+  - type: StackPrice
+    price: 10
+
+- type: entity
+  parent: OilPack
+  id: OilPack1
+  suffix: Single
+  components:
+  - type: Stack
+    stackType: OilPack
+    count: 1
