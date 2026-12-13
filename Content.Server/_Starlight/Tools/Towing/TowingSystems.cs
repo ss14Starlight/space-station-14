@@ -107,21 +107,11 @@ public sealed partial class TowingSystem : SharedTowingSystem
         LinkRope((hook, rope), target);
     }
 
-    private bool CanTieTo(EntityUid uid) => !HasComp<TiedComponent>(uid) && IsTowable(uid);
-
-    private bool IsTowable(EntityUid uid)
-    {
-        if (TerminatingOrDeleted(uid) || !TryComp<PhysicsComponent>(uid, out var physics) || physics.BodyType == BodyType.Static)
-            return false;
-
-        var transform = Transform(uid);
-        return transform.ParentUid == transform.GridUid;
-    }
-
     private void LinkRope(Entity<TowingRopeComponent> rope, EntityUid first)
     {
         CreateJoint(rope.Owner, first, rope.Comp);
         rope.Comp.FirstEnd = first;
+        Dirty(rope);
     }
 
     private void CreateJoint(EntityUid first, EntityUid second, TowingRopeComponent rope)
@@ -182,6 +172,7 @@ public sealed partial class TowingSystem : SharedTowingSystem
         if (TryComp<TowingRopeComponent>(ent, out var rope) && rope.FirstEnd == ent.Comp.AttachedTo)
         {
             rope.FirstEnd = null;
+            Dirty(ent.Owner, rope);
             if (HasComp<HitchComponent>(ent))
                 QueueDel(ent);
         }
