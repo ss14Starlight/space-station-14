@@ -23,10 +23,10 @@
   result: UnfinishedPistolForged
   completetime: 90
   materials:
-     Steel: 400
-     Wood: 250
+     Steel: 600
+     Wood: 300
      Plastic: 50
-     Plasteel: 100
+     Plasteel: 250
 
 - type: latheRecipe
   id: RevolverForgedTA

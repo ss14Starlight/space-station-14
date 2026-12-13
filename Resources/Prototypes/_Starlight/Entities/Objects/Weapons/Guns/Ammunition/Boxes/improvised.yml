@@ -56,6 +56,7 @@
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
     - type: Construction
+      capacity : 8
       graph: ImprovisedMagazineBoxGraph
       node: pistol
 
