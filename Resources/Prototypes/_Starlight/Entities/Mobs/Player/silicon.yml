@@ -377,7 +377,7 @@
   components:
   - type: NukeOperative
   - type: SiliconLawProvider
-    laws: GorlexDefault #Starlight
+    laws: GorlexDefault
   - type: ContainerFill
     containers:
       borg_brain:
