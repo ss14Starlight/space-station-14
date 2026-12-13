@@ -1,4 +1,4 @@
-using Content.Shared._FarHorizons.Silicons.IPC.Components;
+using Content.Shared._Starlight.Silicons.IPC.Components;
 using Content.Shared._Starlight.Medical.HealthAnalyzer;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Damage.Systems;
