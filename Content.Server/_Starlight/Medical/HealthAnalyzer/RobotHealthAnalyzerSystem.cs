@@ -8,6 +8,7 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Traits.Assorted;
 
 namespace Content.Server._Starlight.Medical.HealthAnalyzer;
 
@@ -62,6 +63,7 @@ public sealed partial class RobotHealthAnalyzerSystem : EntitySystem
 
         // Dead, but repaired enough that a reboot brings it back (below the dead threshold, like FinishReboot).
         if (revive is { RebootButton: true }
+            && !HasComp<UnrevivableComponent>(robot)
             && _mobState.IsDead(robot)
             && _mobThreshold.TryGetThresholdForState(robot, MobState.Dead, out var deadThreshold)
             && _damageable.GetTotalDamage(robot.Owner) < deadThreshold)
