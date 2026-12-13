@@ -24,8 +24,8 @@ public sealed partial class TiedComponent : Component
     /// The towing joint
     /// </summary>
     public Joint? Joint; // Starlight
-  
-    // Starlight start  
+
+    // Starlight start
     /// <summary>
     /// Networked ID of the towing joint
     /// </summary>
