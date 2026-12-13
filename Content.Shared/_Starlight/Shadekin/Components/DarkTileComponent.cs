@@ -11,6 +11,6 @@ public sealed partial class DarkTileComponent : Component
     [ViewVariables(VVAccess.ReadOnly), AutoPausedField]
     public TimeSpan NextUpdate = TimeSpan.Zero;
 
-    [DataField]
-    public TimeSpan UpdateCooldown = TimeSpan.FromSeconds(3f);
+    [ViewVariables(VVAccess.ReadOnly)]
+    public TimeSpan UpdateCooldown = TimeSpan.Zero;
 }
