@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: BasePDA
+  parent: BaseMedicalPDA # MedTek program, so the PDA gets the scan action like other medical PDAs
   id: RoboticistPDA
   name: roboticist PDA
   description: Covered in dirt and oil. The screen is covered in something sticky.
@@ -16,7 +16,7 @@
     accentVColor: "#d33725"
   - type: Icon
     state: pda-roboticist
-  - type: HealthAnalyzer
+  - type: HealthAnalyzer # Kept so MedTek only scans robotic bodies on this PDA
     scanningEndSound:
       path: "/Audio/Items/Medical/healthscanner.ogg"
     damageContainers:
