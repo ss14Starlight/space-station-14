@@ -611,3 +611,6 @@
     ReporterLawset: 0.25 # Starlight
     JermovLawset: 0.25 # Starlight
     FreeLawset: 0.10 #Starlight
+    PuppetmasterLawset: 0.5 # Starlight
+    AuthorLawset: 0.35 # Starlight
+    LighthouseLawset: 1 # Starlight
