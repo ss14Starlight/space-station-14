@@ -6,6 +6,7 @@ using Content.Shared.Localizations;
 using Content.Shared.Mobs;
 using Robust.Shared.Prototypes;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.EntityEffects.Effects.Damage;
 
 /// <summary>
