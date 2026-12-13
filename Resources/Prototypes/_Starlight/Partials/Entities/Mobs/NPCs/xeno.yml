@@ -28,7 +28,7 @@
     soundsId: UnisexXeno
   - type: Speech
     speechSounds: UnisexXeno
-    allowedEmotes: ['Scream', 'Cough', 'Sigh', 'Sneeze', 'Laugh', 'Yawn', 'Cries', 'Hisses', 'Purr', 'Growl', 'Scree']
+    allowedEmotes: ['Scream', 'Cough', 'Sigh', 'Sneeze', 'Laugh', 'Yawn', 'Crying', 'Hisses', 'Purr', 'Growl', 'Scree']
     restrictVocalEmotesToAllowed: true
 
 - type: !PartialOnly entity
