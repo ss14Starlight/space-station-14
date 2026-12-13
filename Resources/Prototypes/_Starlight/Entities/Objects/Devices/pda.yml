@@ -698,7 +698,7 @@
 - type: entity
   parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, BasePDA ] # Blimpuf
   id: NTNCCSPDA
-  name: nt nc naval officer's PDA
+  name: NTNC marine officer PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi

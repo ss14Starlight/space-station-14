@@ -76,6 +76,9 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<TechnologyDatabaseComponent, LatheGetRecipesEvent>(OnGetRecipes);
             SubscribeLocalEvent<EmagLatheRecipesComponent, LatheGetRecipesEvent>(GetEmagLatheRecipes);
             SubscribeLocalEvent<LatheHeatProducingComponent, LatheStartPrintingEvent>(OnHeatStartPrinting);
+
+            SubscribeLocalEvent<LatheComponent, GotEmaggedEvent>(OnLatheEmagged); // Starlight
+            SubscribeLocalEvent<LatheComponent, SolutionChangedEvent>(OnSolutionChanged); // Starlight
         }
         public override void Update(float frameTime)
         {
@@ -292,7 +295,11 @@ namespace Content.Server.Lathe
             if (producing == null && component.Queue.First is { } node)
                 producing = node.Value.Recipe;
 
-            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), _materialStorage.GetStoredMaterials(uid), producing); // Starlight
+            // Starlight start
+            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), _materialStorage.GetStoredMaterials(uid), producing);
+            FillProductionTiming(uid, component, state);
+            FillLubeStatus(uid, state);
+            // Starlight end
             _uiSys.SetUiState(uid, LatheUiKey.Key, state);
         }
 

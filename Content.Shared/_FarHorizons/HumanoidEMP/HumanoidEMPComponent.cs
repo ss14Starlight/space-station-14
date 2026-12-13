@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Shared.Damage;
-using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -9,36 +8,25 @@ namespace Content.Shared._FarHorizons.Silicons.HumanoidEMP;
 [DataDefinition, Serializable, NetSerializable]
 public sealed partial class HumanoidEMPEffect
 {
-    [DataField]
-    public TimeSpan StunAmount = default!;
+    [DataField] public TimeSpan StunAmount = TimeSpan.Zero;
 
-    [DataField]
-    public DamageSpecifier DamageAmount = new();
+    [DataField] public TimeSpan KnockdownAmount = TimeSpan.Zero;
 
-    [DataField]
-    public TimeSpan KnockdownAmount = default!;
+    [DataField] public TimeSpan SlowdownAmount = TimeSpan.Zero;
 
-    [DataField]
-    public TimeSpan SlowdownAmount = default!;
+    [DataField] public float WalkSpeedModifier = 1f;
 
-    [DataField]
-    public float WalkSpeedModifier = 1f;
+    [DataField] public float SprintSpeedModifier = 1f;
 
-    [DataField]
-    public float SprintSpeedModifier = 1f;
+    [DataField] public List<string> DropItemsFrom = [];
 
-    [DataField]
-    public List<string> DropItemsFrom = [];
-
-    [DataField]
-    public Dictionary<EntProtoId, TimeSpan> AdditionalEffects = [];
+    [DataField] public Dictionary<EntProtoId, TimeSpan> AdditionalEffects = [];
 
     [DataField] public TimeSpan GlitchDuration = TimeSpan.Zero;
 
     public static HumanoidEMPEffect operator +(HumanoidEMPEffect a, HumanoidEMPEffect b) => new()
     {
         StunAmount = a.StunAmount + b.StunAmount,
-        DamageAmount = a.DamageAmount + b.DamageAmount,
         KnockdownAmount = a.KnockdownAmount + b.KnockdownAmount,
         SlowdownAmount = a.SlowdownAmount + b.SlowdownAmount,
         WalkSpeedModifier = Math.Min(a.WalkSpeedModifier, b.WalkSpeedModifier),
@@ -50,7 +38,7 @@ public sealed partial class HumanoidEMPEffect
 
     public static Dictionary<EntProtoId, TimeSpan> CombineEffects(Dictionary<EntProtoId, TimeSpan> a, Dictionary<EntProtoId, TimeSpan> b)
     {
-        var res = new Dictionary<EntProtoId, TimeSpan>(a); // Starlight-edit
+        var res = new Dictionary<EntProtoId, TimeSpan>(a); // Starlight
         foreach (var (key, value) in b)
         {
             if (res.TryGetValue(key, out _))
@@ -62,26 +50,20 @@ public sealed partial class HumanoidEMPEffect
     }
 }
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent]
 public sealed partial class HumanoidEMPComponent : Component
 {
-    [DataField]
-    [AutoNetworkedField]
-    public HumanoidEMPEffect Effect = new();
+    /// <summary>
+    /// Effects on the body at each pulse strength. The effects of all reached tiers are combined.
+    /// </summary>
+    [DataField] public Dictionary<int, HumanoidEMPEffect> Thresholds = [];
 
-    [DataField]
-    public TimeSpan EffectCooldown = TimeSpan.FromSeconds(0);
+    /// <summary>
+    /// Damage from the body itself, added to part damage before scaling by the pulse strength.
+    /// </summary>
+    [DataField] public DamageSpecifier BaseDamage = new();
+
+    [DataField] public TimeSpan EffectCooldown = TimeSpan.FromSeconds(0);
 
     public TimeSpan NextEffect = TimeSpan.FromSeconds(0);
 }
-
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class HumanoidEMPCompositeElementComponent : Component
-{
-    [DataField]
-    [AutoNetworkedField]
-    public HumanoidEMPEffect Effect;
-}
-
-[RegisterComponent, NetworkedComponent]
-public sealed partial class HumanoidEMPCompositeComponent : Component;

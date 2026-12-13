@@ -1,5 +1,4 @@
 <Control xmlns="https://spacestation14.io"
-        xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
         Margin="0 0 0 10">
     <PanelContainer VerticalExpand="True" StyleClasses="BackgroundDark">
         <BoxContainer Orientation="Vertical"
@@ -7,7 +6,7 @@
                 VerticalExpand="True"
                 Margin="5 5 5 5">
             <RichTextLabel Name="MoodNameLabel" StyleClasses="LabelKeyText"/>
-            <cc:HSeparator Margin="0 5 0 5"/>
+            <PanelContainer StyleClasses="LowDivider" Margin="0 5 0 5"/>
             <RichTextLabel Name="MoodDescLabel"/>
         </BoxContainer>
     </PanelContainer>

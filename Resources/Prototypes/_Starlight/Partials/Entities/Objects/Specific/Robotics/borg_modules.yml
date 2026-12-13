@@ -159,7 +159,7 @@
   components:
   - type: ItemBorgModule
     hands:
-    - !CombineIndex:4 hand: # PowerCellHigh slot
+    - !CombineIndex:5 hand: # PowerCellHigh slot
         blacklist:
           tags:
           - MechReactor
@@ -175,6 +175,20 @@
           - Reflect
 
 - type: !PartialOnly entity
+  id: XenoborgModuleConstruction
+  components:
+  - type: ItemBorgModule
+    hands:
+    - !CombineIndex:2
+      hand:
+        emptyRepresentative: FloorTileItemXenoborg
+    - !CombineIndex:3
+      hand:
+        whitelist:
+          tags:
+          - MicroManipulatorStockPart
+
+- type: !PartialOnly entity
   id: XenoborgModuleLaser
   components:
   - type: ItemBorgModule
@@ -183,6 +197,13 @@
 
 - type: !PartialOnly entity
   id: XenoborgModuleHeavyLaser
+  components:
+  - type: ItemBorgModule
+    hands:
+    - item: XenoKnife
+
+- type: !PartialOnly entity
+  id: XenoborgModuleBurstFireLaser
   components:
   - type: ItemBorgModule
     hands:
@@ -205,6 +226,10 @@
     - type: SimpleSpriteOverlay
       overlaySprite:
         sprite: Mobs/Silicon/Chassis/xeno_heavy.rsi
+
+- type: !PartialOnly entity
+  id: XenoborgModuleRocket
+  name: xenoborg rocket module
 
 - type: !PartialOnly entity
   id: XenoborgModuleGuidedMissileLauncher
