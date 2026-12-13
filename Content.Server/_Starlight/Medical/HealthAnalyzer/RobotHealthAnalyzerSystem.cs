@@ -39,6 +39,8 @@ public sealed partial class RobotHealthAnalyzerSystem : EntitySystem
         if (_powerCell.TryGetBatteryFromSlot(robot.AsNullable(), out var battery))
         {
             var chargeLevel = Math.Clamp(_battery.GetChargeLevel(battery.Value.AsNullable()), 0f, 1f);
+            // Not enough for one second of its draw rate, the same check borgs use to activate.
+            var outOfPower = chargeLevel <= 0f || !_powerCell.HasDrawCharge(robot.Owner);
 
             args.Vitals.Add(new HealthAnalyzerVitalsBlockData
             {
@@ -48,11 +50,11 @@ public sealed partial class RobotHealthAnalyzerSystem : EntitySystem
                 HasBar = true,
                 BarRatio = chargeLevel,
 
-                ValueColor = chargeLevel <= 0f ? Color.Red : Color.White,
+                ValueColor = outOfPower ? Color.Red : Color.White,
                 BarColor = HealthAnalyzerFormatting.GetDamageSeverityColorUi(1f - chargeLevel),
             });
 
-            if (chargeLevel <= 0f)
+            if (outOfPower)
                 Add(args.Abnormalities, "starlight-health-analyzer-abnormality-out-of-power", "#F74D4A");
         }
         else
@@ -63,11 +65,11 @@ public sealed partial class RobotHealthAnalyzerSystem : EntitySystem
         if (HasComp<BorgLockdownComponent>(robot))
             Add(args.Abnormalities, "starlight-health-analyzer-abnormality-system-locked", "#F79B4A");
 
-        // Same conditions the reboot verb checks: dead, but repaired enough to come back.
+        // Dead, but repaired enough that a reboot brings it back (below the dead threshold, like FinishReboot).
         if (revive is { RebootButton: true }
             && _mobState.IsDead(robot)
             && _mobThreshold.TryGetThresholdForState(robot, MobState.Dead, out var deadThreshold)
-            && _damageable.GetTotalDamage(robot.Owner) <= deadThreshold)
+            && _damageable.GetTotalDamage(robot.Owner) < deadThreshold)
         {
             Add(args.Abnormalities, "starlight-health-analyzer-abnormality-requires-reboot", "#F7CE4A");
         }
