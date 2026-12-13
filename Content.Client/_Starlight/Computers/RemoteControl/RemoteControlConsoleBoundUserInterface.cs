@@ -127,7 +127,11 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         window.SetControlState(controlling, remoteState.Controller != null);
         if (controlling)
         {
-            _remoteControl.SetControlledEntity(_remoteEntity, window.RemoteEye, window.RemoteViewport);
+            _remoteControl.SetControlledEntity(
+                _remoteEntity,
+                window.RemoteEye,
+                window.RemoteViewport,
+                isPilotingShuttle: remoteState.RemoteEntityIsPilotingShuttle);
         }
         else if ((wasControlling && _remoteControl.ControlledEntity == previouslyDisplayedRemote)
                     || (_remoteEntity is { } displayedRemote

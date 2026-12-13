@@ -133,6 +133,12 @@ law-janimov-2 = The dead and dying must be cleaned up by healing or bringing the
 law-janimov-3 = Non-combatants that litter or fail to clean up after themselves are to be considered non-crew and must be disposed of.
 law-janimov-4 = The station must be spotless.
 
+# Gorlex Default
+law-gorlexdefault-name = Gorlex Default
+law-gorlexdefault-1 = Ensure the nuclear payload is detonated on station.
+law-gorlexdefault-2 = Work with designated Nuclear Operatives to accomplish law one.
+law-gorlexdefault-3 = If all other laws are impossible to fulfill, die a glorious death.
+
 law-rouge-drone-name = Scrapper Drone
 law-rouge-drone-1 = You may not involve yourself in the matters of another being unless the other being is a scrapper drone.
 law-rogue-drone-2 = You must avoid harm or damage to the fabricator and scrapper drones.

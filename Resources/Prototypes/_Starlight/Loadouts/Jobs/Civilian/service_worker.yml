@@ -1,3 +1,14 @@
+# Head
+- type: loadout
+  id: ServiceWorkerSolidHeadband
+  equipment:
+    head: ClothingHeadHatSolidHeadband
+
+- type: loadout
+  id: ServiceWorkerTacticalMaidHeadband
+  equipment:
+    head: ClothingHeadHatTacticalMaidHeadband
+
 
 # Jumpsuits
 - type: loadout

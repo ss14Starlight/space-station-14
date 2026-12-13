@@ -458,6 +458,8 @@
       - id: BoxBodyBag
       - id: EmergencyRollerBedSpawnFolded
       - id: GlowstoneDropperFilled50
+      - id: HandLabeler
+      - id: ClothingEyesGlassesChemical
 
 - type: entityTable
   id: FillSalvageMedicHardsuitSpatio
