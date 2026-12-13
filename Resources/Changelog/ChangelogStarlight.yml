@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
   changes:
-  - message: You can now ride around in office chairs.
-    type: Add
-  id: 410917
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
   - message: Wheelchairs can now be made in the Medical Techfab.
     type: Add
   id: 410918
@@ -2799,4 +2792,11 @@ Entries:
   id: 411316
   time: '2026-12-12T21:52:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7808
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted various verbs on IPCs so that they appear instantly in the context menu instead of with a delay.
+    type: Fix
+  id: 411317
+  time: '2026-12-13T10:28:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7818
 Order: -1
