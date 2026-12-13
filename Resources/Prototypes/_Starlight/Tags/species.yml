@@ -27,6 +27,9 @@
   id: Felionoid
 
 - type: Tag
+  id: IPC
+
+- type: Tag
   id: Lagomorph
 
 - type: Tag

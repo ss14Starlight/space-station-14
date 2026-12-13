@@ -13,7 +13,7 @@ public sealed partial class PowerCellSlotComponent : Component
     /// Given that <see cref="PowerCellSystem"/> needs to verify that a given cell has the correct cell-size before
     /// inserting anyways, there is no need to specify a separate entity whitelist in this slot's yaml definition.
     /// </remarks>
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField] // Starlight: added AutoNetworkedField
     public string CellSlotId = string.Empty;
 
     /// <summary>
