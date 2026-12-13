@@ -22,12 +22,7 @@ public sealed partial class RobotHealthAnalyzerSystem : EntitySystem
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PowerCellSlotComponent, CollectHealthAnalyzerExtensionsEvent>(OnCollect);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCollect(Entity<PowerCellSlotComponent> robot, ref CollectHealthAnalyzerExtensionsEvent args)
     {
         var isBorg = HasComp<BorgChassisComponent>(robot);
