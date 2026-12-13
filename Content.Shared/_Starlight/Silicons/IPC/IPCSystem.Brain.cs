@@ -32,17 +32,17 @@ public abstract partial class SharedIPCSystem
         ev.Verbs.Add(verb);
     }
 
-    public void EjectBrain(Entity<IPCBrainHolderComponent?> target, EntityUid user)
+    public bool EjectBrain(Entity<IPCBrainHolderComponent?> target, EntityUid user)
     {
         if (!Resolve(target, ref target.Comp) ||
             target.Comp.BrainEntity == null)
-            return;
+            return false;
 
         if (target.Owner == user)
         {
             if (_net.IsServer)
                 _popup.PopupEntity(Loc.GetString("ipc-cant-eject-own-brain"), user, user);
-            return;
+            return false;
         }
 
         var brain = target.Comp.BrainEntity.Value;
@@ -57,5 +57,6 @@ public abstract partial class SharedIPCSystem
         if (_net.IsServer)
             _popup.PopupEntity(Loc.GetString("ipc-brain-ejected"), target, user);
         _audio.PlayPredicted(target.Comp.BrainExtractionSound, target, user);
+        return true;
     }
 }

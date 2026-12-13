@@ -54,7 +54,6 @@ public sealed partial class IPCSystem
         args.Cancel();
     }
 
-
     private void OnDamageChanged(Entity<IPCReviveComponent> ent, ref DamageChangedEvent args)
     {
         if (ent.Comp.DamageSoundEnt != null && !IsDamaged(ent, args.Damageable))

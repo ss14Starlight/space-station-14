@@ -55,7 +55,11 @@ public sealed partial class IPCSystem
             return;
         }
 
-        EjectBrain(ent.Owner, args.Actor);
+        if (EjectBrain(ent.Owner, args.Actor) &&
+            TryComp<IPCBrainHolderComponent>(ent.Owner, out var brain))
+        {
+            _audio.PlayEntity(brain.BrainExtractionSound, args.Actor, ent.Owner);
+        }
     }
 
     private void OnSetNameBuiMessage(Entity<IPCUserInterfaceComponent> ent, ref IPCSetNameBuiMessage args)
