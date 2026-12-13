@@ -19,6 +19,15 @@
   - type: Tag
     tags:
       - Xeno
+  - type: Vocal
+    sounds:
+      Male: UnisexXeno
+      Female: UnisexXeno
+      Unsexed: UnisexXeno
+  - type: BodyEmotes
+    soundsId: UnisexXeno
+  - type: Speech
+    speechSounds: UnisexXeno
 
 - type: !PartialOnly entity
   id: MobXenoLonePraetorianNoGhost
