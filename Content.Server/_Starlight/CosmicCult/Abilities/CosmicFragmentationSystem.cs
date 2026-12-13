@@ -17,7 +17,7 @@ using Robust.Shared.Prototypes;
 using Content.Server._Starlight.Language;
 using Content.Server.Actions;
 using Content.Shared._Starlight.Language;
-using Content.Shared._FarHorizons.Silicons.IPC.Components;
+using Content.Shared._Starlight.Silicons.IPC.Components;
 using Content.Shared.Mobs;
 using Content.Shared._Starlight.NullSpace.Components;
 
