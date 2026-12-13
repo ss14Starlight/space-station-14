@@ -121,14 +121,14 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
             _ui.IsUiOpen(user, SurgeryUIKey.Key, user) ||
             !HasComp<SurgeryTargetComponent>(args.Target)) return;
 
+        if (TryComp<SurgeryUiAccessComponent>(user, out var access) && access.Alternative)
+            return;
+
         if (user == args.Target)
         {
             _popup.PopupEntity(Loc.GetString("surgery-self"), user, user);
             return;
         }
-
-        if (TryComp<SurgeryUiAccessComponent>(user, out var access) && access.Alternative)
-            return;
 
         args.Handled = true;
         _ui.OpenUi(args.Target.Value, SurgeryUIKey.Key, user);
