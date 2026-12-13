@@ -632,6 +632,8 @@
   suffix: Battery, Module, Operative
   components:
   - type: NukeOperative
+  - type: SiliconLawProvider
+    laws: GorlexDefault # Starlight
   - type: ContainerFill
     containers:
       borg_brain:
@@ -684,6 +686,8 @@
   suffix: Battery, Module, Operative
   components:
   - type: NukeOperative
+  - type: SiliconLawProvider
+    laws: GorlexDefault # Starlight
   - type: ContainerFill
     containers:
       borg_brain:
