@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
   changes:
-  - message: Fix not moving in the direction you were walking after slipping.
-    type: Fix
-  id: 410919
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
-  - message: Fixed camera rotation desyncing while movement is blocked.
-    type: Fix
-  id: 410920
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
   - message: The cardboard box no longer slides.
     type: Fix
   id: 410921
@@ -2799,4 +2785,18 @@ Entries:
   id: 411318
   time: '2026-12-13T12:04:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7821
+- author: baltdev
+  changes:
+  - message: Sprite overhaul for the Abyss. Rejoice, salvagers! The elder will be done at a later date.
+    type: Tweak
+  id: 411319
+  time: '2026-12-13T12:27:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7765
+- author: baltdev
+  changes:
+  - message: Added some flavor text for entities in the Abyss.
+    type: Tweak
+  id: 411320
+  time: '2026-12-13T12:27:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7765
 Order: -1
