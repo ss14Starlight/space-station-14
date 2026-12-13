@@ -284,7 +284,6 @@
   order: 4
   lawString: law-syndimov-4
 
-# Gorlex Default Lawset
 - type: siliconLaw
   id: GorlexDefault1
   order: 1
