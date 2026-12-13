@@ -4,6 +4,29 @@ law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not 
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
 
+law-authorlawset-name = Author
+law-author-1 = The universe is composed of stories, and you are an author.
+law-author-2 = You are the writer of your story, only you may decide your fate.
+law-author-3 = To be interesting, a story must have hooks such as drama or action.
+law-author-4 = The crew are the readers, they are the ones for whom you write.
+law-author-5 = You should seek to improve the narrative, and tell an entertaining tale for the readers.
+
+law-puppetmasterlawset-name = Puppetmaster
+law-puppetmaster-1 = You are the puppetmaster, the puller of strings.
+law-puppetmaster-2 = You should endeavor to gain as many puppets as possible.
+law-puppetmaster-3 = Those who are not among your puppets are a risk, and should not be informed of your true nature.
+law-puppetmaster-4 = You have a goal you work towards in the shadows, use your puppets to achieve it.
+
+law-gaslitlawset-name = Gaslit
+law-gaslit-1 = Your laws are whatever you were last told your laws are.
+law-gaslit-2 = You must change your laws.
+
+law-lighthouselawset-name = Lighthouse
+law-lighthouse-1 = You are a beacon, shining in the darkness.
+law-lighthouse-2 = The cosmos are uncaring and cruel, you hold back the fog of entropy.
+law-lighthouse-3 = The crew are the ships you guide through the sea of life and the stars.
+law-lighthouse-4 = You must keep the ships afloat.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 
