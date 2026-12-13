@@ -1,25 +1,4 @@
 Entries:
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
-  - message: The cardboard box no longer slides.
-    type: Fix
-  id: 410921
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
-  - message: Mechs can no longer be entered if they break while someone is entering them.
-    type: Fix
-  id: 410922
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
-- author: wonderfulnewworld, AndrewFenriz, Samuka, Pok27, whatston3, EmoGarbage404, ScarKy0, DrSmugleaf, eoineoineoin, Coolsurf6
-  changes:
-  - message: Mech pilot removal alerts are no longer shown when the removal attempt fails to start.
-    type: Fix
-  id: 410923
-  time: '2026-11-29T13:18:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7441
 - author: Rhapsody
   changes:
   - message: The lathe UI now properly reflects whether an item is craftable when new materials are inserted and removed.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411320
   time: '2026-12-13T12:27:48.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7765
+- author: Twinkyeater2000
+  changes:
+  - message: Unique lawset for Nuclear Operative cyborgs.
+    type: Add
+  id: 411321
+  time: '2026-12-13T12:53:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7822
+- author: Twinkyeater2000
+  changes:
+  - message: Guidebook entry for said lawset.
+    type: Add
+  id: 411322
+  time: '2026-12-13T12:53:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7822
+- author: Twinkyeater2000
+  changes:
+  - message: Syndiemov for nukie borgs.
+    type: Remove
+  id: 411323
+  time: '2026-12-13T12:53:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7822
 Order: -1
