@@ -422,7 +422,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
     private void EndRoundVoid(EntityUid player, EntityCoordinates spawnTgt, CosmicCultRuleComponent cultRule, EntityUid? monumentMap)
     {
-        if (_mobStateSystem.IsDead(player) || !_mind.TryGetMind(player, out var mind, out _))
+        if (!_mind.TryGetMind(player, out var mind, out var mindComp))
             return;
 
         if (monumentMap is not null && Transform(player).MapUid != monumentMap)
@@ -434,12 +434,21 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             _mind.TransferTo(mind, mob);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ascendant", ("name", player))); //Renames cultists' ascendant forms to "[CharacterName], Ascendant"
         }
-        else
+        else if (!_mobStateSystem.IsDead(player))
         {
             var mob = Spawn(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
             _mind.TransferTo(mind, mob);
-            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames non-cultists to "[CharacterName], Malign"
+            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames living non-cultists to "[CharacterName], Malign"
         }
+        else if (_playerMan.TryGetSessionById(mindComp.UserId, out var session) )
+        {
+            var showEui = mindComp.CurrentEntity != player;
+            var mob = Spawn(cultRule.CosmicGhost, spawnTgt);
+            _mind.TransferTo(mind, mob);
+            if (showEui) _euiMan.OpenEui(new ReturnToBodyEui(mindComp, _mind, _playerMan), session);
+            _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ghost", ("name", player))); //Renames dead non-cultists to "[CharacterName], Lost"
+        }
+        else return;
         Spawn(cultRule.WarpVFX, spawnTgt);
         Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
