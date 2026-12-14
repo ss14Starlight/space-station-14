@@ -38,12 +38,12 @@
   id: WallMining
   components:
   - type: Construction
-    graph: Girder
+    graph: MiningWalls
     node: miningWall
 
 - type: !PartialOnly entity
   id: WallMiningDiagonal
   components:
   - type: Construction
-    graph: Girder
+    graph: MiningWalls
     node: diagonalminingWall

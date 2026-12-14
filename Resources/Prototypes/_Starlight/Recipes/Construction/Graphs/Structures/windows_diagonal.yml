@@ -1,53 +1,9 @@
-- type: !PartialOnly constructionGraph
-  id: WindowDiagonal
+- type: constructionGraph
+  id: ShuttleWindowDiagonal
   start: start
-  graph:
+  graph: 
     - node: start
-      edges:
-#original start node edges
-        - to: plasmaWindowDiagonal
-          steps:
-            - material: PlasmaGlass
-              amount: 2
-              doAfter: 2
-
-        - to: reinforcedWindowDiagonal
-          steps:
-            - material: ReinforcedGlass
-              amount: 2
-              doAfter: 2
-
-        - to: reinforcedPlasmaWindowDiagonal
-          steps:
-            - material: ReinforcedPlasmaGlass
-              amount: 2
-              doAfter: 3
-
-        - to: uraniumWindowDiagonal
-          steps:
-            - material: UraniumGlass
-              amount: 2
-              doAfter: 2
-
-        - to: reinforcedUraniumWindowDiagonal
-          steps:
-            - material: ReinforcedUraniumGlass
-              amount: 2
-              doAfter: 3
-
-        - to: clockworkWindowDiagonal
-          steps:
-            - material: ClockworkGlass
-              amount: 2
-              doAfter: 3
-
-        - to: windowDiagonal
-          steps:
-            - material: Glass
-              amount: 2
-              doAfter: 3
-
-#edges added by starlight
+      edges:  
         - to: shuttleWindowDiagonal
           steps:
             - material: Plasteel
@@ -55,15 +11,6 @@
             - material: ReinforcedGlass
               amount: 2
               doAfter: 4
-
-        - to: miningWindowDiagonal
-          steps: 
-            - material: MetalRod
-              amount: 4
-            - material: ReinforcedGlass
-              amount: 2
-              doAfter: 4
-
 
     - node: shuttleWindowDiagonal
       entity: ShuttleWindowDiagonal
@@ -96,6 +43,20 @@
             - tool: Anchoring
               doAfter: 1
 
+- type: constructionGraph
+  id: MiningWindowDiagonal
+  start: start
+  graph: 
+    - node: start
+      edges:  
+        - to: miningWindowDiagonal
+          steps: 
+            - material: MetalRod
+              amount: 4
+            - material: ReinforcedGlass
+              amount: 2
+              doAfter: 4
+
     - node: miningWindowDiagonal
       entity: MiningWindowDiagonal
       edges:
@@ -126,3 +87,6 @@
               doAfter: 4
             - tool: Anchoring
               doAfter: 1
+
+
+

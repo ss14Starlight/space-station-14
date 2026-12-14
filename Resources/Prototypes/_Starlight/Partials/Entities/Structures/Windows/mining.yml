@@ -2,12 +2,12 @@
   id: MiningWindow
   components:
   - type: Construction
-    graph: Window
+    graph: MiningWindow
     node: miningWindow
 
 - type: !PartialOnly entity
   id: MiningWindowDiagonal
   components:
   - type: Construction
-    graph: WindowDiagonal
+    graph: MiningWindowDiagonal
     node: miningWindowDiagonal

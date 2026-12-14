@@ -478,7 +478,7 @@
 - type: construction
   id: ShuttleWindowDiagonal
   name: construction-recipe-shuttle-window-diagonal
-  graph: WindowDiagonal
+  graph: ShuttleWindowDiagonal
   startNode: start
   targetNode: shuttleWindowDiagonal
   category: construction-category-structures
@@ -493,7 +493,7 @@
 - type: construction
   id: MiningWindowDiagonal
   name: construction-recipe-mining-window-diagonal
-  graph: WindowDiagonal
+  graph: MiningWindowDiagonal
   startNode: start
   targetNode: miningWindowDiagonal
   category: construction-category-structures
@@ -508,7 +508,7 @@
 - type: construction
   id: MiningWindow
   name: construction-recipe-mining-window
-  graph: Window
+  graph: MiningWindow
   startNode: start
   targetNode: miningWindow
   category: construction-category-structures
@@ -523,7 +523,7 @@
 - type: construction
   id: WallMining
   name: construction-recipe-mining-wall
-  graph: Girder
+  graph: MiningWalls
   startNode: start
   targetNode: miningWall
   category: construction-category-structures
@@ -537,7 +537,7 @@
 - type: construction
   id: WallMiningDiagonal
   name: construction-recipe-diagonal-mining-wall
-  graph: Girder
+  graph: MiningWalls
   startNode: start
   targetNode: diagonalminingWall
   category: construction-category-structures

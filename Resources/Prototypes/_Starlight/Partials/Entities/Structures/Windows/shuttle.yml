@@ -2,5 +2,5 @@
   id: ShuttleWindowDiagonal
   components:
   - type: Construction
-    graph: WindowDiagonal
+    graph: ShuttleWindowDiagonal
     node: shuttleWindowDiagonal
