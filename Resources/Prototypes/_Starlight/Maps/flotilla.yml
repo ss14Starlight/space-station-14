@@ -37,6 +37,7 @@
             Mime: [ 1, 1 ]
             Musician: [ 2, 4 ]
             Performer: [ 3, 4 ]
+            Boxer: [ 2, 3 ]
 
             #Engineering
             ChiefEngineer: [ 1, 1 ]

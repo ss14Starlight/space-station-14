@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/14/2026 20:40:48
-  entityCount: 58312
+  time: 12/14/2026 21:10:12
+  entityCount: 58313
 maps:
 - 1
 grids:
@@ -26348,7 +26348,7 @@ entities:
       pos: -16.5,123.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -347052.25
+      secondsUntilStateChange: -348799.6
     - type: DeviceLinkSource
       linkedPorts:
         41135:
@@ -323932,6 +323932,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -50.5,111.5
+  - uid: 58313
+    components:
+    - type: Transform
+      parent: 2
+      pos: -48.5,112.5
 - proto: SpawnPointBrigmedic
   entities:
   - uid: 47833
