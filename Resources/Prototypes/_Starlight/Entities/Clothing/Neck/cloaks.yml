@@ -741,3 +741,14 @@
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi
+
+- type: entity
+  parent: [ClothingNeckBase, BaseNanoTrasenContraband]
+  id: ClothingNeckCloakNtrExecutive
+  name: nt representative's executive cloak
+  description: A navy cloak in NanoTrasen colours, with a gold NT insignia across the back and a gold aiguillette on the shoulder. Fitting for the person the company sent to watch everyone else work.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi

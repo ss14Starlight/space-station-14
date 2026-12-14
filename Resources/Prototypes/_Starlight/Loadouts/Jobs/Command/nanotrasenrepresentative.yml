@@ -68,3 +68,9 @@
   id: NanoTrasenRepresentativeBeret
   equipment:
     head: ClothingHeadHatBeretNTR
+
+#Neck
+- type: loadout
+  id: NanoTrasenRepresentativeExecutiveCloak
+  equipment:
+    neck: ClothingNeckCloakNtrExecutive
