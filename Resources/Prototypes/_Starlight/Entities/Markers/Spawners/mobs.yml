@@ -90,6 +90,17 @@
     - MobMonkeyAdvanced
 
 - type: entity
+  parent: MarkerBase
+  id: SpawnMobHostileSilicon
+  name: Hostile Silicon Spawner
+  components:
+  - type: Sprite
+    sprite: Mobs/Silicon/Chassis/derelict.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobDerelictSiliconHostile
+
+- type: entity
   id: CosmicVoidspawner
   parent: MarkerBase
   name: wisp spawn point
