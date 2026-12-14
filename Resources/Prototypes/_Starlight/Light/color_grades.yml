@@ -122,12 +122,6 @@
   saturation: 0.65
 
 - type: colorGrade
-  id: GradeAlertTheta
-  tint: "#fbeef4"
-  shadows: "#0c0006"
-  saturation: 0.85
-
-- type: colorGrade
   id: GradeAlertOmega
   tint: "#fff8e4"
   shadows: "#0a0700"
@@ -143,5 +137,4 @@
     gamma: GradeAlertGamma
     delta: GradeAlertDelta
     epsilon: GradeAlertEpsilon
-    theta: GradeAlertTheta
     omega: GradeAlertOmega

@@ -527,11 +527,20 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 SetRemoteControlNpcState(target, false);
             CleanupUsers(consoleEntity, target, false, false);
 
-            foreach (var user in console.Users)
-                if (_playerManager.TryGetSessionByEntity(user, out var session))
-                    _viewSubscriber.AddViewSubscriber(brain, session);
+            if (TerminatingOrDeleted(brain))
+            {
+                if (!TerminatingOrDeleted(consoleUid))
+                    SetDisconnectedState(consoleUid);
+            }
+            else
+            {
+                foreach (var user in console.Users)
+                    if (_playerManager.TryGetSessionByEntity(user, out var session))
+                        _viewSubscriber.AddViewSubscriber(brain, session);
 
-            RefreshRemoteState(consoleUid, console, brain);
+                RefreshRemoteState(consoleUid, console, brain);
+            }
+
             Dirty(consoleEntity);
         }
 
@@ -2496,7 +2505,19 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 && sourceXform.MapID == remoteXform.MapID
                 && sourceXform.Coordinates.TryDistance(EntityManager, remoteXform.Coordinates, out var controllerDistance)
                 && WithinListenerRange(remoteEntity, ev.VoiceRange, controllerDistance, ev.IsWhisper))
-                ev.Recipients.TryAdd(controllerSession, new ICChatRecipientData(controllerDistance, false, RemoteListener: remoteEntity));
+            {
+                bool? hideChatOverride = ev.Source == remoteEntity ? false : null;
+                var remoteRecipient = new ICChatRecipientData(
+                    controllerDistance,
+                    false,
+                    HideChatOverride: hideChatOverride,
+                    RemoteListener: remoteEntity);
+
+                if (ev.Source == remoteEntity)
+                    ev.Recipients[controllerSession] = remoteRecipient;
+                else
+                    ev.Recipients.TryAdd(controllerSession, remoteRecipient);
+            }
 
             if (console.Controller != ev.Source)
                 continue;

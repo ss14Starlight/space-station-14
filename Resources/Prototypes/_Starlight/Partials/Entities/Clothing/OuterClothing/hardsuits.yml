@@ -9,6 +9,9 @@
   components:
   - type: Contraband
     tier: Tier4
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 1
 
 - type: !PartialOnly entity
   id: ClothingOuterHardsuitSyndieCommander
@@ -21,3 +24,7 @@
   components:
   - type: Contraband
     tier: Tier4
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitGoliath
+  name: goliath salvage hardsuit

@@ -1,8 +1,12 @@
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Client.Viewport;
 using Robust.Client.Graphics;
+using Robust.Client.Physics;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -15,6 +19,7 @@ namespace Content.Client._Starlight.Computers.RemoteControl;
 public sealed partial class RemoteControlInterface : EntitySystem
 {
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
     private IUserInterfaceManager? _uiManager;
     private RemoteControlConsoleWindow? _window;
     private TimeSpan _nextRemoteAlertUpdate;
@@ -24,6 +29,8 @@ public sealed partial class RemoteControlInterface : EntitySystem
     private static readonly TimeSpan RemoteBuiOpenTimeout = TimeSpan.FromSeconds(5);
 
     public EntityUid? ControlledEntity { get; private set; }
+    public EntityUid? ViewedEntity { get; private set; }
+    public EntityUid? RemoteViewportEntity => ViewedEntity ?? ControlledEntity;
     public IEye? ControlledEye { get; private set; }
     public IViewportControl? ControlledViewport { get; private set; }
     public IViewportControl? RemoteViewport { get; private set; }
@@ -31,6 +38,7 @@ public sealed partial class RemoteControlInterface : EntitySystem
     public IEye? RemoteViewportEye => _window is { Disposed: false } window ? window.RemoteEye : null;
     public MapCoordinates? RemoteMousePosition { get; private set; }
     public event Action<EntityUid?>? ControlledEntityChanged;
+    public event Action<EntityUid?>? RemoteViewportEntityChanged;
     public event Action<EntityUid, bool, bool, RemoteControlInteractionAction>? InteractionRequested;
     public event Action<string>? ItemConstructionRequested;
 
@@ -143,17 +151,53 @@ public sealed partial class RemoteControlInterface : EntitySystem
         });
     }
 
+    [SubscribeLocalEvent]
+    private void OnUpdateIsPredicted(Entity<PhysicsComponent> entity, ref UpdateIsPredictedEvent args)
+    {
+        if (ControlledEntity == entity.Owner)
+            args.IsPredicted = true;
+    }
+
     public void SetStatusWindow(RemoteControlConsoleWindow? window)
     {
         _window = window;
         RemoteViewport = window?.RemoteViewport;
     }
 
+    public void SetViewedEntity(EntityUid? entity)
+    {
+        if (ViewedEntity == entity)
+            return;
+
+        var previousViewportEntity = RemoteViewportEntity;
+        ViewedEntity = entity;
+        if (previousViewportEntity != RemoteViewportEntity)
+            RemoteViewportEntityChanged?.Invoke(RemoteViewportEntity);
+    }
+
+    public IEnumerable<EntityUid> GetViewportEntities()
+    {
+        var localEntity = _playerManager.LocalSession?.AttachedEntity;
+        if (localEntity is { } local)
+            yield return local;
+
+        if (RemoteViewportEntity is { } remote && remote != localEntity)
+            yield return remote;
+    }
+
+    public bool IsRemoteViewport(in OverlayDrawArgs args)
+    {
+        if (RemoteViewport is not { } remoteViewport)
+            return false;
+
+        return args.ViewportControl == remoteViewport
+            || (remoteViewport is ScalingViewport scalingViewport
+                && scalingViewport.InternalViewport == args.Viewport);
+    }
+
     public bool TryGetViewportEntity(in OverlayDrawArgs args, out EntityUid entity)
     {
-        if (ControlledEntity is { } remoteEntity
-            && ((ControlledViewport is { } remoteViewport && args.ViewportControl == remoteViewport)
-                || (ControlledEye is { } remoteEye && args.Viewport.Eye == remoteEye)))
+        if (RemoteViewportEntity is { } remoteEntity && IsRemoteViewport(args))
         {
             entity = remoteEntity;
             return true;
@@ -168,6 +212,26 @@ public sealed partial class RemoteControlInterface : EntitySystem
         }
 
         entity = default;
+        return false;
+    }
+
+    public bool TryGetViewportEntity(in OverlayDrawArgs args, out EntityUid entity, out EyeComponent eye)
+    {
+        var isRemoteViewport = IsRemoteViewport(args);
+        if (TryGetViewportEntity(args, out entity)
+            && TryComp(entity, out EyeComponent? eyeComp)
+            && eyeComp is not null
+            && (args.Viewport.Eye == eyeComp.Eye
+                || (isRemoteViewport
+                    && RemoteViewportEye is { } remoteEye
+                    && args.Viewport.Eye == remoteEye)))
+        {
+            eye = eyeComp;
+            return true;
+        }
+
+        entity = default;
+        eye = default!;
         return false;
     }
 
@@ -208,15 +272,23 @@ public sealed partial class RemoteControlInterface : EntitySystem
             return;
         }
 
+        var previousViewportEntity = RemoteViewportEntity;
+        var previousEntity = ControlledEntity;
         _pendingBuiWindowOpens.Clear();
         _pendingRemoteBuiOpens.Clear();
         ControlledEntity = entity;
         ControlledEye = eye;
         ControlledViewport = viewport;
+        if (previousEntity is { } previous)
+            _physics.UpdateIsPredicted(previous);
+        if (entity is { } current)
+            _physics.UpdateIsPredicted(current);
         if (entity is null)
             RemoteMousePosition = null;
 
         ControlledEntityChanged?.Invoke(entity);
+        if (previousViewportEntity != RemoteViewportEntity)
+            RemoteViewportEntityChanged?.Invoke(RemoteViewportEntity);
     }
 
     public bool TryEmbedWindow(EntityUid owner, BaseWindow window)

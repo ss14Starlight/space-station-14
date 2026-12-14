@@ -147,6 +147,11 @@ public sealed class EntityHealthBarOverlay : Overlay
                 !_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Dead, out threshold, thresholds))
                 return (1, false);
 
+            // Starlight-start
+            if (_mobThresholdSystem.TryGetThresholdForState(uid, MobState.SoftCritical, out var softCritThreshold, thresholds))
+                threshold = softCritThreshold;
+            // Starlight-end
+
             var ratio = 1 - ((FixedPoint2)(totalDamage / threshold)).Float();
             return (ratio, false);
         }

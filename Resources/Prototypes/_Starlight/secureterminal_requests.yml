@@ -728,7 +728,7 @@
   description: secure-terminal-unlock-escape-pods-desc
   announcement: secure-terminal-unlock-escape-pods-announcement
   announcementColor: Red
-  activationDelaySecs: 90
+  activationDelaySecs: 60
   fee: 2500
   salaryModifiers:
     - source: Everyone

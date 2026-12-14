@@ -4,6 +4,9 @@
   name: atv crate
   description: An Absolutely Taxable Vehicle to help cargo with hauling.
   components:
-  - type: StorageFill
-    contents:
-      - id: VehicleATVFilled
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleATVFilled
+  # Starlight-end

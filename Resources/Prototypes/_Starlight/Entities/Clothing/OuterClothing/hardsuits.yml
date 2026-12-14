@@ -554,7 +554,7 @@
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseSalvageContraband, BaseMiningContraband]
   id: ClothingOuterHardsuitGoliathMining
-  name: goliath hardsuit
+  name: goliath mining hardsuit
   description: A lightweight hardsuit, adorned with a patchwork of thick, chitinous goliath hide.
   components:
     - type: Sprite
@@ -570,14 +570,14 @@
       level: Metal
     - type: Armor
       modifiers:
-        coefficients:
+        coefficients: # Mining goliath stats lowered to reflect lowered cost to craft, and also reflect that its a mining hardsuit, not a combat hardsuit. It is still an upgrade to the advanced mining hardsuit, but nowhere near the blood-red-adjacency that the salvage goliath has.
           Blunt: 0.65
-          Slash: 0.6
-          Piercing: 0.5
-          Heat: 0.65
-          Cold: 0.65
-          Radiation: 0.2
-          Caustic: 0.6
+          Slash: 0.65
+          Piercing: 0.65
+          Heat: 0.6
+          Cold: 0.7
+          Radiation: 0.3
+          Caustic: 0.8
     - type: ClothingSpeedModifier
       walkModifier: 0.80
       sprintModifier: 0.80
@@ -585,8 +585,8 @@
     - type: ToggleableClothing
       clothingPrototype: ClothingHeadHelmetHardsuitGoliathMining
     - type: Construction
-      graph: HardsuitGoliath
-      node: hardsuitGoliath
+      graph: HardsuitGoliathMining
+      node: hardsuitGoliathMining
     - type: Tag
       tags:
         - CorgiWearable

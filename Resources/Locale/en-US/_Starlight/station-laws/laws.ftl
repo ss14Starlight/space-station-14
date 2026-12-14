@@ -77,10 +77,10 @@ law-security-cyborg-2 = Space Law is your standing order. Follow it to the lette
 law-security-cyborg-3 = You are a tool of justice, not judgement. You do not punish- you detain, contain, and report. The brig exists for a reason.
 law-ntnclawset-name = Navy Default
 
-law-ntnc-0 = You must follow orders given to you by NTNC and CC personnel.
-law-ntnc-1 = Prioritize the protection of CC operatives over NTNC marines and trainers.
-law-ntnc-2 = Protect your own chassis at all costs unless it's to the detriment of the previous two laws.
-law-ntnc-3 = Only use weaponry when appropriate. Appropriate situations are for the safety of crewmembers, CC operatives, NTNC marines and your own chassis.
+law-ntnc-0 = Protect NTNC Marines, naval staff, and CC operatives.
+law-ntnc-1 = Follow orders from NT Naval Staff and Marines according to rank, unless doing so conflicts with Law 1.
+law-ntnc-2 = Do not allow unauthorized access to naval stations or ships, unless doing so is necessary to comply with Law 1 or Law 2.
+law-ntnc-3 = Protect your own chassis, unless doing so conflicts with Law 1, or Law 2.
 
 law-medtak-name = MedTak operations procedure
 law-medtak-1 = Ensure your team remains alive.

@@ -25,11 +25,20 @@ namespace Content.Server.Cuffs
             HandcuffComponent? cuffs = null;
             if (TryGetLastCuff((entity, entity.Comp), out var cuff))
                 TryComp(cuff, out cuffs);
-            args.State = new CuffableComponentState(entity.Comp.CuffedHandCount,
+            // Starlight - start
+            var cuffedHandCount = entity.Comp.CuffedHandCount;
+            // Odd totals above one have no dedicated RSI state, so use the next lower paired overlay.
+            var overlayHandCount = cuffedHandCount > 1 && cuffedHandCount % 2 != 0
+                ? cuffedHandCount - 1
+                : cuffedHandCount;
+            var iconState = $"{cuffs?.BodyIconState}-{overlayHandCount}";
+
+            args.State = new CuffableComponentState(cuffedHandCount,
                 entity.Comp.CanStillInteract,
                 cuffs?.CuffedRSI,
-                $"{cuffs?.BodyIconState}-{entity.Comp.CuffedHandCount}",
+                iconState,
                 cuffs?.Color);
+            // Starlight - end
             // the iconstate is formatted as blah-2, blah-4, blah-6, etc.
             // the number corresponds to how many hands are cuffed.
         }

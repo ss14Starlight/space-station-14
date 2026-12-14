@@ -10,22 +10,21 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Client._Starlight.Computers.RemoteControl;
 
 namespace Content.Client._Starlight.Sleepiness;
 
-public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Overlay
+public abstract partial class LightSleepSonarOverlay : Robust.Client.Graphics.Overlay
 {
     private static readonly ProtoId<ShaderPrototype> _echoShaderId = "LightSleepSonarEcho";
 
     [Dependency] private IEntityManager _entityManager = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -88,6 +87,8 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
     private readonly MobStateSystem _mobState;
     private readonly DamageableSystem _damageable;
     private readonly MobThresholdSystem _mobThresholds;
+    private readonly RemoteControlInterface _remoteControl;
+    private EntityUid? _viewer;
     private readonly List<SonarWave> _radarWaves = new();
     private readonly List<SonarWave> _sourceWaves = new();
     private readonly List<CatEarSweepSegment> _catEarSweepSegments = new();
@@ -117,6 +118,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
     public LightSleepSonarOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _remoteControl = _entityManager.System<RemoteControlInterface>();
         ZIndex = 1;
         _echoShader = _prototypeManager.Index(_echoShaderId).InstanceUnique();
         _transform = _entityManager.System<TransformSystem>();
@@ -130,21 +132,24 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (_playerManager.LocalEntity is not { } player ||
-            !_lightSleep.IsLightSleepActive(player) ||
-            !_entityManager.TryGetComponent(player, out EyeComponent? eye))
+        if (_viewer is not { } expectedViewer
+            || !_remoteControl.TryGetViewportEntity(args, out var viewer, out _)
+            || viewer != expectedViewer
+            || !_lightSleep.IsLightSleepActive(viewer))
         {
             return false;
         }
 
-        return args.Viewport.Eye == eye.Eye;
+        return true;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (_playerManager.LocalEntity is not { } player ||
+        if (_viewer is not { } expectedViewer
+            || !_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || viewer != expectedViewer ||
             args.Viewport.Eye is not { } eye ||
-            !_entityManager.TryGetComponent(player, out TransformComponent? playerTransform) ||
+            !_entityManager.TryGetComponent(viewer, out TransformComponent? playerTransform) ||
             playerTransform.MapID != args.MapId)
         {
             return;
@@ -163,7 +168,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
             sweepSpeedDegreesPerSecond * DegreesToRadians;
         worldHandle.UseShader(null);
         worldHandle.SetTransform(Matrix3x2.Identity);
-        EnsureWaveContext(player, args.MapId, radarOrigin, elapsed);
+        EnsureWaveContext(viewer, args.MapId, radarOrigin, elapsed);
         if (_activeRevealType != revealType)
         {
             _activeRevealType = revealType;
@@ -178,8 +183,8 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
         if (elapsed - _lastWaveEmissionTime >= RadarWaveEmissionIntervalSeconds &&
             CountPropagatingWaves(args.MapId, elapsed) < MaximumActiveRadarWaves)
         {
-            var echoMode = GetEchoMode(player);
-            var injuryChance = echoMode == EchoMode.Critical ? 0f : GetInjuryChance(player);
+            var echoMode = GetEchoMode(viewer);
+            var injuryChance = echoMode == EchoMode.Critical ? 0f : GetInjuryChance(viewer);
             var red = echoMode == EchoMode.Critical || (injuryChance > 0f && _random.NextFloat() < injuryChance);
             _radarWaves.Add(new SonarWave(
                 args.MapId,
@@ -222,10 +227,10 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
             if (isMob)
             {
                 _currentEmitters.Add(uid);
-                UpdateSourceWaves(uid, position, args.MapId, echoMode, uid != player, elapsed);
+                UpdateSourceWaves(uid, position, args.MapId, echoMode, uid != viewer, elapsed);
             }
 
-            if (uid == player || distanceSquared > EchoRangeSquared)
+            if (uid == viewer || distanceSquared > EchoRangeSquared)
                 continue;
 
             var damageRatio = GetDamageRatio(uid, echoMode);
@@ -397,6 +402,15 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
             if (elapsed - _radarWaves[i].StartTime >= _radarWaves[i].LifetimeSeconds)
                 _radarWaves.RemoveAt(i);
         }
+    }
+
+    internal void SetViewer(EntityUid? viewer)
+    {
+        if (_viewer == viewer)
+            return;
+
+        ResetSleepSession();
+        _viewer = viewer;
     }
 
     private void PruneExpiredSourceWaves(double elapsed)
@@ -1167,4 +1181,12 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
         Angle Rotation,
         float DamageRatio,
         bool IsMob);
+}
+
+public sealed class LocalLightSleepSonarOverlay : LightSleepSonarOverlay
+{
+}
+
+public sealed class RemoteLightSleepSonarOverlay : LightSleepSonarOverlay
+{
 }

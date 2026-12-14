@@ -1,0 +1,22 @@
+- type: constructionGraph
+  id: HardsuitGoliathMining
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: hardsuitGoliathMining
+      steps:
+      - tag: HardsuitMining
+        icon:
+          sprite: _Starlight/Clothing/OuterClothing/Hardsuits/mining.rsi
+          state: icon
+        name: construction-graph-tag-mining-hardsuit
+        doAfter: 10
+      - material: Durathread
+        amount: 5
+        doAfter: 10
+      - material: GoliathHide
+        amount: 9
+        doAfter: 10
+  - node: hardsuitGoliathMining
+    entity: ClothingOuterHardsuitGoliathMining

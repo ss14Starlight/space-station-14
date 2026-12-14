@@ -54,3 +54,18 @@
       state: ghost-moff
     color: "#ffffff"
   category: Public
+
+- type: ghostTheme
+  id: Retro
+  name: ghost-theme-retro-name
+  description: ghost-theme-retro-desc
+  colorizeable: true
+  spriteSpecifier:
+    sprite:
+      sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
+      state: ghost-retro
+    color: "#ffffff"
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 360000 # 100h
+  category: Public

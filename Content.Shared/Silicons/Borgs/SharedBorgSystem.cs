@@ -432,6 +432,7 @@ public abstract partial class SharedBorgSystem : EntitySystem
             _container.TryGetContainer(chassis, slotComp.CellSlotId, out var slotContainer))
             _container.EmptyContainer(slotContainer);
 
+        DropAllModuleItems(chassis); // Starlight-edit
         _container.EmptyContainer(chassis.Comp.BrainContainer);
         _container.EmptyContainer(chassis.Comp.ModuleContainer);
     }

@@ -9,6 +9,8 @@ server-info-connect-steam-button = Link Steam
 
 ## Graphics
 
+ui-options-perf-warning = May have a large impact on framerate.
+
 ui-options-trace = Display the bullet's trace
 ui-options-trace-tooltip = If you're lagging while shooting, uncheck this box,
                            and the hitscan won't display the texture of the smoke behind the flying bullet.
@@ -201,6 +203,7 @@ ui-options-effects-volume = Sound effects:
 ui-options-footsteps-volume = Footsteps:
 ui-options-handling-volume = Picking up and equipping:
 ui-options-combat-volume = Weapons and combat:
+ui-options-ear-ring-volume = Ear ringing after explosions:
 ui-options-voice-volume = Voices and emotes:
 ui-options-announcement-volume = Announcements and alerts:
 ui-options-admin-sounds-volume = Admin sounds:
@@ -216,7 +219,7 @@ ui-options-color-grading-tooltip = Departments tint the view a little and alert 
 ui-options-color-grading-strength = Area colour strength
 ui-options-light-tonemap = Soft light
 ui-options-light-tonemap-tooltip = Rolls off bright spots where lights overlap, so sprites don't wash out.
-ui-options-gi = Light bounce (experimental)
+ui-options-gi = Light bounce
 ui-options-gi-tooltip = Lit walls throw some of their light back onto the floor around them, and light spills around corners and through doorways. Costs some GPU time.
 ui-options-gi-rays = Light bounce quality
 ui-options-gi-rays-desc = Rays per pixel. More is smoother and slower.
@@ -252,6 +255,17 @@ ui-options-heat-haze = Heat haze
 ui-options-heat-haze-tooltip = The air shimmers over fires and burning things.
 ui-options-heat-haze-strength = Heat haze strength
 ui-options-dust-motes-strength = Dust motes strength
+
+## Graphics presets
+ui-options-graphics-preset = Graphics preset
+ui-options-graphics-preset-desc = Sets lighting quality, ambient occlusion, parallax quality, particle quality, footprint visibility, light bounce and screen effects at once. Auto starts high and lowers the preset if the frame rate stays low in game. Changing any of these options by hand switches to Custom.
+ui-options-graphics-preset-auto = Auto
+ui-options-graphics-preset-auto-current = Auto ({ $level })
+ui-options-graphics-preset-low = Low
+ui-options-graphics-preset-medium = Medium
+ui-options-graphics-preset-high = High
+ui-options-graphics-preset-ultra = Ultra
+ui-options-graphics-preset-custom = Custom
 
 ## Controls sections
 ui-options-function-sl-interact-with-other-hand = Interact with other hand
