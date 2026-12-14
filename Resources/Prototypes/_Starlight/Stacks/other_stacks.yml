@@ -34,9 +34,16 @@
   maxCount: 10
 
 - type: stack
+  id: OilPack
+  name: stack-oilpack
+  icon: { sprite: "_Starlight/Objects/Specific/Medical/medical.rsi", state: oilpack }
+  spawn: OilPack
+  maxCount: 10
+
+- type: stack
   id: EmptyOilPack
   name: stack-empty-oilpack
-  icon: { sprite: "_FarHorizons/Objects/Specific/Medical/medical.rsi", state: oilpack-empty }
+  icon: { sprite: "_Starlight/Objects/Specific/Medical/medical.rsi", state: oilpack-empty }
   spawn: EmptyOilPack
   maxCount: 10
 

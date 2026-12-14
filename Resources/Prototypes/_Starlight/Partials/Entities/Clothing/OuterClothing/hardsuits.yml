@@ -28,3 +28,35 @@
 - type: !PartialOnly entity
   id: ClothingOuterHardsuitGoliath
   name: goliath salvage hardsuit
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitERTLeader
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.75
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitERTChaplain
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.85
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitERTSecurity
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.8
+
+- type: !PartialOnly entity
+  id: ClothingOuterHardsuitDeathsquad
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.1
