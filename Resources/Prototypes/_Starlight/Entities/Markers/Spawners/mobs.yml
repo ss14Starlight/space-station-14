@@ -95,7 +95,9 @@
   name: Hostile Silicon Spawner
   components:
   - type: Sprite
-    sprite: Mobs/Silicon/Chassis/derelict.rsi
+    sprite: Markers/cross.rsi
+    layers:
+      - state: red
   - type: ConditionalSpawner
     prototypes:
     - MobDerelictSiliconHostile
