@@ -61,7 +61,7 @@ public sealed partial class CosmicCultRuleComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId CosmicGhost = "MobCosmicWisp";
-    
+
     /// <summary>
     /// Time for emergency shuttle arrival.
     /// </summary>
