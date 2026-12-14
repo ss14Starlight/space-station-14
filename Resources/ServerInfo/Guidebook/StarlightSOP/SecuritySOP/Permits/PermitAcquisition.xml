@@ -61,12 +61,12 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#784a4a">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Warden and Gunnery Sergeant
+        Warden or Gunnery Sergeant
       </Box>
     </ColorBox>
     <ColorBox Color="#784a4a">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Warden and Gunnery Sergeant
+        Warden or Gunnery Sergeant
       </Box>
     </ColorBox>
     <ColorBox>
@@ -86,12 +86,12 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#784a4a">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Warden and Gunnery Sergeant
+        Warden or Gunnery Sergeant
       </Box>
     </ColorBox>
     <ColorBox Color="#784a4a">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Warden and Gunnery Sergeant
+        Warden or Gunnery Sergeant
       </Box>
     </ColorBox>
     <ColorBox>
@@ -116,7 +116,7 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#784a4a">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Warden and Gunnery Sergeant
+        Warden or Gunnery Sergeant
       </Box>
     </ColorBox>
     <ColorBox>
@@ -126,17 +126,17 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#725225">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Captain
+        Relevant Leader with Captain
       </Box>
     </ColorBox>
     <ColorBox Color="#725225">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Captain
+        Relevant Leader with Captain
       </Box>
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Captain and Central Command
+        Captain with Central Command
       </Box>
     </ColorBox>
     <ColorBox Color="#6e2d2d">
@@ -151,22 +151,22 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Central Command
+        Relevant Leader with Central Command
       </Box>
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Central Command
+        Relevant Leader with Central Command
       </Box>
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Captain and Central Command
+        Captain with Central Command
       </Box>
     </ColorBox>
     <ColorBox Color="#725225">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Head of Security and Captain
+        Head of Security with Captain
       </Box>
     </ColorBox>
   </Table>

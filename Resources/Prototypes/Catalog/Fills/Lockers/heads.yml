@@ -17,8 +17,7 @@
     - id: RadioHandheldExpedition
     - id: ClothingOuterHardsuitLuxmax
     - id: MiningShuttleConsoleCircuitboard
-    - id: CargoTechFabFlatpack
-    - id: BookSecureTerminalManual # Starlight
+    - id: BookSecureTerminalManual
     - id: PrintedDocumentGreenshiftAlert
       conditions:
       - !type:GamemodeCondition
@@ -96,7 +95,6 @@
     - id: ClothingEyesHudCommand
     - id: SpyglassCaptain # Starlight Start
     - id: CommunicationTablet
-    - id: CommandTechFabFlatpack
     - id: BookSecureTerminalManual
     - id: HeadSkeleton # A skull to accompany your skeleton crew # Starlight Edit: OrganSkeletonPersonHead -> HeadSkeleton
       conditions:
@@ -116,10 +114,6 @@
     #     - Sandbox # Starlight end
     - id: PlushieLizardJobCaptain
       prob: 0.02
-    - id: StationGoalsConsoleFlatpack # 16 because 15 is the max pop limit for Reach and Cog, 2 stations that Caws wants to exclude them.
-      conditions:
-      - !type:PlayerCountCondition
-        min: 16
 
 
 # No laser table + Laser table
@@ -216,7 +210,6 @@
     - id: ClothingEyesHudCommand
     - id: BoxFolderHoPClipboard #Starlight start
     - id: BookSecureTerminalManual # Starlight
-    - id: ServiceTechFabFlatpack
     - id: PrintedDocumentGreenshiftAlert
       conditions:
       - !type:GamemodeCondition
@@ -235,7 +228,6 @@
     - id: PhotoCamera
     - id: PhotoCartridge
     - id: BlankPhotographBox
-    - id: WashingMachineFlatpack # Starlight - TODO remove once laundromats are implemented in most maps
     # Starlight End
     - id: PlushieLizardJobHeadofpersonnel
       prob: 0.02
@@ -278,7 +270,6 @@
     - id: RubberStampCE
 #    - id: MetalFoamGrenade # Starlight-edit: in the EngiVend
     - id: FireExtinguisherAtmos # Starlight
-    - id: EngineeringTechFabFlatpack # Starlight
     - id: BookSecureTerminalManual # Starlight
     - id: PrintedDocumentGreenshiftAlert #SL
       conditions: #SL
@@ -362,7 +353,6 @@
         presets:
         - Greenshift
         - Sandbox
-    - id: WashingMachineFlatpack # Starlight - TODO remove once laundromats are implemented in most maps
     - id: JawsOfLifeMed #Starlight end
     - id: PlushieLizardJobChiefmedicalofficer
       prob: 0.02
@@ -421,7 +411,6 @@
     - id: RubberStampRd
     - id: EncryptionKeyMedicalScience # Starlight start, steal target
       prob: 0.5
-    - id: ScienceTechFabFlatpack
     - id: PrintedDocumentGreenshiftAlert
       conditions:
       - !type:GamemodeCondition
@@ -505,7 +494,6 @@
     - id: SecurityShuttleConsoleCircuitboard # Starlight start
     - id: BookSecureTerminalManual # Starlight
     - id: ClothingOuterWinterHoS
-    - id: WashingMachineFlatpack # Starlight - TODO remove once laundromats are implemented in most maps
 #    - id: ClothingHandsGlovesCombat # Starlight, they spawn with them now.
     - id: SecureBriefings
     - id: PrintedDocumentGreenshiftAlert
