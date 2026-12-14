@@ -289,7 +289,6 @@
     - HonkNeutral
     - Floral
     - Passive
-    - ClownHostile
 
 - type: npcFaction
   id: Shielded

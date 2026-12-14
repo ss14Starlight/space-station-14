@@ -86,4 +86,4 @@
   id: ClownKudzu
   components:
   - type: NpcFactionMember
-    factions: !Clear [ClownHostile]
+    factions: !Clear [HonkHostile]

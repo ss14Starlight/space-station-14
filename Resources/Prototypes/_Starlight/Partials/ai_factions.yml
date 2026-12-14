@@ -17,7 +17,6 @@
   - Floral
   - SimpleHostile
   - HonkHostile
-  - ClownHostile
 
 - type: !PartialOnly npcFaction
   id: NanoTrasen
