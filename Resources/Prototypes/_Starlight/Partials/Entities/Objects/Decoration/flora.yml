@@ -57,3 +57,15 @@
           tree02: ""
           tree03: ""
           tree04: ""
+
+- type: !PartialOnly entity
+  id: LightTree
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Floral
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      400: Dead
