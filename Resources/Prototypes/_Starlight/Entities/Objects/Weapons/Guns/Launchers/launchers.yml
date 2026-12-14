@@ -260,9 +260,9 @@
 
 - type: entity
   parent: [BaseItem, BaseMajorContraband, BaseGunWieldable]
-  id: WeaponRebarCrossbow
-  name: magnetic crossbow
-  description: pew
+  id: WeaponScienceCrossbow
+  name: science crossbow
+  description: An ingenious heavy crossbow that uses magnetic forces to heat and propel metal rods at high speed.
   components:
   - type: Appearance
   - type: Sprite
@@ -306,5 +306,8 @@
       ballistic-ammo: !type:Container
         ents: []
   - type: StaticPrice
-    price: 1000
+    price: 1500
   - type: GunRequiresWield
+  - type: Construction
+    graph: WeaponSciCrossbowGraph
+    node: crossbow

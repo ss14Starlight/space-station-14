@@ -570,3 +570,12 @@
   category: construction-category-weapons
   objectType: Item
   description: crafting-menu-text-slicer
+
+- type: construction
+  id: WeaponSciCrossbowGraph
+  graph: WeaponSciCrossbowGraph
+  startNode: start
+  targetNode: crossbow
+  category: construction-category-weapons
+  objectType: Item
+  description: crafting-menu-text-crossbow

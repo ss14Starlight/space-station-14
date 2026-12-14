@@ -680,8 +680,8 @@
     sprite: _Starlight/Objects/Weapons/Guns/Projectiles/projectiles.rsi
     state: heatedrebar
   - type: TimedDespawn
-    lifetime: 6
+    lifetime: 12
   - type: SpawnOnDespawn
     prototype: PartRodMetal1
   - type: IgniteOnCollide
-    fireStacks: 1
+    fireStacks: 0.3

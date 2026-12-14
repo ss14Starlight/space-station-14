@@ -6,8 +6,3 @@
   - BluespaceArtilleryGeneratorMachineCircuitboard
   - BluespaceArtilleryFusorMachineCircuitboard
   - BluespaceArtilleryBoreMachineCircuitboard
-
-- type: !PartialOnly latheRecipePack
-  id: ScienceEquipment
-  recipes:
-  - SawBlade
