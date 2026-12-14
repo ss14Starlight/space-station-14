@@ -1,4 +1,3 @@
-using Content.Server._Starlight.EnergyDome;
 using Content.Shared._Starlight.EnergyDome;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -37,13 +36,13 @@ public abstract partial class SharedEnergyDomeSystem : EntitySystem
     private void OnAfterInteract(Entity<EnergyDomeGeneratorComponent> generator, ref AfterInteractEvent args)
     {
         if (generator.Comp.CanInteractUse)
-            AttemptToggle(generator, !generator.Comp.Enabled, args.User);
+            AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled);
     }
 
     private void OnActivatedInWorld(Entity<EnergyDomeGeneratorComponent> generator, ref ActivateInWorldEvent args)
     {
         if (generator.Comp.CanInteractUse)
-            AttemptToggle(generator, !generator.Comp.Enabled, args.User);
+            AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled);
     }
 
     private void AddToggleDomeVerb(Entity<EnergyDomeGeneratorComponent> generator, ref GetVerbsEvent<ActivationVerb> args)
@@ -52,12 +51,11 @@ public abstract partial class SharedEnergyDomeSystem : EntitySystem
             return;
 
         var @event = args;
-        var user = args.User;
 
         ActivationVerb verb = new()
         {
             Text = Loc.GetString("energy-dome-verb-toggle"),
-            Act = () => AttemptToggle(generator, !generator.Comp.Enabled, user)
+            Act = () => AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled)
         };
 
         args.Verbs.Add(verb);
@@ -68,7 +66,7 @@ public abstract partial class SharedEnergyDomeSystem : EntitySystem
         if (args.Handled)
             return;
 
-        AttemptToggle(generator, !generator.Comp.Enabled, args.Performer);
+        AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled);
 
         args.Handled = true;
     }
@@ -80,8 +78,11 @@ public abstract partial class SharedEnergyDomeSystem : EntitySystem
             : "energy-dome-on-examine-is-off-message"
         ));
 
-    public bool AttemptToggle(Entity<EnergyDomeGeneratorComponent> generator, bool status, EntityUid? user = null)
+    public bool AttemptToggle(Entity<EnergyDomeGeneratorComponent?> generator, bool status)
     {
+        if (!Resolve(generator, ref generator.Comp))
+            return false;
+
         if (UseDelay.IsDelayed(generator.Owner))
         {
             if (_net.IsServer)
@@ -136,17 +137,17 @@ public abstract partial class SharedEnergyDomeSystem : EntitySystem
             }
         }
 
-        ApplyToggle(generator, status);
+        ApplyToggle(new Entity<EnergyDomeGeneratorComponent>(generator.Owner, generator.Comp), status);
 
         return true;
     }
 
-    public void Toggle(EntityUid uid, bool status, EnergyDomeGeneratorComponent? component = null)
+    public void Toggle(Entity<EnergyDomeGeneratorComponent?> generator, bool status)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(generator, ref generator.Comp))
             return;
 
-        ApplyToggle(new Entity<EnergyDomeGeneratorComponent>(uid, component), status);
+        ApplyToggle(new Entity<EnergyDomeGeneratorComponent>(generator.Owner, generator.Comp), status);
     }
 
     protected virtual void ApplyToggle(Entity<EnergyDomeGeneratorComponent> generator, bool status)

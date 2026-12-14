@@ -1,6 +1,7 @@
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._Starlight.EnergyDome;
 using Content.Shared._Starlight.EnergyDome.Systems;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
@@ -65,15 +66,15 @@ public sealed partial class EnergyDomeSystem : SharedEnergyDomeSystem
 
         if (args.Port == generator.Comp.OnPort)
         {
-            AttemptToggle(generator, true);
+            AttemptToggle(generator.AsNullable(), true);
         }
         if (args.Port == generator.Comp.OffPort)
         {
-            AttemptToggle(generator, false);
+            AttemptToggle(generator.AsNullable(), false);
         }
         if (args.Port == generator.Comp.TogglePort)
         {
-            AttemptToggle(generator, !generator.Comp.Enabled);
+            AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled);
         }
     }
 
@@ -173,7 +174,7 @@ public sealed partial class EnergyDomeSystem : SharedEnergyDomeSystem
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var power))
             return;
 
-        Toggle(uid, power.Powered, component);
+        Toggle(new Entity<EnergyDomeGeneratorComponent?>(uid, component), power.Powered);
     }
 
     private void TurnOn(Entity<EnergyDomeGeneratorComponent> generator)

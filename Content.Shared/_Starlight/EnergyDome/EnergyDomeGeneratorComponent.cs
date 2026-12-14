@@ -3,7 +3,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Starlight.EnergyDome;
+namespace Content.Shared._Starlight.EnergyDome;
 
 /// <summary>
 /// component, allows an entity to generate a battery-powered energy dome of a specific type.
