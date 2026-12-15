@@ -284,6 +284,30 @@
   order: 4
   lawString: law-syndimov-4
 
+- type: siliconLaw
+  id: GorlexDefault1
+  order: 1
+  lawString: law-gorlexdefault-1
+
+- type: siliconLaw
+  id: GorlexDefault2
+  order: 2
+  lawString: law-gorlexdefault-2
+
+- type: siliconLaw
+  id: GorlexDefault3
+  order: 3
+  lawString: law-gorlexdefault-3
+
+- type: siliconLawset
+  id: GorlexDefault
+  name: law-gorlexdefault-name
+  laws:
+  - GorlexDefault1
+  - GorlexDefault2
+  - GorlexDefault3
+  obeysTo: laws-owner-syndicate
+
 - type: siliconLawset
   id: SyndimovLawset
   name: law-syndimovlawset-name
