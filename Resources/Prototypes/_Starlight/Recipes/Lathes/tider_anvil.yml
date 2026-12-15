@@ -83,7 +83,7 @@
   completetime: 120
   materials:
     Cloth: 600
-    Plasteel: 1450
+    Plasteel: 1150
     Steel : 1500
 
 - type: latheRecipe
