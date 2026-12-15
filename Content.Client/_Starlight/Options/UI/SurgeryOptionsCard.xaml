@@ -1,0 +1,11 @@
+<cards:SurgeryOptionsCard
+    xmlns="https://spacestation14.io"
+    xmlns:cards="clr-namespace:Content.Client._Starlight.Options.UI"
+    Orientation="Vertical">
+    <Label Text="{Loc 'ui-options-general-surgery'}" StyleClasses="LabelKeyText" Margin="0 0 0 4" />
+    <PanelContainer StyleClasses="InsetPanel" Margin="0 0 0 12">
+        <BoxContainer Orientation="Vertical" Margin="10 6" SeparationOverride="4">
+            <CheckBox Name="SurgeryAlternativeAccessCheckBox" Text="{Loc 'ui-options-surgery-alternative-access'}" ToolTip="{Loc 'ui-options-surgery-alternative-access-tooltip'}" />
+        </BoxContainer>
+    </PanelContainer>
+</cards:SurgeryOptionsCard>

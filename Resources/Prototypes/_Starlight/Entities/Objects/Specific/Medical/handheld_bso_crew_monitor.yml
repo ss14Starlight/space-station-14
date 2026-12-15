@@ -49,6 +49,14 @@
     shownDepartments:
     - Command
     alwaysShowTrackingImplants: true
+    shownTrackingImplant: CommandTrackingImplant
+    allowedTrackingImplants:
+      - id: CommandTrackingImplant
+        loc: tracking-implant-filter-label-command
+      - id: TrackingImplant
+        loc: tracking-implant-filter-label-security
+      - id: ITGTrackingImplant
+        loc: tracking-implant-filter-label-itg
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: CrewMonitor

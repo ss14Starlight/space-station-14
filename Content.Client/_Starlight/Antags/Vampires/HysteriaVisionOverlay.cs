@@ -1,9 +1,9 @@
 using System.Numerics;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Antags.Vampires.Components;
 using Content.Shared.Humanoid;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics.RSI;
@@ -20,106 +20,115 @@ namespace Content.Client._Starlight.Antags.Vampires;
 public sealed partial class HysteriaVisionOverlay : Robust.Client.Graphics.Overlay
 {
     [Dependency] private IEntityManager _entManager = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     private readonly TransformSystem _transform;
-    private readonly EntityQuery<HysteriaVisionComponent> _hysteriaQuery;
     private readonly EntityQuery<VampireThrallComponent> _thrallQuery;
+    private readonly RemoteControlInterface _remoteControl;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
     // Cache of which sprite index to show for each humanoid (randomized per-entity)
-    private readonly Dictionary<EntityUid, int> _entitySpriteIndex = new();
+    private readonly Dictionary<EntityUid, Dictionary<EntityUid, int>> _entitySpriteIndex = new();
 
     // Cached RSI states for each disguise type
-    private readonly List<RSI.State?> _disguiseStates = new();
-    private readonly List<HysteriaDisguiseSprite> _loadedDisguiseSprites = new();
-    private bool _spritesLoaded;
+    private readonly Dictionary<EntityUid, List<RSI.State?>> _disguiseStates = new();
+    private readonly Dictionary<EntityUid, List<HysteriaDisguiseSprite>> _loadedDisguiseSprites = new();
+    private readonly HashSet<EntityUid> _spritesLoaded = new();
 
     public HysteriaVisionOverlay()
     {
         IoCManager.InjectDependencies(this);
         _transform = _entManager.System<TransformSystem>();
-        _hysteriaQuery = _entManager.GetEntityQuery<HysteriaVisionComponent>();
         _thrallQuery = _entManager.GetEntityQuery<VampireThrallComponent>();
+        _remoteControl = _entManager.System<RemoteControlInterface>();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        var player = _playerManager.LocalEntity;
-        if (player == null
-            || !_hysteriaQuery.TryGetComponent(player.Value, out var hysteria)
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || !_entManager.TryGetComponent<HysteriaVisionComponent>(viewer, out var hysteria)
             || _timing.CurTime > hysteria.EndTime) // Check if effect expired
             return false;
 
         if (hysteria.DisguiseSprites.Count == 0)
             return false;
 
-        EnsureDisguiseSpritesLoaded(hysteria);
+        EnsureDisguiseSpritesLoaded(viewer, hysteria);
 
-        return _spritesLoaded;
+        return _spritesLoaded.Contains(viewer);
     }
 
-    private void EnsureDisguiseSpritesLoaded(HysteriaVisionComponent hysteria)
+    private void EnsureDisguiseSpritesLoaded(EntityUid viewer, HysteriaVisionComponent hysteria)
     {
-        if (_spritesLoaded && IsSpriteCacheCurrent(hysteria))
+        if (_spritesLoaded.Contains(viewer) && IsSpriteCacheCurrent(viewer, hysteria))
             return;
 
-        LoadDisguiseSprites(hysteria);
+        LoadDisguiseSprites(viewer, hysteria);
     }
 
-    private bool IsSpriteCacheCurrent(HysteriaVisionComponent hysteria)
+    private bool IsSpriteCacheCurrent(EntityUid viewer, HysteriaVisionComponent hysteria)
     {
-        if (_loadedDisguiseSprites.Count != hysteria.DisguiseSprites.Count)
+        if (!_loadedDisguiseSprites.TryGetValue(viewer, out var loadedSprites)
+            || loadedSprites.Count != hysteria.DisguiseSprites.Count)
             return false;
 
         for (var i = 0; i < hysteria.DisguiseSprites.Count; i++)
         {
-            if (!_loadedDisguiseSprites[i].Equals(hysteria.DisguiseSprites[i]))
+            if (!loadedSprites[i].Equals(hysteria.DisguiseSprites[i]))
                 return false;
         }
 
         return true;
     }
 
-    private void LoadDisguiseSprites(HysteriaVisionComponent hysteria)
+    private void LoadDisguiseSprites(EntityUid viewer, HysteriaVisionComponent hysteria)
     {
-        _spritesLoaded = true;
-        _disguiseStates.Clear();
-        _loadedDisguiseSprites.Clear();
-        _entitySpriteIndex.Clear();
+        _spritesLoaded.Add(viewer);
+        if (!_disguiseStates.TryGetValue(viewer, out var disguiseStates))
+            _disguiseStates[viewer] = disguiseStates = new();
+        if (!_loadedDisguiseSprites.TryGetValue(viewer, out var loadedSprites))
+            _loadedDisguiseSprites[viewer] = loadedSprites = new();
+        if (!_entitySpriteIndex.TryGetValue(viewer, out var entitySpriteIndices))
+            _entitySpriteIndex[viewer] = entitySpriteIndices = new();
+
+        disguiseStates.Clear();
+        loadedSprites.Clear();
+        entitySpriteIndices.Clear();
 
         for (var i = 0; i < hysteria.DisguiseSprites.Count; i++)
         {
             var sprite = hysteria.DisguiseSprites[i];
-            _loadedDisguiseSprites.Add(sprite);
+            loadedSprites.Add(sprite);
             var trimmedPath = sprite.Path.TrimStart('/');
             var path = new ResPath("/Textures") / trimmedPath;
 
             if (!_resourceCache.TryGetResource<RSIResource>(path, out var rsiResource)
                 || !rsiResource.RSI.TryGetState(sprite.State, out var rsiState))
             {
-                _disguiseStates.Add(null);
+                disguiseStates.Add(null);
                 continue;
             }
 
-            _disguiseStates.Add(rsiState);
+            disguiseStates.Add(rsiState);
         }
     }
 
     /// <summary>
     /// Gets the sprite index for a given entity, assigning a random one if not yet assigned.
     /// </summary>
-    private int GetSpriteIndexForEntity(EntityUid uid, int spriteCount)
+    private int GetSpriteIndexForEntity(EntityUid viewer, EntityUid uid, int spriteCount)
     {
-        if (_entitySpriteIndex.TryGetValue(uid, out var index))
+        if (!_entitySpriteIndex.TryGetValue(viewer, out var entitySpriteIndices))
+            _entitySpriteIndex[viewer] = entitySpriteIndices = new();
+
+        if (entitySpriteIndices.TryGetValue(uid, out var index))
             return index;
 
         index = _random.Next(spriteCount);
-        _entitySpriteIndex[uid] = index;
+        entitySpriteIndices[uid] = index;
         return index;
     }
 
@@ -141,18 +150,19 @@ public sealed partial class HysteriaVisionOverlay : Robust.Client.Graphics.Overl
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        var player = _playerManager.LocalEntity;
-        if (player == null || !_hysteriaQuery.TryGetComponent(player.Value, out var hysteria))
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || !_entManager.TryGetComponent<HysteriaVisionComponent>(viewer, out var hysteria))
             return;
 
         var spriteCount = hysteria.DisguiseSprites.Count;
         if (spriteCount == 0)
             return;
 
-        EnsureDisguiseSpritesLoaded(hysteria);
+        EnsureDisguiseSpritesLoaded(viewer, hysteria);
+        var disguiseStates = _disguiseStates[viewer];
 
         var preserveSourceThrallVisibility =
-            _thrallQuery.TryGetComponent(player.Value, out var playerThrall)
+            _thrallQuery.TryGetComponent(viewer, out var playerThrall)
             && playerThrall.Master == hysteria.Source;
 
         var worldHandle = args.WorldHandle;
@@ -164,7 +174,7 @@ public sealed partial class HysteriaVisionOverlay : Robust.Client.Graphics.Overl
         while (query.MoveNext(out var uid, out _, out var xform, out var sprite))
         {
             if (xform.MapID != args.MapId // Skip if not on the same map
-                || uid == player // Skip self
+                || uid == viewer // Skip self
                 || !sprite.Visible) // Skip entities that are not visible
                 continue;
 
@@ -181,11 +191,11 @@ public sealed partial class HysteriaVisionOverlay : Robust.Client.Graphics.Overl
                 continue;
 
             // Get random sprite for this entity
-            var spriteIndex = GetSpriteIndexForEntity(uid, spriteCount);
-            if (spriteIndex >= _disguiseStates.Count)
+            var spriteIndex = GetSpriteIndexForEntity(viewer, uid, spriteCount);
+            if (spriteIndex >= disguiseStates.Count)
                 continue;
 
-            var disguiseState = _disguiseStates[spriteIndex];
+            var disguiseState = disguiseStates[spriteIndex];
             if (disguiseState == null)
                 continue;
 

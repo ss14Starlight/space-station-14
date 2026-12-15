@@ -116,13 +116,6 @@
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
-  id: MagazinePistolSubMachineGunBottomMountedDDSP
-  result: MagazinePistolSubMachineGunBottomMountedDDSP
-  materials:
-    Steel: 650
-
-- type: latheRecipe
-  parent: BaseAmmoRecipe
   id: MagazinePistolSubMachineGunBottomMountedDDUranium
   result: MagazinePistolSubMachineGunBottomMountedDDUranium
   materials:
