@@ -36,7 +36,14 @@ public sealed partial class ExitStasisEvent : InstantActionEvent { }
 
 public sealed partial class CreateBoneShardEvent : InstantActionEvent { }
 public sealed partial class ToggleChitinousArmorEvent : InstantActionEvent { }
-public sealed partial class ShriekDissonantEvent : InstantActionEvent { }
+
+public sealed partial class ShriekDissonantEvent : InstantActionEvent
+{
+    /// <summary>
+    /// Strength of the EMP pulse produced by Dissonant Shriek.
+    /// </summary>
+    [DataField] public int EmpStrength = 1; // Far Horizons
+}
 public sealed partial class ShriekResonantEvent : InstantActionEvent { }
 public sealed partial class ToggleStrainedMusclesEvent : InstantActionEvent { }
 

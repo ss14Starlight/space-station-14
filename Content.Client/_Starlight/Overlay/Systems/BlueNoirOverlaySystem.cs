@@ -1,4 +1,5 @@
 using Content.Client._Starlight.Overlay.Overlays;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client.Overlays;
 using Content.Shared._Starlight.Overlay.Components;
 using Content.Shared.Inventory.Events;
@@ -16,6 +17,7 @@ public sealed partial class BlueNoirOverlaySystem : EquipmentHudSystem<BlueNoirO
     {
         base.Initialize();
         _overlay = new();
+        RefreshOverlay();
     }
 
     protected override void UpdateInternal(RefreshEquipmentHudEvent<BlueNoirOverlayComponent> component)

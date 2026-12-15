@@ -2,15 +2,19 @@ using System.Linq;
 using Content.Shared.Actions;
 using Content.Shared._Starlight.Actions.Components;
 using Content.Shared._Starlight.Actions.Events;
+using Content.Shared._Starlight.Medical.Body.Part;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Chat;
 using Content.Shared.DoAfter;
+using Content.Shared.Body.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 
@@ -22,12 +26,15 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private ThrownItemSystem _thrown = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
 
     private static readonly TimeSpan _pounceChargeDuration = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan _pounceTimeout = TimeSpan.FromSeconds(2);
@@ -54,6 +61,14 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             || comp.PouncingTarget != null)
             return;
 
+        if (!HasRequiredLimbs(uid))
+        {
+            // This action is predicted client-side, so only show the popup on its first prediction.
+            if (_net.IsClient && _timing.IsFirstTimePredicted)
+                _popup.PopupEntity(Loc.GetString("felionoid-pounce-insufficient-limbs"), uid, uid);
+            return;
+        }
+
         var target = ev.Target;
         if (target == uid || !Exists(target) || !HasComp<MobStateComponent>(target))
             return;
@@ -76,6 +91,12 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             comp.ChargingTarget = null;
             return;
         }
+
+        _popup.PopupEntity(
+            Loc.GetString("felionoid-pounce-popup"),
+            target,
+            target,
+            PopupType.MediumCaution);
 
         ev.Handled = true;
     }
@@ -109,6 +130,12 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         var targetCoords = _transform.GetMapCoordinates(pounceTarget);
         if (performerCoords.MapId != targetCoords.MapId)
             return;
+
+        if (!HasRequiredLimbs(ent.Owner))
+        {
+            KnockdownPouncer(ent.Owner, comp);
+            return;
+        }
 
         var direction = targetCoords.Position - performerCoords.Position;
         if (direction.LengthSquared() <= 0.0001f)
@@ -149,15 +176,27 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
     private void FinishPounce(EntityUid uid, FelionoidPounceComponent comp, EntityUid target)
     {
+        if (!HasRequiredLimbs(uid))
+        {
+            KnockdownPouncer(uid, comp);
+            return;
+        }
+
         _chat.TryEmoteWithoutChat(target, "Scream");
 
         if (TryPickupPouncer(target, uid))
             return;
 
-        var duration = TimeSpan.FromSeconds(comp.KnockdownDuration);
-        _stun.TryKnockdown(uid, duration, force: true);
-        _stun.TryKnockdown(target, duration, force: true);
+        KnockdownPouncer(uid, comp);
+        _stun.TryKnockdown(target, TimeSpan.FromSeconds(comp.KnockdownDuration), force: false);
     }
+
+    private bool HasRequiredLimbs(EntityUid uid)
+        => _hands.CountFreeHands(uid) >= 2
+            && _body.GetBodyChildrenOfType(uid, BodyPartType.Foot).Take(2).Count() == 2;
+
+    private void KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
+        => _stun.TryKnockdown(uid, TimeSpan.FromSeconds(comp.KnockdownDuration), force: true);
 
     private void RefundPounce(FelionoidPounceComponent comp)
     {

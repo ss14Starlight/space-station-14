@@ -8,16 +8,16 @@
     <!-- Starlight-end -->
     <BoxContainer Orientation="Horizontal">
         <!-- Starlight-start -->
-        <sc:DropdownButton Name="RespawnButton" Text="{Loc ghost-gui-respawn-button}" />
+        <sc:DropdownButton Name="RespawnButton" Text="{Loc ghost-gui-respawn-button}" OpenAbove="True" StyleClasses="OpenRight" />
         <BoxContainer Name="RespawnMenu" Orientation="Vertical">
             <Button Name="NewLifeButton" Text="{Loc ghost-gui-new-life-button}" />
             <Button Name="CharacterEditorButton" Text="{Loc ghost-gui-character-editor-button}" />
-            <Button Name="GhostThemeButton" Text="{Loc ghost-gui-ghost-theme-button}" />
         </BoxContainer>
+        <Button Name="GhostThemeButton" Text="{Loc ghost-gui-ghost-theme-button}" StyleClasses="OpenBoth" />
+        <Button Name="ReturnToBodyButton" Text="{Loc ghost-gui-return-to-body-button}" StyleClasses="OpenBoth" />
+        <Button Name="GhostWarpButton" Text="{Loc ghost-gui-ghost-warp-button}" StyleClasses="OpenBoth" />
+        <Button Name="GhostRolesButton" StyleClasses="OpenLeft" />
         <!-- Starlight-end -->
-        <Button Name="ReturnToBodyButton" Text="{Loc ghost-gui-return-to-body-button}" />
-        <Button Name="GhostWarpButton" Text="{Loc ghost-gui-ghost-warp-button}" />
-        <Button Name="GhostRolesButton" />
     </BoxContainer>
     </BoxContainer> <!-- Starlight-edit -->
 </widgets:GhostGui>

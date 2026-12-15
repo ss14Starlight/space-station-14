@@ -16,6 +16,8 @@ public sealed partial class AccessLevelControl : GridContainer
 
     public readonly Dictionary<ProtoId<AccessLevelPrototype>, Button> ButtonsList = new();
 
+    public event Action<ProtoId<AccessLevelPrototype>, bool>? OnAccessToggled; // Starlight
+
     public AccessLevelControl()
     {
         RobustXamlLoader.Load(this);
@@ -46,6 +48,8 @@ public sealed partial class AccessLevelControl : GridContainer
                 Text = accessLevel.GetAccessLevelName(),
                 ToggleMode = true,
             };
+            var id = access;
+            newButton.OnPressed += _ => OnAccessToggled?.Invoke(id, newButton.Pressed);
             AddChild(newButton);
             ButtonsList.Add(accessLevel.ID, newButton);
         }
@@ -71,9 +75,6 @@ public sealed partial class AccessLevelControl : GridContainer
             return;
         }
 
-        RemoveAllChildren();
-        ButtonsList.Clear();
-
         List<ProtoId<AccessLevelPrototype>> accessesToShow;
 
         if (currentGroup != null && prototypeManager.TryIndex(currentGroup.Value, out var group))
@@ -85,8 +86,31 @@ public sealed partial class AccessLevelControl : GridContainer
             accessesToShow = enabledList;
         }
 
-        // Only show access levels that are allowed by the privileged ID
-        Populate(accessesToShow, prototypeManager);
+        // Only show access levels that are allowed by the privileged ID.
+        foreach (var stale in ButtonsList.Keys.Except(accessesToShow).ToList())
+        {
+            RemoveChild(ButtonsList[stale]);
+            ButtonsList.Remove(stale);
+        }
+
+        foreach (var access in accessesToShow)
+        {
+            if (ButtonsList.ContainsKey(access))
+                continue;
+
+            if (!prototypeManager.TryIndex(access, out var accessLevel))
+                continue;
+
+            var id = access;
+            var newButton = new Button
+            {
+                Text = accessLevel.GetAccessLevelName(),
+                ToggleMode = true,
+            };
+            newButton.OnPressed += _ => OnAccessToggled?.Invoke(id, newButton.Pressed);
+            AddChild(newButton);
+            ButtonsList.Add(accessLevel.ID, newButton);
+        }
         // Starlight-edit: End
 
         foreach (var (accessName, button) in ButtonsList)

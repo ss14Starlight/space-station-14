@@ -1,8 +1,7 @@
-/* Starlight, TODO: Use this file instead and make relevant changes here. I dont want to right now because itd require a rework of how we do execution stuff
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
@@ -13,7 +12,6 @@ using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Interaction.Events;
-using Content.Shared.Mind;
 using Robust.Shared.Player;
 using Robust.Shared.Audio.Systems;
 
@@ -53,6 +51,11 @@ public sealed partial class SharedExecutionSystem : EntitySystem
         var attacker = args.User;
         var weapon = args.Using.Value;
         var victim = args.Target;
+
+        // Starlight-start
+        if (HasStarlightExecution(weapon))
+            return;
+        // Starlight-end
 
         if (!CanBeExecuted(victim, attacker))
             return;
@@ -197,6 +200,11 @@ public sealed partial class SharedExecutionSystem : EntitySystem
         var victim = args.Target.Value;
         var weapon = args.Used.Value;
 
+        // Starlight-start
+        if (HasStarlightExecution(weapon))
+            return;
+        // Starlight-end
+
         if (!_execution.CanBeExecuted(victim, attacker))
             return;
 
@@ -232,4 +240,3 @@ public sealed partial class SharedExecutionSystem : EntitySystem
         }
     }
 }
-*/

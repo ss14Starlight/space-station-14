@@ -193,8 +193,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
     /// </summary>
     public ThavenMood RollMood(ThavenMoodPrototype proto)
     {
-        var mood = proto.ShallowClone();
-        var alreadyChosen = new HashSet<ProtoId<ThavenMoodPrototype>>();
+        var mood = new ThavenMood(proto);
 
         foreach (var (name, datasetID) in proto.MoodVarDatasets)
         {
@@ -202,7 +201,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
             if (proto.AllowDuplicateMoodVars)
             {
-                mood.MoodVars.Add(name, _random.Pick(dataset));
+                mood.MoodVars[name] = _random.Pick(dataset);
                 continue;
             }
 
@@ -211,11 +210,10 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
             while (choices.Count > 0)
             {
                 var choice = _random.PickAndTake(choices);
-                if (alreadyChosen.Contains(choice) || mood.MoodVars.ContainsValue(choice))
+                if (mood.MoodVars.ContainsValue(choice))
                     continue;
 
-                mood.MoodVars.TryAdd(name, choice);
-                alreadyChosen.Add(choice);
+                mood.MoodVars[name] = choice;
                 foundChoice = true;
                 break;
             }

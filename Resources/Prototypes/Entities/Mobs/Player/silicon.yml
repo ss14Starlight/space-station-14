@@ -535,16 +535,6 @@
 
 #SL start
 - type: entity
-  parent: StationAiBrain
-  id: StationAiBrainConstructed
-  categories: [ HideSpawnMenu, DoNotMap ]
-  components:
-    - type: StationAiCustomization
-      renameAvailable: true
-#SL end
-
-# Hologram projection that the AI's eye tracks.
-- type: entity
   parent:
   - Incorporeal
   - BaseMob
@@ -989,7 +979,6 @@
       borg_brain:
       - PositronicBrain
       borg_module:
-      - BorgModuleTool # starlight
       - BorgModuleOperative
       - BorgModuleC20r
       - BorgModuleEsword
@@ -998,13 +987,11 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
-    nameSegments: [NamesDeathCommando]
+    nameSegments:
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
 
 - type: entity
   parent: PlayerSyndicateAssaultBorgDerelict

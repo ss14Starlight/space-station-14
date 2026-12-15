@@ -1,0 +1,45 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AbductedTraitBackground
+
+- type: Tag
+  id: BurnedTraitBackground
+
+- type: Tag
+  id: CivilianTraitBackground
+
+- type: Tag
+  id: DeificEncounterTraitBackground
+
+- type: Tag
+  id: FormerSoldierTraitBackground
+
+- type: Tag
+  id: FringeTraitBackground
+
+- type: Tag
+  id: FrontierTraitBackground
+
+- type: Tag
+  id: HuntedTraitBackground
+
+- type: Tag
+  id: IteratorTraitBackground
+
+- type: Tag
+  id: MagicalEncounterTraitBackground
+
+- type: Tag
+  id: ParadoxCloneTraitBackground
+
+- type: Tag
+  id: PettyCriminalTraitBackground
+
+- type: Tag
+  id: RomerolDisasterSurvivorTraitBackground
+
+- type: Tag
+  id: USSPTraitBackground
+
+- type: Tag
+  id: XenosDisasterSurvivorTraitBackground

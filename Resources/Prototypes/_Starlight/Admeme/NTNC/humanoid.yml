@@ -1,0 +1,175 @@
+- type: randomHumanoidSettings
+  id: NTNCConsortiumBlueshieldMedic
+  parent: EventHumanoidNTNCMarine
+  randomizeName: false
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ntnc-consortium-medic-name
+      description: ghost-role-information-ntnc-consortium-medic-description
+      rules: ghost-role-information-corporate-aligned-rules
+      important: true
+      raffle:
+        settings: default
+      job: NTNCBlueShieldMedic
+    - type: Loadout
+      prototypes: [NTNCHardsuitGearMedic]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
+    - type: RandomMetadata
+      nameSegments:
+        - NamesMilitaryFirstLeader
+        - NamesMilitaryLast
+      nameFormat: name-format-ntnc-medic
+
+- type: entity
+  id: RandomHumanoidSpawnerNTNCMarineMedic
+  parent: RandomHumanoidSpawnerERTSecurity
+  name: NTNC Marine Medic
+  suffix: NTNC, Marine, Medic
+  components:
+    - type: Sprite
+      sprite: _Starlight/Markers/jobs.rsi
+      state: obs
+    - type: RandomHumanoidSpawner
+      settings: NTNCConsortiumBlueshieldMedic
+
+- type: randomHumanoidSettings
+  id: NTNCConsortiumBlueshieldFTL
+  parent: EventHumanoidNTNCMarine
+  randomizeName: false
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ntnc-consortium-ftl-name
+      description: ghost-role-information-ntnc-consortium-ftl-description
+      rules: ghost-role-information-corporate-aligned-rules
+      important: true
+      raffle:
+        settings: default
+      job: NTNCBlueShieldFTL
+    - type: Loadout
+      prototypes: [NTNCGearMarine]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
+    - type: RandomMetadata
+      nameSegments:
+        - NamesMilitaryFirstLeader
+        - NamesMilitaryLast
+      nameFormat: name-format-ntnc-ftl
+
+- type: entity
+  id: RandomHumanoidSpawnerNTNCMarineFTL
+  parent: RandomHumanoidSpawnerERTSecurity
+  name: NTNC Marine FireTeam Leader
+  suffix: NTNC, Marine, FTL
+  components:
+    - type: Sprite
+      sprite: _Starlight/Markers/jobs.rsi
+      state: obs
+    - type: RandomHumanoidSpawner
+      settings: NTNCConsortiumBlueshieldFTL
+
+- type: randomHumanoidSettings
+  id: NTNCConsortiumBlueshieldSL
+  parent: EventHumanoidNTNCMarine
+  randomizeName: false
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ntnc-consortium-sl-name
+      description: ghost-role-information-ntnc-consortium-sl-description
+      rules: ghost-role-information-corporate-aligned-rules
+      important: true
+      raffle:
+        settings: default
+      job: NTNCBlueShieldSL
+    - type: Loadout
+      prototypes: [NTNCGearSL]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
+    - type: RandomMetadata
+      nameSegments:
+        - NamesMilitaryFirstLeader
+        - NamesMilitaryLast
+      nameFormat: name-format-ntnc-sl
+
+- type: entity
+  id: RandomHumanoidSpawnerNTNCMarineSL
+  parent: RandomHumanoidSpawnerERTSecurity
+  name: NTNC Marine Squad Leader
+  suffix: NTNC, Marine, SL
+  components:
+    - type: Sprite
+      sprite: _Starlight/Markers/jobs.rsi
+      state: obs
+    - type: RandomHumanoidSpawner
+      settings: NTNCConsortiumBlueshieldSL
+
+- type: randomHumanoidSettings
+  id: NTNCConsortiumBlueshieldOfficer
+  parent: EventHumanoidNTNCMarine
+  randomizeName: false
+  components:
+    - type: GhostRole
+      name: ghost-role-information-ntnc-consortium-marine-officer-name
+      description: ghost-role-information-ntnc-consortium-marine-officer-description
+      rules: ghost-role-information-corporate-aligned-rules
+      important: true
+      raffle:
+        settings: default
+      job: NTNCBlueShieldOfficer
+    - type: Loadout
+      prototypes: [NTNCGearOfficer]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
+    - type: RandomMetadata
+      nameSegments:
+        - NamesMilitaryFirstLeader
+        - NamesMilitaryLast
+      nameFormat: name-format-ntnc-officer
+
+- type: entity
+  id: RandomHumanoidSpawnerNTNCMarineOfficer
+  parent: RandomHumanoidSpawnerERTSecurity
+  name: NTNC Marine Officer
+  suffix: NTNC, Marine, Officer
+  components:
+    - type: Sprite
+      sprite: _Starlight/Markers/jobs.rsi
+      state: obs
+    - type: RandomHumanoidSpawner
+      settings: NTNCConsortiumBlueshieldOfficer
+
+
+- type: randomHumanoidSettings
+  id: EventHumanoidNTNCMarine
+  parent: EventHumanoidMindShielded
+  speciesBlacklist:
+    - Rodentia
+    - IPC
+    - Diona
+    - Resomi
+    - Vox
+    - Avali
+    - Shadekin
+    - Felionoid
+    - Thaven
+    - NeoArachnid
+    - NeoAvali
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoDiona
+    - NeoFelionoid
+    - NeoHuman
+    - NeoMoth
+    - NeoReptilian
+    - NeoResomi
+    - NeoSlimePerson
+    - NeoThaven
+    - NeoVox
+    - NeoVulpkanin
+    - NeoKin
+    - NeoElf
+    - NeoLagomorph
+  components:
+    - type: NoObjectiveTarget
+    - type: AutoImplant
+      implants:
+        - DeathRattleImplantCentcomm
+        - RadioImplantCentcomm
+        - FreedomImplant
+        - MindShieldImplant
