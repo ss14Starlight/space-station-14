@@ -724,6 +724,13 @@ entities:
       - 848
       - 849
       - 1261
+    - type: AccessReader
+      accessListsOriginal:
+      - - Atmospherics
+      access:
+      - - Atmospherics
+      - - Salvage
+      - - SalvageLead
   - uid: 3
     components:
     - type: Transform
