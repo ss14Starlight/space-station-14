@@ -695,7 +695,7 @@
   markingCategory: FaceCoverCover
   speciesRestriction: [NeoAvali]
   sprites:
-  - sprite: _Starlight/Mobs/Customization/proto-avali/led_shapes_face_basic.rsi
+  - sprite: _Starlight/Mobs/Customization/Protogen/proto-avali/led_shapes_face_basic.rsi
     state: face
 
 - type: marking
