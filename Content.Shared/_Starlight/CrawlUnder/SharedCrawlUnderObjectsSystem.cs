@@ -30,7 +30,7 @@ public abstract partial class SharedCrawlUnderObjectsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<CrawlUnderObjectsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, ToggleCrawlingStateEvent>(OnAbilityToggle);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, AttemptClimbEvent>(OnAttemptClimb);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
@@ -86,7 +86,7 @@ public abstract partial class SharedCrawlUnderObjectsSystem : EntitySystem
             args.ModifySpeed(component.SneakSpeedModifier, component.SneakSpeedModifier);
     }
 
-    private void OnStartup(Entity<CrawlUnderObjectsComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<CrawlUnderObjectsComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.ToggleHideAction != null)
             return;
