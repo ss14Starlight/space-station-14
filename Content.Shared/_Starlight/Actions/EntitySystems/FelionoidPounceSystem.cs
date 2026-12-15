@@ -40,7 +40,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     private static readonly TimeSpan _pounceTimeout = TimeSpan.FromSeconds(2);
 
     [SubscribeLocalEvent]
-    private void OnStartup(EntityUid uid, FelionoidPounceComponent comp, ComponentStartup ev)
+    private void OnMapInit(EntityUid uid, FelionoidPounceComponent comp, MapInitEvent ev)
         => _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
     [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, FelionoidPounceComponent comp, ComponentShutdown ev)
