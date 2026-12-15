@@ -624,6 +624,23 @@
       types:
         Blunt: 2
 
+- type: entity
+  id: BulletM443Trace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu]
+  components:
+  - type: HitscanBasicDamage
+    armorPenetration: 0.15
+    damage:
+      types:
+        Piercing: 10
+  - type: HitscanPierce
+    chance: 0.55
+    deviation: 0.15
+    pierceLevel: Wood
+  - type: HitscanRicochet
+    chance: 0.70
+
 ### heavy rifle <<<<<<<<<<<<<<<<<<
 
 - type: entity

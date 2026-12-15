@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseItem
+  id: BaseMagazineBoxM443Big
+  name: ammunition box (5x23mm M443 caseless Full Metal Jacket)
+  components:
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - CartridgeCaselessM443
+    proto: CartridgeM443
+    capacity: 300
+  - type: Item
+    size: Small
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _Starlight/Admeme/NTNC/Weapons/Ammunition/Boxes/m443.rsi
+    layers:
+    - state: base-m443
+      map: ["enum.GunVisualLayers.Base"]
+    - state: magm443-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: magm443
+    steps: 3
+    zeroVisible: false
+  - type: Appearance

@@ -20,6 +20,15 @@
       "name": "mag-3"
     },
     {
+      "name": "magm443-1"
+    },
+    {
+      "name": "magm443-2"
+    },
+    {
+      "name": "magm443-3"
+    },
+    {
       "name": "incendiary"
     },
     {
@@ -33,6 +42,10 @@
     },
     {
       "name": "uranium"
+    }
+    {
+      "name": "base-m443",
+	"copyright": "Taken from cev-eris at https://github.com/discordia-space/CEV-Eris/raw/89456d18dd3e7c330839121e3c6bc8c609700137/icons/obj/ammo.dmi, edited by FishtopherDoe"
     }
   ]
 }

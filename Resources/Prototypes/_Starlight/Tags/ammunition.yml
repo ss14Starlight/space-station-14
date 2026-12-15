@@ -136,3 +136,9 @@
 
 - type: Tag
   id: SpeedLoaderShotgun
+
+- type: Tag
+  id: MagazineLowCaliberM7S
+
+- type: Tag
+  id: CartridgeCaselessM443
