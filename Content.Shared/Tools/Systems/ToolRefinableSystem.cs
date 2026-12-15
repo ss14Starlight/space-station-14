@@ -168,7 +168,7 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         _gib.Gib(uid);
         _destructible.DestroyEntity(uid);
     }
-    
+
     // Starlight start
     private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng, int unitCount)
     {
