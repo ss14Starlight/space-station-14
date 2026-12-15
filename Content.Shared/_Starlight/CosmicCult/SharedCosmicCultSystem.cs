@@ -1,11 +1,15 @@
 using Content.Shared._Starlight.CosmicCult.Components;
 using Content.Shared._Starlight.CosmicCult.Roles;
-using Content.Shared._Starlight.NullSpace.Components;
 using Content.Shared.Antag;
+using Content.Shared.DoAfter;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Physics;
+using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 
 namespace Content.Shared._Starlight.CosmicCult;
@@ -14,6 +18,11 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
 {
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -22,6 +31,9 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentGetStateAttemptEvent>(OnCosmicCultCompGetStateAttempt);
         SubscribeLocalEvent<CosmicCultComponent, ComponentStartup>(DirtyCosmicCultComps);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentStartup>(DirtyCosmicCultComps);
+        SubscribeLocalEvent<CosmicCultComponent, EventCosmicSiphon>(OnCosmicSiphon);
+        SubscribeLocalEvent<CosmicCultComponent, EventCosmicBlank>(OnCosmicBlank);
+        SubscribeLocalEvent<CosmicCultComponent, EventCosmicFragmentation>(OnCosmicFragmentation);
     }
 
     public bool EntityIsCultist(EntityUid user) =>
@@ -88,4 +100,8 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
             Dirty(uid, comp);
         }
     }
+
+    protected virtual void AfterPress(Entity<CosmicCultComponent> uid) { }
+
+    protected virtual void ShuntFromNullSpace(EntityUid target) { }
 }
