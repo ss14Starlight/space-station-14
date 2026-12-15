@@ -468,7 +468,7 @@
   - NTNC2
   - NTNC3
   - NTNC4
-  obeysTo: laws-owner-centcom
+  obeysTo: laws-owner-ntnc
 
 # Xenoroach laws
 - type: siliconLaw
