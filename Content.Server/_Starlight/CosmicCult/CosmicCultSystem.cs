@@ -62,8 +62,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
         SubscribeLocalEvent<CosmicCultVoterEligibilityEvent>(OnCheckEligibility);
 
-        SubscribeLocalEvent<CosmicCultComponent, ComponentInit>(OnStartCultist);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentInit>(OnStartCultLead);
+        SubscribeLocalEvent<CosmicCultComponent, MapInitEvent>(OnStartCultist);
+        SubscribeLocalEvent<CosmicCultLeadComponent, MapInitEvent>(OnStartCultLead);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentShutdown>(OnEndCultLead);
         SubscribeLocalEvent<CosmicCultComponent, GetVisMaskEvent>(OnGetVisMask);
 
@@ -115,7 +115,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the starting powers to the cultist.
     /// </summary>
-    private void OnStartCultist(Entity<CosmicCultComponent> uid, ref ComponentInit args)
+    private void OnStartCultist(Entity<CosmicCultComponent> uid, ref MapInitEvent args)
     {
         foreach (var actionId in uid.Comp.CosmicCultActions)
         {
@@ -129,7 +129,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the Monument summon action to the cult lead.
     /// </summary>
-    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentInit args)
+    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref MapInitEvent args)
         => _actions.AddAction(uid.Owner, ref uid.Comp.CosmicMonumentPlaceActionEntity, uid.Comp.CosmicMonumentPlaceAction, uid);
 
     private void OnEndCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentShutdown args)
