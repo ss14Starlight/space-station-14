@@ -33,6 +33,7 @@ public abstract partial class SharedScentSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SmellerComponent, ComponentInit>(OnSmellerInit);
+        SubscribeLocalEvent<SmellerComponent, MapInitEvent>(OnSmellerMapInit);
         SubscribeLocalEvent<SmellerComponent, ComponentShutdown>(OnSmellerShutdown);
         SubscribeLocalEvent<SmellerComponent, ToggleSniffActionEvent>(OnToggleSniff);
         SubscribeLocalEvent<SmellerComponent, SneezeActionEvent>(OnSneeze);
@@ -54,7 +55,11 @@ public abstract partial class SharedScentSystem : EntitySystem
     /// <param name="component">The newly added SmellerComponent.</param>
     /// <param name="args">Component initialization event args.</param>
     protected virtual void OnSmellerInit(EntityUid uid, SmellerComponent component, ComponentInit args)
-        => Actions.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
+    {
+    }
+
+    private void OnSmellerMapInit(Entity<SmellerComponent> ent, ref MapInitEvent args)
+        => Actions.AddAction(ent, ref ent.Comp.ToggleActionEntity, ent.Comp.ToggleAction);
 
     /// <summary>
     /// virtual so ClientScentSystem can override instead of subscribing to ComponentShutdown again.
