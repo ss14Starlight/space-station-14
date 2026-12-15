@@ -415,18 +415,19 @@ namespace Content.Client.Actions
             if (args.Handled)
                 return;
 
+            var (uid, comp) = ent;
+            if (comp.Event is not {} ev)
+            {
+                var hasWorldTarget = HasComp<WorldTargetActionComponent>(ent);
+                DebugTools.Assert(hasWorldTarget, $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
+                args.Handled = !hasWorldTarget;
+                return;
+            }
+
             args.Handled = true;
 
             if (args.Input.EntityUid is not { Valid: true } entity)
                 return;
-
-            // let world target component handle it
-            var (uid, comp) = ent;
-            if (comp.Event is not {} ev)
-            {
-                DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
-                return;
-            }
 
             var action = args.Action;
             var user = args.User;
