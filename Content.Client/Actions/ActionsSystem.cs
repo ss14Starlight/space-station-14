@@ -418,9 +418,11 @@ namespace Content.Client.Actions
             var (uid, comp) = ent;
             if (comp.Event is not {} ev)
             {
+                // Starlight change start
                 var hasWorldTarget = HasComp<WorldTargetActionComponent>(ent);
                 DebugTools.Assert(hasWorldTarget, $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
                 args.Handled = !hasWorldTarget;
+                // Starlight change end
                 return;
             }
 
