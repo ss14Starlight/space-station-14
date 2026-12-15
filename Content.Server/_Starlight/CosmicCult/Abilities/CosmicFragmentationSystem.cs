@@ -88,6 +88,7 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
 
         RestoreFragmentationCharge(ent);
         UnEmpower(ent);
+        Dirty(ent, ent.Comp);
         _actions.RemoveAction(ent.Owner, ent.Comp.CosmicFragmentationActionEntity);
         ent.Comp.ActionEntities.Remove(ent.Comp.CosmicFragmentationActionEntity);
         ent.Comp.CosmicFragmentationActionEntity = null;
