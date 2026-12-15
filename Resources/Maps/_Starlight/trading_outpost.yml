@@ -5417,6 +5417,17 @@ entities:
       deviceLists:
       - 2
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 844
     components:
     - type: Transform
@@ -5426,6 +5437,17 @@ entities:
       deviceLists:
       - 2
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 845
     components:
     - type: Transform
@@ -5435,6 +5457,17 @@ entities:
       deviceLists:
       - 2
       - 4
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 846
     components:
     - type: Transform
@@ -5444,6 +5477,17 @@ entities:
       deviceLists:
       - 2
       - 4
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 847
     components:
     - type: Transform
@@ -5452,6 +5496,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 4
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 848
     components:
     - type: Transform
@@ -5460,6 +5515,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 849
     components:
     - type: Transform
@@ -5468,6 +5534,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 850
     components:
     - type: Transform
@@ -5477,6 +5554,17 @@ entities:
       deviceLists:
       - 3
       - 5
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 851
     components:
     - type: Transform
@@ -5486,6 +5574,17 @@ entities:
       deviceLists:
       - 3
       - 5
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 852
     components:
     - type: Transform
@@ -5496,6 +5595,17 @@ entities:
       deviceLists:
       - 5
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
 - proto: FirelockEdge
   entities:
   - uid: 853
@@ -5507,6 +5617,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 854
     components:
     - type: Transform
@@ -5516,6 +5637,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
   - uid: 855
     components:
     - type: Transform
@@ -5525,6 +5657,17 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3
+    - type: AccessReader
+      accessListsOriginal:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      access:
+      - - Engineering
+      - - Command
+      - - Paramedic
+      - - Salvage
+      - - SalvageLead
 - proto: FloorDrain
   entities:
   - uid: 856
