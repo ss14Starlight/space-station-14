@@ -74,3 +74,8 @@
   id: NanoTrasenRepresentativeExecutiveCloak
   equipment:
     neck: ClothingNeckCloakNtrExecutive
+
+- type: loadout
+  id: NanoTrasenRepresentativeOperationsCloak
+  equipment:
+    neck: ClothingNeckCloakNtrOperations

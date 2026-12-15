@@ -288,6 +288,7 @@
   loadouts:
     - NanoTrasenRepresentativeCloak
     - NanoTrasenRepresentativeExecutiveCloak
+    - NanoTrasenRepresentativeOperationsCloak
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
