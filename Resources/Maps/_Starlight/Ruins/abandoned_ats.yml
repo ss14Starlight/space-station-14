@@ -23,7 +23,7 @@ tilemap:
   22: FloorDarkPlastic
   14: FloorDarkVerticalSlatsBordered
   12: FloorGlassPlasma
-  0: FloorHullReinforced
+  0: FloorSteelDamaged
   9: FloorMetalDark
   2: FloorMetalDiamond
   13: FloorMiningDark

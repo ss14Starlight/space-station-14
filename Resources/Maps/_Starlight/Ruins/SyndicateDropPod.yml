@@ -16,7 +16,7 @@ tilemap:
   1: Space
   6: FloorDark
   3: FloorDarkMono
-  7: FloorHullReinforced
+  7: FloorRGlass
   2: Lattice
   0: Plating
   4: PlatingDamaged
