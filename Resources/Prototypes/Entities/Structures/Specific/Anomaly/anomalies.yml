@@ -1198,7 +1198,7 @@
         maxAmount: 20
         maxRange: 6
       spawns:
-      - PresentRandomCoal #SL Edit (PresentRandomInsane > PresentRandomCoal)
+      - PresentRandomInsane
   - type: ProjectileAnomaly
     projectilePrototype: DrinkLemonLimeCranberryCan
     minProjectiles: 1
