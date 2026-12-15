@@ -9,7 +9,7 @@ public abstract partial class SharedCosmicCultSystem
 {
     private void OnCosmicFragmentation(Entity<CosmicCultComponent> ent, ref EventCosmicFragmentation args)
     {
-        if (args.Handled || !ent.Comp.CosmicEmpowered || HasComp<ActiveNPCComponent>(args.Target) || !_mobState.IsAlive(args.Target))
+        if (args.Handled || !ent.Comp.CosmicEmpowered || HasComp<ActiveNPCComponent>(args.Target) || _mobState.IsDead(args.Target))
         {
             if (_net.IsServer)
                 _popup.PopupEntity(Loc.GetString("cosmicability-generic-fail"), ent, ent);
