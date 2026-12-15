@@ -37,7 +37,7 @@ public abstract partial class SharedCosmicCultSystem
         if ((HasComp<ActiveNPCComponent>(args.Target) && !IsConvertible(args.Target))
             || HasComp<CosmicCultComponent>(args.Target)
             || !_mobState.IsAlive(args.Target)
-            || (IsConvertible(args.Target) && !_mind.TryGetMind(args.Target, out _, out _))
+            || (IsConvertible(args.Target) && !HasPredictedMind(args.Target))
             || (!HasComp<HumanoidAppearanceComponent>(args.Target) && !IsConvertible(args.Target)))
         {
             if (_net.IsServer)

@@ -4,6 +4,7 @@ using Content.Shared.Antag;
 using Content.Shared.DoAfter;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
@@ -45,6 +46,16 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
     /// </summary>
     public bool IsConvertible(EntityUid? uid) =>
         uid != null && TryComp<CosmicCultConvertibleComponent>(uid, out var comp) && comp.Convertible;
+
+    /// <summary>
+    /// Mind presence for client prediction.
+    /// </summary>
+    private bool HasPredictedMind(EntityUid target)
+    {
+        if (_net.IsServer)
+            return _mind.TryGetMind(target, out _, out _);
+        return TryComp<MindContainerComponent>(target, out var container) && container.HasMind;
+    }
 
     public bool EntitySeesCult(EntityUid user) =>
         EntityIsCultist(user)

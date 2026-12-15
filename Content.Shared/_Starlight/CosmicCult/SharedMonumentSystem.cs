@@ -121,8 +121,7 @@ public abstract partial class SharedMonumentSystem : EntitySystem
     private bool AddEntropy(Entity<MonumentComponent> monument, Entity<CosmicCultComponent> cultist)
     {
         _audio.PlayPredicted(monument.Comp.InfusionSFX, monument, cultist);
-        if (_net.IsServer)
-            _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-inserted", ("count", cultist.Comp.EntropyStored)), cultist, cultist);
+        _popup.PopupPredicted(Loc.GetString("cosmiccult-entropy-inserted", ("count", cultist.Comp.EntropyStored)), null, monument, cultist);
         monument.Comp.TotalEntropy += cultist.Comp.EntropyStored;
         cultist.Comp.EntropyStored = 0;
         Dirty(cultist, cultist.Comp);
@@ -144,11 +143,8 @@ public abstract partial class SharedMonumentSystem : EntitySystem
         Dirty(monument, monument.Comp);
 
         _audio.PlayPredicted(monument.Comp.InfusionSFX, monument, cultist);
-        if (_net.IsServer)
-        {
-            _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-inserted", ("count", quant)), cultist, cultist);
-            QueueDel(entropy);
-        }
+        QueueDel(entropy);
+        _popup.PopupPredicted(Loc.GetString("cosmiccult-entropy-inserted", ("count", quant)), null, monument, cultist);
         AfterInfuse(monument);
         return true;
     }
