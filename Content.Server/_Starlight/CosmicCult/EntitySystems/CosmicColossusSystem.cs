@@ -46,7 +46,7 @@ public sealed partial class CosmicColossusSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<CosmicColossusComponent, ComponentInit>(OnSpawn);
+        SubscribeLocalEvent<CosmicColossusComponent, MapInitEvent>(OnSpawn);
         SubscribeLocalEvent<CosmicColossusComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<CosmicColossusComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<CosmicColossusComponent, GibbedBeforeDeletionEvent>(OnGibbed);
@@ -89,7 +89,7 @@ public sealed partial class CosmicColossusSystem : EntitySystem
         }
     }
 
-    private void OnSpawn(Entity<CosmicColossusComponent> ent, ref ComponentInit args) // I WANT THIS BIG GUY HURLED TOWARDS THE STATION
+    private void OnSpawn(Entity<CosmicColossusComponent> ent, ref MapInitEvent args) // I WANT THIS BIG GUY HURLED TOWARDS THE STATION
     {
         ent.Comp.DeathTimer = _timing.CurTime + ent.Comp.DeathWait;
         var station = _station.GetStationInMap(Transform(ent).MapID);
