@@ -171,6 +171,7 @@
   - SyndieCap
   - GreyFedoraA
   - SolidHeadband
+  - AssistantTacticalMaidHeadband
   - GreytideBizarreAdventures
   - BrimHat
   - FeatheredHat
@@ -348,6 +349,8 @@
   name: loadout-group-magistrate-neck
   minLimit: 0
   loadouts:
+    - MagistrateCloak
+    - MagistrateCeremonialCloak
     - MagistrateMantle
 
 - type: loadoutGroup
@@ -744,6 +747,8 @@
   - CommonSatchel
   - CommonDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: MiningSpecialistPDA
@@ -805,6 +810,8 @@
   - BotanistHead
   - BotanistBandana
   - ChefHead
+  - ServiceWorkerSolidHeadband
+  - ServiceWorkerTacticalMaidHeadband
 
 - type: loadoutGroup
   id: ServiceWorkerJumpsuit

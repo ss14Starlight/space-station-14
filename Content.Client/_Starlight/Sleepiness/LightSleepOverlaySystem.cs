@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Sleepiness.Systems;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -7,23 +8,28 @@ namespace Content.Client._Starlight.Sleepiness;
 
 public sealed partial class LightSleepOverlaySystem : EntitySystem
 {
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private LightSleepSystem _lightSleep = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    private LightSleepSonarOverlay _sonarOverlay = default!;
-    private EntityUid? _lastLocalEntity;
+    private RemoteControlInterface _remoteControl = default!;
+    private LocalLightSleepSonarOverlay _localSonarOverlay = default!;
+    private RemoteLightSleepSonarOverlay _remoteSonarOverlay = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        _sonarOverlay = new LightSleepSonarOverlay();
+        _remoteControl = EntityManager.System<RemoteControlInterface>();
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
+        _localSonarOverlay = new LocalLightSleepSonarOverlay();
+        _remoteSonarOverlay = new RemoteLightSleepSonarOverlay();
     }
 
     public override void Shutdown()
     {
-        RemoveSonarOverlay();
+        _remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
+        RemoveSonarOverlays();
         base.Shutdown();
     }
 
@@ -34,34 +40,51 @@ public sealed partial class LightSleepOverlaySystem : EntitySystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        var localEntity = _player.LocalEntity;
-        if (localEntity != _lastLocalEntity)
-        {
-            _lastLocalEntity = localEntity;
-            RemoveSonarOverlay();
-        }
+        RefreshOverlays();
+    }
 
-        if (localEntity is not { } player)
-            return;
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
+        => RefreshOverlays();
 
-        var shouldShow = _lightSleep.IsLightSleepActive(player);
-        if (shouldShow)
+    private void RefreshOverlays()
+    {
+        var localViewer = _player.LocalEntity;
+        var remoteViewer = _remoteControl.RemoteViewportEntity;
+        if (remoteViewer == localViewer)
+            remoteViewer = null;
+
+        UpdateViewerOverlay(_localSonarOverlay, localViewer);
+        UpdateViewerOverlay(_remoteSonarOverlay, remoteViewer);
+    }
+
+    private void UpdateViewerOverlay<TOverlay>(TOverlay overlay, EntityUid? viewer)
+        where TOverlay : LightSleepSonarOverlay
+    {
+        EntityUid? activeViewer = viewer is { } entity && _lightSleep.IsLightSleepActive(entity)
+            ? entity
+            : null;
+        overlay.SetViewer(activeViewer);
+
+        if (activeViewer != null)
         {
-            if (!_overlayManager.HasOverlay<LightSleepSonarOverlay>())
-                _overlayManager.AddOverlay(_sonarOverlay);
+            if (!_overlayManager.HasOverlay<TOverlay>())
+                _overlayManager.AddOverlay(overlay);
         }
-        else
+        else if (_overlayManager.HasOverlay<TOverlay>())
         {
-            RemoveSonarOverlay();
+            _overlayManager.RemoveOverlay(overlay);
         }
     }
 
-    private void RemoveSonarOverlay()
+    private void RemoveSonarOverlays()
     {
-        if (_overlayManager.HasOverlay<LightSleepSonarOverlay>())
-        {
-            _overlayManager.RemoveOverlay(_sonarOverlay);
-            _sonarOverlay.ResetSleepSession();
-        }
+        _localSonarOverlay.SetViewer(null);
+        _remoteSonarOverlay.SetViewer(null);
+
+        if (_overlayManager.HasOverlay<LocalLightSleepSonarOverlay>())
+            _overlayManager.RemoveOverlay(_localSonarOverlay);
+
+        if (_overlayManager.HasOverlay<RemoteLightSleepSonarOverlay>())
+            _overlayManager.RemoveOverlay(_remoteSonarOverlay);
     }
 }

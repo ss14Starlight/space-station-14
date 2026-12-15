@@ -1264,7 +1264,6 @@
         Slash: 0.1
         Piercing: 0.1
         Heat: 0.1
-        Cold: 0.1 #starlight
         Radiation: 0.1
         Caustic: 0.1
     # Starlight-start

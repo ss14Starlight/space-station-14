@@ -119,8 +119,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         if (ent.Comp.FireModes.Count < 2)
             return;
 
-        var index = (ent.Comp.CurrentFireMode + 1) % ent.Comp.FireModes.Count;
-        TrySetFireMode(ent, index, user);
+        CycleFireMode(ent, user); // Starlight
     }
 
     public bool TrySetFireMode(Entity<BatteryWeaponFireModesComponent> ent, int index, EntityUid? user = null)
@@ -163,15 +162,6 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         {
             if (ammoProvider is BatteryAmmoProviderComponent projectileAmmo)
             {
-                var oldFireCost = projectileAmmo.FireCost;
-                projectileAmmo.Prototype = fireMode.Prototype;
-                projectileAmmo.FireCost = fireMode.FireCost;
-
-                float fireCostDiff = (float)fireMode.FireCost / (float)oldFireCost;
-                projectileAmmo.Shots = (int)Math.Round(projectileAmmo.Shots / fireCostDiff);
-                projectileAmmo.Capacity = (int)Math.Round(projectileAmmo.Capacity / fireCostDiff);
-                Dirty(ent, projectileAmmo);
-
                 if (user != null && _prototypeManager.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
                     _popupSystem.PopupPredicted(Loc.GetString("gun-set-fire-mode-popup", ("mode", prototype.Name)), ent, user);
             }
@@ -249,14 +239,33 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         CycleFireMode(ent, args.User);
     }
 
-    private void CycleFireMode(Entity<BatteryWeaponFireModesComponent> ent, EntityUid user)
+    private void CycleFireMode(Entity<BatteryWeaponFireModesComponent> ent, EntityUid? user)
     {
         if (ent.Comp.FireModes.Count < 2)
             return;
 
-        var index = (ent.Comp.CurrentFireMode + 1) % ent.Comp.FireModes.Count;
+        if ((user != null) && !_accessReaderSystem.IsAllowed(user.Value, ent))
+            return;
 
-        SetFireMode(ent, index, user);
+        for (var i = 1; i < ent.Comp.FireModes.Count; i++)
+        {
+            var index = (ent.Comp.CurrentFireMode + i) % ent.Comp.FireModes.Count;
+            var fireMode = ent.Comp.FireModes[index];
+
+            if (fireMode.Conditions != null)
+            {
+                if (user == null)
+                    continue;
+
+                var conditionArgs = new FireModeConditionConditionArgs(user.Value, ent, fireMode, EntityManager);
+
+                if (!fireMode.Conditions.All(condition => condition.Condition(conditionArgs)))
+                    continue;
+            }
+
+            SetFireMode(ent, index, user);
+            return;
+        }
     }
 
     [SubscribeLocalEvent]

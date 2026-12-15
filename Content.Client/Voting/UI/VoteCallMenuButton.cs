@@ -1,4 +1,5 @@
-﻿using Robust.Client.UserInterface.Controls;
+﻿using Content.Client._Starlight.Voting.UI;
+using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.Voting.UI
 {
@@ -10,7 +11,7 @@ namespace Content.Client.Voting.UI
     {
         [Dependency] private IVoteManager _voteManager = default!;
 
-        private VoteCallMenu? _voteCallMenu;
+        private VoteCallWindow? _voteCallMenu; // Starlight-edit
 
         public VoteCallMenuButton()
         {
@@ -29,7 +30,7 @@ namespace Content.Client.Voting.UI
                 return;
             }
 
-            _voteCallMenu = new VoteCallMenu();
+            _voteCallMenu = new VoteCallWindow(); // Starlight-edit
             _voteCallMenu.OnClose += () => Pressed = false;
             _voteCallMenu.OpenCentered();
         }
@@ -49,7 +50,7 @@ namespace Content.Client.Voting.UI
             if (_voteCallMenu is { IsOpen: true })
                 _voteCallMenu.Close();
 
-            _voteManager.CanCallVoteChanged += UpdateCanCall;
+            _voteManager.CanCallVoteChanged -= UpdateCanCall; // Starlight-edit
         }
 
         private void UpdateCanCall(bool canCall)

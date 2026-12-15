@@ -113,6 +113,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         InitializeBattery();
         InitializeCartridge();
         InitializeChamberMagazine();
+        InitializeCustomAmmoCounter();
         InitializeMagazine();
         InitializeRevolver();
         InitializeBasicEntity();
@@ -457,7 +458,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                 // Don't spam safety sounds at gun fire rate, play it at a reduced rate.
                 // May cause prediction issues? Needs more tweaking
                 gun.Comp.NextFire = TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.Comp.NextFire.TotalSeconds));
-                Audio.PlayPredicted(gun.Comp.SoundEmpty, gun, user);
+                PlayPredictedAudio(gun.Comp.SoundEmpty, gun, user); // Starlight
                 return false;
             }
 
@@ -576,6 +577,9 @@ public abstract partial class SharedGunSystem : EntitySystem
             Projectiles.SetShooter(uid, projectile, shooter.Value);
 
         TransformSystem.SetWorldRotation(uid, direction.ToWorldAngle() + projectile.Angle);
+
+        var ev = new ProjectileShotEvent();
+        RaiseLocalEvent(uid, ref ev);
     }
 
     protected abstract void Popup(string message, EntityUid? uid, EntityUid? user);
@@ -758,7 +762,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         {
             // Starlight-edit: start
             if (user != null)
-                Audio.PlayPredicted(cartridge.EjectSound, entity, user, EjectSoundParams);
+                PlayPredictedAudio(cartridge.EjectSound, entity, user, EjectSoundParams); // Starlight
             else
                 Audio.PlayPvs(cartridge.EjectSound, entity, EjectSoundParams);
             // Starlight-edit: end
@@ -1007,6 +1011,7 @@ public enum AmmoVisuals : byte
     AmmoCount,
     AmmoMax,
     HasAmmo, // used for generic visualizers. c# stuff can just check ammocount != 0
+    IsFull, // used for generic visualizers. c# stuff can just check ammocount == ammomax
     MagLoaded,
     BoltClosed,
 }

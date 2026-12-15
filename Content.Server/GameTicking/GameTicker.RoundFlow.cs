@@ -600,12 +600,18 @@ namespace Content.Server.GameTicking
                 listOfPlayerInfoFinal.Length,
                 listOfPlayerInfoFinal,
                 sound
-            );
+            )
+            // Starlight-start
+            {
+                CardsText = textEv.CardsText
+            };
+            // Starlight-end
             RaiseNetworkEvent(roundEndMessageEvent);
             RaiseLocalEvent(roundEndMessageEvent);
 
             _replayRoundPlayerInfo = listOfPlayerInfoFinal;
             _replayRoundText = roundEndText;
+            _replayCardsText = textEv.CardsText; // Starlight-edit
         }
 
         private async void SendRoundEndDiscordMessage()
@@ -1005,7 +1011,7 @@ namespace Content.Server.GameTicking
     /// <summary>
     ///     Event raised to allow subscribers to add text to the round end summary screen.
     /// </summary>
-    public sealed class RoundEndTextAppendEvent
+    public sealed partial class RoundEndTextAppendEvent // Starlight-edit
     {
         private bool _doNewLine;
 
