@@ -513,8 +513,6 @@
   categories:
   - SalvageMercenaryEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 3
   - !type:BuyerAccessCondition
 
 - type: listing
@@ -575,6 +573,8 @@
   categories:
   - SalvageMercenaryEquipment
   conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
   - !type:BuyerAccessCondition
 
 - type: listing
