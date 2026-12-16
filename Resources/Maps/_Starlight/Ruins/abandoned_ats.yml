@@ -2466,11 +2466,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 44.5,7.5
-  - uid: 295
-    components:
-    - type: Transform
-      parent: 1
-      pos: 45.5,9.5
   - uid: 296
     components:
     - type: Transform
