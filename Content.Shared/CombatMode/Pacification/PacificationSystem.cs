@@ -51,7 +51,7 @@ public sealed partial class PacificationSystem : EntitySystem
         reason = null;
         return true;
     }
-*/ 
+*/
 #endregion
 
     private void ShowPopup(Entity<PacifiedComponent> user, EntityUid target, string reason)
