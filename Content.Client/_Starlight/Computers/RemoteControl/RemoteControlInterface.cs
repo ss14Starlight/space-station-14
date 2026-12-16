@@ -1,5 +1,7 @@
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared.Hands;
+using Content.Shared.Hands.Components;
 using Content.Shared.Shuttles.Components;
 using Content.Client.Viewport;
 using Robust.Client.Graphics;
@@ -27,6 +29,7 @@ public sealed partial class RemoteControlInterface : EntitySystem
     private RemoteControlConsoleWindow? _window;
     private string? _previousInputContext;
     private bool _remoteShuttleInputContextActive;
+    private EntityUid? _pendingEquipmentRefresh;
     private TimeSpan _nextRemoteAlertUpdate;
     private readonly List<PendingBuiWindowOpen> _pendingBuiWindowOpens = [];
     private readonly List<PendingRemoteBuiOpen> _pendingRemoteBuiOpens = [];
@@ -46,6 +49,7 @@ public sealed partial class RemoteControlInterface : EntitySystem
     public event Action<EntityUid?>? RemoteViewportEntityChanged;
     public event Action<EntityUid, bool, bool, RemoteControlInteractionAction>? InteractionRequested;
     public event Action<string>? ItemConstructionRequested;
+    internal event Action<EntityUid>? RemoteEquipmentStateChanged;
 
     public override void Initialize()
     {
@@ -165,6 +169,14 @@ public sealed partial class RemoteControlInterface : EntitySystem
             args.IsPredicted = true;
     }
 
+    [SubscribeLocalEvent]
+    private void OnRemoteHandCountChanged(Entity<HandsComponent> entity, ref HandCountChangedEvent args)
+    {
+        // A toolset change can rebuild several hands in one tick.
+        if (entity.Owner == ViewedEntity)
+            _pendingEquipmentRefresh = entity.Owner;
+    }
+
     public void SetStatusWindow(RemoteControlConsoleWindow? window)
     {
         _window = window;
@@ -253,6 +265,13 @@ public sealed partial class RemoteControlInterface : EntitySystem
 
         var curTime = IoCManager.Resolve<IGameTiming>().CurTime;
         PrunePendingBuiOpens(curTime);
+
+        if (_pendingEquipmentRefresh is { } remoteEntity)
+        {
+            _pendingEquipmentRefresh = null;
+            if (remoteEntity == ViewedEntity)
+                RemoteEquipmentStateChanged?.Invoke(remoteEntity);
+        }
 
         if (_window is not { Disposed: false } window)
             return;
