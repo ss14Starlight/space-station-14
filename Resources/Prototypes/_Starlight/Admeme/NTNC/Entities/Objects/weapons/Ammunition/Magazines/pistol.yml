@@ -1,0 +1,22 @@
+- type: entity
+  id: MagazineM443M7S
+  name: M7S magazine (5x23mm M443 caseless FMJ)
+  parent: MagazinePistolSubMachineGunTopMounted
+  description: A side loaded magazine dedicated to the M7S Ventilator, holds 60 rounds of 5x23 M443 caseless FMJ rounds.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeM443
+    capacity: 60
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazines/M7S_magazine.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+  - type: Tag
+    tags:
+      - MagazineM443M7S

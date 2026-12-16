@@ -148,7 +148,7 @@
 
 - type: entity
   id: CartridgeM443
-  name: cartridge (5x23mm M443 caseless Full Metal Jacket)
+  name: cartridge (5x23mm M443 caseless FMJ)
   parent: BaseCartridgeCaselessRifle
   components:
   - type: CartridgeAmmo
