@@ -18,7 +18,7 @@
   - type: Clothing
     sprite: _Starlight/Admeme/ETO/weapons/g36/g36.rsi
   - type: Gun
-    fireRate: 5.5
+    fireRate: 5
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/m90.ogg
   - type: ChamberMagazineAmmoProvider
@@ -82,7 +82,6 @@
   - type: Clothing
     sprite: _Starlight/Admeme/ETO/weapons/m77b1/m77.rsi
   - type: Gun
-    fireRate: 5.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
     shotsPerBurst: 3
@@ -147,7 +146,7 @@
     maxAngleDivider: 2.8
     angleIncreaseDivider: 3.3
   - type: Gun
-    fireRate: 5
+    fireRate: 4.5
     availableModes:
     - FullAuto
     - SemiAuto
