@@ -4,3 +4,5 @@
   - type: Construction
     graph: OreBox
     node: orebox
+  - type: StaticPrice
+    price: 0

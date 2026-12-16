@@ -5,7 +5,7 @@
     - node: start
       edges:
         - to: miningWindow
-          steps: 
+          steps:
             - material: MetalRod
               amount: 4
             - material: ReinforcedGlass
@@ -42,5 +42,3 @@
               doAfter: 4
             - tool: Anchoring
               doAfter: 1
-
-        

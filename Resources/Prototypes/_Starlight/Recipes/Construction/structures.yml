@@ -523,7 +523,7 @@
 - type: construction
   id: WallMining
   name: construction-recipe-mining-wall
-  graph: MiningWalls
+  graph: Girder
   startNode: start
   targetNode: miningWall
   category: construction-category-structures
@@ -537,9 +537,61 @@
 - type: construction
   id: WallMiningDiagonal
   name: construction-recipe-diagonal-mining-wall
-  graph: MiningWalls
+  graph: DiagonalGirder
   startNode: start
   targetNode: diagonalminingWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ReinforcedWallDiagonal
+  graph: DiagonalGirder
+  startNode: start
+  targetNode: reinforcedWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: WallDiagonal
+  graph: DiagonalGirder
+  startNode: start
+  targetNode: diagonalWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: DiagonalGirder
+  graph: DiagonalGirder
+  startNode: start
+  targetNode: diagonalGirder
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: DiagonalReinforcedGirder
+  graph: DiagonalGirder
+  startNode: start
+  targetNode: reinforcedDiagonalGirder
   category: construction-category-structures
   objectType: Structure
   placementMode: SnapgridCenter

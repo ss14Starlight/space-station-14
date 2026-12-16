@@ -1,9 +1,9 @@
 - type: constructionGraph
   id: ShuttleWindowDiagonal
   start: start
-  graph: 
+  graph:
     - node: start
-      edges:  
+      edges:
         - to: shuttleWindowDiagonal
           steps:
             - material: Plasteel
@@ -46,11 +46,11 @@
 - type: constructionGraph
   id: MiningWindowDiagonal
   start: start
-  graph: 
+  graph:
     - node: start
-      edges:  
+      edges:
         - to: miningWindowDiagonal
-          steps: 
+          steps:
             - material: MetalRod
               amount: 4
             - material: ReinforcedGlass
