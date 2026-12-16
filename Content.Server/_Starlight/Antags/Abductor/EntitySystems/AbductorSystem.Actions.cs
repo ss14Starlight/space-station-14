@@ -132,10 +132,9 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        // Check again if abductor is stunned, cuffed, or dead during DoAfter
+        // Check again if abductor is stunned or cuffed during DoAfter
         if (HasComp<StunnedComponent>(ent) ||
-            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))) ||
-            _mobState.IsDead(ent))
+            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))))
             return;
 
         Return(ent, ent.Comp, null);
@@ -146,10 +145,9 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        // Check again if abductor is stunned, cuffed, or dead during DoAfter
+        // Check again if abductor is stunned or cuffed during DoAfter
         if (HasComp<StunnedComponent>(ent) ||
-            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))) ||
-            _mobState.IsDead(ent))
+            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))))
             return;
 
         Return(ent, null, ent.Comp);
