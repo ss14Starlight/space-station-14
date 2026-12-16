@@ -1,4 +1,5 @@
 remote-control-target-player-controlled = Remote control is unavailable while directly controlled.
+remote-control-target-station-ai-only = Only a player-controlled station AI can control this interface.
 remote-control-target-already-controlled = This entity is already under remote control.
 remote-control-control-taken-over = Another remote controller has taken control of this entity.
 remote-control-console-title = Remote control

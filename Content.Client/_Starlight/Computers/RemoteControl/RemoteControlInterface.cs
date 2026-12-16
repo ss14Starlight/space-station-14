@@ -5,6 +5,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Physics;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -154,7 +155,7 @@ public sealed partial class RemoteControlInterface : EntitySystem
     [SubscribeLocalEvent]
     private void OnUpdateIsPredicted(Entity<PhysicsComponent> entity, ref UpdateIsPredictedEvent args)
     {
-        if (ControlledEntity == entity.Owner)
+        if (ControlledEntity == entity.Owner && entity.Comp.BodyType == BodyType.KinematicController)
             args.IsPredicted = true;
     }
 

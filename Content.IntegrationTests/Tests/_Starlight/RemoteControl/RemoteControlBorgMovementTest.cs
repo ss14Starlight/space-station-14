@@ -61,6 +61,7 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
             parent: AiInterfaceCube
             components:
             -   type: RemoteControlBrain
+                stationAiOnly: false
         """;
 
     protected override string PlayerPrototype => "RemoteControlBorgMovementTestAI";

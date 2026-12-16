@@ -2,7 +2,7 @@
   parent: [ BaseItem, BaseSiliconLanguages ]
   id: AiInterfaceCube
   name: AI Interface
-  description: An artificial brain capable of allowing remote AI takeover.
+  description: An artificial brain that allows station AI control and shunting. Its camera can be viewed using its remote control channel.
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Specific/Robotics/mmi.rsi
@@ -49,4 +49,8 @@
         components:
         - SecretStash
     - type: StationAIShunt # allow shunting into this brain.
+    - type: RemoteControlBrain
+      stationAiOnly: true
+    - type: DeviceLinkSink
+      ports: [ RemoteControlControllable ]
     - type: LanguageSpeaker

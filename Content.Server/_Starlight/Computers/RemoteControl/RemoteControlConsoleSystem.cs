@@ -52,6 +52,7 @@ using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
@@ -556,6 +557,34 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
         targetComponent.RemoteBrain = brain;
         Dirty(target, targetComponent);
+
+        if (!TryComp<RemoteControlBrainComponent>(brain, out var remoteBrain) || !remoteBrain.StationAiOnly)
+            return;
+
+        var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (console.RemoteBrain != brain)
+                continue;
+
+            foreach (var user in console.Users)
+            {
+                if (!_playerManager.TryGetSessionByEntity(user, out var session))
+                    continue;
+
+                RemoveRemotePvsOverrides(brain, user, session);
+                _viewSubscriber.RemoveViewSubscriber(brain, session);
+                AddRemotePvsOverrides(target, user, session);
+                _viewSubscriber.AddViewSubscriber(target, session);
+            }
+
+            if (console.Controller is not { } controller)
+                continue;
+
+            SetController(consoleUid, console, null, brain, false, keepToyActive: true);
+            if (!SetController(consoleUid, console, controller, target, false))
+                DeactivateToyRemote(consoleUid, console, controller);
+        }
     }
 
     private bool RemoveRemoteControlInterfaceTarget(EntityUid target, EntityUid brain)
@@ -1024,6 +1053,28 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
                 consoleUid,
                 controller,
                 console.PreviousRelayEntity);
+            SetController(consoleUid, console, null, remoteEntity);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStationAiControllerDetached(Entity<StationAiHeldComponent> ai, ref PlayerDetachedEvent args)
+        => ReleaseStationAiOnlyControl(ai.Owner);
+
+    [SubscribeLocalEvent]
+    private void OnStationAiControllerShutdown(Entity<StationAiHeldComponent> ai, ref ComponentShutdown args)
+        => ReleaseStationAiOnlyControl(ai.Owner);
+
+    private void ReleaseStationAiOnlyControl(EntityUid controller)
+    {
+        var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (console.Controller != controller
+                || !RequiresStationAi(console)
+                || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var remoteEntity))
+                continue;
+
             SetController(consoleUid, console, null, remoteEntity);
         }
     }
@@ -1921,7 +1972,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         if (controller is { } controlRequester
             && remoteEntity is { } controlledEntity
             && (!CanRemoteControlTarget(consoleUid, controlledEntity, controlRequester, component)
-                || !IsKinematicControllerBody(controlledEntity)))
+                || !CanControlRemoteEntity(controlledEntity, component)))
         {
             if (refreshUi)
                 RefreshRemoteState(consoleUid, component, controlledEntity);
@@ -2056,7 +2107,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         }
 
         if (controller is { } newController
-            && _sharedRemoteControl.TryGetBody((consoleUid, component), out var body))
+            && _sharedRemoteControl.TryGetBody((consoleUid, component), out var body)
+            && IsKinematicControllerBody(body))
         {
             if (TryComp<RelayInputMoverComponent>(newController, out var existingRelay))
                 component.PreviousRelayEntity = existingRelay.RelayEntity;
@@ -2149,12 +2201,31 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         => TryComp<PhysicsComponent>(entity, out var physics)
             && physics.BodyType == BodyType.KinematicController;
 
+    private bool RequiresStationAi(RemoteControlConsoleComponent console)
+        => TryComp<RemoteControlBrainComponent>(console.RemoteBrain, out var brain) && brain.StationAiOnly;
+
+    private bool CanControlRemoteEntity(EntityUid remoteEntity, RemoteControlConsoleComponent console)
+        => IsKinematicControllerBody(remoteEntity)
+            || (console.RemoteBrain == remoteEntity && RequiresStationAi(console));
+
     private bool CanRemoteControlTarget(
         EntityUid consoleUid,
         EntityUid remoteEntity,
         EntityUid controller,
         RemoteControlConsoleComponent console)
     {
+        if (RequiresStationAi(console)
+            && (!HasComp<StationAiHeldComponent>(controller)
+                || !_playerManager.TryGetSessionByEntity(controller, out _)))
+        {
+            PopupRemoteControlMessage(
+                Loc.GetString("remote-control-target-station-ai-only"),
+                consoleUid,
+                controller,
+                console.PreviousRelayEntity);
+            return false;
+        }
+
         if (!HasComp<ActorComponent>(remoteEntity)
             || console.RemoteControlPower > PlayerPossessionRemoteControlPower)
             return true;
