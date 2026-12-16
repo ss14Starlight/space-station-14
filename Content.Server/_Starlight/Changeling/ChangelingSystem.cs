@@ -128,7 +128,7 @@ public sealed partial class ChangelingSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ChangelingComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<ChangelingComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ChangelingComponent, MobStateChangedEvent>(OnMobStateChange);
         SubscribeLocalEvent<ChangelingComponent, DamageChangedEvent>(OnDamageChange);
         SubscribeLocalEvent<ChangelingComponent, ComponentRemove>(OnComponentRemove);
@@ -574,7 +574,7 @@ public sealed partial class ChangelingSystem : EntitySystem
 
     #region Event Handlers
 
-    private void OnStartup(EntityUid uid, ChangelingComponent comp, ref ComponentStartup args)
+    private void OnMapInit(EntityUid uid, ChangelingComponent comp, ref MapInitEvent args)
     {
         RemComp<HungerComponent>(uid);
         RemComp<ThirstComponent>(uid);
