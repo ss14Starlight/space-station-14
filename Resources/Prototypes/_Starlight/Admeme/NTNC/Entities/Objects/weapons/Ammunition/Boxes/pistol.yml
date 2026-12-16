@@ -1,7 +1,7 @@
 - type: entity
   parent: BaseItem
   id: BaseMagazineBoxM443Big
-  name: ammunition box (5x23mm M443 caseless Full Metal Jacket)
+  name: ammunition box (5x23mm M443 caseless FMJ)
   components:
   - type: BallisticAmmoProvider
     mayTransfer: true
