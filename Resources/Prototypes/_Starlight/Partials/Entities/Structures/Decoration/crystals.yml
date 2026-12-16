@@ -9,3 +9,4 @@
     thresholds:
       0: Alive
       20: Dead
+  - type: PacifismAllowedTarget

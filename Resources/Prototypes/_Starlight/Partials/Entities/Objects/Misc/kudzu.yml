@@ -25,6 +25,7 @@
       10: Dead
   - type: NpcFactionMember
     factions: !Clear [Floral]
+  - type: PacifismAllowedTarget
 
 - type: !PartialOnly entity
   id: KudzuFlowerFriendly
@@ -53,6 +54,7 @@
     thresholds:
       0: Alive
       10: Dead
+  - type: PacifismAllowedTarget
 
 - type: !PartialOnly entity
   id: FleshKudzu
@@ -81,9 +83,11 @@
     thresholds:
       0: Alive
       40: Dead
+  - type: PacifismAllowedTarget
 
 - type: !PartialOnly entity
   id: ClownKudzu
   components:
   - type: NpcFactionMember
     factions: !Clear [HonkHostile]
+  - type: PacifismAllowedTarget
