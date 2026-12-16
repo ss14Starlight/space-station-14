@@ -7,6 +7,9 @@
   - type: BallisticAmmoProvider
     proto: CartridgeM443
     capacity: 60
+    whitelist:
+      tags:
+        - CartridgeCaselessM443
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazines/M7S_magazine.rsi
     layers:
