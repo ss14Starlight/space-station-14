@@ -30,6 +30,14 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private readonly SoundSpecifier _sendSound = new SoundPathSpecifier("/Audio/Voice/Human/wilhelm_scream.ogg");
     private readonly SoundSpecifier _alienTeleport = new SoundPathSpecifier("/Audio/_Starlight/Misc/alien_teleport.ogg");
+    private readonly SoundSpecifier _vestLockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg")
+    {
+        Params = AudioParams.Default.WithVolume(-5f),
+    };
+    private readonly SoundSpecifier _vestUnlockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_off.ogg")
+    {
+        Params = AudioParams.Default.WithVolume(-5f),
+    };
 
     public void InitializeConsole()
     {
@@ -99,12 +107,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnVestLockBuiMsg(Entity<AbductorConsoleComponent> ent, ref AbductorLockBuiMsg args)
     {
-        if (ent.Comp.Armor is not null && GetEntity(ent.Comp.Armor.Value) is EntityUid armor)
+        if (ent.Comp.Armor is not null
+            && GetEntity(ent.Comp.Armor.Value) is EntityUid armor
+            && TryComp<AbductorVestComponent>(armor, out var vest))
         {
-            if (TryComp<UnremoveableComponent>(armor, out var unremoveable))
-                RemComp(armor, unremoveable);
-            else
-                AddComp<UnremoveableComponent>(armor);
+            vest.Locked = !vest.Locked;
+            Dirty(armor, vest);
+            _audioSystem.PlayPvs(vest.Locked ? _vestLockSound : _vestUnlockSound, armor);
         }
     }
 
@@ -194,6 +203,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         var @event = new AbductorAttractDoAfterEvent(GetNetCoordinates(telepadXform.Coordinates), GetNetEntity(target), dispencer.Value);
         ent.Comp.Target = null;
+        UpdateGui(null, ent);
         var doAfter = new DoAfterArgs(EntityManager, args.Actor, TimeSpan.FromSeconds(3), @event, args.Actor)
         {
             BreakOnDamage = false,
@@ -301,8 +311,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         if (computer.Comp.Armor != null)
         {
-            if (HasComp<UnremoveableComponent>(GetEntity(computer.Comp.Armor.Value)))
-                armorLock = true;
+            if (TryComp<AbductorVestComponent>(GetEntity(computer.Comp.Armor.Value), out var vestComp))
+                armorLock = vestComp.Locked;
 
             if (TryComp<ItemSwitchComponent>(GetEntity(computer.Comp.Armor.Value), out var switchVest)
                 && Enum.TryParse<AbductorArmorModeType>(switchVest.State, ignoreCase: true, out var state))

@@ -25,6 +25,8 @@ public sealed partial class AbductorConsoleBui : BoundUserInterface
     private AbductorArmorModeType _armorMode = AbductorArmorModeType.Stealth;
     [ViewVariables]
     private int _balance = 0;
+    [ViewVariables]
+    private ViewType _currentView = ViewType.Teleport;
     public AbductorConsoleBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
 
@@ -45,7 +47,7 @@ public sealed partial class AbductorConsoleBui : BoundUserInterface
     {
         TryInitWindow();
 
-        View(ViewType.Teleport);
+        View(_currentView);
 
         RefreshUI();
 
@@ -244,8 +246,12 @@ public sealed partial class AbductorConsoleBui : BoundUserInterface
         _window.DisabledPanel.Visible = true;
         if (_window.DisabledLabel.GetMessage() is null)
         {
+            var header = new FormattedMessage();
+            header.AddMarkupOrThrow(Loc.GetString("abductor-need-armor-header"));
+            _window.DisabledHeaderLabel.SetMessage(header);
+
             var text = new FormattedMessage();
-            text.AddMarkupOrThrow(Loc.GetString("abductor-need-armor"));
+            text.AddMarkupOrThrow(Loc.GetString("abductor-need-armor-body"));
             _window.DisabledLabel.SetMessage(text);
         }
 
@@ -256,6 +262,8 @@ public sealed partial class AbductorConsoleBui : BoundUserInterface
     {
         if (_window == null)
             return;
+
+        _currentView = type;
 
         _window.TeleportTabButton.Parent!.Margin = new Thickness(0, 0, 0, 10);
 

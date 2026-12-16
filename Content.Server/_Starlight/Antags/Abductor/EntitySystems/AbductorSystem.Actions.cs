@@ -248,10 +248,16 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         var pocket1PossibleGizmo = pocket1.ContainedEntity;
         var pocket2PossibleGizmo = pocket2.ContainedEntity;
 
-        if (TryComp<AbductorGizmoComponent>(pocket1PossibleGizmo, out var pocket1Gizmo))
+        if (pocket1PossibleGizmo is { } pocket1Entity && TryComp<AbductorGizmoComponent>(pocket1Entity, out var pocket1Gizmo))
+        {
             pocket1Gizmo.Target = GetNetEntity(ev.Target);
-        else if (TryComp<AbductorGizmoComponent>(pocket2PossibleGizmo, out var pocket2Gizmo))
+            Dirty(pocket1Entity, pocket1Gizmo);
+        }
+        else if (pocket2PossibleGizmo is { } pocket2Entity && TryComp<AbductorGizmoComponent>(pocket2Entity, out var pocket2Gizmo))
+        {
             pocket2Gizmo.Target = GetNetEntity(ev.Target);
+            Dirty(pocket2Entity, pocket2Gizmo);
+        }
         else
         {
             _popup.PopupEntity(Loc.GetString("abductor-gizmo-mark-no-gizmo"), anchor, ev.Performer);

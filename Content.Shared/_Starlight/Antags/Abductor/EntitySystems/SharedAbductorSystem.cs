@@ -1,6 +1,9 @@
 using System.Linq;
 using Content.Shared._Starlight.Access;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared.Examine;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Inventory.Events;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
@@ -17,11 +20,63 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         SubscribeLocalEvent<AbductorExperimentatorComponent, EntInsertedIntoContainerMessage>(OnInsertedContainer);
         SubscribeLocalEvent<AbductorExperimentatorComponent, EntRemovedFromContainerMessage>(OnRemovedContainer);
         SubscribeLocalEvent<AbductorComponent, AccessReadEvent>(OnAccessRead);
+        SubscribeLocalEvent<AbductorGizmoComponent, ExaminedEvent>(OnGizmoExamine);
+        SubscribeLocalEvent<AbductorVestComponent, ExaminedEvent>(OnVestExamine);
+        SubscribeLocalEvent<AbductorVestComponent, BeingUnequippedAttemptEvent>(OnVestBeingUnequipped);
+        SubscribeLocalEvent<AbductorVestComponent, BeingEquippedAttemptEvent>(OnVestBeingEquipped);
 
         base.Initialize();
     }
 
     private void OnAccessRead(Entity<AbductorComponent> ent, ref AccessReadEvent args) => args.Denied = true;
+
+    private void OnGizmoExamine(Entity<AbductorGizmoComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        if (HasComp<AbductorComponent>(args.Examiner))
+        {
+            if (ent.Comp.Target is { } targetNet && TryGetEntity(targetNet, out var target))
+                args.PushMarkup(Loc.GetString("abductor-gizmo-examine-marked",
+                    ("target", Identity.Entity(target.Value, EntityManager))));
+            else
+                args.PushMarkup(Loc.GetString("abductor-gizmo-examine-unmarked"));
+        }
+        else if (ent.Comp.Target is { } targetNet && TryGetEntity(targetNet, out _))
+        {
+            args.PushMarkup(Loc.GetString("abductor-gizmo-examine-light-marked"));
+        }
+        else
+        {
+            args.PushMarkup(Loc.GetString("abductor-gizmo-examine-light-unmarked"));
+        }
+    }
+
+    private void OnVestExamine(Entity<AbductorVestComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        var locked = ent.Comp.Locked;
+
+        if (HasComp<AbductorComponent>(args.Examiner))
+            args.PushMarkup(Loc.GetString(locked ? "abductor-vest-examine-locked" : "abductor-vest-examine-unlocked"));
+        else
+            args.PushMarkup(Loc.GetString(locked ? "abductor-vest-examine-light-locked" : "abductor-vest-examine-light-unlocked"));
+    }
+
+    private void OnVestBeingUnequipped(Entity<AbductorVestComponent> ent, ref BeingUnequippedAttemptEvent args)
+    {
+        if (ent.Comp.Locked)
+            args.Cancel();
+    }
+
+    private void OnVestBeingEquipped(Entity<AbductorVestComponent> ent, ref BeingEquippedAttemptEvent args)
+    {
+        if (ent.Comp.Locked)
+            args.Cancel();
+    }
 
     private void OnRemovedContainer(Entity<AbductorExperimentatorComponent> ent, ref EntRemovedFromContainerMessage args)
     {

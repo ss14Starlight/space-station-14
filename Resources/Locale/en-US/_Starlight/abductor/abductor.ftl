@@ -17,3 +17,13 @@ abductor-gizmo-mark-invalid = You can only mark other abductors through the cons
 abductor-gizmo-mark-no-gizmo = You have no gizmo in your pockets to mark with.
 
 abductor-console-target-dead = The marked target is dead, and cannot be retrieved.
+
+abductor-gizmo-examine-marked = [color=yellow]{ $target }[/color] is [color=darkgreen]marked[/color].
+abductor-gizmo-examine-unmarked = No target is [color=darkred]marked[/color].
+abductor-gizmo-examine-light-marked = There is a mysterious [color=darkgreen]light[/color] on the device.
+abductor-gizmo-examine-light-unmarked = There is a mysterious [color=darkred]light[/color] on the device.
+
+abductor-vest-examine-locked = It is [color=darkgreen]locked[/color].
+abductor-vest-examine-unlocked = It is [color=darkred]unlocked[/color].
+abductor-vest-examine-light-locked = There is a mysterious [color=darkgreen]light[/color] on the vest.
+abductor-vest-examine-light-unlocked = There is a mysterious [color=darkred]light[/color] on the vest.

@@ -69,6 +69,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             return;
 
         victim.LastActivation = _time.CurTime;
+        Dirty(uid, victim);
 
         switch (victim.Organ)
         {

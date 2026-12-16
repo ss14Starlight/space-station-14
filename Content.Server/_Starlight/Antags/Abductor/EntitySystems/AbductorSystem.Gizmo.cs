@@ -81,6 +81,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (!args.DoAfter.Completed) return;
         if (args.Target is null) return;
         ent.Comp.Target = GetNetEntity(args.Target);
+        Dirty(ent);
 
         EnsureComp<AbductorVictimComponent>(args.Target.Value, out var victimComponent);
         victimComponent.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
@@ -91,5 +92,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 _xformSys.ToMapCoordinates(EnsureComp<TransformComponent>(args.Target.Value).Coordinates));
 
         victimComponent.Position ??= coords;
+        Dirty(args.Target.Value, victimComponent);
     }
 }
