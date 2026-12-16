@@ -1,3 +1,4 @@
+// ReSharper disable CheckNamespace
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._Starlight.CombatMode.Pacification;
 
