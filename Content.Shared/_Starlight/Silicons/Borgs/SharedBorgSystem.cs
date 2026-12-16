@@ -10,9 +10,9 @@ namespace Content.Shared.Silicons.Borgs;
 
 public abstract partial class SharedBorgSystem
 {
-    // AI interfaces retain their existing name synchronization with the chassis.
+    // Remote-control brains keep their own identity when installed in a chassis.
     private bool IsRemoteControlBrain(EntityUid brain)
-        => TryComp<RemoteControlBrainComponent>(brain, out var remoteBrain) && !remoteBrain.StationAiOnly;
+        => HasComp<RemoteControlBrainComponent>(brain);
 
     [SubscribeLocalEvent]
     private void OnPlayerDetached(Entity<BorgChassisComponent> chassis, ref PlayerDetachedEvent args)

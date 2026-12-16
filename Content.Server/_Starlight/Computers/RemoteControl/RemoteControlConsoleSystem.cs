@@ -894,6 +894,24 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             });
     }
 
+    [SubscribeLocalEvent(before: [typeof(ActivatableUISystem)])]
+    private void OnStationAiActivateBorgInterface(
+        Entity<BorgChassisComponent> chassis,
+        ref ActivateInWorldEvent args)
+    {
+        if (args.Handled
+            || !args.Complex
+            || args.User != chassis.Owner
+            || args.Target != chassis.Owner
+            || !_sharedRemoteControl.TryGetControllerForRemoteEntity(chassis.Owner, out var controller)
+            || !_playerManager.TryGetSessionByEntity(controller, out var session)
+            || !CanStationAiUseBorgUi(controller, chassis.Owner))
+            return;
+
+        _ui.OpenUi(chassis.Owner, BorgUiKey.Key, session);
+        args.Handled = true;
+    }
+
     [SubscribeLocalEvent]
     private void OnAIRemoteControl(EntityUid uid, StationAIShuntableComponent shuntable,
         AIRemoteControlActionEvent args)
@@ -1465,6 +1483,14 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         if (args.UiKey is RemoteControlUIKey)
             return;
 
+        if (args.UiKey.Equals(BorgUiKey.Key)
+            && IsStationAiInCore(args.Actor.Owner)
+            && CanStationAiUseBorgUi(args.Actor.Owner, entity.Owner))
+        {
+            args.Result = BoundUserInterfaceRangeResult.Pass;
+            return;
+        }
+
         var hasRangeOverride = _remoteUiRangeOverrideActors.ContainsKey((entity.Owner, args.UiKey, args.Actor.Owner));
         var hasControlledEntity = TryGetControlledEntity(args.Actor.Owner, out var remoteEntity);
 
@@ -1483,6 +1509,23 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     [SubscribeLocalEvent]
     private void OnRemoteUiMessageAttempt(ref BoundUserInterfaceMessageAttempt args)
     {
+        if (args.UiKey.Equals(BorgUiKey.Key)
+            && HasComp<StationAiHeldComponent>(args.Actor))
+        {
+            if (args.Message is CloseBoundInterfaceMessage)
+                return;
+
+            if (!_playerManager.TryGetSessionByEntity(args.Actor, out _)
+                || !CanStationAiUseBorgUi(args.Actor, args.Target)
+                || args.Message is not OpenBoundInterfaceMessage
+                    and not BorgSetNameBuiMessage
+                    and not BorgToggleLockdownBuiMessage)
+            {
+                args.Cancel();
+                return;
+            }
+        }
+
         var pendingOpenKey = (args.Actor, args.Target, args.UiKey);
         _pendingRemoteUiOpenAttempts.Remove(pendingOpenKey);
 
