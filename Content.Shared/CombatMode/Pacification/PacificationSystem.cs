@@ -35,7 +35,7 @@ public sealed partial class PacificationSystem : EntitySystem
 // Starlight-start: Reimplemented in PacificationSystem.Starlight.cs.
 // Allows pacified entities to attack designated environmental targets
 // (PacifismAllowedTargetComponent) without bypassing normal pacifism checks for other entities.
-/* 
+/*
     private bool PacifiedCanAttack(EntityUid user, EntityUid target, [NotNullWhen(false)] out string? reason)
     {
         var ev = new AttemptPacifiedAttackEvent(user);
