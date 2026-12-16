@@ -99,6 +99,7 @@ namespace Content.Client.Popups
             {
                 Text = message,
                 Type = type,
+                AnchorEntity = entity,
             };
 
             _aliveWorldLabels.Add(popupData, label);
@@ -349,6 +350,11 @@ namespace Content.Client.Popups
             /// The original EntityCoordinates of the label.
             /// </summary>
             public EntityCoordinates InitialPos = coordinates;
+
+            /// <summary>
+            /// The entity the popup was anchored on, if any.
+            /// </summary>
+            public EntityUid? AnchorEntity;
         }
 
         public sealed class CursorPopupLabel(ScreenCoordinates screenCoords) : PopupLabel

@@ -4,6 +4,7 @@ using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Effects;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Pulling.Components;
@@ -16,6 +17,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared._Starlight.Computers.RemoteEye.Components;
 
 namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
@@ -229,8 +231,16 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnGizmoMark(GizmoMarkEvent ev)
     {
+        var anchor = ev.Performer;
+        if (TryComp<RemoteEyeActorComponent>(ev.Performer, out var rider)
+            && rider.RemoteEntity is { Valid: true } eye)
+            anchor = eye;
+
         if (!HasComp<AbductorComponent>(ev.Target))
+        {
+            _popup.PopupEntity(Loc.GetString("abductor-gizmo-mark-invalid"), anchor, ev.Performer);
             return;
+        }
 
         if (!_inv.TryGetSlotContainer(ev.Performer, "pocket1", out var pocket1, out _) || !_inv.TryGetSlotContainer(ev.Performer, "pocket2", out var pocket2, out _))
             return;
@@ -242,6 +252,12 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             pocket1Gizmo.Target = GetNetEntity(ev.Target);
         else if (TryComp<AbductorGizmoComponent>(pocket2PossibleGizmo, out var pocket2Gizmo))
             pocket2Gizmo.Target = GetNetEntity(ev.Target);
+        else
+        {
+            _popup.PopupEntity(Loc.GetString("abductor-gizmo-mark-no-gizmo"), anchor, ev.Performer);
+            return;
+        }
 
+        _popup.PopupEntity(Loc.GetString("abductor-gizmo-marked", ("target", Identity.Entity(ev.Target, EntityManager))), anchor, ev.Performer);
     }
 }

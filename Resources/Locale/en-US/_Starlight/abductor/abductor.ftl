@@ -9,3 +9,11 @@ abductor-gun-restricted-1 = They try to press the trigger guard, but the finger 
 
 abductor-return-stunned = You cannot return to the ship while stunned!
 abductor-return-cuffed = You cannot return to the ship while cuffed!
+
+abductor-observe-none = No other abductors to observe!
+
+abductor-gizmo-marked = Marked { $target } for retrieval.
+abductor-gizmo-mark-invalid = You can only mark other abductors through the console.
+abductor-gizmo-mark-no-gizmo = You have no gizmo in your pockets to mark with.
+
+abductor-console-target-dead = The marked target is dead, and cannot be retrieved.

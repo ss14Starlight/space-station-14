@@ -164,6 +164,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             return;
 
         var target = GetEntity(ent.Comp.Target.Value);
+
+        if (_mobState.IsDead(target))
+        {
+            _popup.PopupEntity(Loc.GetString("abductor-console-target-dead"), args.Actor, args.Actor);
+            return;
+        }
+
         EnsureComp<TransformComponent>(target, out var xform);
 
         var effectEnt = SpawnAttachedTo(_teleportationEffectEntity, xform.Coordinates);
@@ -203,6 +210,9 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             return;
 
         var victim = GetEntity(args.Victim);
+
+        if (_mobState.IsDead(victim))
+            return;
 
         if (_pullingSystem.IsPulling(victim))
         {
