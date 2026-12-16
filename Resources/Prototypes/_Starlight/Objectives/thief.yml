@@ -111,7 +111,7 @@
   id: AstroNavCartridgeStealObjective
   components:
   - type: NotJobRequirement
-    jobs: [ ChiefEngineer, Quartermaster, CargoTechnician, MailTech, MiningSpecialist, SalvageSpecialist, SalvageLead, StationEngineer, AtmosphericTechnician, TechnicalAssistant ] 
+    jobs: [ ChiefEngineer, Quartermaster, CargoTechnician, MailTech, MiningSpecialist, SalvageSpecialist, SalvageLead, StationEngineer, AtmosphericTechnician, TechnicalAssistant ]
   - type: StealCondition
     stealGroup: AstroNavCartridge
   - type: Objective
