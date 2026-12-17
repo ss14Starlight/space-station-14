@@ -13,6 +13,7 @@ using Content.Shared.Objectives.Components;
 using Content.Shared.Tag;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
+using Content.Shared.Tools.Systems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Starlight.Objectives.Systems;
@@ -34,6 +35,7 @@ public sealed partial class CannibalismConditionSystem : EntitySystem
         SubscribeLocalEvent<BodyComponent, BodyPartRemovedEvent>(OnPartRemoved);
         SubscribeLocalEvent<EdibleComponent, OrganRemovedFromBodyEvent>(OnOrganRemoved);
         SubscribeLocalEvent<CannibalismDonorComponent, KitchenSpikeMeatHarvestedEvent>(OnMeatHarvested);
+        SubscribeLocalEvent<CannibalismDonorComponent, RefinementResultSpawnedEvent>(OnRefinementResult);
         SubscribeLocalEvent<MetaDataComponent, FullyEatenEvent>(OnFullyEaten);
         SubscribeLocalEvent<CannibalismConditionComponent, ObjectiveGetProgressEvent>(OnProgress);
     }
@@ -67,6 +69,12 @@ public sealed partial class CannibalismConditionSystem : EntitySystem
     {
         if (HasComp<EdibleComponent>(args.Meat))
             RecordDonor(args.Meat, ent.Comp.Mind);
+    }
+
+    private void OnRefinementResult(Entity<CannibalismDonorComponent> ent, ref RefinementResultSpawnedEvent args)
+    {
+        if (HasComp<EdibleComponent>(args.Result))
+            RecordDonor(args.Result, ent.Comp.Mind);
     }
 
     private void RecordDonor(EntityUid food, EntityUid donor)

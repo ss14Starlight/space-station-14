@@ -19,7 +19,6 @@ using Content.Shared._Starlight.Antags.BloodBound.Components;
 using Content.Shared._Starlight.Mind.Events;
 using Content.Shared._Starlight.Traits.Antags;
 using Content.Shared.Database;
-using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mind;
@@ -53,6 +52,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
     private readonly List<Entity<BloodBoundComponent>> _recruiters = [];
     private readonly HashSet<EntityUid> _eligibleRecruiters = [];
+    private TimeSpan _nextConvertibleUpdate;
 
     public override void Initialize()
     {
@@ -60,17 +60,27 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
         SubscribeLocalEvent<BloodBoundRuleComponent, ObjectivesTextPrependEvent>(OnObjectivesTextPrepend);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundConvertActionEvent>(OnBloodBoundConvert);
+        SubscribeLocalEvent<BloodBoundComponent, BloodBoundRecruitmentStartedEvent>(OnRecruitmentStarted);
         SubscribeLocalEvent<BloodBoundComponent, CryoStoredEvent>(OnCryoStored);
+        SubscribeLocalEvent<BloodBoundComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<BloodBoundComponent, MindRemovedMessage>(OnMindRemoved);
         SubscribeLocalEvent<BloodBoundComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
     }
 
-    protected override void ActiveTick(EntityUid uid, BloodBoundRuleComponent component, GameRuleComponent gameRule, float frameTime)
+    private void OnRecruitmentStarted(Entity<BloodBoundComponent> ent, ref BloodBoundRecruitmentStartedEvent args) => _nextConvertibleUpdate = Timing.CurTime;
+
+    public override void Update(float frameTime)
     {
-        if (Timing.CurTime < component.NextConvertibleUpdate)
+        base.Update(frameTime);
+
+        if (Timing.CurTime < _nextConvertibleUpdate)
             return;
 
-        component.NextConvertibleUpdate = Timing.CurTime + component.ConvertibleUpdateInterval;
+        var rules = EntityQueryEnumerator<BloodBoundRuleComponent>();
+        var interval = rules.MoveNext(out var rule)
+            ? rule.ConvertibleUpdateInterval
+            : BloodBoundRuleComponent.DefaultConvertibleUpdateInterval;
+        _nextConvertibleUpdate = Timing.CurTime + interval;
 
         _recruiters.Clear();
         var bound = EntityQueryEnumerator<BloodBoundComponent>();
@@ -105,12 +115,6 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
             if (!HasComp<HumanoidAppearanceComponent>(uidWithIcon))
                 RemCompDeferred(uidWithIcon, icon);
         }
-    }
-
-    protected override void Ended(EntityUid uid, BloodBoundRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
-    {
-        if (!GameTicker.IsGameRuleActive<BloodBoundRuleComponent>())
-            _bloodBound.ClearRecruitmentIcons();
     }
 
     private void OnObjectivesTextPrepend(Entity<BloodBoundRuleComponent> entity, ref ObjectivesTextPrependEvent args)
@@ -166,7 +170,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
             return;
         }
 
-        if (!_mindSystem.TryGetMind(entity, out var mindId, out _))
+        if (!_mindSystem.TryGetMind(entity, out var mindId, out var mind))
             return;
 
         if (!_mindSystem.TryGetMind(args.Target, out var targetMindId, out var targetMind))
@@ -211,7 +215,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         Dirty(entity, originalComponent);
         Dirty(args.Target, convertedComp);
 
-        _commonObjectives.SetAuthority(targetMindId, mindId);
+        _commonObjectives.SetAuthority((targetMindId, targetMind), (mindId, mind));
 
         // Visuals
         _antagSystem.SendBriefing(args.Target,

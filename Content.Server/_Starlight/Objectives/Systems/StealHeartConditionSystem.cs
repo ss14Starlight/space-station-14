@@ -83,7 +83,7 @@ public sealed partial class StealHeartConditionSystem : EntitySystem
             return;
         }
 
-        foreach (var partner in _commonObjectives.GetOtherHolders(args.MindId, ent))
+        foreach (var partner in _commonObjectives.GetOtherHolders((args.MindId, args.Mind), ent))
         {
             if (!HoldsHeart(ent.Comp, partner.Comp.OwnedEntity))
                 continue;

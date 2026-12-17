@@ -16,7 +16,7 @@ public sealed partial class StealConditionSystem
         if (count >= condition.Comp.CollectionSize)
             return;
 
-        foreach (var partner in _commonObjectives.GetOtherHolders(mind, condition))
+        foreach (var partner in _commonObjectives.GetOtherHolders((mind.Owner, mind.Comp), condition))
         {
             CountStolenItems(partner, condition, ref containerStack, ref count);
             if (count >= condition.Comp.CollectionSize)

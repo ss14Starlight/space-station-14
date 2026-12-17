@@ -445,7 +445,8 @@ public sealed partial class AntagRandomObjectivesSystem
         {
             var uid = GetEntity(keys[i]);
             if (!Exists(uid) || !WithinObjectiveLimit(uid, counts) ||
-                !_objectives.CanBeAssigned(uid, mindId, mind) || mind.Objectives.Any(other => !AreObjectivesCompatible(uid, other)))
+                !_objectives.CanBeAssigned(uid, mindId, mind) || mind.Objectives.Any(other => !AreObjectivesCompatible(uid, other)) ||
+                IsBlockedOfferTarget(uid, (mindId, mind)))
                 unavailable.Add(keys[i]);
 
             if (config?.DeferredTargets.Contains(keys[i]) == true &&
@@ -474,6 +475,9 @@ public sealed partial class AntagRandomObjectivesSystem
         offers.UnavailableObjectives = unavailable;
         offers.TargetPools = targetPools;
     }
+
+    private bool IsBlockedOfferTarget(EntityUid objective, Entity<MindComponent> mind) => TryComp<TargetObjectiveComponent>(objective, out var target) && target.Target is { } targetMind &&
+            ((targetMind == mind.Owner && HasComp<PickRandomPersonComponent>(objective)) || _commonObjectives.SharesObjectivesWith((mind.Owner, mind.Comp), targetMind));
 
     private void CacheOfferCompatibility(PotentialObjectivesComponent offers, ObjectivePickerConfigurationComponent? config)
     {

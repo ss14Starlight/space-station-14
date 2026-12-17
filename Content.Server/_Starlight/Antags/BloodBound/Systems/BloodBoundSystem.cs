@@ -66,6 +66,9 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
         entity.Comp.CanRecruit = true;
         _actions.AddAction(entity, ref entity.Comp.ConvertActionEntity, entity.Comp.ConvertAction);
         Dirty(entity);
+
+        var ev = new BloodBoundRecruitmentStartedEvent();
+        RaiseLocalEvent(entity.Owner, ref ev);
     }
 
     private void OnRecruitmentIconStateAttempt(Entity<BloodBoundRecruitmentIconComponent> ent,
@@ -115,3 +118,9 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
 
 [ByRefEvent]
 public readonly record struct BloodBoundRemovedEvent;
+
+/// <summary>
+/// Raised on a Blood Bound when they become able to recruit a partner.
+/// </summary>
+[ByRefEvent]
+public readonly record struct BloodBoundRecruitmentStartedEvent;

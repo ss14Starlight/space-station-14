@@ -13,4 +13,9 @@ public sealed partial class BloodBoundRoleComponent : BaseMindRoleComponent
     /// </summary>
     [DataField]
     public EntityUid? Partner;
+
+    /// <summary>
+    /// Whether recruitment must be restored when this mind returns to a Blood Bound body.
+    /// </summary>
+    public bool PendingRecruitment;
 }

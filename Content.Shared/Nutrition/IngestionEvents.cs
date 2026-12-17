@@ -168,14 +168,12 @@ public record struct IngestedEvent(EntityUid User, EntityUid Target, Solution Sp
 /// Raised directed at the food after finishing eating it and before it's deleted.
 /// </summary>
 [ByRefEvent]
-public readonly record struct FullyEatenEvent(EntityUid User)
+public readonly partial record struct FullyEatenEvent(EntityUid User)
 {
     /// <summary>
     /// The entity that ate the food.
     /// </summary>
     public readonly EntityUid User = User;
-
-    public EntityUid Eater { get; init; } = User; // Starlight, the recipient may be different from the user when food is force-fed.
 }
 
 /// <summary>

@@ -13,14 +13,16 @@ public sealed partial class AntagRandomObjectivesSystem
     private readonly float _unlockRequirement = .75f; // The fraction of objectives that need to be completed before unlocking the next batch.
 
     /// <summary>
-    /// Transfers the objective picker to another person
+    /// Moves the objective picker to the successor, transferring all picker state and pending offers.
+    /// Call this after the successor has inherited the assigned objectives.
     /// </summary>
-    public void TransferPicker(EntityUid previous, Entity<MindComponent> successor)
+    public void TransferPicker(Entity<ObjectivePickerConfigurationComponent?> previous, Entity<MindComponent> successor)
     {
-        if (!TryComp<ObjectivePickerConfigurationComponent>(previous, out var old) ||
+        if (!Resolve(previous, ref previous.Comp, logMissing: false) ||
             HasComp<ObjectivePickerConfigurationComponent>(successor))
             return;
 
+        var old = previous.Comp;
         var config = new ObjectivePickerConfigurationComponent
         {
             Rule = old.Rule,

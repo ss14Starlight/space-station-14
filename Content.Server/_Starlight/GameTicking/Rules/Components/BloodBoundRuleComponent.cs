@@ -1,16 +1,16 @@
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-
 namespace Content.Server._Starlight.GameTicking.Rules.Components;
 
 /// <summary>
 /// Game rule for blood bound. Handles conversion.
 /// </summary>
-[RegisterComponent, Access(typeof(BloodBoundRuleSystem)), AutoGenerateComponentPause]
+[RegisterComponent, Access(typeof(BloodBoundRuleSystem))]
 public sealed partial class BloodBoundRuleComponent : Component
 {
-    [DataField]
-    public TimeSpan ConvertibleUpdateInterval = TimeSpan.FromSeconds(10);
+    public static readonly TimeSpan DefaultConvertibleUpdateInterval = TimeSpan.FromSeconds(10);
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan NextConvertibleUpdate;
+    /// <summary>
+    /// Time between checks for crew who can be recruited.
+    /// </summary>
+    [DataField]
+    public TimeSpan ConvertibleUpdateInterval = DefaultConvertibleUpdateInterval;
 }
