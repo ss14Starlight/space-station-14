@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Fixed vehicle misprediction around unanchored objects.
-    type: Fix
-  id: 410979
-  time: '2026-11-30T09:47:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7626
-- author: wonderfulnewworld
-  changes:
   - message: People with the Wheelchair User trait will no longer spawn in cryopods.
     type: Fix
   id: 410980
@@ -2799,4 +2792,11 @@ Entries:
   id: 411378
   time: '2026-12-17T15:51:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7883
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted energy dome toggling verbs and on/off status in their tooltip so they appear instantly instead of with a delay. This will be noticeable on any item with an energy dome, like the elite captain's cloak, HoS hardsuit, etc.
+    type: Fix
+  id: 411379
+  time: '2026-12-17T15:51:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7853
 Order: -1
