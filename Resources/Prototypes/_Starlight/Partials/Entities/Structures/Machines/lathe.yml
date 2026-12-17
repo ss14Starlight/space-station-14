@@ -294,3 +294,11 @@
          enum.ToggleableVisuals.Layer:
           True: { visible: true }
           False: { visible: false }
+
+- type: !PartialOnly entity
+  id: Biofabricator
+  parent : BaseLatheLube
+
+- type: !PartialOnly entity
+  id: Biogenerator
+  parent : BaseLatheLube
