@@ -115,7 +115,7 @@ public sealed partial class CommonObjectivesSystem : EntitySystem
 
         var authority = GetAuthority(mind);
         return other == authority ||
-            TryComp<CommonObjectiveAuthorityComponent>(authority, out var group) && group.Followers.Contains(other);
+            (TryComp<CommonObjectiveAuthorityComponent>(authority, out var group) && group.Followers.Contains(other));
     }
 
     private EntityUid GetAuthority(EntityUid mind) => TryComp<CommonObjectivesComponent>(mind, out var link) ? link.Authority : mind;
