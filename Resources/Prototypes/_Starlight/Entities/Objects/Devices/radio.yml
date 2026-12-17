@@ -143,7 +143,7 @@
     sprite: _Starlight/Objects/Radios/command_radio.rsi
 
 - type: entity
-  name: Aspace radio
+  name: aspace radio
   description: A radio with which admins mess with you.
   parent: BaseBandedHandheldRadio
   id: RadioHandheldAdmeme
