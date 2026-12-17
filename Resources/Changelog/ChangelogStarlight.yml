@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add new Clothing Sign to Clothing Room.
-    type: Add
-  id: 411013
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add missing LV wire in Medbay.
     type: Fix
   id: 411014
@@ -2799,4 +2792,11 @@ Entries:
   id: 411412
   time: '2026-12-17T23:57:07.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Tjmaxmillion
+  changes:
+  - message: NTNC AI Core.
+    type: Add
+  id: 411413
+  time: '2026-12-17T23:57:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7825
 Order: -1
