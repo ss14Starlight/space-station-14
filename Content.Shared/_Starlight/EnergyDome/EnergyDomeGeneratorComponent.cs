@@ -1,16 +1,18 @@
 using Content.Shared.DeviceLinking;
 using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Starlight.EnergyDome;
+namespace Content.Shared._Starlight.EnergyDome;
 
 /// <summary>
 /// component, allows an entity to generate a battery-powered energy dome of a specific type.
 /// </summary>
-[RegisterComponent, Access(typeof(EnergyDomeSystem))] //Access add
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class EnergyDomeGeneratorComponent : Component
 {
     [ViewVariables(VVAccess.ReadWrite)] //starlight
+    [DataField, AutoNetworkedField]
     public bool Enabled = false;
 
     /// <summary>
@@ -23,7 +25,7 @@ public sealed partial class EnergyDomeGeneratorComponent : Component
     /// Whether or not the dome can be toggled via standard interactions
     /// (alt verbs, using in hand, etc)
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool CanInteractUse = true;
 
     /// <summary>
@@ -58,13 +60,13 @@ public sealed partial class EnergyDomeGeneratorComponent : Component
     [DataField]
     public SoundSpecifier AccessDeniedSound = new SoundPathSpecifier("/Audio/Machines/custom_deny.ogg");
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public SoundSpecifier TurnOnSound = new SoundPathSpecifier("/Audio/Machines/anomaly_sync_connect.ogg");
 
     [DataField]
     public SoundSpecifier EnergyOutSound = new SoundPathSpecifier("/Audio/Machines/energyshield_down.ogg");
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public SoundSpecifier TurnOffSound = new SoundPathSpecifier("/Audio/Machines/button.ogg");
 
     [DataField]

@@ -15,6 +15,8 @@ marking-NeoAvaliLEDFacePenta = Penta Avali LEDs
 marking-NeoAvaliLEDFacePenta-penta = Penta Avali LEDs
 marking-NeoAvaliLEDFaceSun = Sun Avali LEDs
 marking-NeoAvaliLEDFaceSun-sun = Sun Avali LEDs
+marking-NeoAvaliLEDFaceBasic = Stripped down Avali LEDs
+marking-NeoAvaliLEDFaceBasic-face = Stripped down Avali LEDs
 
 # Visors
 marking-NeoAvaliVisorLightless = Avali Visor w/o Lights
