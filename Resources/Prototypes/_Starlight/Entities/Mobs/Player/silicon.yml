@@ -539,6 +539,10 @@
           - XenoborgModuleTool
           - XenoborgModuleLaser
           - XenoborgModuleJammer
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
     - type: ItemSlots
       slots:
         cell_slot:
@@ -577,9 +581,13 @@
           - DerelictXenoborgModuleBasic
           - XenoborgModuleAdvancedTool
           - XenoborgModuleConstruction
-          - XenoborgModuleRCD
           - XenoborgModuleAccessBreaker
           - XenoborgModuleTileGun
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleAdvancedTool
+        - XenoborgModuleConstruction
     - type: ItemSlots
       slots:
         cell_slot:
@@ -619,6 +627,11 @@
           - XenoborgModuleTool
           - XenoborgModuleSword
           - DerelictXenoborgModuleSpaceMovement
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - DerelictXenoborgModuleSpaceMovement
     - type: ItemSlots
       slots:
         cell_slot:
@@ -659,6 +672,11 @@
           - XenoborgModuleHypo
           - XenoborgModuleChameleonProjector
           - XenoborgModuleCloakDevice
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - XenoborgModuleChameleonProjector
     - type: ItemSlots
       slots:
         cell_slot:

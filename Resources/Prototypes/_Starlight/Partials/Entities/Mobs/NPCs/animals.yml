@@ -111,3 +111,8 @@
   - type: !Append Tag
     tags:
     - CantBecomeRevolutionary
+
+- type: !PartialOnly entity
+  id: MobGiantSpiderAngry
+  components:
+  - type: PacifismAllowedTarget

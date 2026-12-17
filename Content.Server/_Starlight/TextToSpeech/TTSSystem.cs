@@ -6,6 +6,7 @@ using Content.Shared._Starlight.Speech;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared._Starlight.Language.Systems;
 using Content.Shared._Starlight.TextToSpeech;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -97,6 +98,7 @@ public sealed partial class TTSSystem : EntitySystem
             var filter = Filter.Entities(args.Receivers).RemovePlayers(_ignoredRecipients)
                 .RemoveWhere(x => x.AttachedEntity.HasValue
                     && x.AttachedEntity != args.Source
+                    && args.Language.ID != SharedLanguageSystem.UniversalPrototype
                     && !_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID, false));
             var voice = GetOrAssignVoice(args.Source);
             var channel = new ProtoId<RadioChannelPrototype>(args.Channel.ID);
