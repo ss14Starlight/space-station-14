@@ -31,8 +31,8 @@ public abstract partial class SharedStationAiSystem
         if (!HasComp<BorgChassisComponent>(target))
             return false;
 
-        return user == target && IsStationAiShuntedInto(target)
-            || IsStationAiInCore(user) && _borgUiInteraction.InRangeAndAccessible(user, target);
+        return (user == target && IsStationAiShuntedInto(target))
+            || (IsStationAiInCore(user) && _borgUiInteraction.InRangeAndAccessible(user, target));
     }
 
     public bool IsStationAiInCore(EntityUid entity)

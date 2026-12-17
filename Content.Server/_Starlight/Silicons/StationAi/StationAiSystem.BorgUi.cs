@@ -57,11 +57,11 @@ public sealed partial class StationAiSystem
         }
 
         if (!IsBorgInterfaceMessageAllowed(args.Message)
-            || lockdownToggle && !CanStationAiToggleBorgLockdown(args.Target))
+            || (lockdownToggle && !CanStationAiToggleBorgLockdown(args.Target)))
             args.Cancel();
     }
 
     private bool IsStationAiBorgUiActor(EntityUid actor, EntityUid target)
         => HasComp<StationAiHeldComponent>(actor)
-            || actor == target && IsStationAiShuntedInto(target);
+            || (actor == target && IsStationAiShuntedInto(target));
 }

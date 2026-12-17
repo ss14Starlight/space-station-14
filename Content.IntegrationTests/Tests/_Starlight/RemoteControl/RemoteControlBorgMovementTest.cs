@@ -242,7 +242,9 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
                 var verbs = new GetVerbsEvent<AlternativeVerb>(
                     SPlayer, controlledBorg, null, null, false, false, false, new());
                 SEntMan.EventBus.RaiseLocalEvent(controlledBorg, verbs, broadcast: true);
-                verbs.Verbs.Single(verb => verb.Text == Loc.GetString("action-ai-remote-control")).Act();
+                var remoteVerb = verbs.Verbs.Single(verb => verb.Text == Loc.GetString("action-ai-remote-control"));
+                Assert.That(remoteVerb.Act, Is.Not.Null);
+                remoteVerb.Act!.Invoke();
 
                 Assert.That(console.Controller, Is.EqualTo(SPlayer));
                 Assert.That(SEntMan.GetComponent<RelayInputMoverComponent>(SPlayer).RelayEntity,
@@ -338,7 +340,9 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
             var verbs = new GetVerbsEvent<ActivationVerb>(
                 SPlayer, borg, null, null, false, false, false, new());
             SEntMan.EventBus.RaiseLocalEvent(borg, verbs, broadcast: true);
-            verbs.Verbs.Single(verb => verb.Text == Loc.GetString(activatableUi.VerbText)).Act();
+            var openVerb = verbs.Verbs.Single(verb => verb.Text == Loc.GetString(activatableUi.VerbText));
+            Assert.That(openVerb.Act, Is.Not.Null);
+            openVerb.Act!.Invoke();
 
             Assert.That(ui.IsUiOpen(borg, BorgUiKey.Key, SPlayer), Is.True);
             Assert.That(lockComponent.Locked, Is.True);
@@ -385,7 +389,9 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
             var hackedVerbs = new GetVerbsEvent<ActivationVerb>(
                 SPlayer, hackedBorg, null, null, false, false, false, new());
             SEntMan.EventBus.RaiseLocalEvent(hackedBorg, hackedVerbs, broadcast: true);
-            hackedVerbs.Verbs.Single(verb => verb.Text == Loc.GetString(hackedUi.VerbText)).Act();
+            var hackedOpenVerb = hackedVerbs.Verbs.Single(verb => verb.Text == Loc.GetString(hackedUi.VerbText));
+            Assert.That(hackedOpenVerb.Act, Is.Not.Null);
+            hackedOpenVerb.Act!.Invoke();
             ui.RaiseUiMessage(hackedBorg, BorgUiKey.Key, new BorgToggleLockdownBuiMessage { Actor = SPlayer });
             Assert.That(lockdown.IsLockedDown(hackedBorg), Is.False);
         });

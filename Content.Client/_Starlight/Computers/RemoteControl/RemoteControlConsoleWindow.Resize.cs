@@ -28,7 +28,11 @@ public sealed partial class RemoteControlConsoleWindow
                 if (SetSize != Size)
                     SetSize = Size;
 
-                if (!IsPoppedOut && Window?.Id == WindowId.Main && Resizable && RemoteView.Parent is { } viewportParent)
+                if (!IsPoppedOut
+                    && Window is { Id: var windowId }
+                    && windowId == WindowId.Main
+                    && Resizable
+                    && RemoteView.Parent is { } viewportParent)
                 {
                     var viewportSize = RemoteView.Visible ? RemoteView.Size : viewportParent.Size;
                     var referenceSize = RemoteView.ViewportSize;

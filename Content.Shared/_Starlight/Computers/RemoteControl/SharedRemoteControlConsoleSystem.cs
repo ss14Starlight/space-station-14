@@ -153,7 +153,7 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
     private void OnGetRemoteStationAiBorgInterfaceActivationVerb(GetVerbsEvent<ActivationVerb> args)
     {
         if (_stationAi.IsStationAiInCore(args.User)
-            || args.User == args.Target && _stationAi.IsStationAiShuntedInto(args.Target)
+            || (args.User == args.Target && _stationAi.IsStationAiShuntedInto(args.Target))
             || !TryGetStationAiBorgUiActor(args.User, args.Target, out var actor))
             return;
 
