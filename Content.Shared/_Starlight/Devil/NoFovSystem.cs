@@ -1,7 +1,7 @@
 namespace Content.Shared._Starlight.Devil;
-public sealed class NoFovSystem : EntitySystem
+public sealed partial class NoFovSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
 
     public override void Initialize()
     {
