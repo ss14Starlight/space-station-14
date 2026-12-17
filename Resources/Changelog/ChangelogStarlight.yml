@@ -1,13 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cork) Added a Station Goals console to Bridge (had to remove the ID console, use the one in HOP).
-    type: Add
-  id: 410967
-  time: '2026-11-30T06:09:04.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7616
-- author: Ohelig
-  changes:
   - message: (Cork) Added a Janicart. Vroom vroom.
     type: Add
   id: 410968
@@ -2799,4 +2792,11 @@ Entries:
   id: 411366
   time: '2026-12-17T14:25:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7788
+- author: Phantomcreator42
+  changes:
+  - message: Stripped down avali LED customization option.
+    type: Add
+  id: 411367
+  time: '2026-12-17T14:25:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7858
 Order: -1
