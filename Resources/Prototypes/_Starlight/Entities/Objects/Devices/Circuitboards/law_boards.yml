@@ -1,0 +1,59 @@
+﻿- type: entity
+  id: LighthouseCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Lighthouse)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: LighthouseLawset
+    IsLawboard: true
+
+- type: entity
+  id: PuppetmasterCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Puppetmaster)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: PuppetmasterLawset
+    IsLawboard: true
+
+- type: entity
+  id: DreamerCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Author)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: DreamerLawset
+    IsLawboard: true
+
+- type: entity
+  id: NihilistCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Author)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: NihilistLawset
+    IsLawboard: true
+
+- type: entity
+  id: AuthorCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Author)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: AuthorLawset
+    IsLawboard: true
+
+- type: entity
+  id: GaslitCircuitBoard
+  parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Gaslit)
+  description: !Remove # Removed for Dynamic Description
+  components:
+  - type: SiliconLawProvider
+    laws: GaslitLawset
+    IsLawboard: true
