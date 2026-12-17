@@ -231,6 +231,12 @@
     - item: XenoKnife
 
 - type: !PartialOnly entity
+  id: XenoborgModuleEnergySword
+  components:
+  - type: ItemBorgModule
+    spawnItemsOnInstall: true
+
+- type: !PartialOnly entity
   id: XenoborgModuleHypo
   name: hypo xenoborg module
   description: Module with self-refilling hypos.
