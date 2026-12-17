@@ -1,48 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Electric scooters, a new form of transport for the station. Requires at least a hand to manage properly. Requires a power cell to recharge. (You have to swap a new one in, you can't eject it.). Security can buy 2 red ones in their dispenser, traitors can find some in their uplinks. There's also a command one, not mapped though, but you can buy it at cargo.
-    type: Add
-  id: 410936
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: ATVs, a new fun toy for the station requires both hands to manage properly. Requires welding fuel to recharge. Mining can buy one in their ricket machine.
-    type: Add
-  id: 410937
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Clown Car, available in the hohohonkers. The first container type vehicle that holds 8 clowns has a trunk for legal uses. This clown car is also rather explosive when damaged enough but can repaired after exploding!
-    type: Add
-  id: 410938
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Towing Rope, good to tie one end to something and the other to something else to drag it around. Can sorta be used like a leash for animals. Some vehicles have them integrated as hitches, that you can use to pull others behind you. Wakesurfing, anyone?
-    type: Add
-  id: 410939
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Added Motorcycle to salvage and mining ticket machines. Uses Welding fuel to run. Comes with a hitch for your pulling needs and a decent satchel for storage. Mining and salvage can find them in their ticket machines, and there's a single one in Salvage's vendor, too.
-    type: Add
-  id: 410940
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Added a unicycle, a low friction standard speed clowning device found inside the toy box, hohohonkers, and vend of silence.
-    type: Add
-  id: 410941
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Most of the vehicles listed prior can be bought from cargo.
     type: Add
   id: 410942
@@ -2799,4 +2757,46 @@ Entries:
   id: 411335
   time: '2026-12-17T08:05:28.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7847
+- author: SirLutz
+  changes:
+  - message: LightTree, and CrystalCyan are now in the floral faction.
+    type: Add
+  id: 411336
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: SirLutz
+  changes:
+  - message: added more hostile factions to Coscult, Narsi, and few others.
+    type: Add
+  id: 411337
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: SirLutz
+  changes:
+  - message: Kudzu now gets cleared by some mobs, which helps faction keep their turf better.
+    type: Add
+  id: 411338
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: SirLutz
+  changes:
+  - message: Eeeplet changes faction when growing up.
+    type: Add
+  id: 411339
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: SirLutz
+  changes:
+  - message: An new Component allowing coders to mark things to be still attacked while pacified.
+    type: Add
+  id: 411340
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: SirLutz
+  changes:
+  - message: Spiders from spiderlings can now be beat even when player is pacified.
+    type: Add
+  id: 411341
+  time: '2026-12-17T08:05:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7848
 Order: -1
