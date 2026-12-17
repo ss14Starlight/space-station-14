@@ -1,53 +1,4 @@
 Entries:
-- author: Ohelig
-  changes:
-  - message: (Cluster) Renamed Tesla SMES/Substation to Reactor.
-    type: Fix
-  id: 411000
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Removed the pre-made disposal unit to the maints bar. The materials to make a disposal unit were already mapped there.
-    type: Remove
-  id: 411001
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Gave the Captain a yummy tasty treat?.
-    type: Add
-  id: 411002
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add Station Goals console to Command's Bridge.
-    type: Add
-  id: 411003
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Added a new Paramedic room by EVAC and moved 2 Paramedic slots to it.
-    type: Add
-  id: 411004
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Added a new Paramedic's ATV garage by the new Paramedic Room (3 ATVs).
-    type: Add
-  id: 411005
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add new Security's Motorcycles Garage (5 Motorcycles & 1 Scooter).
-    type: Add
-  id: 411006
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
 - author: Hot Mic
   changes:
   - message: (Flotilla) Add one new Security Scooter per Security Checkpoint(3 Checkpoints).
@@ -2799,4 +2750,53 @@ Entries:
   id: 411399
   time: '2026-12-17T22:58:48.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7817
+- author: Swonki
+  changes:
+  - message: ATS Pressure Regulators.
+    type: Fix
+  id: 411400
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker now autodocks properly.
+    type: Fix
+  id: 411401
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: ATS firelocks now have salvage access.
+    type: Tweak
+  id: 411402
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker firelocks now have salvage access.
+    type: Tweak
+  id: 411403
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker layout changed to allow easier movement.
+    type: Tweak
+  id: 411404
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker machine slots moved.
+    type: Tweak
+  id: 411405
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: ATS jugs moved into the open.
+    type: Tweak
+  id: 411406
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
 Order: -1
