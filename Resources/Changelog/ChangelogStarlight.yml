@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add new Public Garage "The Engine Change" Shop (6 ATVs).
-    type: Add
-  id: 411008
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add 2 ATVs to Cargo Bay.
     type: Add
   id: 411009
@@ -2799,4 +2792,11 @@ Entries:
   id: 411407
   time: '2026-12-17T23:33:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7807
+- author: Yavuz
+  changes:
+  - message: Added the sleek turtleneck in six colours for assistants with 40 hours as Assistant.
+    type: Add
+  id: 411408
+  time: '2026-12-17T23:57:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7804
 Order: -1
