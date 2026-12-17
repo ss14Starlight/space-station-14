@@ -22,9 +22,9 @@
           conditions:
             - !type:EntityAnchored {}
           steps:
-            - component: ComputerBoard
+            - component: DesktopComputerBoard
               store: board
-              name: construction-graph-component-any-computer-circuit-board
+              name: construction-graph-component-any-desktop-computer-circuit-board
               icon:
                 sprite: "Objects/Misc/module.rsi"
                 state: "id_mod"
@@ -120,7 +120,7 @@
               doAfter: 1
 
     - node: computer
-      entity: !type:BoardNodeEntity { container: board }
+      entity: !type:DesktopBoardNodeEntity { container: board }
       edges:
         - to: monitorUnsecured
           completed:
