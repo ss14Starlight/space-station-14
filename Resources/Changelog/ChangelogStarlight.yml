@@ -1,13 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cluster) Renamed Salvage Bay air alarm & fire alarm & holopad to Mining Bay.
-    type: Fix
-  id: 410999
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
   - message: (Cluster) Renamed Tesla SMES/Substation to Reactor.
     type: Fix
   id: 411000
@@ -2799,4 +2792,11 @@ Entries:
   id: 411398
   time: '2026-12-17T22:28:51.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7774
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted vehicle towing and hitching verbs so that they appear instantly in the context menu instead of with a delay.
+    type: Fix
+  id: 411399
+  time: '2026-12-17T22:58:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7817
 Order: -1
