@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Vehicles moving at crash speed will now flip flippable structures.
-    type: Add
-  id: 410978
-  time: '2026-11-30T09:47:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7626
-- author: wonderfulnewworld
-  changes:
   - message: Fixed vehicle misprediction around unanchored objects.
     type: Fix
   id: 410979
@@ -2799,4 +2792,11 @@ Entries:
   id: 411377
   time: '2026-12-17T15:51:41.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7792
+- author: Swonki
+  changes:
+  - message: Comrades now only wear the bounty bandolier.
+    type: Tweak
+  id: 411378
+  time: '2026-12-17T15:51:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7883
 Order: -1
