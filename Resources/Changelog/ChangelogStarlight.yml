@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Adds new vehicle modding system. Most of the mods are researched and printed at the exosuit fab except for the security siren and Light Armor Kit. All mods have health, becoming unusable when they break.
-    type: Add
-  id: 410943
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Advanced and Basic Engine this engine is exclusive for gas guzzling engines. It handles max speed and how much fuel it consumes. On break your vehicle won't be able to start.
-    type: Add
-  id: 410944
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Electric and Turbo Electric Engines same as the Basic Engines but for electric vehicles. You can speed up some vehicles by holding shift. But if you crash into something or someone while going to fast, you and they'll feel it...
     type: Add
   id: 410945
@@ -2799,4 +2785,18 @@ Entries:
   id: 411342
   time: '2026-12-17T09:56:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7862
+- author: Swonki
+  changes:
+  - message: Mercenary Hardsuit readded to salvage vendor.
+    type: Add
+  id: 411343
+  time: '2026-12-17T10:45:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7868
+- author: Swonki
+  changes:
+  - message: Salvage and Mining vendor item stock changed.
+    type: Tweak
+  id: 411344
+  time: '2026-12-17T10:45:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7868
 Order: -1
