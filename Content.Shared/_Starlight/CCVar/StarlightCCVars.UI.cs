@@ -211,6 +211,18 @@ public sealed partial class StarlightCCVars
     /// </summary>
     public static readonly CVarDef<int> ChatRepeatHistory =
         CVarDef.Create("starlight.chat_repeat_history", 4, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Open the surgery UI through the Perform Surgery verb instead of left clicking with a tool.
+    /// </summary>
+    public static readonly CVarDef<bool> SurgeryAlternativeUiAccess =
+        CVarDef.Create("ui.surgery_alternative_access", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether the one-time alternative surgery open hint has been shown.
+    /// </summary>
+    public static readonly CVarDef<bool> SurgeryAltOpenHintSeen =
+        CVarDef.Create("ui.surgery_alt_open_hint_seen", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
 
 public enum HeldItemShowMode
