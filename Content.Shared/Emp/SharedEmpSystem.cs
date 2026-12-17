@@ -102,6 +102,9 @@ public abstract partial class SharedEmpSystem : EntitySystem
     /// <returns>If the entity was affected by the EMP.</returns>
     public bool TryEmpEffects(EntityUid uid, float energyConsumption, TimeSpan duration, EntityUid? user = null, int strength = 1) // Far Horizons
     {
+        if (ResistsEmpAsContents(uid, strength)) // Starlight
+            return false; // Starlight
+
         var attemptEv = new EmpAttemptEvent(false, strength); // Starlight
         RaiseLocalEvent(uid, ref attemptEv);
         if (attemptEv.Cancelled)

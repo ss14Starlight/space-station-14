@@ -25,6 +25,23 @@ public abstract partial class SharedEmpSystem
     private void OnEmpImmuneAttempt(Entity<EmpImmuneComponent> ent, ref EmpAttemptEvent args)
         => args.Cancelled = true;
 
+    private bool ResistsEmpAsContents(EntityUid uid, int strength)
+    {
+        // A battery can be several containers deep: weapon, module, then chassis.
+        while (_empContainers.TryGetContainingContainer(uid, out var container))
+        {
+            uid = container.Owner;
+            if (_resistanceQuery.TryComp(uid, out var resistance) &&
+                resistance.ProtectContentsFromWeakPulses &&
+                strength < resistance.MinimumStrength)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private void OnSlottedCellEmpAttempt(Entity<BatteryComponent> ent, ref EmpAttemptEvent args)
     {
         if (!_empContainers.TryGetContainingContainer(ent.Owner, out var container) ||
@@ -36,7 +53,7 @@ public abstract partial class SharedEmpSystem
             return;
         }
 
-        // The chassis' drain thresholds protect its power cell, but not its modules' equipment. While we could probably fix this, I think it's fine...
+        // Only the slotted power cell inherits the chassis' drain caps.
         OnResistEmpAttempt((container.Owner, resistance), ref args);
     }
 
