@@ -119,10 +119,10 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
         if (stationAi
             && (!args.UiKey.Equals(BorgUiKey.Key)
                 || !_stationAi.IsBorgInterfaceMessageAllowed(args.Message)
-                || !_stationAi.CanUseBorgInterface(args.Controller, args.Target)))
+                || !_stationAi.CanUseBorgInterface((args.Controller, null), (args.Target, null))))
             return;
 
-        if (stationAi && _stationAi.IsStationAiInCore(args.Controller))
+        if (stationAi && _stationAi.IsStationAiInCore((args.Controller, null)))
         {
             args.Actor = args.Target;
             return;
@@ -152,8 +152,8 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
     [SubscribeLocalEvent(after: [typeof(ActivatableUISystem)])]
     private void OnGetRemoteStationAiBorgInterfaceActivationVerb(GetVerbsEvent<ActivationVerb> args)
     {
-        if (_stationAi.IsStationAiInCore(args.User)
-            || (args.User == args.Target && _stationAi.IsStationAiShuntedInto(args.Target))
+        if (_stationAi.IsStationAiInCore((args.User, null))
+            || (args.User == args.Target && _stationAi.IsStationAiShuntedInto((args.Target, null)))
             || !TryGetStationAiBorgUiActor(args.User, args.Target, out var actor))
             return;
 
@@ -193,20 +193,20 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
 
     private bool TryGetStationAiBorgUiActor(EntityUid user, EntityUid target, out EntityUid actor)
     {
-        if (_stationAi.IsStationAiInCore(user))
+        if (_stationAi.IsStationAiInCore((user, null)))
         {
             actor = user;
             return true;
         }
 
         if (TryGetControllerForRemoteEntity(user, out var controller)
-            && _stationAi.IsStationAiInCore(controller))
+            && _stationAi.IsStationAiInCore((controller, null)))
         {
             actor = controller;
             return true;
         }
 
-        if (user == target && _stationAi.IsStationAiShuntedInto(target))
+        if (user == target && _stationAi.IsStationAiShuntedInto((target, null)))
         {
             actor = user;
             return true;
@@ -218,13 +218,14 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
 
     private bool TryGetStationAiForRemoteControlVerb(EntityUid user, out EntityUid controller)
     {
-        if (_stationAi.IsStationAiInCore(user))
+        if (_stationAi.IsStationAiInCore((user, null)))
         {
             controller = user;
             return true;
         }
 
-        if (TryGetControllerForRemoteEntity(user, out controller) && _stationAi.IsStationAiInCore(controller))
+        if (TryGetControllerForRemoteEntity(user, out controller)
+            && _stationAi.IsStationAiInCore((controller, null)))
             return true;
 
         controller = default;

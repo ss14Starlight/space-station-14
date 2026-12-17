@@ -15,19 +15,6 @@ public sealed partial class StationAiSystem
     [Dependency] private EmagSystem _borgUiEmag = default!;
 
     [SubscribeLocalEvent]
-    private void OnBorgInterfaceCheckRange(
-        Entity<BorgChassisComponent> entity,
-        ref BoundUserInterfaceCheckRangeEvent args)
-    {
-        if (!args.UiKey.Equals(BorgUiKey.Key) || !IsStationAiBorgUiActor(args.Actor.Owner, entity.Owner))
-            return;
-
-        args.Result = CanUseBorgInterface(args.Actor.Owner, entity.Owner)
-            ? BoundUserInterfaceRangeResult.Pass
-            : BoundUserInterfaceRangeResult.Fail;
-    }
-
-    [SubscribeLocalEvent]
     private void OnBorgInterfaceMessageAttempt(ref BoundUserInterfaceMessageAttempt args)
     {
         if (!args.UiKey.Equals(BorgUiKey.Key) || !IsStationAiBorgUiActor(args.Actor, args.Target))
@@ -37,7 +24,7 @@ public sealed partial class StationAiSystem
             return;
 
         if (!_player.TryGetSessionByEntity(args.Actor, out _)
-            || !CanUseBorgInterface(args.Actor, args.Target))
+            || !CanUseBorgInterface((args.Actor, null), (args.Target, null)))
         {
             args.Cancel();
             return;
@@ -57,11 +44,11 @@ public sealed partial class StationAiSystem
         }
 
         if (!IsBorgInterfaceMessageAllowed(args.Message)
-            || (lockdownToggle && !CanStationAiToggleBorgLockdown(args.Target)))
+            || (lockdownToggle && !CanStationAiToggleBorgLockdown((args.Target, null))))
             args.Cancel();
     }
 
     private bool IsStationAiBorgUiActor(EntityUid actor, EntityUid target)
         => HasComp<StationAiHeldComponent>(actor)
-            || (actor == target && IsStationAiShuntedInto(target));
+            || (actor == target && IsStationAiShuntedInto((target, null)));
 }

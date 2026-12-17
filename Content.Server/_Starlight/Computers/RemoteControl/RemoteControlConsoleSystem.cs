@@ -906,7 +906,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             || args.Target != chassis.Owner
             || !_sharedRemoteControl.TryGetControllerForRemoteEntity(chassis.Owner, out var controller)
             || !_playerManager.TryGetSessionByEntity(controller, out var session)
-            || !_stationAi.CanUseBorgInterface(controller, chassis.Owner))
+            || !_stationAi.CanUseBorgInterface((controller, null), (chassis.Owner, null)))
             return;
 
         _ui.OpenUi(chassis.Owner, BorgUiKey.Key, session);

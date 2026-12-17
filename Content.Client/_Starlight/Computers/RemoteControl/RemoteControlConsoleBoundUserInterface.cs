@@ -418,8 +418,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         {
             var window = _window;
             _window = null;
-            if (_handsSystem is { } handsSystem)
-                handsSystem.OnHandSetActive -= OnRemoteHandSetActive;
+            _handsSystem?.OnHandSetActive -= OnRemoteHandSetActive;
             _handsSystem = null;
             _remoteControl.InteractionRequested -= OnRemoteMenuInteraction;
             _remoteControl.ItemConstructionRequested -= OnRemoteItemConstruction;
