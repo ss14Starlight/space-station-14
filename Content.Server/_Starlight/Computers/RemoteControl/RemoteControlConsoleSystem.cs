@@ -129,6 +129,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private SharedRemoteControlConsoleSystem _sharedRemoteControl = default!;
+    [Dependency] private SharedStationAiSystem _stationAi = default!;
     [Dependency] private RemoteControlBrainSystem _remoteControlBrains = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedStunSystem _stun = default!;
@@ -895,7 +896,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     }
 
     [SubscribeLocalEvent(before: [typeof(ActivatableUISystem)])]
-    private void OnStationAiActivateBorgInterface(
+    private void OnRemoteStationAiActivateBorgInterface(
         Entity<BorgChassisComponent> chassis,
         ref ActivateInWorldEvent args)
     {
@@ -905,7 +906,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             || args.Target != chassis.Owner
             || !_sharedRemoteControl.TryGetControllerForRemoteEntity(chassis.Owner, out var controller)
             || !_playerManager.TryGetSessionByEntity(controller, out var session)
-            || !CanStationAiUseBorgUi(controller, chassis.Owner))
+            || !_stationAi.CanUseBorgInterface(controller, chassis.Owner))
             return;
 
         _ui.OpenUi(chassis.Owner, BorgUiKey.Key, session);
@@ -1483,13 +1484,9 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         if (args.UiKey is RemoteControlUIKey)
             return;
 
-        if (args.UiKey.Equals(BorgUiKey.Key)
-            && IsStationAiInCore(args.Actor.Owner)
-            && CanStationAiUseBorgUi(args.Actor.Owner, entity.Owner))
-        {
-            args.Result = BoundUserInterfaceRangeResult.Pass;
+        // The Station AI system applies its own camera and grid-access checks to Borg UIs.
+        if (args.UiKey.Equals(BorgUiKey.Key) && HasComp<StationAiHeldComponent>(args.Actor.Owner))
             return;
-        }
 
         var hasRangeOverride = _remoteUiRangeOverrideActors.ContainsKey((entity.Owner, args.UiKey, args.Actor.Owner));
         var hasControlledEntity = TryGetControlledEntity(args.Actor.Owner, out var remoteEntity);
@@ -1509,25 +1506,12 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     [SubscribeLocalEvent]
     private void OnRemoteUiMessageAttempt(ref BoundUserInterfaceMessageAttempt args)
     {
-        if (args.UiKey.Equals(BorgUiKey.Key)
-            && HasComp<StationAiHeldComponent>(args.Actor))
-        {
-            if (args.Message is CloseBoundInterfaceMessage)
-                return;
-
-            if (!_playerManager.TryGetSessionByEntity(args.Actor, out _)
-                || !CanStationAiUseBorgUi(args.Actor, args.Target)
-                || args.Message is not OpenBoundInterfaceMessage
-                    and not BorgSetNameBuiMessage
-                    and not BorgToggleLockdownBuiMessage)
-            {
-                args.Cancel();
-                return;
-            }
-        }
-
         var pendingOpenKey = (args.Actor, args.Target, args.UiKey);
         _pendingRemoteUiOpenAttempts.Remove(pendingOpenKey);
+
+        // Station AI Borg UI permissions are handled by StationAiSystem.
+        if (args.UiKey.Equals(BorgUiKey.Key) && HasComp<StationAiHeldComponent>(args.Actor))
+            return;
 
         var tracked = _remoteUiRangeOverrideActors.ContainsKey((args.Target, args.UiKey, args.Actor));
         var isController = TryGetControlledEntity(args.Actor, out var remoteEntity);
