@@ -18,3 +18,17 @@ entity-effect-guidebook-regrow-doll-shell =
         [1] Regrows
         *[other] regrow
     } one piece of shell
+
+entity-effect-guidebook-percent-health-change =
+    { $chance ->
+        [1] { $healsordeals ->
+            [heals] Evenly heals
+            [deals] Evenly deals
+            *[both] Evenly modifies health by
+        }
+        *[other] { $healsordeals ->
+            [heals] evenly heal
+            [deals] evenly deal
+            *[both] evenly modify health by
+        }
+    } { $changes }
