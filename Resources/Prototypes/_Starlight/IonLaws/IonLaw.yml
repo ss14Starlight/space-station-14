@@ -29,8 +29,18 @@
   lawString: ion-storm-law-you-are-misery
   weight: 0.15
 
-# This one actually has some randomization
+- type: ionLaw
+  id: YouMustConstruct
+  lawString: ion-storm-law-you-must-construct
+  weight: 0.15
+
+# These actually has some randomization
 - type: ionLaw
   id: RedSuitAt
   lawString: ion-storm-law-red-suit-at
   weight: 0.65
+
+- type: ionLaw
+  id: BelowAverageIntelligence
+  lawString: ion-storm-law-below-average-intelligence
+  weight: 0.7
