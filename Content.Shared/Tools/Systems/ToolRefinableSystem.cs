@@ -10,6 +10,7 @@ using Content.Shared.Gibbing;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
+using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Tools.Components;
 using Content.Shared.Verbs;
@@ -152,7 +153,13 @@ public sealed partial class ToolRefinableSystem : EntitySystem
             var rndSeed = SharedRandomExtensions.HashCodeCombine(GetNetEntity(args.User).Id, GetNetEntity(uid).Id); // Starlight: Desync fix
             var rng = new RobustRandom();
             rng.SetSeed(rndSeed);
-            SpawnRefinement(component.RefineResult, uid, rng);
+
+            // Starlight start: Multiple in should not equal one out
+            var unitCount = 1;
+            if (TryComp<StackComponent>(uid, out var stack))
+                unitCount = Math.Max(stack.Count, 1);
+            SpawnRefinement(component.RefineResult, uid, rng, unitCount);
+            // Starlight end
         }
 
         if (component.Sound != null)
@@ -162,9 +169,13 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         _destructible.DestroyEntity(uid);
     }
 
-    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng)
+    // Starlight start
+    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng, int unitCount)
     {
-        var spawns = EntitySpawnCollection.GetSpawns(spawnList, rng);
+        var spawns = new List<string>();
+        for (var i = 0; i < unitCount; i++)
+            spawns.AddRange(EntitySpawnCollection.GetSpawns(spawnList, rng));
+    // Starlight end
         var spawned = new List<EntityUid>(spawns.Count);
 
         if (_container.TryGetContainingContainer(source, out var container))
