@@ -1,3 +1,4 @@
+using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Audio.Systems;
@@ -20,6 +21,7 @@ public sealed partial class RechargeBasicEntityAmmoSystem : EntitySystem
 
         SubscribeLocalEvent<RechargeBasicEntityAmmoComponent, MapInitEvent>(OnInit);
         SubscribeLocalEvent<RechargeBasicEntityAmmoComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<RechargeBasicEntityAmmoComponent, EmpPulseEvent>(OnEmpPulse); // Starlight
     }
 
     public override void Update(float frameTime)
