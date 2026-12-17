@@ -25,11 +25,19 @@ public sealed class ActiveEmitter
     /// <summary>Grid-relative origin, so the effect follows moving and rotating grids.</summary>
     public EntityCoordinates Coordinates;
 
+    // Starlight start
     /// <summary>
-    /// Spawn offset copied from the prototype. Directional emitters interpret this in the
+    /// Spawn offset from the component or prototype. Directional emitters interpret this in the
     /// attached entity's local space; other emitters interpret it in map space.
     /// </summary>
-    public Vector2 SpawnOffset;
+    public Vector2 SpawnOffset
+    {
+        get => _spawnOffset ?? Proto.SpawnOffset;
+        set => _spawnOffset = value;
+    }
+
+    private Vector2? _spawnOffset;
+    // Starlight end
 
     /// <summary>Entity this emitter follows (if any).</summary>
     public EntityUid? AttachedEntity;

@@ -16,58 +16,52 @@ public sealed partial class ParticleSystem
 
         cached = new ParticleCurveCache
         {
-            Alpha = BakeCurve(prototype.AlphaOverLifetime),
-            Size = BakeCurve(prototype.SizeOverLifetime),
-            Speed = BakeCurve(prototype.SpeedOverLifetime),
-            Emission = BakeCurve(prototype.EmissionOverTime),
-            Colors = BakeColorCurve(prototype.ColorOverLifetime),
-            Force = BakeVectorCurve(prototype.ForceOverLifetime),
-            Velocity = BakeVectorCurve(prototype.VelocityOverLifetime),
+            // Starlight start
+            Alpha = BakeCurve(prototype.AlphaOverLifetime, static key => key.Time, SampleCurve),
+            Size = BakeCurve(prototype.SizeOverLifetime, static key => key.Time, SampleCurve),
+            Speed = BakeCurve(prototype.SpeedOverLifetime, static key => key.Time, SampleCurve),
+            Emission = BakeCurve(prototype.EmissionOverTime, static key => key.Time, SampleCurve),
+            Colors = BakeCurve(prototype.ColorOverLifetime, static key => key.Time, SampleColorCurve),
+            Force = BakeCurve(prototype.ForceOverLifetime, static key => key.Time, SampleVector2Curve),
+            Velocity = BakeCurve(prototype.VelocityOverLifetime, static key => key.Time, SampleVector2Curve),
+            // Starlight end
         };
         _curveCache.Add(prototype.ID, cached);
         return cached;
     }
 
-    private static float[]? BakeCurve(List<ParticleCurveKey> curve)
+    private static BakedParticleCurve<T>? BakeCurve<TKey, T>(List<TKey> keys, Func<TKey, float> getTime, Func<List<TKey>, float, T> sample) // Starlight, share baker across curve type.
     {
-        if (curve.Count == 0)
+        // Starlight start
+        if (keys.Count == 0)
             return null;
-        if (curve.Count == 1)
-            return [curve[0].Value];
+        if (keys.Count == 1)
+            return new([sample(keys, 0f)], null, null);
 
-        var samples = new float[ParticleCurveCache.Resolution];
+        var samples = new T[ParticleCurveCache.Resolution];
+        var lastSample = samples.Length - 1;
         for (var i = 0; i < samples.Length; i++)
-            samples[i] = SampleCurve(curve, i / (float)(samples.Length - 1));
-        return samples;
-    }
+            samples[i] = sample(keys, i / (float)lastSample);
 
-    private static Color[]? BakeColorCurve(List<ColorCurveKey> curve)
-    {
-        if (curve.Count == 0)
-            return null;
-        if (curve.Count == 1)
-            return [curve[0].Color];
-
-        var samples = new Color[ParticleCurveCache.Resolution];
-        for (var i = 0; i < samples.Length; i++)
-            samples[i] = SampleColorCurve(curve, i / (float)(samples.Length - 1));
-        return samples;
-    }
-
-    private static Vector2[]? BakeVectorCurve(List<Vector2CurveKey> curve)
-    {
-        switch (curve.Count)
+        bool[]? breakpoints = null;
+        var previousTime = -1f;
+        foreach (var key in keys)
         {
-            case 0:
-                return null;
-            case 1:
-                return [curve[0].Value];
+            var time = getTime(key);
+            var index = (int)(time * lastSample);
+            var sampleTime = index / (float)lastSample;
+
+            if (time != sampleTime)
+                (breakpoints ??= new bool[samples.Length])[index] = true;
+
+            if (index > 0 && (time < sampleTime || (time == sampleTime && time == previousTime)))
+                (breakpoints ??= new bool[samples.Length])[index - 1] = true;
+
+            previousTime = time;
         }
 
-        var samples = new Vector2[ParticleCurveCache.Resolution];
-        for (var i = 0; i < samples.Length; i++)
-            samples[i] = SampleVector2Curve(curve, i / (float)(samples.Length - 1));
-        return samples;
+        return new(samples, breakpoints, breakpoints == null ? null : time => sample(keys, time));
+        // Starlight end
     }
 
     // ᓚᘏᗢ <(math scares me

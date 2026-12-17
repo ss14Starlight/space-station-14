@@ -42,12 +42,12 @@ public sealed partial class ParticleSystem
 
         // ForceOverLifetime
         if (curves.Force is { } forceCurve)
-            p.Velocity += ParticleCurveCache.Sample(forceCurve, p.CurveIndex, p.CurveLerp) * dt;
+            p.Velocity += ParticleCurveCache.Sample(forceCurve, p.CurveIndex, p.CurveLerp, ageRatio) * dt; // Starlight
 
         // SpeedOverLifetime: rescale velocity magnitude to the curve-defined speed
         if (curves.Speed is { } speedCurve)
         {
-            var curveSpeed = ParticleCurveCache.Sample(speedCurve, p.CurveIndex, p.CurveLerp) * p.SpawnSpeed;
+            var curveSpeed = ParticleCurveCache.Sample(speedCurve, p.CurveIndex, p.CurveLerp, ageRatio) * p.SpawnSpeed; // Starlight
             var currentSpeed = p.Velocity.Length();
             if (currentSpeed > 0f)
                 p.Velocity = p.Velocity / currentSpeed * curveSpeed;
@@ -66,7 +66,7 @@ public sealed partial class ParticleSystem
 
         // VelocityOverLifetime: positional nudge (does not modify velocity)
         if (curves.Velocity is { } velocityCurve)
-            p.LocalOffset += ParticleCurveCache.Sample(velocityCurve, p.CurveIndex, p.CurveLerp) * dt;
+            p.LocalOffset += ParticleCurveCache.Sample(velocityCurve, p.CurveIndex, p.CurveLerp, ageRatio) * dt; // Starlight
 
         // Gravity
         if (gravity != 0f)
@@ -90,7 +90,7 @@ public sealed partial class ParticleSystem
     private Vector2 ComputeParticleWorldPos(ParticleData p, ActiveEmitter emitter, float eyeAngle)
     {
         var worldOffset = RotateVector(p.LocalOffset, -eyeAngle);
-        switch (emitter.Proto.ResolvedSimulationSpace)
+        switch (p.SimulationSpace) // Starlight
         {
             case ParticleSimulationSpace.Map:
                 return p.SpawnMapPosition + worldOffset;

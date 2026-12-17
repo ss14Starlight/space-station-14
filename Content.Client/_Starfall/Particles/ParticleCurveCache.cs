@@ -4,60 +4,64 @@ namespace Content.Client._Starfall.Particles;
 
 /// <summary>
 /// Pre-sampled lifetime curves shared by every emitter using the same prototype.
-/// The small tables trade imperceptible precision for cheap, predictable per-particle lookups.
+/// Starlight, the tables handle interpolation between breakpoints. Intervals containing a
+/// breakpoint sample the original curve so short pulses and steps are preserved.
 /// </summary>
 internal sealed class ParticleCurveCache
 {
     public const int Resolution = 128;
 
-    public float[]? Alpha { get; init; }
-    public float[]? Size { get; init; }
-    public float[]? Speed { get; init; }
-    public float[]? Emission { get; init; }
-    public Color[]? Colors { get; init; }
-    public Vector2[]? Force { get; init; }
-    public Vector2[]? Velocity { get; init; }
+    // Starlight start
+    public BakedParticleCurve<float>? Alpha { get; init; }
+    public BakedParticleCurve<float>? Size { get; init; }
+    public BakedParticleCurve<float>? Speed { get; init; }
+    public BakedParticleCurve<float>? Emission { get; init; }
+    public BakedParticleCurve<Color>? Colors { get; init; }
+    public BakedParticleCurve<Vector2>? Force { get; init; }
+    public BakedParticleCurve<Vector2>? Velocity { get; init; }
+    // Starlight end
 
-    public static float Sample(float[] samples, float time)
+    public static float Sample(BakedParticleCurve<float> curve, float time) // Starlight: Pass the original age through for exact sampling at breakpoints.
     {
-        var position = Math.Clamp(time, 0f, 1f) * (samples.Length - 1);
+        var position = time * (Resolution - 1); // Starlight
         var index = (int)position;
-        var next = Math.Min(index + 1, samples.Length - 1);
-        return MathHelper.Lerp(samples[index], samples[next], position - index);
+        return Sample(curve, index, position - index, time); // Starlight
     }
 
-    public static float Sample(float[] samples, int index, float amount)
+    public static float Sample(BakedParticleCurve<float> curve, int index, float amount, float time) // Starlight
     {
+        // Starlight start
+        if (curve.NeedsExactSample(index))
+            return curve.SampleKeys(time);
+
+        var samples = curve.Samples;
+        // Starlight end
         index = Math.Min(index, samples.Length - 1);
         var next = Math.Min(index + 1, samples.Length - 1);
         return MathHelper.Lerp(samples[index], samples[next], amount);
     }
 
-    public static Color Sample(Color[] samples, float time)
+    public static Color Sample(BakedParticleCurve<Color> curve, int index, float amount, float time) // Starlight
     {
-        var position = Math.Clamp(time, 0f, 1f) * (samples.Length - 1);
-        var index = (int)position;
-        var next = Math.Min(index + 1, samples.Length - 1);
-        return Color.InterpolateBetween(samples[index], samples[next], position - index);
-    }
+        // Starlight start
+        if (curve.NeedsExactSample(index))
+            return curve.SampleKeys(time);
 
-    public static Color Sample(Color[] samples, int index, float amount)
-    {
+        var samples = curve.Samples;
+        // Starlight end
         index = Math.Min(index, samples.Length - 1);
         var next = Math.Min(index + 1, samples.Length - 1);
         return Color.InterpolateBetween(samples[index], samples[next], amount);
     }
 
-    public static Vector2 Sample(Vector2[] samples, float time)
+    public static Vector2 Sample(BakedParticleCurve<Vector2> curve, int index, float amount, float time) // Starlight
     {
-        var position = Math.Clamp(time, 0f, 1f) * (samples.Length - 1);
-        var index = (int)position;
-        var next = Math.Min(index + 1, samples.Length - 1);
-        return Vector2.Lerp(samples[index], samples[next], position - index);
-    }
+        // Starlight start
+        if (curve.NeedsExactSample(index))
+            return curve.SampleKeys(time);
 
-    public static Vector2 Sample(Vector2[] samples, int index, float amount)
-    {
+        var samples = curve.Samples;
+        // Starlight end
         index = Math.Min(index, samples.Length - 1);
         var next = Math.Min(index + 1, samples.Length - 1);
         return Vector2.Lerp(samples[index], samples[next], amount);

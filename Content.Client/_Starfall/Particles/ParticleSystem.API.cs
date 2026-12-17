@@ -162,12 +162,25 @@ public sealed partial class ParticleSystem
                 return null;
         }
 
+        // Starlight start
+        if (ResolveFrames(proto) is not { } sprite)
+            return null;
+
         var emitter = CreateEmitter(proto, coords, attachedEntity);
+        emitter.Frames = sprite.Frames;
+        emitter.Delays = sprite.Delays;
+        // Starlight end
         emitter.ColorOverride = colorOverride;
         emitter.SubEmitterDepth = depth;
 
         if (overrides != null)
             ApplyOverrides(emitter, overrides);
+
+        // Starlight start
+        var eyeAngle = (float)_eye.CurrentEye.Rotation;
+        var attachmentRotation = GetAttachmentRotationInEmitterSpace(emitter, GetAttachmentWorldRotation(emitter));
+        ResolveEmitAngle(emitter, eyeAngle, attachmentRotation);
+        // Starlight end
 
         // Pre-seed velocity so burst emitters can use InheritVelocity correctly.
         if (initialVelocity.HasValue)
@@ -182,7 +195,7 @@ public sealed partial class ParticleSystem
         _emittersByHandle.Add(emitter.Handle, emitter);
 
         if (proto.Burst)
-            BurstEmit(emitter);
+            BurstEmit(emitter, eyeAngle, attachmentRotation); // Starlight
 
         return emitter;
     }

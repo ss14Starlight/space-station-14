@@ -124,7 +124,7 @@ public sealed partial class ParticleOverlay : Overlay
                 // Color: use ColorOverLifetime gradient if available, otherwise lerp StartColor to EndColor
                 Color color;
                 if (emitter.Curves.Colors is { } colorCurve)
-                    color = ParticleCurveCache.Sample(colorCurve, particle.CurveIndex, particle.CurveLerp);
+                    color = ParticleCurveCache.Sample(colorCurve, particle.CurveIndex, particle.CurveLerp, t); // Starlight
                 else
                 {
                     var startColor = ovr?.StartColor ?? proto.StartColor;
@@ -140,14 +140,14 @@ public sealed partial class ParticleOverlay : Overlay
                 // AlphaOverLifetime: multiplied on top of color alpha
                 if (emitter.Curves.Alpha is { } alphaCurve)
                 {
-                    var alpha = ParticleCurveCache.Sample(alphaCurve, particle.CurveIndex, particle.CurveLerp);
+                    var alpha = ParticleCurveCache.Sample(alphaCurve, particle.CurveIndex, particle.CurveLerp, t); // Starlight
                     color = color.WithAlpha(color.A * alpha);
                 }
 
                 // Size: base * intensity * SizeMultiplier * SizeOverLifetime curve
                 var halfSize = baseHalfSize * particle.SpawnIntensity * particle.SizeMultiplier;
                 if (emitter.Curves.Size is { } sizeCurve)
-                    halfSize *= ParticleCurveCache.Sample(sizeCurve, particle.CurveIndex, particle.CurveLerp);
+                    halfSize *= ParticleCurveCache.Sample(sizeCurve, particle.CurveIndex, particle.CurveLerp, t); // Starlight
 
                 // Convert screen-space LocalOffset to world offset
                 var local = particle.LocalOffset;
@@ -155,7 +155,7 @@ public sealed partial class ParticleOverlay : Overlay
                                               local.X * sinR + local.Y * cosR);
 
                 Vector2 worldPos;
-                switch (proto.ResolvedSimulationSpace)
+                switch (particle.SimulationSpace) // Starlight, draw live particles in their spawn space.
                 {
                     case ParticleSimulationSpace.Map:
                         worldPos = particle.SpawnMapPosition + worldOffset;

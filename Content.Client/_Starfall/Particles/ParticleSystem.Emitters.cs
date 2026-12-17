@@ -13,6 +13,7 @@ public sealed partial class ParticleSystem
 
     /// <summary>
     /// Creates a new ActiveEmitter from a prototype and initial state.
+    /// Starlight, SpawnEffect assigns the sprite frames and resolves the initial direction.
     /// </summary>
     private ActiveEmitter CreateEmitter(ParticleEffectPrototype proto, MapCoordinates coords, EntityUid? attached)
     {
@@ -23,14 +24,9 @@ public sealed partial class ParticleSystem
             Coordinates = GetEmitterCoordinates(proto, coords, attached),
             AttachedEntity = attached,
             Handle = _nextHandle++,
-            SpawnOffset = proto.SpawnOffset,
             Curves = GetCurveCache(proto),
             ResolvedPrototypeMaxCount = proto.MaxCount ?? CalculateMaxCount(proto),
         };
-        ResolveFrames(emitter);
-
-        emitter.EffectiveEmitAngle = (float)emitter.Proto.EmitAngle.Theta;
-        ApplyEmitterRotation(emitter, (float)_eye.CurrentEye.Rotation);
 
         foreach (var _ in proto.Bursts)
             emitter.FiredBursts.Add(false);
@@ -103,6 +99,9 @@ public sealed partial class ParticleSystem
 
         emitter.PreviousPosition = newPos;
 
+        var attachmentWorldRotation = GetAttachmentWorldRotation(emitter); // Starlight
+        var attachmentRotation = GetAttachmentRotationInEmitterSpace(emitter, attachmentWorldRotation); // Starlight
+
         // Aim-at: recompute emit angle toward target each tick
         Vector2? targetWorldPos = null;
         if (emitter.TargetEntity is { } targetEnt)
@@ -127,11 +126,7 @@ public sealed partial class ParticleSystem
         }
         else
         {
-            // No target, keep in sync with the overridden emit angle if set, otherwise prototype default
-            var baseAngle = emitter.Overrides?.EmitAngle ?? emitter.Proto.EmitAngle;
-            emitter.EffectiveEmitAngle = (float)baseAngle.Theta;
-
-            ApplyEmitterRotation(emitter, eyeAngle);
+            ResolveEmitAngle(emitter, eyeAngle, attachmentRotation); // Starlight
         }
 
         // Resolve overridable scalars once per tick
@@ -147,14 +142,17 @@ public sealed partial class ParticleSystem
         var emissionRate = ovr?.EmissionRate  ?? proto.EmissionRate;
         var maxCount     = ResolveMaxCount(emitter);
 
-        if (proto.RotateWithEmitter && constForce != Vector2.Zero &&
-            emitter.AttachedEntity is { } forceEnt && !Deleted(forceEnt))
+        // Starlight start
+        var directionalForce = false;
+        if (attachmentWorldRotation is { } rotation && constForce != Vector2.Zero)
         {
-            // Directional effects define force in emitter-local space. Convert it to the
-            // screen-space simulation coordinates; the draw path later applies the grid transform.
-            var localForce = Transform(forceEnt).LocalRotation.RotateVec(constForce);
-            constForce = RotateVector(localForce, eyeAngle);
+            constForce = RotateVector(rotation.RotateVec(constForce), eyeAngle);
+            directionalForce = true;
         }
+
+        var forceAnchor = EntityUid.Invalid;
+        var gridForce = constForce;
+        // Starlight end
 
         // Precompute per-tick constants for SimulateParticle to avoid recomputing per particle.
         var dragMul     = drag > 0f ? MathF.Exp(-drag * dt) : 1f;
@@ -200,7 +198,25 @@ public sealed partial class ParticleSystem
                 continue;
             }
 
-            SimulateParticle(p, dt, dragMul, constForce, termSpeed, termSpeedSq, gravity, noiseStr, noiseFreq, emitter.Curves);
+            // Starlight start
+            // Convert directional force using each grid particle's original anchor.
+            var particleForce = constForce;
+            if (directionalForce && p.SimulationSpace == ParticleSimulationSpace.Grid)
+            {
+                var grid = p.SpawnCoordinates.EntityId;
+                if (grid != forceAnchor)
+                {
+                    gridForce = Deleted(grid)
+                        ? constForce
+                        : Vector2.TransformNormal(constForce, _transform.GetInvWorldMatrix(grid));
+                    forceAnchor = grid;
+                }
+
+                particleForce = gridForce;
+            }
+
+            SimulateParticle(p, dt, dragMul, particleForce, termSpeed, termSpeedSq, gravity, noiseStr, noiseFreq, emitter.Curves);
+            // Starlight end
         }
 
         // Timed bursts
@@ -217,8 +233,7 @@ public sealed partial class ParticleSystem
                 var qualityMult = GetQualityMultiplier(proto);
                 var scaledMax = GetScaledMaxCount(emitter, maxCount, qualityMult);
                 var toEmit = (int)Math.Ceiling(burst.Count * qualityMult * emitter.Intensity);
-                for (var j = 0; j < toEmit && _liveParticleCount < _globalBudget && emitter.LiveCount < scaledMax; j++)
-                    EmitParticle(emitter, eyeAngle);
+                EmitParticles(emitter, Math.Min(toEmit, scaledMax - emitter.LiveCount), eyeAngle, attachmentRotation); // Starlight
                 emitter.FiredBursts[b] = true;
             }
         }
@@ -245,10 +260,7 @@ public sealed partial class ParticleSystem
                 emitter.EmitAccum += emissionRate * emissionMult * dt * emitter.Intensity;
                 var toEmit = (int)emitter.EmitAccum;
                 emitter.EmitAccum -= toEmit;
-                toEmit = Math.Min(toEmit, canEmit);
-
-                for (var i = 0; i < toEmit; i++)
-                    EmitParticle(emitter, eyeAngle);
+                EmitParticles(emitter, Math.Min(toEmit, canEmit), eyeAngle, attachmentRotation); // Starlight
             }
         }
 
@@ -256,18 +268,17 @@ public sealed partial class ParticleSystem
             emitter.Exhausted = true;
     }
 
-    private void BurstEmit(ActiveEmitter emitter)
+    private void BurstEmit(ActiveEmitter emitter, float eyeAngle, Angle? attachmentRotation) // Starlight
     {
         var proto = emitter.Proto;
-        var eyeAngle = (float)_eye.CurrentEye.Rotation;
         var qualityMultiplier = GetQualityMultiplier(proto);
         var requestedMax = ResolveMaxCount(emitter);
         var count = GetScaledMaxCount(emitter, requestedMax, qualityMultiplier);
-        for (var i = 0; i < count && _liveParticleCount < _globalBudget; i++)
-            EmitParticle(emitter, eyeAngle);
+        EmitParticles(emitter, count, eyeAngle, attachmentRotation); // Starlight
+        emitter.Exhausted = true; // Starlight, exhaust the burst even when the particle budget is full.
     }
 
-    private void EmitParticle(ActiveEmitter emitter, float eyeAngle)
+    private void EmitParticle(ActiveEmitter emitter, float eyeAngle, ParticleSimulationSpace space, Vector2 spawnOffset) // Starlight
     {
         var proto = emitter.Proto;
 
@@ -308,38 +319,27 @@ public sealed partial class ParticleSystem
         p.Velocity = new Vector2(MathF.Sin(angle), MathF.Cos(angle)) * speed;
         p.LocalOffset = SampleEmissionShape(proto.Shape);
 
-        // Local effects carry their spawn offset in LocalOffset. Map/grid effects bake it into
-        // their captured spawn origin below so it is not applied twice.
-        var spawnOffset = emitter.Overrides?.SpawnOffset ?? emitter.SpawnOffset;
-        var simulationSpace = proto.ResolvedSimulationSpace;
-        if (simulationSpace == ParticleSimulationSpace.Local && spawnOffset != default)
+        // Starlight start
+        p.SimulationSpace = space;
+        switch (space)
         {
-            p.LocalOffset += RotateVector(spawnOffset, eyeAngle);
+            case ParticleSimulationSpace.Map:
+                p.SpawnMapPosition = emitter.MapCoords.Position + spawnOffset;
+                break;
+            case ParticleSimulationSpace.Grid:
+                p.SpawnCoordinates = emitter.Coordinates.Offset(spawnOffset);
+                break;
+            default:
+                p.LocalOffset += spawnOffset;
+                break;
         }
+        // Starlight end
 
         // InheritVelocity: convert map velocity to the particle's coordinate space.
         if (inheritVel != 0f && emitter.EmitterVelocity != Vector2.Zero)
         {
             var inheritedVelocity = ToEmitterSpace(emitter, emitter.EmitterVelocity * inheritVel); // Starlight
             p.Velocity += RotateVector(inheritedVelocity, eyeAngle); // Starlight
-        }
-
-        if (simulationSpace != ParticleSimulationSpace.Local)
-        {
-            if (proto.RotateWithEmitter && emitter.AttachedEntity is { } offsetEnt && !Deleted(offsetEnt))
-            {
-                // SpawnOffset is local to the attached entity for directional effects. Because
-                // these coordinates are relative to the grid, shuttle rotation moves the nozzle
-                // position automatically on every subsequent draw.
-                var localOffset = Transform(offsetEnt).LocalRotation.RotateVec(spawnOffset);
-                p.SpawnCoordinates = emitter.Coordinates.Offset(localOffset);
-            }
-            else
-            {
-                p.SpawnCoordinates = emitter.Coordinates.Offset(ToEmitterSpace(emitter, spawnOffset));
-            }
-
-            p.SpawnMapPosition = _transform.ToMapCoordinates(p.SpawnCoordinates).Position;
         }
 
         p.SpawnSpeed = speed;
@@ -423,18 +423,5 @@ public sealed partial class ParticleSystem
             burstCount += Math.Max(burst.Count, 0);
 
         return (int)Math.Clamp(continuousCount + burstCount, 1L, AutomaticMaxCount);
-    }
-
-    private void ApplyEmitterRotation(ActiveEmitter emitter, float eyeAngle)
-    {
-        if (!emitter.Proto.RotateWithEmitter ||
-            emitter.AttachedEntity is not { } rotatingEnt ||
-            Deleted(rotatingEnt))
-            return;
-
-        // Stay in grid-local space here; rendering applies the grid's live world rotation.
-        var localDirection = Transform(rotatingEnt).LocalRotation.RotateVec(Vector2.UnitY);
-        var screenDirection = RotateVector(localDirection, eyeAngle);
-        emitter.EffectiveEmitAngle += MathF.Atan2(screenDirection.X, screenDirection.Y);
     }
 }

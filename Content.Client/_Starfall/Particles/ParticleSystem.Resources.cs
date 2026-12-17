@@ -2,6 +2,7 @@ using Content.Shared._Starfall.Particles;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Graphics.RSI;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
@@ -48,7 +49,7 @@ public sealed partial class ParticleSystem
         for (var i = 0; i < curve.Count; i++)
         {
             var time = getTime(curve[i]);
-            if (time is < 0f or > 1f || (i > 0 && time < previous))
+            if (!float.IsFinite(time) || time is < 0f or > 1f || (i > 0 && time < previous)) // Starlight
                 return false;
             previous = time;
         }
@@ -85,48 +86,58 @@ public sealed partial class ParticleSystem
                 continue;
             }
 
-            if (!ValidatePrototypeForSpawn(prototype))
+            if (!ValidatePrototypeForSpawn(prototype) || ResolveFrames(prototype) is not { } sprite) // Starlight
             {
                 emitter.Exhausted = true;
                 continue;
             }
 
+            // Starlight start
+            if (emitter.Proto.ResolvedSimulationSpace != prototype.ResolvedSimulationSpace &&
+                !Deleted(emitter.Coordinates.EntityId))
+            {
+                // Move the emission origin into the new space.
+                var coords = _transform.ToMapCoordinates(emitter.Coordinates);
+                if (coords.MapId != MapId.Nullspace)
+                {
+                    emitter.Coordinates = GetEmitterCoordinates(prototype, coords, emitter.AttachedEntity);
+                    emitter.MapCoords = coords;
+                }
+            }
+            // Starlight end
+
+            ReloadBurstSchedule(emitter, prototype.Bursts); // Starlight
             emitter.Proto = prototype;
             emitter.Curves = GetCurveCache(prototype);
-            emitter.Frames = [];
-            emitter.Delays = [];
+            // Starlight start
+            emitter.ResolvedPrototypeMaxCount = prototype.MaxCount ?? CalculateMaxCount(prototype);
+            emitter.Frames = sprite.Frames;
+            emitter.Delays = sprite.Delays;
+            // Starlight end
             emitter.AnimFrame = 0;
             emitter.AnimTimer = 0f;
-            ResolveFrames(emitter);
-
-            while (emitter.FiredBursts.Count < prototype.Bursts.Count)
-                emitter.FiredBursts.Add(false);
-            if (emitter.FiredBursts.Count > prototype.Bursts.Count)
-                emitter.FiredBursts.RemoveRange(prototype.Bursts.Count, emitter.FiredBursts.Count - prototype.Bursts.Count);
         }
     }
 
     /// <summary>
-    /// Advances a single live particle's simulation by one step.
+    /// Resolves a prototype's sprite frames before applying it to an emitter.
     /// </summary>
-    private void ResolveFrames(ActiveEmitter emitter)
+    private (Texture[] Frames, float[] Delays)? ResolveFrames(ParticleEffectPrototype prototype) // Starlight
     {
-        var protoId = emitter.Proto.ID;
+        // Starlight start
+        var protoId = prototype.ID;
 
         if (_frameCache.TryGetValue(protoId, out var cached))
-        {
-            emitter.Frames = cached.Frames;
-            emitter.Delays = cached.Delays;
-            return;
-        }
+            return cached;
 
         if (_frameResolveFailures.Contains(protoId))
-            return;
+            return null;
+        // Starlight end
 
         Texture[] frames;
         float[] delays = [];
 
-        switch (emitter.Proto.Sprite)
+        switch (prototype.Sprite) // Starlight
         {
             case SpriteSpecifier.Rsi rsi:
             {
@@ -141,13 +152,13 @@ public sealed partial class ParticleSystem
                 catch (Exception exception)
                 {
                     MarkFrameResolutionFailed(protoId, exception.Message);
-                    return;
+                    return null; // Starlight
                 }
 
                 if (!resource.TryGetState(rsi.RsiState, out var state))
                 {
                     MarkFrameResolutionFailed(protoId, $"RSI state '{rsi.RsiState}' does not exist");
-                    return;
+                    return null; // Starlight
                 }
 
                 frames = state.GetFrames(RsiDirection.South);
@@ -160,18 +171,17 @@ public sealed partial class ParticleSystem
                 catch (Exception exception)
                 {
                     MarkFrameResolutionFailed(protoId, exception.Message);
-                    return;
+                    return null; // Starlight
                 }
                 break;
             }
             default:
-                MarkFrameResolutionFailed(protoId, $"unsupported sprite specifier '{emitter.Proto.Sprite.GetType().Name}'");
-                return;
+                MarkFrameResolutionFailed(protoId, $"unsupported sprite specifier '{prototype.Sprite.GetType().Name}'"); // Starlight
+                return null; // Starlight
         }
 
         _frameCache[protoId] = (frames, delays);
-        emitter.Frames = frames;
-        emitter.Delays = delays;
+        return (frames, delays); // Starlight
     }
 
     private void MarkFrameResolutionFailed(string prototype, string reason)

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Starfall.Particles;
 using Robust.Shared.Map;
 
 namespace Content.Client._Starfall.Particles;
@@ -14,11 +15,10 @@ public sealed class ParticleData
     /// </summary>
     public Vector2 LocalOffset;
 
-    /// <summary>
-    /// Grid-relative position at spawn time, used for world-space particles.
-    /// It is resolved to map space when drawn so particles travel with moving grids.
-    /// Unused for emitter-local particles.
-    /// </summary>
+    /// <summary>Starlight, Coordinate space selected when the particle spawned.</summary>
+    internal ParticleSimulationSpace SimulationSpace;
+
+    /// <summary>Spawn position on the grid that carries a grid-space particle.</summary>
     public EntityCoordinates SpawnCoordinates;
 
     /// <summary>Map position captured at spawn for map-space simulation.</summary>
@@ -54,6 +54,7 @@ public sealed class ParticleData
     public void Reset()
     {
         LocalOffset = default;
+        SimulationSpace = default; // Starlight
         SpawnCoordinates = default;
         SpawnMapPosition = default;
         Velocity = default;
