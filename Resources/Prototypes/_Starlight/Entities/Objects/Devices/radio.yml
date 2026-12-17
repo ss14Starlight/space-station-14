@@ -75,18 +75,20 @@
   - type: Sprite
     layers:
     - state: base
-      map: [radio]
+    - state: listen
+      map: [screen-layer]
+      visible: false
   - type: Item
     sprite: Objects/Devices/securityhandy.rsi
     heldPrefix: walkietalkie
   - type: GenericVisualizer
     visuals:
       enum.HandheldRadioVisuals.Mode:
-        radio:
-          Off: { state: base }
-          Listen: { state: listen }
-          Talk: { state: talk }
-          Both: { state: both }
+        screen-layer:
+          "Off": { visible: false }
+          Listen: { state: listen, visible: true }
+          Talk: { state: talk, visible: true }
+          Both: { state: both, visible: true }
 
 - type: entity
   name: expedition radio
