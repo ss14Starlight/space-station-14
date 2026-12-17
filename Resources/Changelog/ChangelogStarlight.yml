@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Basic tires only one set at the moment it handles how fast you accelerate and how well you control your vehicle. On break your traction and acceleration will be sent down the drain.
-    type: Add
-  id: 410946
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Basic and LED Headlights this control the flashlight for your vehicles. On break you will lose your headlights!
     type: Add
   id: 410947
@@ -2799,4 +2792,11 @@ Entries:
   id: 411345
   time: '2026-12-17T11:19:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7874
+- author: Swonki
+  changes:
+  - message: Experimental Modkits have recieved buffs (not the ones that are already strong).
+    type: Tweak
+  id: 411346
+  time: '2026-12-17T11:19:46.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7869
 Order: -1
