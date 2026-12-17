@@ -10,10 +10,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Verbs;
 using Content.Server.Popups;
 using Content.Shared._Starlight.Language;
-using Content.Server.Radio.EntitySystems;
-using Content.Shared._Starlight.Speech;
 using Content.Shared._Starlight.Tools.HandheldRadio;
-using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 
 namespace Content.Server._FarHorizons.Tools.HandheldRadio;
@@ -28,7 +25,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
 
     private readonly Dictionary<float, HashSet<Entity<HandheldRadioComponent>>> _frequencyCache = [];
 
-    private readonly HashSet<(float, EntityUid, string)> _recentlySent = [];
+    private readonly HashSet<(float Frequency, EntityUid Speaker, string Message, string? Channel)> _recentlySent = []; // Starlight
 
     public override void Initialize()
     {
@@ -129,37 +126,16 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         if (!language.Speech.AllowRadio)
             return;
 
-        // Starlight-start
-        var transmission = (ent.Comp.CurrentFrequency, args.Source, args.Message);
-        if (_recentlySent.Contains(transmission))
+        // Starlight start
+        var frequency = (int)MathF.Round(ent.Comp.CurrentFrequency * 10f);
+        if (_jammer.ShouldCancel(ent.Owner, frequency) || HandleNamedFrequency(ent, args, language))
             return;
 
-        SpeechMessage? message = null;
-        foreach (var channel in _prototype.EnumeratePrototypes<RadioChannelPrototype>())
-        {
-            if (!RadioSystem.MatchesFrequency(ent.Comp.CurrentFrequency, channel.Frequency))
-                continue;
-
-            if (message is null)
-            {
-                _recentlySent.Add(transmission);
-                message = new SpeechMessage
-                {
-                    Text = args.Message,
-                    Tts = args.Tts ?? args.Message,
-                    OriginalText = args.OriginalMessage,
-                };
-            }
-
-            _radio.SendRadioMessage(args.Source, message, channel, ent, language);
-        }
-        // Starlight-end
-
-        if (message is null)
-            RelayMessage(ent, args.Source, args.Message, language);
+        RelayMessage(ent, args.Source, args.Message, language, frequency);
+        // Starlight end
     }
 
-    private void RelayMessage(Entity<HandheldRadioComponent> radio, EntityUid source, string message, LanguagePrototype language)
+    private void RelayMessage(Entity<HandheldRadioComponent> radio, EntityUid source, string message, LanguagePrototype language, int frequency) // Starlight
     {
         var tunedFrequency = radio.Comp.CurrentFrequency; // Starlight
         if (!_frequencyCache.TryGetValue(tunedFrequency, out var freq) ||
@@ -168,13 +144,10 @@ public sealed partial class HandheldRadioSystem : EntitySystem
             !TryComp(source, out MetaDataComponent? sourceMeta))
             return;
 
-        // Starlight-start
-        var frequency = (int)MathF.Round(tunedFrequency * 10f);
-        if (_jammer.ShouldCancel((radio.Owner, senderTf), frequency))
+        // Starlight start
+        if (!_recentlySent.Add((tunedFrequency, source, message, null)) || !_radio.CanTransmitRadioSpeech(source))
             return;
-
-        _recentlySent.Add((tunedFrequency, source, message));
-        // Starlight-end
+        // Starlight end
 
         foreach (var targetRadio in freq)
         {

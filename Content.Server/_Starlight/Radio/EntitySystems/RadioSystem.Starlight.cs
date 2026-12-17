@@ -40,10 +40,21 @@ public sealed partial class RadioSystem
             || (!language.Speech.AllowRadio && language.Speech.RadioChannel is null))
             return true;
 
-        if (!_mobState.IsSoftCritical(messageSource)) return false;
+        return !CanTransmitRadioSpeech(messageSource);
+    }
+
+    /// <summary>
+    /// Checks the original speaker's condition and notifies them if their radio speech is blocked.
+    /// </summary>
+    internal bool CanTransmitRadioSpeech(EntityUid messageSource)
+    {
+        if (!_mobState.IsSoftCritical(messageSource))
+            return true;
+
         if (_playerManager.TryGetSessionByEntity(messageSource, out var session))
             _popup.PopupEntity(Loc.GetString("radio-failed-to-send-soft-critical"), messageSource, session, PopupType.Medium);
-        return true;
+
+        return false;
     }
 
     private bool TryGetRadioJobIconOverride(EntityUid messageSource, [NotNullWhen(true)] out JobIconPrototype? icon)

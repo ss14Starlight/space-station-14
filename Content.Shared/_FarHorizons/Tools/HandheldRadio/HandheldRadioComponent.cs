@@ -1,6 +1,4 @@
-using Content.Shared.Radio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
@@ -9,29 +7,22 @@ namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
 public sealed partial class HandheldRadioComponent : Component
 {
     /// <summary>
-    /// Optional channel that limits tuning to its whole-number band, such as 208.0 to 208.9.
-    /// The radio starts on this channel if its configured frequency is outside the band.
-    /// </summary>
-    [DataField]
-    public ProtoId<RadioChannelPrototype>? TuningChannel;
-
-    /// <summary>
     /// Lowest selectable frequency in displayed units. Overridden by <see cref="TuningChannel"/> when set.
     /// </summary>
-    [DataField]
-    public float FrequencyMin = 80.0f;
+    [DataField("frequencyMin")]
+    public float ConfiguredFrequencyMin = 80.0f;
 
     /// <summary>
     /// Highest selectable frequency in displayed units. Overridden by <see cref="TuningChannel"/> when set.
     /// </summary>
-    [DataField]
-    public float FrequencyMax = 140.0f;
+    [DataField("frequencyMax")]
+    public float ConfiguredFrequencyMax = 140.0f;
 
     /// <summary>
-    /// The tuned frequency as displayed, such as 148.9. Channel prototypes store it as integer tenths, such as 1489.
+    /// The saved tuning in displayed units, such as 148.9. Defaults to the radio's default frequency.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public float CurrentFrequency = 88.3f;
+    [DataField("currentFrequency"), AutoNetworkedField]
+    public float? TunedFrequency;
 
     /// <summary>
     /// Whether the microphone transmits nearby speech.

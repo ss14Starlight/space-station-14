@@ -27,14 +27,9 @@ public sealed partial class SharedHandheldRadioSystem : EntitySystem
         var comp = radio.Comp;
         if (comp.TuningChannel is { } channelId)
         {
-            var channel = _prototypes.Index(channelId);
-            var wholeFrequency = channel.Frequency / 10;
-            comp.FrequencyMin = wholeFrequency;
-            comp.FrequencyMax = wholeFrequency + 0.9f;
-            if (!(comp.CurrentFrequency >= comp.FrequencyMin && comp.CurrentFrequency <= comp.FrequencyMax))
-                comp.CurrentFrequency = channel.Frequency / 10f;
-
-            Dirty(radio);
+            var frequency = _prototypes.Index(channelId).Frequency;
+            var wholeFrequency = frequency / 10;
+            comp.ChannelBand = (wholeFrequency, wholeFrequency + 0.9f, frequency / 10f);
         }
 
         if (comp.MicEnabled)
@@ -64,7 +59,7 @@ public sealed partial class SharedHandheldRadioSystem : EntitySystem
             frequency == comp.CurrentFrequency)
             return;
 
-        comp.CurrentFrequency = frequency;
+        comp.TunedFrequency = frequency;
         Dirty(radio);
         NotifyControlsChanged(radio);
     }
