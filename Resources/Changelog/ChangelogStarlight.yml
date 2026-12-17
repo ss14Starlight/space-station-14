@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Thrusters controls your speed and friction in space. On break you will have no space power soooo good luck.
-    type: Add
-  id: 410950
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Vehicle Gas Tanks it holds in your gases what else do you need? On break actually nothing?
     type: Add
   id: 410951
@@ -2799,4 +2792,11 @@ Entries:
   id: 411349
   time: '2026-12-17T12:23:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7813
+- author: Rinary
+  changes:
+  - message: Changed computers building, now you don't need custom board for each computer which copies regular console, you just need to use computer frame and regular console board to get computer instead of computer frame + computer board.
+    type: Tweak
+  id: 411350
+  time: '2026-12-17T13:47:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7809
 Order: -1
