@@ -1,6 +1,6 @@
+using Content.Shared.Radio;
 using Robust.Shared.GameStates;
-using Content.Shared.Radio; // Starlight
-using Robust.Shared.Prototypes; // Starlight
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
@@ -8,27 +8,52 @@ namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class HandheldRadioComponent : Component
 {
-    [DataField] // Starlight
-    public ProtoId<RadioChannelPrototype>? TuningChannel; // Starlight, reserve the whole number attached to this channel, ie, 208.5 will reserve 208.0-208.9.
+    /// <summary>
+    /// Optional channel that limits tuning to its whole-number band, such as 208.0 to 208.9.
+    /// The radio starts on this channel if its configured frequency is outside the band.
+    /// </summary>
+    [DataField]
+    public ProtoId<RadioChannelPrototype>? TuningChannel;
 
+    /// <summary>
+    /// Lowest selectable frequency in displayed units. Overridden by <see cref="TuningChannel"/> when set.
+    /// </summary>
     [DataField]
     public float FrequencyMin = 80.0f;
 
+    /// <summary>
+    /// Highest selectable frequency in displayed units. Overridden by <see cref="TuningChannel"/> when set.
+    /// </summary>
     [DataField]
     public float FrequencyMax = 140.0f;
 
+    /// <summary>
+    /// The tuned frequency as displayed, such as 148.9. Channel prototypes store it as integer tenths, such as 1489.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public float CurrentFrequency = 88.3f;
 
+    /// <summary>
+    /// Whether the microphone transmits nearby speech.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public bool MicEnabled = false;
 
+    /// <summary>
+    /// Whether the speaker plays incoming radio traffic.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public bool SpeakerEnabled = false;
 
+    /// <summary>
+    /// Maximum distance in tiles at which the microphone picks up speech.
+    /// </summary>
     [DataField]
     public float MicListeningRange = 1.5f;
 
+    /// <summary>
+    /// Whether the radio can receive private-frequency traffic from handhelds on other maps.
+    /// </summary>
     [DataField]
     public bool RecievesFromAnyMap = false;
 }

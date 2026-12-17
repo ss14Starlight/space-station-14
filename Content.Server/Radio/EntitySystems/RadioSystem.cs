@@ -348,9 +348,8 @@ public sealed partial class RadioSystem : EntitySystem
         {
             if (!radio.ReceiveAllChannels)
             {
-                if ((radio.CustomChannels.All(c => c.Id != channel.Id) ||
-                    (TryComp<IntercomComponent>(receiver, out var intercom) && intercom.CustomChannels.All(c => c.Id != channel.Id))) && // Starlight
-                    !IsTunedReceiver(receiver, channel.Frequency)) // Starlight
+                if (radio.CustomChannels.All(c => c.Id != channel.Id) ||
+                    (TryComp<IntercomComponent>(receiver, out var intercom) && intercom.CustomChannels.All(c => c.Id != channel.Id)))
                     continue;
             }
 

@@ -15,7 +15,6 @@ using Content.Shared._Starlight.Speech;
 using Content.Shared._Starlight.Tools.HandheldRadio;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._FarHorizons.Tools.HandheldRadio;
 
@@ -26,9 +25,6 @@ public sealed partial class HandheldRadioSystem : EntitySystem
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private PopupSystem _popup = default!;
-    [Dependency] private SharedHandheldRadioSystem _controls = default!;
-    [Dependency] private RadioSystem _radio = default!; // Starlight
-    [Dependency] private IPrototypeManager _prototype = default!; // Starlight
 
     private readonly Dictionary<float, HashSet<Entity<HandheldRadioComponent>>> _frequencyCache = [];
 
@@ -53,8 +49,6 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         _recentlySent.Clear();
     }
 
-    private void OnControlsChanged(Entity<HandheldRadioComponent> ent, ref HandheldRadioControlsChangedEvent args) => RefreshCache();
-
     private void OnGetAlternativeVerb(Entity<HandheldRadioComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract) // Starlight
@@ -64,7 +58,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         {
             Act = () =>
             {
-                _controls.SetMicrophoneEnabled(ent, !ent.Comp.MicEnabled);
+                _controls.SetMicrophoneEnabled((ent.Owner, ent.Comp), !ent.Comp.MicEnabled);
                 var state = GetStateName(ent.Comp.MicEnabled);
                 var message = Loc.GetString("handheld-radio-verb-mic-switched", ("state", state));
                 _popup.PopupEntity(message, ent);
@@ -78,7 +72,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         {
             Act = () =>
             {
-                _controls.SetSpeakerEnabled(ent, !ent.Comp.SpeakerEnabled);
+                _controls.SetSpeakerEnabled((ent.Owner, ent.Comp), !ent.Comp.SpeakerEnabled);
                 var state = GetStateName(ent.Comp.SpeakerEnabled);
                 var message = Loc.GetString("handheld-radio-verb-speaker-switched", ("state", state));
                 _popup.PopupEntity(message, ent);
@@ -91,8 +85,6 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         args.Verbs.Add(microphoneSwitch);
         args.Verbs.Add(speakerSwitch);
     }
-
-    private string GetStateName(bool enabled) => Loc.GetString(enabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state"); // Starlight
 
     private void OnDropped(Entity<HandheldRadioComponent> ent, ref DroppedEvent args)
     {
@@ -137,25 +129,31 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         if (!language.Speech.AllowRadio)
             return;
 
-        if (!_recentlySent.Add((ent.Comp.CurrentFrequency, args.Source, args.Message))) // Starlight
-            return; // Starlight
+        // Starlight-start
+        var transmission = (ent.Comp.CurrentFrequency, args.Source, args.Message);
+        if (_recentlySent.Contains(transmission))
+            return;
 
-        #region Starlight
         SpeechMessage? message = null;
         foreach (var channel in _prototype.EnumeratePrototypes<RadioChannelPrototype>())
         {
             if (!RadioSystem.MatchesFrequency(ent.Comp.CurrentFrequency, channel.Frequency))
                 continue;
 
-            message ??= new SpeechMessage
+            if (message is null)
             {
-                Text = args.Message,
-                Tts = args.Tts ?? args.Message,
-                OriginalText = args.OriginalMessage,
-            };
+                _recentlySent.Add(transmission);
+                message = new SpeechMessage
+                {
+                    Text = args.Message,
+                    Tts = args.Tts ?? args.Message,
+                    OriginalText = args.OriginalMessage,
+                };
+            }
+
             _radio.SendRadioMessage(args.Source, message, channel, ent, language);
         }
-        #endregion
+        // Starlight-end
 
         if (message is null)
             RelayMessage(ent, args.Source, args.Message, language);
@@ -163,11 +161,20 @@ public sealed partial class HandheldRadioSystem : EntitySystem
 
     private void RelayMessage(Entity<HandheldRadioComponent> radio, EntityUid source, string message, LanguagePrototype language)
     {
-        if (!_frequencyCache.TryGetValue(radio.Comp.CurrentFrequency, out var freq) ||
+        var tunedFrequency = radio.Comp.CurrentFrequency; // Starlight
+        if (!_frequencyCache.TryGetValue(tunedFrequency, out var freq) ||
             freq == null ||
             !TryComp(radio, out TransformComponent? senderTf) ||
             !TryComp(source, out MetaDataComponent? sourceMeta))
             return;
+
+        // Starlight-start
+        var frequency = (int)MathF.Round(tunedFrequency * 10f);
+        if (_jammer.IsJammed((radio.Owner, senderTf), frequency))
+            return;
+
+        _recentlySent.Add((tunedFrequency, source, message));
+        // Starlight-end
 
         foreach (var targetRadio in freq)
         {
@@ -178,6 +185,9 @@ public sealed partial class HandheldRadioSystem : EntitySystem
                 continue;
 
             if (senderTf.MapID != targetTf.MapID && !targetRadio.Comp.RecievesFromAnyMap)
+                continue;
+
+            if (_jammer.IsJammed((targetRadio.Owner, targetTf), frequency)) // Starlight
                 continue;
 
             var nameEvent = new TransformSpeakerNameEvent(source, Name(source, sourceMeta));

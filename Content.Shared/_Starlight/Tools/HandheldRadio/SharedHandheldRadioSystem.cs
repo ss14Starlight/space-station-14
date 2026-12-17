@@ -74,16 +74,22 @@ public sealed partial class SharedHandheldRadioSystem : EntitySystem
         switch (args.State)
         {
             case HandheldRadioState.Microphone:
-                SetMicrophoneEnabled(radio, args.value);
+                SetMicrophoneEnabled((radio.Owner, radio.Comp), args.value);
                 break;
             case HandheldRadioState.Speaker:
-                SetSpeakerEnabled(radio, args.value);
+                SetSpeakerEnabled((radio.Owner, radio.Comp), args.value);
                 break;
         }
     }
 
-    public void SetMicrophoneEnabled(Entity<HandheldRadioComponent> radio, bool enabled)
+    /// <summary>
+    /// Enables or disables speech pickup and synchronizes the radio's appearance and open controls.
+    /// </summary>
+    public void SetMicrophoneEnabled(Entity<HandheldRadioComponent?> radio, bool enabled)
     {
+        if (!Resolve(radio, ref radio.Comp, false))
+            return;
+
         if (radio.Comp.MicEnabled == enabled)
             return;
 
@@ -93,21 +99,27 @@ public sealed partial class SharedHandheldRadioSystem : EntitySystem
         else
             RemCompDeferred<ActiveListenerComponent>(radio);
 
-        UpdateAppearance(radio);
+        UpdateAppearance(radio!);
         Dirty(radio);
-        NotifyControlsChanged(radio);
+        NotifyControlsChanged(radio!);
     }
 
-    public void SetSpeakerEnabled(Entity<HandheldRadioComponent> radio, bool enabled)
+    /// <summary>
+    /// Enables or disables reception and synchronizes the radio's appearance and open controls.
+    /// </summary>
+    public void SetSpeakerEnabled(Entity<HandheldRadioComponent?> radio, bool enabled)
     {
+        if (!Resolve(radio, ref radio.Comp, false))
+            return;
+
         if (radio.Comp.SpeakerEnabled == enabled)
             return;
 
         radio.Comp.SpeakerEnabled = enabled;
         _radioDevice.SetSpeakerEnabled(radio, null, enabled);
-        UpdateAppearance(radio);
+        UpdateAppearance(radio!);
         Dirty(radio);
-        NotifyControlsChanged(radio);
+        NotifyControlsChanged(radio!);
     }
 
     private void UpdateAppearance(Entity<HandheldRadioComponent> radio)

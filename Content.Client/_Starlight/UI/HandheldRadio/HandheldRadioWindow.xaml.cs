@@ -28,6 +28,9 @@ public sealed partial class HandheldRadioWindow : FancyWindow
         ToggleSpeaker.OnToggled += e => OnSpeakerToggled?.Invoke(e.Pressed);
     }
 
+    /// <summary>
+    /// Applies the frequency, tuning range, and toggle states from the bound UI state.
+    /// </summary>
     public void UpdateControls(HandheldRadioBuiState state)
     {
         if (_frequency != state.Frequency)
