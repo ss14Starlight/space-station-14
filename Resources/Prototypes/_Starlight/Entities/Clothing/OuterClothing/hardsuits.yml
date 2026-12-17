@@ -467,7 +467,6 @@
         Slash: 0.65
         Piercing: 0.85
         Heat: 0.65
-        Cold: 0.65
         Radiation: 0.2
         Caustic: 0.6
   - type: ClothingSpeedModifier
@@ -534,7 +533,6 @@
           Slash: 0.7
           Piercing: 0.9
           Heat: 0.7
-          Cold: 0.7
           Radiation: 0.3
           Caustic: 0.7
     - type: ClothingSpeedModifier
@@ -654,6 +652,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.35
+          Cold: 0.60 # A single heavy xorg will no longer cheese NTSF.
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -702,6 +701,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -750,6 +750,7 @@
           Slash: 0.20
           Piercing: 0.20 # 80% pierce resistance
           Heat: 0.20
+          Cold: 0.60
           Radiation: 0.20
           Caustic: 0.20
       staminaModifier: 0.0
@@ -798,6 +799,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -859,6 +861,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.20
+          Cold: 0.60
           Radiation: 0.00
           Caustic: 0.20
       staminaModifier: 0.0
@@ -907,6 +910,7 @@
           Slash: 0.35
           Piercing: 0.20 # 80% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -956,6 +960,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -1004,6 +1009,7 @@
           Slash: 0.25
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.30
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -1052,6 +1058,7 @@
           Slash: 0.35
           Piercing: 0.20 # 80% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -1136,6 +1143,7 @@
           Slash: 0.35
           Piercing: 0.30 # 70% pierce resistance
           Heat: 0.35
+          Cold: 0.60
           Radiation: 0.35
           Caustic: 0.35
       staminaModifier: 0.0
@@ -1184,6 +1192,7 @@
           Slash: 0.25
           Piercing: 0.20 # 80% pierce resistance
           Heat: 0.25
+          Cold: 0.30
           Radiation: 0.25
           Caustic: 0.25
       staminaModifier: 0.0
@@ -1223,6 +1232,7 @@
           Slash: 0.3
           Piercing: 0.2
           Heat: 0.4
+          Cold: 0.6
           Caustic: 0
       staminaModifier: 0.0
     - type: FootstepModifier
@@ -1255,6 +1265,7 @@
           Slash: 0.35
           Piercing: 0.30
           Heat: 0.35
+          Cold: 0.85
           Caustic: 0
       staminaModifier: 0.0
     - type: FootstepModifier
