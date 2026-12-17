@@ -1,13 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cork) Fixed EVA door to be locked.
-    type: Fix
-  id: 410971
-  time: '2026-11-30T06:09:04.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7616
-- author: Ohelig
-  changes:
   - message: (Cork) Anchored the backup generator in AI so it doesn't shake.
     type: Fix
   id: 410972
@@ -2799,4 +2792,11 @@ Entries:
   id: 411370
   time: '2026-12-17T15:15:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7795
+- author: Cloudzvv
+  changes:
+  - message: added suspicious grey trenchcoat to clothes mate when emagged.
+    type: Add
+  id: 411371
+  time: '2026-12-17T15:15:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7867
 Order: -1
