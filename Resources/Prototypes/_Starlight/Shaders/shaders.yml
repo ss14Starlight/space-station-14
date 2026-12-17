@@ -277,3 +277,23 @@
   id: WetCover
   kind: source
   path: "/Textures/_Starlight/Shaders/wet_cover.swsl"
+
+- type: shader
+  id: ExplosionFire
+  kind: source
+  path: "/Textures/_Starlight/Shaders/explosion_fire.swsl"
+
+- type: shader
+  id: SmokeCloud
+  kind: source
+  path: "/Textures/_Starlight/Shaders/smoke_cloud.swsl"
+
+- type: shader
+  id: ExplosionSoot
+  kind: source
+  path: "/Textures/_Starlight/Shaders/soot.swsl"
+
+- type: shader
+  id: ChemicalFoam
+  kind: source
+  path: "/Textures/_Starlight/Shaders/chemical_foam.swsl"

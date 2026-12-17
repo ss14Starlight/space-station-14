@@ -1,13 +1,16 @@
 roles-req-any-role-required-pass = You require any of the following roles on {$discord}: [color=limegreen]{$roles}[/color].
 roles-req-any-role-required-fail = You require any of the following roles on {$discord}: [color=yellow]{$roles}[/color].
 
+
+# formatted to be inline with job playtime requirements
 requirements-playtime =
     { $tracker ->
-        [overall] You still need {$time} of total gameplay time on the {$server} server.
-       *[other] You still need {$time} of gameplay time for {$tracker} on the {$server} server.
+        [Overall] You have [color=yellow]{TOSTRING($current, "0")}[/color] of the [color=lightblue]{TOSTRING($required, "0")}[/color] playtime required on the [color=yellow]{$server}[/color] server.
+       *[other] You have [color=yellow]{TOSTRING($current, "0")}[/color] of the [color=lightblue]{TOSTRING($required, "0")}[/color] playtime required for {$tracker} on the [color=yellow]{$server}[/color] server.
     }
 
-roles-req-discord-starlight = 🌟 STARLIGHT 🌟
+roles-req-discord-starlight = STARLIGHT
+
 roles-req-discord-wizden = Wizden
 
 roles-req-mentor-roles = mentor

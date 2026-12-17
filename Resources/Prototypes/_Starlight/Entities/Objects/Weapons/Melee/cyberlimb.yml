@@ -151,6 +151,7 @@
       range: 0.5
       energyConsumption: 50000
       disableDuration: 60
+      strength: 5 # Far Horizons
     - type: ItemToggle
       predictable: false
       soundActivate:

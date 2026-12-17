@@ -8,9 +8,19 @@ using Robust.Shared.Input;
 namespace Content.Client._Moffstation.BladeServer.UI;
 
 [UsedImplicitly]
-public sealed partial class BladeServerRackBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class BladeServerRackBoundUserInterface(EntityUid owner, Enum uiKey)
+    : BoundUserInterface(owner, uiKey)
 {
     [Dependency] private IEntityManager _entityMan = default!;
+
+    private ClientBladeServerSystem _bladeServer // Starlight edit - reviewdog
+    {
+        get
+        {
+            field ??= EntMan.System<ClientBladeServerSystem>();
+            return field;
+        }
+    }
 
     private BladeServerRackWindow? _window;
 
@@ -43,8 +53,6 @@ public sealed partial class BladeServerRackBoundUserInterface(EntityUid owner, E
 
     private void OnServerBladePressed(int slotIndex, GUIBoundKeyEventArgs args)
     {
-        var bladeServer = EntMan.System<BladeServerSystem>();
-
         if (args.Function == EngineKeyFunctions.Use)
         {
             SendPredictedMessage(new BladeServerRackUseMessage(slotIndex));
@@ -60,19 +68,18 @@ public sealed partial class BladeServerRackBoundUserInterface(EntityUid owner, E
             SendPredictedMessage(new BladeServerRackActivateInWorldMessage(slotIndex, alternate: true));
             args.Handle();
         }
-        else if (args.Function == ContentKeyFunctions.ExamineEntity &&
-                 bladeServer.TryExamine(Owner, slotIndex) ||
-                 args.Function == EngineKeyFunctions.UseSecondary &&
-                 bladeServer.TryUseSecondary(Owner, slotIndex))
-        {
+        // Starlight begin - reviewdog
+        else if ((args.Function == ContentKeyFunctions.ExamineEntity &&
+                _bladeServer.TryExamine(Owner, slotIndex)) ||
+                (args.Function == EngineKeyFunctions.UseSecondary &&
+                    _bladeServer.TryUseSecondary(Owner, slotIndex)))
             args.Handle();
-        }
+        // Starlight end
     }
 
     private void OnPowerPressed(int slotIndex)
     {
-        var bladeServer = EntMan.System<BladeServerSystem>();
-        if (bladeServer.IsSlotPowerEnabled(Owner, slotIndex) is not { } powered)
+        if (_bladeServer.IsSlotPowerEnabled(Owner, slotIndex) is not { } powered)
             return;
 
         SendPredictedMessage(new BladeServerRackPowerPressedMessage(slotIndex, !powered));

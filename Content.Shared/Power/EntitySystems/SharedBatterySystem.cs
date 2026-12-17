@@ -58,7 +58,14 @@ public abstract partial class SharedBatterySystem : EntitySystem
     private void OnEmpPulse(Entity<BatteryComponent> ent, ref EmpPulseEvent args)
     {
         args.Affected = true;
-        UseCharge(ent.AsNullable(), args.EnergyConsumption);
+        // Starlight begin
+        // Use the cell's full capacity for percentage drain.
+        var drain = args.EnergyConsumption;
+        if (args.MaxBatteryDrainFraction is { } fraction)
+            drain = MathF.Min(drain, ent.Comp.MaxCharge * fraction);
+
+        UseCharge(ent.AsNullable(), drain);
+        // Starlight end
     }
 
     private void OnExamine(Entity<BatteryComponent> ent, ref ExaminedEvent args)

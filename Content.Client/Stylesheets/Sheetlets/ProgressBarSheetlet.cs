@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets.Colorspace;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -18,7 +19,10 @@ public sealed class ProgressBarSheetlet : Sheetlet<PalettedStylesheet>
         progressBarBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 14.5f);
         var progressBarForeground = new StyleBoxFlat
         {
-            BackgroundColor = new Color(0.25f, 0.50f, 0.25f),
+            // Starlight start
+            BackgroundColor = sheet.PositivePalette.ProgressFill
+                ?? sheet.PositivePalette.Background.OkBlend(sheet.PositivePalette.Base, 0.15f),
+            // Starlight end
         };
         progressBarForeground.SetContentMarginOverride(StyleBox.Margin.Vertical, 14.5f);
 

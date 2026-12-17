@@ -192,7 +192,7 @@
       types:
         Radiation: 20
     impactEffect: BulletImpactEffectDisabler
-    ignoreShooter: false
+    delayToAcknowledgeShooter: 0
     armingTime: 0.5
   - type: TimedDespawn
     lifetime: 10
