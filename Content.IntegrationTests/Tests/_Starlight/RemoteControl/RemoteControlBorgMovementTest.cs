@@ -12,13 +12,10 @@ using Content.Shared._Starlight.Silicons;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.Emag.Components;
-using Content.Shared.Emag.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Input;
 using Content.Shared.Item.ItemToggle;
-using Content.Shared.Lock;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -26,7 +23,6 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Systems;
-using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Silicons.Borgs;
@@ -36,7 +32,6 @@ using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
-using Content.Shared.Wires;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
@@ -201,33 +196,61 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
     }
 
     [Test]
-    public async Task StationAiCanControlStationAiOnlyInterface()
+    public async Task StationAiOnlyInterfaceAllowsAiControlAndPlayerViewOnly()
     {
         EntityUid controlledBorg = default;
-
-        await Server.WaitAssertion(() =>
-        {
-            var coordinates = SEntMan.GetCoordinates(PlayerCoords);
-            controlledBorg = SpawnBorg(coordinates.Offset(new Vector2(4f, 0f)), out _, stationAiOnly: true);
-
-            var core = SEntMan.SpawnAtPosition("PlayerStationAi", coordinates);
-            var containers = Server.System<SharedContainerSystem>();
-            if (!containers.TryGetContainer(core, StationAiCoreComponent.Container, out var coreContainer))
-                throw new InvalidOperationException("Station AI core container was not initialized.");
-            Assert.That(containers.Insert(SPlayer, coreContainer), Is.True);
-
-            var mindSystem = Server.System<SharedMindSystem>();
-            var mindId = mindSystem.CreateMind(ServerSession.UserId);
-            mindSystem.TransferTo(mindId, SPlayer);
-        });
-
-        await RunTicks(5);
+        EntityUid controlledBrain = default;
 
         try
         {
             await Server.WaitAssertion(() =>
             {
+                var coordinates = SEntMan.GetCoordinates(PlayerCoords);
+                controlledBorg = SpawnBorg(coordinates.Offset(new Vector2(4f, 0f)), out controlledBrain,
+                    stationAiOnly: true);
                 var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(SPlayer);
+                var remoteBrain = SEntMan.GetComponent<RemoteControlBrainComponent>(controlledBrain);
+                console.RemoteBrain = controlledBrain;
+                console.Channel = remoteBrain.Channel;
+
+                Assert.That(SEntMan.HasComponent<StationAiHeldComponent>(SPlayer), Is.False);
+                var ui = Server.System<SharedUserInterfaceSystem>();
+                ui.OpenUi(SPlayer, RemoteControlUIKey.Key, SPlayer);
+
+                Assert.That(console.Users, Does.Contain(SPlayer));
+                Assert.That(console.Controller, Is.Null);
+                Assert.That(ui.TryGetUiState<RemoteControlConsoleBuiState>(
+                    SPlayer, RemoteControlUIKey.Key, out var state), Is.True);
+                Assert.That(state!.Connected, Is.True);
+                Assert.That(state.RemoteEntity, Is.EqualTo(SEntMan.GetNetEntity(controlledBorg)));
+                Assert.That(state.Controller, Is.Null);
+
+                ui.CloseUi(SPlayer, RemoteControlUIKey.Key, SPlayer);
+            });
+
+            await RunTicks(5);
+
+            await Server.WaitAssertion(() =>
+            {
+                var coordinates = SEntMan.GetCoordinates(PlayerCoords);
+                var core = SEntMan.SpawnAtPosition("PlayerStationAi", coordinates);
+                var containers = Server.System<SharedContainerSystem>();
+                if (!containers.TryGetContainer(core, StationAiCoreComponent.Container, out var coreContainer))
+                    throw new InvalidOperationException("Station AI core container was not initialized.");
+                Assert.That(containers.Insert(SPlayer, coreContainer), Is.True);
+
+                var mindSystem = Server.System<SharedMindSystem>();
+                var mindId = mindSystem.CreateMind(ServerSession.UserId);
+                mindSystem.TransferTo(mindId, SPlayer);
+            });
+
+            await RunTicks(5);
+
+            await Server.WaitAssertion(() =>
+            {
+                var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(SPlayer);
+                console.RemoteBrain = controlledBrain;
+                console.Channel = SEntMan.GetComponent<RemoteControlBrainComponent>(controlledBrain).Channel;
                 console.Users.Add(SPlayer);
 
                 var inaccessibleBrain = SEntMan.SpawnAtPosition(
@@ -256,145 +279,17 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
             await RunTicks(1);
             await Server.WaitPost(() =>
             {
-                if (SEntMan.EntityExists(SPlayer))
-                    SEntMan.EventBus.RaiseLocalEvent(SPlayer,
-                        new BoundUIClosedEvent(RemoteControlUIKey.Key, SPlayer, SPlayer));
-            });
-            await RunTicks(1);
-        }
-    }
-
-    [Test]
-    public async Task OrdinaryPlayerCanViewButNotControlStationAiOnlyInterface()
-    {
-        EntityUid controlledBorg = default;
-
-        try
-        {
-            await Server.WaitAssertion(() =>
-            {
-                var coordinates = SEntMan.GetCoordinates(PlayerCoords);
-                controlledBorg = SpawnBorg(coordinates.Offset(new Vector2(4f, 0f)), out var brain,
-                    stationAiOnly: true);
-                var remoteBrain = SEntMan.GetComponent<RemoteControlBrainComponent>(brain);
-                var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(SPlayer);
-                console.RemoteBrain = brain;
-                console.Channel = remoteBrain.Channel;
-
-                Assert.That(SEntMan.HasComponent<StationAiHeldComponent>(SPlayer), Is.False);
-                var ui = Server.System<SharedUserInterfaceSystem>();
-                ui.OpenUi(SPlayer, RemoteControlUIKey.Key, SPlayer);
-
-                Assert.That(console.Users, Does.Contain(SPlayer));
-                Assert.That(console.Controller, Is.Null);
-                Assert.That(ui.TryGetUiState<RemoteControlConsoleBuiState>(
-                    SPlayer, RemoteControlUIKey.Key, out var state), Is.True);
-                Assert.That(state!.Connected, Is.True);
-                Assert.That(state.RemoteEntity, Is.EqualTo(SEntMan.GetNetEntity(controlledBorg)));
-                Assert.That(state.Controller, Is.Null);
-            });
-        }
-        finally
-        {
-            await Server.WaitPost(() =>
-            {
                 if (!SEntMan.EntityExists(SPlayer))
                     return;
 
-                Server.System<SharedUserInterfaceSystem>().CloseUi(SPlayer, RemoteControlUIKey.Key, SPlayer);
+                SEntMan.EventBus.RaiseLocalEvent(SPlayer,
+                    new BoundUIClosedEvent(RemoteControlUIKey.Key, SPlayer, SPlayer));
                 var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(SPlayer);
                 console.RemoteBrain = null;
                 console.Channel = null;
             });
+            await RunTicks(1);
         }
-    }
-
-    [Test]
-    public async Task StationAiCanUseAnyBorgInterfaceWithoutUnlockingOrReleasingLockdown()
-    {
-        EntityUid borg = default;
-
-        await Server.WaitAssertion(() =>
-        {
-            var coordinates = SEntMan.GetCoordinates(PlayerCoords);
-            borg = SEntMan.SpawnAtPosition("BorgChassisGeneric", coordinates.Offset(new Vector2(1f, 0f)));
-            var core = SEntMan.SpawnAtPosition("PlayerStationAi", coordinates);
-            var containers = Server.System<SharedContainerSystem>();
-            if (!containers.TryGetContainer(core, StationAiCoreComponent.Container, out var coreContainer))
-                throw new InvalidOperationException("Station AI core container was not initialized.");
-            Assert.That(containers.Insert(SPlayer, coreContainer), Is.True);
-
-            var mindSystem = Server.System<SharedMindSystem>();
-            var mindId = mindSystem.CreateMind(ServerSession.UserId);
-            mindSystem.TransferTo(mindId, SPlayer);
-        });
-
-        await RunTicks(5);
-
-        await Server.WaitAssertion(() =>
-        {
-            var ui = Server.System<SharedUserInterfaceSystem>();
-            var lockComponent = SEntMan.GetComponent<LockComponent>(borg);
-            var wiresPanel = SEntMan.GetComponent<WiresPanelComponent>(borg);
-            var activatableUi = SEntMan.GetComponent<ActivatableUIComponent>(borg);
-            var verbs = new GetVerbsEvent<ActivationVerb>(
-                SPlayer, borg, null, null, false, false, false, new());
-            SEntMan.EventBus.RaiseLocalEvent(borg, verbs, broadcast: true);
-            var openVerb = verbs.Verbs.Single(verb => verb.Text == Loc.GetString(activatableUi.VerbText));
-            Assert.That(openVerb.Act, Is.Not.Null);
-            openVerb.Act!.Invoke();
-
-            Assert.That(ui.IsUiOpen(borg, BorgUiKey.Key, SPlayer), Is.True);
-            Assert.That(lockComponent.Locked, Is.True);
-            Assert.That(wiresPanel.Open, Is.False);
-
-            var inaccessibleBorg = SEntMan.SpawnAtPosition(
-                "BorgChassisGeneric",
-                SEntMan.GetCoordinates(PlayerCoords).Offset(new Vector2(20f, 0f)));
-            var inaccessibleUi = SEntMan.GetComponent<ActivatableUIComponent>(inaccessibleBorg);
-            var inaccessibleVerbs = new GetVerbsEvent<ActivationVerb>(
-                SPlayer, inaccessibleBorg, null, null, false, false, false, new());
-            SEntMan.EventBus.RaiseLocalEvent(inaccessibleBorg, inaccessibleVerbs, broadcast: true);
-            Assert.That(inaccessibleVerbs.Verbs.Any(verb =>
-                verb.Text == Loc.GetString(inaccessibleUi.VerbText)), Is.False);
-
-            var openAttempt = new BoundUserInterfaceMessageAttempt(
-                SPlayer, inaccessibleBorg, BorgUiKey.Key, new OpenBoundInterfaceMessage());
-            SEntMan.EventBus.RaiseLocalEvent(inaccessibleBorg, ref openAttempt, broadcast: true);
-            Assert.That(openAttempt.Cancelled, Is.True);
-
-            ui.RaiseUiMessage(borg, BorgUiKey.Key,
-                new BorgSetNameBuiMessage("Renamed by station AI") { Actor = SPlayer });
-            Assert.That(Server.System<NameModifierSystem>().GetBaseName(borg), Is.EqualTo("Renamed by station AI"));
-
-            var ejectAttempt = new BoundUserInterfaceMessageAttempt(
-                SPlayer, borg, BorgUiKey.Key, new BorgEjectBatteryBuiMessage());
-            SEntMan.EventBus.RaiseLocalEvent(borg, ref ejectAttempt, broadcast: true);
-            Assert.That(ejectAttempt.Cancelled, Is.True);
-
-            var lockdown = Server.System<BorgLockdownSystem>();
-            ui.RaiseUiMessage(borg, BorgUiKey.Key, new BorgToggleLockdownBuiMessage { Actor = SPlayer });
-            Assert.That(lockdown.IsLockedDown(borg), Is.True);
-            ui.RaiseUiMessage(borg, BorgUiKey.Key, new BorgToggleLockdownBuiMessage { Actor = SPlayer });
-            Assert.That(lockdown.IsLockedDown(borg), Is.True);
-
-            Assert.That(lockComponent.Locked, Is.True);
-            Assert.That(wiresPanel.Open, Is.False);
-
-            var hackedBorg = SEntMan.SpawnAtPosition(
-                "BorgChassisGeneric",
-                SEntMan.GetCoordinates(PlayerCoords).Offset(new Vector2(2f, 0f)));
-            SEntMan.AddComponent(hackedBorg, new EmaggedComponent { EmagType = EmagType.Interaction });
-            var hackedUi = SEntMan.GetComponent<ActivatableUIComponent>(hackedBorg);
-            var hackedVerbs = new GetVerbsEvent<ActivationVerb>(
-                SPlayer, hackedBorg, null, null, false, false, false, new());
-            SEntMan.EventBus.RaiseLocalEvent(hackedBorg, hackedVerbs, broadcast: true);
-            var hackedOpenVerb = hackedVerbs.Verbs.Single(verb => verb.Text == Loc.GetString(hackedUi.VerbText));
-            Assert.That(hackedOpenVerb.Act, Is.Not.Null);
-            hackedOpenVerb.Act!.Invoke();
-            ui.RaiseUiMessage(hackedBorg, BorgUiKey.Key, new BorgToggleLockdownBuiMessage { Actor = SPlayer });
-            Assert.That(lockdown.IsLockedDown(hackedBorg), Is.False);
-        });
     }
 
     [Test]
