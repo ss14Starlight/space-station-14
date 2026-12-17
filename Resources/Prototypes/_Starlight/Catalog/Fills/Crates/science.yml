@@ -26,6 +26,9 @@
         - id: NutimovCircuitBoard
         - id: JermovCircuitBoard
         - id: JanimovCircuitBoard
+        - id: AuthorCircuitBoard
+        - id: PuppetmasterCircuitBoard
+        - id: LighthouseCircuitBoard
 
 - type: entity
   id: CrateStarterXenobiology

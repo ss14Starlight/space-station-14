@@ -71,6 +71,19 @@
     sprite: Mobs/Silicon/Chassis/generic.rsi
   - type: Damageable
     damageModifierSet: ArmoredSilicon
+  - type: EmpResistance
+    strengthMultiplier: 1
+    minimumStrength: 8
+    batteryDrainThresholds:
+      8: 0.1
+      9: 0.2
+      10: 0.3
+  - type: HumanoidEMP
+    applyWhenDisabled: true
+    effectCooldown: 2
+    baseDamage:
+      types:
+        Shock: 5
   - type: MobThresholds
     thresholds:
       125: !Remove ''

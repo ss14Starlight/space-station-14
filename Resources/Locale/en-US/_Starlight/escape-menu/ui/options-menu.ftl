@@ -9,6 +9,8 @@ server-info-connect-steam-button = Link Steam
 
 ## Graphics
 
+ui-options-perf-warning = May have a large impact on framerate.
+
 ui-options-trace = Display the bullet's trace
 ui-options-trace-tooltip = If you're lagging while shooting, uncheck this box,
                            and the hitscan won't display the texture of the smoke behind the flying bullet.
@@ -122,6 +124,11 @@ ui-options-chat-stacking = Stack repeated chat messages
 ui-options-chat-stacking-tooltip = Collapse identical recent chat messages into one line with a repeat counter.
 ui-options-chat-stacking-history = Chat stacking history
 ui-options-chat-stacking-disabled = Disabled
+ui-options-general-surgery = Surgery
+ui-options-surgery-alternative-access = Alternative surgery UI access
+ui-options-surgery-alternative-access-tooltip =
+    Disable accessing the surgery UI through left-clicking with an appropriate item, instead requiring right-clicking then
+    selecting "{ surgery-verb-perform }" from the context menu. Helpful to avoid accidentally bringing the surgery UI up.
 
 ## Admin
 
@@ -217,7 +224,7 @@ ui-options-color-grading-tooltip = Departments tint the view a little and alert 
 ui-options-color-grading-strength = Area colour strength
 ui-options-light-tonemap = Soft light
 ui-options-light-tonemap-tooltip = Rolls off bright spots where lights overlap, so sprites don't wash out.
-ui-options-gi = Light bounce (experimental)
+ui-options-gi = Light bounce
 ui-options-gi-tooltip = Lit walls throw some of their light back onto the floor around them, and light spills around corners and through doorways. Costs some GPU time.
 ui-options-gi-rays = Light bounce quality
 ui-options-gi-rays-desc = Rays per pixel. More is smoother and slower.
