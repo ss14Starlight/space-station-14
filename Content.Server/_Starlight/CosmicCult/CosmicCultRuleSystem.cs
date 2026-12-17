@@ -430,27 +430,27 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         if (cultRule.Cultists.Contains(player))
         {
-            var mob = Spawn(cultRule.CosmicAscended, spawnTgt);
+            var mob = SpawnAtPosition(cultRule.CosmicAscended, spawnTgt);
             _mind.TransferTo(mind, mob);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ascendant", ("name", player))); //Renames cultists' ascendant forms to "[CharacterName], Ascendant"
         }
         else if (!_mobStateSystem.IsDead(player))
         {
-            var mob = Spawn(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
+            var mob = SpawnAtPosition(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
             _mind.TransferTo(mind, mob);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames living non-cultists to "[CharacterName], Malign"
         }
         else if (_playerMan.TryGetSessionById(mindComp.UserId, out var session) )
         {
             var showEui = mindComp.CurrentEntity != player;
-            var mob = Spawn(cultRule.CosmicGhost, spawnTgt);
+            var mob = SpawnAtPosition(cultRule.CosmicGhost, spawnTgt);
             _mind.TransferTo(mind, mob);
             if (showEui) _euiMan.OpenEui(new ReturnToBodyEui(mindComp, _mind, _playerMan), session);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ghost", ("name", player))); //Renames dead non-cultists to "[CharacterName], Lost"
         }
         else return;
-        Spawn(cultRule.WarpVFX, spawnTgt);
-        Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
+        SpawnAtPosition(cultRule.WarpVFX, spawnTgt);
+        SpawnAtPosition(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
         _gibbing.Gib(player); // you don't need that body anymore
     }
