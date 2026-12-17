@@ -22,6 +22,8 @@ internal static class EventTimingSummaryPatch
     private static Dictionary<string, long> s_componentSnapshot = [];
     private static readonly List<IDisposable> _hooks = [];
     private static int s_applied;
+    private static int s_eventArgIndex;
+    private static FieldInfo s_eventTypeField;
 
     internal static void Apply()
     {
@@ -42,7 +44,43 @@ internal static class EventTimingSummaryPatch
             return;
         }
 
+        if (!TryFindEventTypeSource(entDispatch))
+        {
+            TestContext.Error.WriteLine("[EventTimingSummaryPatch] Could not find the event type in the EntDispatch signature - patch skipped.");
+            return;
+        }
+
         _hooks.Add(new ILHook(entDispatch, InjectEntDispatchTiming));
+    }
+
+    private static bool TryFindEventTypeSource(MethodInfo entDispatch)
+    {
+        var parameters = entDispatch.GetParameters();
+
+        // Only ldarg.1 - ldarg.3 are emitted, argument 0 is the instance.
+        for (var i = 0; i < parameters.Length && i < 3; i++)
+        {
+            var parameterType = parameters[i].ParameterType;
+            if (parameterType.IsByRef)
+                continue;
+
+            if (parameterType == typeof(Type))
+            {
+                s_eventArgIndex = i + 1;
+                s_eventTypeField = null;
+                return true;
+            }
+
+            var typeField = parameterType.GetField("Type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            if (typeField?.FieldType == typeof(Type))
+            {
+                s_eventArgIndex = i + 1;
+                s_eventTypeField = typeField;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     internal static Task TakeSnapshot()
@@ -90,7 +128,16 @@ internal static class EventTimingSummaryPatch
             cursor.Emit(OpCodes.Stloc, startTicks);
 
             cursor.Goto(invoke.Next, MoveType.Before);
-            cursor.Emit(OpCodes.Ldarg_2);
+            cursor.Emit(s_eventArgIndex switch
+            {
+                1 => OpCodes.Ldarg_1,
+                2 => OpCodes.Ldarg_2,
+                _ => OpCodes.Ldarg_3,
+            });
+
+            if (s_eventTypeField != null)
+                cursor.Emit(OpCodes.Ldfld, s_eventTypeField);
+
             cursor.Emit(OpCodes.Ldloc, compLocal);
             cursor.Emit(OpCodes.Ldloc, startTicks);
             cursor.Emit(OpCodes.Call, recordTiming);

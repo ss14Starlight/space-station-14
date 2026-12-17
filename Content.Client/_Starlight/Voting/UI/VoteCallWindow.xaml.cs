@@ -30,7 +30,11 @@ public sealed partial class VoteCallWindow : BaseWindow
     [Dependency] private IStateManager _state = default!;
     [Dependency] private IVoteManager _voteManager = default!;
 
-    private static readonly StandardVoteType[] _hiddenTypes = [StandardVoteType.Preset, StandardVoteType.Map];
+    private static readonly Dictionary<StandardVoteType, CVarDef<bool>> _toggleableTypes = new()
+    {
+        { StandardVoteType.Preset, CCVars.VotePresetEnabled },
+        { StandardVoteType.Map, CCVars.VoteMapEnabled },
+    };
 
     private static readonly Dictionary<VotekickReasonType, string> _votekickReasons = new()
     {
@@ -107,7 +111,7 @@ public sealed partial class VoteCallWindow : BaseWindow
     {
         foreach (var type in Enum.GetValues<StandardVoteType>())
         {
-            if (_hiddenTypes.Contains(type))
+            if (_toggleableTypes.TryGetValue(type, out var cvar) && !_cfg.GetCVar(cvar))
                 continue;
 
             var content = new BoxContainer
