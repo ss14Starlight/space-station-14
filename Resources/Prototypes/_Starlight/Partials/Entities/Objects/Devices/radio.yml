@@ -37,15 +37,12 @@
 # Far Horizons
 - type: !PartialOnly entity
   id: RadioHandheldSecurity
-  parent: !Clear [ BaseContrabandTier2, BaseFixedHandheldRadioScreen, BaseSecurityContraband ]
+  parent: !Clear [ BaseContrabandTier2, BaseBandedHandheldRadio, BaseSecurityContraband ]
   components:
-  - type: RadioMicrophone
-    listenRange: !Remove
+  - type: !Remove RadioMicrophone
+  - type: !Remove RadioSpeaker
   - type: !Remove Item
+  - type: HandheldRadio
+    tuningChannel: Security
   - type: Sprite
-    sprite: !Remove
-    layers: !Clear
-    - state: syndicate
-    - state: syndicate-on
-      map: ['screen-layer']
-      visible: false
+    sprite: _Starlight/Objects/Radios/security_radio.rsi

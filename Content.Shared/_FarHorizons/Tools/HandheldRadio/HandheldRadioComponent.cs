@@ -1,4 +1,6 @@
 using Robust.Shared.GameStates;
+using Content.Shared.Radio; // Starlight
+using Robust.Shared.Prototypes; // Starlight
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
@@ -6,6 +8,9 @@ namespace Content.Shared._FarHorizons.Tools.HandheldRadio;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class HandheldRadioComponent : Component
 {
+    [DataField] // Starlight
+    public ProtoId<RadioChannelPrototype>? TuningChannel; // Starlight, reserve the whole number attached to this channel, ie, 208.5 will reserve 208.0-208.9.
+
     [DataField]
     public float FrequencyMin = 80.0f;
 
@@ -56,5 +61,6 @@ public enum HandheldRadioUiKey : byte
 public enum HandheldRadioVisuals
 {
     Microphone,
-    Speaker
+    Speaker,
+    Mode, // Starlight
 }

@@ -4,7 +4,6 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Examine;
 using Content.Shared.Speech;
 using Content.Server.Interaction;
-using Content.Shared.Speech.Components;
 using Content.Shared.Chat;
 using Content.Server._Starlight.Language;
 using Content.Server.Chat.Systems;
@@ -13,6 +12,7 @@ using Content.Server.Popups;
 using Content.Shared._Starlight.Language;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared._Starlight.Speech;
+using Content.Shared._Starlight.Tools.HandheldRadio;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Robust.Shared.Prototypes;
@@ -26,9 +26,8 @@ public sealed partial class HandheldRadioSystem : EntitySystem
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private PopupSystem _popup = default!;
-    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private SharedHandheldRadioSystem _controls = default!;
     [Dependency] private RadioSystem _radio = default!; // Starlight
-    [Dependency] private RadioDeviceSystem _radioDevice = default!; // Starlight
     [Dependency] private IPrototypeManager _prototype = default!; // Starlight
 
     private readonly Dictionary<float, HashSet<Entity<HandheldRadioComponent>>> _frequencyCache = [];
@@ -38,10 +37,8 @@ public sealed partial class HandheldRadioSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<HandheldRadioComponent, ComponentStartup>(OnStartup); // Starlight
         SubscribeLocalEvent<HandheldRadioComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<HandheldRadioComponent, HandheldRadioFrequencyChange>(OnFrequencyChange);
-        SubscribeLocalEvent<HandheldRadioComponent, HandheldRadioStateChange>(OnStateChange);
+        SubscribeLocalEvent<HandheldRadioComponent, HandheldRadioControlsChangedEvent>(OnControlsChanged); // Starlight
         SubscribeLocalEvent<HandheldRadioComponent, DroppedEvent>(OnDropped);
         SubscribeLocalEvent<HandheldRadioComponent, ListenAttemptEvent>(OnAttemptListen);
         SubscribeLocalEvent<HandheldRadioComponent, ListenEvent>(OnListen);
@@ -56,30 +53,21 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         _recentlySent.Clear();
     }
 
-    #region Starlight
-    private void OnStartup(Entity<HandheldRadioComponent> ent, ref ComponentStartup args)
-    {
-        if (ent.Comp.SpeakerEnabled)
-            _radioDevice.SetSpeakerEnabled(ent, null, true);
-    }
-    #endregion
+    private void OnControlsChanged(Entity<HandheldRadioComponent> ent, ref HandheldRadioControlsChangedEvent args) => RefreshCache();
 
-    private void OnGetAlternativeVerb(Entity<HandheldRadioComponent> ent, ref GetVerbsEvent<AlternativeVerb> args){
+    private void OnGetAlternativeVerb(Entity<HandheldRadioComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract) // Starlight
+            return;
+
         AlternativeVerb microphoneSwitch = new()
         {
             Act = () =>
             {
-                var ev = new HandheldRadioStateChange(HandheldRadioState.Microphone, !ent.Comp.MicEnabled);
-                OnStateChange(ent, ref ev);
-                var state = Loc.GetString(ent.Comp.MicEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
+                _controls.SetMicrophoneEnabled(ent, !ent.Comp.MicEnabled);
+                var state = GetStateName(ent.Comp.MicEnabled);
                 var message = Loc.GetString("handheld-radio-verb-mic-switched", ("state", state));
                 _popup.PopupEntity(message, ent);
-
-                if (!TryComp(ent, out UserInterfaceComponent? ui_comp) ||
-                    !_uiSystem.HasUi(ent, HandheldRadioUiKey.Key))
-                    return;
-
-                _uiSystem.ServerSendUiMessage((ent, ui_comp), HandheldRadioUiKey.Key, ev);
             },
             Category = VerbCategory.Switch,
             Text = Loc.GetString("handheld-radio-verb-mic"),
@@ -90,17 +78,10 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         {
             Act = () =>
             {
-                var ev = new HandheldRadioStateChange(HandheldRadioState.Speaker, !ent.Comp.SpeakerEnabled);
-                OnStateChange(ent, ref ev);
-                var state = Loc.GetString(ent.Comp.SpeakerEnabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state");
+                _controls.SetSpeakerEnabled(ent, !ent.Comp.SpeakerEnabled);
+                var state = GetStateName(ent.Comp.SpeakerEnabled);
                 var message = Loc.GetString("handheld-radio-verb-speaker-switched", ("state", state));
                 _popup.PopupEntity(message, ent);
-
-                if (!TryComp(ent, out UserInterfaceComponent? ui_comp) ||
-                    !_uiSystem.HasUi(ent, HandheldRadioUiKey.Key))
-                    return;
-
-                _uiSystem.ServerSendUiMessage((ent, ui_comp), HandheldRadioUiKey.Key, ev);
             },
             Category = VerbCategory.Switch,
             Text = Loc.GetString("handheld-radio-verb-speaker"),
@@ -111,43 +92,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         args.Verbs.Add(speakerSwitch);
     }
 
-    private void OnFrequencyChange(Entity<HandheldRadioComponent> ent, ref HandheldRadioFrequencyChange args)
-    {
-        // Starlight start
-        var frequency = MathF.Round(args.Frequency, 1);
-        if (!float.IsFinite(frequency) ||
-            frequency < ent.Comp.FrequencyMin ||
-            frequency > ent.Comp.FrequencyMax ||
-            ent.Comp.CurrentFrequency == frequency)
-        // Starlight end
-            return;
-
-        ent.Comp.CurrentFrequency = frequency; // Starlight
-        Dirty(ent);
-        RefreshCache();
-    }
-
-    private void OnStateChange(Entity<HandheldRadioComponent> ent, ref HandheldRadioStateChange args){
-        switch(args.State){
-            case HandheldRadioState.Microphone:
-                if(!ent.Comp.MicEnabled && args.value)
-                    EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.MicListeningRange;
-
-                if(ent.Comp.MicEnabled && !args.value)
-                    RemCompDeferred<ActiveListenerComponent>(ent);
-
-                ent.Comp.MicEnabled = args.value;
-                _appearance.SetData(ent, HandheldRadioVisuals.Microphone, args.value);
-                break;
-            case HandheldRadioState.Speaker:
-                ent.Comp.SpeakerEnabled = args.value;
-                _radioDevice.SetSpeakerEnabled(ent, null, args.value); // Starlight
-                _appearance.SetData(ent, HandheldRadioVisuals.Speaker, args.value);
-                break;
-        }
-        Dirty(ent);
-        RefreshCache();
-    }
+    private string GetStateName(bool enabled) => Loc.GetString(enabled ? "handheld-radio-verb-on-state" : "handheld-radio-verb-off-state"); // Starlight
 
     private void OnDropped(Entity<HandheldRadioComponent> ent, ref DroppedEvent args)
     {
@@ -166,8 +111,8 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         using (args.PushGroup(nameof(HandheldRadioComponent)))
         {
             var freq = ent.Comp.CurrentFrequency.ToString("0.0");
-            var mic = ent.Comp.MicEnabled ? "on" : "off";
-            var speaker = ent.Comp.SpeakerEnabled ? "on" : "off";
+            var mic = GetStateName(ent.Comp.MicEnabled); // Starlight
+            var speaker = GetStateName(ent.Comp.SpeakerEnabled); // Starlight
 
             args.PushMarkup(Loc.GetString("handheld-radio-ui-examine-frequency", ("frequency", freq)));
             args.PushMarkup(Loc.GetString("handheld-radio-ui-examine-mic", ("mic", mic)));

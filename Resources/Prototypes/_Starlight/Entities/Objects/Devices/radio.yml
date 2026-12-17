@@ -65,6 +65,30 @@
     heldPrefix: radio
 
 - type: entity
+  abstract: true
+  id: BaseBandedHandheldRadio
+  parent: BaseTunableHandheldRadio
+  components:
+  - type: TelecomExempt
+  - type: HandheldRadio
+    micListeningRange: 1
+  - type: Sprite
+    layers:
+    - state: base
+      map: [radio]
+  - type: Item
+    sprite: Objects/Devices/securityhandy.rsi
+    heldPrefix: walkietalkie
+  - type: GenericVisualizer
+    visuals:
+      enum.HandheldRadioVisuals.Mode:
+        radio:
+          Off: { state: base }
+          Listen: { state: listen }
+          Talk: { state: talk }
+          Both: { state: both }
+
+- type: entity
   name: expedition radio
   description: An advanced handheld radio with a wider frequency range and a bluespace antenna for unlimited reception distance.
   parent: [ BaseContrabandTier2, BaseTunableHandheldRadio, BaseSalvageContraband ]
@@ -97,40 +121,35 @@
 - type: entity
   name: engineering radio
   description: A handy engineering radio. Works even when telecommunications are down.
-  parent: [ BaseContrabandTier2, BaseFixedHandheldRadio, BaseEngineeringContraband ]
+  parent: [ BaseContrabandTier2, BaseBandedHandheldRadio, BaseEngineeringContraband ]
   id: RadioHandheldEngineering
   components:
-  - type: RadioMicrophone
-    broadcastChannel: Engineering
-  - type: RadioSpeaker
-    channels:
-    - Engineering
+  - type: HandheldRadio
+    tuningChannel: Engineering
   - type: Sprite
-    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
-    layers:
-    - state: walkietalkie
-    - state: walkietalkie-on
-    state: walkietalkie
-  - type: Item
-    sprite: _Starlight/Objects/Devices/engineeringhandy.rsi
+    sprite: _Starlight/Objects/Radios/engineering_radio.rsi
 
 - type: entity
   name: command radio
   description: A handheld radio for the command channel. Works even when telecommunications are down.
-  parent: [ BaseContrabandTier2, BaseFixedHandheldRadioScreen, BaseCommandContraband ]
+  parent: [ BaseContrabandTier2, BaseBandedHandheldRadio, BaseCommandContraband ]
   id: RadioHandheldCommand
   components:
-  - type: RadioMicrophone
-    broadcastChannel: Command
-  - type: RadioSpeaker
-    channels:
-    - Command
+  - type: HandheldRadio
+    tuningChannel: Command
   - type: Sprite
-    layers:
-    - state: security
-    - state: security-on
-      map: ['screen-layer']
-      visible: false
+    sprite: _Starlight/Objects/Radios/command_radio.rsi
+
+- type: entity
+  name: Aspace radio
+  description: A radio with which admins mess with you.
+  parent: BaseBandedHandheldRadio
+  id: RadioHandheldAdmeme
+  components:
+  - type: HandheldRadio
+    tuningChannel: Aspace
+  - type: Sprite
+    sprite: _Starlight/Objects/Radios/purple_radio.rsi
 
 - type: entity
   name: freelancer radio

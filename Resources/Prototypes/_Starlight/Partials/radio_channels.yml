@@ -9,11 +9,11 @@
 
 - type: !PartialOnly radioChannel
   id: Command
-  frequency: 2353
+  frequency: 2363
 
 - type: !PartialOnly radioChannel
   id: Engineering
-  frequency: 2357
+  frequency: 2377
 
 - type: !PartialOnly radioChannel
   id: Medical
@@ -25,7 +25,7 @@
 
 - type: !PartialOnly radioChannel
   id: Security
-  frequency: 2359
+  frequency: 2389
 
 - type: !PartialOnly radioChannel
   id: Service

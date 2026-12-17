@@ -91,7 +91,7 @@
   id: Aspace
   name: chat-radio-aspace
   keycode: "q"
-  frequency: 9999
+  frequency: 9989
   color: "#ab489f"
 
   # for admeme stuff specifically, globally address all of your stinky goobers
