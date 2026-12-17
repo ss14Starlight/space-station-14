@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Security Siren a simple lightbar to scare off tiders. On break you will lose your siren.
-    type: Add
-  id: 410948
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Basic and Light Armor Kit most non sec vehicles come without this mod since it reduces the damage your vehicle takes and since all vehicles shield you well the Light Armor kit is sec contra. On break all that armor will be basically nothing.
     type: Add
   id: 410949
@@ -2799,4 +2792,11 @@ Entries:
   id: 411347
   time: '2026-12-17T11:57:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7814
+- author: Rinary
+  changes:
+  - message: Fixed bug when straight metal fence returns only 3 rods instead of 5 after deconstruction.
+    type: Fix
+  id: 411348
+  time: '2026-12-17T11:57:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7815
 Order: -1
