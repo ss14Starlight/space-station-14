@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Basic and LED Headlights this control the flashlight for your vehicles. On break you will lose your headlights!
-    type: Add
-  id: 410947
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Security Siren a simple lightbar to scare off tiders. On break you will lose your siren.
     type: Add
   id: 410948
@@ -2799,4 +2792,11 @@ Entries:
   id: 411346
   time: '2026-12-17T11:19:46.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7869
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't hear TTS from things that speak Universal(however you understand them).
+    type: Fix
+  id: 411347
+  time: '2026-12-17T11:57:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7814
 Order: -1
