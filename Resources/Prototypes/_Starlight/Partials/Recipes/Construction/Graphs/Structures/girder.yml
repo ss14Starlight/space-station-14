@@ -37,7 +37,7 @@
             - material: Steel
               amount: 2
               doAfter: 1
-            - tool: Screwing
+            - tool: Welding
               doAfter: 2
             - material: Plasteel
               amount: 2
@@ -48,12 +48,12 @@
           - !type:SnapToGrid
             southRotation: true
           steps:
-          - material: Plasteel
-            amount: 2
-            doAfter: 4
           - material: MetalRod
             amount: 6
-            doAfter: 8
+            doAfter: 4
+          - material: Plasteel
+            amount: 2
+            doAfter: 6
 
         - to: girder
           completed:
@@ -98,5 +98,62 @@
               doAfter: 1
             - tool: Screwing
               doAfter: 1
+            - tool: Cutting
+              doAfter: 4
+
+    - node: shuttleWall
+      entity: WallShuttle
+      edges:
+        - to: reinforcedGirder
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+            - tool: Cutting
+              doAfter: 1
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 5
+            - tool: Screwing
+              doAfter: 2
+            - tool: Welding
+              doAfter: 5
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 4
+            - tool: Prying
+              doAfter: 2
+            - tool: Anchoring
+              doAfter: 1
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 3
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 2
+            - tool: Prying
+              doAfter: 1
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Screwing
+              doAfter: 1
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
+                  data: 0
             - tool: Cutting
               doAfter: 4

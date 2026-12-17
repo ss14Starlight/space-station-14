@@ -121,10 +121,6 @@
 - type: !PartialOnly entity
   id: WallReinforced
   components:
-  - type: !Remove Construction
-  - type: Construction
-    graph: Girder
-    node: reinforcedWall
   - type: !Remove Destructible
   - type: Destructible
     thresholds:
@@ -199,10 +195,37 @@
             collection: MetalSlam
     - trigger:
         !type:DamageTrigger
-        damage: 300
+        damage: 400
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: reinforcedDiagonalGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: !PartialOnly entity
+  id: WallShuttle
+  components:
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedGirder
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam

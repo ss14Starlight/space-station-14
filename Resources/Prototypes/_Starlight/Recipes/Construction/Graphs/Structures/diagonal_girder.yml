@@ -92,7 +92,7 @@
             doAfter: 4
           - material: Plasteel
             amount: 1
-            doAfter: 8
+            doAfter: 6
 
         - to: diagonalGirder
           completed:

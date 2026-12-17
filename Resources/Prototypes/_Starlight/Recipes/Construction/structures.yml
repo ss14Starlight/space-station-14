@@ -550,6 +550,7 @@
 
 - type: construction
   id: WallReinforcedDiagonal
+  name: construction-recipe-diagonal-reinforced-wall
   graph: DiagonalGirder
   startNode: start
   targetNode: reinforcedDiagonalWall
@@ -563,6 +564,7 @@
 
 - type: construction
   id: WallDiagonal
+  name: construction-recipe-diagonal-solid-wall
   graph: DiagonalGirder
   startNode: start
   targetNode: diagonalWall

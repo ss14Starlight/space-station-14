@@ -35,6 +35,8 @@ construction-recipe-mining-window-diagonal = mining shuttle window (diagonal)
 construction-recipe-mining-window = mining shuttle window
 construction-recipe-mining-wall = mining shuttle wall
 construction-recipe-diagonal-mining-wall = mining shuttle wall (diagonal)
+construction-recipe-diagonal-reinforced-wall = reinforced wall (diagonal)
+construction-recipe-diagonal-solid-wall = solid wall (diagonal)
 
 ## Lights
 construction-recipe-floor-light = floor light
