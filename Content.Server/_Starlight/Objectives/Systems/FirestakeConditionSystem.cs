@@ -114,7 +114,20 @@ public sealed partial class FirestakeConditionSystem : EntitySystem
     private bool IsComplete(Entity<FirestakeConditionComponent> ent)
         => _numbers.GetTarget(ent) <= ent.Comp.Victims.Count;
 
+    public void TransferOwner(EntityUid objective, EntityUid previous, EntityUid next)
+    {
+        if (!TryComp<FirestakeConditionComponent>(objective, out var condition) || condition.AssignedMind != previous)
+            return;
+
+        RemoveActive((objective, condition));
+        condition.AssignedMind = next;
+        RefreshObjectives((next, EnsureComp<FirestakeObjectivesComponent>(next)));
+    }
+
     private void OnObjectivesChanged(Entity<FirestakeObjectivesComponent> ent, ref MindObjectivesChangedEvent args)
+        => RefreshObjectives(ent);
+
+    private void RefreshObjectives(Entity<FirestakeObjectivesComponent> ent)
     {
         if (!TryComp<MindComponent>(ent, out var mind))
             return;

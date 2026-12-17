@@ -174,6 +174,8 @@ public readonly record struct FullyEatenEvent(EntityUid User)
     /// The entity that ate the food.
     /// </summary>
     public readonly EntityUid User = User;
+
+    public EntityUid Eater { get; init; } = User; // Starlight, the recipient may be different from the user when food is force-fed.
 }
 
 /// <summary>

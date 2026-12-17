@@ -40,7 +40,7 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
         if (!entity.Comp.CanRecruit || entity.Comp.Partner != null)
             return;
 
-        _actions.AddAction(entity, ref entity.Comp.ConvertActionEntity, entity.Comp.ConvertAction);
+        BeginRecruitment(entity);
     }
 
     private void OnShutdown(Entity<BloodBoundComponent> entity, ref ComponentShutdown args)
@@ -58,6 +58,14 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
         entity.Comp.CanRecruit = false;
         _actions.RemoveAction(entity.Comp.ConvertActionEntity);
         entity.Comp.ConvertActionEntity = null;
+    }
+
+    public void BeginRecruitment(Entity<BloodBoundComponent> entity)
+    {
+        entity.Comp.Partner = null;
+        entity.Comp.CanRecruit = true;
+        _actions.AddAction(entity, ref entity.Comp.ConvertActionEntity, entity.Comp.ConvertAction);
+        Dirty(entity);
     }
 
     private void OnRecruitmentIconStateAttempt(Entity<BloodBoundRecruitmentIconComponent> ent,

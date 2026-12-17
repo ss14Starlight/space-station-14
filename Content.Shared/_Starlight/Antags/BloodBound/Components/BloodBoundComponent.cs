@@ -1,7 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.NPC.Prototypes;
-using Content.Shared.Objectives.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.StatusIcon;
@@ -12,7 +11,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Starlight.Antags.BloodBound.Components;
 
 /// <summary>
-/// A member of a blood oath. Unpaired members selected by the game rule may recruit one partner.
+/// A member of a blood oath. A member with recruitment rights may swear in one partner.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class BloodBoundComponent : Component
@@ -47,12 +46,6 @@ public sealed partial class BloodBoundComponent : Component
 
     [DataField]
     public TimeSpan? ConvertStunTime = TimeSpan.FromSeconds(3);
-
-    [DataField]
-    public EntProtoId<ObjectiveComponent> AssistObjective = "BloodBoundAssistObjective";
-
-    [DataField(required: true)]
-    public EntProtoId<ObjectiveComponent> EscapeObjective;
 
     [DataField]
     public LocId BriefingText = "blood-bound-role-greeting";

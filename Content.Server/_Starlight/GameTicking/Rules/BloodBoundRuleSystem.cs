@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._Starlight.GameTicking.Rules.Components;
 using Content.Server._Starlight.Antags.BloodBound.Systems;
+using Content.Server._Starlight.Bed.Cryostorage;
+using Content.Server._Starlight.Objectives.ObjectivePicker;
+using Content.Server._Starlight.Objectives.Systems;
 using Content.Server._Starlight.Roles;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
@@ -9,17 +12,18 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Objectives;
 using Content.Server.Objectives.Components;
-using Content.Server.Objectives.Systems;
 using Content.Server.Popups;
 using Content.Server.Roles;
 using Content.Server.Stunnable;
 using Content.Shared._Starlight.Antags.BloodBound.Components;
+using Content.Shared._Starlight.Mind.Events;
 using Content.Shared._Starlight.Traits.Antags;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -40,11 +44,12 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
     [Dependency] private AntagSelectionSystem _antagSystem = default!;
     [Dependency] private MindSystem _mindSystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
-    [Dependency] private ObjectivesSystem _objectivesSystem = default!;
+    [Dependency] private CommonObjectivesSystem _commonObjectives = default!;
+    [Dependency] private AntagRandomObjectivesSystem _objectivePicker = default!;
+    [Dependency] private FirestakeConditionSystem _firestake = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private RoleSystem _roleSystem = default!;
     [Dependency] private StunSystem _stunSystem = default!;
-    [Dependency] private TargetObjectiveSystem _targetObjectiveSystem = default!;
 
     private readonly List<Entity<BloodBoundComponent>> _recruiters = [];
     private readonly HashSet<EntityUid> _eligibleRecruiters = [];
@@ -55,6 +60,9 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
         SubscribeLocalEvent<BloodBoundRuleComponent, ObjectivesTextPrependEvent>(OnObjectivesTextPrepend);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundConvertActionEvent>(OnBloodBoundConvert);
+        SubscribeLocalEvent<BloodBoundComponent, CryoStoredEvent>(OnCryoStored);
+        SubscribeLocalEvent<BloodBoundComponent, MindRemovedMessage>(OnMindRemoved);
+        SubscribeLocalEvent<BloodBoundComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
     }
 
     protected override void ActiveTick(EntityUid uid, BloodBoundRuleComponent component, GameRuleComponent gameRule, float frameTime)
@@ -168,8 +176,15 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         var convertedComp = new BloodBoundComponent
         {
             BloodBoundIcon = originalComponent.BloodBoundIcon,
+            ConvertAction = originalComponent.ConvertAction,
+            RequiredAntagPreference = originalComponent.RequiredAntagPreference,
+            ConvertPopupText = originalComponent.ConvertPopupText,
+            ConvertStunTime = originalComponent.ConvertStunTime,
+            BriefingText = originalComponent.BriefingText,
+            BriefingColor = originalComponent.BriefingColor,
+            BriefingSound = originalComponent.BriefingSound,
             BloodBoundFaction = originalComponent.BloodBoundFaction,
-            EscapeObjective = originalComponent.EscapeObjective,
+            BloodBoundMindRole = originalComponent.BloodBoundMindRole,
         };
         AddComp(args.Target, convertedComp);
 
@@ -196,18 +211,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         Dirty(entity, originalComponent);
         Dirty(args.Target, convertedComp);
 
-        _mindSystem.TryAddObjective(targetMindId, targetMind, entity.Comp.EscapeObjective);
-
-        if (!_objectivesSystem.TryCreateObjective((targetMindId, targetMind),
-                entity.Comp.AssistObjective,
-                out var newObjective))
-            return;
-
-        var targetObjective = EnsureComp<TargetObjectiveComponent>(newObjective.Value);
-
-        _targetObjectiveSystem.SetTarget(newObjective.Value, mindId, targetObjective);
-
-        _mindSystem.AddObjective(targetMindId, targetMind, newObjective.Value);
+        _commonObjectives.SetAuthority(targetMindId, mindId);
 
         // Visuals
         _antagSystem.SendBriefing(args.Target,
