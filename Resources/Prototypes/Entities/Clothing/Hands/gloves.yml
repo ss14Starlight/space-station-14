@@ -94,7 +94,7 @@
     damage:
       types:
         Blunt: 8
-    bluntStaminaDamageFactor: 3.5
+    bluntStaminaDamageFactor: 2
 
 - type: entity
   parent: [ ClothingHandsGlovesBoxingRiggedBase, ClothingHandsGlovesBoxingRed ]
