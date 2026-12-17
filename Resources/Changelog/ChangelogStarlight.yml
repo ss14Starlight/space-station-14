@@ -1,34 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cluster) Moved Bridge Mass Scanner Console to wall-mounted variant.
-    type: Add
-  id: 410993
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added a drain to the bar.
-    type: Add
-  id: 410994
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added a janicart. Vroom Vroom.
-    type: Add
-  id: 410995
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added 2 bluespace crystals to the Vault.
-    type: Add
-  id: 410996
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
   - message: (Cluster) Added a camera to north Atmos.
     type: Add
   id: 410997
@@ -2799,4 +2771,32 @@ Entries:
   id: 411392
   time: '2026-12-17T16:27:13.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: R3v3l4t1on
+  changes:
+  - message: Removed the Xenoborg RCD module from (derelict) xenoborg engineers.
+    type: Remove
+  id: 411393
+  time: '2026-12-17T16:27:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7789
+- author: R3v3l4t1on
+  changes:
+  - message: "Split the module screen for all cyborgs in 2: You now see the 'swappable modules' up top and 'default modules' below."
+    type: Tweak
+  id: 411394
+  time: '2026-12-17T16:27:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7789
+- author: R3v3l4t1on
+  changes:
+  - message: Swapped the recharging RCD in the Xenoborg Advanced Tools module for the Xenoborg RCD.
+    type: Tweak
+  id: 411395
+  time: '2026-12-17T16:27:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7789
+- author: R3v3l4t1on
+  changes:
+  - message: Several modules within (derelict) xenoborgs are now 'default' modules, meaning they can no longer be removed from xenoborgs.
+    type: Tweak
+  id: 411396
+  time: '2026-12-17T16:27:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7789
 Order: -1
