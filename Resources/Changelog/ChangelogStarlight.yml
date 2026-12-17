@@ -1,81 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when you're able to drink reagents from floor while moving.
-    type: Fix
-  id: 410982
-  time: '2026-11-30T18:37:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7635
-- author: Rinary
-  changes:
-  - message: Added label with current shift time for ghosts above ghost buttons.
-    type: Add
-  id: 410983
-  time: '2026-11-30T18:37:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7633
-- author: Rinary
-  changes:
-  - message: Changed ghosts button row, New Life, Character Editor and Ghost Themes button hidden under new Dropdown button called Respawn, so buttons length will much more smaller and it will look better.
-    type: Tweak
-  id: 410984
-  time: '2026-11-30T18:37:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7633
-- author: Rinary
-  changes:
-  - message: Fixed bug when reflections render on top of entities.
-    type: Fix
-  id: 410985
-  time: '2026-11-30T19:04:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7636
-- author: Rinary
-  changes:
-  - message: Fixed bug when reflections can be seen while staying under objects like blast doors.
-    type: Fix
-  id: 410986
-  time: '2026-11-30T19:04:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7636
-- author: Rinary
-  changes:
-  - message: Fixed bug when motes can be seen while staying under objects like blast doors.
-    type: Fix
-  id: 410987
-  time: '2026-11-30T19:04:23.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7636
-- author: Johnny
-  changes:
-  - message: '{Reach} Bartender gets a booze cabinet.'
-    type: Add
-  id: 410988
-  time: '2026-12-01T08:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7613
-- author: Johnny
-  changes:
-  - message: '{Reach} More holopads where there wasnt any.'
-    type: Add
-  id: 410989
-  time: '2026-12-01T08:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7613
-- author: Johnny
-  changes:
-  - message: '{Reach} There is now techfabs where there wasnt any.'
-    type: Add
-  id: 410990
-  time: '2026-12-01T08:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7613
-- author: Johnny
-  changes:
-  - message: '{Reach} The airlock within engineering has a better system now.'
-    type: Tweak
-  id: 410991
-  time: '2026-12-01T08:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7613
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added Station Goals console to the Bridge.
-    type: Add
-  id: 410992
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
 - author: Ohelig
   changes:
   - message: (Cluster) Moved Bridge Mass Scanner Console to wall-mounted variant.
@@ -2799,4 +2722,81 @@ Entries:
   id: 411381
   time: '2026-12-17T16:27:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7722
+- author: wonderfulnewworld
+  changes:
+  - message: Non-energy xenoborg weapons will stop "charging" for 10 seconds after getting EMP'd.
+    type: Tweak
+  id: 411382
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: The xenoborg energy sword module's shield will be disabled for 10 seconds after getting EMP'd.
+    type: Tweak
+  id: 411383
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: The xenoborg energy dagger and sword module's weapons will be disabled for 10 seconds after getting EMP'd.
+    type: Tweak
+  id: 411384
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: The stealth xenoborg's hypos will stop refilling for 10 seconds after getting EMP'd.
+    type: Tweak
+  id: 411385
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: The ion guns now have 2 extra shots.
+    type: Tweak
+  id: 411386
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: The scout xenoborg's jump, engi xenoborg's shock, stealth xenoborg's chameleon and cloak, heavy xenoborg's radio jammer and radiation modules will now be disabled for 10 seconds on EMP.
+    type: Tweak
+  id: 411387
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: Xenoborgs can now be affected by power 6 and 7 EMPs, although they're the same strength as power 8.
+    type: Tweak
+  id: 411388
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: Xenoborg energy weapons/the engi xenoborg's barrier will now correctly lose their charge on emp.
+    type: Fix
+  id: 411389
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: EMPs now take full charge% instead of remaining charge%.
+    type: Fix
+  id: 411390
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: Ion guns will no longer emp themselves.
+    type: Fix
+  id: 411391
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
+- author: wonderfulnewworld
+  changes:
+  - message: Xenoborg weapons will no longer be disabled by weaker EMPs.
+    type: Fix
+  id: 411392
+  time: '2026-12-17T16:27:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7768
 Order: -1
