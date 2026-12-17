@@ -26,10 +26,7 @@ public sealed partial class SurveillanceCameraMapSystem
     /// <summary>
     /// Queues a marker position update for a camera that moved within its current grid.
     /// </summary>
-    private void QueueMarkerMove(EntityUid camera)
-    {
-        _pendingMarkerMoves.Add(camera);
-    }
+    private void QueueMarkerMove(EntityUid camera) => _pendingMarkerMoves.Add(camera);
 
     public override void Update(float frameTime)
     {
