@@ -132,10 +132,6 @@
 
 # Science
 - type: latheCategory
-  id: Mech
-  name: lathe-category-mechs
-
-- type: latheCategory
   id: Modules
   name: lathe-category-modules
 

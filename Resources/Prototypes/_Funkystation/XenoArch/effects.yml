@@ -363,7 +363,6 @@
       table: !type:AllSelector
         children:
           - id: MobZleeb
-          - id: MechZleebBattery # Starlight, battery version so it can move
 
 # Item Spawners
 
