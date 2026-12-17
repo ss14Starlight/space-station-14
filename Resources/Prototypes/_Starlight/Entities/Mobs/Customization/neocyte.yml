@@ -690,6 +690,15 @@
     state: face
 
 - type: marking
+  id: NeoAvaliLEDFaceBasic
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoAvali]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Protogen/proto-avali/led_shapes_face_basic.rsi
+    state: face
+
+- type: marking
   id: NeoAvaliLights
   bodyPart: BodyCoverCover
   markingCategory: BodyCoverCover
