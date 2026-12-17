@@ -85,7 +85,8 @@ public abstract partial class SharedBuckleSystem
 
     private void OnPullStarted(Entity<BuckleComponent> ent, ref PullStartedMessage args)
     {
-        Unbuckle(ent!, args.PullerUid);
+        if (ent.Owner == args.PulledUid) // Starlight
+            Unbuckle(ent!, args.PullerUid);
     }
 
     private void OnUnbuckleAlert(Entity<BuckleComponent> ent, ref UnbuckleAlertEvent args)

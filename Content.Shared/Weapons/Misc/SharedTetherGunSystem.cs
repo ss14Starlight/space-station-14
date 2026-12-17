@@ -51,6 +51,7 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
         SubscribeAllEvent<RequestTetherMoveEvent>(OnTetherMove);
 
         SubscribeLocalEvent<TetheredComponent, BuckleAttemptEvent>(OnTetheredBuckleAttempt);
+        SubscribeLocalEvent<TetheredComponent, StrapAttemptEvent>(OnTetheredStrapAttempt); // Starlight
         SubscribeLocalEvent<TetheredComponent, UpdateCanMoveEvent>(OnTetheredUpdateCanMove);
         SubscribeLocalEvent<TetheredComponent, EntGotInsertedIntoContainerMessage>(OnTetheredContainerInserted);
 
@@ -76,6 +77,8 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
     {
         args.Cancelled = true;
     }
+
+    private void OnTetheredStrapAttempt(Entity<TetheredComponent> ent, ref StrapAttemptEvent args) => args.Cancelled = true; // Starlight
 
     private void OnTetheredUpdateCanMove(EntityUid uid, TetheredComponent component, UpdateCanMoveEvent args)
     {

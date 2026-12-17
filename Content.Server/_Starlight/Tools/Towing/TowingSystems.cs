@@ -115,7 +115,7 @@ public sealed partial class TowingSystem : EntitySystem
         if (args.Cancelled || args.Handled || ent.Comp.Joint?.ID != args.JointId)
             return;
 
-        Unlink(ent);
+        Unlink(ent.AsNullable());
         args.Handled = true;
     }
 
@@ -207,6 +207,7 @@ public sealed partial class TowingSystem : EntitySystem
         var tied = EnsureComp<TiedComponent>(uid);
         tied.AttachedTo = other;
         tied.Joint = joint;
+        Dirty(uid, tied);
         _movementSpeed.RefreshMovementSpeedModifiers(uid);
     }
 
@@ -216,12 +217,12 @@ public sealed partial class TowingSystem : EntitySystem
             ClearEndpoints(ent, args.Joint);
     }
 
-    private void Unlink(Entity<TiedComponent> ent)
+    public void Unlink(Entity<TiedComponent?> ent)
     {
-        if (ent.Comp.Joint is not { } joint)
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Joint is not { } joint)
             return;
 
-        ClearEndpoints(ent, joint);
+        ClearEndpoints((ent.Owner, ent.Comp), joint);
         _joint.RemoveJoint(joint);
     }
 

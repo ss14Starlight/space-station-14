@@ -1,10 +1,12 @@
 using Robust.Shared.Physics.Dynamics.Joints;
+using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 using Content.Shared.DoAfter;
 
 namespace Content.Shared._FarHorizons.Towing.Components;
 
 [RegisterComponent]
+[NetworkedComponent, AutoGenerateComponentState] // Starlight
 public sealed partial class TiedComponent : Component
 {
     /// <summary>
@@ -17,6 +19,7 @@ public sealed partial class TiedComponent : Component
     /// Attached to entity
     /// </summary>
     [DataField]
+    [AutoNetworkedField] // Starlight
     public EntityUid? AttachedTo;
 
     /// <summary>
