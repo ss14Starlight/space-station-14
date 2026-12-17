@@ -53,7 +53,7 @@ public sealed partial class MindSystem : SharedMindSystem
 
     private void OnMindContainerTerminating(EntityUid uid, MindContainerComponent component, ref EntityTerminatingEvent args)
     {
-        if (!TryGetMind(uid, out var mindId, out var mind, component))
+        if (!TryGetMind(uid, out var mindId, out var mind, component) || mind.OwnedEntity != uid) // Starlight, clean up visiting minds separately
             return;
 
         // If the player is currently visiting some other entity, simply attach to that entity.
