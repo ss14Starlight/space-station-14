@@ -1,34 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add 2 ATVs to Cargo Bay.
-    type: Add
-  id: 411009
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add 2 Janicarts to Janitors.
-    type: Add
-  id: 411010
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Every Command Member, Magi, NTCT, and NTR gets their own NTV.
-    type: Add
-  id: 411011
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) BSO gets their own Turbo Electric Scooter.
-    type: Add
-  id: 411012
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add new Clothing Sign to Clothing Room.
     type: Add
   id: 411013
@@ -2799,4 +2771,32 @@ Entries:
   id: 411408
   time: '2026-12-17T23:57:04.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7804
+- author: Floximo
+  changes:
+  - message: Better visual for the nuclear explosion (and hiding tiles while deletion is ongoing).
+    type: Tweak
+  id: 411409
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Multiple visual and sound glitches involving nuclear explosion and destruction of big amounts of entities.
+    type: Fix
+  id: 411410
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Some client crashes caused by too many sounds at once (not all of them, sorry).
+    type: Fix
+  id: 411411
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Multi-playback crash of firelocks and metal breaking (adding spatial sound limiter).
+    type: Fix
+  id: 411412
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
 Order: -1
