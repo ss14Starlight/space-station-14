@@ -187,7 +187,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
             if (senderTf.MapID != targetTf.MapID && !targetRadio.Comp.RecievesFromAnyMap)
                 continue;
 
-            if (_jammer.ShouldCancel((targetRadio.Owner, targetTf), frequency)) // Starlight
+            if (_jammer.ShouldCancel((targetRadio.Owner, targetTf), frequency))
                 continue;
 
             var nameEvent = new TransformSpeakerNameEvent(source, Name(source, sourceMeta));
