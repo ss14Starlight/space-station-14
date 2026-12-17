@@ -59,7 +59,7 @@
             #- type: ProtectedGrid # Starlight, protected grid made repairs difficult
             - type: TradeStation
           paths:
-            - /Maps/_Starlight/trading_outpost.yml # Starlight Edit, new ATS
+            - /Maps/_Starlight/trading_outpost.yml # Starlight Edit, small ATS
           minimumDistance: 100 #Starlight Edit, Spawn distance
           maximumDistance: 200 #Starlight Edit, Spawn distance
 #        mining: !type:GridSpawnGroup # 🌟Starlight begin🌟
@@ -68,7 +68,7 @@
 #          nameGrid: false # Starlight - honors entityName in mining.yml
         cargo_salvage_shuttle: !type:GridSpawnGroup
           paths:
-            - /Maps/_Starlight/Shuttles/Salvage/expeditioneer.yml
+            - /Maps/_Starlight/Shuttles/Salvage/trekker.yml
           nameGrid: false # Starlight - honors entityName
         cargo_mining_shuttle: !type:GridSpawnGroup
           paths:

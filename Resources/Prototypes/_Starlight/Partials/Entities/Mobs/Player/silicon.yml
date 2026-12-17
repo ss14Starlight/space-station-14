@@ -7,6 +7,18 @@
       - !Index:0 'BorgModuleTool'
 
 - type: !PartialOnly entity
+  id: PlayerBorgSyndicateAssaultBattery
+  components:
+  - type: SiliconLawProvider
+    laws: GorlexDefault
+
+- type: !PartialOnly entity
+  id: PlayerBorgSyndicateSaboteurBattery
+  components:
+  - type: SiliconLawProvider
+    laws: GorlexDefault
+
+- type: !PartialOnly entity
   id: PlayerStationAiEmpty
   components:
   - type: Destructible

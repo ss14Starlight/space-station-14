@@ -22,13 +22,13 @@ public sealed partial class ZoomiesSystem : SharedZoomiesSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ZoomiesComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<ZoomiesComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ZoomiesComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<ZoomiesComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
         SubscribeLocalEvent<ZoomiesActionEvent>(OnAction);
     }
 
-    private void OnStartup(EntityUid uid, ZoomiesComponent comp, ComponentStartup ev) =>
+    private void OnMapInit(EntityUid uid, ZoomiesComponent comp, MapInitEvent ev) =>
         _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
 
     private void OnShutdown(EntityUid uid, ZoomiesComponent comp, ComponentShutdown ev) =>
