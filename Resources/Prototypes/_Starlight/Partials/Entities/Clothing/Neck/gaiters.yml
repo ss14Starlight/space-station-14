@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: ClothingMaskNeckGaiter
+  components:
+    - type: IdentityBlocker
+      coverage: FULL
