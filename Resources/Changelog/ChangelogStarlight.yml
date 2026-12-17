@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Vehicle Gas Tanks it holds in your gases what else do you need? On break actually nothing?
-    type: Add
-  id: 410951
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Vent Fans controls the atmos systems in your vehicle keep it powered or enjoy the carbon dioxide build up. On break no more gas processing.
     type: Add
   id: 410952
@@ -2799,4 +2792,11 @@ Entries:
   id: 411350
   time: '2026-12-17T13:47:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7809
+- author: The Grinch
+  changes:
+  - message: Stole all Insane Presents from the Santa Anomaly super crit. Santa Anomaly now only spawns Coal if you crit it. Do your job correctly if you want actual good presents, you stooges.
+    type: Tweak
+  id: 411351
+  time: '2026-12-17T13:48:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7859
 Order: -1
