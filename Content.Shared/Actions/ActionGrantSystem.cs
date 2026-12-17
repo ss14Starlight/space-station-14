@@ -1,5 +1,5 @@
 using  Content.Shared.Inventory;
-using Robust.Shared.Network; // Starlight
+using Robust.Shared.Network;
 
 namespace Content.Shared.Actions;
 
