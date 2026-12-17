@@ -20,7 +20,7 @@ public sealed partial class ShowMindShieldIconsSystem : EquipmentHudSystem<ShowM
     //  ...imagine cheating in a game about silly paper dolls
     private void OnGetStatusIconsEventFake(EntityUid uid, FakeMindShieldComponent component, ref GetStatusIconsEvent ev)
     {
-        if(!IsActive)
+        if (!IsActiveForViewer(ev.Viewer)) // Starlight
             return;
         if (component.IsEnabled && _prototype.Resolve(component.MindShieldStatusIcon, out var fakeStatusIconPrototype))
             ev.StatusIcons.Add(fakeStatusIconPrototype);
@@ -28,7 +28,7 @@ public sealed partial class ShowMindShieldIconsSystem : EquipmentHudSystem<ShowM
 
     private void OnGetStatusIconsEvent(EntityUid uid, MindShieldComponent component, ref GetStatusIconsEvent ev)
     {
-        if (!IsActive)
+        if (!IsActiveForViewer(ev.Viewer)) // Starlight
             return;
 
         if (_prototype.Resolve(component.MindShieldStatusIcon, out var iconPrototype))

@@ -94,13 +94,23 @@
   description: uplink-suspicious-trenchcoat-desc
   productEntity: ClothingOuterCoatSuspiciousTiderTrenchcoat
   cost:
-    Telecrystal: 3
+    Telecrystal: 2
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 2
+    Telecrystal: 1
   categories:
   - UplinkJob
   conditions:
   - !type:BuyerJobCondition
     whitelist:
     - Assistant
+
+- type: listing
+  id: UplinkEvilSuperSynthesizerInstrument
+  name: uplink-evil-synthesizer-name
+  description: uplink-evil-synthesizer-desc
+  productEntity: EvilSuperSynthesizerInstrument
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkPointless

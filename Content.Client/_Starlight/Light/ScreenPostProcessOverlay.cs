@@ -83,7 +83,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     private readonly RemoteControlInterface _remoteControl;
     private readonly ShaderInstance _maskShaderInst;
     private readonly HashSet<Entity<SpriteComponent>> _movingSprites = [];
-    private readonly List<Box2> _movingSpriteBounds = [];
+    private readonly List<Box2Rotated> _movingSpriteBounds = [];
     private readonly ShaderInstance _albedoShaderInst;
     private readonly GridStencilSystem.TileStencilPredicate _isStationTile;
     private readonly GridStencilSystem.TileStencilPredicate _isSolidFloor;
@@ -394,7 +394,21 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
 
             var (position, rotation) = _xform.GetWorldPositionRotation(sprite.Owner);
             var spriteBounds = _sprite.CalculateBounds(sprite, position, rotation, eyeRotation);
-            _movingSpriteBounds.Add(spriteBounds.CalcBoundingBox().Enlarged(MovingSpriteMargin));
+            _movingSpriteBounds.Add(spriteBounds.Enlarged(MovingSpriteMargin));
+        }
+
+        var excludedQuery = _entMan.AllEntityQueryEnumerator<ExcludeFromBounceLightingComponent, SpriteComponent, TransformComponent>();
+        while (excludedQuery.MoveNext(out var excludedUid, out _, out var excludedSprite, out var excludedXform))
+        {
+            if (!excludedSprite.Visible || excludedXform.Anchored || excludedXform.MapID != args.MapId)
+                continue;
+
+            var (excludedPos, excludedRot) = _xform.GetWorldPositionRotation(excludedUid);
+            var excludedBounds = _sprite.CalculateBounds((excludedUid, excludedSprite), excludedPos, excludedRot, eyeRotation);
+            if (!args.WorldAABB.Intersects(excludedBounds.CalcBoundingBox()))
+                continue;
+
+            _movingSpriteBounds.Add(excludedBounds.Enlarged(MovingSpriteMargin));
         }
 
         _movingSprites.Clear();

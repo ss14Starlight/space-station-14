@@ -13,8 +13,5 @@ public sealed partial class XAEEmpInAreaSystem : BaseXAESystem<XAEEmpInAreaCompo
     [Dependency] private EmpSystem _emp = default!;
 
     /// <inheritdoc />
-    protected override void OnActivated(Entity<XAEEmpInAreaComponent> ent, ref XenoArtifactNodeActivatedEvent args)
-    {
-        _emp.EmpPulse(args.Coordinates, ent.Comp.Range, ent.Comp.EnergyConsumption, ent.Comp.DisableDuration);
-    }
+    protected override void OnActivated(Entity<XAEEmpInAreaComponent> ent, ref XenoArtifactNodeActivatedEvent args) => _emp.EmpPulse(args.Coordinates, ent.Comp.Range, ent.Comp.EnergyConsumption, ent.Comp.DisableDuration, strength: ent.Comp.Strength); // Far Horizons/Starlight
 }

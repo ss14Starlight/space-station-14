@@ -49,6 +49,7 @@ chat-emote-msg-hum = hums.
 chat-emote-msg-glub = glubs.
 chat-emote-msg-arf = arfs.
 chat-emote-msg-blink = blinks.
+chat-emote-msg-deathgaspipc = falls over with a metallic thud, {POSS-ADJ($entity)} LED eyes flickering off as {POSS-ADJ($entity)} ventilation fans falls silent...
 chat-emote-msg-drool = drools.
 
 # Emote binding

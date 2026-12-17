@@ -41,6 +41,8 @@
     - NutimovCircuitBoard
     - JermovCircuitBoard
     - JanimovCircuitBoard
+    - AuthorCircuitBoard
+    - LighthouseCircuitBoard
   radioChannels:
     - Binary
 

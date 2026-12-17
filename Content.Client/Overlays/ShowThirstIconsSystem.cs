@@ -18,7 +18,7 @@ public sealed partial class ShowThirstIconsSystem : EquipmentHudSystem<ShowThirs
 
     private void OnGetStatusIconsEvent(EntityUid uid, ThirstComponent component, ref GetStatusIconsEvent ev)
     {
-        if (!IsActive)
+        if (!IsActiveForViewer(ev.Viewer)) // Starlight
             return;
 
         if (_thirst.TryGetStatusIconPrototype(component, out var iconPrototype))

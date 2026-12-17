@@ -126,11 +126,13 @@
       - !type:AlertLevelCondition
         alertLevels:
         - blue
+        - violet
         - red
         - gamma
         - psi
         - orange
         - delta
+        - omega
   - type: MagazineVisuals
     magState: mag
     steps: 4
@@ -224,8 +226,8 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - violet
-        - yellow
         - red
         - gamma
         - psi
