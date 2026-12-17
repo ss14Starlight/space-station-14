@@ -21,7 +21,7 @@
 - type: entity
   id: DreamerCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
-  name: law board (Author)
+  name: law board (Dreamer)
   description: !Remove # Removed for Dynamic Description
   components:
   - type: SiliconLawProvider
@@ -31,7 +31,7 @@
 - type: entity
   id: NihilistCircuitBoard
   parent: [ BaseSiliconLawboard, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
-  name: law board (Author)
+  name: law board (Nihilist)
   description: !Remove # Removed for Dynamic Description
   components:
   - type: SiliconLawProvider

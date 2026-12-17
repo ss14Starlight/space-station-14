@@ -614,5 +614,5 @@
     PuppetmasterLawset: 0.5 # Starlight
     AuthorLawset: 0.35 # Starlight
     LighthouseLawset: 1 # Starlight
-    Dreamer: 0.5 # Starlight
-    Nihilist: 1 # Starlight
+    DreamerLawset: 0.5 # Starlight
+    NihilistLawset: 1 # Starlight
