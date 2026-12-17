@@ -170,7 +170,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
 
         // Starlight-start
         var frequency = (int)MathF.Round(tunedFrequency * 10f);
-        if (_jammer.IsJammed((radio.Owner, senderTf), frequency))
+        if (_jammer.ShouldCancel((radio.Owner, senderTf), frequency))
             return;
 
         _recentlySent.Add((tunedFrequency, source, message));
@@ -187,7 +187,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
             if (senderTf.MapID != targetTf.MapID && !targetRadio.Comp.RecievesFromAnyMap)
                 continue;
 
-            if (_jammer.IsJammed((targetRadio.Owner, targetTf), frequency)) // Starlight
+            if (_jammer.ShouldCancel((targetRadio.Owner, targetTf), frequency)) // Starlight
                 continue;
 
             var nameEvent = new TransformSpeakerNameEvent(source, Name(source, sourceMeta));
