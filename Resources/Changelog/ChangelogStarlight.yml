@@ -1,20 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cork) Added a holopad to the Mining Bay.
-    type: Add
-  id: 410969
-  time: '2026-11-30T06:09:04.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7616
-- author: Ohelig
-  changes:
-  - message: (Cork) Changed a wall in Radio Host to make it easier to see if your server's microphone is on.
-    type: Fix
-  id: 410970
-  time: '2026-11-30T06:09:04.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7616
-- author: Ohelig
-  changes:
   - message: (Cork) Fixed EVA door to be locked.
     type: Fix
   id: 410971
@@ -2799,4 +2785,18 @@ Entries:
   id: 411368
   time: '2026-12-17T14:52:11.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7864
+- author: RenMeow1
+  changes:
+  - message: Fixed heavy server lag during Xenoborgs rounds caused by moving xenoborgs constantly re-sending the station's camera map to every player.
+    type: Fix
+  id: 411369
+  time: '2026-12-17T15:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7795
+- author: RenMeow1
+  changes:
+  - message: Xenoborg positions on camera-console maps now update once per second instead of every tick.
+    type: Tweak
+  id: 411370
+  time: '2026-12-17T15:15:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7795
 Order: -1
