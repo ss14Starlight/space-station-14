@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Basic and Light Armor Kit most non sec vehicles come without this mod since it reduces the damage your vehicle takes and since all vehicles shield you well the Light Armor kit is sec contra. On break all that armor will be basically nothing.
-    type: Add
-  id: 410949
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Thrusters controls your speed and friction in space. On break you will have no space power soooo good luck.
     type: Add
   id: 410950
@@ -2799,4 +2792,11 @@ Entries:
   id: 411348
   time: '2026-12-17T11:57:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7815
+- author: Rinary
+  changes:
+  - message: Fixed bug when victim of abductors can't be returned after experiment to station for some different reasons. Now it has fallback so it will be returned anyway after completing experiment.
+    type: Fix
+  id: 411349
+  time: '2026-12-17T12:23:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7813
 Order: -1
