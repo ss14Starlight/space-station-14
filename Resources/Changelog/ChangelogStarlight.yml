@@ -1,18 +1,4 @@
 Entries:
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: You can now buy motorcycles, janicarts, and unicycles at cargo.
-    type: Tweak
-  id: 410965
-  time: '2026-11-29T23:00:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7443
-- author: TheDollHouse
-  changes:
-  - message: Added Neo avali lungs.
-    type: Add
-  id: 410966
-  time: '2026-11-30T06:08:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7619
 - author: Ohelig
   changes:
   - message: (Cork) Added a Station Goals console to Bridge (had to remove the ID console, use the one in HOP).
@@ -2799,4 +2785,18 @@ Entries:
   id: 411364
   time: '2026-12-17T13:48:04.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Littlemen07
+  changes:
+  - message: Added Detective and Brigmedic access to Gunnery Sergeant as meant.
+    type: Add
+  id: 411365
+  time: '2026-12-17T14:25:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7788
+- author: Littlemen07
+  changes:
+  - message: Added Logprobe to gunny pda.
+    type: Add
+  id: 411366
+  time: '2026-12-17T14:25:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7788
 Order: -1
