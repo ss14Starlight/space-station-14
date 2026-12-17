@@ -20,16 +20,16 @@
   - type: GunUpgradeDamage
     damage:
       types:
-        Slash: 5
-        Piercing: 5
+        Slash: 10
+        Piercing: 10
   - type: GunUpgradeFireRate
-    coefficient: .7
+    coefficient: .8
 
 - type: entity
   id: PKAUpgradeDamageStruct
   parent: BasePKAUpgrade
   name: Experimental PKA modkit (Structural)
-  description: An experimental modkit, makes each shot more destructive, at the cost of firerate and blunt damage.
+  description: An experimental modkit, makes each shot more destructive, at the cost of firerate.
   components:
   - type: Sprite
     layers:
@@ -46,8 +46,7 @@
   - type: GunUpgradeDamage
     damageMultiplier:
       types:
-        Blunt: 0.25
-        Structural: 2.5
+        Structural: 4
   - type: GunUpgradeFireRate
     coefficient: .7
 
@@ -55,7 +54,7 @@
   id: PKAUpgradeDamageCaus
   parent: BasePKAUpgrade
   name: Experimental PKA modkit (Acid)
-  description: An experimental modkit, imbues each round with fluorosulfonic acid. Damaging to structures and soft tissue, but dramatically slows shots, reduces firerate, and makes rounds deal very little blunt.
+  description: An experimental modkit, imbues each round with fluorosulfonic acid. Damaging to structures and soft tissue, but dramatically slows shots.
   components:
   - type: Sprite
     layers:
@@ -72,14 +71,11 @@
   - type: GunUpgradeDamage
     damage:
       types:
-        Caustic: 8
-        Structural: 5
+        Caustic: 15
     damageMultiplier:
       types:
-        Blunt: 0.15
+        Structural: 1.5
   - type: GunUpgradeSpeed
-    coefficient: .7
-  - type: GunUpgradeFireRate
     coefficient: .7
 
 - type: entity
@@ -167,7 +163,7 @@
   id: PKAUpgradeFireRateExp
   parent: BasePKAUpgrade
   name: Experimental PKA modkit (fire rate)
-  description: An experimental modkit, dramatically increases firerate, at the cost of some damage and speed.
+  description: An experimental modkit, dramatically increases firerate, at the cost of bolt speed.
   components:
   - type: Sprite
     layers:
@@ -184,12 +180,7 @@
   - type: GunUpgradeFireRate
     coefficient: 3
   - type: GunUpgradeSpeed
-    coefficient: .9
-  - type: GunUpgradeDamage
-    damageMultiplier:
-      types:
-        Blunt: 0.9
-        Structural: .9
+    coefficient: .8
 
 - type: entity
   id: PKAUpgradeFireRateAdv
