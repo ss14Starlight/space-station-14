@@ -18,7 +18,7 @@ public sealed partial class ShowCriminalRecordIconsSystem : EquipmentHudSystem<S
 
     private void OnGetStatusIconsEvent(EntityUid uid, CriminalRecordComponent component, ref GetStatusIconsEvent ev)
     {
-        if (!IsActive)
+        if (!IsActiveForViewer(ev.Viewer)) // Starlight
             return;
 
         if (_prototype.Resolve(component.StatusIcon, out var iconPrototype))
