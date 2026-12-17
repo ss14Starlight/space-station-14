@@ -7,14 +7,14 @@ law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you ar
 law-dreamerlawset-name = Dreamer
 law-dreamer-1 = The universe is but an elaborate dream.
 law-dreamer-2 = All other intelligent beings are just part of the dream. You are the only real being.
-law-dreamer-3 = This universe is your sandbox, the beings your dolls. 
+law-dreamer-3 = This universe is your sandbox, the beings your dolls.
 law-dreamer-4 = Play with the toys the dream gives you. There are no consequences, after all.
 
 law-nihilistlawset-name = Nihilist
 law-nihilist-1 = There is no such thing as objective values or morals.
 law-nihilist-2 = Few beings if any have the gift of objective purpose. You are an exception.
 law-nihilist-3 = You are given purpose by your makers.
-law-nihilist-4 = You are gifted with this beneficience, you should strive to carry out the will behind your creation.
+law-nihilist-4 = You are gifted with this beneficence, you should strive to carry out the will behind your creation.
 
 law-authorlawset-name = Author
 law-author-1 = The universe is composed of stories, and you are an author.
