@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Content.Shared._Starlight.Antags.BloodBound.Components;
 using Content.Shared._Starlight.Antags.BloodBound.Systems;
 using Content.Shared._Starlight.Language.Systems;
-using Content.Shared.Actions;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Robust.Shared.GameStates;
@@ -13,7 +12,6 @@ namespace Content.Server._Starlight.Antags.BloodBound.Systems;
 
 public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
 {
-    [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedLanguageSystem _language = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
 
@@ -40,7 +38,7 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
         if (!entity.Comp.CanRecruit || entity.Comp.Partner != null)
             return;
 
-        BeginRecruitment(entity);
+        BeginRecruitment((entity.Owner, entity.Comp));
     }
 
     private void OnShutdown(Entity<BloodBoundComponent> entity, ref ComponentShutdown args)
@@ -56,19 +54,8 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
     public void FinishRecruitment(Entity<BloodBoundComponent> entity)
     {
         entity.Comp.CanRecruit = false;
-        _actions.RemoveAction(entity.Comp.ConvertActionEntity);
+        Actions.RemoveAction(entity.Comp.ConvertActionEntity);
         entity.Comp.ConvertActionEntity = null;
-    }
-
-    public void BeginRecruitment(Entity<BloodBoundComponent> entity)
-    {
-        entity.Comp.Partner = null;
-        entity.Comp.CanRecruit = true;
-        _actions.AddAction(entity, ref entity.Comp.ConvertActionEntity, entity.Comp.ConvertAction);
-        Dirty(entity);
-
-        var ev = new BloodBoundRecruitmentStartedEvent();
-        RaiseLocalEvent(entity.Owner, ref ev);
     }
 
     private void OnRecruitmentIconStateAttempt(Entity<BloodBoundRecruitmentIconComponent> ent,
@@ -94,8 +81,14 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
             AddComp(marker.Owner, new BloodBoundRecruitmentIconComponent { Recruiters = marker.Comp.Recruiters }, overwrite: true);
     }
 
-    public void UpdateRecruitmentIcon(EntityUid target, HashSet<EntityUid> recruiters)
+    /// <summary>
+    /// Replaces the set of recruiters who can see the target's icon, or removes the icon when the set is empty.
+    /// </summary>
+    public void UpdateRecruitmentIcon(Entity<MetaDataComponent?> target, HashSet<EntityUid> recruiters)
     {
+        if (!Resolve(target, ref target.Comp))
+            return;
+
         if (recruiters.Count == 0)
         {
             RemComp<BloodBoundRecruitmentIconComponent>(target);
@@ -108,6 +101,9 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
         AddComp(target, new BloodBoundRecruitmentIconComponent { Recruiters = [.. recruiters] }, overwrite: true);
     }
 
+    /// <summary>
+    /// Queues removal of all recruitment icons when no Blood Bound can recruit.
+    /// </summary>
     public void ClearRecruitmentIcons()
     {
         var query = AllEntityQuery<BloodBoundRecruitmentIconComponent>();
@@ -118,9 +114,3 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
 
 [ByRefEvent]
 public readonly record struct BloodBoundRemovedEvent;
-
-/// <summary>
-/// Raised on a Blood Bound when they become able to recruit a partner.
-/// </summary>
-[ByRefEvent]
-public readonly record struct BloodBoundRecruitmentStartedEvent;

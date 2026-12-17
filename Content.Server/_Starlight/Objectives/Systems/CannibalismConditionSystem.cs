@@ -1,4 +1,5 @@
 using Content.Server._Starlight.Objectives.Components;
+using Content.Server.Construction;
 using Content.Server.Objectives.Systems;
 using Content.Shared._Starlight.Kitchen;
 using Content.Shared._Starlight.Medical.Body.Events;
@@ -36,6 +37,7 @@ public sealed partial class CannibalismConditionSystem : EntitySystem
         SubscribeLocalEvent<EdibleComponent, OrganRemovedFromBodyEvent>(OnOrganRemoved);
         SubscribeLocalEvent<CannibalismDonorComponent, KitchenSpikeMeatHarvestedEvent>(OnMeatHarvested);
         SubscribeLocalEvent<CannibalismDonorComponent, RefinementResultSpawnedEvent>(OnRefinementResult);
+        SubscribeLocalEvent<CannibalismDonorComponent, ConstructionChangeEntityEvent>(OnConstructionChangeEntity);
         SubscribeLocalEvent<MetaDataComponent, FullyEatenEvent>(OnFullyEaten);
         SubscribeLocalEvent<CannibalismConditionComponent, ObjectiveGetProgressEvent>(OnProgress);
     }
@@ -75,6 +77,12 @@ public sealed partial class CannibalismConditionSystem : EntitySystem
     {
         if (HasComp<EdibleComponent>(args.Result))
             RecordDonor(args.Result, ent.Comp.Mind);
+    }
+
+    private void OnConstructionChangeEntity(Entity<CannibalismDonorComponent> ent, ref ConstructionChangeEntityEvent args)
+    {
+        if (ent.Owner == args.Old && HasComp<EdibleComponent>(args.New))
+            RecordDonor(args.New, ent.Comp.Mind);
     }
 
     private void RecordDonor(EntityUid food, EntityUid donor)

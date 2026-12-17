@@ -16,6 +16,7 @@ using Content.Server.Popups;
 using Content.Server.Roles;
 using Content.Server.Stunnable;
 using Content.Shared._Starlight.Antags.BloodBound.Components;
+using Content.Shared._Starlight.Antags.BloodBound.Systems;
 using Content.Shared._Starlight.Mind.Events;
 using Content.Shared._Starlight.Traits.Antags;
 using Content.Shared.Database;
@@ -61,10 +62,10 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         SubscribeLocalEvent<BloodBoundRuleComponent, ObjectivesTextPrependEvent>(OnObjectivesTextPrepend);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundConvertActionEvent>(OnBloodBoundConvert);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundRecruitmentStartedEvent>(OnRecruitmentStarted);
-        SubscribeLocalEvent<BloodBoundComponent, CryoStoredEvent>(OnCryoStored);
+        SubscribeLocalEvent<MindContainerComponent, CryoStoredEvent>(OnCryoStored);
         SubscribeLocalEvent<BloodBoundComponent, MindAddedMessage>(OnMindAdded);
-        SubscribeLocalEvent<BloodBoundComponent, MindRemovedMessage>(OnMindRemoved);
-        SubscribeLocalEvent<BloodBoundComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
+        SubscribeLocalEvent<MetaDataComponent, MindGotRemovedEvent>(OnMindRemoved);
+        SubscribeLocalEvent<MetaDataComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
     }
 
     private void OnRecruitmentStarted(Entity<BloodBoundComponent> ent, ref BloodBoundRecruitmentStartedEvent args) => _nextConvertibleUpdate = Timing.CurTime;

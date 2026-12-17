@@ -11,36 +11,41 @@ namespace Content.Server._Starlight.GameTicking.Rules;
 
 public sealed partial class BloodBoundRuleSystem
 {
-    private void OnCryoStored(Entity<BloodBoundComponent> ent, ref CryoStoredEvent args)
+    private void OnCryoStored(Entity<MindContainerComponent> body, ref CryoStoredEvent args)
     {
-        if (!args.CanRejoin && _mindSystem.TryGetMind(ent, out var mind, out _))
-            OnOathMemberDeparted(ent, mind);
+        if (!args.CanRejoin && _mindSystem.TryGetMind(body, out var mindId, out var mind, body.Comp) &&
+            mind.OwnedEntity == body.Owner)
+            OnOathMemberDeparted((mindId, mind), body);
     }
 
     private void OnMindAdded(Entity<BloodBoundComponent> ent, ref MindAddedMessage args)
         => TryRestoreRecruitment(ent, args.Mind);
 
-    private void OnMindUserIdChanged(Entity<BloodBoundComponent> ent, ref MindUserIdChangedEvent args)
+    private void OnMindUserIdChanged(Entity<MetaDataComponent> body, ref MindUserIdChangedEvent args)
     {
-        if (args.NewUserId != null)
-            TryRestoreRecruitment(ent, args.Mind);
-        else if (args.OldUserId != null)
-            OnOathMemberDeparted(ent, args.Mind);
+        if (args.NewUserId == null && args.OldUserId != null)
+            OnOathMemberDeparted(args.Mind, body);
+        else if (args.NewUserId != null && TryComp<BloodBoundComponent>(body, out var bound))
+            TryRestoreRecruitment((body.Owner, bound), args.Mind);
     }
 
-    private void OnMindRemoved(Entity<BloodBoundComponent> ent, ref MindRemovedMessage args)
+    private void OnMindRemoved(Entity<MetaDataComponent> ent, ref MindGotRemovedEvent args)
     {
         if (args.TransferEntity is not { } next || HasComp<GhostComponent>(next))
-            OnOathMemberDeparted(ent, args.Mind);
+            OnOathMemberDeparted(args.Mind, args.Container);
     }
 
-    private void OnOathMemberDeparted(Entity<BloodBoundComponent> body, EntityUid mindId)
+    private void OnOathMemberDeparted(Entity<MindComponent> mind, EntityUid body)
     {
-        _bloodBound.FinishRecruitment(body);
-        body.Comp.Partner = null;
-        Dirty(body);
+        if (TryComp<BloodBoundComponent>(body, out var bound))
+        {
+            _bloodBound.FinishRecruitment((body, bound));
+            bound.Partner = null;
+            Dirty(body, bound);
+        }
 
-        if (!_roleSystem.MindHasRole<BloodBoundRoleComponent>(mindId, out var role))
+        var mindId = mind.Owner;
+        if (!_roleSystem.MindHasRole<BloodBoundRoleComponent>((mindId, mind.Comp), out var role))
             return;
 
         role.Value.Comp2.PendingRecruitment = false;
@@ -58,13 +63,10 @@ public sealed partial class BloodBoundRuleSystem
         {
             // keep the same objectives
             _commonObjectives.ClearAuthority(partnerId, keepObjectives: true);
-            if (TryComp<MindComponent>(mindId, out var formerMind))
+            foreach (var objective in mind.Comp.Objectives.Where(partnerMind.Objectives.Contains).ToArray())
             {
-                foreach (var objective in formerMind.Objectives.Where(partnerMind.Objectives.Contains).ToArray())
-                {
-                    _firestake.TransferOwner(objective, mindId, partnerId);
-                    _mindSystem.TryRemoveObjective(mindId, formerMind, objective, delete: false, force: true);
-                }
+                _firestake.TransferOwner(objective, mindId, partnerId);
+                _mindSystem.TryRemoveObjective(mindId, mind.Comp, objective, delete: false, force: true);
             }
 
             _objectivePicker.TransferPicker(mindId, (partnerId, partnerMind));
@@ -87,7 +89,7 @@ public sealed partial class BloodBoundRuleSystem
             return;
 
         role.Value.Comp2.PendingRecruitment = false;
-        _bloodBound.BeginRecruitment(body);
+        _bloodBound.BeginRecruitment((body.Owner, body.Comp));
         _popupSystem.PopupEntity(Loc.GetString("blood-bound-partner-departed"), body, body);
     }
 }
