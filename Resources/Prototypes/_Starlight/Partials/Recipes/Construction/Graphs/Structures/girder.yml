@@ -71,7 +71,7 @@
     - node: miningWall
       entity: WallMining
       edges:
-        - to: reinforcedWall
+        - to: reinforcedGirder
           completed:
             - !type:SpawnPrototype
               prototype: SheetPlasteel1

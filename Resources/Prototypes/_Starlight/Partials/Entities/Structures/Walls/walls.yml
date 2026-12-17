@@ -45,13 +45,13 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 700
+        damage: 800
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 400
+        damage: 700
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: reinforcedGirder
@@ -72,13 +72,13 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 700
+        damage: 800
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 400
+        damage: 700
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: reinforcedDiagonalGirder

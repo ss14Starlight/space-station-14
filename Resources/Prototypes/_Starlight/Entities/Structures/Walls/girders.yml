@@ -22,7 +22,7 @@
     state: diagonal_wall_girder
   - type: Construction
     graph: DiagonalGirder
-    node: diagonalGirder  
+    node: diagonalGirder
   - type: Rotatable
 
 - type: entity
