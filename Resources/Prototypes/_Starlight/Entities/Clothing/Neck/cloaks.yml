@@ -752,6 +752,12 @@
       sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi
+    - type: Tag
+      tags:
+        - ClothMade
+        - Recyclable
+        - WhitelistChameleon
+        - CorgiWearable
 
 - type: entity
   parent: [ClothingNeckBase, BaseNanoTrasenContraband]
@@ -763,3 +769,9 @@
       sprite: _Starlight/Clothing/Neck/Cloaks/ntr_operations.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Neck/Cloaks/ntr_operations.rsi
+    - type: Tag
+      tags:
+        - ClothMade
+        - Recyclable
+        - WhitelistChameleon
+        - CorgiWearable
