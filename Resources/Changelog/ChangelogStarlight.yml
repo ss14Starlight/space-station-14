@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Wheelchair User disability you won't be able to stand up and will be only able to crawl unless you are on a wheelchair.
-    type: Add
-  id: 410935
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Electric scooters, a new form of transport for the station. Requires at least a hand to manage properly. Requires a power cell to recharge. (You have to swap a new one in, you can't eject it.). Security can buy 2 red ones in their dispenser, traitors can find some in their uplinks. There's also a command one, not mapped though, but you can buy it at cargo.
     type: Add
   id: 410936
@@ -2799,4 +2792,11 @@ Entries:
   id: 411334
   time: '2026-12-13T13:14:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7771
+- author: Johnny
+  changes:
+  - message: Added a hostile silicon mob marker for mappers.
+    type: Add
+  id: 411335
+  time: '2026-12-17T08:05:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7847
 Order: -1
