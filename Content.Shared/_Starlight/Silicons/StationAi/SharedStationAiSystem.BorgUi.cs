@@ -2,6 +2,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared._Starlight.Silicons;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Content.Shared._Starlight.Silicons.Borgs;
@@ -22,8 +24,7 @@ public abstract partial class SharedStationAiSystem
         ref BoundUserInterfaceCheckRangeEvent args)
     {
         if (!args.UiKey.Equals(BorgUiKey.Key)
-            || (!HasComp<StationAiHeldComponent>(args.Actor.Owner)
-                && (args.Actor.Owner != borg.Owner || !IsStationAiShuntedInto((borg.Owner, null)))))
+            || !IsStationAiBorgUiActor(args.Actor.Owner, borg.Owner))
             return;
 
         args.Result = CanUseBorgInterface((args.Actor.Owner, null), (borg.Owner, null))
@@ -55,10 +56,32 @@ public abstract partial class SharedStationAiSystem
         if (user.Owner == target.Owner && IsStationAiShuntedInto((target.Owner, null)))
             return true;
 
-        return hasShuntable
-            && user.Comp is not null
-            && IsStationAiInCore(user)
-            && _borgUiInteraction.InRangeAndAccessible(user.Owner, target.Owner);
+        if (!hasShuntable || user.Comp is null || !IsStationAiInCore(user))
+            return false;
+
+        return IsActivelyRemoteControllingBorg(user, target)
+            || _borgUiInteraction.InRangeAndAccessible(user.Owner, target.Owner);
+    }
+
+    private bool IsActivelyRemoteControllingBorg(
+        Entity<StationAIShuntableComponent?> user,
+        Entity<BorgChassisComponent?> target)
+    {
+        if (user.Comp is null
+            || target.Comp?.BrainEntity is not { } brain
+            || !TryComp<RemoteControlBrainComponent>(brain, out _)
+            || !TryComp<RemoteControlInterfaceTargetComponent>(target.Owner, out var remoteTarget)
+            || remoteTarget.RemoteBrain != brain)
+            return false;
+
+        var consoles = EntityQueryEnumerator<RemoteControlConsoleComponent>();
+        while (consoles.MoveNext(out _, out var console))
+        {
+            if (console.Controller == user.Owner && console.RemoteBrain == brain)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -85,6 +108,13 @@ public abstract partial class SharedStationAiSystem
 
         return shuntable.Inhabited == target.Owner;
     }
+
+    /// <summary>
+    /// Checks whether a BUI actor is a held Station AI or the borg it currently inhabits.
+    /// </summary>
+    protected bool IsStationAiBorgUiActor(EntityUid actor, EntityUid target)
+        => HasComp<StationAiHeldComponent>(actor)
+            || (actor == target && IsStationAiShuntedInto((target, null)));
 
     /// <summary>
     /// Checks whether a message is among the limited Borg UI messages available to a Station AI.

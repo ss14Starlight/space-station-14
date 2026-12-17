@@ -1,8 +1,6 @@
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.Silicons.StationAi;
-using Content.Shared.Emag.Systems;
 using Content.Shared.Popups;
 using Content.Shared.UserInterface;
 
@@ -12,8 +10,6 @@ namespace Content.Server.Silicons.StationAi;
 
 public sealed partial class StationAiSystem
 {
-    [Dependency] private EmagSystem _borgUiEmag = default!;
-
     [SubscribeLocalEvent]
     private void OnBorgInterfaceMessageAttempt(ref BoundUserInterfaceMessageAttempt args)
     {
@@ -32,7 +28,7 @@ public sealed partial class StationAiSystem
 
         var lockdownToggle = args.Message is BorgToggleLockdownBuiMessage;
         var engagingLockdown = lockdownToggle && !HasComp<BorgLockdownComponent>(args.Target);
-        if (engagingLockdown && _borgUiEmag.CheckFlag(args.Target, EmagType.Interaction))
+        if (engagingLockdown && !CanStationAiToggleBorgLockdown((args.Target, null)))
         {
             _popups.PopupEntity(
                 Loc.GetString("borg-transponder-emagged-disabled-popup"),
@@ -47,8 +43,4 @@ public sealed partial class StationAiSystem
             || (lockdownToggle && !CanStationAiToggleBorgLockdown((args.Target, null))))
             args.Cancel();
     }
-
-    private bool IsStationAiBorgUiActor(EntityUid actor, EntityUid target)
-        => HasComp<StationAiHeldComponent>(actor)
-            || (actor == target && IsStationAiShuntedInto((target, null)));
 }

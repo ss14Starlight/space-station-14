@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.IntegrationTests.Tests.Movement;
 using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Server._Starlight.Computers.RemoteControl;
+using Content.Server.Silicons.StationAi;
 using RemoteControlConsoleSystem = Content.Server._Starlight.Computers.RemoteControl.RemoteControlConsoleSystem;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Silicons.Borgs;
@@ -25,6 +26,7 @@ using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
+using Content.Shared.StationAi;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
@@ -200,6 +202,7 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
     {
         EntityUid controlledBorg = default;
         EntityUid controlledBrain = default;
+        EntityUid aiCore = default;
 
         try
         {
@@ -232,10 +235,10 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
 
             await Server.WaitAssertion(() =>
             {
-                var coordinates = SEntMan.GetCoordinates(PlayerCoords);
-                var core = SEntMan.SpawnAtPosition("PlayerStationAi", coordinates);
+                var coreCoordinates = SEntMan.GetCoordinates(PlayerCoords);
+                aiCore = SEntMan.SpawnAtPosition("PlayerStationAi", coreCoordinates);
                 var containers = Server.System<SharedContainerSystem>();
-                if (!containers.TryGetContainer(core, StationAiCoreComponent.Container, out var coreContainer))
+                if (!containers.TryGetContainer(aiCore, StationAiCoreComponent.Container, out var coreContainer))
                     throw new InvalidOperationException("Station AI core container was not initialized.");
                 Assert.That(containers.Insert(SPlayer, coreContainer), Is.True);
 
@@ -272,6 +275,22 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
                 Assert.That(console.Controller, Is.EqualTo(SPlayer));
                 Assert.That(SEntMan.GetComponent<RelayInputMoverComponent>(SPlayer).RelayEntity,
                     Is.EqualTo(controlledBorg));
+
+                var coreVision = SEntMan.GetComponent<StationAiVisionComponent>(aiCore);
+                Assert.That(Server.System<StationAiSystem>().SetVisionEnabled((aiCore, coreVision), false), Is.True);
+                var vision = Server.System<StationAiVisionSystem>();
+                Assert.That(vision.IsOutsideCameraViewCached(controlledBorg, forceCacheGen: true), Is.True);
+
+                var ui = Server.System<SharedUserInterfaceSystem>();
+                var activatableUi = SEntMan.GetComponent<ActivatableUIComponent>(controlledBorg);
+                var remoteUiVerbs = new GetVerbsEvent<ActivationVerb>(
+                    controlledBorg, controlledBorg, null, null, false, false, false, new());
+                SEntMan.EventBus.RaiseLocalEvent(controlledBorg, remoteUiVerbs, broadcast: true);
+                var openVerb = remoteUiVerbs.Verbs.Single(verb =>
+                    verb.Text == Loc.GetString(activatableUi.VerbText));
+                Assert.That(openVerb.Act, Is.Not.Null);
+                openVerb.Act!.Invoke();
+                Assert.That(ui.IsUiOpen(controlledBorg, BorgUiKey.Key, SPlayer), Is.True);
             });
         }
         finally
@@ -282,6 +301,8 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
                 if (!SEntMan.EntityExists(SPlayer))
                     return;
 
+                if (SEntMan.EntityExists(controlledBorg))
+                    Server.System<SharedUserInterfaceSystem>().CloseUi(controlledBorg, BorgUiKey.Key, SPlayer);
                 SEntMan.EventBus.RaiseLocalEvent(SPlayer,
                     new BoundUIClosedEvent(RemoteControlUIKey.Key, SPlayer, SPlayer));
                 var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(SPlayer);
