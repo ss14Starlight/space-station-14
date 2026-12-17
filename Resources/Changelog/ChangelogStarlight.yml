@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Most of the vehicles listed prior can be bought from cargo.
-    type: Add
-  id: 410942
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Adds new vehicle modding system. Most of the mods are researched and printed at the exosuit fab except for the security siren and Light Armor Kit. All mods have health, becoming unusable when they break.
     type: Add
   id: 410943
@@ -2799,4 +2792,11 @@ Entries:
   id: 411341
   time: '2026-12-17T08:05:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7848
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Slicing  a stack of plasteel with a higher amount than 1 now provides the expected amount of plasteel filament instead of only providing one.
+    type: Fix
+  id: 411342
+  time: '2026-12-17T09:56:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7862
 Order: -1
