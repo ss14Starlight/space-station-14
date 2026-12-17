@@ -1,13 +1,6 @@
 Entries:
 - author: Ohelig
   changes:
-  - message: (Cluster) Added a camera to north Atmos.
-    type: Add
-  id: 410997
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
   - message: (Cluster) Changed the airlock controller pipes to be "air" (cyan) instead of black.
     type: Fix
   id: 410998
@@ -2799,4 +2792,11 @@ Entries:
   id: 411396
   time: '2026-12-17T16:27:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7789
+- author: Rinary
+  changes:
+  - message: Fixed bug with unparsed markup in rankup message of salvagers.
+    type: Fix
+  id: 411397
+  time: '2026-12-17T21:47:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7812
 Order: -1
