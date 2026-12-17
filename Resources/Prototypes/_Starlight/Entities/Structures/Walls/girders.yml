@@ -22,7 +22,8 @@
     state: diagonal_wall_girder
   - type: Construction
     graph: DiagonalGirder
-    node: diagonalGirder
+    node: diagonalGirder  
+  - type: Rotatable
 
 - type: entity
   id: DiagonalReinforcedGirder
@@ -49,3 +50,4 @@
   - type: Construction
     graph: DiagonalGirder
     node: reinforcedDiagonalGirder
+  - type: Rotatable

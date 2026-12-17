@@ -38,8 +38,9 @@
   id: WallMining
   components:
   - type: Construction
-    graph: MiningWalls
+    graph: Girder
     node: miningWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -66,6 +67,7 @@
   - type: Construction
     graph: DiagonalGirder
     node: diagonalminingWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -92,6 +94,7 @@
   - type: Construction
     graph: DiagonalGirder
     node: reinforcedDiagonalWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -118,6 +121,11 @@
 - type: !PartialOnly entity
   id: WallReinforced
   components:
+  - type: !Remove Construction
+  - type: Construction
+    graph: Girder
+    node: reinforcedWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -131,7 +139,7 @@
           collection: MetalSlam
     - trigger:
         !type:DamageTrigger
-        damage: 400
+        damage: 300
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -147,6 +155,7 @@
   - type: Construction
     graph: DiagonalGirder
     node: diagonalWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -176,6 +185,7 @@
   - type: Construction
     graph: DiagonalGirder
     node: diagonalshuttleWall
+  - type: !Remove Destructible
   - type: Destructible
     thresholds:
     - trigger:
@@ -192,7 +202,7 @@
         damage: 300
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: DiagonalReinforcedGirder
+        node: reinforcedDiagonalGirder
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam

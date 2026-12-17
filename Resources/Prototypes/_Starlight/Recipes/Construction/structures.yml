@@ -549,10 +549,10 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: ReinforcedWallDiagonal
+  id: WallReinforcedDiagonal
   graph: DiagonalGirder
   startNode: start
-  targetNode: reinforcedWall
+  targetNode: reinforcedDiagonalWall
   category: construction-category-structures
   objectType: Structure
   placementMode: SnapgridCenter

@@ -2,6 +2,7 @@
   id: Girder
   graph:
     - node: reinforcedGirder
+      entity: ReinforcedGirder
       edges:
         - to: reinforcedWall
           completed:
