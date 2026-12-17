@@ -57,13 +57,13 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
             foreach (var name in ent.Comp.SuspendComponents)
             {
                 if (!_borg.TryGetGrantedComponentType((ent.Owner, provider), name, out var componentType) ||
-                    !EntityManager.TryGetComponent(chassis, componentType, out var current))
+                    !TryComp(chassis, componentType, out var current))
                 {
                     continue;
                 }
 
                 ent.Comp.SuspendedComponents[name] = _serialization.CreateCopy(current, notNullableOverride: true);
-                EntityManager.RemoveComponent(chassis, current);
+                RemComp(chassis, current);
             }
         }
 
@@ -75,7 +75,7 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
             if (action.Comp.Container != chassis ||
                 MetaData(action).EntityPrototype is not { } prototype ||
                 !ent.Comp.CooldownActions.Contains(prototype.ID) ||
-                action.Comp.Cooldown is { } cooldown && cooldown.End >= until)
+                (action.Comp.Cooldown is { } cooldown && cooldown.End >= until))
             {
                 continue;
             }
@@ -94,8 +94,8 @@ public sealed partial class BorgModuleEmpSystem : EntitySystem
         {
             foreach (var component in ent.Comp.SuspendedComponents.Values)
             {
-                if (!EntityManager.HasComponent(chassis, component.GetType()))
-                    EntityManager.AddComponent(chassis, component);
+                if (!HasComp(chassis, component.GetType()))
+                    AddComp(chassis, component);
             }
         }
 
