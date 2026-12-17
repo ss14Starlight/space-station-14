@@ -428,8 +428,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         if (monumentMap is not null && Transform(player).MapUid != monumentMap)
             return;
 
-        if (
-            _mobStateSystem.IsDead(player) && _playerMan.TryGetSessionById(mindComp.UserId, out var session))
+        if (_mobStateSystem.IsDead(player) && _playerMan.TryGetSessionById(mindComp.UserId, out var session))
         {
             var showEui = mindComp.CurrentEntity != player;
             var mob = SpawnAtPosition(cultRule.CosmicGhost, spawnTgt);
