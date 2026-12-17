@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add one new Security Scooter per Security Checkpoint(3 Checkpoints).
-    type: Add
-  id: 411007
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add new Public Garage "The Engine Change" Shop (6 ATVs).
     type: Add
   id: 411008
@@ -2799,4 +2792,11 @@ Entries:
   id: 411406
   time: '2026-12-17T22:58:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Xale
+  changes:
+  - message: Xeno emote sound effects, shared with Xen'Kara.
+    type: Add
+  id: 411407
+  time: '2026-12-17T23:33:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7807
 Order: -1
