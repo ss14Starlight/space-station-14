@@ -3,6 +3,7 @@ using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared._Starlight.Mech.Equipment.Components;
 using Content.Shared._Starlight.Mech.Equipment.EntitySystems;
+using Content.Server._Starlight.Computers.RemoteControl;
 
 namespace Content.Server._Starlight.Mech.Equipment.EntitySystems;
 
@@ -12,6 +13,7 @@ namespace Content.Server._Starlight.Mech.Equipment.EntitySystems;
 public sealed partial class MechEquipmentActionSystem : SharedMechEquipmentActionSystem
 {
     [Dependency] private VehicleSystem _vehicle = default!;
+    [Dependency] private RemoteControlConsoleSystem _remoteControlConsole = default!;
 
     public override void Initialize()
     {
@@ -32,6 +34,7 @@ public sealed partial class MechEquipmentActionSystem : SharedMechEquipmentActio
             return;
 
         GrantActions(ent, comp, pilot);
+        _remoteControlConsole.RefreshRemoteConsoleStates(pilot);
     }
 
     /// <summary>
@@ -46,5 +49,6 @@ public sealed partial class MechEquipmentActionSystem : SharedMechEquipmentActio
             return;
 
         RemoveActions(ent, comp, pilot);
+        _remoteControlConsole.RefreshRemoteConsoleStates(pilot);
     }
 }

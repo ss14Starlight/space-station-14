@@ -41,6 +41,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Mech.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
@@ -62,6 +63,7 @@ using Content.Shared.Wires;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Vehicle.Components;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
@@ -577,7 +579,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             || (_container.TryGetContainingContainer(brain, out var container)
                 && container.Owner == target);
 
-    private void RefreshRemoteConsoleStates(EntityUid remoteEntity)
+    public void RefreshRemoteConsoleStates(EntityUid remoteEntity)
     {
         var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
         while (query.MoveNext(out var consoleUid, out var console))
@@ -2345,6 +2347,11 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
     private RemoteControlHandState[] GetRemoteHands(EntityUid remoteEntity)
     {
+        if (TryComp<VehicleOperatorComponent>(remoteEntity, out var vehicleOperator)
+            && vehicleOperator.Vehicle is { } vehicle
+            && HasComp<MechComponent>(vehicle))
+            return Array.Empty<RemoteControlHandState>();
+
         if (!TryComp<HandsComponent>(remoteEntity, out var hands))
             return Array.Empty<RemoteControlHandState>();
 
