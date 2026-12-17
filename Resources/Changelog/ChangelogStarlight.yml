@@ -1,95 +1,4 @@
 Entries:
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Vent Fans controls the atmos systems in your vehicle keep it powered or enjoy the carbon dioxide build up. On break no more gas processing.
-    type: Add
-  id: 410952
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Vehicle contained atmos systems. Vehicles with CabinAirComponent act like a hardsuit and circulate the air from the Gas Tank. (Requires a vent fan to work.).
-    type: Add
-  id: 410953
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Added blue and red wheelchair by Conflee, can be printed in the medical fab.
-    type: Add
-  id: 410954
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Resprited gray wheelchair.
-    type: Tweak
-  id: 410955
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: The janicart and janitor cyborgs can now clean the floor with their floor buffer actions. Even cleans footprints!
-    type: Tweak
-  id: 410956
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Most vehicles lower your accuracy while riding.
-    type: Tweak
-  id: 410957
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
-  - message: Vehicles can be repaired now, examine them to see what tool it takes.
-    type: Tweak
-  id: 410958
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: Rinary
-  changes:
-  - message: Added Heat and Cold sensitive traits. Heat sensitive makes it so you get 15% more heat damage, cold one same but with cold.
-    type: Add
-  id: 410959
-  time: '2026-11-29T21:38:30.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7507
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can't use Grant All on ID computer or when ID computer can drop the whole access operation because you don't have access to add only one access from this operation.
-    type: Fix
-  id: 410960
-  time: '2026-11-29T22:01:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7516
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: The janicart is now a proper vehicle, customizable and repairable like the others. Unlike the other fuel powered vehicles, it uses *water* as its power source (totally not* because it also needs water for the floor buffer...).
-    type: Tweak
-  id: 410961
-  time: '2026-11-29T23:00:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7443
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: Vehicles, cyborgs, and mechs now leave footprints, or rather, tire tracks. (Well, mechs just leave normal prints.). The janitor cyborg and janicart are excluded from this.
-    type: Tweak
-  id: 410962
-  time: '2026-11-29T23:00:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7443
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: You now take damage from crashing into a wall too quickly (while holding Shift) on the janicart, motorcycle, atv, and ntv.
-    type: Tweak
-  id: 410963
-  time: '2026-11-29T23:00:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7443
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: The NTV now has an advanced engine and LED headlights.
-    type: Tweak
-  id: 410964
-  time: '2026-11-29T23:00:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7443
 - author: wonderfulnewworld, princess_gurchi
   changes:
   - message: You can now buy motorcycles, janicarts, and unicycles at cargo.
@@ -2799,4 +2708,95 @@ Entries:
   id: 411351
   time: '2026-12-17T13:48:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7859
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add RnD console to RD's office.
+    type: Add
+  id: 411352
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add a new shuttle construction bay at Atmos's Docking Arm.
+    type: Add
+  id: 411353
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add a new Backdrop (EclipseParallax).
+    type: Add
+  id: 411354
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add 3 missing job slots for Boxers.
+    type: Add
+  id: 411355
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add Walter to Chemistry Room.
+    type: Add
+  id: 411356
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add new decals to non-transit Disposal Units.
+    type: Add
+  id: 411357
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Fix the MV and LV wires in AI's power room.
+    type: Fix
+  id: 411358
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Fixed the pipework in Nuclear where the filter is not aligned with the direction of the flow.
+    type: Fix
+  id: 411359
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Fixed wrong types of tiles that are under the walls, removed duplicate wires, fixed or removed Air Alarms that have no links to vents or sensors.
+    type: Fix
+  id: 411360
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add the missing disposal system to Sec Department's Trash Units and other locations.
+    type: Fix
+  id: 411361
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Add missing glass firelocks to Sci Department.
+    type: Fix
+  id: 411362
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Remove the Autolathe and replace it with a Water Cooler.
+    type: Remove
+  id: 411363
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
+- author: Hot Mic
+  changes:
+  - message: (Flotilla) Replace some double-layer firelock edges with single-layer glass firelocks.
+    type: Tweak
+  id: 411364
+  time: '2026-12-17T13:48:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7791
 Order: -1
