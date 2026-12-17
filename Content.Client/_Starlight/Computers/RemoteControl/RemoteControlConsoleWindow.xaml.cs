@@ -1684,6 +1684,16 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             action = RemoteControlHandAction.Activate;
         else if (args.Function.FunctionName == ContentKeyFunctions.AltActivateItemInWorld.FunctionName)
             action = RemoteControlHandAction.AltUse;
+        else if (args.Function.FunctionName == EngineKeyFunctions.UseSecondary.FunctionName)
+        {
+            if (hand.HeldItem is { } heldItem
+                && _entityManager.TryGetEntity(heldItem, out var heldItemEntity)
+                && heldItemEntity is { } heldItemUid)
+                _verbMenu.OpenVerbMenu(heldItemUid);
+
+            args.Handle();
+            return;
+        }
         else if (args.Function.FunctionName == ContentKeyFunctions.ExamineEntity.FunctionName)
         {
             if (hand.HeldItem is { } held
@@ -1903,6 +1913,12 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             .BindBefore(ContentKeyFunctions.SwapHandsReverse,
                 new RemoteHandCycleInputHandler(this, RemoteControlHandAction.CycleActiveReverse),
                 typeof(SharedHandsSystem))
+            .BindBefore(ContentKeyFunctions.UseItemInHand,
+                new RemoteHandUseInputHandler(this, RemoteControlHandAction.Use),
+                typeof(SharedHandsSystem))
+            .BindBefore(ContentKeyFunctions.AltUseItemInHand,
+                new RemoteHandUseInputHandler(this, RemoteControlHandAction.AltUse),
+                typeof(SharedHandsSystem))
             .BindBefore(EngineKeyFunctions.Use,
                 new PointerInputCmdHandler(HandleRemoteUse, ignoreUp: false, outsidePrediction: false),
                 typeof(DragDropSystem))
@@ -2054,7 +2070,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
     private static bool HasAdditionalModifier(Keyboard.Key modifier, IKeyBinding subset)
         => modifier != Keyboard.Key.Unknown && !IsModifierContained(modifier, subset);
 
-    private bool HandleRemoteHandCycle(RemoteControlHandAction action)
+    private bool HandleRemoteHandAction(RemoteControlHandAction action)
     {
         if (_remoteControl.ControlledEntity is null || !RemoteView.Visible)
             return false;
@@ -2063,6 +2079,17 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             RemoteHandPressed?.Invoke(string.Empty, action);
 
         return true;
+    }
+
+    private bool HandleRemoteHandUse(RemoteControlHandAction action, BoundKeyState state)
+    {
+        if (IoCManager.Resolve<IUserInterfaceManager>().KeyboardFocused is not null)
+            return false;
+
+        if (state != BoundKeyState.Down)
+            return _remoteControl.ControlledEntity is not null && RemoteView.Visible;
+
+        return HandleRemoteHandAction(action);
     }
 
     private sealed class RemoteToggleKnockdownInputHandler(RemoteControlConsoleWindow window) : InputCmdHandler
@@ -2093,8 +2120,17 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
             if (message.State != BoundKeyState.Down)
                 return window._remoteControl.ControlledEntity is not null && window.RemoteView.Visible;
 
-            return window.HandleRemoteHandCycle(action);
+            return window.HandleRemoteHandAction(action);
         }
+    }
+
+    private sealed class RemoteHandUseInputHandler(
+        RemoteControlConsoleWindow window,
+        RemoteControlHandAction action) : InputCmdHandler
+    {
+        public override bool HandleCmdMessage(IEntityManager entManager, ICommonSession? session,
+            IFullInputCmdMessage message)
+            => window.HandleRemoteHandUse(action, message.State);
     }
 
     private void UnregisterCommandBinds()
