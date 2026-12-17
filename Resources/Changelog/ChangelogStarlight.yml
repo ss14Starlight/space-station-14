@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
   changes:
-  - message: Electric and Turbo Electric Engines same as the Basic Engines but for electric vehicles. You can speed up some vehicles by holding shift. But if you crash into something or someone while going to fast, you and they'll feel it...
-    type: Add
-  id: 410945
-  time: '2026-11-29T19:46:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7442
-- author: wonderfulnewworld, AthenaAI, Killer Tamashi, ScorchFollower, Conflee, princess_gurchi, Penguinwizzard
-  changes:
   - message: Basic tires only one set at the moment it handles how fast you accelerate and how well you control your vehicle. On break your traction and acceleration will be sent down the drain.
     type: Add
   id: 410946
@@ -2799,4 +2792,11 @@ Entries:
   id: 411344
   time: '2026-12-17T10:45:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7868
+- author: adroithill
+  changes:
+  - message: Made engi roles unable to get the steal astronav thief objective.
+    type: Tweak
+  id: 411345
+  time: '2026-12-17T11:19:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7874
 Order: -1
