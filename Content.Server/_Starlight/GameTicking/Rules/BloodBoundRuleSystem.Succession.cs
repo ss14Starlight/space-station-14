@@ -18,21 +18,32 @@ public sealed partial class BloodBoundRuleSystem
             OnOathMemberDeparted((mindId, mind), body);
     }
 
-    private void OnMindAdded(Entity<BloodBoundComponent> ent, ref MindAddedMessage args)
-        => TryRestoreRecruitment(ent, args.Mind);
+    private void OnMindAdded(Entity<MetaDataComponent> ent, ref MindGotAddedEvent args) => TryRestoreRecruitment(args.Mind);
 
     private void OnMindUserIdChanged(Entity<MetaDataComponent> body, ref MindUserIdChangedEvent args)
     {
         if (args.NewUserId == null && args.OldUserId != null)
             OnOathMemberDeparted(args.Mind, body);
-        else if (args.NewUserId != null && TryComp<BloodBoundComponent>(body, out var bound))
-            TryRestoreRecruitment((body.Owner, bound), args.Mind);
+        else if (args.NewUserId != null)
+            TryRestoreRecruitment(args.Mind);
     }
 
     private void OnMindRemoved(Entity<MetaDataComponent> ent, ref MindGotRemovedEvent args)
     {
         if (args.TransferEntity is not { } next || HasComp<GhostComponent>(next))
+        {
             OnOathMemberDeparted(args.Mind, args.Container);
+            return;
+        }
+
+        if (!TryComp<BloodBoundComponent>(args.Container, out var bound) || !bound.CanRecruit ||
+            !_roleSystem.MindHasRole<BloodBoundRoleComponent>((args.Mind.Owner, args.Mind.Comp), out var role) ||
+            role.Value.Comp2.ReplacementRecruitment == BloodBoundReplacementRecruitment.Unavailable)
+            return;
+
+        // Keep the right to recruit on the mind, but remove the action from the old body.
+        _bloodBound.FinishRecruitment((args.Container.Owner, bound));
+        Dirty(args.Container.Owner, bound);
     }
 
     private void OnOathMemberDeparted(Entity<MindComponent> mind, EntityUid body)
@@ -48,7 +59,7 @@ public sealed partial class BloodBoundRuleSystem
         if (!_roleSystem.MindHasRole<BloodBoundRoleComponent>((mindId, mind.Comp), out var role))
             return;
 
-        role.Value.Comp2.PendingRecruitment = false;
+        role.Value.Comp2.ReplacementRecruitment = BloodBoundReplacementRecruitment.Unavailable;
         if (role.Value.Comp2.Partner is not { } partnerId)
             return;
 
@@ -76,20 +87,28 @@ public sealed partial class BloodBoundRuleSystem
             _commonObjectives.ClearAuthority(mindId, keepObjectives: false);
         }
 
-        partnerRole.Value.Comp2.PendingRecruitment = true;
-        if (partnerMind.OwnedEntity is { } partnerBody && TryComp<BloodBoundComponent>(partnerBody, out var partner))
-            TryRestoreRecruitment((partnerBody, partner), (partnerId, partnerMind));
+        partnerRole.Value.Comp2.ReplacementRecruitment = BloodBoundReplacementRecruitment.Pending;
+        TryRestoreRecruitment((partnerId, partnerMind));
     }
 
-    private void TryRestoreRecruitment(Entity<BloodBoundComponent> body, Entity<MindComponent> mind)
+    private void TryRestoreRecruitment(Entity<MindComponent> mind)
     {
-        if (mind.Comp.UserId == null || mind.Comp.OwnedEntity != body.Owner ||
+        if (mind.Comp.UserId == null || mind.Comp.OwnedEntity is not { } body ||
+            TerminatingOrDeleted(body) || HasComp<GhostComponent>(body) ||
             !_roleSystem.MindHasRole<BloodBoundRoleComponent>((mind.Owner, mind.Comp), out var role) ||
-            !role.Value.Comp2.PendingRecruitment || role.Value.Comp2.Partner != null)
+            role.Value.Comp2.ReplacementRecruitment == BloodBoundReplacementRecruitment.Unavailable ||
+            role.Value.Comp2.Partner != null)
             return;
 
-        role.Value.Comp2.PendingRecruitment = false;
-        _bloodBound.BeginRecruitment((body.Owner, body.Comp));
+        var bound = EnsureComp<BloodBoundComponent>(body);
+        if (!bound.CanRecruit || bound.Partner != null || bound.ConvertActionEntity == null)
+            _bloodBound.BeginRecruitment((body, bound));
+
+        if (role.Value.Comp2.ReplacementRecruitment != BloodBoundReplacementRecruitment.Pending ||
+            bound.ConvertActionEntity == null)
+            return;
+
+        role.Value.Comp2.ReplacementRecruitment = BloodBoundReplacementRecruitment.Active;
         _popupSystem.PopupEntity(Loc.GetString("blood-bound-partner-departed"), body, body);
     }
 }

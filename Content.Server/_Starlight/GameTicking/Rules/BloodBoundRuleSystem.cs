@@ -63,7 +63,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundConvertActionEvent>(OnBloodBoundConvert);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundRecruitmentStartedEvent>(OnRecruitmentStarted);
         SubscribeLocalEvent<MindContainerComponent, CryoStoredEvent>(OnCryoStored);
-        SubscribeLocalEvent<BloodBoundComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<MetaDataComponent, MindGotAddedEvent>(OnMindAdded);
         SubscribeLocalEvent<MetaDataComponent, MindGotRemovedEvent>(OnMindRemoved);
         SubscribeLocalEvent<MetaDataComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
     }
@@ -199,7 +199,10 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
         originalComponent.Partner = args.Target;
         if (_roleSystem.MindHasRole<BloodBoundRoleComponent>(mindId, out var role))
+        {
             role.Value.Comp2.Partner = targetMindId;
+            role.Value.Comp2.ReplacementRecruitment = BloodBoundReplacementRecruitment.Unavailable;
+        }
 
         if (!_roleSystem.MindHasRole(targetMindId, out Entity<MindRoleComponent, BloodBoundRoleComponent>? targetRole))
         {
