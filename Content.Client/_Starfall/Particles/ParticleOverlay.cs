@@ -123,8 +123,9 @@ public sealed partial class ParticleOverlay : Overlay
             {
                 // Convert screen-space LocalOffset to world offset
                 var local = particle.LocalOffset;
-                var worldOffset = new Vector2((local.X * cosR) - (local.Y * sinR),
-                                              (local.X * sinR) + (local.Y * cosR));
+                var worldOffset = new Vector2(
+                    (local.X * cosR) - (local.Y * sinR),
+                    (local.X * sinR) + (local.Y * cosR));
 
                 Vector2 worldPos;
                 Matrix3x2? gridToWorld = null; // Starlight
