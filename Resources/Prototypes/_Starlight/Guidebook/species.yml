@@ -94,3 +94,8 @@
   id: IPC
   name: species-name-ipc
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/IPC.xml"
+
+- type: guideEntry
+  id: Vespuli
+  name: species-name-vespuli
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Vespuli.xml"

@@ -34,6 +34,7 @@
       - ClassicalSign
       - CygniStandard
       - Xeno
+      - Vespic
 
 - type: entity
   id: BaseBorgiLanguages
@@ -77,6 +78,7 @@
       - Xeno
       - Xenoqueen
       - Xenocongress
+      - Vespic
 
 - type: entity
   id: BaseSiliconBrainLanguages
@@ -124,6 +126,7 @@
       - Felyaic
       - Lagomorphian
       - Squeakish
+      - Vespic
       - Xeno
       - Xenoqueen
       - Xenocongress
@@ -168,6 +171,7 @@
       - Felyaic
       - Lagomorphian
       - Squeakish
+      - Vespic
       - Xeno
       - Xenoqueen
       - Xenocongress

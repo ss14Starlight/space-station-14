@@ -1,0 +1,11 @@
+- type: entity
+  id: OrganVespuliEyes
+  parent: OrganHumanEyes
+  name: eyes
+  suffix: Vespuli
+  description: "It's like a giant stress ball..."
+  components:
+  - type: OrganVisualization
+    layer: Eyes
+    prototypes:
+      Default: MobVespuliEyes
