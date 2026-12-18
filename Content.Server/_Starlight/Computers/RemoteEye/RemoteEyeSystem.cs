@@ -22,6 +22,7 @@ using Robust.Shared.Player;
 using Content.Shared._Starlight.Computers.RemoteEye.Components;
 using Content.Shared._Starlight.Computers.RemoteEye.Events;
 using Content.Shared._Starlight.Computers.RemoteEye.UI;
+using Content.Shared._Starlight.Devil;
 
 namespace Content.Server._Starlight.Computers.RemoteEye;
 
@@ -72,7 +73,7 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
 
         _eye.SetTarget(actor, null);
         _eye.RefreshVisibilityMask(actor);
-        _eye.SetDrawFov(actor, true);
+        _eye.SetDrawFov(actor, !HasComp<NoFovComponent>(actor));
 
         QueueDel(relay);
         _mover.ResetCamera(actor);

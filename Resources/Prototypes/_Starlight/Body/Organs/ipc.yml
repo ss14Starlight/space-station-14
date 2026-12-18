@@ -4,7 +4,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: _FarHorizons/Mobs/Species/IPC/organs.rsi
+    sprite: _Starlight/Mobs/Species/IPC/organs.rsi
   - type: Organ
   - type: Extractable
     grindableSolutionName: organ

@@ -32,13 +32,3 @@
     onActivate: false
   - type: CrewMonitorAlerts
   - type: CrewMonitoringFilter # set crew monitors to filter for crew sensors by default
-
-- type: !PartialOnly entity
-  id: HandheldCrewMonitorEmpty
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor

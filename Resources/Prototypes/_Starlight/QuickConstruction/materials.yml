@@ -149,7 +149,6 @@
     - TableCounterWood
   categoryEntries:
     - WoodSeating
-    - WoodPews
     - WoodShelving
 
 - type: quickConstructionCategory
@@ -161,15 +160,7 @@
     - ChairWoodBench
     - ChairRitual
     - DogBed
-
-- type: quickConstructionCategory
-  id: WoodPews
-  name: quickconstruction-category-wood-pews
-  icon: { sprite: _Starlight/Structures/Furniture/Benches/pew_middle.rsi, state: base }
-  constructionEntries:
-    - PewEndLeft
-    - PewMiddle
-    - PewEndRight
+    - Pew
 
 - type: quickConstructionCategory
   id: WoodShelving

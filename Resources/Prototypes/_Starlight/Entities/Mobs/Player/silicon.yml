@@ -376,6 +376,8 @@
   suffix: Battery, Module, Operative
   components:
   - type: NukeOperative
+  - type: SiliconLawProvider
+    laws: GorlexDefault
   - type: ContainerFill
     containers:
       borg_brain:
@@ -392,9 +394,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   id: PlayerBorgSyndicateStealthGhostRole
@@ -421,9 +420,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist:
-          tags:
-          - MechReactor
   - type: StartingMindRole
     mindRole: "MindRoleSiliconBrain"
     silent: true
@@ -434,6 +430,8 @@
   suffix: Battery, Module, Operative
   components:
   - type: NukeOperative
+  - type: SiliconLawProvider
+    laws: GorlexDefault
   - type: ContainerFill
     containers:
       borg_brain:
@@ -458,9 +456,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   id: PlayerBorgSyndicateMedicalGhostRole
@@ -499,9 +494,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        blacklist:
-          tags:
-          - MechReactor
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -535,14 +527,15 @@
           - XenoborgModuleTool
           - XenoborgModuleLaser
           - XenoborgModuleJammer
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
     - type: ItemSlots
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictHeavyXenoborg
@@ -573,17 +566,18 @@
           - DerelictXenoborgModuleBasic
           - XenoborgModuleAdvancedTool
           - XenoborgModuleConstruction
-          - XenoborgModuleRCD
           - XenoborgModuleAccessBreaker
           - XenoborgModuleTileGun
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleAdvancedTool
+        - XenoborgModuleConstruction
     - type: ItemSlots
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictEngiXenoborg
@@ -615,14 +609,16 @@
           - XenoborgModuleTool
           - XenoborgModuleSword
           - DerelictXenoborgModuleSpaceMovement
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - DerelictXenoborgModuleSpaceMovement
     - type: ItemSlots
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictScoutXenoborg
@@ -655,14 +651,16 @@
           - XenoborgModuleHypo
           - XenoborgModuleChameleonProjector
           - XenoborgModuleCloakDevice
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - XenoborgModuleChameleonProjector
     - type: ItemSlots
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: PlayerDerelictStealthXenoborg
@@ -719,9 +717,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   parent: PlayerBorgChassisTSFBattery
@@ -811,3 +806,106 @@
 #SL end
 
 # Hologram projection that the AI's eye tracks.
+
+- type: entity
+  id: NTNCAiHeld
+  parent: AiHeld
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+    - Common
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Law
+    - NanoTrasen
+    - CentCom
+    - NTNC
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Common
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Law
+    - NanoTrasen
+    - CentCom
+    - NTNC
+
+- type: entity
+  id: StationAiBrainNTNC
+  parent: StationAiBrainConstructed
+  name: NanoTrasen Navy Corps AI
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasenSilicon
+  - type: SiliconLawProvider
+    laws: NTNCLawset
+  - type: Access
+    groups:
+    - AllAccess
+    - Silicon
+    tags:
+    - CentralCommand
+  - type: StartingMindRole
+    mindRole: "MindRoleGhostCorporateAligned"
+    silent: false
+  - type: ToggleableGhostRole
+    roleName: station-ai-ghost-role-name
+    roleDescription: station-ai-ghost-role-description
+    roleRules: ghost-role-information-corporate-aligned-rules
+    mindRoles:
+    - MindRoleGhostCorporateAligned
+    job: StationAi
+  - type: StationAiCustomization
+    renameAvailable: true
+    state: Rebooting
+    protoIds:
+      StationAiCoreIconography: StationAiIconNanoTrasen
+      StationAiHolograms: StationAiHologramFemale
+
+- type: entity
+  parent: StationAiHolo
+  id: StationAiHoloNTNC
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Net/net_eye.rsi
+    drawdepth: CyberspaceObjects
+    layers:
+    - state: nanotrasen
+      shader: unshaded
+      map: ["base"]
+
+- type: entity
+  id: PlayerStationAiNTNC
+  parent: PlayerStationAiEmpty
+  name: NanoTrasen Navy Corps AI core
+  description: A specialized NanoTrasen Navy Corps artificial intelligence core outfitted with naval communications and Navy Default laws.
+  suffix: NTNC
+  components:
+  - type: StationAiCore
+    remoteEntityProto: StationAiHoloNTNC
+  - type: ContainerComp
+    proto: NTNCAiHeld
+    container: station_ai_mind_slot
+  - type: ContainerFill
+    containers:
+      board:
+      - StationAiCoreElectronics
+      station_ai_mind_slot:
+      - StationAiBrainNTNC
