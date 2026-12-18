@@ -4,7 +4,7 @@ using Content.Shared.PowerCell;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Item.ItemToggle;
-using Content.Shared.Mech.Equipment.Components;
+using Content.Shared._Starlight.Equipment;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -18,7 +18,6 @@ namespace Content.Server._Starlight.Equipment.EntitySystems;
 
 /// <summary>
 /// Handles <see cref="LargeGrabberComponent"/> and all related UI logic
-/// Adapted from <see cref="MechGrabberSystem"/>
 /// </summary>
 public sealed partial class LargeGrabberSystem : EntitySystem
 {
@@ -37,7 +36,7 @@ public sealed partial class LargeGrabberSystem : EntitySystem
         SubscribeLocalEvent<LargeGrabberComponent, ComponentStartup>(OnStartup);
 
         SubscribeLocalEvent<LargeGrabberComponent, AfterInteractEvent>(OnInteract);
-        SubscribeLocalEvent<LargeGrabberComponent, GrabberDoAfterEvent>(OnGrab);
+        SubscribeLocalEvent<LargeGrabberComponent, LargeGrabberDoAfterEvent>(OnGrab);
 
         SubscribeLocalEvent<LargeGrabberComponent, EntGotRemovedFromContainerMessage>(OnRemovedFromContainer);
     }
@@ -96,7 +95,7 @@ public sealed partial class LargeGrabberSystem : EntitySystem
 
             args.Handled = true;
             component.AudioStream = _audio.PlayPvs(component.GrabSound, uid)?.Entity;
-            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.GrabDelay, new GrabberDoAfterEvent(), uid, target: target, used: uid)
+            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.GrabDelay, new LargeGrabberDoAfterEvent(), uid, target: target, used: uid)
             {
                 BreakOnMove = true
             };

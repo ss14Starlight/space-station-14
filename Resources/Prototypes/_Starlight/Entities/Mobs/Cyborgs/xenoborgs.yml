@@ -63,7 +63,7 @@
     - type: BorgChassis
       jobIconOverride: JobIconXenoborg # Starlight
       jobTitleOverride: chat-radio-xenoborg # Starlight
-      maxModules: 8
+      maxModules: 7
       hasMindState: borg_e
       noMindState: borg_e_r
       moduleWhitelist:
@@ -77,6 +77,7 @@
       damageContainers:
         - Inorganic
         - Silicon
+        - IPC
         - Hybrid
         - MoffDemonInorganic
 

@@ -370,8 +370,8 @@
       sprite: _Starlight/Clothing/OuterClothing/Hardsuits/experimental_security.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/OuterClothing/Hardsuits/experimental_security.rsi
-      equipSound: /Audio/Mecha/mechmove03.ogg
-      unequipSound: /Audio/Mecha/mechmove03.ogg
+      equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+      unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
       equipDelay: 3
       unequipDelay: 3
     - type: PressureProtection
@@ -397,7 +397,7 @@
       sprintModifier: 0.60
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -6
           pitch: 0.7
@@ -662,7 +662,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -711,7 +711,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -760,7 +760,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -809,7 +809,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -871,7 +871,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -920,7 +920,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -970,7 +970,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -1019,7 +1019,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -1068,7 +1068,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -1124,9 +1124,6 @@
           whitelist:
             tags:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
     - type: Tag
       tags:
       - Hardsuit
@@ -1153,7 +1150,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -30
           pitch: 0.7
@@ -1202,7 +1199,7 @@
     - type: HeldSpeedModifier
     - type: FootstepModifier #starlight
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.7
@@ -1508,8 +1505,8 @@
     sprite: _Starlight/Clothing/OuterClothing/Hardsuits/lossprevention.rsi
   - type: Clothing
     sprite: _Starlight/Clothing/OuterClothing/Hardsuits/lossprevention.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
     equipDelay: 3
     unequipDelay: 3
   - type: PressureProtection

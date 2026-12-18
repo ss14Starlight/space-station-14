@@ -33,6 +33,19 @@ public abstract partial class SharedShadekinSystem
         args.VisibilityMask |= (int)(VisibilityFlags.NullSpace | VisibilityFlags.NullSpaceNoGhost);
 
     [SubscribeLocalEvent]
+    private void OnMapInit(Entity<BrighteyeComponent> ent, ref MapInitEvent _)
+    {
+        if (!HasComp<ShadekinComponent>(ent.Owner))
+            return;
+
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.PortalAction, ent.Comp.BrighteyePortalAction, ent.Owner);
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.PhaseAction, ent.Comp.BrighteyePhaseAction, ent.Owner);
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.ShadeSkipAction, ent.Comp.BrighteyeShadeSkipAction, ent.Owner);
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.CreateShadeAction, ent.Comp.BrighteyeCreateShadeAction, ent.Owner);
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.DarkTrapAction, ent.Comp.BrighteyeDarkTrapAction, ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
     private void OnInit(Entity<BrighteyeComponent> ent, ref ComponentStartup _)
     {
         if (!HasComp<ShadekinComponent>(ent.Owner))
@@ -51,12 +64,6 @@ public abstract partial class SharedShadekinSystem
 
         _alerts.ShowAlert(ent.Owner, ent.Comp.BrighteyeAlert);
         _alerts.ShowAlert(ent.Owner, ent.Comp.PortalAlert);
-
-        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.PortalAction, ent.Comp.BrighteyePortalAction, ent.Owner);
-        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.PhaseAction, ent.Comp.BrighteyePhaseAction, ent.Owner);
-        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.ShadeSkipAction, ent.Comp.BrighteyeShadeSkipAction, ent.Owner);
-        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.CreateShadeAction, ent.Comp.BrighteyeCreateShadeAction, ent.Owner);
-        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.DarkTrapAction, ent.Comp.BrighteyeDarkTrapAction, ent.Owner);
 
         if (TryComp<BodyComponent>(ent.Owner, out var body))
             foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((ent.Owner, body)))
