@@ -44,6 +44,10 @@ public sealed class ParticleData
 
     public float AgeRatio => Lifetime > 0f ? Math.Clamp(Age / Lifetime, 0f, 1f) : 1f;
 
+    /// <summary>
+    /// Call after changing <see cref="Age"/> or <see cref="Lifetime"/> and before reading
+    /// <see cref="CurveIndex"/> or <see cref="CurveLerp"/>.
+    /// </summary>
     public void UpdateCurveSample()
     {
         var position = AgeRatio * (ParticleCurveCache.Resolution - 1);

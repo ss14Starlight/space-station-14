@@ -21,6 +21,7 @@ internal sealed class ParticleCurveCache
     public BakedParticleCurve<Vector2>? Velocity { get; init; }
     // Starlight end
 
+    /// <summary>Samples the curve at a time normalized to [0, 1].</summary>
     public static float Sample(BakedParticleCurve<float> curve, float time) // Starlight: Pass the original age through for exact sampling at breakpoints.
     {
         var position = time * (Resolution - 1); // Starlight
@@ -28,6 +29,7 @@ internal sealed class ParticleCurveCache
         return Sample(curve, index, position - index, time); // Starlight
     }
 
+    /// <summary>Samples at a normalized time in [0, 1]. The index and fraction must come from that same time.</summary>
     public static float Sample(BakedParticleCurve<float> curve, int index, float amount, float time) // Starlight
     {
         // Starlight start
@@ -41,6 +43,7 @@ internal sealed class ParticleCurveCache
         return MathHelper.Lerp(samples[index], samples[next], amount);
     }
 
+    /// <summary>Samples at a normalized time in [0, 1]. The index and fraction must come from that same time.</summary>
     public static Color Sample(BakedParticleCurve<Color> curve, int index, float amount, float time) // Starlight
     {
         // Starlight start
@@ -54,6 +57,7 @@ internal sealed class ParticleCurveCache
         return Color.InterpolateBetween(samples[index], samples[next], amount);
     }
 
+    /// <summary>Samples at a normalized time in [0, 1]. The index and fraction must come from that same time.</summary>
     public static Vector2 Sample(BakedParticleCurve<Vector2> curve, int index, float amount, float time) // Starlight
     {
         // Starlight start

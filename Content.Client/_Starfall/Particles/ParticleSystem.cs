@@ -182,7 +182,10 @@ public sealed partial class ParticleSystem : EntitySystem
             if (inView)
                 UpdateEmitterSimulation(emitter, frameTime, eyeAngle);
             else
-                AgeOffScreenParticles(emitter, frameTime);
+            {
+                AgeOffScreenParticles(emitter, frameTime + emitter.SimulationAccumulator); // Starlight
+                emitter.SimulationAccumulator = 0f; // Starlight
+            }
 
             if (emitter.Exhausted && emitter.LiveCount == 0)
                 RemoveEmitterAt(i);
@@ -203,22 +206,16 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private void UpdateEmitterSimulation(ActiveEmitter emitter, float frameTime, float eyeAngle)
     {
-        var interval = GetSimulationInterval();
-        if (interval <= 0f)
-        {
-            emitter.SimulationAccumulator = 0f;
-            TickEmitter(emitter, frameTime, eyeAngle);
-            return;
-        }
-
+        // Starlight start
         emitter.SimulationAccumulator += frameTime;
-        if (emitter.SimulationAccumulator < interval)
+        if (emitter.SimulationAccumulator < GetSimulationInterval())
             return;
 
-        // Preserve all elapsed time so reduced-frequency simulation changes smoothness, not speed.
-        var simulationTime = Math.Min(emitter.SimulationAccumulator, 0.1f);
+        // Advance lifetime clocks even when the motion integration step is capped.
+        var elapsed = emitter.SimulationAccumulator;
         emitter.SimulationAccumulator = 0f;
-        TickEmitter(emitter, simulationTime, eyeAngle);
+        TickEmitter(emitter, Math.Min(elapsed, 0.1f), elapsed, eyeAngle);
+        // Starlight end
     }
 
     private bool HasVisibleParticles(ActiveEmitter emitter, Box2 viewBounds, float eyeAngle)

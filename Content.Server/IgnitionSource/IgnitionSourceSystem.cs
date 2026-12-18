@@ -22,7 +22,7 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
 
         _updateAccumulator -= UpdateInterval;
 
-        if (_activeSources.Count == 0)
+        if (_activeSources.Count == 0 && !_damageSparks.HasActiveIgnitionSources)
             return;
 
         // Snapshot because exposing a tile can ignite or extinguish entities and mutate the active set.
@@ -45,16 +45,14 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
                 continue;
 
             var position = _transform.GetGridOrMapTilePosition(uid, xform);
-            var key = (gridUid, position);
-
-            // Multiple flames on one tile sustain the same hotspot. Only the hottest exposure matters.
-            if (!_tileExposures.TryGetValue(key, out var exposure) || comp.Temperature > exposure.Temperature)
-                _tileExposures[key] = new IgnitionExposure(comp.Temperature, uid);
+            AddIgnitionExposure(gridUid, position, comp.Temperature, 50f, uid);
         }
+
+        _damageSparks.CollectIgnitionExposures(this);
 
         foreach (var (key, exposure) in _tileExposures)
         {
-            _atmosphere.HotspotExpose(key.Grid, key.Tile, exposure.Temperature, 50f, exposure.Source, true);
+            _atmosphere.HotspotExpose(key.Grid, key.Tile, exposure.Temperature, exposure.Volume, exposure.Source, true);
         }
         #endregion
     }

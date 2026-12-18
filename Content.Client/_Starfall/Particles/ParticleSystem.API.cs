@@ -102,6 +102,9 @@ public sealed partial class ParticleSystem
     /// <summary>Updates the intensity multiplier on a running emitter by direct reference.</summary>
     public static void UpdateIntensity(ActiveEmitter emitter, float intensity) => emitter.Intensity = Math.Max(intensity, 0f);
 
+    /// <summary>
+    /// Gets a live view of the emitters that reflects subsequent spawns and removals.
+    /// </summary>
     public IReadOnlyList<ActiveEmitter> GetEmitters() => _emitters;
 
     /// <summary>

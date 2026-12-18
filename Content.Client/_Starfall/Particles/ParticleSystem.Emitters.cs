@@ -59,7 +59,7 @@ public sealed partial class ParticleSystem
     }
     #endregion
 
-    private void TickEmitter(ActiveEmitter emitter, float dt, float eyeAngle)
+    private void TickEmitter(ActiveEmitter emitter, float dt, float elapsed, float eyeAngle) // Starlight
     {
         var proto = emitter.Proto;
 
@@ -94,8 +94,8 @@ public sealed partial class ParticleSystem
             emitter.VelocityInitialized = true;
         }
 
-        if (dt > 0f)
-            emitter.EmitterVelocity = (newPos - emitter.PreviousPosition) / dt;
+        if (elapsed > 0f) // Starlight
+            emitter.EmitterVelocity = (newPos - emitter.PreviousPosition) / elapsed; // Starlight
 
         emitter.PreviousPosition = newPos;
 
@@ -159,7 +159,7 @@ public sealed partial class ParticleSystem
         var termSpeedSq = termSpeed > 0f ? termSpeed * termSpeed : float.MaxValue;
 
         // Advance age and check duration
-        emitter.Age += TimeSpan.FromSeconds(dt);
+        emitter.Age += TimeSpan.FromSeconds(elapsed); // Starlight
         if (!emitter.Exhausted && duration > 0f && emitter.Age.TotalSeconds >= duration)
             emitter.Exhausted = true;
 
@@ -181,7 +181,7 @@ public sealed partial class ParticleSystem
         for (var i = emitter.LiveParticles.Count - 1; i >= 0; i--)
         {
             var p = emitter.LiveParticles[i];
-            p.Age += dt;
+            p.Age += elapsed; // Starlight
             p.UpdateCurveSample();
 
             if (p.Age >= p.Lifetime)

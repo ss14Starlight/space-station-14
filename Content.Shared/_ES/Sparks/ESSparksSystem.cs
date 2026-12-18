@@ -77,11 +77,8 @@ public sealed partial class ESSparksSystem : EntitySystem
         float tileFireChance = 0f,
         bool cooldown = true)
     {
-        // track last spark time
-        var comp = EnsureComp<ESSparkCooldownComponent>(source);
-        if (cooldown && _timing.CurTime - comp.LastSparkTime < comp.SparkDelay)
+        if (!TryStartSparkCooldown(source, cooldown)) // Starlight
             return;
-        comp.LastSparkTime = _timing.CurTime;
 
         var coords = Transform(source).Coordinates;
         var sparkLabel = number == 1 ? "spark" : "sparks"; // Starlight
