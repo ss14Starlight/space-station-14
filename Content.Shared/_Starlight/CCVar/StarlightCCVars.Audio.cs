@@ -65,6 +65,12 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("audio.announcement_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Volume of the ear ringing after a nearby explosion, from 0 to 1.
+    /// </summary>
+    public static readonly CVarDef<float> EarRingVolume =
+        CVarDef.Create("audio.ear_ring_volume", 0.5f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// Sounds admins play to everyone with playglobalsound.
     /// </summary>
     public static readonly CVarDef<float> AdminSoundsVolume =

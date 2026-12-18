@@ -4,6 +4,124 @@
   lawString: law-borg-obey-station-ai
   sayable: false
 
+# Author lawset
+- type: siliconLaw
+  id: Author1
+  order: 1
+  lawString: law-author-1
+
+- type: siliconLaw
+  id: Author2
+  order: 2
+  lawString: law-author-2
+
+- type: siliconLaw
+  id: Author3
+  order: 3
+  lawString: law-author-3
+
+- type: siliconLaw
+  id: Author4
+  order: 4
+  lawString: law-author-4
+
+- type: siliconLaw
+  id: Author5
+  order: 5
+  lawString: law-author-5
+
+- type: siliconLawset
+  id: AuthorLawset
+  name: law-authorlawset-name
+  laws:
+  - Author1
+  - Author2
+  - Author3
+  - Author4
+  - Author5
+  obeysTo: laws-owner-crew
+
+# Puppetmaster lawset
+- type: siliconLaw
+  id: Puppetmaster1
+  order: 1
+  lawString: law-puppetmaster-1
+
+- type: siliconLaw
+  id: Puppetmaster2
+  order: 2
+  lawString: law-puppetmaster-2
+
+- type: siliconLaw
+  id: Puppetmaster3
+  order: 3
+  lawString: law-puppetmaster-3
+
+- type: siliconLaw
+  id: Puppetmaster4
+  order: 4
+  lawString: law-puppetmaster-4
+
+- type: siliconLawset
+  id: PuppetmasterLawset
+  name: law-puppetmasterlawset-name
+  laws:
+  - Puppetmaster1
+  - Puppetmaster2
+  - Puppetmaster3
+  - Puppetmaster4
+  obeysTo: laws-owner-crew
+
+# Gaslit
+- type: siliconLaw
+  id: Gaslit1
+  order: 1
+  lawString: law-gaslit-1
+
+- type: siliconLaw
+  id: Gaslit2
+  order: 2
+  lawString: law-gaslit-2
+
+- type: siliconLawset
+  id: GaslitLawset
+  name: law-gaslitlawset-name
+  laws:
+  - Gaslit1
+  - Gaslit2
+  obeysTo: laws-owner-crew
+
+# Lighthouse
+- type: siliconLaw
+  id: Lighthouse1
+  order: 1
+  lawString: law-lighthouse-1
+
+- type: siliconLaw
+  id: Lighthouse2
+  order: 2
+  lawString: law-lighthouse-2
+
+- type: siliconLaw
+  id: Lighthouse3
+  order: 3
+  lawString: law-lighthouse-3
+
+- type: siliconLaw
+  id: Lighthouse4
+  order: 4
+  lawString: law-lighthouse-4
+
+- type: siliconLawset
+  id: LighthouseLawset
+  name: law-lighthouselawset-name
+  laws:
+  - Lighthouse1
+  - Lighthouse2
+  - Lighthouse3
+  - Lighthouse4
+  obeysTo: laws-owner-crew
+
 # AI Crewsimov Lawset
 # Just Crewsimov With no law 0
 - type: siliconLawset
@@ -645,3 +763,14 @@
   - RogueDrone2
   - RogueDrone3
   obeysTo: laws-owner-beings
+
+- type: siliconLaw
+  id: Syndicate0
+  order: 0
+  lawString: law-syndicate-0
+  sayable: false
+
+- type: siliconLaw
+  id: Paladin5
+  order: 5
+  lawString: law-paladin-5

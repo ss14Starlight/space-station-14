@@ -132,7 +132,6 @@ public sealed partial class ObjectivesSystem : SharedObjectivesSystem
 
         // 🌟Starlight🌟 start
         var builder = new StringBuilder();
-        builder.AppendLine(Loc.GetString("cards"));
 
         var mindQuery = EntityQueryEnumerator<MindComponent>();
         while (mindQuery.MoveNext(out var mindId, out var mind))
@@ -187,7 +186,7 @@ public sealed partial class ObjectivesSystem : SharedObjectivesSystem
             }
             builder.AppendLine();
         }
-        ev.AddLine(builder.AppendLine().ToString());
+        ev.CardsText = builder.ToString().TrimEnd();
 
         var stationStatsQuery = EntityQueryEnumerator<StationCrewStatisticsComponent>();
         while (stationStatsQuery.MoveNext(out var stationUid, out var stats))

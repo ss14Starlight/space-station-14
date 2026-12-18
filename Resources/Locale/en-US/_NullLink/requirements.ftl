@@ -5,13 +5,15 @@ achievment-required-pass = You require the following achivements: [color=limegre
 achievment-required-fail = You require the following achivements: [color=yellow]{$achivements}[/color].
 achievment-hidden = hidden achievement
 
+# formatted to be inline with job playtime requirements
 requirements-playtime =
     { $tracker ->
-        [overall] You still need {$time} of total gameplay time on the {$server} server.
-       *[other] You still need {$time} of gameplay time for {$tracker} on the {$server} server.
+        [Overall] You have [color=yellow]{TOSTRING($current, "0")}[/color] of the [color=lightblue]{TOSTRING($required, "0")}[/color] playtime required on the [color=yellow]{$server}[/color] server.
+       *[other] You have [color=yellow]{TOSTRING($current, "0")}[/color] of the [color=lightblue]{TOSTRING($required, "0")}[/color] playtime required for {$tracker} on the [color=yellow]{$server}[/color] server.
     }
 
-roles-req-discord-starlight = 🌟 STARLIGHT 🌟
+roles-req-discord-starlight = STARLIGHT
+
 roles-req-discord-wizden = Wizden
 
 roles-req-mentor-roles = mentor

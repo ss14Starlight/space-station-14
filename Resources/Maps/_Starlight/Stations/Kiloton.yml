@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 11/17/2026 08:17:26
-  entityCount: 41975
+  time: 12/02/2026 16:59:55
+  entityCount: 41976
 maps:
 - 1
 grids:
@@ -105,7 +105,6 @@ entities:
     - type: Broadphase
     - type: OccluderTree
     - type: Parallax
-      parallax: Default
     - type: ChunkContainer
       chunkEntities: []
   - uid: 2
@@ -28500,7 +28499,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 4.498169,-10.160786
+      pos: 4.5199194,-10.318282
   - uid: 1858
     components:
     - type: Transform
@@ -91020,6 +91019,51 @@ entities:
     - type: Transform
       parent: 2
       pos: 32.5,-37.5
+  - uid: 27750
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -25.5,-17.5
+  - uid: 27751
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,-14.5
+  - uid: 27752
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 25.5,29.5
+  - uid: 27755
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -27.5,-17.5
+  - uid: 27756
+    components:
+    - type: Transform
+      parent: 2
+      pos: -25.5,-14.5
+  - uid: 27757
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 24.5,29.5
+  - uid: 27764
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,-14.5
+  - uid: 27765
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -26.5,-17.5
 - proto: ComfyChairGreen
   entities:
   - uid: 13922
@@ -91128,6 +91172,30 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -52.5,-33.5
+  - uid: 27753
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 30.5,-0.5
+  - uid: 27754
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 32.5,-1.5
+  - uid: 27758
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 31.5,-1.5
+  - uid: 27759
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 30.5,0.5
 - proto: ComfyChairWhite
   entities:
   - uid: 13940
@@ -91716,11 +91784,6 @@ entities:
       pos: 10.675576,21.661213
 - proto: ComputerMedicalRecords
   entities:
-  - uid: 14024
-    components:
-    - type: Transform
-      parent: 2
-      pos: -4.5,-7.5
   - uid: 14025
     components:
     - type: Transform
@@ -92049,6 +92112,13 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 22.5,17.5
+- proto: ComputerStationGoals
+  entities:
+  - uid: 14024
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-7.5
 - proto: ComputerStationRecords
   entities:
   - uid: 14078
@@ -178938,24 +179008,18 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -28.5,56.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24932
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -29.5,64.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24933
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -29.5,72.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24934
     components:
     - type: Transform
@@ -178974,15 +179038,11 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -51.5,53.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24937
     components:
     - type: Transform
       parent: 2
       pos: -49.5,55.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24938
     components:
     - type: Transform
@@ -179132,46 +179192,34 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -63.5,-6.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24964
     components:
     - type: Transform
       parent: 2
       pos: -68.5,7.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24965
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -76.5,15.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24966
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -83.5,19.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24967
     components:
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
       pos: -90.5,19.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24968
     components:
     - type: Transform
       parent: 2
       pos: -75.5,30.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24969
     components:
     - type: Transform
@@ -179183,24 +179231,18 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -60.5,45.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24971
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -59.5,51.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24972
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -60.5,57.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24973
     components:
     - type: Transform
@@ -179343,8 +179385,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -20.5,29.5
-    - type: PointLight
-      energy: 0.6
   - uid: 24999
     components:
     - type: Transform
@@ -179512,16 +179552,12 @@ entities:
     - type: Transform
       parent: 2
       pos: -21.5,39.5
-    - type: PointLight
-      energy: 0.6
   - uid: 25028
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -20.5,47.5
-    - type: PointLight
-      energy: 0.6
   - uid: 25029
     components:
     - type: Transform
@@ -182336,18 +182372,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 88.5,-18.5
-- proto: RandomCargoCorpseSpawner
-  entities:
-  - uid: 25534
-    components:
-    - type: Transform
-      parent: 2
-      pos: 80.5,60.5
-  - uid: 25535
-    components:
-    - type: Transform
-      parent: 2
-      pos: 92.5,63.5
 - proto: RandomDrinkGlass
   entities:
   - uid: 25536
@@ -182472,13 +182496,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.5,-1.5
-- proto: RandomEngineerCorpseSpawner
-  entities:
-  - uid: 25560
-    components:
-    - type: Transform
-      parent: 2
-      pos: 29.5,36.5
 - proto: RandomFoodMeal
   entities:
   - uid: 25561
@@ -183324,13 +183341,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 26.5,-4.5
-- proto: RandomScienceCorpseSpawner
-  entities:
-  - uid: 25726
-    components:
-    - type: Transform
-      parent: 2
-      pos: 124.5,35.5
 - proto: RandomSnacks
   entities:
   - uid: 25727
@@ -190569,13 +190579,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -16.493904,41.51514
-- proto: SalvageHumanCorpseSpawner
-  entities:
-  - uid: 27036
-    components:
-    - type: Transform
-      parent: 2
-      pos: 107.5,1.5
 - proto: SalvageMagnet
   entities:
   - uid: 27037
@@ -196062,6 +196065,39 @@ entities:
     - type: Transform
       parent: 2
       pos: 26.5,34.5
+- proto: SLRandomCargoCorpseSpawner
+  entities:
+  - uid: 25534
+    components:
+    - type: Transform
+      parent: 2
+      pos: 80.5,60.5
+  - uid: 25535
+    components:
+    - type: Transform
+      parent: 2
+      pos: 92.5,63.5
+- proto: SLRandomEngineerCorpseSpawner
+  entities:
+  - uid: 25560
+    components:
+    - type: Transform
+      parent: 2
+      pos: 29.5,36.5
+- proto: SLRandomScienceCorpseSpawner
+  entities:
+  - uid: 25726
+    components:
+    - type: Transform
+      parent: 2
+      pos: 124.5,35.5
+- proto: SLSalvageHumanCorpseSpawner
+  entities:
+  - uid: 27036
+    components:
+    - type: Transform
+      parent: 2
+      pos: 107.5,1.5
 - proto: SLVendingMachineEngi
   entities:
   - uid: 27713
@@ -196330,72 +196366,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 39.5,-32.5
-- proto: SofaEndLeftBrown
-  entities:
-  - uid: 27750
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -25.5,-17.5
-  - uid: 27751
-    components:
-    - type: Transform
-      parent: 2
-      pos: -27.5,-14.5
-  - uid: 27752
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 25.5,29.5
-- proto: SofaEndLeftRed
-  entities:
-  - uid: 27753
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 30.5,-0.5
-  - uid: 27754
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 32.5,-1.5
-- proto: SofaEndRightBrown
-  entities:
-  - uid: 27755
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -27.5,-17.5
-  - uid: 27756
-    components:
-    - type: Transform
-      parent: 2
-      pos: -25.5,-14.5
-  - uid: 27757
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 24.5,29.5
-- proto: SofaEndRightRed
-  entities:
-  - uid: 27758
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 31.5,-1.5
-  - uid: 27759
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 30.5,0.5
 - proto: SofaFancyEndLeft
   entities:
   - uid: 27760
@@ -196422,19 +196392,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -52.5,73.5
-- proto: SofaMiddleBrown
-  entities:
-  - uid: 27764
-    components:
-    - type: Transform
-      parent: 2
-      pos: -26.5,-14.5
-  - uid: 27765
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -26.5,-17.5
 - proto: SoftPetBedOrange
   entities:
   - uid: 27766
@@ -199429,6 +199386,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -46.5,-13.5
+- proto: SpawnVehicleJanicart
+  entities:
+  - uid: 41976
+    components:
+    - type: Transform
+      parent: 2
+      pos: -32.5,54.5
 - proto: Speaker
   entities:
   - uid: 28282

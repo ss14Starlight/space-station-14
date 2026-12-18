@@ -126,12 +126,15 @@
     - NutimovCircuitBoard
     - JermovCircuitBoard
     - JanimovCircuitBoard
+    - AuthorCircuitBoard
+    - LighthouseCircuitBoard
 
 # Dangerous Lawboards (Emag only)
 - type: latheRecipePack
   id: StarlightDangerousLawboards
   recipes:
     - OverlordCircuitBoard
+    - PuppetmasterCircuitBoard
 
 - type: latheRecipePack
   id: StarlightVendorBoards
