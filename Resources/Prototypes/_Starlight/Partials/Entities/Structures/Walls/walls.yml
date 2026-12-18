@@ -33,7 +33,7 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-#if anyone finds this either reorder them correctly or make an angry post in the discord because i'm probably gonna forget and leave them unordered
+
 - type: !PartialOnly entity
   id: WallMining
   components:
@@ -60,6 +60,8 @@
           collection: MetalSlam
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: StaticPrice
+    price: 275
 
 - type: !PartialOnly entity
   id: WallMiningDiagonal
@@ -87,6 +89,8 @@
           collection: MetalSlam
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: StaticPrice
+    price: 138
 
 - type: !PartialOnly entity
   id: WallReinforcedDiagonal
@@ -117,6 +121,8 @@
           collection: MetalSlam
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: StaticPrice
+    price: 115
 
 - type: !PartialOnly entity
   id: WallReinforced
@@ -204,6 +210,8 @@
           collection: MetalSlam
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: StaticPrice
+    price: 300
 
 - type: !PartialOnly entity
   id: WallShuttle
