@@ -5,3 +5,9 @@
     sound:
       path: /Audio/_Starlight/Items/Handling/matchbox_pickup.ogg
 
+- type: !PartialOnly entity
+  id: GorlexMatchbox
+  components:
+  - type: Contraband
+    tier: Tier2
+

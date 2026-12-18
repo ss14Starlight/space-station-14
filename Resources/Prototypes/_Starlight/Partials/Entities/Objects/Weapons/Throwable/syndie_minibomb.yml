@@ -3,3 +3,5 @@
   components:
   - type: Explosive
     explosionType: SyndieMiniBombExplosion
+  - type: Contraband
+    tier: Tier4

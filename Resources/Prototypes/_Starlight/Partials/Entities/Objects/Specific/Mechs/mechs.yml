@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: MechGygaxSyndie
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: MechMaulerSyndie
+  components:
+  - type: Contraband
+    tier: Tier4
