@@ -1,11 +1,4 @@
 Entries:
-- author: Talirson
-  changes:
-  - message: The Dominator sidearm now locks and unlocks automatically upon being drawn/stowed.
-    type: Tweak
-  id: 411042
-  time: '2026-12-02T02:46:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7665
 - author: wonderfulnewworld
   changes:
   - message: Disabled felionoid pounce until it is either balanced as a combat action or requires an accept prompt.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411441
   time: '2026-12-18T11:04:01.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7852
+- author: Johnny
+  changes:
+  - message: Revamped the Psi Armoury to hold a wider range of equipment, comparable to the gamma armoury but more specifically targeted for what it was supposed to be designed for.
+    type: Tweak
+  id: 411442
+  time: '2026-12-18T11:04:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7890
 Order: -1
