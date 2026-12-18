@@ -1,18 +1,4 @@
 Entries:
-- author: Floximo & Enzymes
-  changes:
-  - message: Magboots now prevent the possible knockdown from pounce.
-    type: Tweak
-  id: 411039
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: Reagents work 3 times as potent (at 1/3 of gasses metabolized) while asleep, fixing issues with the reagent multipliers by sleepiness.
-    type: Tweak
-  id: 411040
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
 - author: Hot Mic
   changes:
   - message: "Add a new flatpack-in-locker for Captain: Station Goals console flatpack. It's an Interim measure until the 'Station Goals' mapping chore is completed. NOTE: They don't spawn at round start if the player count is less than 15."
@@ -2799,4 +2785,18 @@ Entries:
   id: 411438
   time: '2026-12-18T10:31:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: Yavuz
+  changes:
+  - message: The roboticist PDA now has the MedTek program and the Analyze Patient action, like other medical PDAs. It still only scans robotic bodies.
+    type: Fix
+  id: 411439
+  time: '2026-12-18T11:03:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7819
+- author: Yavuz
+  changes:
+  - message: Health analyzer scans of borgs and IPCs now show their battery charge, and whether they have no power cell, are out of power, are locked down or require a reboot.
+    type: Add
+  id: 411440
+  time: '2026-12-18T11:03:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7819
 Order: -1
