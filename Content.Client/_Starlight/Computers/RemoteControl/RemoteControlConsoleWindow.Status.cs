@@ -1,7 +1,9 @@
 using Content.Client.Alerts;
+using Content.Shared._Starlight.UI;
 using Content.Shared.Alert;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Starlight.Computers.RemoteControl;
@@ -57,8 +59,12 @@ public sealed partial class RemoteControlConsoleWindow
 
     private void UpdateBattery(EntityUid remoteEntity)
     {
-        var noBatteryAlert = new ProtoId<AlertPrototype>("BorgBatteryNone");
-        if (!_powerCell.TryGetBatteryFromSlot(remoteEntity, out var battery))
+        if (!_entityManager.TryGetComponent<BatteryAlertComponent>(remoteEntity, out var alertComponent)
+            || !_entityManager.TryGetComponent<PowerCellSlotComponent>(remoteEntity, out var powerCellSlot))
+            return;
+
+        var noBatteryAlert = alertComponent.NoBatteryAlert;
+        if (!_powerCell.TryGetBatteryFromSlot((remoteEntity, powerCellSlot), out var battery))
         {
             if (_alertsSystem.TryGet(noBatteryAlert, out var noBatteryPrototype))
             {
@@ -76,7 +82,7 @@ public sealed partial class RemoteControlConsoleWindow
         if (_alertsSystem.TryGet(noBatteryAlert, out var withBatteryPrototype))
             _remoteAlertStates.Remove(withBatteryPrototype.AlertKey);
 
-        var batteryAlert = new ProtoId<AlertPrototype>("BorgBattery");
+        var batteryAlert = alertComponent.BatteryAlert;
         if (!_alertsSystem.TryGet(batteryAlert, out var batteryPrototype))
             return;
 
