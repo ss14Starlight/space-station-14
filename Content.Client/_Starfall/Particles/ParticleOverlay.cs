@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._Starfall.Particles;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Starfall.Particles;
@@ -19,7 +20,7 @@ public sealed partial class ParticleOverlay : Overlay
 
     // Shader cache
     private readonly Dictionary<string, ShaderInstance?> _shaderCache = new();
-    private readonly Dictionary<EntityUid, Matrix3x2> _coordinateMatrices = new();
+    private readonly Dictionary<EntityUid, (Matrix3x2 Matrix, MapId MapId)> _coordinateMatrices = new(); // Starlight
 
     private readonly List<ActiveEmitter> _sortBuffer = new();
     private static readonly Comparison<ActiveEmitter> _renderLayerComparison =
@@ -63,10 +64,11 @@ public sealed partial class ParticleOverlay : Overlay
         var requiresSort = false;
         foreach (var emitter in _system.GetEmitters())
         {
-            if (emitter.MapCoords.MapId != mapId)
+            // Starlight start
+            if (emitter.Frames.Length == 0 || emitter.LiveCount == 0
+                || (emitter.MapCoords.MapId != mapId && !HasParticlesOnMap(emitter, mapId)))
                 continue;
-            if (emitter.Frames.Length == 0)
-                continue;
+            // Starlight end
 
             _sortBuffer.Add(emitter);
             var renderLayer = emitter.Overrides?.RenderLayer ?? emitter.Proto.RenderLayer;
@@ -128,31 +130,32 @@ public sealed partial class ParticleOverlay : Overlay
                     (local.X * sinR) + (local.Y * cosR));
 
                 Vector2 worldPos;
-                Matrix3x2? gridToWorld = null; // Starlight
-                switch (particle.SimulationSpace) // Starlight, draw live particles in their spawn space.
+                // Starlight start
+                Matrix3x2? gridToWorld = null;
+                switch (particle.SimulationSpace)
                 {
                     case ParticleSimulationSpace.Map:
-                        worldPos = particle.SpawnMapPosition + worldOffset;
+                        if (particle.SpawnMapCoordinates.MapId != mapId)
+                            continue;
+                        worldPos = particle.SpawnMapCoordinates.Position + worldOffset;
                         break;
                     case ParticleSimulationSpace.Grid:
                     {
                         var coordinates = particle.SpawnCoordinates;
-                        if (!_entityManager.EntityExists(coordinates.EntityId))
+                        if (!TryGetGridFrame(coordinates.EntityId, out var frame) || frame.MapId != mapId)
                             continue;
-                        if (!_coordinateMatrices.TryGetValue(coordinates.EntityId, out var matrix))
-                        {
-                            matrix = _transform.GetWorldMatrix(coordinates.EntityId);
-                            _coordinateMatrices.Add(coordinates.EntityId, matrix);
-                        }
 
-                        worldPos = Vector2.Transform(coordinates.Position + worldOffset, matrix);
-                        gridToWorld = matrix; // Starlight
+                        worldPos = Vector2.Transform(coordinates.Position + worldOffset, frame.Matrix);
+                        gridToWorld = frame.Matrix;
                         break;
                     }
                     default:
+                        if (emitter.MapCoords.MapId != mapId)
+                            continue;
                         worldPos = screenOrigin + worldOffset;
                         break;
                 }
+                // Starlight end
 
                 // Starlight start
                 var t = particle.AgeRatio;

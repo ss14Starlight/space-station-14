@@ -2,7 +2,6 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared._ES.Physics.PreventCollide;
 using Content.Shared._ES.Sparks.Components;
-using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Throwing;
 using JetBrains.Annotations;
@@ -46,9 +45,7 @@ public sealed partial class ESSparksSystem : EntitySystem
         if (!_random.Prob(ent.Comp.Prob))
             return;
 
-        SharedApcPowerReceiverComponent? powerReceiver = null;
-        if (_powerReceiver.ResolveApc(ent, ref powerReceiver) &&
-            (!_powerReceiver.IsPowered((ent, powerReceiver)) || powerReceiver.Load <= 0))
+        if (!HasPowerForSparks(ent.Owner)) // Starlight
             return;
 
         DoSparks(ent,

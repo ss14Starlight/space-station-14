@@ -86,24 +86,20 @@ public sealed partial class ParticleSystem
             p.Rotation += p.RotationSpeed * dt;
     }
 
-    /// <summary>Converts a particle's screen-space LocalOffset to a world position.</summary>
-    private Vector2 ComputeParticleWorldPos(ParticleData p, ActiveEmitter emitter, float eyeAngle)
+    /// <summary>Resolves a particle's position and map in its simulation space.</summary>
+    private MapCoordinates ComputeParticleMapCoordinates(ParticleData p, ActiveEmitter emitter, Vector2 worldOffset) // Starlight
     {
-        var worldOffset = RotateVector(p.LocalOffset, -eyeAngle);
-        switch (p.SimulationSpace) // Starlight
+        // Starlight start
+        switch (p.SimulationSpace)
         {
             case ParticleSimulationSpace.Map:
-                return p.SpawnMapPosition + worldOffset;
+                return p.SpawnMapCoordinates.Offset(worldOffset);
             case ParticleSimulationSpace.Grid:
-                var particleCoords = new EntityCoordinates(
-                    p.SpawnCoordinates.EntityId,
-                    p.SpawnCoordinates.Position + worldOffset);
-                return Deleted(particleCoords.EntityId)
-                    ? emitter.MapCoords.Position
-                    : _transform.ToMapCoordinates(particleCoords).Position;
+                return _transform.ToMapCoordinates(p.SpawnCoordinates.Offset(worldOffset), logError: false);
             default:
-                return emitter.MapCoords.Position + worldOffset;
+                return emitter.MapCoords.Offset(worldOffset);
         }
+        // Starlight end
     }
 
     /// <summary>

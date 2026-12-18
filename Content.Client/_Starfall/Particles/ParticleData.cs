@@ -21,8 +21,8 @@ public sealed class ParticleData
     /// <summary>Spawn position on the grid that carries a grid-space particle.</summary>
     public EntityCoordinates SpawnCoordinates;
 
-    /// <summary>Map position captured at spawn for map-space simulation.</summary>
-    public Vector2 SpawnMapPosition;
+    /// <summary>Map coordinates captured at spawn for map-space simulation.</summary>
+    public MapCoordinates SpawnMapCoordinates; // Starlight
 
     // ᓚᘏᗢ <(did you know you don't need to use timespans in systems? You can just a float in the code and a timespan in the prototype
     // and it will automatically convert it for you, from my understanding this avoids having to do extra conversions!
@@ -60,7 +60,7 @@ public sealed class ParticleData
         LocalOffset = default;
         SimulationSpace = default; // Starlight
         SpawnCoordinates = default;
-        SpawnMapPosition = default;
+        SpawnMapCoordinates = default; // Starlight
         Velocity = default;
         Age = 0f;
         Lifetime = 1f;

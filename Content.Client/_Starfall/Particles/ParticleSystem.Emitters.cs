@@ -52,7 +52,8 @@ public sealed partial class ParticleSystem
 
     private Vector2 ToEmitterSpace(ActiveEmitter emitter, Vector2 mapVector)
     {
-        if (emitter.Proto.ResolvedSimulationSpace != ParticleSimulationSpace.Grid || mapVector == Vector2.Zero)
+        if (emitter.Proto.ResolvedSimulationSpace != ParticleSimulationSpace.Grid || mapVector == Vector2.Zero
+            || emitter.MapCoords.MapId == MapId.Nullspace)
             return mapVector;
 
         return Vector2.TransformNormal(mapVector, _transform.GetInvWorldMatrix(emitter.Coordinates.EntityId));
@@ -63,30 +64,7 @@ public sealed partial class ParticleSystem
     {
         var proto = emitter.Proto;
 
-        // Update attached entity position and track emitter velocity
-        var newPos = emitter.MapCoords.Position;
-        if (emitter.AttachedEntity is { } attachedEnt)
-        {
-            if (Deleted(attachedEnt))
-            {
-                emitter.Exhausted = true;
-                emitter.AttachedEntity = null;
-            }
-            else
-            {
-                var attachedCoords = _transform.GetMapCoordinates(attachedEnt);
-                if (attachedCoords.MapId == MapId.Nullspace)
-                {
-                    emitter.Exhausted = true;
-                    emitter.AttachedEntity = null;
-                    return;
-                }
-
-                newPos = attachedCoords.Position;
-                emitter.MapCoords = attachedCoords; // update both position AND MapId
-                emitter.Coordinates = GetEmitterCoordinates(proto, attachedCoords, attachedEnt);
-            }
-        }
+        var newPos = emitter.MapCoords.Position; // Starlight
 
         if (!emitter.VelocityInitialized)
         {
@@ -138,7 +116,7 @@ public sealed partial class ParticleSystem
         var gravity      = ovr?.Gravity       ?? proto.Gravity;
         var noiseStr     = ovr?.NoiseStrength ?? proto.NoiseStrength;
         var noiseFreq    = ovr?.NoiseFrequency ?? proto.NoiseFrequency;
-        var duration     = (float)(ovr?.Duration      ?? proto.Duration).TotalSeconds;
+        var duration     = ovr?.Duration      ?? proto.Duration; // Starlight
         var emissionRate = ovr?.EmissionRate  ?? proto.EmissionRate;
         var maxCount     = ResolveMaxCount(emitter);
 
@@ -158,15 +136,22 @@ public sealed partial class ParticleSystem
         var dragMul     = drag > 0f ? MathF.Exp(-drag * dt) : 1f;
         var termSpeedSq = termSpeed > 0f ? termSpeed * termSpeed : float.MaxValue;
 
-        // Advance age and check duration
-        emitter.Age += TimeSpan.FromSeconds(elapsed); // Starlight
-        if (!emitter.Exhausted && duration > 0f && emitter.Age.TotalSeconds >= duration)
-            emitter.Exhausted = true;
+        // Starlight start
+        var previousAge = emitter.Age;
+        emitter.Age += TimeSpan.FromSeconds(elapsed);
+        var reachesEnd = duration > TimeSpan.Zero && emitter.Age >= duration;
+        var canEmit = !emitter.Exhausted && (!reachesEnd || previousAge < duration);
+        var emissionEnd = reachesEnd ? duration : emitter.Age;
+        // Starlight end
 
         // RSI animation
         if (emitter.Delays.Length > 0 && emitter.Frames.Length > 0)
         {
-            emitter.AnimTimer += dt;
+            // Starlight start
+            emitter.AnimTimer += elapsed;
+            var firstFrame = emitter.AnimFrame;
+            var cycleTime = 0f;
+            // Starlight end
             while (emitter.AnimTimer >= emitter.Delays[emitter.AnimFrame])
             {
                 var delay = emitter.Delays[emitter.AnimFrame];
@@ -174,6 +159,11 @@ public sealed partial class ParticleSystem
                     break;
                 emitter.AnimTimer -= delay;
                 emitter.AnimFrame = (emitter.AnimFrame + 1) % emitter.Frames.Length;
+                // Starlight start
+                cycleTime += delay;
+                if (emitter.AnimFrame == firstFrame)
+                    emitter.AnimTimer %= cycleTime;
+                // Starlight end
             }
         }
 
@@ -188,9 +178,9 @@ public sealed partial class ParticleSystem
             {
                 if (proto.SubEmitterOnDeath.HasValue)
                 {
-                    var worldPos = ComputeParticleWorldPos(p, emitter, eyeAngle);
+                    var coords = ComputeParticleMapCoordinates(p, emitter, RotateVector(p.LocalOffset, -eyeAngle)); // Starlight
                     _pendingSubEmitters.Add((proto.SubEmitterOnDeath.Value,
-                        new MapCoordinates(worldPos, emitter.MapCoords.MapId),
+                        coords, // Starlight
                         emitter.SubEmitterDepth + 1));
                 }
 
@@ -220,14 +210,14 @@ public sealed partial class ParticleSystem
         }
 
         // Timed bursts
-        if (!emitter.Exhausted)
+        if (canEmit) // Starlight
         {
             for (var b = 0; b < proto.Bursts.Count; b++)
             {
                 if (emitter.FiredBursts[b])
                     continue;
                 var burst = proto.Bursts[b];
-                if (emitter.Age < burst.Time)
+                if (emissionEnd < burst.Time) // Starlight
                     continue;
 
                 var qualityMult = GetQualityMultiplier(proto);
@@ -239,32 +229,35 @@ public sealed partial class ParticleSystem
         }
 
         // Continuous emission
-        if (!emitter.Exhausted && !proto.Burst)
+        if (canEmit && !proto.Burst) // Starlight
         {
             var qualityMult = GetQualityMultiplier(proto);
             var scaledMax = GetScaledMaxCount(emitter, maxCount, qualityMult);
             var available = _globalBudget - _liveParticleCount;
-            var canEmit = Math.Min(scaledMax - emitter.LiveCount, available);
-            if (canEmit > 0)
+            var capacity = Math.Min(scaledMax - emitter.LiveCount, available); // Starlight
+            if (capacity > 0) // Starlight
             {
                 // EmissionOverTime rate multiplier
                 var emissionMult = 1f;
                 if (emitter.Curves.Emission is { } emissionCurve)
                 {
-                    var t = duration > 0f
-                        ? Math.Clamp((float)(emitter.Age.TotalSeconds / duration), 0f, 1f)
-                        : Math.Clamp((float)emitter.Age.TotalSeconds, 0f, 1f);
+                    // Starlight start
+                    var t = duration > TimeSpan.Zero
+                        ? Math.Clamp((float)(emissionEnd / duration), 0f, 1f)
+                        : Math.Clamp((float)emissionEnd.TotalSeconds, 0f, 1f);
+                    // Starlight end
                     emissionMult = ParticleCurveCache.Sample(emissionCurve, t);
                 }
 
-                emitter.EmitAccum += emissionRate * emissionMult * dt * emitter.Intensity;
+                var emissionElapsed = reachesEnd ? (float)(emissionEnd - previousAge).TotalSeconds : elapsed; // Starlight
+                emitter.EmitAccum += emissionRate * emissionMult * emissionElapsed * emitter.Intensity; // Starlight
                 var toEmit = (int)emitter.EmitAccum;
                 emitter.EmitAccum -= toEmit;
-                EmitParticles(emitter, Math.Min(toEmit, canEmit), eyeAngle, attachmentRotation); // Starlight
+                EmitParticles(emitter, Math.Min(toEmit, capacity), eyeAngle, attachmentRotation); // Starlight
             }
         }
 
-        if (proto.Burst && !emitter.Exhausted)
+        if (reachesEnd || proto.Burst) // Starlight
             emitter.Exhausted = true;
     }
 
@@ -324,7 +317,7 @@ public sealed partial class ParticleSystem
         switch (space)
         {
             case ParticleSimulationSpace.Map:
-                p.SpawnMapPosition = emitter.MapCoords.Position + spawnOffset;
+                p.SpawnMapCoordinates = emitter.MapCoords.Offset(spawnOffset);
                 break;
             case ParticleSimulationSpace.Grid:
                 p.SpawnCoordinates = emitter.Coordinates.Offset(spawnOffset);
@@ -362,9 +355,9 @@ public sealed partial class ParticleSystem
         // Sub-emitter on spawn
         if (proto.SubEmitterOnSpawn.HasValue)
         {
-            var worldPos = ComputeParticleWorldPos(p, emitter, eyeAngle);
+            var coords = ComputeParticleMapCoordinates(p, emitter, RotateVector(p.LocalOffset, -eyeAngle)); // Starlight
             _pendingSubEmitters.Add((proto.SubEmitterOnSpawn.Value,
-                new MapCoordinates(worldPos, emitter.MapCoords.MapId),
+                coords, // Starlight
                 emitter.SubEmitterDepth + 1));
         }
     }

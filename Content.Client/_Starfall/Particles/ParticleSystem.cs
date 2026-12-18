@@ -147,6 +147,7 @@ public sealed partial class ParticleSystem : EntitySystem
         var eye = _eye.CurrentEye;
         var eyePos = eye.Position.Position;
         var eyeAngle = (float)eye.Rotation;
+        var eyeToWorld = Matrix3x2.CreateRotation(-eyeAngle); // Starlight
         var halfSize = new Vector2(eye.Zoom.X > 0 ? 20f / eye.Zoom.X : 20f, eye.Zoom.Y > 0 ? 15f / eye.Zoom.Y : 15f) * 1.5f;
         var viewBounds = new Box2(eyePos - halfSize, eyePos + halfSize);
         var currentMapId = eye.Position.MapId;
@@ -159,25 +160,12 @@ public sealed partial class ParticleSystem : EntitySystem
         {
             var emitter = _emitters[i];
 
-            // Check if attached entity was deleted even when off-screen.
-            if (emitter.AttachedEntity is { } attachedEnt && Deleted(attachedEnt))
-            {
-                emitter.Exhausted = true;
-                emitter.AttachedEntity = null;
-            }
-
-            if (Deleted(emitter.Coordinates.EntityId))
-            {
-                _liveParticleCount -= emitter.LiveCount;
-                RemoveEmitterAt(i);
-                continue;
-            }
-
-            emitter.MapCoords = _transform.ToMapCoordinates(emitter.Coordinates);
-
-            var inView = emitter.MapCoords.MapId == currentMapId
-                && (viewBounds.Contains(emitter.MapCoords.Position)
-                    || HasVisibleParticles(emitter, viewBounds, eyeAngle));
+            // Starlight start
+            RefreshEmitterCoordinates(emitter);
+            var inView = currentMapId != MapId.Nullspace
+                && ((emitter.MapCoords.MapId == currentMapId && viewBounds.Contains(emitter.MapCoords.Position))
+                    || HasVisibleParticles(emitter, viewBounds, currentMapId, eyeToWorld));
+            // Starlight end
 
             if (inView)
                 UpdateEmitterSimulation(emitter, frameTime, eyeAngle);
@@ -218,13 +206,17 @@ public sealed partial class ParticleSystem : EntitySystem
         // Starlight end
     }
 
-    private bool HasVisibleParticles(ActiveEmitter emitter, Box2 viewBounds, float eyeAngle)
+    private bool HasVisibleParticles(ActiveEmitter emitter, Box2 viewBounds, MapId mapId, Matrix3x2 eyeToWorld) // Starlight
     {
+        // Starlight start
         foreach (var particle in emitter.LiveParticles)
         {
-            if (viewBounds.Contains(ComputeParticleWorldPos(particle, emitter, eyeAngle)))
+            var offset = Vector2.TransformNormal(particle.LocalOffset, eyeToWorld);
+            var coords = ComputeParticleMapCoordinates(particle, emitter, offset);
+            if (coords.MapId == mapId && viewBounds.Contains(coords.Position))
                 return true;
         }
+        // Starlight end
 
         return false;
     }

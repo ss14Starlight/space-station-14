@@ -1,8 +1,10 @@
 using Content.Server.IgnitionSource;
 using Content.Shared._ES.Sparks;
 using Content.Shared._Starfall.Particles.Visuals;
+using Content.Shared._Starlight;
 using Content.Shared.Administration.Logs;
 using Robust.Shared.Containers;
+using Robust.Shared.Maths;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Server._Starfall.Particles.Visuals;
@@ -13,37 +15,50 @@ public sealed partial class SparksOnDamageSystem
     [Dependency] private ISharedAdminLogManager _adminLog = null!;
     [Dependency] private SharedContainerSystem _containers = null!;
 
-    internal bool HasActiveIgnitionSources => _activeIgnitionSources.Count > 0;
+    private readonly List<SparkIgnitionWindow> _ignitionWindows = [];
+
+    internal bool HasActiveIgnitionSources => _ignitionWindows.Count > 0;
+
+    private void QueueIgnition(Entity<TransformComponent> source, SparksOnDamageComponent sparks)
+    {
+        if (source.Comp.GridUid is not { } grid || _containers.IsEntityOrParentInContainer(source.Owner))
+            return;
+
+        var tile = _transform.GetGridOrMapTilePosition(source.Owner, source.Comp);
+
+        _ignitionWindows.Add(new SparkIgnitionWindow(grid, tile, source.Owner, sparks.IgnitionTemperature,
+            sparks.IgnitionVolume, _timing.CurTime + sparks.IgnitionDuration, Pending: true));
+    }
 
     internal void CollectIgnitionExposures(IgnitionSourceSystem ignition)
     {
-        _expiredIgnitionSources.Clear();
         var now = _timing.CurTime;
-        foreach (var (uid, window) in _activeIgnitionSources)
+        for (var i = _ignitionWindows.Count - 1; i >= 0; i--)
         {
-            if ((!window.Pending && now >= window.Ends)
-                || !_power.IsPowered(uid)
-                || !TryComp(uid, out SparksOnDamageComponent? sparks)
-                || !TryComp(uid, out TransformComponent? transform))
+            var window = _ignitionWindows[i];
+            if (Deleted(window.Grid))
             {
-                _expiredIgnitionSources.Add(uid);
+                _ignitionWindows.RemoveSwapBack(i);
                 continue;
             }
 
-            if (transform.GridUid is { } grid && !_containers.IsEntityOrParentInContainer(uid))
-            {
-                var tile = _transform.GetGridOrMapTilePosition(uid, transform);
-                ignition.AddIgnitionExposure(grid, tile, sparks.IgnitionTemperature, sparks.IgnitionVolume, uid);
-            }
-
             // Give short and zero-duration bursts their first exposure on the shared ignition tick.
-            if (now >= window.Ends)
-                _expiredIgnitionSources.Add(uid);
-            else if (window.Pending)
-                _activeIgnitionSources[uid] = (window.Ends, false);
-        }
+            if (window.Pending || now < window.Ends)
+                ignition.AddIgnitionExposure(window.Grid, window.Tile, window.Temperature, window.Volume, window.Source);
 
-        foreach (var uid in _expiredIgnitionSources)
-            _activeIgnitionSources.Remove(uid);
+            if (now >= window.Ends)
+                _ignitionWindows.RemoveSwapBack(i);
+            else if (window.Pending)
+                _ignitionWindows[i] = window with { Pending = false };
+        }
     }
+
+    private readonly record struct SparkIgnitionWindow(
+        EntityUid Grid,
+        Vector2i Tile,
+        EntityUid Source,
+        float Temperature,
+        float Volume,
+        TimeSpan Ends,
+        bool Pending);
 }
