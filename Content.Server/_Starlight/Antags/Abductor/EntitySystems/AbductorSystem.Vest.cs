@@ -13,12 +13,10 @@ namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
-    [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private EmagSystem _emag = default!;
     public void InitializeVest()
     {
         SubscribeLocalEvent<AbductorVestComponent, AfterInteractEvent>(OnVestInteract);
-        SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnItemSwitch);
         SubscribeLocalEvent<AbductorVestComponent, GotUnequippedEvent>(OnUnequipped);
         SubscribeLocalEvent<AbductorVestComponent, GotEquippedEvent>(OnEquipped);
         SubscribeLocalEvent<AbductorVestComponent, GotEmaggedEvent>(OnVestEmagged);
@@ -38,42 +36,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         {
             RemComp<StealthComponent>(args.EquipTarget);
             RemComp<StealthOnMoveComponent>(args.EquipTarget);
-        }
-    }
-
-    private void OnItemSwitch(EntityUid uid, AbductorVestComponent component, ref ItemSwitchedEvent args)
-    {
-
-        if (!Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
-            return;
-
-        var user = Transform(uid).ParentUid;
-
-        if (state == AbductorArmorModeType.Combat)
-        {
-            if (TryComp<ClothingComponent>(uid, out var clothingComponent))
-            {
-                _clothing.SetEquippedPrefix(uid, "combat", clothingComponent);
-
-                if (_clothing.IsEquipped((uid, clothingComponent)) && HasComp<MobStateComponent>(user) && HasComp<StealthComponent>(user))
-                {
-                    RemComp<StealthComponent>(user);
-                    RemComp<StealthOnMoveComponent>(user);
-                }
-            }
-        }
-        else
-        {
-            if (TryComp<ClothingComponent>(uid, out var clothingComponent))
-            {
-                _clothing.SetEquippedPrefix(uid, null, clothingComponent);
-
-                if (_clothing.IsEquipped((uid, clothingComponent)) && HasComp<MobStateComponent>(user) && !HasComp<StealthComponent>(user))
-                {
-                    AddComp<StealthComponent>(user);
-                    AddComp<StealthOnMoveComponent>(user);
-                }
-            }
         }
     }
 
@@ -108,7 +70,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 if (consoleComp.Armor != vestNet)
                     continue;
 
-                UpdateGui(vestNet, (consoleUid, consoleComp));
+                UpdateGui(consoleComp.Target, (consoleUid, consoleComp));
             }
 
             args.Repeatable = true;
@@ -127,7 +89,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             consoleComp.Armor = null;
             Dirty(consoleUid, consoleComp);
-            UpdateGui(null, (consoleUid, consoleComp));
+            UpdateGui(consoleComp.Target, (consoleUid, consoleComp));
             severed = true;
         }
 

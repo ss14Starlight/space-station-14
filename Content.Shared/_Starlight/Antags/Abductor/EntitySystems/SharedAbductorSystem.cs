@@ -2,10 +2,15 @@ using System.Linq;
 using Content.Shared._Starlight.Access;
 using Content.Shared._Starlight.Antags.Abductor.Components;
 using Content.Shared._Starlight.ItemSwitch.Components;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Stealth.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Antags.Abductor.EntitySystems;
@@ -14,6 +19,8 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] protected IGameTiming Timing = default!;
 
     public override void Initialize()
@@ -82,8 +89,34 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 
     private void OnVestItemSwitched(Entity<AbductorVestComponent> ent, ref ItemSwitchedEvent args)
     {
-        if (Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
-            ent.Comp.CurrentState = state;
+        if (!Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
+            return;
+
+        ent.Comp.CurrentState = state;
+
+        if (!TryComp<ClothingComponent>(ent.Owner, out var clothingComponent))
+            return;
+
+        _clothing.SetEquippedPrefix(ent.Owner, state == AbductorArmorModeType.Combat ? "combat" : null, clothingComponent);
+
+        if (!_net.IsServer)
+            return;
+
+        var user = Transform(ent.Owner).ParentUid;
+
+        if (state == AbductorArmorModeType.Combat)
+        {
+            if (_clothing.IsEquipped((ent.Owner, clothingComponent)) && HasComp<MobStateComponent>(user) && HasComp<StealthComponent>(user))
+            {
+                RemComp<StealthComponent>(user);
+                RemComp<StealthOnMoveComponent>(user);
+            }
+        }
+        else if (_clothing.IsEquipped((ent.Owner, clothingComponent)) && HasComp<MobStateComponent>(user) && !HasComp<StealthComponent>(user))
+        {
+            AddComp<StealthComponent>(user);
+            AddComp<StealthOnMoveComponent>(user);
+        }
     }
 
     private void OnRemovedContainer(Entity<AbductorExperimentatorComponent> ent, ref EntRemovedFromContainerMessage args)
