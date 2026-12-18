@@ -1,123 +1,4 @@
 Entries:
-- author: Ohelig
-  changes:
-  - message: (Cluster) Added a camera to north Atmos.
-    type: Add
-  id: 410997
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Changed the airlock controller pipes to be "air" (cyan) instead of black.
-    type: Fix
-  id: 410998
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Renamed Salvage Bay air alarm & fire alarm & holopad to Mining Bay.
-    type: Fix
-  id: 410999
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Renamed Tesla SMES/Substation to Reactor.
-    type: Fix
-  id: 411000
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Removed the pre-made disposal unit to the maints bar. The materials to make a disposal unit were already mapped there.
-    type: Remove
-  id: 411001
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Ohelig
-  changes:
-  - message: (Cluster) Gave the Captain a yummy tasty treat?.
-    type: Add
-  id: 411002
-  time: '2026-12-01T08:10:39.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7610
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add Station Goals console to Command's Bridge.
-    type: Add
-  id: 411003
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Added a new Paramedic room by EVAC and moved 2 Paramedic slots to it.
-    type: Add
-  id: 411004
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Added a new Paramedic's ATV garage by the new Paramedic Room (3 ATVs).
-    type: Add
-  id: 411005
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add new Security's Motorcycles Garage (5 Motorcycles & 1 Scooter).
-    type: Add
-  id: 411006
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add one new Security Scooter per Security Checkpoint(3 Checkpoints).
-    type: Add
-  id: 411007
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add new Public Garage "The Engine Change" Shop (6 ATVs).
-    type: Add
-  id: 411008
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add 2 ATVs to Cargo Bay.
-    type: Add
-  id: 411009
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add 2 Janicarts to Janitors.
-    type: Add
-  id: 411010
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Every Command Member, Magi, NTCT, and NTR gets their own NTV.
-    type: Add
-  id: 411011
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) BSO gets their own Turbo Electric Scooter.
-    type: Add
-  id: 411012
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add new Clothing Sign to Clothing Room.
-    type: Add
-  id: 411013
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
 - author: Hot Mic
   changes:
   - message: (Flotilla) Add missing LV wire in Medbay.
@@ -2799,4 +2680,123 @@ Entries:
   id: 411396
   time: '2026-12-17T16:27:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7789
+- author: Rinary
+  changes:
+  - message: Fixed bug with unparsed markup in rankup message of salvagers.
+    type: Fix
+  id: 411397
+  time: '2026-12-17T21:47:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7812
+- author: Cloudzvv
+  changes:
+  - message: doubled the capacity of match boxes.
+    type: Tweak
+  id: 411398
+  time: '2026-12-17T22:28:51.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7774
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted vehicle towing and hitching verbs so that they appear instantly in the context menu instead of with a delay.
+    type: Fix
+  id: 411399
+  time: '2026-12-17T22:58:48.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7817
+- author: Swonki
+  changes:
+  - message: ATS Pressure Regulators.
+    type: Fix
+  id: 411400
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker now autodocks properly.
+    type: Fix
+  id: 411401
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: ATS firelocks now have salvage access.
+    type: Tweak
+  id: 411402
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker firelocks now have salvage access.
+    type: Tweak
+  id: 411403
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker layout changed to allow easier movement.
+    type: Tweak
+  id: 411404
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: Trekker machine slots moved.
+    type: Tweak
+  id: 411405
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Swonki
+  changes:
+  - message: ATS jugs moved into the open.
+    type: Tweak
+  id: 411406
+  time: '2026-12-17T22:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7865
+- author: Xale
+  changes:
+  - message: Xeno emote sound effects, shared with Xen'Kara.
+    type: Add
+  id: 411407
+  time: '2026-12-17T23:33:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7807
+- author: Yavuz
+  changes:
+  - message: Added the sleek turtleneck in six colours for assistants with 40 hours as Assistant.
+    type: Add
+  id: 411408
+  time: '2026-12-17T23:57:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7804
+- author: Floximo
+  changes:
+  - message: Better visual for the nuclear explosion (and hiding tiles while deletion is ongoing).
+    type: Tweak
+  id: 411409
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Multiple visual and sound glitches involving nuclear explosion and destruction of big amounts of entities.
+    type: Fix
+  id: 411410
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Some client crashes caused by too many sounds at once (not all of them, sorry).
+    type: Fix
+  id: 411411
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Floximo
+  changes:
+  - message: Multi-playback crash of firelocks and metal breaking (adding spatial sound limiter).
+    type: Fix
+  id: 411412
+  time: '2026-12-17T23:57:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7790
+- author: Tjmaxmillion
+  changes:
+  - message: NTNC AI Core.
+    type: Add
+  id: 411413
+  time: '2026-12-17T23:57:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7825
 Order: -1
