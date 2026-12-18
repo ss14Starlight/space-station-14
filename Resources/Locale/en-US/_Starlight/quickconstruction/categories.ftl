@@ -2,6 +2,7 @@ quickconstruction-category-plastic-seating = seating
 quickconstruction-category-plastic-containers = containers
 quickconstruction-category-plastic-window-fixtures = flaps & blinds
 quickconstruction-category-plastic-boxing-rails = boxing rails
+quickconstruction-category-plastic-fluid-ducts = fluid ducts
 
 quickconstruction-category-atmospheric = atmospheric
 quickconstruction-category-steel-airlocks = airlocks

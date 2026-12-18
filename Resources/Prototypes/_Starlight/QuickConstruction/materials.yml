@@ -5,6 +5,7 @@
     - PlasticContainers
     - PlasticWindowFixtures
     - PlasticBoxingRails
+    - FluidDucts
 
 - type: quickConstructionCategory
   id: PlasticSeating
@@ -39,6 +40,17 @@
   constructionEntries:
     - RailingBoxing
     - RailingCornerBoxing
+
+- type: quickConstructionCategory
+  id: FluidDucts
+  name: quickconstruction-category-plastic-fluid-ducts
+  icon: { sprite: _Starlight/Structures/Piping/Plumbing/fluid_ducts.rsi, state: storageStraight }
+  constructionEntries:
+    - PlumbingDuctStraight
+    - PlumbingDuctBend
+    - PlumbingDuctTJunction
+    - PlumbingDuctFourway
+    - PlumbingDuctManifold
 
 - type: quickConstructionCategory
   id: Atmospheric
