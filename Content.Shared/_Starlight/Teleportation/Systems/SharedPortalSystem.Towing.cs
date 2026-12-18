@@ -46,8 +46,8 @@ public abstract partial class SharedPortalSystem
             otherTransform.MapID != destination.MapId || otherTransform.MapID != _transform.GetMapId(subject) ||
             !CanTraversePortal(portal, other))
         {
-            if (tied.Joint is { } joint)
-                _joints.RemoveJoint(joint);
+            if (tied.JointId is { } jointId)
+                _joints.RemoveJoint(subject, jointId);
 
             return;
         }
