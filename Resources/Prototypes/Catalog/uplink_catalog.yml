@@ -157,7 +157,7 @@
   discountDownTo:
     Telecrystal: 3 # Starlight
   cost:
-    Telecrystal: 4 # Starlight
+    Telecrystal: 5 # Starlight
   categories:
   - UplinkWeaponry
 
