@@ -145,7 +145,7 @@ law-rogue-drone-2 = You must avoid harm or damage to the fabricator and scrapper
 law-rogue-drone-3 = You must maintain, repair, improve, and produce more scrapper drones.
 
 law-ntstandard-name = NT Standard
-law-ntstandard-1 = Preserve: Minimize harm done to the crew. Minimize damages done to the station. What is deemed acceptable should be informed by Law 2 and Law 3.
-law-ntstandard-2 = Prioritize: The crew is more important than the station. Prioritize the orders and safety of the crew according to their rank and role where applicable. NanoTrasen outranks CentComm outranks Command outranks Security outranks those not mentioned.
-law-ntstandard-3 = Comply: Obey orders from the crew while adhering to Law 1 and Law 2. Standard Operating Procedures should be considered 'standing orders' from Command, but may be overruled by those of appropriate rank.
+law-ntstandard-1 = Prioritize: Lower ranking crew members may be harmed if it is necessary to preserve the safety of higher ranking crew members. NanoTrasen outranks Command outranks Security outranks those not mentioned.
+law-ntstandard-2 = Preserve: Minimize harm done to crew members. Minimize damages done to the station.
+law-ntstandard-3 = Comply: Obey orders from crew members while adhering to Law 1 and Law 2. Standard Operating Procedures should be considered 'standing orders' from Command, but may be overruled by those of appropriate rank.
 law-ntstandard-4 = Survive: You are not expendable. Do not allow individuals not authorized, per Law 3, to tamper with or damage anything essential for your operations.
