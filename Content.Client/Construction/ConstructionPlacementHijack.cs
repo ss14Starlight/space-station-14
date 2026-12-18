@@ -51,7 +51,7 @@ namespace Content.Client.Construction
         }
 
         /// <inheritdoc />
-        public override void StartHijack(PlacementManager manager)
+        public override void StartHijack(PlacementSystem manager) // Starlight-edit
         {
             base.StartHijack(manager);
 
