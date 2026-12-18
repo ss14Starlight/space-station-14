@@ -85,8 +85,19 @@ public abstract partial class SharedBuckleSystem
 
     private void OnPullStarted(Entity<BuckleComponent> ent, ref PullStartedMessage args)
     {
-        if (ent.Owner == args.PulledUid) // Starlight
+        // Starlight start
+        if (ent.Owner == args.PulledUid)
+        {
             Unbuckle(ent!, args.PullerUid);
+            return;
+        }
+
+        if (!_gameTiming.ApplyingState && ent.Comp.BuckledTo is { } strap && args.PulledUid != strap &&
+            HasComp<StrapVehicleComponent>(strap))
+        {
+            _joints.SetRelay(ent, strap);
+        }
+        // Starlight end
     }
 
     private void OnUnbuckleAlert(Entity<BuckleComponent> ent, ref UnbuckleAlertEvent args)
