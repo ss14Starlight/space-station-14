@@ -1,18 +1,4 @@
 Entries:
-- author: Way
-  changes:
-  - message: Replaced some radios around the map with random radio spawns.
-    type: Tweak
-  id: 411021
-  time: '2026-12-01T10:18:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7630
-- author: Way
-  changes:
-  - message: Added another YouTool vendor to the engineering locker room.
-    type: Fix
-  id: 411022
-  time: '2026-12-01T10:18:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7630
 - author: neomoth
   changes:
   - message: Fix error that was spamming console involving PressureImmunity.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411420
   time: '2026-12-18T01:10:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7856
+- author: Rinary
+  changes:
+  - message: Changed all sofas and benches to new IconSmooth system, so now you will have only one entity instead of 3-4, to build sofa you need to place them 2-3 in row with same rotation, you also can make corners with some of them.
+    type: Tweak
+  id: 411421
+  time: '2026-12-18T01:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7693
+- author: Rinary
+  changes:
+  - message: Added ability to disconnect connected(smoothed) entities such as sofa and benches. Requires screwdriver in hand to see verbs.
+    type: Add
+  id: 411422
+  time: '2026-12-18T01:10:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7693
 Order: -1
