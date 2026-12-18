@@ -1,20 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add plumbing drain to each Artifact chamber.
-    type: Add
-  id: 411028
-  time: '2026-12-01T23:21:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7651
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add plumbing pipeline from Artifact chambers to the plumbing tank at Xenobiology.
-    type: Add
-  id: 411029
-  time: '2026-12-01T23:21:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7651
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add plumbing pipeline from Xenobiology chambers to the plumbing tank at Xenobiology.
     type: Add
   id: 411030
@@ -2799,4 +2785,18 @@ Entries:
   id: 411427
   time: '2026-12-18T04:11:54.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7871
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted the Infuse Entropy verb on the Monument context menu so it appears instantly instead of after a delay.
+    type: Fix
+  id: 411428
+  time: '2026-12-18T04:11:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7861
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Predicted coscult's siphon, shunt, and fragmentation abilities, as well as the act of depositing entropy.
+    type: Fix
+  id: 411429
+  time: '2026-12-18T04:11:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7861
 Order: -1
