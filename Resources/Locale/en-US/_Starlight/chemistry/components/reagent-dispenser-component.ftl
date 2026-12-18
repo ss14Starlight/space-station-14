@@ -4,3 +4,5 @@ reagent-dispenser-component-cannot-fit-message = The container can't hold that m
 # Plumbing valve
 reagent-dispenser-window-valve-open = Valve: Open
 reagent-dispenser-window-valve-closed = Valve: Closed
+
+reagent-dispenser-energy-display = Energy: {$amount}%

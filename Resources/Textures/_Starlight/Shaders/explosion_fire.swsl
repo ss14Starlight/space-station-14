@@ -57,6 +57,7 @@ highp vec2 toLocal(highp vec2 f)
 
 uniform highp vec3 tint;
 uniform highp float tinted;
+uniform highp float coverSmoke;
 
 highp vec3 fireRamp(highp float x)
 {
@@ -89,6 +90,7 @@ void fragment()
 
     highp float soot = value.g * (0.35 + 1.0 * fbm(local * 1.5 + vec2(time * 0.15, -time * 0.5)));
     highp float smokeAlpha = smoothstep(0.08, 0.55, soot) * 0.9;
+    smokeAlpha = max(smokeAlpha, coverSmoke * 0.82 * smoothstep(0.03, 0.2, value.g));
     highp vec3 smoke = vec3(0.022, 0.019, 0.017);
 
     highp float alpha = fireAlpha + smokeAlpha * (1.0 - fireAlpha);
