@@ -28,6 +28,8 @@ public sealed partial class HumanoidCharacterProfile
 
     [DataField] public List<string> Cybernetics = [];
 
+    [DataField] public string Signature { get; set; } = "";
+
     [DataField] public string PhysicalDescription { get; set; } = string.Empty;
 
     /// <summary>
@@ -84,6 +86,11 @@ public sealed partial class HumanoidCharacterProfile
     public HumanoidCharacterProfile WithForcedPrototype(string forcedPrototype)
     {
         return new(this) { ForcedPrototype = forcedPrototype };
+    }
+
+    public HumanoidCharacterProfile WithSignature(string signature)
+    {
+        return new(this) { Signature = signature };
     }
 
     public HumanoidCharacterProfile WithCybernetics(List<string> cybernetics)

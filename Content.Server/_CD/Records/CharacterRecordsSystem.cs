@@ -137,7 +137,10 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
             sex: profile.Sex,
             fingerprint: fingerprintComponent?.Fingerprint,
             dna: dnaComponent?.DNA,
-            owner: player);
+            owner: player)
+        {
+            Signature = skipProfileRecords ? "" : profile.Signature, // Starlight
+        };
 
         AddRecord(args.Station, player, records);
     }

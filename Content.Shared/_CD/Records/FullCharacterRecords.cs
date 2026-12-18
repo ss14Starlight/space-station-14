@@ -60,6 +60,9 @@ public sealed class FullCharacterRecords(
     [ViewVariables]
     public string? DNA = dna;
 
+    [ViewVariables]
+    public string Signature = ""; // Starlight
+
     /// <summary>
     /// Entity that owns this record. Only populated on the server.
     /// </summary>

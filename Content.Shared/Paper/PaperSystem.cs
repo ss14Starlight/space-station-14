@@ -378,7 +378,8 @@ public sealed partial class PaperSystem : EntitySystem
             StampedName = SanitizeSignature(Name(signer)),
             StampedColor = baseConfig.PenColor!.Value,
             Type = StampType.Signature,
-            Font = baseConfig.FontPath
+            Font = baseConfig.FontPath,
+            Drawing = baseConfig.Drawing // Starlight
         };
 
         // moved the paper signing event here, so that it becomes possible to cancel signing,
