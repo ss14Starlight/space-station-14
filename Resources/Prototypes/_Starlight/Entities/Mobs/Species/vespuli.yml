@@ -19,7 +19,7 @@
     action: ActionHoneyGather
     productionLength: 2
     entityProduced: Honeydrop
-    hungerCost: 20 # Should total to 5 total honey on full hunger...?
+    hungerCost: 20
   - type: HumanoidAppearance
     species: Vespuli
     hideLayersOnEquip:

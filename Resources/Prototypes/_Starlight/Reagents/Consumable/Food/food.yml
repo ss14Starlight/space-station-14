@@ -258,7 +258,6 @@
   metabolisms:
     Digestion:
       effects:
-      # Starlight edit start - Make food 50% less effective for dwarfs
       - !type:SatiateHunger
         factor: 3.0
         conditions:
@@ -270,7 +269,6 @@
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
           inverted: true
-      # Starlight edit end
       - !type:HealthChange
         damage:
           groups:

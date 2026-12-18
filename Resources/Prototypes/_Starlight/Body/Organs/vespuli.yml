@@ -3,7 +3,7 @@
   parent: OrganHumanEyes
   name: eyes
   suffix: Vespuli
-  description: "Vespuli eyes are very big, to catch the light"
+  description: "It's like a giant stress ball..."
   components:
   - type: OrganVisualization
     layer: Eyes

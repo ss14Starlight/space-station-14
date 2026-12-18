@@ -1,4 +1,4 @@
-names-vespuli-first-dataset-1 = Kiki
+names-vespuli-first-dataset-1 = Chichi
 names-vespuli-first-dataset-2 = Baba
 names-vespuli-first-dataset-3 = Lolo
 names-vespuli-first-dataset-4 = Lala

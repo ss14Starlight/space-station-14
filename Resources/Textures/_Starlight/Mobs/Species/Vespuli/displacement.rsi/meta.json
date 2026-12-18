@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Per state",
+  "copyright": "State based copyright",
   "size": {
     "x": 32,
     "y": 32
@@ -13,77 +13,77 @@
     {
       "name": "jumpsuit",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "back",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "head",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "hands",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "outerclothing",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "inHand",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "ears",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "eyes",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "mask",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "belt",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "shoes",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "neck",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "hair",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "facialhair",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     },
     {
       "name": "misc",
       "directions": 4,
-      "copyright": "by Mintly"
+      "copyright": "Mintly"
     }
   ]
 }
