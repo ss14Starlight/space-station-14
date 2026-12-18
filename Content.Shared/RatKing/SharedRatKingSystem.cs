@@ -14,13 +14,13 @@ public abstract partial class SharedRatKingSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<RatKingComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<RatKingComponent, MapInitEvent>(OnMapInit); // Starlight-edit
         SubscribeLocalEvent<RatKingComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<RatKingComponent, RatKingOrderActionEvent>(OnOrderAction);
         SubscribeLocalEvent<RatKingServantComponent, ComponentShutdown>(OnServantShutdown);
     }
 
-    private void OnStartup(EntityUid uid, RatKingComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, RatKingComponent component, MapInitEvent args) // Starlight-edit
     {
         if (!TryComp(uid, out ActionsComponent? comp))
             return;

@@ -539,6 +539,10 @@
           - XenoborgModuleTool
           - XenoborgModuleLaser
           - XenoborgModuleJammer
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
     - type: ItemSlots
       slots:
         cell_slot:
@@ -577,9 +581,13 @@
           - DerelictXenoborgModuleBasic
           - XenoborgModuleAdvancedTool
           - XenoborgModuleConstruction
-          - XenoborgModuleRCD
           - XenoborgModuleAccessBreaker
           - XenoborgModuleTileGun
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleAdvancedTool
+        - XenoborgModuleConstruction
     - type: ItemSlots
       slots:
         cell_slot:
@@ -619,6 +627,11 @@
           - XenoborgModuleTool
           - XenoborgModuleSword
           - DerelictXenoborgModuleSpaceMovement
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - DerelictXenoborgModuleSpaceMovement
     - type: ItemSlots
       slots:
         cell_slot:
@@ -659,6 +672,11 @@
           - XenoborgModuleHypo
           - XenoborgModuleChameleonProjector
           - XenoborgModuleCloakDevice
+    - type: DefaultBorgModules
+      modules:
+        - DerelictXenoborgModuleBasic
+        - XenoborgModuleTool
+        - XenoborgModuleChameleonProjector
     - type: ItemSlots
       slots:
         cell_slot:
@@ -815,3 +833,106 @@
 #SL end
 
 # Hologram projection that the AI's eye tracks.
+
+- type: entity
+  id: NTNCAiHeld
+  parent: AiHeld
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+    - Common
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Law
+    - NanoTrasen
+    - CentCom
+    - NTNC
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Common
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Law
+    - NanoTrasen
+    - CentCom
+    - NTNC
+
+- type: entity
+  id: StationAiBrainNTNC
+  parent: StationAiBrainConstructed
+  name: NanoTrasen Navy Corps AI
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasenSilicon
+  - type: SiliconLawProvider
+    laws: NTNCLawset
+  - type: Access
+    groups:
+    - AllAccess
+    - Silicon
+    tags:
+    - CentralCommand
+  - type: StartingMindRole
+    mindRole: "MindRoleGhostCorporateAligned"
+    silent: false
+  - type: ToggleableGhostRole
+    roleName: station-ai-ghost-role-name
+    roleDescription: station-ai-ghost-role-description
+    roleRules: ghost-role-information-corporate-aligned-rules
+    mindRoles:
+    - MindRoleGhostCorporateAligned
+    job: StationAi
+  - type: StationAiCustomization
+    renameAvailable: true
+    state: Rebooting
+    protoIds:
+      StationAiCoreIconography: StationAiIconNanoTrasen
+      StationAiHolograms: StationAiHologramFemale
+
+- type: entity
+  parent: StationAiHolo
+  id: StationAiHoloNTNC
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Net/net_eye.rsi
+    drawdepth: CyberspaceObjects
+    layers:
+    - state: nanotrasen
+      shader: unshaded
+      map: ["base"]
+
+- type: entity
+  id: PlayerStationAiNTNC
+  parent: PlayerStationAiEmpty
+  name: NanoTrasen Navy Corps AI core
+  description: A specialized NanoTrasen Navy Corps artificial intelligence core outfitted with naval communications and Navy Default laws.
+  suffix: NTNC
+  components:
+  - type: StationAiCore
+    remoteEntityProto: StationAiHoloNTNC
+  - type: ContainerComp
+    proto: NTNCAiHeld
+    container: station_ai_mind_slot
+  - type: ContainerFill
+    containers:
+      board:
+      - StationAiCoreElectronics
+      station_ai_mind_slot:
+      - StationAiBrainNTNC
