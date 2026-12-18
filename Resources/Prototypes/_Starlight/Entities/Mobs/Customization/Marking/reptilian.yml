@@ -64,3 +64,14 @@
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: guilmon
+
+- type: marking
+  id: LizardFrillsAquatic2
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_aquatic2.rsi
+    state: frills_aquatic2_base
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_aquatic2.rsi
+    state: frills_aquatic2_overlay
