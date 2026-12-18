@@ -267,8 +267,10 @@ public sealed partial class ZombieSystem
 
         //This makes it so the zombie doesn't take bloodloss damage.
         //NOTE: they are supposed to bleed, just not take damage
+        // Starlight start
         if (TryComp<BloodstreamComponent>(target, out _))
             _bloodstream.SetBloodLossThreshold(target, 0f);
+        // Starlight end
         //Give them zombie blood
         _bloodstream.ChangeBloodReagents(target, zombiecomp.NewBloodReagents);
 
