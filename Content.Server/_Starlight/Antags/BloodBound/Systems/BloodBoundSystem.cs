@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared._Starlight.Antags.BloodBound.Components;
 using Content.Shared._Starlight.Antags.BloodBound.Systems;
+using Content.Shared._Starlight.Language.Components;
 using Content.Shared._Starlight.Language.Systems;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
@@ -30,8 +31,11 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
     private void OnMapInit(Entity<BloodBoundComponent> entity, ref MapInitEvent args)
     {
         RemComp<BloodBoundRecruitmentIconComponent>(entity);
-        _language.AddLanguage(entity.Owner, "Darktongue");
+        var speaker = EnsureComp<LanguageSpeakerComponent>(entity);
+        _language.UpdateEntityLanguages((entity.Owner, speaker));
 
+        entity.Comp.RemovedCrewFaction = _npcFaction.IsMember(entity.Owner, _crewFaction);
+        entity.Comp.AddedBloodBoundFaction = !_npcFaction.IsMember(entity.Owner, entity.Comp.BloodBoundFaction);
         _npcFaction.RemoveFaction(entity.Owner, _crewFaction);
         _npcFaction.AddFaction(entity.Owner, entity.Comp.BloodBoundFaction);
 
@@ -44,6 +48,17 @@ public sealed partial class BloodBoundSystem : SharedBloodBoundSystem
     private void OnShutdown(Entity<BloodBoundComponent> entity, ref ComponentShutdown args)
     {
         FinishRecruitment(entity);
+        if (!TerminatingOrDeleted(entity))
+        {
+            _language.UpdateEntityLanguages(entity.Owner);
+
+            if (entity.Comp.AddedBloodBoundFaction)
+                _npcFaction.RemoveFaction(entity.Owner, entity.Comp.BloodBoundFaction);
+
+            if (entity.Comp.RemovedCrewFaction)
+                _npcFaction.AddFaction(entity.Owner, _crewFaction);
+        }
+
         var ev = new BloodBoundRemovedEvent();
         RaiseLocalEvent(entity.Owner, ref ev);
     }

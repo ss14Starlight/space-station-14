@@ -1,7 +1,10 @@
 using Content.Shared._Starlight.Antags.BloodBound.Components;
+using Content.Shared._Starlight.Language;
+using Content.Shared._Starlight.Language.Events;
 using Content.Shared.Actions;
 using Content.Shared.Antag;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.Antags.BloodBound.Systems;
 
@@ -9,10 +12,22 @@ public abstract partial class SharedBloodBoundSystem : EntitySystem
 {
     [Dependency] protected SharedActionsSystem Actions = default!;
 
+    private static readonly ProtoId<LanguagePrototype> _darktongue = "Darktongue";
+
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<BloodBoundComponent, ComponentGetStateAttemptEvent>(OnAttemptGetState);
+        SubscribeLocalEvent<BloodBoundComponent, DetermineEntityLanguagesEvent>(OnDetermineLanguages);
+    }
+
+    private void OnDetermineLanguages(Entity<BloodBoundComponent> entity, ref DetermineEntityLanguagesEvent args)
+    {
+        if (entity.Comp.LifeStage >= ComponentLifeStage.Stopping)
+            return;
+
+        args.SpokenLanguages.Add(_darktongue);
+        args.UnderstoodLanguages.Add(_darktongue);
     }
 
     private void OnAttemptGetState(Entity<BloodBoundComponent> entity, ref ComponentGetStateAttemptEvent args)

@@ -62,6 +62,13 @@ public sealed partial class BloodBoundComponent : Component
     [DataField]
     public EntProtoId<MindRoleComponent> BloodBoundMindRole = "MindRoleBloodBound";
 
+    // Remove a temporary body's Blood Bound status when the mind leaves it.
+    public bool RemoveOnMindTransfer;
+
+    // Track which faction changes to undo on removal.
+    public bool AddedBloodBoundFaction;
+    public bool RemovedCrewFaction;
+
     public override bool SessionSpecific => true;
 }
 
