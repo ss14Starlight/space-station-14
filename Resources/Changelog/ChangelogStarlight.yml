@@ -1,11 +1,4 @@
 Entries:
-- author: Hot Mic
-  changes:
-  - message: "Add a new flatpack-in-locker for Captain: Station Goals console flatpack. It's an Interim measure until the 'Station Goals' mapping chore is completed. NOTE: They don't spawn at round start if the player count is less than 15."
-    type: Add
-  id: 411041
-  time: '2026-12-02T02:27:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7660
 - author: Talirson
   changes:
   - message: The Dominator sidearm now locks and unlocks automatically upon being drawn/stowed.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411440
   time: '2026-12-18T11:03:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7819
+- author: Yavuz
+  changes:
+  - message: "Added two NT representative cloaks to the NTR's neck loadout: a black and gold executive cloak with a fur mantle and a black and silver operations cloak, both with the NanoTrasen logo on the back."
+    type: Add
+  id: 411441
+  time: '2026-12-18T11:04:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7852
 Order: -1
