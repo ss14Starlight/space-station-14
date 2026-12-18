@@ -13,6 +13,7 @@
     frequencyMin: 80.0
     frequencyMax: 140.0
     currentFrequency: 98.3
+    recievesFromAnyMap: true
   - type: Sprite
     sprite: !Remove
     state: !Remove
