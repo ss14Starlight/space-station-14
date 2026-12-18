@@ -17,9 +17,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium
-          blacklist:
-            tags:
-              - MechReactor
     - type: PowerCellDraw
       drawRate: 2
       useCharge: 5
