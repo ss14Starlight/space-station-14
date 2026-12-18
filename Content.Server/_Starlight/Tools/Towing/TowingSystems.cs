@@ -19,7 +19,7 @@ namespace Content.Server._Starlight.Tools.Towing;
 
 public sealed partial class TowingSystem : SharedTowingSystem
 {
-    private static readonly EntProtoId HitchHook = "HitchHook";
+    private static readonly EntProtoId _hitchHook = "HitchHook";
 
     [Dependency] private JointSystem _joint = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -83,7 +83,7 @@ public sealed partial class TowingSystem : SharedTowingSystem
             !HasComp<HitchComponent>(target) || !CanTieTo(target))
             return;
 
-        var hook = SpawnAtPosition(HitchHook, target.ToCoordinates());
+        var hook = SpawnAtPosition(_hitchHook, target.ToCoordinates());
         _hands.TryPickupAnyHand(args.User, hook);
         args.Handled = true;
 
@@ -147,6 +147,9 @@ public sealed partial class TowingSystem : SharedTowingSystem
             ClearEndpoints(ent, args.Joint);
     }
 
+    /// <summary>
+    /// Removes the towing joint and clears the link at both endpoints.
+    /// </summary>
     public void Unlink(Entity<TiedComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Joint is not { } joint)

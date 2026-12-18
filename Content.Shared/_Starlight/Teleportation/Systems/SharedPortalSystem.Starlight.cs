@@ -3,6 +3,7 @@ using Content.Shared._Moffstation.Teleportation.Components;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Weapons.Misc;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.Teleportation.Systems;
 
 public abstract partial class SharedPortalSystem : EntitySystem

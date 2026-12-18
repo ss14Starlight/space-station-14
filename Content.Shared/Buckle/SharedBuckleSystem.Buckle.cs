@@ -290,7 +290,7 @@ public abstract partial class SharedBuckleSystem
             return false;
         }
 
-        if (buckleComp.Buckled && !TryUnbuckle(buckleUid, user, buckleComp))
+        if (buckleComp.Buckled && !CanUnbuckle((buckleUid, buckleComp), user, popup: true, out _)) // Starlight
         {
             if (popup)
             {
@@ -373,6 +373,9 @@ public abstract partial class SharedBuckleSystem
 
         if (!CanBuckle(buckle, user, strap, popup, out var strapComp, buckleComp))
             return false;
+
+        if (buckleComp.Buckled) // Starlight
+            Unbuckle((buckle, buckleComp), user); // Starlight
 
         Buckle((buckle, buckleComp), (strap, strapComp), user);
         return true;
@@ -584,7 +587,7 @@ public abstract partial class SharedBuckleSystem
     /// <param name="args.Used"> The chair/bed </param>
     private void BuckleDoafterEarly(Entity<BuckleComponent> entity, BuckleDoAfterEvent args, CancellableEntityEventArgs ev)
     {
-        if (args.Target == null || args.Used == null)
+        if (args.Target == null || args.Used == null || entity.Comp.Buckled) // Starlight
             return;
 
         if (TryComp<CuffableComponent>(args.Target, out var targetCuffableComp) && targetCuffableComp.CuffedHandCount > 0

@@ -78,8 +78,6 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnTetheredStrapAttempt(Entity<TetheredComponent> ent, ref StrapAttemptEvent args) => args.Cancelled = true; // Starlight
-
     private void OnTetheredUpdateCanMove(EntityUid uid, TetheredComponent component, UpdateCanMoveEvent args)
     {
         args.Cancel();
