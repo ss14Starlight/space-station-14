@@ -42,6 +42,7 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<RadarConsoleComponent, ComponentStartup>(OnRadarStartup);
         SubscribeLocalEvent<RadarConsoleComponent, CrewMonitoringWarpRequestMessage>(OnWarpRequest); // Starlight
     }
     #region Starlight
@@ -80,6 +81,11 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         {
             UpdateState(uid, comp);
         }
+    }
+
+    private void OnRadarStartup(EntityUid uid, RadarConsoleComponent component, ComponentStartup args)
+    {
+        UpdateState(uid, component);
     }
 
     protected override void UpdateState(EntityUid uid, RadarConsoleComponent component)

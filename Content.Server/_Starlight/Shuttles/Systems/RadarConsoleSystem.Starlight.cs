@@ -1,10 +1,9 @@
-// ReSharper disable CheckNamespace
-
 using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Player;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class RadarConsoleSystem
@@ -12,9 +11,9 @@ public sealed partial class RadarConsoleSystem
     private readonly List<EntityUid> _viewerBuffer = new();
 
     // Reopening the scanner doesn't reset its refresh timer.
-    private bool RadarUpdateDue(EntityUid uid, RadarConsoleComponent component) =>
-        component.LastInterfaceUpdateTime + _activeUpdateInterval < _timing.CurTime &&
-        _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key);
+    private bool RadarUpdateDue(EntityUid uid, RadarConsoleComponent component)
+        => component.LastInterfaceUpdateTime + _activeUpdateInterval < _timing.CurTime &&
+           _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key);
 
     private bool TryGetRadarViewers(EntityUid uid, out List<EntityUid> viewers)
     {

@@ -1,21 +1,21 @@
-// ReSharper disable CheckNamespace
-
 using Content.Shared._Starlight.Shuttles.BUIStates;
+using Content.Shared.Shuttles.BUIStates;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Client.Shuttles.BUI;
 
 public sealed partial class RadarConsoleBoundUserInterface
 {
-    private RadarConsoleUpdateMessage? _pendingUpdate;
+    private NavBoundUserInterfaceState? _pendingState;
 
     // The first scan can arrive before the window opens.
     private void ApplyPendingRadarUpdate()
     {
-        if (_pendingUpdate is not { } update)
+        if (_pendingState is not { } state)
             return;
 
-        _pendingUpdate = null;
-        UpdateState(update.State);
+        _pendingState = null;
+        UpdateState(state);
     }
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
@@ -25,7 +25,7 @@ public sealed partial class RadarConsoleBoundUserInterface
             return;
 
         if (_window == null)
-            _pendingUpdate = update;
+            _pendingState = update.State;
         else
             UpdateState(update.State);
     }
