@@ -15,6 +15,7 @@ using Content.Shared._Starlight.Chat;
 using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Hands;
 using Content.Shared._Starlight.Medical.Body.Events;
+using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.ActionBlocker;
@@ -52,6 +53,7 @@ using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Storage;
@@ -1438,10 +1440,12 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         var tracked = _remoteUiRangeOverrideActors.ContainsKey((args.Target, args.UiKey, args.Actor));
         var isController = TryGetControlledEntity(args.Actor, out var remoteEntity);
 
+        // Allow radar acknowledgments when the remote body can't act so the server doesn't resend all docks every refresh.
         if (isController
             && !CanRemoteControlledEntityAct(remoteEntity)
             && (tracked || args.Target == remoteEntity)
-            && args.Message is not CloseBoundInterfaceMessage)
+            && args.Message is not CloseBoundInterfaceMessage
+            && !(args.UiKey is RadarConsoleUiKey.Key && args.Message is DockingPortStatesAcknowledgedMessage))
         {
             args.Cancel();
             return;
