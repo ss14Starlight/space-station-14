@@ -1,11 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: Lots of predictions for Remote Control, allowing smoother gaming experience.
-    type: Add
-  id: 411024
-  time: '2026-12-01T10:44:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7586
 - author: Cloudzvv
   changes:
   - message: Changed Tider Trenchcoat, now it has near winter coat level cold resist.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411423
   time: '2026-12-18T01:10:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7816
+- author: Cloudzvv
+  changes:
+  - message: forged pistol mag increase by 2 and forged pistol is now the same size as other pistols also increased material cost.
+    type: Tweak
+  id: 411424
+  time: '2026-12-18T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7843
 Order: -1
