@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add RDPL and compressed matter to Xenobiology.
-    type: Add
-  id: 411031
-  time: '2026-12-01T23:21:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7651
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add missing pipe for Distro in Science.
     type: Fix
   id: 411032
@@ -2799,4 +2792,11 @@ Entries:
   id: 411430
   time: '2026-12-18T05:18:07.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7882
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixes a crash when doll organs are zombified.
+    type: Fix
+  id: 411431
+  time: '2026-12-18T10:31:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7888
 Order: -1
