@@ -2,10 +2,12 @@ using System.Linq;
 using System.Numerics;
 using Robust.Server.GameObjects;
 using Robust.Server.Physics;
+using Robust.Server.Placement;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Placement;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 // ReSharper disable CheckNamespace
@@ -32,73 +34,100 @@ public sealed partial class SandboxSystem
     private List<Entity<MapGridComponent>> _grids = [];
     private readonly List<Entity<MapGridComponent>> _adjacent = [];
     private readonly List<EntityUid> _expired = [];
+    private readonly List<(Entity<MapGridComponent> Target, Entity<MapGridComponent> Other)> _pendingMerges = [];
+    private readonly HashSet<(EntityUid Grid, Vector2i Tile)> _redirectedTiles = [];
+
+    private bool CanPlace(ICommonSession session)
+        => IsSandboxEnabled || _conGroupController.CanAdminPlace(session);
 
     [SubscribeLocalEvent]
     private void OnPlacementRequestAttempt(ref PlacementRequestAttemptEvent ev)
     {
-        if (!IsSandboxEnabled && !_conGroupController.CanAdminPlace(ev.Session))
+        if (!CanPlace(ev.Session))
             ev.Cancelled = true;
+    }
+
+    [SubscribeNetworkEvent(before: new[] { typeof(PlacementSystem) })]
+    private void OnRequestPlaceTiles(RequestPlaceTilesEvent msg, EntitySessionEventArgs args)
+    {
+        _pendingMerges.Clear();
+        _redirectedTiles.Clear();
+
+        if (msg.TileType == 0 || !CanPlace(args.SenderSession))
+            return;
+
+        PruneExpiredGrids(_timing.CurTime);
+
+        // A redirected tile can make the next coordinate of a line or grid placement adjacent too,
+        // so repeat until nothing changes. Redirected coordinates are on a grid and are skipped afterwards.
+        bool changed;
+        do
+        {
+            changed = false;
+            for (var i = 0; i < msg.Coordinates.Count; i++)
+            {
+                if (!TryRedirectToAdjacentGrid(msg.Coordinates[i], out var redirected))
+                    continue;
+
+                msg.Coordinates[i] = redirected;
+                changed = true;
+            }
+        } while (changed);
     }
 
     [SubscribeLocalEvent]
     private void OnPlacementTile(PlacementTileEvent ev)
     {
         var now = _timing.CurTime;
+        PruneExpiredGrids(now);
 
+        if (ev.Tile.IsEmpty)
+        {
+            _pendingMerges.Clear();
+            return;
+        }
+
+        foreach (var change in ev.Grids)
+        {
+            if (change.CreatedGrid || _placedGrids.ContainsKey(change.Grid))
+                _placedGrids[change.Grid] = now;
+        }
+
+        foreach (var (target, other) in _pendingMerges)
+            TryMerge(target, other);
+
+        _pendingMerges.Clear();
+    }
+
+    private void PruneExpiredGrids(TimeSpan now)
+    {
         _expired.Clear();
         foreach (var (uid, time) in _placedGrids)
             if (now - time > _mergeWindow || TerminatingOrDeleted(uid))
                 _expired.Add(uid);
         foreach (var uid in _expired)
             _placedGrids.Remove(uid);
-        if (ev.Tile.IsEmpty)
-            return;
-
-        foreach (var change in ev.Grids)
-        {
-            if (!change.CreatedGrid)
-            {
-                if (_placedGrids.ContainsKey(change.Grid))
-                    _placedGrids[change.Grid] = now;
-                continue;
-            }
-
-            if (!TryMoveToAdjacentGrid(change, ev.Tile, now))
-                _placedGrids[change.Grid] = now;
-        }
     }
 
-    private bool TryMoveToAdjacentGrid(PlacementGridTiles change, Tile tile, TimeSpan now)
+    private bool TryRedirectToAdjacentGrid(NetCoordinates netCoords, out NetCoordinates redirected)
     {
-        if (!TryComp<MapGridComponent>(change.Grid, out var newGrid) || change.Indices.Count == 0)
+        redirected = netCoords;
+
+        var coords = GetCoordinates(netCoords);
+        if (!coords.IsValid(EntityManager) || HasComp<MapGridComponent>(coords.EntityId))
             return false;
 
-        var mapId = Transform(change.Grid).MapID;
-        var positions = new List<Vector2>(change.Indices.Count);
-        foreach (var index in change.Indices)
-            positions.Add(_map.GridTileToWorldPos(change.Grid, newGrid, index));
-
-        var bounds = new Box2(positions[0], positions[0]);
-        foreach (var position in positions)
-            bounds = bounds.ExtendToContain(position);
+        var mapCoords = _transform.ToMapCoordinates(coords);
+        if (mapCoords.MapId == MapId.Nullspace || _map.TryFindGridAt(mapCoords, out _, out _))
+            return false;
 
         _grids.Clear();
-        _map.FindGridsIntersecting(mapId, bounds.Enlarged(1f), ref _grids, includeMap: false);
+        _map.FindGridsIntersecting(mapCoords.MapId, Box2.CenteredAround(mapCoords.Position, new Vector2(2f)),
+            ref _grids, includeMap: false);
         _adjacent.Clear();
-        foreach (var grid in _grids)
-        {
-            if (grid.Owner == change.Grid)
-                continue;
-
-            foreach (var position in positions)
-            {
-                if (!HasAdjacentTile(grid, _map.WorldToTile(grid, grid.Comp, position)))
-                    continue;
-
-                _adjacent.Add(grid);
-                break;
-            }
-        }
+        foreach (var grid in _grids.Where(grid =>
+                    HasAdjacentTile(grid, _map.WorldToTile(grid, grid.Comp, mapCoords.Position))))
+            _adjacent.Add(grid);
 
         if (_adjacent.Count == 0)
             return false;
@@ -107,19 +136,15 @@ public sealed partial class SandboxSystem
         foreach (var grid in _adjacent.Where(grid => IsBetterTarget(grid, target)))
             target = grid;
 
-        var tiles = new List<(Vector2i, Tile)>(positions.Count);
-        foreach (var position in positions)
-            tiles.Add((_map.WorldToTile(target, target.Comp, position), tile));
-
-        _map.SetTiles(target, target.Comp, tiles);
-        Del(change.Grid);
-
-        if (_placedGrids.ContainsKey(target))
-            _placedGrids[target] = now;
-
         foreach (var grid in _adjacent.Where(grid => grid.Owner != target.Owner && _placedGrids.ContainsKey(grid)))
-            TryMerge(target, grid);
+        {
+            if (!_pendingMerges.Contains((target, grid)))
+                _pendingMerges.Add((target, grid));
+        }
 
+        var tile = _map.WorldToTile(target, target.Comp, mapCoords.Position);
+        _redirectedTiles.Add((target.Owner, tile));
+        redirected = GetNetCoordinates(_map.GridTileToLocal(target, target.Comp, tile));
         return true;
     }
 
@@ -159,8 +184,13 @@ public sealed partial class SandboxSystem
     private bool HasAdjacentTile(Entity<MapGridComponent> grid, Vector2i tile)
     {
         foreach (var offset in _cardinalOffsets)
+        {
+            if (_redirectedTiles.Contains((grid.Owner, tile + offset)))
+                return true;
+
             if (_map.TryGetTileRef(grid, grid.Comp, tile + offset, out var tileRef) && !tileRef.Tile.IsEmpty)
                 return true;
+        }
 
         return false;
     }
