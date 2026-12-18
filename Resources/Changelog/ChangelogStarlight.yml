@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add missing LV wire in Medbay.
-    type: Fix
-  id: 411014
-  time: '2026-12-01T08:32:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7629
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add missing airlock links to Bumblebee's Muta windoors.
     type: Fix
   id: 411015
@@ -2799,4 +2792,11 @@ Entries:
   id: 411413
   time: '2026-12-17T23:57:10.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7825
+- author: Mack
+  changes:
+  - message: The [Sign] Block on forms will now prioritize the name and job role from your equipped ID.
+    type: Tweak
+  id: 411414
+  time: '2026-12-18T00:33:15.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7881
 Order: -1
