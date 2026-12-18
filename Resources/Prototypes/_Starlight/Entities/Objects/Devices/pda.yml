@@ -201,6 +201,7 @@
       - NewsReaderCartridge
       - WantedListCartridge
       - NanoChatCartridge
+      - LogProbeCartridge
 
 - type: entity
   parent: BasePDA
