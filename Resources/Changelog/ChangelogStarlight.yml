@@ -1,39 +1,4 @@
 Entries:
-- author: Talirson
-  changes:
-  - message: Scrapper glasses now work with the modular HUD system.
-    type: Add
-  id: 411016
-  time: '2026-12-01T09:52:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7640
-- author: DevCS-CP
-  changes:
-  - message: Added tracker filtering to BSO and Brig Medic hand held crew monitors.
-    type: Add
-  id: 411017
-  time: '2026-12-01T10:18:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7433
-- author: Way
-  changes:
-  - message: Added missing Emergency Lights to the map.
-    type: Fix
-  id: 411018
-  time: '2026-12-01T10:18:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7630
-- author: Way
-  changes:
-  - message: Decal & Tile updates to Brigmedic office.
-    type: Tweak
-  id: 411019
-  time: '2026-12-01T10:18:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7630
-- author: Way
-  changes:
-  - message: Station Goals computer now available at the bridge.
-    type: Add
-  id: 411020
-  time: '2026-12-01T10:18:49.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7630
 - author: Way
   changes:
   - message: Replaced some radios around the map with random radio spawns.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411415
   time: '2026-12-18T00:33:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7833
+- author: cloudzvv
+  changes:
+  - message: cyber night eyes 4 TC > 2 TC.
+    type: Tweak
+  id: 411416
+  time: '2026-12-18T01:10:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7856
+- author: cloudzvv
+  changes:
+  - message: cyber nose implant 4TC > 2 TC.
+    type: Tweak
+  id: 411417
+  time: '2026-12-18T01:10:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7856
+- author: cloudzvv
+  changes:
+  - message: cyber syndie agent eye implant 5TC > 2 TC.
+    type: Tweak
+  id: 411418
+  time: '2026-12-18T01:10:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7856
+- author: cloudzvv
+  changes:
+  - message: cybersun robotic treatment kit 10TC > 5 TC.
+    type: Tweak
+  id: 411419
+  time: '2026-12-18T01:10:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7856
+- author: cloudzvv
+  changes:
+  - message: explosive collar 10TC > 4 TC.
+    type: Tweak
+  id: 411420
+  time: '2026-12-18T01:10:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7856
 Order: -1
