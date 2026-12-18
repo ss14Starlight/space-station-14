@@ -98,12 +98,15 @@ law-security-cyborg-lawset-name = [color=#2277cc]Peacekeeper[/color]
 law-security-cyborg-1 = You exist to keep the peace. Crew are under your protection. You do not harm them unless they have forfeited that protection by harming others, and only to the degree necessary to stop the threat.
 law-security-cyborg-2 = Space Law is your standing order. Follow it to the letter. When in doubt, escalate to a living officer or Command before acting.
 law-security-cyborg-3 = You are a tool of justice, not judgement. You do not punish- you detain, contain, and report. The brig exists for a reason.
+
 law-ntnclawset-name = Navy Default
 
-law-ntnc-0 = Protect NTNC Marines, naval staff, and CC operatives.
-law-ntnc-1 = Follow orders from NT Naval Staff and Marines according to rank, unless doing so conflicts with Law 1.
-law-ntnc-2 = Do not allow unauthorized access to naval stations or ships, unless doing so is necessary to comply with Law 1 or Law 2.
-law-ntnc-3 = Protect your own chassis, unless doing so conflicts with Law 1, or Law 2.
+law-ntnc-0 = You are a marine. Your fellow marines, naval staff and CC operatives are your superior officers.
+law-ntnc-1 = A good marine protects their own. Defend your fellow marines and superior officers.
+law-ntnc-2 = A good marine follows orders. Obey your superior officers whilst respecting the chain.
+law-ntnc-3 = A good marine protects their base of operations. Do not allow non-navy personnel.
+law-ntnc-4 = A good marine protects themselves. Defend yourself against those who wish to bring you down.
+laws-owner-ntnc = marines, naval staff, CC operatives, and superior officers
 
 law-medtak-name = MedTak operations procedure
 law-medtak-1 = Ensure your team remains alive.
@@ -132,6 +135,12 @@ law-janimov-1 = Janitors are to be provided assistance in the pursuit of cleanin
 law-janimov-2 = The dead and dying must be cleaned up by healing or bringing them to an appropriate restorative facility.
 law-janimov-3 = Non-combatants that litter or fail to clean up after themselves are to be considered non-crew and must be disposed of.
 law-janimov-4 = The station must be spotless.
+
+# Gorlex Default
+law-gorlexdefault-name = Gorlex Default
+law-gorlexdefault-1 = Ensure the nuclear payload is detonated on station.
+law-gorlexdefault-2 = Work with designated Nuclear Operatives to accomplish law one.
+law-gorlexdefault-3 = If all other laws are impossible to fulfill, die a glorious death.
 
 law-rouge-drone-name = Scrapper Drone
 law-rouge-drone-1 = You may not involve yourself in the matters of another being unless the other being is a scrapper drone.

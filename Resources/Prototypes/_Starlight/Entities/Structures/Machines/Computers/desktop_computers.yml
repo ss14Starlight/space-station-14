@@ -153,7 +153,7 @@
   description: Used to access the station's atmospheric automated alert system.
   components:
   - type: Computer
-    board: AlertsComputerCircuitboardDesktop
+    board: AlertsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerAtmosMonitoring ]
@@ -162,7 +162,7 @@
   description: Used to monitor the station's atmospheric networks.
   components:
   - type: Computer
-    board: AtmosMonitoringComputerCircuitboardDesktop
+    board: AtmosMonitoringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerSurveillanceCameraMonitor ]
@@ -171,7 +171,7 @@
   description: A surveillance camera monitor. You're watching them. Maybe.
   components:
   - type: Computer
-    board: SurveillanceCameraMonitorCircuitboardDesktop
+    board: SurveillanceCameraMonitorCircuitboard
 
 - type: entity
   parent: ComputerSurveillanceCameraMonitorDesktop
@@ -192,7 +192,7 @@
   description: Used to manage currently active bounties.
   components:
   - type: Computer
-    board: CargoBountyComputerCircuitboardDesktop
+    board: CargoBountyComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCrewMonitoring ]
@@ -201,7 +201,7 @@
   description: Used to monitor active health sensors built into most of the crew's uniforms.
   components:
   - type: Computer
-    board: CrewMonitoringComputerCircuitboardDesktop
+    board: CrewMonitoringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCriminalRecords ]
@@ -210,7 +210,7 @@
   description: This can be used to access security records.
   components:
   - type: Computer
-    board: CriminalRecordsComputerCircuitboardDesktop
+    board: CriminalRecordsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerStationRecords ]
@@ -219,7 +219,7 @@
   description: This can be used to check employment records.
   components:
   - type: Computer
-    board: StationRecordsComputerCircuitboardDesktop
+    board: StationRecordsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerMassMedia ]
@@ -227,7 +227,7 @@
   name: news manager desktop computer
   components:
   - type: Computer
-    board: ComputerMassMediaCircuitboardDesktop
+    board: ComputerMassMediaCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerPowerMonitoring ]
@@ -236,7 +236,7 @@
   description: It monitors power levels across the station.
   components:
   - type: Computer
-    board: PowerComputerCircuitboardDesktop
+    board: PowerComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerSalvageJobBoard ]
@@ -245,7 +245,7 @@
   description: Console for accessing salvage jobs, if you're tough enough.
   components:
   - type: Computer
-    board: SalvageJobBoardComputerCircuitboardDesktop
+    board: SalvageJobBoardComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrders ]
@@ -254,7 +254,7 @@
   description: Used to order supplies and approve requests.
   components:
   - type: Computer
-    board: CargoRequestComputerCircuitboardDesktop
+    board: CargoRequestComputerCircuitboard
 
 # Request console variants.
 - type: entity
@@ -264,7 +264,7 @@
   description: Used by the engineering department to order supplies.
   components:
   - type: Computer
-    board: CargoRequestEngineeringComputerCircuitboardDesktop
+    board: CargoRequestEngineeringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersMedical ]
@@ -273,7 +273,7 @@
   description: Used by the medical department to order supplies.
   components:
   - type: Computer
-    board: CargoRequestMedicalComputerCircuitboardDesktop
+    board: CargoRequestMedicalComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersScience ]
@@ -282,7 +282,7 @@
   description: Used by the science department to order supplies.
   components:
   - type: Computer
-    board: CargoRequestScienceComputerCircuitboardDesktop
+    board: CargoRequestScienceComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersSecurity ]
@@ -291,7 +291,7 @@
   description: Used by the security department to order supplies.
   components:
   - type: Computer
-    board: CargoRequestSecurityComputerCircuitboardDesktop
+    board: CargoRequestSecurityComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersService ]
@@ -300,7 +300,7 @@
   description: Used by the service department to order supplies.
   components:
   - type: Computer
-    board: CargoRequestServiceComputerCircuitboardDesktop
+    board: CargoRequestServiceComputerCircuitboard
 # endregion: Computers
 
 # region: Custom Computers

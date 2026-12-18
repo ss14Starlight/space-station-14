@@ -34,7 +34,7 @@ public sealed partial class DevilSystem : SharedDevilSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DevilComponent, ComponentStartup>(OnStartup, before: [typeof(DamageableSystem)]);
+        SubscribeLocalEvent<DevilComponent, MapInitEvent>(OnMapInit, before: [typeof(DamageableSystem)]);
         SubscribeLocalEvent<DevilComponent, SummonDemonicContractEvent>(OnSummonDemonicContract);
 
         SubscribeLocalEvent<DevilComponent, DevilSoulsDamnedCountChangedEvent>(OnDevilSoulsDamnedCountChanged);
@@ -43,7 +43,7 @@ public sealed partial class DevilSystem : SharedDevilSystem
         SubscribeBanish();
     }
 
-    private void OnStartup(EntityUid uid, DevilComponent devilComp, ref ComponentStartup args)
+    private void OnMapInit(EntityUid uid, DevilComponent devilComp, ref MapInitEvent args)
     {
         foreach (var action in devilComp.BaseActions) _actions.AddAction(uid, action);
 

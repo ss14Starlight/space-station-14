@@ -67,3 +67,6 @@
   components:
   - type: Contraband
     tier: Tier4
+  id: EnergyDaggerLoudBlue
+  components:
+  - type: EmpDisruptibleToggle

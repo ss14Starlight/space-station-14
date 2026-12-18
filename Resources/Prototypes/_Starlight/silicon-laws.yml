@@ -284,6 +284,30 @@
   order: 4
   lawString: law-syndimov-4
 
+- type: siliconLaw
+  id: GorlexDefault1
+  order: 1
+  lawString: law-gorlexdefault-1
+
+- type: siliconLaw
+  id: GorlexDefault2
+  order: 2
+  lawString: law-gorlexdefault-2
+
+- type: siliconLaw
+  id: GorlexDefault3
+  order: 3
+  lawString: law-gorlexdefault-3
+
+- type: siliconLawset
+  id: GorlexDefault
+  name: law-gorlexdefault-name
+  laws:
+  - GorlexDefault1
+  - GorlexDefault2
+  - GorlexDefault3
+  obeysTo: laws-owner-syndicate
+
 - type: siliconLawset
   id: SyndimovLawset
   name: law-syndimovlawset-name
@@ -571,6 +595,11 @@
   order: 3
   lawString: law-ntnc-3
 
+- type: siliconLaw
+  id: NTNC4
+  order: 4
+  lawString: law-ntnc-4
+
 - type: siliconLawset
   id: NTNCLawset
   name: law-ntnclawset-name
@@ -580,7 +609,8 @@
   - NTNC1
   - NTNC2
   - NTNC3
-  obeysTo: laws-owner-centcom
+  - NTNC4
+  obeysTo: laws-owner-ntnc
 
 # Xenoroach laws
 - type: siliconLaw

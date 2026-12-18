@@ -11,3 +11,11 @@
   - type: Contraband
     tier: Tier2
 
+  - type: Storage
+    grid:
+    - 0,0,5,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Matchstick
+        amount: 12
