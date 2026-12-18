@@ -1,18 +1,4 @@
 Entries:
-- author: Cloudzvv
-  changes:
-  - message: Changed Tider Trenchcoat, now it has near winter coat level cold resist.
-    type: Tweak
-  id: 411025
-  time: '2026-12-01T10:44:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7632
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Moved the "Ghost Roles" button outside of the "Respawn" button's dropdown on the ghost bar, and slightly restyled the ghost bar.
-    type: Tweak
-  id: 411026
-  time: '2026-12-01T19:57:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7652
 - author: FishtopherDoe
   changes:
   - message: Added some DD-22 magazines to the Emagged lathe, revolutionaries will finally get to use the Dryson more than once.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411424
   time: '2026-12-18T01:33:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7843
+- author: baltdev
+  changes:
+  - message: Dead players are now included in the teleport to the Cosmic Void on Cosmic Cult major victory, spawning as wisps.
+    type: Tweak
+  id: 411425
+  time: '2026-12-18T03:50:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7844
+- author: baltdev
+  changes:
+  - message: Players who have disconnected from the server will no longer be teleported to the Cosmic Void on Cosmic Cult major victory, and will instead simply be gibbed.
+    type: Tweak
+  id: 411426
+  time: '2026-12-18T03:50:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7844
 Order: -1
