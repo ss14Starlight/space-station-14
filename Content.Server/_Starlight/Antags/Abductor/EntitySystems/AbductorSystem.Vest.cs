@@ -44,31 +44,35 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     private void OnItemSwitch(EntityUid uid, AbductorVestComponent component, ref ItemSwitchedEvent args)
     {
 
-        if (Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
-            component.CurrentState = state;
+        if (!Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
+            return;
 
         var user = Transform(uid).ParentUid;
 
         if (state == AbductorArmorModeType.Combat)
         {
             if (TryComp<ClothingComponent>(uid, out var clothingComponent))
+            {
                 _clothing.SetEquippedPrefix(uid, "combat", clothingComponent);
 
-            if (HasComp<MobStateComponent>(user) && HasComp<StealthComponent>(user))
-            {
-                RemComp<StealthComponent>(user);
-                RemComp<StealthOnMoveComponent>(user);
+                if (_clothing.IsEquipped((uid, clothingComponent)) && HasComp<MobStateComponent>(user) && HasComp<StealthComponent>(user))
+                {
+                    RemComp<StealthComponent>(user);
+                    RemComp<StealthOnMoveComponent>(user);
+                }
             }
         }
         else
         {
             if (TryComp<ClothingComponent>(uid, out var clothingComponent))
+            {
                 _clothing.SetEquippedPrefix(uid, null, clothingComponent);
 
-            if (HasComp<MobStateComponent>(user) && !HasComp<StealthComponent>(user))
-            {
-                AddComp<StealthComponent>(user);
-                AddComp<StealthOnMoveComponent>(user);
+                if (_clothing.IsEquipped((uid, clothingComponent)) && HasComp<MobStateComponent>(user) && !HasComp<StealthComponent>(user))
+                {
+                    AddComp<StealthComponent>(user);
+                    AddComp<StealthOnMoveComponent>(user);
+                }
             }
         }
     }
@@ -89,20 +93,30 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnVestEmagged(Entity<AbductorVestComponent> ent, ref GotEmaggedEvent args)
     {
+        var vestNet = GetNetEntity(ent);
+
         if (_emag.CompareFlag(args.Type, EmagType.Interaction))
         {
             var nextMode = ent.Comp.CurrentState == AbductorArmorModeType.Combat
                 ? AbductorArmorModeType.Stealth
                 : AbductorArmorModeType.Combat;
             _itemSwitch.Switch(ent.Owner, nextMode.ToString());
+
+            var linkedConsoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
+            while (linkedConsoleQuery.MoveNext(out var consoleUid, out var consoleComp))
+            {
+                if (consoleComp.Armor != vestNet)
+                    continue;
+
+                UpdateGui(vestNet, (consoleUid, consoleComp));
+            }
+
             args.Repeatable = true;
             args.Handled = true;
         }
 
         if (!_emag.CompareFlag(args.Type, EmagType.Access))
             return;
-
-        var vestNet = GetNetEntity(ent);
         var severed = false;
 
         var consoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();

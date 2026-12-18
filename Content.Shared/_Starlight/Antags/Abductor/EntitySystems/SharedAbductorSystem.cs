@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._Starlight.Access;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared._Starlight.ItemSwitch.Components;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory.Events;
@@ -24,6 +25,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         SubscribeLocalEvent<AbductorVestComponent, ExaminedEvent>(OnVestExamine);
         SubscribeLocalEvent<AbductorVestComponent, BeingUnequippedAttemptEvent>(OnVestBeingUnequipped);
         SubscribeLocalEvent<AbductorVestComponent, BeingEquippedAttemptEvent>(OnVestBeingEquipped);
+        SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnVestItemSwitched);
 
         base.Initialize();
     }
@@ -76,6 +78,12 @@ public abstract partial class SharedAbductorSystem : EntitySystem
     {
         if (ent.Comp.Locked)
             args.Cancel();
+    }
+
+    private void OnVestItemSwitched(Entity<AbductorVestComponent> ent, ref ItemSwitchedEvent args)
+    {
+        if (Enum.TryParse<AbductorArmorModeType>(args.State, ignoreCase: true, out var state))
+            ent.Comp.CurrentState = state;
     }
 
     private void OnRemovedContainer(Entity<AbductorExperimentatorComponent> ent, ref EntRemovedFromContainerMessage args)
