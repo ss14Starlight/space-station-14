@@ -605,7 +605,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, ClothingOuterStorageBase, ClothingOuterBaseWarm ] # Blimpuf
   id: ClothingOuterCoatChefCentComm
-  name: centcomm chef's jacket
+  name: CentComm chef's jacket
   description: A distinct white and green jacket worn by the chefs at Central Command. Turns you into a walking advertisement.
   components:
   - type: Sprite

@@ -1,0 +1,152 @@
+uniform sampler2D FIELD;
+uniform highp vec2 fieldOrigin;
+uniform highp vec2 fieldAxisX;
+uniform highp vec2 fieldAxisY;
+uniform highp vec2 fieldMin;
+uniform highp float fieldSize;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+highp float hash(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec2 hash2(highp vec2 p)
+{
+    return vec2(hash(p), hash(p + vec2(19.19, 7.31)));
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float sum = 0.0;
+    highp float amp = 0.5;
+    for (int i = 0; i < 3; i++)
+    {
+        sum += vnoise(p) * amp;
+        p = p * 2.03 + vec2(17.1, 9.4);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+// Bubbles as Voronoi cells. Returns distance to the nearest centre, to the second nearest,
+// and the offset from the pixel to the nearest centre.
+highp vec4 bubbles(highp vec2 p, highp float time)
+{
+    highp vec2 cell = floor(p);
+    highp vec2 inCell = fract(p);
+    highp float d1 = 8.0;
+    highp float d2 = 8.0;
+    highp vec2 nearest = vec2(0.0);
+    for (int y = -1; y <= 1; y++)
+    {
+        for (int x = -1; x <= 1; x++)
+        {
+            highp vec2 g = vec2(float(x), float(y));
+            highp vec2 o = hash2(cell + g);
+            o = 0.5 + 0.35 * sin(time * 0.7 + 6.2831 * o);
+            highp vec2 r = g + o - inCell;
+            highp float d = dot(r, r);
+            if (d < d1)
+            {
+                d2 = d1;
+                d1 = d;
+                nearest = r;
+            }
+            else if (d < d2)
+            {
+                d2 = d;
+            }
+        }
+    }
+    return vec4(sqrt(d1), sqrt(d2), nearest);
+}
+
+highp vec2 toField(highp vec2 world)
+{
+    highp vec2 d = world - fieldOrigin;
+    return vec2(dot(d, fieldAxisX) / dot(fieldAxisX, fieldAxisX), dot(d, fieldAxisY) / dot(fieldAxisY, fieldAxisY));
+}
+
+highp vec4 sampleField(highp vec2 f)
+{
+    return texture2D(FIELD, f / fieldSize);
+}
+
+highp vec2 toLocal(highp vec2 f)
+{
+    return vec2(fieldMin.x + f.x, fieldMin.y - f.y);
+}
+
+// Thickness of the foam mass at this point, with its outline bent into lumps.
+highp float thickness(highp vec2 f, highp vec2 local, highp float time)
+{
+    highp vec2 warp = vec2(fbm(local * 1.4 + 3.0), fbm(local * 1.4 + 7.0)) - 0.5;
+    highp float amount = sampleField(f + warp * 0.3).a;
+    highp float lumps = fbm(local * 2.6 + vec2(time * 0.03, 0.0)) - 0.5;
+    return amount + lumps * 0.22;
+}
+
+void fragment()
+{
+    highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
+    highp vec2 rawField = toField(world);
+
+    // Snap to the 32 pixels per tile grid that sprites use, so the foam reads as pixel art.
+    highp vec2 rawLocal = toLocal(rawField);
+    highp vec2 local = (floor(rawLocal * 32.0) + 0.5) / 32.0;
+    highp vec2 f = rawField + vec2(local.x - rawLocal.x, rawLocal.y - local.y);
+    highp float time = mod(TIME, 600.0);
+
+    // Large bubbles with a few small ones between them.
+    highp vec4 big = bubbles(local * 3.2, time);
+    highp vec4 small = bubbles(local * 7.5 + vec2(13.0, 5.0), time * 1.4);
+    highp float dome = 1.0 - smoothstep(0.0, 0.62, big.x);
+
+    // Each bubble bulges the outline a little, so the edge is a row of round caps.
+    highp float thick = thickness(f, local, time);
+    highp float edgeValue = thick + (dome - 0.5) * 0.2;
+    highp float body = step(0.42, edgeValue);
+    highp float outline = body * (1.0 - step(0.47, edgeValue));
+
+    // Shadow under the lower edge, as if lit from above.
+    highp vec2 below = vec2(0.0, 3.0 / 32.0);
+    highp float shadow = step(0.42, thickness(f - below, local + below, time)) * (1.0 - body) * 0.3;
+
+    COLOR = vec4(0.0);
+    if (body + shadow >= 0.002)
+    {
+        highp vec4 here = sampleField(f);
+        highp vec3 tint = zFromSrgb(vec4(here.rgb / max(here.a, 0.004), 1.0)).rgb;
+        highp vec3 foam = mix(tint, vec3(1.0), 0.65);
+
+        highp float wall = 1.0 - smoothstep(0.0, 0.1, big.y - big.x);
+        highp float smallWall = 1.0 - smoothstep(0.0, 0.09, small.y - small.x);
+
+        // A glint on the upper left of each large bubble.
+        highp float glint = 1.0 - step(0.13, length(-big.zw - vec2(-0.2, 0.2)));
+        highp float twinkle = 0.6 + 0.4 * sin(time * 1.7 + hash(floor(local * 3.2 + big.zw)) * 6.2831);
+
+        highp vec3 color = foam * (0.62 + 0.38 * dome);
+        color *= 1.0 - 0.32 * wall - 0.12 * smallWall * (1.0 - wall);
+        color *= 1.0 - 0.3 * outline;
+        color = mix(color, vec3(1.0), glint * twinkle * 0.7);
+
+        highp float alpha = body * 0.95;
+        highp float total = alpha + shadow * (1.0 - alpha);
+        COLOR = vec4(color * alpha / max(total, 0.001), total);
+    }
+}

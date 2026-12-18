@@ -1,0 +1,87 @@
+- type: startingGear
+  id: NTNCHardsuitGearMedic
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineMedicFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortiumMedic
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigFilledMed
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+    pocket2: MultiFirstAidKitNTNC
+
+- type: startingGear
+  id: NTNCGearMarine
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterVestNTNC
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+
+- type: startingGear
+  id: NTNCGearMarineEVA
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterHardsuitNTNCConsortium
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+
+- type: startingGear
+  id: NTNCGearSL
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterVestNTNC
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    neck: ClothingNeckMantleDecoratedMarineSergeant
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC
+
+- type: startingGear
+  id: NTNCGearOfficer
+  equipment:
+    jumpsuit: ClothingUniformNTNCFatigues
+    back: ClothingBackpackNTNCMarineFill
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterVestNTNC
+    id: NTNCCSPDA
+    head: ClothingHeadHatBeretBlueShield
+    neck: ClothingNeckMantleDecoratedMarineMajor
+    eyes: ClothingEyesGlassesNTNC
+    ears: ClothingHeadsetAltNTNC
+    mask: ClothingMaskGasBSO
+    belt: ClothingBeltNTNCRigMarineFilled
+    gloves: ClothingHandsGlovesCombat
+    suitstorage: WeaponRifleM52
+    pocket1: IndividualFirstAidKitNTNC

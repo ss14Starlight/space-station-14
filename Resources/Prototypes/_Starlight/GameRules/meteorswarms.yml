@@ -30,8 +30,8 @@
     - AnomalyClown
     - AnomalyFlesh
     - AnomalyFlora
-    initialDelay: 600
-    baseInterval: 720
+    initialDelay: 900
+    baseInterval: 600
     minimumInterval: 360
-    escalationStep: 900
+    escalationStep: 600
     escalationMultiplier: 0.85
