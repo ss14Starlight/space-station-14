@@ -96,17 +96,6 @@
   - SurveillanceWirelessCameraAnchoredCircuitboard
 
 - type: latheRecipePack
-  id: MechBoards
-  recipes:
-  - RipleyCentralElectronics
-  - RipleyPeripheralsElectronics
-  - HonkerCentralElectronics
-  - HonkerPeripheralsElectronics
-  - HonkerTargetingElectronics
-  - HamtrCentralElectronics
-  - HamtrPeripheralsElectronics
-
-- type: latheRecipePack
   id: ShuttleBoards
   recipes:
   - ShuttleConsoleCircuitboard
