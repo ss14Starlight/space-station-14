@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Shared.Buckle.Components;
-using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -48,14 +47,7 @@ public abstract partial class SharedBuckleSystem
                 !CanBuckle(args.Dragged, args.User, uid, true, out var _, buckle))
                 return;
 
-            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.BuckleDoafterTime, new BuckleDoAfterEvent(), args.Dragged, args.Dragged, uid)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                AttemptFrequency = AttemptFrequency.EveryTick
-            };
-
-            _doAfter.TryStartDoAfter(doAfterArgs);
+            StartBuckleDoAfter((args.Dragged, buckle), (uid, component), args.User); // Starlight
         }
     }
 

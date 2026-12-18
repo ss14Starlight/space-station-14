@@ -575,6 +575,9 @@ public abstract partial class SharedBuckleSystem
         if (args.Cancelled || args.Handled || args.Target == null || args.Used == null)
             return;
 
+        if (!IsBuckleDoAfterCurrent(entity, args)) // Starlight
+            return; // Starlight
+
         args.Handled = TryBuckle(args.Target.Value, args.User, args.Used.Value, popup: false);
     }
 
@@ -587,8 +590,11 @@ public abstract partial class SharedBuckleSystem
     /// <param name="args.Used"> The chair/bed </param>
     private void BuckleDoafterEarly(Entity<BuckleComponent> entity, BuckleDoAfterEvent args, CancellableEntityEventArgs ev)
     {
-        if (args.Target == null || args.Used == null || entity.Comp.Buckled) // Starlight
+        if (args.Target == null || args.Used == null)
             return;
+
+        if (!IsBuckleDoAfterCurrent(entity, args) || (entity.Comp.Buckled && _gameTiming.CurTime - args.DoAfter.StartTime < args.UnbuckleDelay)) // Starlight
+            return; // Starlight
 
         if (TryComp<CuffableComponent>(args.Target, out var targetCuffableComp) && targetCuffableComp.CuffedHandCount > 0
             || _mobState.IsIncapacitated(args.Target.Value) || _mobState.IsSoftCritical(args.Target.Value) ) //starlight change
