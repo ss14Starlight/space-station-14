@@ -1,18 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: Disabled felionoid pounce until it is either balanced as a combat action or requires an accept prompt.
-    type: Remove
-  id: 411043
-  time: '2026-12-02T05:33:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7664
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added a Station Goals console to the Bridge.
-    type: Add
-  id: 411044
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
 - author: Makeshift
   changes:
   - message: (Downpour) Added a Breaking News console to the Reporter's Office.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411442
   time: '2026-12-18T11:04:05.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7890
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Added the fluid ducts to the plastic quickcraft menu.
+    type: Add
+  id: 411443
+  time: '2026-12-18T11:24:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7772
+- author: MyAccountIgnitesOften
+  changes:
+  - message: Modified the fluid duct recipe names.
+    type: Tweak
+  id: 411444
+  time: '2026-12-18T11:24:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7772
 Order: -1
