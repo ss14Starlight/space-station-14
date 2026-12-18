@@ -350,7 +350,7 @@ namespace Content.Client.Popups
             /// The original EntityCoordinates of the label.
             /// </summary>
             public EntityCoordinates InitialPos = coordinates;
-            
+
             // Starlight start
             /// <summary>
             /// The entity the popup was anchored on, if any.
