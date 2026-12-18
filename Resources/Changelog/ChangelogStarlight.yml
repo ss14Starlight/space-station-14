@@ -1,53 +1,4 @@
 Entries:
-- author: Hot Mic
-  changes:
-  - message: (Flotilla) Add missing pipe for Distro in Science.
-    type: Fix
-  id: 411032
-  time: '2026-12-01T23:21:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7651
-- author: Floximo & Enzymes
-  changes:
-  - message: Felinoids get a message on being fully rested (once until wakeup).
-    type: Add
-  id: 411033
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: Felinoids get a message on not having 2 free hands and 2 feet for pounce.
-    type: Add
-  id: 411034
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: Cuffing now requires 2 free hands on the entity being cuffed.
-    type: Fix
-  id: 411035
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: Scram now untangles from other entity before executing, stopping graphic and mechanical issues.
-    type: Fix
-  id: 411036
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: Gluing yourself to someone else will make you also unable to act, until the glue is removed.
-    type: Fix
-  id: 411037
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
-- author: Floximo & Enzymes
-  changes:
-  - message: A mapping issue involving SonarDamageThresholdComponent was solved.
-    type: Fix
-  id: 411038
-  time: '2026-12-02T00:40:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7606
 - author: Floximo & Enzymes
   changes:
   - message: Magboots now prevent the possible knockdown from pounce.
@@ -2799,4 +2750,53 @@ Entries:
   id: 411431
   time: '2026-12-18T10:31:26.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7888
+- author: wonderfulnewworld
+  changes:
+  - message: You now need a wrench to remove vehicle parts.
+    type: Tweak
+  id: 411432
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: There is now a doafter for all unbuckle actions.
+    type: Tweak
+  id: 411433
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: Buckling an already buckled person to a different object now takes the time it would've taken to unbuckle them from the original object and adds the time it would take to buckle them to the new one.
+    type: Tweak
+  id: 411434
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: Fultons now detach tow cables before deploying.
+    type: Fix
+  id: 411435
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: Wheelchair users can now actually pull things.
+    type: Fix
+  id: 411436
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: You won't randomly be teleported halfway to the destination if you get pulled into a portal by a towing rope.
+    type: Fix
+  id: 411437
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
+- author: wonderfulnewworld
+  changes:
+  - message: You can no longer get on a roller chair that's being tethered.
+    type: Fix
+  id: 411438
+  time: '2026-12-18T10:31:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7886
 Order: -1
