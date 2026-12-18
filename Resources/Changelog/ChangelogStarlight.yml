@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: (Flotilla) Add plumbing pipeline from Xenobiology chambers to the plumbing tank at Xenobiology.
-    type: Add
-  id: 411030
-  time: '2026-12-01T23:21:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7651
-- author: Hot Mic
-  changes:
   - message: (Flotilla) Add RDPL and compressed matter to Xenobiology.
     type: Add
   id: 411031
@@ -2799,4 +2792,11 @@ Entries:
   id: 411429
   time: '2026-12-18T04:11:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7861
+- author: cloudzvv
+  changes:
+  - message: bio recycler and bio fabricator are now lubeable.
+    type: Tweak
+  id: 411430
+  time: '2026-12-18T05:18:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7882
 Order: -1
