@@ -159,10 +159,6 @@
   components:
   - type: ItemBorgModule
     hands:
-    - !CombineIndex:5 hand: # PowerCellHigh slot
-        blacklist:
-          tags:
-          - MechReactor
     - hand:
         emptyRepresentative: ClothingHeadHatTophat
         emptyLabel: borg-slot-clothing-empty

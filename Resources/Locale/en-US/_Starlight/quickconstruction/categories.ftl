@@ -15,7 +15,6 @@ quickconstruction-category-steel-sofas = sofas
 
 quickconstruction-category-wood-furniture-storage = furniture & storage
 quickconstruction-category-wood-seating = seating
-quickconstruction-category-wood-pews = pews
 quickconstruction-category-wood-shelving = shelves & displays
 quickconstruction-category-wood-structures = structures
 quickconstruction-category-wood-fences = fences
