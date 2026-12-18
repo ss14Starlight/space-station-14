@@ -1,11 +1,4 @@
 Entries:
-- author: FishtopherDoe
-  changes:
-  - message: Added some DD-22 magazines to the Emagged lathe, revolutionaries will finally get to use the Dryson more than once.
-    type: Add
-  id: 411027
-  time: '2026-12-01T20:19:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7644
 - author: Hot Mic
   changes:
   - message: (Flotilla) Add plumbing drain to each Artifact chamber.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411426
   time: '2026-12-18T03:50:08.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7844
+- author: Swonki
+  changes:
+  - message: New wrecks!
+    type: Add
+  id: 411427
+  time: '2026-12-18T04:11:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7871
 Order: -1
