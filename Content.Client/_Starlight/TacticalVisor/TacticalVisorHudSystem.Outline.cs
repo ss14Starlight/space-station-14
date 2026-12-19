@@ -1,7 +1,5 @@
 using System.Numerics;
 using Content.Shared._Starlight.TacticalVisor;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
@@ -65,18 +63,7 @@ public sealed partial class TacticalVisorHudSystem
     }
 
     internal TacticalVisorCondition GetMarkerCondition(EntityUid wearer)
-    {
-        // Other squads only need the state of a sprite the client already has.
-        if (!TryComp<MobStateComponent>(wearer, out var mob))
-            return TacticalVisorCondition.Unknown;
-
-        return mob.CurrentState switch
-        {
-            MobState.Dead => TacticalVisorCondition.Dead,
-            MobState.Critical or MobState.SoftCritical => TacticalVisorCondition.Critical,
-            _ => TacticalVisorCondition.Healthy,
-        };
-    }
+        => _visors.ReadCondition(wearer);
 
     internal void DrawTeammateOutline(EntityUid wearer, EntityUid visor, in OverlayDrawArgs args,
         TacticalVisorContact contact, Vector2 target, Matrix3x2 projection)

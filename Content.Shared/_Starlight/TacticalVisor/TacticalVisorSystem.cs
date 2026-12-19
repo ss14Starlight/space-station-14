@@ -2,21 +2,27 @@ using System.Text.RegularExpressions;
 using Content.Shared.Access.Systems;
 using Content.Shared.Actions;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Emp;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Verbs;
 
 namespace Content.Shared._Starlight.TacticalVisor;
 
-/// <summary>Handles the worn visor's power controls and reads the ID shown on both the HUD and squad roster.</summary>
+/// <summary>Handles visor power controls and reads the wearer's ID and condition for the HUD.</summary>
 public sealed partial class TacticalVisorSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedIdCardSystem _cards = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
 
     private static readonly Regex LineBreaks = new(@"\r\n|[\r\n\f\u0085\u2028\u2029]");
@@ -29,6 +35,34 @@ public sealed partial class TacticalVisorSystem : EntitySystem
         => Transform(visor).ParentUid == wearer
             && TryComp<ClothingComponent>(visor, out var clothing)
             && _inventory.InSlotWithAnyFlags(visor, clothing.Slots);
+
+    /// <summary>Used for squad reports on the server and visible allied markers on the client.</summary>
+    public TacticalVisorCondition ReadCondition(EntityUid wearer)
+    {
+        if (!TryComp<MobStateComponent>(wearer, out var mob))
+            return TacticalVisorCondition.Unknown;
+
+        return mob.CurrentState switch
+        {
+            MobState.Dead => TacticalVisorCondition.Dead,
+            MobState.Critical or MobState.SoftCritical => TacticalVisorCondition.Critical,
+            MobState.Alive when IsHurt(wearer) => TacticalVisorCondition.Hurt,
+            MobState.Alive => TacticalVisorCondition.Healthy,
+            _ => TacticalVisorCondition.Unknown,
+        };
+    }
+
+    private bool IsHurt(EntityUid wearer)
+    {
+        var damage = _damageable.GetTotalDamage(wearer);
+        if (damage <= 0 || !TryComp<MobThresholdsComponent>(wearer, out var thresholds)
+            || !_thresholds.TryGetNextState(wearer, MobState.Alive, out var next, thresholds))
+            return false;
+
+        // Health alerts are private to the wearer. Match HumanHealth's 0–4 scale, where POOR starts at 2.
+        var limit = _thresholds.GetThresholdForState(wearer, next.Value, thresholds);
+        return limit > 0 && MathF.Round((damage / limit).Float() * 4) >= 2;
+    }
 
     public (string Name, string Job) ReadIdentity(EntityUid wearer)
     {

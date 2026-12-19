@@ -38,7 +38,7 @@ internal static class TacticalVisorColors
         ? ForRole(contact.Role, contact.Fireteam) : ForCondition(contact.Condition);
 
     public static Color ForOtherSquad(TacticalVisorCondition condition)
-        => condition is TacticalVisorCondition.Critical or TacticalVisorCondition.Dead ? ForCondition(condition) : Color.White;
+        => condition is TacticalVisorCondition.Healthy or TacticalVisorCondition.Unknown ? Color.White : ForCondition(condition);
 
     public static Color ForName(TacticalVisorContact contact)
         => contact.UsesFireteams ? ForOutline(contact) : ForCondition(contact.Condition);

@@ -18,6 +18,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
     private Dictionary<int, TacticalVisorSquad> _squads = new();
     private Dictionary<int, bool> _squadModels = new();
     private bool _updating;
+    private bool _movePending;
     private int _retries;
     private float? _retryIn;
 
@@ -55,8 +56,6 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
                 platoon = createIn;
             }
 
-            // Until the server confirms the move, other orders would still refer to the old squad.
-            SetMovePending(true);
             SendOrder(new TacticalVisorMoveMessage(row.Visor, row.Squad, destination, platoon));
         };
         FireteamSelect.OnItemSelected += args =>
@@ -88,18 +87,28 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
     public void RequestRoster() => SendOrder(new TacticalVisorRequestRosterMessage());
 
-    private void SetMovePending(bool pending)
+    private void UpdateOrderControls()
     {
-        SquadSelect.Disabled = pending;
-        RoleSelect.Disabled = pending || _selected?.Squad == TacticalVisorMoveMessage.Unassigned;
-        FireteamSelect.Disabled = pending;
-        OfficerSelect.Disabled = pending;
-        LockOrders.Disabled = pending;
-        Release.Disabled = pending;
+        SquadSelect.Disabled = _movePending;
+        RoleSelect.Disabled = _movePending || _selected?.Squad == TacticalVisorMoveMessage.Unassigned;
+        FireteamSelect.Disabled = _movePending;
+        OfficerSelect.Disabled = _movePending;
+        LockOrders.Disabled = _movePending;
     }
 
     private void SendOrder(BoundUserInterfaceMessage order)
     {
+        // Until the server replies, an order could refer to the visor's previous squad.
+        if (_movePending && order is not TacticalVisorRequestRosterMessage)
+            return;
+
+        if (order is TacticalVisorMoveMessage)
+        {
+            _movePending = true;
+            Release.ResetConfirmation(disabled: true);
+            UpdateOrderControls();
+        }
+
         _retries = 0;
         _retryIn = 2f;
         OrderIssued?.Invoke(order);
@@ -129,6 +138,11 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         var rows = roster.Rows;
         var first = Roster.Count == 0;
         _retryIn = null;
+        var moveCompleted = _movePending;
+        _movePending = false;
+        if (moveCompleted)
+            Release.Disabled = false;
+
         var selected = _selected?.Visor;
         if (first && rows.Length > 0)
             selected = rows[0].Visor;
@@ -181,7 +195,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
             _selected = null;
             Assignment.Visible = false;
         }
-        else if (_selected != selection || squadsChanged || SquadSelect.Disabled || LockOrders.Pressed != selection.Value.Locked)
+        else if (_selected != selection || squadsChanged || moveCompleted || LockOrders.Pressed != selection.Value.Locked)
             SelectVisor(selection.Value);
     }
 
@@ -230,14 +244,12 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
     private void SelectVisor(TacticalVisorConsoleRow row)
     {
-        if (_selected?.Visor != row.Visor && Release.IsConfirming)
-        {
-            Release.IsConfirming = false;
-            Release.Text = Loc.GetString("tactical-visor-console-release");
-        }
+        if (_selected?.Visor != row.Visor || _selected?.Squad != row.Squad)
+            Release.ResetConfirmation(disabled: _movePending);
+
         _selected = row;
         Assignment.Visible = true;
-        SetMovePending(false);
+        UpdateOrderControls();
         var name = Loc.GetString("tactical-visor-console-unit", ("number", row.Number), ("name", row.Name));
         SelectedVisor.Text = WithModel(name, row.UsesFireteams);
         SelectedVisor.ToolTip = SelectedVisor.Text;

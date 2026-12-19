@@ -25,3 +25,5 @@
     interfaces:
       enum.TacticalVisorUiKey.Administration:
         type: TacticalVisorConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

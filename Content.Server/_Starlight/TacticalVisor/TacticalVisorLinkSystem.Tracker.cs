@@ -1,11 +1,8 @@
 using Content.Shared._Starlight.TacticalVisor;
-using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
 using Robust.Shared.Collections;
 using Robust.Shared.Timing;
 
@@ -15,7 +12,6 @@ public sealed partial class TacticalVisorLinkSystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private DamageableSystem _damageable = default!;
 
     private static readonly TimeSpan TrackerInterval = TimeSpan.FromSeconds(0.5);
     private TimeSpan _nextTrackerUpdate;
@@ -92,7 +88,7 @@ public sealed partial class TacticalVisorLinkSystem
             _contacts.Add(new TacticalVisorContact(
                 GetNetEntity(visor), link.RegisteredName ?? Loc.GetString("tactical-visor-unregistered"), link.Role,
                 online ? GetNetEntity(wearer) : null, online ? _transform.GetMapCoordinates(wearer) : null,
-                online ? ReadCondition(wearer, link.UsesFireteams) : TacticalVisorCondition.Unknown,
+                online ? _visors.ReadCondition(wearer) : TacticalVisorCondition.Unknown,
                 link.UsesFireteams, link.ActiveFireteam, assignment?.Locked == true, assignment?.Officer ?? TacticalVisorOfficer.None));
         }
 
@@ -176,22 +172,6 @@ public sealed partial class TacticalVisorLinkSystem
             tracker.Markers = console.Markers;
             DirtyField(wearer, tracker, nameof(tracker.Markers));
         }
-    }
-
-    private TacticalVisorCondition ReadCondition(EntityUid wearer, bool usesFireteams)
-    {
-        if (!TryComp<MobStateComponent>(wearer, out var mob))
-            return TacticalVisorCondition.Unknown;
-
-        return mob.CurrentState switch
-        {
-            MobState.Dead => TacticalVisorCondition.Dead,
-            MobState.Critical or MobState.SoftCritical => TacticalVisorCondition.Critical,
-            MobState.Alive when usesFireteams => TacticalVisorCondition.Healthy,
-            MobState.Alive when TryComp<DamageableComponent>(wearer, out var damage) =>
-                _damageable.GetTotalDamage((wearer, damage)) > 0 ? TacticalVisorCondition.Hurt : TacticalVisorCondition.Healthy,
-            _ => TacticalVisorCondition.Unknown,
-        };
     }
 
     [SubscribeLocalEvent]

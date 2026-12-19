@@ -19,6 +19,7 @@ public sealed partial class TacticalVisorOverlay
     private readonly string _interference = Loc.GetString("tactical-visor-jammed");
     private readonly string _awaitingMembers = Loc.GetString("tactical-visor-awaiting-members");
     private readonly string _rangeSample = Loc.GetString("tactical-visor-squad-range", ("meters", 999));
+    private readonly string _hurt = Loc.GetString("tactical-visor-squad-triage", ("condition", nameof(TacticalVisorCondition.Hurt)));
     private readonly string _critical = Loc.GetString("tactical-visor-squad-triage", ("condition", nameof(TacticalVisorCondition.Critical)));
     private readonly string _dead = Loc.GetString("tactical-visor-squad-triage", ("condition", nameof(TacticalVisorCondition.Dead)));
     private TacticalVisorMarker[] _markers = [];
@@ -168,11 +169,13 @@ public sealed partial class TacticalVisorOverlay
             _hud.DrawOutline(args, peer, target, projection, color);
             var alert = condition switch
             {
+                TacticalVisorCondition.Hurt => _hurt,
                 TacticalVisorCondition.Critical => _critical,
                 TacticalVisorCondition.Dead => _dead,
                 _ => null,
             };
-            DrawSquadId(screen, target, bounds, headHeight, scale, _designations[i], color, alert != null, alert);
+            var down = condition is TacticalVisorCondition.Critical or TacticalVisorCondition.Dead;
+            DrawSquadId(screen, target, bounds, headHeight, scale, _designations[i], color, down, alert);
         }
     }
 
