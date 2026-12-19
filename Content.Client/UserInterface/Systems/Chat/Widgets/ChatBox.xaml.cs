@@ -118,7 +118,13 @@ public partial class ChatBox : UIWidget
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
-        Repopulate();
+        Contents.Clear();
+        RepeatQueue.Clear(); // Starlight: Chat stacking - indexes are invalid after clearing
+
+        foreach (var message in _controller.History)
+        {
+            OnMessageAdded(message.Item2);
+        }
 
         if (active)
         {
