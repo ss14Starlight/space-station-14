@@ -147,6 +147,16 @@
     - !type:RemCompsEffect
       components:
         - FireBreath
+    - !type:OverrideCompsEffect
+      components:
+        - type: MeleeWeapon
+          soundHit:
+            collection: AlienClaw
+          angle: 30
+          animation: WeaponArcClaw
+          damage:
+            types:
+              Slash: 8
   requirements:
     - !type:SpeciesRequirement
       species:
