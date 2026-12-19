@@ -4,13 +4,6 @@
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/_Starlight/Items/Handling/matchbox_pickup.ogg
-
-- type: !PartialOnly entity
-  id: GorlexMatchbox
-  components:
-  - type: Contraband
-    tier: Tier2
-
   - type: Storage
     grid:
     - 0,0,5,1
@@ -19,3 +12,15 @@
       storagebase:
         id: Matchstick
         amount: 12
+
+- type: !PartialOnly entity
+  id: GorlexMatchbox
+  components:
+  - type: Contraband
+    tier: Tier2
+
+- type: !PartialOnly entity
+  id: GorlexMatchstick
+  components:
+  - type: Contraband
+    tier: Tier2

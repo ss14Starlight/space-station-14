@@ -15,5 +15,13 @@
   - type: ExplosionResistance
     damageCoefficient: 0.90
   - type: ArmorSparkEffect
+  - type: Stainable
+    clothingVisuals: !Clear
+      outerClothing:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: armorblood
+    iconVisuals: !Clear
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: armorbloodicon
   - type: Contraband
     tier: Tier4
