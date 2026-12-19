@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added station goals console to bridge.
-    type: Add
-  id: 411134
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added janicart to janitor.
     type: Add
   id: 411135
@@ -2799,4 +2792,11 @@ Entries:
   id: 411533
   time: '2026-12-19T22:40:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7911
+- author: cloudzvv
+  changes:
+  - message: added the syndicate fulton briefcase inside the uplink for 2 TC , it comes with 5 fultons and one beacon.
+    type: Add
+  id: 411534
+  time: '2026-12-19T23:16:54.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7895
 Order: -1
