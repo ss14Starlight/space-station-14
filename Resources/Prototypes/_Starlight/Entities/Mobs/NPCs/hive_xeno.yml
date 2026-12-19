@@ -211,13 +211,6 @@
       types:
         Slash: 55
         Structural: 110
-  - type: FootstepModifier
-    footstepSoundCollection:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
-      params:
-        volume: 4
-        pitch: 0.3
-        variation: 0.025
   - type: StaminaDamageOnHit
     damage: 50
   - type: MeleeThrowOnHit
