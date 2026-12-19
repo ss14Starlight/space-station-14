@@ -1,18 +1,4 @@
 Entries:
-- author: Makeshift
-  changes:
-  - message: (Elkridge) Mining maints door is now only mining access.
-    type: Fix
-  id: 411064
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed the wanted list clipping into the wanted person details on the PDA's wanted list application.
-    type: Fix
-  id: 411065
-  time: '2026-12-02T11:41:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7668
 - author: MyAccountIgnitesOften
   changes:
   - message: Replaced the mantis blade in the hard argocyte exped loot pool with the left and right mantis blade arms.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411463
   time: '2026-12-19T10:58:53.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7265
+- author: Rinary
+  changes:
+  - message: Added base mechs implementation, now it works on vehicles system.
+    type: Add
+  id: 411464
+  time: '2026-12-19T21:13:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7824
+- author: Rinary
+  changes:
+  - message: Added Ripley and his Clamp.
+    type: Add
+  id: 411465
+  time: '2026-12-19T21:13:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7824
 Order: -1
