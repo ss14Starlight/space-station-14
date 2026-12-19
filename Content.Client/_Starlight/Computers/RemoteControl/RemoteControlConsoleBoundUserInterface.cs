@@ -7,6 +7,8 @@ using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._DEN.QuickConstruction.Events;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Actions.Components;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws.Components;
 using JetBrains.Annotations;
@@ -30,6 +32,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
     private readonly IPlayerManager _playerManager = IoCManager.Resolve<IPlayerManager>();
     private readonly IGameTiming _gameTiming = IoCManager.Resolve<IGameTiming>();
     private EyeLerpingSystem? _eyeLerpingSystem;
+    private SharedHandsSystem? _handsSystem;
     private RemoteControlInterface _remoteControl = default!;
     private RemoteControlConsoleWindow? _window;
     private EntityUid? _remoteEntity;
@@ -50,6 +53,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         _remoteControl = EntMan.System<RemoteControlInterface>();
         _remoteControl.InteractionRequested += OnRemoteMenuInteraction;
         _remoteControl.ItemConstructionRequested += OnRemoteItemConstruction;
+        _remoteControl.RemoteEquipmentStateChanged += OnRemoteEquipmentStateChanged;
         _window = this.CreatePopOutableWindow<RemoteControlConsoleWindow>(EntMan);
         _window.ToggleControl += ToggleControl;
         _window.SettingsRequested += OpenSettings;
@@ -65,6 +69,11 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         _window.InitializeViewport();
         _remoteControl.SetStatusWindow(_window);
         _window.OnFinalClose += OnWindowClosed;
+        if (_handsSystem is null)
+        {
+            _handsSystem = EntMan.System<SharedHandsSystem>();
+            _handsSystem.OnHandSetActive += OnRemoteHandSetActive;
+        }
     }
 
     private void OnWindowClosed()
@@ -176,6 +185,18 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
         if (_remoteEntity is { } remoteEntity && _window is { Disposed: false } window)
             window.RefreshPredictedRemoteHands(remoteEntity);
+    }
+
+    private void OnRemoteHandSetActive(Entity<HandsComponent>? entity)
+    {
+        if (entity is { } hands && hands.Owner == _remoteEntity && _window is { Disposed: false } window)
+            window.RefreshPredictedRemoteHands(hands.Owner);
+    }
+
+    private void OnRemoteEquipmentStateChanged(EntityUid remoteEntity)
+    {
+        if (remoteEntity == _remoteEntity && _window is { Disposed: false })
+            Update();
     }
 
     private void RefreshActions()
@@ -397,8 +418,11 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         {
             var window = _window;
             _window = null;
+            _handsSystem?.OnHandSetActive -= OnRemoteHandSetActive;
+            _handsSystem = null;
             _remoteControl.InteractionRequested -= OnRemoteMenuInteraction;
             _remoteControl.ItemConstructionRequested -= OnRemoteItemConstruction;
+            _remoteControl.RemoteEquipmentStateChanged -= OnRemoteEquipmentStateChanged;
             _remoteControl.SetViewedEntity(null);
             _remoteControl.SetStatusWindow(null);
             if (_controlling
