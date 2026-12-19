@@ -24,3 +24,9 @@ stamp-slot-component-slot-name-stamp = Stamp
 paper-check-blank-button = ☐ Blank
 paper-check-check-button = ✔ Check
 paper-check-cross-button = ✖ Cross
+
+verb-categories-copy-signature = Copy Signature
+signature-copier-verb-numbered = {$name} ({$number})
+signature-copier-copied = You copy {$name}'s signature.
+signature-copier-clear-verb = Clear Copied Signature
+signature-copier-cleared = You clear the copied signature.

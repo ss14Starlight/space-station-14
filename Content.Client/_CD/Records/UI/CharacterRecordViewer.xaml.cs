@@ -380,6 +380,8 @@ public sealed partial class CharacterRecordViewer : FancyWindow
         RecordContainerHeight.Text = cr.Height > 0 ? cr.Height + " " + UnitConversion.GetImperialDisplayLength(cr.Height) : unknown; // Starlight-edit
         RecordContainerWeight.Text = cr.Weight > 0 ? cr.Weight + " " + UnitConversion.GetImperialDisplayMass(cr.Weight) : unknown; // Starlight-edit
         RecordContainerContactName.SetValue(cr.EmergencyContactName);
+        RecordContainerSignature.Drawing = record.Signature; // Starlight
+        RecordContainerSignatureBox.Visible = record.Signature != ""; // Starlight
 
         RecordContainerEmployment.Visible = false;
         RecordContainerMedical.Visible = false;

@@ -10,6 +10,8 @@
     xmlns:starlightHumanoid="clr-namespace:Content.Client._Starlight.Humanoid"
     xmlns:antags="clr-namespace:Content.Client._Moffstation.Antags.UI"
     xmlns:sc="clr-namespace:Content.Client._Starlight.UserInterface.Controls"
+    xmlns:slPaper="clr-namespace:Content.Client._Starlight.Paper.UI"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     HorizontalExpand="True">
     <!--  Left side  -->
     <BoxContainer Margin="8" HorizontalExpand="True" Orientation="Vertical" SeparationOverride="8">
@@ -71,6 +73,16 @@
                     <BoxContainer Name="CSpeciesLoadout" Orientation="Horizontal" SeparationOverride="8">
                         <Label Text="{Loc 'humanoid-profile-editor-species-loadout'}" SetWidth="190" VAlign="Center" ClipText="True" />
                         <Button Name="SpeciesLoadout" Text="{Loc 'humanoid-profile-editor-species-loadout-select'}" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc 'humanoid-profile-editor-signature-label'}" ToolTip="{Loc 'humanoid-profile-editor-signature-tooltip'}" MouseFilter="Pass" SetWidth="190" VAlign="Top" ClipText="True" />
+                        <PanelContainer>
+                            <PanelContainer.PanelOverride>
+                                <gfx:StyleBoxFlat BackgroundColor="#F2EEE3" />
+                            </PanelContainer.PanelOverride>
+                            <slPaper:SignatureDrawingControl Name="SignatureEdit" Editable="True" />
+                        </PanelContainer>
+                        <Button Name="SignatureClearButton" Text="{Loc 'humanoid-profile-editor-signature-clear'}" VerticalAlignment="Top" />
                     </BoxContainer>
                     <PanelContainer StyleClasses="LowDivider" Margin="0 4" />
                     <BoxContainer Name="SizeSlot" Orientation="Vertical">

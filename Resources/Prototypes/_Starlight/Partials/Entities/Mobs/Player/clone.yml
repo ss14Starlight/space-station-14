@@ -1,0 +1,4 @@
+- type: !PartialOnly cloningSettings
+  id: Body
+  components:
+  - CustomSignature

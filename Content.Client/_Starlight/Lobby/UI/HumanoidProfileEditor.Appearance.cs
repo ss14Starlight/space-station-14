@@ -111,6 +111,12 @@ public sealed partial class HumanoidProfileEditor
         SetDirty();
     }
 
+    private void SetSignature(string signature)
+    {
+        Profile = Profile?.WithSignature(signature);
+        SetDirty();
+    }
+
     private void SetCharacterWidth(float newWidth)
     {
         if (Profile is null)
