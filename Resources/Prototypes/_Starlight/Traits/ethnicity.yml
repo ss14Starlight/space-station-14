@@ -74,32 +74,6 @@
         - NeoElf
 
 - type: trait
-  id: Drakari
-  name: trait-ethnicity-reptilian-drakari-name
-  description: trait-ethnicity-reptilian-drakari-desc
-  category: EthnicityTraits
-  cost: 1
-  effects:
-    - !type:LanguageEffect
-      languagesSpoken:
-        - Draconic
-      languagesUnderstood:
-        - Draconic
-  requirements:
-    - !type:SpeciesRequirement
-      species:
-        - Reptilian
-        - NeoReptilian
-    - !type:TraitsRequirement
-      traits:
-        - Amphibii
-      inverted: true
-    - !type:TraitsRequirement
-      traits:
-        - lizardborn
-      inverted: true
-
-- type: trait
   id: Amphibii
   name: trait-ethnicity-reptilian-amphibii-name
   description: trait-ethnicity-reptilian-amphibii-desc
@@ -142,10 +116,6 @@
         - NeoReptilian
     - !type:TraitsRequirement
       traits:
-        - Drakari
-      inverted: true
-    - !type:TraitsRequirement
-      traits:
         - lizardborn
       inverted: true
     - !type:TraitsRequirement
@@ -169,10 +139,6 @@
       species:
         - Reptilian
         - NeoReptilian
-    - !type:TraitsRequirement
-      traits:
-        - Drakari
-      inverted: true
     - !type:TraitsRequirement
       traits:
         - Amphibii
