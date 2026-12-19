@@ -34,11 +34,7 @@ public sealed class MechClampTest : InteractionTest
         return SEntMan.SpawnAttachedTo(proto, coords);
     }
 
-    private void Click(EntityUid mech, EntityUid target)
-    {
-        Server.System<SharedInteractionSystem>()
-            .UserInteraction(mech, SEntMan.GetComponent<TransformComponent>(target).Coordinates, target);
-    }
+    private void Click(EntityUid mech, EntityUid target) => Server.System<SharedInteractionSystem>().UserInteraction(mech, SEntMan.GetComponent<TransformComponent>(target).Coordinates, target);
 
     [Test]
     public async Task PacifiedPilotCanNotSqueeze()
