@@ -132,13 +132,15 @@ public partial class ChatBox : UIWidget
         Contents.Clear();
         RepeatQueue.Clear(); // Starlight: Chat stacking - indexes are invalid after clearing
 
+        // Starlight start
         foreach (var child in Contents.Children.ToArray())
         {
-            if (child.Name != "_v_scroll")
+            if (child.Name is not ("_v_scroll" or "scrollLiveBtn"))
             {
                 Contents.RemoveChild(child);
             }
         }
+        // Starlight end
 
         foreach (var message in _controller.History)
         {
