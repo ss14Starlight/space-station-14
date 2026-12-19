@@ -89,3 +89,91 @@
     - !type:SpeciesRequirement
       species:
         - Reptilian
+        - NeoReptilian
+    - !type:TraitsRequirement
+      traits:
+        - Amphibii
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - lizardborn
+      inverted: true
+
+- type: trait
+  id: Amphibii
+  name: trait-ethnicity-reptilian-amphibii-name
+  description: trait-ethnicity-reptilian-amphibii-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken:
+        - AmphibiiLanguage
+      languagesUnderstood:
+        - AmphibiiLanguage
+      removeLanguagesSpoken:
+        - Draconic
+      removeLanguagesUnderstood:
+        - Draconic
+    - !type:AddCompsEffect
+      components:
+        - type: TemperatureSensitive
+          modifiers:
+            coefficients:
+              Cold: 1.25
+          coldTemperatureMultiplier: 1.25
+          coldThresholdShift: 20
+    - !type:AddCompsEffect
+      components:
+        - type: AmphibiiPorous
+    - !type:AddCompsEffect
+      components:
+        - type: AmphibiiRegen
+    - !type:RemCompsEffect
+      components:
+        - ThickScales
+    - !type:RemCompsEffect
+      components:
+        - FireBreath
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+        - NeoReptilian
+    - !type:TraitsRequirement
+      traits:
+        - Drakari
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - lizardborn
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - ColdSensitive
+        - HeatSensitive
+      inverted: true
+
+- type: trait
+  id: lizardborn
+  name: trait-ethnicity-reptilian-lizardborn-name
+  description: trait-ethnicity-reptilian-lizardborn-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:RemCompsEffect
+      components:
+        - FireBreath
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+        - NeoReptilian
+    - !type:TraitsRequirement
+      traits:
+        - Drakari
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - Amphibii
+      inverted: true

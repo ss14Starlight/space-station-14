@@ -43,6 +43,7 @@
       - Thaveyan
       - VoxPidgin
       - Xeno
+      - AmphibiiLanguage
       understands:
       - Aielic
       - Bubblish
@@ -68,6 +69,7 @@
       - Thaveyan
       - VoxPidgin
       - Xeno
+      - AmphibiiLanguage
   # Starlight end
 
 - type: startingGear
