@@ -54,7 +54,7 @@ namespace Content.Shared.Humanoid.Markings
         public string? TraitRestriction { get; private set; }
 
         [DataField("traitBlacklist")]
-        public string? TraitBlacklist { get; private set; }
+        public string[]? TraitBlacklist { get; private set; }
         //# endregion starlight
 
         public Marking AsMarking()

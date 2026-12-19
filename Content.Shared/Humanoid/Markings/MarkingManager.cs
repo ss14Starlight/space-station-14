@@ -221,8 +221,12 @@ namespace Content.Shared.Humanoid.Markings
                     if(marking.TraitRestriction != null && marking.TraitRestriction == trait.Id){
                         TraitCheck = true;
                     }
-                    if(marking.TraitBlacklist != null && marking.TraitBlacklist == trait.Id){
-                        continue;
+                    if (marking.TraitBlacklist != null){
+                        foreach (var Blacklist in marking.TraitBlacklist){
+                            if(Blacklist == trait.Id){
+                                continue;
+                            }
+                        }
                     }
                 }
                 if (marking.TraitRestriction != null && !TraitCheck){
