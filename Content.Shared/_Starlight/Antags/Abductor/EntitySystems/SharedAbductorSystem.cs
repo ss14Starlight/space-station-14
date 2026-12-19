@@ -252,6 +252,9 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 
     private void OnConsoleShutdown(Entity<AbductorConsoleComponent> ent, ref ComponentShutdown args)
     {
+        if (!_net.IsServer)
+            return;
+
         if (ent.Comp.Armor == null)
             return;
 
