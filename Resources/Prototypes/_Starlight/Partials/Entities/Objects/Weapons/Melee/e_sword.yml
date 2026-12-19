@@ -51,6 +51,24 @@
       contrabandType: Syndicate
 
 - type: !PartialOnly entity
+  id: EnergySword
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: EnergySwordDouble
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: EnergySwordWorn
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
   id: EnergyDaggerLoudBlue
   components:
   - type: EmpDisruptibleToggle

@@ -12,6 +12,18 @@
     angleIncreaseDivider: 4
 
 - type: !PartialOnly entity
+  id: WeaponLightMachineGunL6
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: WeaponLightMachineGunL6Worn
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
   id: WeaponLightMachineGunL6C
   components:
   - type: Gun
