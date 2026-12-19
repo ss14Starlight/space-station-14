@@ -3,12 +3,18 @@
   components:
   - type: FirelockOpener
   - type: AntagImmune
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
 
 - type: !PartialOnly entity
   id: MobCleanBot
   components:
   - type: FirelockOpener
   - type: AntagImmune
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
 
 - type: !PartialOnly entity
   id: MobMedibot
@@ -23,18 +29,27 @@
       Critical:
         reagent: Inaprovaline
         quantity: 15
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
 
 - type: !PartialOnly entity
   id: MobHonkBot
   components:
   - type: FirelockOpener
   - type: AntagImmune
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
 
 - type: !PartialOnly entity
   id: MobMimeBot
   components:
   - type: FirelockOpener
   - type: AntagImmune
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
 
 - type: !PartialOnly entity
   id: MobSupplyBot
@@ -58,3 +73,6 @@
     - paperwork
   - type: ComplexInteraction
   - type: AntagImmune
+  - type: RemoteControlBrain
+  - type: DeviceLinkSink
+    ports: [ RemoteControlControllable ]
