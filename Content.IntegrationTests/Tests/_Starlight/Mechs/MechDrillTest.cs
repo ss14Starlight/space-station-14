@@ -56,7 +56,7 @@ public sealed class MechDrillTest
                         (2, _) => "AsteroidRock",
                         _ => "WallRock",
                     };
-                    nearRocks.Add(entMan.SpawnEntity(proto, origin.Offset(new Vector2(x, y))));
+                    nearRocks.Add(entMan.SpawnAttachedTo(proto, origin.Offset(new Vector2(x, y))));
                 }
             }
 
