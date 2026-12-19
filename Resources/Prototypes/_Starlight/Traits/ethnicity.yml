@@ -162,7 +162,6 @@
         - type: PassiveDamage # Added in order to compensate for taking damage from floor chemicals.
           allowedStates:
           - Alive
-          - Critical
           damage:
             types:
               Heat: -0.7
