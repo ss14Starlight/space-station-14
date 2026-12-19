@@ -1,0 +1,33 @@
+light_mode unshaded;
+
+void fragment()
+{
+    // UV2 covers the viewport quad regardless of where the white texture sits in its atlas.
+    highp vec2 edge = abs(UV2 * 2.0 - 1.0);
+    highp float rim = max(edge.x, edge.y);
+    highp float corner = smoothstep(1.38, 1.94, edge.x + edge.y);
+    highp float bezel = smoothstep(0.86, 1.0, rim) * (0.25 + 0.75 * corner);
+
+    // A dark line reads against a lit floor. The adjacent phosphor row stays visible in darkness.
+    highp float row = mod(floor(FRAGCOORD.y), 4.0);
+    highp float scanline = 1.0 - step(1.0, row);
+    highp float glow = step(3.0, row);
+    highp float alpha = 0.075 + 0.14 * scanline + 0.024 * glow + 0.26 * bezel;
+    highp float brightness = mix(0.026 + 0.024 * glow, 0.004, scanline);
+
+    if (rim > 0.86)
+    {
+        // Fixed-pixel terminal marks along the glass leave the centre clear.
+        highp vec2 cell = abs(mod(floor(FRAGCOORD.xy), 16.0) - 8.0);
+        highp float dash = (1.0 - step(3.0, cell.x)) * (1.0 - step(1.0, cell.y));
+        highp float dots = (1.0 - step(1.0, cell.x)) * (1.0 - step(1.0, abs(cell.y - 2.0)));
+        highp float plus = max(dash, (1.0 - step(1.0, cell.x)) * (1.0 - step(3.0, cell.y)));
+        highp float marks = mix(mix(dash, dots, step(edge.y, edge.x)), plus, corner);
+        highp float frame = (1.0 - smoothstep(0.0, 0.004, abs(rim - 0.967))) * (0.13 + 0.87 * corner);
+        highp float ink = max(frame, marks * smoothstep(0.86, 0.99, rim) * 0.35);
+        brightness = mix(brightness, 0.85, ink);
+        alpha += 0.38 * ink;
+    }
+
+    COLOR = vec4(vec3(brightness), alpha);
+}
