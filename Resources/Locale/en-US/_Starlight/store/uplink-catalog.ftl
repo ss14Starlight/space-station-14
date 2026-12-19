@@ -207,8 +207,17 @@ uplink-lead-chemistry-vial-name = Lead Vial
 uplink-lead-chemistry-vial-desc = A small vial containing 15 units of lead.
 # Funky end
 
+uplink-combat-medkit-alt-name = Alternative Combat Medical Kit
+uplink-combat-medkit-alt-desc = A medkit filled with patches and pills instead of the usual supplies.
+
 uplink-boxcutter-syndi-name = Chemical Boxcutter
 uplink-boxcutter-syndi-desc = A boxcutter with special grooves that can hold up to 10 units of chemicals.
 
 uplink-photo-camera-name = Photo Camera
 uplink-photo-camera-desc = Capture a precious moment, ruining it right after with the integrated flash.
+
+uplink-suspicious-trenchcoat-name = Suspicious Grey Trenchcoat
+uplink-suspicious-trenchcoat-desc = An armored trenchcoat stolen from the Detective, spray painted gray and free of Security markings.
+
+uplink-evil-synthesizer-name = Syndicate Synthesizer
+uplink-evil-synthesizer-desc = The perfect instrument to soundtrack your dastardly schemes with.

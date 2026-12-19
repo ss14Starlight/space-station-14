@@ -61,6 +61,7 @@ namespace Content.Client.Ghost
         public event Action<GhostWarpsResponseEvent>? GhostWarpsResponse;
         public event Action<GhostUpdateGhostRoleCountEvent>? GhostRoleCountUpdated;
 
+        partial void InitializeStarlight(); // Starlight
         public override void Initialize()
         {
             base.Initialize();
@@ -227,7 +228,6 @@ namespace Content.Client.Ghost
         {
             GhostVisibility = visibility ?? !GhostVisibility;
         }
-
         #region Starlight
 
         private void OnCorporeal(GhostCorporealEvent ev)

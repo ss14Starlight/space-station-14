@@ -31,6 +31,11 @@ public sealed partial class PacificationSystem : EntitySystem
         SubscribeLocalEvent<PacifismDangerousAttackComponent, AttemptPacifiedAttackEvent>(OnPacifiedDangerousAttack);
     }
 
+#region Starlight
+// Starlight-start: Reimplemented in PacificationSystem.Starlight.cs.
+// Allows pacified entities to attack designated environmental targets
+// (PacifismAllowedTargetComponent) without bypassing normal pacifism checks for other entities.
+/*
     private bool PacifiedCanAttack(EntityUid user, EntityUid target, [NotNullWhen(false)] out string? reason)
     {
         var ev = new AttemptPacifiedAttackEvent(user);
@@ -46,6 +51,8 @@ public sealed partial class PacificationSystem : EntitySystem
         reason = null;
         return true;
     }
+*/
+#endregion
 
     private void ShowPopup(Entity<PacifiedComponent> user, EntityUid target, string reason)
     {

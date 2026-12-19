@@ -1,0 +1,20 @@
+- type: !PartialOnly entity
+  id: FoodBurgerAppendix
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism
+
+- type: !PartialOnly entity
+  id: FoodBurgerBrain
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism
+
+- type: !PartialOnly entity
+  id: FoodBurgerHuman
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism

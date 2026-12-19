@@ -33,8 +33,6 @@ public sealed partial class OrganTongueComponent : Component
     [DataField] public List<ProtoId<EmotePrototype>> AllowedEmotes = new();
 
     [DataField] public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? Sounds;
-
-    [DataField] public bool AllowAllVocalEmotes;
 }
 
 [RegisterComponent, NetworkedComponent]

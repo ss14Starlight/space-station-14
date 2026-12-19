@@ -345,6 +345,7 @@
         "!type:ParticleAcceleratorLimiterWireAction mapping",
         "!type:ParticleAcceleratorPowerWireAction mapping",
         "!type:ParticleAcceleratorStrengthWireAction mapping",
+        "!type:PercentHealthChange mapping",
         "!type:PhysShapeAabb mapping",
         "!type:PhysShapeCircle mapping",
         "!type:PickAccessibleOperator mapping",

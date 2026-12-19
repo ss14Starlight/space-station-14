@@ -11,3 +11,13 @@
   components:
   - type: Contraband
     tier: Tier4
+
+- type: !PartialOnly entity
+  id: ClothingOuterCoatGreytiderTrenchcoat
+  components:
+  - type: TemperatureProtection
+    coolingCoefficient: 0.55 # gets cold 45% slower
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.85

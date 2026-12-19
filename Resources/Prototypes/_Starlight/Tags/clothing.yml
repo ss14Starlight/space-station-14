@@ -1,0 +1,66 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AtmosFireHelmet # ConstructionGraph: AtmosianHelmet
+
+- type: Tag
+  id: BrigmedicBeltEquip
+
+- type: Tag
+  id: CheapSunglasses #used in the security mime mask crafting graph
+
+- type: Tag
+  id: CluwneBeastWearable
+
+- type: Tag
+  id: fingerlessinsuls
+
+- type: Tag
+  id: HardsuitMining
+
+# Used to define clothing that the security K9 can wear.
+- type: Tag
+  id: K9Wearable
+
+- type: Tag
+  id: MedCyberEyes
+
+- type: Tag
+  id: Meson
+
+- type: Tag
+  id: MetalHydrogenHelmet # ConstructionGraph: AtmosianHelmet
+
+- type: Tag
+  id: MimeMask #used in the security mime mask crafting graph
+
+- type: Tag
+  id: ModularHudGoggles
+
+- type: Tag
+  id: ModularHudSingleEye
+
+- type: Tag
+  id: ModularHudSyndicate
+
+- type: Tag
+  id: OmniCyberEyes
+
+- type: Tag
+  id: ReflectiveArmorHelmet
+    # Tag for reflective helmet, used for set bonus detection by ReflectiveSetBonusSystem
+
+- type: Tag
+  id: ReflectiveArmorVest
+    # Tag for reflective vest, used for set bonus detection by ReflectiveSetBonusSystem
+
+- type: Tag
+  id: SecCyberEyes
+
+- type: Tag
+  id: SurgeryCompatibleArmor
+
+- type: Tag
+  id: WhitelistChameleonCollar # Chameleon key for chameleon collars
+
+- type: Tag
+  id: XenomoproachWearable # Allows xenomoproach to wear it, really only used for headsets. No system in place to use differing displacements for something with a given prefix/suffix, so this is needed for now.

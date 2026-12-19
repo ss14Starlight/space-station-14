@@ -16,6 +16,7 @@
   - MoffNarsianDemon
   - Floral
   - SimpleHostile
+  - HonkHostile
 
 - type: !PartialOnly npcFaction
   id: NanoTrasen
@@ -198,5 +199,15 @@
 
 - type: !PartialOnly npcFaction
   id: Passive
+  hostile:
+  - MoffNarsianDemon
+
+- type: !PartialOnly npcFaction
+  id: HonkNeutral
+  hostile:
+  - MoffNarsianDemon
+
+- type: !PartialOnly npcFaction
+  id: HonkHostile
   hostile:
   - MoffNarsianDemon

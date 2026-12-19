@@ -25,20 +25,31 @@ namespace Content.Client.Access.UI
         /// Only the selected group has buttons at any one time, so the rest are held here
         /// and merged back in on submit rather than being dropped.
         /// </summary>
-        private readonly HashSet<ProtoId<AccessLevelPrototype>> _pressedAccess = new();
+        private readonly PendingAccessSelection _selection = new();
+        private List<ProtoId<AccessGroupPrototype>> _lastGroupsCoverage = new();
+        private List<ProtoId<AccessLevelPrototype>> _lastAvailableAccess = new();
         #endregion
 
         public event Action<List<ProtoId<AccessLevelPrototype>>>? OnSubmit;
         public event Action<ProtoId<AccessGroupPrototype>>? OnGroupSelected; // Starlight-edit
 
+        // Starlight-edit: Start
         public AccessOverriderWindow()
         {
             RobustXamlLoader.Load(this);
+            _accessButtons.OnAccessToggled += ForwardAccessToggle;
         }
 
-        // Starlight-edit: Start
+        private void ForwardAccessToggle(ProtoId<AccessLevelPrototype> id, bool pressed)
+        {
+            _selection.Toggle(id, pressed);
+            OnSubmit?.Invoke(BuildAccessList());
+        }
+
         public void SetAccess(IPrototypeManager protoManager, List<ProtoId<AccessGroupPrototype>> accessGroups, ProtoId<AccessGroupPrototype>? currentGroup, List<ProtoId<AccessLevelPrototype>> accessLevels)
         {
+            _selection.ShownGroups.Clear();
+            _selection.ShownSelected = null;
             // Clear existing containers
             AccessGroupControlContainer.RemoveAllChildren();
             AccessLevelControlContainer.RemoveAllChildren();
@@ -61,12 +72,6 @@ namespace Content.Client.Access.UI
             {
                 button.OnPressed += _ => OnGroupSelected?.Invoke(id);
             }
-
-            // Wire up level presses -> submit list
-            foreach (var (id, button) in _accessButtons.ButtonsList)
-            {
-                button.OnPressed += _ => OnSubmit?.Invoke(BuildAccessList());
-            }
         }
         // Starlight-edit: End
 
@@ -76,12 +81,39 @@ namespace Content.Client.Access.UI
         /// </summary>
         private List<ProtoId<AccessLevelPrototype>> BuildAccessList()
         {
-            var accessList = _pressedAccess.Where(x => !_accessButtons.ButtonsList.ContainsKey(x)).ToList();
+            var accessList = _selection.Pending.Where(x => !_accessButtons.ButtonsList.ContainsKey(x)).ToList();
             accessList.AddRange(_accessButtons.ButtonsList.Where(x => x.Value.Pressed).Select(x => x.Key));
 
             return accessList;
         }
         #endregion
+
+        // Starlight start
+        private void ShowGroup(ProtoId<AccessGroupPrototype> selectedGroup, List<ProtoId<AccessGroupPrototype>> groups, IPrototypeManager protoManager)
+        {
+            _accessGroups.Populate(groups, selectedGroup, protoManager);
+
+            foreach (var (id, button) in _accessGroups.ButtonsList)
+            {
+                var groupId = id;
+                button.OnPressed += _ => OnGroupTabSelected(groupId);
+            }
+
+            _accessButtons.UpdateState(
+                _selection.Pending.ToList(),
+                selectedGroup,
+                protoManager,
+                _lastAvailableAccess);
+        }
+
+        private void OnGroupTabSelected(ProtoId<AccessGroupPrototype> groupId)
+        {
+            _selection.PendingSelected = groupId;
+            if (_selection.CheckGroupsChanged(_lastGroupsCoverage, groupId))
+                ShowGroup(groupId, _lastGroupsCoverage, IoCManager.Resolve<IPrototypeManager>());
+            OnGroupSelected?.Invoke(groupId);
+        }
+        // Starlight end
 
         public void UpdateState(IPrototypeManager protoManager, AccessOverriderBoundUserInterfaceState state)
         {
@@ -146,8 +178,7 @@ namespace Content.Client.Access.UI
             var availableAccess = state.AvailableAccessLevels?.ToList() ?? new List<ProtoId<AccessLevelPrototype>>();
             var pressedAccess = state.PressedAccessLevels?.ToList() ?? new List<ProtoId<AccessLevelPrototype>>();
 
-            _pressedAccess.Clear();
-            _pressedAccess.UnionWith(pressedAccess);
+            _selection.SyncFromServer(pressedAccess, state.TargetLabel, state.IsPrivilegedIdPresent && state.IsPrivilegedIdAuthorized);
 
             var groupsWithCoverage = new List<ProtoId<AccessGroupPrototype>>();
             if (availableAccess.Count > 0 && state.AccessGroups != null)
@@ -172,45 +203,34 @@ namespace Content.Client.Access.UI
                 }
             }
 
+            _lastGroupsCoverage = groupsWithCoverage.ToList();
+            _lastAvailableAccess = availableAccess;
             var showGroups = groupsWithCoverage.Count > 0;
-
-            AccessGroupControlContainer.RemoveAllChildren();
-            AccessLevelControlContainer.RemoveAllChildren();
 
             if (showGroups)
             {
-                ProtoId<AccessGroupPrototype> selectedGroup =
-                    state.CurrentAccessGroup.HasValue && groupsWithCoverage.Contains(state.CurrentAccessGroup.Value)
-                        ? state.CurrentAccessGroup.Value
-                        : groupsWithCoverage.First();
+                _selection.ConfirmSelected(state.CurrentAccessGroup);
+                var selectedGroup = _selection.ResolveSelected(groupsWithCoverage, state.CurrentAccessGroup);
 
-                _accessGroups.Populate(groupsWithCoverage, selectedGroup, protoManager);
+                if (_selection.CheckGroupsChanged(groupsWithCoverage, selectedGroup))
+                    ShowGroup(selectedGroup, groupsWithCoverage, protoManager);
                 AccessGroupControlContainer.Visible = true;
-                AccessGroupControlContainer.AddChild(_accessGroups);
-
-                foreach (var (id, button) in _accessGroups.ButtonsList)
-                    button.OnPressed += _ => OnGroupSelected?.Invoke(id);
             }
             else
             {
                 AccessGroupControlContainer.Visible = false;
+                _selection.PendingSelected = null;
             }
 
             ProtoId<AccessGroupPrototype>? effectiveGroup =
-                showGroups ? state.CurrentAccessGroup : null;
+                showGroups ? _selection.PendingSelected ?? _selection.ShownSelected : null;
 
             _accessButtons.UpdateState(
-                pressedAccess,
+                _selection.Pending.ToList(),
                 effectiveGroup,
                 protoManager,
                 availableAccess);
-            AccessLevelControlContainer.AddChild(_accessButtons);
-
-            foreach (var (id, button) in _accessButtons.ButtonsList)
-            {
-                button.OnPressed += _ => OnSubmit?.Invoke(BuildAccessList());
             // Starlight-edit: End
-            }
         }
     }
 }

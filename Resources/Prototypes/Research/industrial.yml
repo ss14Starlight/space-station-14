@@ -15,7 +15,6 @@
   - OreProcessorIndustrialMachineCircuitboard
   - ClothingMaskWeldingGas
   - ClothingShoesBootsJump
-  - MechEquipmentDrill
   radioChannels:
   - Supply
 
@@ -45,7 +44,6 @@
   cost: 7500
   recipeUnlocks:
   - PowerCellHigh
-  - MechReactorHigh #Starlight
   - TurboItemRechargerCircuitboard
   - SMESAdvancedMachineCircuitboard
   - SMESHyperAdvancedMachineCircuitboard #SL
@@ -188,7 +186,6 @@
   recipeUnlocks:
     - MiningDrillDiamond
     - AdvancedMineralScannerEmpty
-    - MechEquipmentDrillDiamond
     - BorgModuleAdvancedMining
   technologyPrerequisites:
   - SalvageEquipment # starlight
@@ -229,8 +226,6 @@
   recipeUnlocks:
   - PowerCellMicroreactor
   - PowerCellHyper
-  - MechReactorMicro #Starlight
-  - MechReactorHyper #Starlight
   technologyPrerequisites:
   - AdvancedPowercells
   - PowerGeneration # starlight

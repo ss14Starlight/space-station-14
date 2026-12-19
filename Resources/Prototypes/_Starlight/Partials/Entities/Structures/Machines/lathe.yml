@@ -75,6 +75,7 @@
     - ScienceModularHudModules
     - ServiceModularHudModules
     - SecurityModularHudModules
+    - FarHorizonsSecurityVehiclePartsDynamic
     - CommandModularHudModules
     - MedicalModularHudModules
     emagStaticPacks:
@@ -100,13 +101,13 @@
     dynamicPacks:
     - SecurityScienceBlueSpace
     - StarlightShuttleBoards
-    - StarlightMechBoards
     - StarlightLawboards
     - StarlightCircuitImprinterLootable
     - ReactorCircuitboards # FH edit
     - OublietteCircuitBoard
     - ScienceDarkBreacher
     - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - StarlightMechBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - StarlightSecurityBoards
@@ -122,16 +123,13 @@
   components:
   - type: Lathe
     dynamicPacks:
-    - StarlightMechReactors
-    - StarlightMechEquipment
-    - StarlightSecurityMechs
+    - FarHorizonsVehicleBasicPartsDynamic # Far Horizons
+    - FarHorizonsVehicleBasicAdvancedDynamic # Far Horizons
     - StarlightMechParts
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StarlightSyndicateModules
     - PrescriptionHudModuleStatic
-    emagDynamicPacks:
-    - StarlightMechWeapon
 
 - type: !PartialOnly entity
   id: Biofabricator
@@ -168,7 +166,6 @@
     - SecurityDisablers
     - SecurityCyberLimbs
     - SecurityImplants
-    - StarlightSecurityMechsWeapons
     - StarlightSecurityTechFabLootable
     - !Remove SecurityEquipment
     - !Remove SecurityBoards
@@ -176,6 +173,7 @@
     - !Remove SecurityWeapons
     - SecurityModularHudFrames
     - SecurityModularHudModules
+    - FarHorizonsSecurityVehiclePartsDynamic # Far Horizons
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StarlightSyndicateModulesSecfab
@@ -290,3 +288,11 @@
          enum.ToggleableVisuals.Layer:
           True: { visible: true }
           False: { visible: false }
+
+- type: !PartialOnly entity
+  id: Biofabricator
+  parent : BaseLatheLube
+
+- type: !PartialOnly entity
+  id: Biogenerator
+  parent : BaseLatheLube

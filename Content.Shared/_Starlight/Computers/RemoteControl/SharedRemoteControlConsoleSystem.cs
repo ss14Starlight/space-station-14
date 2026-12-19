@@ -2,25 +2,23 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Organ;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
+using Content.Shared._Starlight.Silicons;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared._Starlight.Access;
 using Robust.Shared.Containers;
 
 // ReSharper disable CheckNamespace
 
 namespace Content.Shared._Starlight.Computers.RemoteControl;
 
-public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
+public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<RemoteControlInteractionCheckEvent>(OnRemoteControlInteractionCheck);
-    }
+    protected SharedUserInterfaceSystem SharedUi => _ui;
 
     /// <summary>
     /// Gets the remote entity controlled by an actor.
@@ -47,7 +45,7 @@ public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
         return false;
     }
 
-    public bool TryGetControllerForRemoteEntity(EntityUid remoteEntity, out EntityUid controller)
+    public virtual bool TryGetControllerForRemoteEntity(EntityUid remoteEntity, out EntityUid controller)
     {
         var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
         while (query.MoveNext(out var consoleUid, out var console))
@@ -65,6 +63,17 @@ public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
         return false;
     }
 
+    public EntityUid? GetPredictedAudioUser(EntityUid? user)
+    {
+        if (user is not { } remoteEntity
+            || (!HasComp<RemoteControlInterfaceTargetComponent>(remoteEntity)
+                && !HasComp<RemoteControlBrainComponent>(remoteEntity))
+            || !TryGetControllerForRemoteEntity(remoteEntity, out var controller))
+            return user;
+
+        return controller;
+    }
+
     /// <summary>
     /// Checks whether the controlled remote entity is eligible to perform conscious actions.
     /// </summary>
@@ -78,7 +87,7 @@ public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
     /// </returns>
     public bool CanRemoteControlledEntityAct(EntityUid remoteEntity)
         => _actionBlocker.CanConsciouslyPerformAction(remoteEntity);
-
+    [SubscribeLocalEvent]
     private void OnRemoteControlInteractionCheck(ref RemoteControlInteractionCheckEvent args)
     {
         if (!TryGetControlledEntity(args.Actor, out var remoteEntity))
@@ -90,15 +99,25 @@ public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnBorgAccessRead(EntityUid uid, BorgChassisComponent component, ref AccessReadEvent args)
+    {
+        if (TryGetControllerForRemoteEntity(uid, out var controller) && controller != uid)
+            args.AccessSource = controller;
+    }
+
+    [SubscribeLocalEvent]
     private void OnRemoteUiInteractionActor(ref RemoteControlUiInteractionActorEvent args)
     {
         if (!TryGetControlledEntity(args.Controller, out var remoteEntity)
-            || !CanRemoteControlledEntityAct(remoteEntity)
-            || (!args.IsOpenAttempt
-                && args.Target != remoteEntity
-                && !_ui.IsUiOpen(args.Target, args.UiKey, remoteEntity)
-                && !_ui.IsUiOpen(args.Target, args.UiKey, args.Controller))
-            || !_interaction.IsAccessible(remoteEntity, args.Target))
+            || !CanRemoteControlledEntityAct(remoteEntity))
+            return;
+
+        if (!args.IsOpenAttempt
+            && args.Target != remoteEntity
+            && !_ui.IsUiOpen(args.Target, args.UiKey, remoteEntity))
+            return;
+
+        if (!_interaction.IsAccessible(remoteEntity, args.Target))
             return;
 
         args.Actor = remoteEntity;
@@ -148,15 +167,18 @@ public sealed partial class SharedRemoteControlConsoleSystem : EntitySystem
         if (component.RemoteBrain is not { } brain)
             return false;
 
-        if (TryComp<OrganComponent>(brain, out var organ) && organ.Body is { } organBody)
+        if (TryComp<OrganComponent>(brain, out var organ)
+            && organ.Body is { } organBody
+            && TryComp<RemoteControlInterfaceTargetComponent>(organBody, out var organTarget)
+            && organTarget.RemoteBrain == brain)
         {
             body = organBody;
             return true;
         }
 
         if (_containers.TryGetContainingContainer(brain, out var container)
-            && container.ID == "borg_brain"
-            && TryComp<BorgChassisComponent>(container.Owner, out _)
+            && TryComp<RemoteControlInterfaceTargetComponent>(container.Owner, out var interfaceTarget)
+            && interfaceTarget.RemoteBrain == brain
             && (body = container.Owner) != default)
             return true;
 

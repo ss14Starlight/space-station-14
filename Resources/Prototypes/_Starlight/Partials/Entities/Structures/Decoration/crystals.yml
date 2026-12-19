@@ -1,0 +1,12 @@
+- type: !PartialOnly entity
+  id: CrystalCyan
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Floral
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: PacifismAllowedTarget

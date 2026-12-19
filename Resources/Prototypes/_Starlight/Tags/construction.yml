@@ -1,0 +1,75 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: AirlockCyclerElectronics # ConstructionGraph: AirlockCycler
+
+- type: Tag
+  id: ApcAdvancedElectronics # ConstructionGraph: APC
+
+- type: Tag # used for camera construction graphs
+  id: Camera
+
+- type: Tag # used for camera construction graphs
+  id: CameraReinforced
+
+- type: Tag
+  id: CheapInsulatedFabric
+
+- type: Tag
+  id: ConstructionComment
+
+- type: Tag
+  id: GearAcidifier
+
+- type: Tag
+  id: HoloprojectorCrafting # Defines which projectors can be used to craft a False Shutters Projector
+
+- type: Tag
+  id: ImprovisedCrowbar
+
+- type: Tag
+  id: ImprovisedMultitool
+
+- type: Tag
+  id: ImprovisedScrewdriver
+
+- type: Tag
+  id: ImprovisedWirecutter
+
+- type: Tag
+  id: ImprovisedWrench
+
+- type: Tag
+  id: InsulatedFabric
+
+- type: Tag
+  id: InsulatedThread
+
+- type: Tag
+  id: MicroManipulatorStockPart
+
+- type: Tag
+  id: OvenMachineBoard
+
+- type: Tag
+  id: PlasteelFilament
+
+- type: Tag
+  id: RemoteSignallerAdvanced # Crafting whitelist: Advanced Deadman remote trigger
+
+- type: Tag
+  id: ScanGateMachineBoard
+
+- type: Tag
+  id: StationRadioCircuitboard
+
+- type: Tag
+  id: StoveMachineBoard
+
+- type: Tag
+  id: TiderAnvilMats
+
+- type: Tag
+  id: TiderAnvilParts
+
+- type: Tag
+  id: WallmountMassScannerElectronics

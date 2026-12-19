@@ -1,9 +1,0 @@
-- type: !PartialOnly entity
-  id: BaseDecoy
-  components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor

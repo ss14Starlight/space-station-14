@@ -1,0 +1,138 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: Cartridge240mmLeviathan # Ammo: CartridgeLeviathan240mmHE
+
+- type: Tag
+  id: Cartridge280mmSlug # Ammo: CartridgeCharon280mmSlug, CartridgeCharon280mmSubnuclear
+
+- type: Tag
+  id: Cartridge48Rifle
+
+- type: Tag
+  id: Cartridge50mmRocket
+
+- type: Tag
+  id: Cartridge60mmRocket
+
+- type: Tag
+  id: Cartridge75mmDravon # Ammo: CartridgeDravon75mmHE
+
+- type: Tag
+  id: Cartridge90mmAK570 # Ammo: CartridgeAK570_90mmHE
+
+- type: Tag
+  id: CartridgeBattery
+
+- type: Tag
+  id: CartridgeImpactBolt
+
+- type: Tag
+  id: CartridgeLightRifleImprovised
+
+- type: Tag
+  id: CartridgeMagnumImprovised
+
+- type: Tag
+  id: CartridgePistolDP
+
+- type: Tag
+  id: CartridgePistolImprovised
+
+- type: Tag
+  id: FreeMag
+
+- type: Tag
+  id: Grenade120mm # Ammo: Magazine120mmGrenadeBlast, ShuttleGunNTSFCyerxa120mm
+
+- type: Tag
+  id: GrenadeLessLethal #Ammo for the peacekeeper
+
+- type: Tag
+  id: ImprovisedAmmoBox
+
+- type: Tag
+  id: LightRifleHeavy
+
+- type: Tag
+  id: Magazine50mmRocket
+
+- type: Tag
+  id: Magazine60mmRocket
+
+- type: Tag
+  id: MagazineAK570_90mm
+
+- type: Tag
+  id: MagazineBattery
+
+- type: Tag
+  id: MagazineBoltPistol
+
+- type: Tag
+  id: MagazineBoltRifle
+
+- type: Tag
+  id: MagazineBoxBoltRifle
+
+- type: Tag
+  id: MagazineBoxLightRifle
+
+- type: Tag
+  id: MagazineDravon75mm
+
+- type: Tag
+  id: MagazineGrenade120mm # Magazine: Magazine120mmGrenadeBlast
+
+- type: Tag
+  id: MagazineL10DMR
+
+- type: Tag
+  id: MagazineLightRiflePan
+
+- type: Tag
+  id: MagazineMagnumSubMachineGun
+
+- type: Tag
+  id: MagazinePistolDP
+
+- type: Tag
+  id: MagazinePistolHighCapacitySP
+
+- type: Tag
+  id: MagazinePistolImprovised
+
+- type: Tag
+  id: MagazinePistolSubMachineGunSP
+
+- type: Tag
+  id: MagazineRifleM52
+
+- type: Tag
+  id: MagazineShotgunToz
+
+- type: Tag
+  id: MagazineSMGImprovised
+
+- type: Tag
+  id: MagazineSMGPPSH
+
+- type: Tag
+  id: MagazineSMGUzi
+
+- type: Tag
+  id: PowerCageOmega
+
+- type: Tag
+  id: ShellShotgunImprovised
+
+- type: Tag
+  id: ShellShotgunToz
+
+- type: Tag
+  id: SpeedLoader48Rifle
+
+- type: Tag
+  id: SpeedLoaderMagnumImprovised
+
+- type: Tag
+  id: SpeedLoaderShotgun

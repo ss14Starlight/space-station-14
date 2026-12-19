@@ -1,11 +1,15 @@
+using System.Linq;
 using System.Numerics;
+using Content.Client._Starlight.Audio;
+using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Client._Starlight.Explosion;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.Components;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
+using Robust.Shared.Map;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -18,10 +22,11 @@ namespace Content.Client._Starlight.Light;
 public sealed partial class ScreenImpactSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    private RemoteControlInterface _remoteControl = default!;
+    [Dependency] private ExplosionFireSystem _explosionFire = default!;
+    [Dependency] private ConcussionSystem _concussion = default!;
 
     /// <summary>
     /// Seconds for the colour split to fade to about a third.
@@ -43,25 +48,30 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     /// </summary>
     private static readonly TimeSpan _attachGrace = TimeSpan.FromSeconds(1);
 
-    /// <summary>
-    /// How far the colours split, from 0 to 1, already scaled by the player's strength setting.
-    /// </summary>
-    public float Aberration { get; private set; }
+    private readonly Dictionary<EntityUid, ViewerImpactState> _viewerStates = [];
 
     /// <summary>
-    /// How strong the flash is, from 0 to 1, already scaled by the player's strength setting.
+    /// Most shock waves drawn at once. Must match the wave uniforms in screen_postprocess.swsl.
     /// </summary>
-    public float Flash { get; private set; }
+    public const int MaxWaves = 4;
 
     /// <summary>
-    /// Colour of the current flash in linear light.
+    /// How fast a shock wave front travels, in tiles per second.
     /// </summary>
-    public Vector3 FlashColor { get; private set; } = Vector3.One;
+    private const float WaveSpeed = 16f;
+
+    /// <summary>
+    /// Each shock wave as world centre in X and Y, distance to its front in tiles in Z, and bend strength in tiles
+    /// in W. The strength is already scaled by the player's setting and is 0 for unused slots.
+    /// </summary>
+    public readonly Vector4[] Waves = new Vector4[MaxWaves];
+
+    public bool HasWaves { get; private set; }
+
+    private readonly Wave[] _waves = new Wave[MaxWaves];
 
     private bool _enabled;
     private float _strength;
-    private EntityUid? _localEntity;
-    private TimeSpan _ignoreDamageUntil;
 
     public override void Initialize()
     {
@@ -69,36 +79,40 @@ public sealed partial class ScreenImpactSystem : EntitySystem
 
         Subs.CVar(_cfg, StarlightCCVars.ImpactEffects, v => _enabled = v, true);
         Subs.CVar(_cfg, StarlightCCVars.ImpactEffectsStrength, v => _strength = Math.Clamp(v, 0f, 1f), true);
+        _remoteControl = EntityManager.System<RemoteControlInterface>();
     }
 
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
 
-        if (_player.LocalEntity != _localEntity)
+        var viewers = _remoteControl.GetViewportEntities().ToHashSet();
+        foreach (var viewer in _viewerStates.Keys.Where(viewer => !viewers.Contains(viewer)).ToArray())
+            _viewerStates.Remove(viewer);
+
+        foreach (var viewer in viewers)
         {
-            _localEntity = _player.LocalEntity;
-            _ignoreDamageUntil = _timing.RealTime + _attachGrace;
+            var state = GetOrCreateViewerState(viewer);
+
+            state.Aberration *= MathF.Exp(-frameTime / AberrationFade);
+            state.Flash *= MathF.Exp(-frameTime / FlashFade);
+
+            if (state.Aberration < 0.001f)
+                state.Aberration = 0f;
+            if (state.Flash < 0.001f)
+                state.Flash = 0f;
         }
-
-        Aberration *= MathF.Exp(-frameTime / AberrationFade);
-        Flash *= MathF.Exp(-frameTime / FlashFade);
-
-        if (Aberration < 0.001f)
-            Aberration = 0f;
-        if (Flash < 0.001f)
-            Flash = 0f;
     }
 
     [SubscribeLocalEvent]
     private void OnDamageChanged(Entity<DamageableComponent> ent, ref DamageChangedEvent args)
     {
         if (!_enabled
-            || ent.Owner != _player.LocalEntity
+            || !_viewerStates.TryGetValue(ent.Owner, out var state)
             || !args.DamageIncreased
             || args.DamageDelta == null
             || !_timing.IsFirstTimePredicted
-            || _timing.RealTime < _ignoreDamageUntil)
+            || _timing.RealTime < state.IgnoreDamageUntil)
         {
             return;
         }
@@ -107,44 +121,151 @@ public sealed partial class ScreenImpactSystem : EntitySystem
         if (damage <= 0f)
             return;
 
-        Kick(Math.Clamp(damage / FullDamage, 0.15f, 1f), 0f, Vector3.One);
+        Kick(ent.Owner, Math.Clamp(damage / FullDamage, 0.15f, 1f), 0f, Vector3.One);
     }
 
     [SubscribeLocalEvent]
     private void OnExplosionStartup(Entity<ExplosionVisualsComponent> ent, ref ComponentStartup args)
     {
+        _explosionFire.StartBlast(ent.AsNullable());
+        _concussion.OnExplosion(ent.AsNullable());
+
         if (!_enabled)
             return;
 
-        var eye = _eye.CurrentEye;
         var epicenter = ent.Comp.Epicenter;
-        if (eye.Position.MapId != epicenter.MapId)
-            return;
-
-        // The explosion reaches about as many tiles as it has intensity steps. The effect fades out at three times that.
-        var radius = MathF.Max(ent.Comp.Intensity.Count, 1f);
-        var distance = (eye.Position.Position - epicenter.Position).Length();
-        var reach = radius * 3f;
-        if (distance >= reach)
-            return;
-
-        var amount = Math.Clamp(radius / 8f, 0.25f, 1f) * (1f - (distance / reach));
         var color = Color.White;
         if (_proto.TryIndex<ExplosionPrototype>(ent.Comp.ExplosionType, out var type))
             color = Color.FromSrgb(type.LightColor);
 
-        Kick(amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
+        var radius = MathF.Max(ent.Comp.Intensity.Count, 1f);
+        var hasEligibleViewport = false;
+        foreach (var viewer in _remoteControl.GetViewportEntities())
+        {
+            if (!TryComp<EyeComponent>(viewer, out var eyeComponent))
+                continue;
+
+            var eye = eyeComponent.Eye;
+            if (eye.Position.MapId != epicenter.MapId)
+                continue;
+
+            hasEligibleViewport = true;
+
+            // The explosion reaches about as many tiles as it has intensity steps. The effect fades out at three times that.
+            var distance = (eye.Position.Position - epicenter.Position).Length();
+            var reach = radius * 3f;
+            if (distance >= reach)
+                continue;
+
+            var amount = Math.Clamp(radius / 8f, 0.25f, 1f) * (1f - (distance / reach));
+            GetOrCreateViewerState(viewer);
+            Kick(viewer, amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
+        }
+
+        if (hasEligibleViewport)
+            AddWave(epicenter, radius);
     }
 
-    private void Kick(float aberration, float flash, Vector3 flashColor)
+    public (float Aberration, float Flash, Vector3 FlashColor) GetViewerEffects(EntityUid viewer)
     {
-        Aberration = MathF.Max(Aberration, aberration * _strength);
+        if (!_viewerStates.TryGetValue(viewer, out var state))
+            return (0f, 0f, Vector3.One);
+
+        return (state.Aberration, state.Flash, state.FlashColor);
+    }
+
+    private void AddWave(MapCoordinates epicenter, float radius)
+    {
+        var slot = 0;
+        for (var i = 0; i < MaxWaves; i++)
+        {
+            if (_waves[i].Strength <= 0f)
+            {
+                slot = i;
+                break;
+            }
+
+            if (_waves[i].Start < _waves[slot].Start)
+                slot = i;
+        }
+
+        _waves[slot] = new Wave
+        {
+            Center = epicenter,
+            Start = _timing.RealTime,
+            MaxRadius = Math.Clamp(radius * 2.5f, 4f, 40f),
+            Strength = Math.Clamp(radius / 6f, 0.35f, 1f) * _strength,
+        };
+    }
+
+    public void UpdateWaves(MapId eyeMap)
+    {
+        var now = _timing.RealTime;
+        HasWaves = false;
+        for (var i = 0; i < MaxWaves; i++)
+        {
+            ref var wave = ref _waves[i];
+            Waves[i] = Vector4.Zero;
+            if (wave.Strength <= 0f)
+                continue;
+
+            var travelled = (float) (now - wave.Start).TotalSeconds * WaveSpeed;
+            if (travelled >= wave.MaxRadius)
+            {
+                wave.Strength = 0f;
+                continue;
+            }
+
+            if (wave.Center.MapId != eyeMap)
+                continue;
+
+            var left = 1f - (travelled / wave.MaxRadius);
+            Waves[i] = new Vector4(wave.Center.Position, travelled, wave.Strength * left * left);
+            HasWaves = true;
+        }
+    }
+
+    private struct Wave
+    {
+        public MapCoordinates Center;
+        public TimeSpan Start;
+        public float MaxRadius;
+        public float Strength;
+    }
+
+    private void Kick(EntityUid viewer, float aberration, float flash, Vector3 flashColor)
+    {
+        if (!_viewerStates.TryGetValue(viewer, out var state))
+            return;
+
+        state.Aberration = MathF.Max(state.Aberration, aberration * _strength);
 
         var scaledFlash = flash * _strength;
-        if (scaledFlash > Flash)
+        if (scaledFlash > state.Flash)
         {
-            Flash = scaledFlash;
-            FlashColor = flashColor;
+            state.Flash = scaledFlash;
+            state.FlashColor = flashColor;
         }
+    }
+
+    private ViewerImpactState GetOrCreateViewerState(EntityUid viewer)
+    {
+        if (_viewerStates.TryGetValue(viewer, out var state))
+            return state;
+
+        state = new ViewerImpactState
+        {
+            IgnoreDamageUntil = _timing.RealTime + _attachGrace
+        };
+        _viewerStates.Add(viewer, state);
+        return state;
+    }
+
+    private sealed class ViewerImpactState
+    {
+        public float Aberration;
+        public float Flash;
+        public Vector3 FlashColor = Vector3.One;
+        public TimeSpan IgnoreDamageUntil;
     }
 }

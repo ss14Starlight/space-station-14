@@ -85,6 +85,11 @@ namespace Content.Server.Cargo.Systems
             if (!ent.Comp.AllowedGroups.Contains(product.Group))
                 return;
 
+            // Starlight-start
+            if (!orderDatabase.Markets.Contains(product.Group))
+                return;
+            // Starlight-end
+
             var orderId = GenerateOrderId(orderDatabase);
             var data = new CargoOrderData(orderId, product, slip.OrderQuantity, slip.Requester, slip.Reason, slip.Account, GetNetEntity(stationUid.Value)); // Starlight, keep gas and tamper-seal stuff
 
@@ -357,8 +362,10 @@ namespace Content.Server.Cargo.Systems
                 ("unit", product.Cost),
                 ("amount", args.Amount),
                 ("cost", product.Cost * args.Amount),
-                ("orderer", args.Requester),
-                ("reason", args.Reason)));
+                // Starlight-start
+                ("orderer", FormattedMessage.EscapeText(args.Requester)),
+                ("reason", FormattedMessage.EscapeText(args.Reason))));
+                // Starlight-end
             _paperSystem.SetContent((label, paper), msg.ToMarkup());
 
             var slip = EnsureComp<CargoSlipComponent>(label);

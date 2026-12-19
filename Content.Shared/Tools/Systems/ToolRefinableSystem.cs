@@ -10,16 +10,17 @@ using Content.Shared.Gibbing;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
+using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Tools.Components;
 using Content.Shared.Verbs;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
-using Robust.Shared.Timing;
 
 namespace Content.Shared.Tools.Systems;
 
@@ -33,7 +34,6 @@ public sealed partial class ToolRefinableSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private SharedDestructibleSystem _destructible = default!;
-    [Dependency] private IGameTiming _gameTiming = default!;
 
     public override void Initialize()
     {
@@ -150,22 +150,32 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         else
         {
             // TODO: Use RandomPredicted https://github.com/space-wizards/RobustToolbox/pull/5849
-            var rndSeed = SharedRandomExtensions.HashCodeCombine((int)_gameTiming.CurTick.Value, args.User.Id, uid.Id);
+            var rndSeed = SharedRandomExtensions.HashCodeCombine(GetNetEntity(args.User).Id, GetNetEntity(uid).Id); // Starlight: Desync fix
             var rng = new RobustRandom();
             rng.SetSeed(rndSeed);
-            SpawnRefinement(component.RefineResult, uid, rng);
+
+            // Starlight start: Multiple in should not equal one out
+            var unitCount = 1;
+            if (TryComp<StackComponent>(uid, out var stack))
+                unitCount = Math.Max(stack.Count, 1);
+            SpawnRefinement(component.RefineResult, uid, rng, unitCount);
+            // Starlight end
         }
 
         if (component.Sound != null)
-            _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, args.User, AudioParams.Default.WithVolume(-2));
+            _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, EntityManager.GetPredictedAudioUser(args.User), AudioParams.Default.WithVolume(-2)); // Starlight
 
         _gib.Gib(uid);
         _destructible.DestroyEntity(uid);
     }
 
-    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng)
+    // Starlight start
+    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng, int unitCount)
     {
-        var spawns = EntitySpawnCollection.GetSpawns(spawnList, rng);
+        var spawns = new List<string>();
+        for (var i = 0; i < unitCount; i++)
+            spawns.AddRange(EntitySpawnCollection.GetSpawns(spawnList, rng));
+    // Starlight end
         var spawned = new List<EntityUid>(spawns.Count);
 
         if (_container.TryGetContainingContainer(source, out var container))
@@ -175,6 +185,7 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         {
             var refineResultUid = PredictedSpawnNextToOrDrop(protoId, source);
             spawned.Add(refineResultUid);
+            NotifyRefinementResult(source, refineResultUid); // Starlight
 
             if (container == null || !_container.Insert(refineResultUid, container))
             {

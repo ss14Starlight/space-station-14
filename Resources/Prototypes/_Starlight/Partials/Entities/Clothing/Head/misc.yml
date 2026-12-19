@@ -12,12 +12,6 @@
   - type: PointLight
     mask: !Remove
     lightMask: ConeSingle
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: !PartialOnly entity
   id: ClothingHeadHatCatEars

@@ -87,3 +87,30 @@
     blacklist:
       tags:
         - NukeOpsUplink
+
+- type: listing
+  id: uplinkArmoredTiderTrenchcoat
+  name: uplink-suspicious-trenchcoat-name
+  description: uplink-suspicious-trenchcoat-desc
+  productEntity: ClothingOuterCoatSuspiciousTiderTrenchcoat
+  cost:
+    Telecrystal: 2
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Assistant
+
+- type: listing
+  id: UplinkEvilSuperSynthesizerInstrument
+  name: uplink-evil-synthesizer-name
+  description: uplink-evil-synthesizer-desc
+  productEntity: EvilSuperSynthesizerInstrument
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkPointless
