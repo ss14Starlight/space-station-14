@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Starlight.Humanoid.Markings;
+using Content.Shared._Starlight.Traits;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;

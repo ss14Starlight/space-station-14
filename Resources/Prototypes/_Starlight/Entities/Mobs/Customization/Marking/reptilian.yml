@@ -3,6 +3,7 @@
   bodyPart: Tail
   markingCategory: Chest
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte] # FH + Starlight
+  traitBlacklist: [Amphibii, lizardborn]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian.rsi
     state: body_dragonwings
