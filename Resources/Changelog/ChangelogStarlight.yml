@@ -1,34 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Elkridge) Moved the Radio Studio to where the NCT office was, including the new machines.
-    type: Tweak
-  id: 411060
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Elkridge) Remade the Spacebucks where the radio host used to be.
-    type: Add
-  id: 411061
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Elkridge) Added a document printer to science.
-    type: Add
-  id: 411062
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Elkridge) AI core no longer shows a warning on the atmos alert console round-start.
-    type: Fix
-  id: 411063
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Mining maints door is now only mining access.
     type: Fix
   id: 411064
@@ -2799,4 +2771,32 @@ Entries:
   id: 411459
   time: '2026-12-19T10:58:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7828
+- author: Romero/Littlemen
+  changes:
+  - message: The dark wizard is back baby! (see full patchnote in pr).
+    type: Add
+  id: 411460
+  time: '2026-12-19T10:58:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7265
+- author: Romero/Littlemen
+  changes:
+  - message: Major edit to all spells with general overall nerfs in cooldown, damage, spell use (most cant be used through walls).
+    type: Tweak
+  id: 411461
+  time: '2026-12-19T10:58:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7265
+- author: Romero/Littlemen
+  changes:
+  - message: more sounds effect to spells to show their danger.
+    type: Tweak
+  id: 411462
+  time: '2026-12-19T10:58:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7265
+- author: Romero/Littlemen
+  changes:
+  - message: armor and melee nerfed.
+    type: Tweak
+  id: 411463
+  time: '2026-12-19T10:58:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7265
 Order: -1
