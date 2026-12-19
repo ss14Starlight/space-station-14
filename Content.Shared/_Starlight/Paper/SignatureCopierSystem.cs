@@ -39,15 +39,19 @@ public sealed partial class SignatureCopierSystem : EntitySystem
             return;
 
         var user = args.User;
+        var nameCounts = new Dictionary<string, int>();
         foreach (var stamp in paper.Comp.StampedBy)
         {
             if (stamp.Type != StampType.Signature)
                 continue;
 
             var info = stamp;
+            var count = nameCounts[info.StampedName] = nameCounts.GetValueOrDefault(info.StampedName) + 1;
             args.Verbs.Add(new Verb
             {
-                Text = info.StampedName,
+                Text = count == 1
+                    ? info.StampedName
+                    : Loc.GetString("signature-copier-verb-numbered", ("name", info.StampedName), ("number", count)),
                 Category = VerbCategory.CopySignature,
                 Act = () =>
                 {

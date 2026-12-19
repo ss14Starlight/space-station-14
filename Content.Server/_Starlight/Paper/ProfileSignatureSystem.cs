@@ -19,5 +19,6 @@ public sealed class ProfileSignatureSystem : EntitySystem
 
         var signature = EnsureComp<CustomSignatureComponent>(args.Mob);
         signature.Config = signature.Config with { Drawing = args.Profile.Signature };
+        Dirty(args.Mob, signature);
     }
 }
