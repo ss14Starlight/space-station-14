@@ -1,11 +1,4 @@
 Entries:
-- author: Yavuz
-  changes:
-  - message: Added the magistrate's ceremonial cloak, a prestige option for magistrates with 40 hours in the role.
-    type: Add
-  id: 411133
-  time: '2026-12-05T21:15:19.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7712
 - author: Cvlancer
   changes:
   - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added station goals console to bridge.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411532
   time: '2026-12-19T22:18:15.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7885
+- author: wonderfulnewworld
+  changes:
+  - message: Decals can be removed again.
+    type: Fix
+  id: 411533
+  time: '2026-12-19T22:40:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7911
 Order: -1
