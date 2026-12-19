@@ -1,104 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Downpour) Added a Breaking News console to the Reporter's Office.
-    type: Add
-  id: 411045
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added a Scrubber and vent to the freezer.
-    type: Add
-  id: 411046
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added an EOD closet to Security.
-    type: Add
-  id: 411047
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Downpour) Added two more lights to Bridge.
-    type: Add
-  id: 411048
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Plasma) Added a Station Goals console to the Bridge.
-    type: Add
-  id: 411049
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Plasma) Added a Breaking News console to the Reporter's Office.
-    type: Add
-  id: 411050
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Plasma) Removed a duplicate beacon in the Radio Studio.
-    type: Fix
-  id: 411051
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Packed) Added a Station Goals console to the Bridge.
-    type: Add
-  id: 411052
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Packed) Added a Breaking News console to the Reporter's Office.
-    type: Add
-  id: 411053
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Packed) Updated the Radio setup to include the new machines.
-    type: Add
-  id: 411054
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Packed) Added a condenser to Atmos.
-    type: Add
-  id: 411055
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Packed) Extended the Arrivals external dock to add proper meteor shielding to arrivals.
-    type: Tweak
-  id: 411056
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Elkridge) Added a Station Goals console to the Bridge.
-    type: Add
-  id: 411057
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
-  - message: (Elkridge) Added a Breaking News console to the Reporter's Office.
-    type: Add
-  id: 411058
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Gunnery Sargent.
     type: Add
   id: 411059
@@ -2799,4 +2701,102 @@ Entries:
   id: 411444
   time: '2026-12-18T11:24:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7772
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added a crafting recipe to the ore box.
+    type: Add
+  id: 411445
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: the ore box is now unsellable.
+    type: Tweak
+  id: 411446
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: small tweak to the wood and steel QuickCraft menus.
+    type: Tweak
+  id: 411447
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added a crafting recipe to the diagonal shuttle window.
+    type: Add
+  id: 411448
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added a crafting recipe to the mining and diagonal mining window.
+    type: Add
+  id: 411449
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added a crafting recipe to the mining and diagonal mining wall.
+    type: Add
+  id: 411450
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added diagonal girders and reinforced diagonal girders (made by Hartlys).
+    type: Add
+  id: 411451
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added recipes for diagonal walls and diagonal reinforced walls.
+    type: Add
+  id: 411452
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: modified the shuttle wall and diagonal shuttle wall recipes.
+    type: Tweak
+  id: 411453
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: added the diagonal girder to the steel quickcraft.
+    type: Tweak
+  id: 411454
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: MyAccountIgnitesOften
+  changes:
+  - message: minor tweaks to health point values of the mining wall, diagonal mining wall and diagonal shuttle wall, to support their new recipes.
+    type: Unknown
+  id: 411455
+  time: '2026-12-19T04:25:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: CommanderAlex365
+  changes:
+  - message: Fixed Radio Host, Gunnery Sergeant, and Assistant Manager icons missing in the ID console.
+    type: Fix
+  id: 411456
+  time: '2026-12-19T04:46:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7866
+- author: adroithill
+  changes:
+  - message: added 2 new airlocks for medtak mappers.
+    type: Add
+  id: 411457
+  time: '2026-12-19T05:08:21.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7894
+- author: wonderfulnewworld
+  changes:
+  - message: Observers can no longer use mass scanners.
+    type: Remove
+  id: 411458
+  time: '2026-12-19T10:06:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7904
 Order: -1
