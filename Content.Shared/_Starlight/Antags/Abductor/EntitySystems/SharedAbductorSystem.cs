@@ -207,7 +207,8 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 
     private void OnVestInteract(Entity<AbductorVestComponent> ent, ref AfterInteractEvent args)
     {
-        if (!_actionBlockerSystem.CanInstrumentInteract(args.User, args.Used, args.Target)
+        if (!args.CanReach
+            || !_actionBlockerSystem.CanInstrumentInteract(args.User, args.Used, args.Target)
             || !args.Target.HasValue
             || !TryComp<AbductorConsoleComponent>(args.Target, out var console))
             return;
