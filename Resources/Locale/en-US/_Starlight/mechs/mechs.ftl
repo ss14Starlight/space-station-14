@@ -33,7 +33,6 @@ mech-clamp-examine-cargo = Cargo hold: [color=yellow]{ $count }/{ $max }[/color]
 
 mech-examine-armor = Armor (damage taken): front [color=yellow]{ $front }%[/color], sides [color=yellow]{ $side }%[/color], back [color=yellow]{ $back }%[/color].
 
-construction-graph-tag-manipulator = micro manipulator
 construction-graph-tag-gygax-central-control-module = Gygax central control module
 construction-graph-tag-gygax-peripherals-control-module = Gygax peripherals control module
 construction-graph-tag-gygax-targeting-control-module = Gygax targeting control module

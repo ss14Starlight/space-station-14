@@ -23,6 +23,14 @@ public sealed partial class MechDrillGatherSystem : EntitySystem
     private void OnRockHit(Entity<MiningScannerViewableComponent> ent, ref MechDrillHitEvent args)
         => MineAround(ent, ref args);
 
+    [SubscribeLocalEvent]
+    private void OnGatherableCanMine(Entity<GatherableComponent> ent, ref MechDrillCanMineEvent args)
+        => args.CanMine = true;
+
+    [SubscribeLocalEvent]
+    private void OnRockCanMine(Entity<MiningScannerViewableComponent> ent, ref MechDrillCanMineEvent args)
+        => args.CanMine = true;
+
     private void MineAround(EntityUid target, ref MechDrillHitEvent args)
     {
         if (args.Handled)

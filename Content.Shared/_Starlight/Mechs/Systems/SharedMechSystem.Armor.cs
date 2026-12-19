@@ -41,15 +41,24 @@ public abstract partial class SharedMechSystem
         if (args.Damage.Empty || args.Damage.GetTotal() <= 0)
             return;
 
+        var spent = false;
         foreach (var equipment in ent.Comp.EquipmentContainer.ContainedEntities)
         {
             if (!TryComp<MechArmorPlatingComponent>(equipment, out var plating) ||
-                !_prototype.TryIndex(plating.Modifiers, out var modifiers) ||
+                !_prototype.TryIndex(plating.Modifiers, out var modifiers))
+                continue;
+
+            var modified = DamageSpecifier.ApplyModifierSet(args.Damage, modifiers, args.ArmorPenetration, args.CanHeal);
+            if (modified.GetTotal() >= args.Damage.GetTotal() ||
                 !PowerCell.TryUseCharge(ent.Owner, plating.ChargePerHit))
                 continue;
 
-            args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, modifiers);
+            args.Damage = modified;
+            spent = true;
         }
+
+        if (spent)
+            UpdatePowered(ent);
     }
 
     /// <summary>

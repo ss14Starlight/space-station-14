@@ -19,7 +19,6 @@ public sealed partial class MechSystem : SharedMechSystem
         var query = EntityQueryEnumerator<MechComponent, PhysicsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mech, out var physics, out var xform))
         {
-            UpdateCombatFacing((uid, mech));
             UpdateTurnSound((uid, mech), xform, curTime);
 
             if (curTime < mech.NextPowerCheck)

@@ -52,3 +52,8 @@ public sealed partial class MechClampGrabDoAfterEvent : SimpleDoAfterEvent;
 [ByRefEvent]
 public record struct MechDrillHitEvent(EntityUid Mech, EntityUid Drill, int MineRadius, DamageSpecifier? RockDamage, bool Handled = false);
 
+/// <summary>
+/// Raised on server on an entity to check if a mech drill can mine it, without changing it.
+/// </summary>
+[ByRefEvent]
+public record struct MechDrillCanMineEvent(bool CanMine = false);

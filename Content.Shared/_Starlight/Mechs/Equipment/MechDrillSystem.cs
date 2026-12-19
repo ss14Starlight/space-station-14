@@ -47,15 +47,12 @@ public sealed partial class MechDrillSystem : EntitySystem
         if (_net.IsClient || !args.OtherBody.Hard || HasComp<MobStateComponent>(args.OtherEntity))
             return;
 
-        foreach (var equipment in ent.Comp.EquipmentContainer.ContainedEntities)
-        {
-            if (!TryComp<MechDrillComponent>(equipment, out var drill))
-                continue;
-
-            if (CanDrill((equipment, drill), ent, args.OtherEntity))
-                TryDrill((equipment, drill), ent, args.OtherEntity, mineOnly: true);
+        if (SharedMechSystem.GetSelectedEquipment(ent) is not { } selected ||
+            !TryComp<MechDrillComponent>(selected, out var drill) ||
+            !CanDrill((selected, drill), ent, args.OtherEntity))
             return;
-        }
+
+        TryDrill((selected, drill), ent, args.OtherEntity, mineOnly: true);
     }
 
     public bool TryDrill(Entity<MechDrillComponent> ent, EntityUid mech, EntityUid target, bool mineOnly = false)
@@ -70,12 +67,13 @@ public sealed partial class MechDrillSystem : EntitySystem
         {
             if (mineOnly)
             {
-                var ev = new MechDrillHitEvent(mech, ent.Owner, ent.Comp.MineRadius, ent.Comp.RockDamage);
-                RaiseLocalEvent(target, ref ev);
-                if (!ev.Handled)
+                var canMine = new MechDrillCanMineEvent();
+                RaiseLocalEvent(target, ref canMine);
+                if (!canMine.CanMine || !_mech.TryUseCharge(mech, ent.Comp.DrillCharge))
                     return false;
 
-                _mech.TryUseCharge(mech, ent.Comp.DrillCharge);
+                var ev = new MechDrillHitEvent(mech, ent.Owner, ent.Comp.MineRadius, ent.Comp.RockDamage);
+                RaiseLocalEvent(target, ref ev);
             }
             else if (!_mech.TryUseCharge(mech, ent.Comp.DrillCharge))
             {
@@ -89,7 +87,8 @@ public sealed partial class MechDrillSystem : EntitySystem
 
         ent.Comp.NextDrill = _timing.CurTime + ent.Comp.Cooldown;
         Dirty(ent);
-        _audio.PlayPredicted(ent.Comp.DrillSound, mech, pilot);
+        // Collision drilling runs only on the server, so no client predicts the sound for the pilot.
+        _audio.PlayPredicted(ent.Comp.DrillSound, mech, mineOnly ? null : pilot);
         return true;
     }
 

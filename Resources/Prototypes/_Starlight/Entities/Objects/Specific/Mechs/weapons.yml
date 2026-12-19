@@ -101,7 +101,7 @@
   parent: [ BaseMechArmorBooster, BaseSecurityContraband ]
   id: MechArmorBoosterMelee
   name: armor booster module (close combat)
-  description: Reactive plating that softens melee blows. Uses power from mech for every hit it absorbs.
+  description: Reactive plating that softens blunt and slashing blows. Uses power from mech for every hit it absorbs.
   components:
   - type: Sprite
     state: melee

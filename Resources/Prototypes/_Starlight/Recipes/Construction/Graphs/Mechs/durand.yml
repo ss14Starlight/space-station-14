@@ -85,11 +85,8 @@
           key: "enum.MechAssemblyVisuals.State"
           data: 9
 
-      - tag: MicroManipulatorStockPart
-        name: construction-graph-tag-manipulator
-        icon:
-          sprite: Objects/Misc/stock_parts.rsi
-          state: micro_mani
+      - material: Manipulator
+        amount: 1
         completed:
         - !type:VisualizerDataInt
           key: "enum.MechAssemblyVisuals.State"
@@ -143,9 +140,9 @@
 
       - tool: Welding
         doAfter: 1
+        completed:
+        - !type:UnlockAchievement
+          achievement: a_weapon_to_surpass_you_know
 
   - node: durand
     entity: MechDurand
-    actions:
-    - !type:UnlockAchievement
-      achievement: a_weapon_to_surpass_you_know

@@ -85,10 +85,21 @@ public abstract partial class SharedMechSystem
         RaiseLocalEvent(ent, ref ev);
     }
 
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<MechComponent>();
+        while (query.MoveNext(out var uid, out var mech))
+        {
+            UpdateCombatFacing((uid, mech));
+        }
+    }
+
     /// <summary>
     /// Rotates mech to pilot's combat cursor while in... combat.
     /// </summary>
-    protected void UpdateCombatFacing(Entity<MechComponent> ent)
+    private void UpdateCombatFacing(Entity<MechComponent> ent)
     {
         var facing = ent.Comp.Powered &&
                     Vehicle.GetOperatorOrNull(ent.Owner) is { } pilot &&
