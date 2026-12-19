@@ -2,3 +2,29 @@
   id: PaladinLawset
   laws:
   - !Index:4 'Paladin5'
+
+# NT Default -> NT Standard
+- type: !PartialOnly siliconLaw
+  id: NTDefault1
+  order: 1
+  lawString: law-ntstandard-1
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault2
+  order: 2
+  lawString: law-ntstandard-2
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault3
+  order: 3
+  lawString: law-ntstandard-3
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault4
+  order: 4
+  lawString: law-ntstandard-4
+
+- type: !PartialOnly 'siliconLawset'
+  id: NTDefault
+  name: law-ntstandard-name
+
