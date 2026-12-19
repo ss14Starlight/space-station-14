@@ -75,6 +75,7 @@
 
 - type: trait
   id: Amphibii
+  priority: 0
   name: trait-ethnicity-reptilian-amphibii-name
   description: trait-ethnicity-reptilian-amphibii-desc
   category: EthnicityTraits
