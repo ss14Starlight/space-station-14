@@ -56,6 +56,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         SubscribeLocalEvent<AbductorVestComponent, BeingEquippedAttemptEvent>(OnVestBeingEquipped);
         SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnVestItemSwitched);
         SubscribeLocalEvent<AbductorVestComponent, GotEmaggedEvent>(OnVestEmagged);
+        SubscribeLocalEvent<AbductorConsoleComponent, ComponentShutdown>(OnConsoleShutdown);
         SubscribeLocalEvent<AbductorVestComponent, AfterInteractEvent>(OnVestInteract);
 
         base.Initialize();
@@ -117,6 +118,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
             return;
 
         ent.Comp.CurrentState = state;
+        Dirty(ent);
 
         if (!TryComp<ClothingComponent>(ent.Owner, out var clothingComponent))
             return;
@@ -246,6 +248,26 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 
         _popup.PopupPredicted(Loc.GetString("abductors-ui-vest-linked"), args.User, args.User);
         UpdateGui(netEntity, (args.Target.Value, console));
+    }
+
+    private void OnConsoleShutdown(Entity<AbductorConsoleComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.Armor == null)
+            return;
+
+        var vest = GetEntity(ent.Comp.Armor.Value);
+        if (!TryComp<AbductorVestComponent>(vest, out var vestComp))
+            return;
+
+        var consoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
+        while (consoleQuery.MoveNext(out var otherConsoleUid, out var otherConsole))
+        {
+            if (otherConsoleUid != ent.Owner && otherConsole.Armor == ent.Comp.Armor)
+                return;
+        }
+
+        vestComp.Linked = false;
+        Dirty(vest, vestComp);
     }
 
     private void OnRemovedContainer(Entity<AbductorExperimentatorComponent> ent, ref EntRemovedFromContainerMessage args)
