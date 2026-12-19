@@ -1,13 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Elkridge) Gunnery Sargent.
-    type: Add
-  id: 411059
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Moved the Radio Studio to where the NCT office was, including the new machines.
     type: Tweak
   id: 411060
@@ -2799,4 +2792,11 @@ Entries:
   id: 411458
   time: '2026-12-19T10:06:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7904
+- author: Maxim
+  changes:
+  - message: Added AI whitelist to several machines that the AI couldn't previously interact with.
+    type: Tweak
+  id: 411459
+  time: '2026-12-19T10:58:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7828
 Order: -1
