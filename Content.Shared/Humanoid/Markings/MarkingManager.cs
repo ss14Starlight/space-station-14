@@ -216,6 +216,7 @@ namespace Content.Shared.Humanoid.Markings
                     continue;
                 }
 
+                var Blacklisted = false;
                 var TraitCheck = false;
                 foreach (var trait in traits){
                     if(marking.TraitRestriction != null && marking.TraitRestriction == trait.Id){
@@ -224,12 +225,12 @@ namespace Content.Shared.Humanoid.Markings
                     if (marking.TraitBlacklist != null){
                         foreach (var Blacklist in marking.TraitBlacklist){
                             if(Blacklist == trait.Id){
-                                continue;
+                                Blacklisted = true;
                             }
                         }
                     }
                 }
-                if (marking.TraitRestriction != null && !TraitCheck){
+                if (Blacklisted || (marking.TraitRestriction != null && !TraitCheck)){
                     continue;
                 }
 
