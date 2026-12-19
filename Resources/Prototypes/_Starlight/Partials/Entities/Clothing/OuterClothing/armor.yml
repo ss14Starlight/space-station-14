@@ -5,15 +5,15 @@
     tier: Tier4
 
 - type: !PartialOnly entity
+  parent: !Clear [ BaseSyndicateContraband, ClothingOuterStorageBase, AllowSuitStorageClothing ] # Had to do this voodoo to remove the security job exception for this armor and it's children. This needed to be fixed anyway since it applied to the CC webvest.
   id: ClothingOuterVestWeb
   components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,3
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: ArmorSparkEffect
   - type: Contraband
-    allowedDepartments: !Clear [ ]
-    tier: Tier4
-
-- type: !PartialOnly entity
-  id: ClothingOuterVestWebElite
-  components:
-  - type: Contraband
-    allowedDepartments: !Clear [ ]
     tier: Tier4
