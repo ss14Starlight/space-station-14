@@ -3,6 +3,7 @@
   id: ReagentDispenserBasePowerCell
   parent: ReagentDispenserBaseUnpowered
   components:
+  - type: StationAiWhitelist
   - type: ApcPowerReceiver
     needsPower: true
     powerLoad: 5 # Draw power for charging cell
