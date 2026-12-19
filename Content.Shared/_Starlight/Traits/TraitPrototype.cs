@@ -77,5 +77,5 @@ public sealed partial class TraitPrototype : IPrototype
     /// Lower numbers go first.
     /// </summary>
     [DataField]
-    public int Priority = 1
+    public int Priority = 1;
 }
