@@ -5,5 +5,5 @@
     sprite: /Textures/_Goobstation/Interface/Misc/job_icons.rsi
     state: radiohost
   jobName: job-name-radiohost
-  tags:
-  - JobIconCrew
+  tags: #Starlight
+  - JobIconCrew #Starlight
