@@ -1,13 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Elkridge) Added a Breaking News console to the Reporter's Office.
-    type: Add
-  id: 411058
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Gunnery Sargent.
     type: Add
   id: 411059
@@ -2799,4 +2792,11 @@ Entries:
   id: 411457
   time: '2026-12-19T05:08:21.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7894
+- author: wonderfulnewworld
+  changes:
+  - message: Observers can no longer use mass scanners.
+    type: Remove
+  id: 411458
+  time: '2026-12-19T10:06:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7904
 Order: -1
