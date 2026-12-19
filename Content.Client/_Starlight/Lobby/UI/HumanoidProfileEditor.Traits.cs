@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.Humanoid;
 using Content.Shared._Starlight.Traits;
 using Robust.Shared.Prototypes;
 
