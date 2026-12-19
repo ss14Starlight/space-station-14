@@ -38,8 +38,8 @@ public sealed partial class ParticleOverlay
 
     private static (float Cos, float Sin) GetGridVelocityRotation(Vector2 direction, float eyeCos, float eyeSin, Matrix3x2 gridToWorld)
     {
-        var gridDirection = new Vector2(direction.X * eyeCos - direction.Y * eyeSin,
-            direction.X * eyeSin + direction.Y * eyeCos);
+        var gridDirection = new Vector2((direction.X * eyeCos) - (direction.Y * eyeSin),
+            (direction.X * eyeSin) + (direction.Y * eyeCos));
         var worldDirection = Vector2.TransformNormal(gridDirection, gridToWorld);
 
         // Rotate the sprite's positive Y axis to the direction of travel.

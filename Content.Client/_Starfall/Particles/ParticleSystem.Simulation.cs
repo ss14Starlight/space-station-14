@@ -87,20 +87,13 @@ public sealed partial class ParticleSystem
     }
 
     /// <summary>Resolves a particle's position and map in its simulation space.</summary>
-    private MapCoordinates ComputeParticleMapCoordinates(ParticleData p, ActiveEmitter emitter, Vector2 worldOffset) // Starlight
-    {
-        // Starlight start
-        switch (p.SimulationSpace)
+    private MapCoordinates ComputeParticleMapCoordinates(ParticleData p, ActiveEmitter emitter, Vector2 worldOffset) // Starlight start
+        => p.SimulationSpace switch
         {
-            case ParticleSimulationSpace.Map:
-                return p.SpawnMapCoordinates.Offset(worldOffset);
-            case ParticleSimulationSpace.Grid:
-                return _transform.ToMapCoordinates(p.SpawnCoordinates.Offset(worldOffset), logError: false);
-            default:
-                return emitter.MapCoords.Offset(worldOffset);
-        }
-        // Starlight end
-    }
+            ParticleSimulationSpace.Map => p.SpawnMapCoordinates.Offset(worldOffset),
+            ParticleSimulationSpace.Grid => _transform.ToMapCoordinates(p.SpawnCoordinates.Offset(worldOffset), logError: false),
+            _ => emitter.MapCoords.Offset(worldOffset),
+        }; // Starlight end
 
     /// <summary>
     /// Ages particles on off-screen emitters without running full simulation.
