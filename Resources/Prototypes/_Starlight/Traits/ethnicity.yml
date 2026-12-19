@@ -100,9 +100,22 @@
     - !type:AddCompsEffect
       components:
         - type: AmphibiiPorous
-    - !type:AddCompsEffect
+    - !type:OverrideCompsEffect
       components:
-        - type: AmphibiiRegen
+        - type: PassiveDamage # Added in order to compensate for taking damage from floor chemicals.
+          allowedStates:
+          - Alive
+          - Critical
+          damage:
+            types:
+              Heat: -0.7
+              Blunt: -0.7
+              Piercing: -0.7
+              Slash: -0.7
+              Shock: -0.25
+              Cold: -0.25
+              Caustic: -0.1
+              Poison: -0.1
     - !type:RemCompsEffect
       components:
         - ThickScales
