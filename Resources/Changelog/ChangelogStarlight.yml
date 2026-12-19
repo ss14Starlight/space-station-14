@@ -2768,35 +2768,21 @@ Entries:
   changes:
   - message: Moths can no longer eat insulated gloves and rubber boots.
     type: Tweak
-  id: 410534
-  time: '2026-11-17T02:14:22.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7290
-- author: Swonki
+  id: 411463
+  time: '2026-12-19T10:58:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7265
+- author: Rinary
   changes:
-  - message: ITG no longer cuts all crew pay, only security and command.
-    type: Tweak
-  id: 410535
-  time: '2026-11-17T02:46:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7256
-- author: STARLIGHT TEAM
+  - message: Added base mechs implementation, now it works on vehicles system.
+    type: Add
+  id: 411464
+  time: '2026-12-19T21:13:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7824
+- author: Rinary
   changes:
-  - message: There is no longer a cost associated with retracting/disabling toggled ling abilities. Retract your arm blades freely.
-    type: Remove
-  id: 410536
-  time: '2026-11-17T02:46:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7291
-- author: STARLIGHT TEAM
-  changes:
-  - message: Toggled abilities like both arm blades, chameleon skin, and strained muscles had their chemical cost raised to accommodate.
-    type: Tweak
-  id: 410537
-  time: '2026-11-17T02:46:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7291
-- author: neomoth
-  changes:
-  - message: Fix a bug with stains that caused error spam in console.
-    type: Fix
-  id: 410538
-  time: '2026-11-17T02:46:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7292
+  - message: Added Ripley and his Clamp.
+    type: Add
+  id: 411465
+  time: '2026-12-19T21:13:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7824
 Order: -1

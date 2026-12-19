@@ -4,7 +4,7 @@
   id: RipleyAPLU
   name: research-technology-ripley-aplu
   icon:
-    sprite: Objects/Specific/Mech/Mechs/Basic/ripley.rsi
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
     state: base
   discipline: Industrial
   tier: 1
@@ -17,10 +17,8 @@
   - RipleyRLeg
   - RipleyCentralElectronics
   - RipleyPeripheralsElectronics
-  - MechEquipmentGrabber
+  - MechEquipmentClamp
   - BorgModuleAdvancedLoading
-  technologyPrerequisites:
-  - CritterMechs
   radioChannels:
   - Supply
 
