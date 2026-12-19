@@ -2,10 +2,10 @@
   parent: BaseAction
   id: FelionoidPounce
   name: "[color=orange]Pounce[/color]"
-  description: Charge for 2 seconds before pouncing on a mob and leaping into their hands.
+  description: Wind up for 1 second before leaping toward a location and tackling creatures hit along the way.
   components:
   - type: Action
-    useDelay: 30
+    useDelay: 20
     itemIconStyle: BigAction
     icon:
       sprite: _Starlight/Interface/Actions/actions_pounce.rsi
@@ -13,12 +13,9 @@
   - type: LimitedCharges
     maxCharges: 1
   - type: AutoRecharge
-    rechargeDuration: 30
+    rechargeDuration: 20
   - type: TargetAction
-    range: 3
-  - type: EntityTargetAction
-    canTargetSelf: false
-    whitelist:
-      components:
-      - MobState
+    checkCanAccess: false
+    range: 20
+  - type: WorldTargetAction
     event: !type:FelionoidPounceActionEvent

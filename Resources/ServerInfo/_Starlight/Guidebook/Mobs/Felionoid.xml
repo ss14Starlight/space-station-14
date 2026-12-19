@@ -34,7 +34,7 @@
   When held by an injured humanoid, Felionoids automatically purr to help with the healing process.
 
   ## Pounce
-  Felionoids can leap into the arms of unsuspecting humanoids, whom they see as walking sleeping spots. The [color=yellow]Pounce[/color] action takes [color=yellow]2 seconds[/color] of tail-wiggling to charge; moving interrupts the charge. An empty-handed target can catch and pick up the pouncing Felionoid; otherwise, the impact knocks both down. Pounce recharges after [color=yellow]30 seconds[/color].
+  Felionoids can leap toward a selected location after a short wind-up. Pounce costs [color=yellow]20 stamina[/color] and recharges after [color=yellow]20 seconds[/color]. In Combat Mode, hitting a creature tackles it and knocks both it and the Felionoid down for [color=yellow]1.5 seconds[/color], dealing [color=yellow]8 Slash damage[/color]. Outside Combat Mode, a target with enough free hands tries to catch and pick up the Felionoid. If it cannot, the impact knocks both down.
 
   ## Weapon Knockback
   Felionoids will find that large caliber weapons will push them around. They receive [color=yellow]Stun Damage[/color] for every shot fired from a large caliber weapon.
