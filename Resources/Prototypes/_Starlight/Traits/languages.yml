@@ -338,11 +338,16 @@
       languagesUnderstood:
         - Draconic
   requirements:
-    - !type:SpeciesRequirement
-      species:
-        - Reptilian
-        - NeoReptilian
-      inverted: true
+    - !type:AnyRequirement
+      requirements:
+        - !type:SpeciesRequirement
+          species:
+            - Reptilian
+            - NeoReptilian
+          inverted: true
+        - !type:TraitsRequirement
+          traits:
+            - Amphibii
     - !type:TraitsRequirement
       traits:
         - Iterator
