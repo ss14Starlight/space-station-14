@@ -113,7 +113,7 @@ public partial class ChatBox : UIWidget
 
         foreach (var child in Contents.Children.ToArray())
         {
-            if (child.Name != "_v_scroll")
+            if (child.Name != "_v_scroll" && child.Name != "scrollLiveBtn")
             {
                 Contents.RemoveChild(child);
             }
