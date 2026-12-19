@@ -295,9 +295,9 @@ public sealed partial class MarkingSet
             }
         }
 
-        foreach (var remove in toRemove)
+        foreach (var (removalCategory, removalID) in toRemove)
         {
-            Remove(remove.category, remove.id);
+            Remove(removalCategory,removalID);
         }
     }
 // end starlight block

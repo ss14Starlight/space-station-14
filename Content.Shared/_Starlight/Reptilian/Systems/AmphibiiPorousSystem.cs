@@ -25,7 +25,6 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Reptilian.Systems;
 
-
 // Largely a mix of repurposed and recycled code from RootableSystem and ThickScalesSystem,
 // modified to suit the amphibii's porous skin and unique injection properties.
 public sealed partial class AmphibiiPorousSystem : EntitySystem
