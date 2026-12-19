@@ -107,6 +107,7 @@
     - OublietteCircuitBoard
     - ScienceDarkBreacher
     - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - StarlightMechBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - StarlightSecurityBoards
@@ -124,6 +125,7 @@
     dynamicPacks:
     - FarHorizonsVehicleBasicPartsDynamic # Far Horizons
     - FarHorizonsVehicleBasicAdvancedDynamic # Far Horizons
+    - StarlightMechParts
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StarlightSyndicateModules
