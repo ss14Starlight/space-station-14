@@ -95,15 +95,6 @@
   id: MobBee
   description: Nice to have, but you can't build a civilization on a foundation of honey alone.
   components:
-  - type: LanguageSpeaker
-  - type: LanguageKnowledge
-    speaks:
-    - Vespic #Starlight
-    - Vibralink #Starlight
-    understands:
-    - Vespic #Starlight
-    - Vibralink #Starlight
-    - GalacticCommon
   - type: CombatMode
   - type: MovementSpeedModifier
     baseWalkSpeed : 3
@@ -189,15 +180,6 @@
   id: MobAngryBee
   description: How nice a bee. Oh no, it looks angry and wants my pizza.
   components:
-  - type: LanguageSpeaker
-  - type: LanguageKnowledge
-    speaks:
-    - Vespic #Starlight
-    - Vibralink #Starlight
-    understands:
-    - Vespic #Starlight
-    - Vibralink #Starlight
-    - GalacticCommon
   - type: CombatMode
   - type: MeleeWeapon
     angle: 0

@@ -9,11 +9,9 @@
     speaks:
     - GalacticCommon
     - Vespic
-    - Vibralink
     understands:
     - GalacticCommon
     - Vespic
-    - Vibralink
   - type: Absorbable
   - type: Sericulture
     action: ActionHoneyGather

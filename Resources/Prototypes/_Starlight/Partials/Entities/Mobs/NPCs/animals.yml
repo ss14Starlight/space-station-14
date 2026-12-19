@@ -111,3 +111,26 @@
   - type: !Append Tag
     tags:
     - CantBecomeRevolutionary
+
+- type: !PartialOnly entity
+  id: MobBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon
+
+- type: !PartialOnly entity
+  id: MobAngryBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon
+
