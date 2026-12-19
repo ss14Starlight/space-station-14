@@ -242,6 +242,12 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         UpdateCryostorageUIState((cryostorageEnt.Value, cryostorageComponent));
         AdminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(ent):player} was entered into cryostorage inside of {ToPrettyString(cryostorageEnt.Value)}");
 
+        // Starlight-start
+        RaiseCryoStored(ent.Owner);
+
+        RemComp<VampireThrallComponent>(ent.Owner);
+        // Starlight-end
+
         if (!TryComp<StationRecordsComponent>(station, out var stationRecords))
             return;
 

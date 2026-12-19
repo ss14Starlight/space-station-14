@@ -34,9 +34,11 @@ Entries:
   id: 410143
   time: '2026-11-05T19:04:57.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7050
-- author: Ohelig
+- author: "Ohelig, Reestock"
   changes:
   - message: (Cluster) Fixed an unpowered maints door and airlock.
+    type: Fix
+  - message: Dungeon windows would build from "window or grille" instead of "window and grille", as would doors with cables.
     type: Fix
   id: 410144
   time: '2026-11-05T19:04:57.000000+00:00'
@@ -2785,4 +2787,60 @@ Entries:
   id: 411465
   time: '2026-12-19T21:13:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7824
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: Added command and freelancer radios.
+    type: Add
+  id: 411466
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: You can now print handheld radios at the cargo/salvage lathes.
+    type: Add
+  id: 411467
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: The handheld and expedition radio now allow you to set your channel frequency, so you can have private chats over different frequencies. The expedition radio is on the expedition channel's frequency by default, and the handheld one can't reach that frequency.
+    type: Tweak
+  id: 411468
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: The command, security, and engineering (and aspace) radios now allow you to set your channel frequency within the same 1s place, allowing you to have 10 different channels.
+    type: Tweak
+  id: 411469
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: Blood Bound can now see icons on people to know who's convertible.
+    type: Add
+  id: 411470
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: Blood Bound will now actually share their objectives with each other (this means the converted one can also get the achievement now).
+    type: Tweak
+  id: 411471
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: If a Blood Bound cryos or goes catatonic, the remaining blood bound will be able to select a new Blood Bound.
+    type: Tweak
+  id: 411472
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: The blood bound cannibalism story objective has been made an actual trackable objective to eat X amount of organs/limbs/the cannibalism meals.
+    type: Tweak
+  id: 411473
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
 Order: -1

@@ -407,7 +407,7 @@ public sealed partial class IngestionSystem : EntitySystem
             return;
 
         // Tell the food that it's time to die.
-        var finishedEv = new FullyEatenEvent(args.User);
+        var finishedEv = new FullyEatenEvent(args.User) { Eater = entity }; // Starlight, track the recipient.
         RaiseLocalEvent(food, ref finishedEv);
 
         #region Starlight railroading

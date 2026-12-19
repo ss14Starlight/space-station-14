@@ -242,6 +242,9 @@
 - type: Tag
   id: Diona
 
+- type: Tag # BountySalvageDragon
+  id: DragonMeat
+
 - type: Tag
   id: Disabler
 
@@ -322,6 +325,9 @@
 
 - type: Tag
   id: CanAffectLawBoards
+
+- type: Tag
+  id: Cannibalism
 
 - type: Tag
   id: FestiveDinner
@@ -874,6 +880,9 @@
 
 - type: Tag
   id: VinylSleeveFit
+
+- type: Tag # BountySalvageVodkizine
+  id: Vodkizine
 
 - type: Tag
   id: WallmountMassScannerElectronics
