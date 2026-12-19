@@ -17,21 +17,3 @@
       components:
       - HumanoidAppearance
     canTargetSelf: false
-
-- type: entity
-  id: ActionBloodBoundCheckConvert
-  name: Check If Convertible
-  description: Check if a crewmember is susceptible to conversion.
-  components:
-  - type: Action
-    icon: Interface/VerbIcons/vv.svg.192dpi.png # eye icon
-    itemIconStyle: BigAction
-  - type: TargetAction
-    repeat: true
-    deselectOnMiss: false
-  - type: EntityTargetAction
-    event: !type:BloodBoundCheckConvertActionEvent
-    whitelist:
-      components:
-      - HumanoidAppearance
-    canTargetSelf: false
