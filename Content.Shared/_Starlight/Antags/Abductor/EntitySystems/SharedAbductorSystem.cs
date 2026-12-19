@@ -1,14 +1,21 @@
 using System.Linq;
 using Content.Shared._Starlight.Access;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared._Starlight.ItemSwitch;
 using Content.Shared._Starlight.ItemSwitch.Components;
+using Content.Shared.Emag.Systems;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Popups;
 using Content.Shared.Stealth.Components;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
@@ -21,7 +28,22 @@ public abstract partial class SharedAbductorSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] protected SharedItemSwitchSystem _itemSwitch = default!;
+    [Dependency] protected ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] protected SharedPopupSystem _popup = default!;
     [Dependency] protected IGameTiming Timing = default!;
+
+    protected readonly SoundSpecifier _vestLockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg")
+    {
+        Params = AudioParams.Default.WithVolume(-5f),
+    };
+
+    protected readonly SoundSpecifier _vestUnlockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_off.ogg")
+    {
+        Params = AudioParams.Default.WithVolume(-5f),
+    };
 
     public override void Initialize()
     {
@@ -33,6 +55,8 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         SubscribeLocalEvent<AbductorVestComponent, BeingUnequippedAttemptEvent>(OnVestBeingUnequipped);
         SubscribeLocalEvent<AbductorVestComponent, BeingEquippedAttemptEvent>(OnVestBeingEquipped);
         SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnVestItemSwitched);
+        SubscribeLocalEvent<AbductorVestComponent, GotEmaggedEvent>(OnVestEmagged);
+        SubscribeLocalEvent<AbductorVestComponent, AfterInteractEvent>(OnVestInteract);
 
         base.Initialize();
     }
@@ -117,6 +141,76 @@ public abstract partial class SharedAbductorSystem : EntitySystem
             AddComp<StealthComponent>(user);
             AddComp<StealthOnMoveComponent>(user);
         }
+    }
+
+    private void OnVestEmagged(Entity<AbductorVestComponent> ent, ref GotEmaggedEvent args)
+    {
+        var vestNet = GetNetEntity(ent);
+
+        if (_emag.CompareFlag(args.Type, EmagType.Interaction))
+        {
+            var nextMode = ent.Comp.CurrentState == AbductorArmorModeType.Combat
+                ? AbductorArmorModeType.Stealth
+                : AbductorArmorModeType.Combat;
+            _itemSwitch.Switch(ent.Owner, nextMode.ToString());
+
+            var linkedConsoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
+            while (linkedConsoleQuery.MoveNext(out var consoleUid, out var consoleComp))
+            {
+                if (consoleComp.Armor != vestNet)
+                    continue;
+
+                UpdateGui(consoleComp.Target, (consoleUid, consoleComp));
+            }
+
+            args.Repeatable = true;
+            args.Handled = true;
+        }
+
+        if (!_emag.CompareFlag(args.Type, EmagType.Access))
+            return;
+
+        var severed = false;
+
+        var consoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
+        while (consoleQuery.MoveNext(out var consoleUid, out var consoleComp))
+        {
+            if (consoleComp.Armor != vestNet)
+                continue;
+
+            consoleComp.Armor = null;
+            Dirty(consoleUid, consoleComp);
+            UpdateGui(consoleComp.Target, (consoleUid, consoleComp));
+            severed = true;
+        }
+
+        var locked = ent.Comp.Locked;
+        if (!locked && !severed)
+            return;
+
+        if (locked)
+        {
+            ent.Comp.Locked = false;
+            Dirty(ent);
+            _audio.PlayPredicted(_vestUnlockSound, ent.Owner, args.UserUid);
+        }
+
+        args.Repeatable = true;
+        args.Handled = true;
+    }
+
+    private void OnVestInteract(Entity<AbductorVestComponent> ent, ref AfterInteractEvent args)
+    {
+        if (!_actionBlockerSystem.CanInstrumentInteract(args.User, args.Used, args.Target)
+            || !args.Target.HasValue
+            || !TryComp<AbductorConsoleComponent>(args.Target, out var console))
+            return;
+
+        var netEntity = GetNetEntity(ent);
+        console.Armor = netEntity;
+
+        _popup.PopupPredicted(Loc.GetString("abductors-ui-vest-linked"), args.User, args.User);
+        UpdateGui(netEntity, (args.Target.Value, console));
     }
 
     private void OnRemovedContainer(Entity<AbductorExperimentatorComponent> ent, ref EntRemovedFromContainerMessage args)

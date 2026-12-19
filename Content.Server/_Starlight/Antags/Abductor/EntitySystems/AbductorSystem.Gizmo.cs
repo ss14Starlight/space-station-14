@@ -15,9 +15,6 @@ namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
-
     private static readonly ProtoId<TagPrototype> _abductor = "Abductor";
     public void InitializeGizmo()
     {

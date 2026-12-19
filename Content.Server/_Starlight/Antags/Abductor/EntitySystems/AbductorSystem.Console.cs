@@ -26,7 +26,6 @@ namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
     [Dependency] private NumberObjectiveSystem _number = default!;
-    [Dependency] private SharedItemSwitchSystem _itemSwitch = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private VendingMachineSystem _vending = default!;
     [Dependency] private SharedGridTraversalSystem _gridTraversal = default!;
@@ -35,15 +34,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private readonly SoundSpecifier _sendSound = new SoundPathSpecifier("/Audio/Voice/Human/wilhelm_scream.ogg");
     private readonly SoundSpecifier _alienTeleport = new SoundPathSpecifier("/Audio/_Starlight/Misc/alien_teleport.ogg");
-    private readonly SoundSpecifier _vestLockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg")
-    {
-        Params = AudioParams.Default.WithVolume(-5f),
-    };
-    private readonly SoundSpecifier _vestUnlockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_off.ogg")
-    {
-        Params = AudioParams.Default.WithVolume(-5f),
-    };
-
     public void InitializeConsole()
     {
         SubscribeLocalEvent<AbductorConsoleComponent, BeforeActivatableUIOpenEvent>(OnBeforeActivatableUIOpen);
