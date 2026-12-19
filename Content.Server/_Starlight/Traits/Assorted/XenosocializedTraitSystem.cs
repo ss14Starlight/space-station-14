@@ -59,7 +59,7 @@ public sealed partial class XenosocializedTraitSystem : EntitySystem // Talita h
         if (HasComp<AmphibiiPorousComponent>(entity)){
             _languages.RemoveLanguage(entity.Owner,entity.Comp.AmphibiiLanguage,true,true);
         }else{
-        _languages.RemoveLanguage(entity.Owner, nativeLanguage, true, true);
+            _languages.RemoveLanguage(entity.Owner, nativeLanguage, true, true);
         }
     }
 }
