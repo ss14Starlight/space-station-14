@@ -90,7 +90,6 @@ namespace Content.Client.IoC
 
             // Starlight-start
             collection.Register<IClientAchievementManager, ClientAchievementManager>();
-            collection.Register<IAchievementRewardManager, ClientAchievementManager>();
             collection.Register<PreWrittenDocumentManager>();
             collection.Register<IStarlightShaderManager, StarlightShaderManager>();
             collection.Register<GraphicsQualityManager>();
