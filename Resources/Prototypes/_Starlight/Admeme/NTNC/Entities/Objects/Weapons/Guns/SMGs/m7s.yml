@@ -32,7 +32,7 @@
     angleIncrease: 2
     angleDecay: 10
     soundGunshot:
-      path: /Audio/_Starlight/Weapons/Guns/Gunshots/pdw90_shot.ogg
+      path: /Audio/_Starlight/Weapons/Guns/Gunshots/bwuh.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
