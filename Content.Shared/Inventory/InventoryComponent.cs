@@ -17,11 +17,13 @@ public sealed partial class InventoryComponent : Component
     [ViewVariables] // use the API method
     public ProtoId<InventoryTemplatePrototype> TemplateId = "human";
     
+    #region Starlight
     /// <summary>
     /// Whether to ignore EVA dependancies or not
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool IgnoreSuitStorageDependencies;
+    #endregion
 
     /// <summary>
     /// For setting the TemplateId.

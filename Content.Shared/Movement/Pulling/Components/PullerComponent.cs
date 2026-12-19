@@ -41,11 +41,13 @@ public sealed partial class PullerComponent : Component
     [DataField]
     public bool NeedsHands = true;
 
+    #region Starlight
     /// <summary>
     ///  when pulling should the puller ignore slowdown
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool IgnorePullingSlowdown;
+    #endregion
 
     [DataField]
     public ProtoId<AlertPrototype> PullingAlert = "Pulling";
