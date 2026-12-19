@@ -1,13 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Elkridge) Added a Station Goals console to the Bridge.
-    type: Add
-  id: 411057
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Added a Breaking News console to the Reporter's Office.
     type: Add
   id: 411058
@@ -2799,4 +2792,11 @@ Entries:
   id: 411456
   time: '2026-12-19T04:46:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7866
+- author: adroithill
+  changes:
+  - message: added 2 new airlocks for medtak mappers.
+    type: Add
+  id: 411457
+  time: '2026-12-19T05:08:21.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7894
 Order: -1
