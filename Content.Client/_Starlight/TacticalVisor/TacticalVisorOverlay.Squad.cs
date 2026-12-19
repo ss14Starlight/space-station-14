@@ -47,7 +47,7 @@ public sealed partial class TacticalVisorOverlay
         }
 
         var right = panel.Bottom <= instruments.Top ? args.ViewportBounds.Right : instruments.Left;
-        panel.Right = MathF.Max(panel.Right, MathF.Min(panel.Left + _squadLayout.Width, right - PanelMargin * scale));
+        panel.Right = MathF.Max(panel.Right, MathF.Min(panel.Left + _squadLayout.Width, right - (PanelMargin * scale)));
 
         var origin = _hud.GetWearerPosition(Wearer);
         var projection = args.ViewportControl.GetWorldToScreenMatrix();
@@ -74,19 +74,19 @@ public sealed partial class TacticalVisorOverlay
 
         screen.DrawRect(panel, PanelBackground);
         screen.DrawRect(UIBox2.FromDimensions(panel.TopLeft, new Vector2(3 * scale, panel.Height)), tint);
-        screen.DrawString(_bold, panel.TopLeft + new Vector2(10, 4) * scale, header, scale, tint);
-        screen.DrawLine(panel.TopLeft + new Vector2(10, 24) * scale, panel.TopRight + new Vector2(-10, 24) * scale, tint.WithAlpha(0.4f));
+        screen.DrawString(_bold, panel.TopLeft + (new Vector2(10, 4) * scale), header, scale, tint);
+        screen.DrawLine(panel.TopLeft + (new Vector2(10, 24) * scale), panel.TopRight + (new Vector2(-10, 24) * scale), tint.WithAlpha(0.4f));
         if (rows.Length == 0)
         {
             var status = _readout.Jammed ? _interference : Visor.Comp.SquadSize == 1 ? _awaitingMembers : _connecting;
-            DrawFitted(screen, _font, panel.TopLeft + new Vector2(11, 28) * scale, status, panel.Width - 21 * scale, scale, tint);
+            DrawFitted(screen, _font, panel.TopLeft + (new Vector2(11, 28) * scale), status, panel.Width - (21 * scale), scale, tint);
         }
 
         for (var i = 0; i < rows.Length; i++)
         {
             var row = rows[i];
-            var top = panel.TopLeft + new Vector2(0, 27 + i * RowHeight) * scale;
-            var bearing = top + new Vector2(17, 9) * scale;
+            var top = panel.TopLeft + (new Vector2(0, 27 + (i * RowHeight)) * scale);
+            var bearing = top + (new Vector2(17, 9) * scale);
             var color = row.Badge == null && row.ConditionLabel == null ? tint : TacticalVisorColors.ForOutline(row.Contact);
             if (_hud.ResolvePosition(row.Contact) is { } fix && fix.MapId == origin.MapId)
             {
@@ -100,16 +100,16 @@ public sealed partial class TacticalVisorOverlay
                 screen.DrawString(_font, top + new Vector2(BadgeInset * scale, 0), badge, scale, color);
             var namePos = top + new Vector2(_squadLayout.NameOffset, 0);
             var rangeWidth = screen.GetDimensions(_font, row.Range, scale).X;
-            var rangePos = new Vector2(panel.Right - RangeInset * scale - rangeWidth, top.Y);
+            var rangePos = new Vector2(panel.Right - (RangeInset * scale) - rangeWidth, top.Y);
             var conditionColor = TacticalVisorColors.ForName(row.Contact);
             screen.DrawString(_font, rangePos, row.Range, scale, conditionColor);
             var nameRight = rangePos.X;
             if (row.ConditionLabel is { } condition)
             {
-                nameRight -= screen.GetDimensions(_font, condition, scale).X + ColumnGap * scale;
+                nameRight -= screen.GetDimensions(_font, condition, scale).X + (ColumnGap * scale);
                 screen.DrawString(_font, new Vector2(nameRight, top.Y), condition, scale, conditionColor);
             }
-            var name = FitText(screen, row.Contact.Name, nameRight - namePos.X - NameGap * scale, scale);
+            var name = FitText(screen, row.Contact.Name, nameRight - namePos.X - (NameGap * scale), scale);
             screen.DrawString(_font, namePos, name, scale, conditionColor);
         }
     }
@@ -123,17 +123,17 @@ public sealed partial class TacticalVisorOverlay
         foreach (var row in rows)
         {
             if (row.Badge is { } badge)
-                badgeWidth = MathF.Max(badgeWidth, screen.GetDimensions(_font, badge, scale).X + ColumnGap * scale);
+                badgeWidth = MathF.Max(badgeWidth, screen.GetDimensions(_font, badge, scale).X + (ColumnGap * scale));
 
             var rangeWidth = MathF.Max(minRangeWidth, screen.GetDimensions(_font, row.Range, scale).X);
             var width = screen.GetDimensions(_font, row.Contact.Name, scale).X + rangeWidth;
             if (row.ConditionLabel is { } condition)
-                width += screen.GetDimensions(_font, condition, scale).X + ColumnGap * scale;
+                width += screen.GetDimensions(_font, condition, scale).X + (ColumnGap * scale);
             contentWidth = MathF.Max(contentWidth, width);
         }
 
-        var nameOffset = BadgeInset * scale + badgeWidth;
-        var desiredWidth = nameOffset + contentWidth + (NameGap + RangeInset) * scale;
+        var nameOffset = (BadgeInset * scale) + badgeWidth;
+        var desiredWidth = nameOffset + contentWidth + ((NameGap + RangeInset) * scale);
         return (nameOffset, MathF.Min(desiredWidth, MaxSquadWidth * scale));
     }
 
@@ -182,17 +182,17 @@ public sealed partial class TacticalVisorOverlay
     private void DrawSquadId(DrawingHandleScreen screen, Vector2 target, UIBox2 bounds, float headHeight,
         float scale, string designation, Color color, bool down, string? alert = null)
     {
-        var size = screen.GetDimensions(_font, designation, scale) + new Vector2(10, 4) * scale;
+        var size = screen.GetDimensions(_font, designation, scale) + (new Vector2(10, 4) * scale);
         var offset = size.X;
         if (alert != null)
-            size.X += screen.GetDimensions(_bold, alert, scale).X + 5 * scale;
+            size.X += screen.GetDimensions(_bold, alert, scale).X + (5 * scale);
         if (size.X > bounds.Width || size.Y > bounds.Height)
             return;
 
         var topLeft = SquadIdPosition(target, size, bounds, headHeight, scale, down);
         screen.DrawRect(UIBox2.FromDimensions(topLeft, size), PanelBackground);
         screen.DrawRect(UIBox2.FromDimensions(topLeft, new Vector2(2 * scale, size.Y)), color);
-        screen.DrawString(_font, topLeft + new Vector2(5, 2) * scale, designation, scale, color);
+        screen.DrawString(_font, topLeft + (new Vector2(5, 2) * scale), designation, scale, color);
         if (alert != null)
             screen.DrawString(_bold, topLeft + new Vector2(offset, scale), alert, scale, color);
     }
@@ -200,22 +200,22 @@ public sealed partial class TacticalVisorOverlay
     internal static Vector2 SquadIdPosition(Vector2 target, Vector2 size, UIBox2 bounds, float headHeight, float scale, bool down)
     {
         // A prone sprite is wider. Keep the tag on the right unless it would leave the viewport.
-        var gap = headHeight * (down ? 1f : 0.65f) + 4 * scale;
+        var gap = (headHeight * (down ? 1f : 0.65f)) + (4 * scale);
         var x = target.X + gap;
         if (x + size.X > bounds.Right)
             x = target.X - gap - size.X;
         return new Vector2(Math.Clamp(MathF.Round(x), bounds.Left, bounds.Right - size.X),
-            Math.Clamp(MathF.Round(target.Y - size.Y / 2), bounds.Top, bounds.Bottom - size.Y));
+            Math.Clamp(MathF.Round(target.Y - (size.Y / 2)), bounds.Top, bounds.Bottom - size.Y));
     }
 
     internal static Vector2 MarkerPosition(Vector2 target, Vector2 size, UIBox2 bounds, float headHeight, float scale, bool below)
     {
         // Leave the space above a downed wearer for speech and emotes.
-        var gap = headHeight + 5 * scale;
+        var gap = headHeight + (5 * scale);
         var aboveY = target.Y - gap - size.Y;
         var belowY = target.Y + gap;
         var y = (below || aboveY < bounds.Top) && belowY + size.Y <= bounds.Bottom ? belowY : aboveY;
-        return new Vector2(Math.Clamp(MathF.Round(target.X - size.X / 2), bounds.Left, bounds.Right - size.X),
+        return new Vector2(Math.Clamp(MathF.Round(target.X - (size.X / 2)), bounds.Left, bounds.Right - size.X),
             Math.Clamp(MathF.Round(y), bounds.Top, bounds.Bottom - size.Y));
     }
 
@@ -226,7 +226,7 @@ public sealed partial class TacticalVisorOverlay
         var nameWidth = screen.GetDimensions(_font, row.Nameplate, scale).X;
         var roleWidth = screen.GetDimensions(_font, row.RoleName, scale).X;
         var padding = 5 * scale;
-        var width = nameWidth + roleWidth + 4 * padding;
+        var width = nameWidth + roleWidth + (4 * padding);
         var size = new Vector2(MathF.Min(bounds.Width, width), 19 * scale);
         if (size.X <= 4 * padding || bounds.Height < size.Y)
             return;
@@ -243,20 +243,20 @@ public sealed partial class TacticalVisorOverlay
         var role = row.RoleName;
         if (width > bounds.Width)
         {
-            var textWidth = size.X - 4 * padding;
+            var textWidth = size.X - (4 * padding);
             roleWidth = MathF.Min(roleWidth, textWidth * 0.55f);
             name = FitText(screen, name, textWidth - roleWidth, scale);
             role = FitText(screen, role, roleWidth, scale);
         }
-        var separator = label.Right - roleWidth - 2 * padding;
+        var separator = label.Right - roleWidth - (2 * padding);
         screen.DrawString(_font, label.TopLeft + new Vector2(padding, scale), name, scale, TacticalVisorColors.ForName(row.Contact));
-        screen.DrawLine(new Vector2(separator, label.Top + 4 * scale), new Vector2(separator, label.Bottom - 4 * scale), roleColor);
+        screen.DrawLine(new Vector2(separator, label.Top + (4 * scale)), new Vector2(separator, label.Bottom - (4 * scale)), roleColor);
         screen.DrawString(_font, new Vector2(separator + padding, label.Top + scale), role, scale, roleColor);
         var below = label.Top > target.Y;
-        var tip = new Vector2(target.X, below ? label.Top - 5 * scale : label.Bottom + 5 * scale);
+        var tip = new Vector2(target.X, below ? label.Top - (5 * scale) : label.Bottom + (5 * scale));
         var arm = below ? 4 : -4;
-        screen.DrawLine(tip + new Vector2(-4, arm) * scale, tip, roleColor);
-        screen.DrawLine(tip, tip + new Vector2(4, arm) * scale, roleColor);
+        screen.DrawLine(tip + (new Vector2(-4, arm) * scale), tip, roleColor);
+        screen.DrawLine(tip, tip + (new Vector2(4, arm) * scale), roleColor);
     }
 
     private string FitText(DrawingHandleScreen screen, string text, float width, float scale)
@@ -290,28 +290,28 @@ public sealed partial class TacticalVisorOverlay
 
         var forward = Vector2.Normalize(direction) * scale;
         var side = new Vector2(-forward.Y, forward.X);
-        var tip = center + 6 * forward;
-        screen.DrawLine(center - 6 * forward, tip, color);
-        screen.DrawLine(tip, tip - 5 * forward + 3 * side, color);
-        screen.DrawLine(tip, tip - 5 * forward - 3 * side, color);
+        var tip = center + (6 * forward);
+        screen.DrawLine(center - (6 * forward), tip, color);
+        screen.DrawLine(tip, tip - (5 * forward) + (3 * side), color);
+        screen.DrawLine(tip, tip - (5 * forward) - (3 * side), color);
     }
 
     internal static UIBox2 GetSquadPanelBounds(UIBox2i viewport, float uiScale, int peers, out float scale)
     {
         var size = new Vector2(MinSquadWidth, SquadHeight(peers));
         scale = MathF.Min(uiScale, MathF.Min(viewport.Width / (SquadLeftInset + size.X + PanelMargin),
-            viewport.Height / (size.Y + 2 * PanelMargin)));
-        var topLeft = new Vector2(viewport.Left + SquadLeftInset * scale, viewport.Top + (viewport.Height - size.Y * scale) / 2);
+            viewport.Height / (size.Y + (2 * PanelMargin))));
+        var topLeft = new Vector2(viewport.Left + (SquadLeftInset * scale), viewport.Top + ((viewport.Height - (size.Y * scale)) / 2));
         return UIBox2.FromDimensions(topLeft, size * scale);
     }
 
-    private static float SquadHeight(int peers) => 31 + Math.Max(1, peers) * RowHeight;
+    private static float SquadHeight(int peers) => 31 + (Math.Max(1, peers) * RowHeight);
 
     internal static float GetLinkedHudScale(UIBox2i viewport, float uiScale, int peers)
     {
         // The panels fit if there's room either beside the squad or below its centered lower edge.
-        var beside = viewport.Width / (SquadLeftInset + MinSquadWidth + InstrumentSize.X + 2 * PanelMargin);
-        var below = viewport.Height / (SquadHeight(peers) + 2 * (InstrumentSize.Y + 2 * PanelMargin));
+        var beside = viewport.Width / (SquadLeftInset + MinSquadWidth + InstrumentSize.X + (2 * PanelMargin));
+        var below = viewport.Height / (SquadHeight(peers) + (2 * (InstrumentSize.Y + (2 * PanelMargin))));
         return MathF.Min(uiScale, MathF.Max(beside, below));
     }
 }

@@ -114,8 +114,7 @@ public sealed partial class TacticalVisorLinkSystem : EntitySystem
     private string ReadIdLabel(EntityUid wearer, TacticalVisorLinkComponent? link = null)
     {
         var (name, job) = _visors.ReadIdentity(wearer);
-        if (link != null)
-            link.RegisteredName = name;
+        link?.RegisteredName = name;
         return Loc.GetString("tactical-visor-link-id", ("name", name), ("job", job));
     }
 

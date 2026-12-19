@@ -18,7 +18,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
     private Dictionary<int, TacticalVisorSquad> _squads = new();
     private Dictionary<int, bool> _squadModels = new();
     private bool _updating;
-    private bool _movePending;
+    private Guid? _pendingMoveId;
     private int _retries;
     private float? _retryIn;
 
@@ -89,22 +89,23 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
     private void UpdateOrderControls()
     {
-        SquadSelect.Disabled = _movePending;
-        RoleSelect.Disabled = _movePending || _selected?.Squad == TacticalVisorMoveMessage.Unassigned;
-        FireteamSelect.Disabled = _movePending;
-        OfficerSelect.Disabled = _movePending;
-        LockOrders.Disabled = _movePending;
+        var pending = _pendingMoveId.HasValue;
+        SquadSelect.Disabled = pending;
+        RoleSelect.Disabled = pending || _selected?.Squad == TacticalVisorMoveMessage.Unassigned;
+        FireteamSelect.Disabled = pending;
+        OfficerSelect.Disabled = pending;
+        LockOrders.Disabled = pending;
     }
 
     private void SendOrder(BoundUserInterfaceMessage order)
     {
         // Until the server replies, an order could refer to the visor's previous squad.
-        if (_movePending && order is not TacticalVisorRequestRosterMessage)
+        if (_pendingMoveId.HasValue && order is not TacticalVisorRequestRosterMessage)
             return;
 
-        if (order is TacticalVisorMoveMessage)
+        if (order is TacticalVisorMoveMessage move)
         {
-            _movePending = true;
+            _pendingMoveId = move.MoveId;
             Release.ResetConfirmation(disabled: true);
             UpdateOrderControls();
         }
@@ -135,11 +136,15 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
     public void SetRoster(TacticalVisorRosterMessage roster)
     {
+        // A roster already in flight must not unlock orders or stop the retry timer.
+        if (_pendingMoveId is { } pending && roster.LastMoveId != pending)
+            return;
+
         var rows = roster.Rows;
         var first = Roster.Count == 0;
         _retryIn = null;
-        var moveCompleted = _movePending;
-        _movePending = false;
+        var moveCompleted = _pendingMoveId.HasValue;
+        _pendingMoveId = null;
         if (moveCompleted)
             Release.Disabled = false;
 
@@ -245,7 +250,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
     private void SelectVisor(TacticalVisorConsoleRow row)
     {
         if (_selected?.Visor != row.Visor || _selected?.Squad != row.Squad)
-            Release.ResetConfirmation(disabled: _movePending);
+            Release.ResetConfirmation(disabled: _pendingMoveId.HasValue);
 
         _selected = row;
         Assignment.Visible = true;

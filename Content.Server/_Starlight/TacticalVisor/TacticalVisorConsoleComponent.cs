@@ -22,6 +22,9 @@ public sealed partial class TacticalVisorConsoleComponent : Component
     // Runtime snapshots are rebuilt from registrations after a map load.
     public TacticalVisorConsoleRow[] LastRoster = [];
 
+    // Keep the last processed move per operator so a read-only refresh can recover a missed reply.
+    public readonly Dictionary<EntityUid, Guid> LastMoveIds = new();
+
     public TacticalVisorMarker[] Markers = [];
 }
 

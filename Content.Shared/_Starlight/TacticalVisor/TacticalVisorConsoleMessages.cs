@@ -11,11 +11,12 @@ public readonly record struct TacticalVisorConsoleRow(NetEntity Visor, int Numbe
 public sealed class TacticalVisorRequestRosterMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
-public sealed class TacticalVisorRosterMessage(TacticalVisorConsoleRow[] rows, Dictionary<int, TacticalVisorSquad> squads)
-    : BoundUserInterfaceMessage
+public sealed class TacticalVisorRosterMessage(TacticalVisorConsoleRow[] rows, Dictionary<int, TacticalVisorSquad> squads,
+    Guid lastMoveId = default) : BoundUserInterfaceMessage
 {
     public readonly TacticalVisorConsoleRow[] Rows = rows;
     public readonly Dictionary<int, TacticalVisorSquad> Squads = squads;
+    public readonly Guid LastMoveId = lastMoveId;
 }
 
 [Serializable, NetSerializable]
@@ -24,6 +25,7 @@ public sealed class TacticalVisorMoveMessage(NetEntity visor, int fromSquad, int
     public const int NewPlatoon = 0;
     public const int NewSquad = -1;
     public const int Unassigned = 0;
+    public readonly Guid MoveId = Guid.NewGuid();
     public readonly NetEntity Visor = visor;
     public readonly int FromSquad = fromSquad;
     public readonly int Squad = squad;

@@ -14,9 +14,9 @@ public sealed partial class TacticalVisorLinkSystem
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
     private void InitializeConsole()
-    {
-        Subs.BuiEvents<TacticalVisorConsoleComponent>(TacticalVisorUiKey.Administration, subs =>
+        => Subs.BuiEvents<TacticalVisorConsoleComponent>(TacticalVisorUiKey.Administration, subs =>
         {
+            subs.Event<BoundUIClosedEvent>(OnConsoleClosed);
             subs.Event<TacticalVisorRequestRosterMessage>(OnRequestRoster);
             subs.Event<TacticalVisorMoveMessage>(OnMoveVisor);
             subs.Event<TacticalVisorAssignRoleMessage>(OnConsoleRole);
@@ -25,7 +25,6 @@ public sealed partial class TacticalVisorLinkSystem
             subs.Event<TacticalVisorOfficerMessage>(OnOfficer);
             subs.Event<TacticalVisorReleaseMessage>(OnReleaseVisor);
         });
-    }
 
     [SubscribeLocalEvent]
     private void OnConsoleStartup(Entity<TacticalVisorConsoleComponent> ent, ref ComponentStartup args)
@@ -86,17 +85,26 @@ public sealed partial class TacticalVisorLinkSystem
     [SubscribeLocalEvent]
     private void OnConsoleAttempt(Entity<TacticalVisorConsoleComponent> ent, ref BoundUserInterfaceMessageAttempt args)
     {
-        if (args.UiKey is TacticalVisorUiKey.Administration &&
-            (!_power.IsPowered(ent.Owner) || !_interaction.InRangeUnobstructed(args.Actor, ent.Owner)))
-            args.Cancel();
+        if (args.UiKey is not TacticalVisorUiKey.Administration
+            || (_power.IsPowered(ent.Owner) && _interaction.InRangeUnobstructed(args.Actor, ent.Owner)))
+            return;
+
+        args.Cancel();
+        // A refresh can acknowledge the rejected move once the operator regains access.
+        if (args.Message is TacticalVisorMoveMessage move)
+            ent.Comp.LastMoveIds[args.Actor] = move.MoveId;
     }
+
+    private void OnConsoleClosed(Entity<TacticalVisorConsoleComponent> ent, ref BoundUIClosedEvent args)
+        => ent.Comp.LastMoveIds.Remove(args.Actor);
 
     private void OnMoveVisor(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorMoveMessage args)
     {
         if (TryGetRegistration(ent, args.Visor, args.FromSquad, out var visor) && args.Squad != args.FromSquad)
             AssignSquad(ent, visor, args);
 
-        // The operator waits for the current assignment even if the destination was rejected.
+        // A rejected move also completes the request, even though the roster hasn't changed.
+        ent.Comp.LastMoveIds[args.Actor] = args.MoveId;
         RefreshConsole(ent, args.Actor);
     }
 
@@ -398,12 +406,20 @@ public sealed partial class TacticalVisorLinkSystem
         if (ent.Comp.LastRoster.AsSpan().SequenceEqual(rows))
         {
             if (requester is { } user)
-                _ui.ServerSendUiMessage(ent.Owner, TacticalVisorUiKey.Administration, new TacticalVisorRosterMessage(rows, ent.Comp.Squads), user);
+                SendRoster(ent, user);
             return;
         }
 
         ent.Comp.LastRoster = rows;
-        _ui.ServerSendUiMessage(ent.Owner, TacticalVisorUiKey.Administration, new TacticalVisorRosterMessage(rows, ent.Comp.Squads));
+        foreach (var actor in _ui.GetActors(ent.Owner, TacticalVisorUiKey.Administration))
+            SendRoster(ent, actor);
+    }
+
+    private void SendRoster(Entity<TacticalVisorConsoleComponent> ent, EntityUid actor)
+    {
+        var moveId = ent.Comp.LastMoveIds.GetValueOrDefault(actor);
+        var roster = new TacticalVisorRosterMessage(ent.Comp.LastRoster, ent.Comp.Squads, moveId);
+        _ui.ServerSendUiMessage(ent.Owner, TacticalVisorUiKey.Administration, roster, actor);
     }
 
     private TacticalVisorConsoleRow[] ReadConsoleRoster(Entity<TacticalVisorConsoleComponent> ent)
