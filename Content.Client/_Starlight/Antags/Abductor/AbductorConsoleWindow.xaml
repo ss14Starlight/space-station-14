@@ -42,7 +42,12 @@
                 <PanelContainer.PanelOverride>
                     <graphics:StyleBoxFlat BackgroundColor="#000000BF" />
                 </PanelContainer.PanelOverride>
-                <RichTextLabel Name="DisabledLabel" Access="Public" HorizontalAlignment="Center" />
+                <BoxContainer Orientation="Vertical">
+                    <BoxContainer VerticalExpand="True" />
+                    <RichTextLabel Name="DisabledHeaderLabel" Access="Public" HorizontalAlignment="Center" />
+                    <RichTextLabel Name="DisabledLabel" Access="Public" HorizontalAlignment="Center" />
+                    <BoxContainer VerticalExpand="True" />
+                </BoxContainer>
             </PanelContainer>
         </ScrollContainer>
     </BoxContainer>

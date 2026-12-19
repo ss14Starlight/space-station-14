@@ -18,7 +18,7 @@
 - type: entity
   id: ActionSendYourself
   name: Send yourself
-  description: Send yourself.
+  description: Send yourself down to the targeted location following a short delay.
   components:
   - type: Action
     useDelay: 10
@@ -39,24 +39,42 @@
 - type: entity
   id: ActionGizmoMark
   name: Mark
-  description: Use the gizmo from your pockets to mark an agent.
+  description: Mark another abductor with a gizmo in your pocket, allowing you to retrieve them.
   components:
   - type: Action
     useDelay: 10
     priority: -18
+    checkCanInteract: false
     itemIconStyle: BigAction
     icon:
       sprite: _Starlight/Interface/Actions/actions_abductor.rsi
       state: gizmo
   - type: TargetAction
+    checkCanAccess: false
     range: -1
   - type: EntityTargetAction
     event: !type:GizmoMarkEvent
 
 - type: entity
+  id: ActionAbductorObserveAlly
+  name: Observe ally
+  description: Move your camera eye to your ally or where they are looking.
+  components:
+  - type: Action
+    priority: -17
+    checkConsciousness: false
+    checkCanInteract: false
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_abductor.rsi
+      state: send
+  - type: InstantAction
+    event: !type:AbductorObserveAllyEvent
+
+- type: entity
   id: ActionReturnToShip
-  name: return
-  description: Return to the ship.
+  name: Return
+  description: Return yourself to the abductor ship following a short delay. Works while dead, but not while stunned or cuffed.
   components:
   - type: Action
     useDelay: 5

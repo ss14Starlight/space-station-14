@@ -79,6 +79,10 @@ abductor-target = target: [color=green]{ $name }[/color]
 abductor-target-none = target: [color=red]NONE[/color]
 abductor-victim = victim: [color=green]{ $name }[/color]
 abductor-victim-none = victim: [color=red]NONE[/color]
-abductor-need-armor = [color=red][font size=16]You need to plug in abductor armor![/font][/color]
+abductor-need-armor-header = [color=red][font size=16]You need to link abductor armor![/font][/color]
+abductor-need-armor-body = Link armor by using it on this console. Once
+    linked, you can switch it between modes here.
+    Locking the armor prevents it from being
+    equipped or unequipped until it is unlocked.
 
 abductor-console-balance = Balance: { $balance }
