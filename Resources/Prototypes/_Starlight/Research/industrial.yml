@@ -1,6 +1,28 @@
 # Tier 1
 
 - type: technology
+  id: RipleyAPLU
+  name: research-technology-ripley-aplu
+  icon:
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+    state: base
+  discipline: Industrial
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - RipleyHarness
+  - RipleyLArm
+  - RipleyRArm
+  - RipleyLLeg
+  - RipleyRLeg
+  - RipleyCentralElectronics
+  - RipleyPeripheralsElectronics
+  - MechEquipmentClamp
+  - BorgModuleAdvancedLoading
+  radioChannels:
+  - Supply
+
+- type: technology
   id: ModularHudModulesIndustrialT1
   name: research-technology-modular-hud-modules-industrial-t1
   icon:
