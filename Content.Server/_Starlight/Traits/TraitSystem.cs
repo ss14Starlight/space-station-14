@@ -60,7 +60,7 @@ public sealed partial class TraitSystem : EntitySystem
     public void ApplyTraits(EntityUid Mob, HumanoidCharacterProfile profile, ICommonSession session)
     {
         var validTraits = ValidateTraits(Mob, profile.TraitPreferences, session, profile);
-        var orderedTraits = validTraits.OrderBy(traitId => traitId.Priority).ThenBy(traitId => traitId.Id, StringComparer.Ordinal);
+        var orderedTraits = validTraits.OrderBy(traitId => _prototype.TryIndex(traitId, out var trait) ? trait.Priority : int.MaxValue).ThenBy(traitId => traitId.Id, StringComparer.Ordinal);
 
         foreach (var traitId in orderedTraits)
         {
