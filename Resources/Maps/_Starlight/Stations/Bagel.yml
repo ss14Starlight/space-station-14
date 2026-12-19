@@ -133399,7 +133399,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 3.5,-5.5
-- proto: LockerGunnerySergeant
+- proto: LockerGunnerySergeantFilled
   entities:
   - uid: 22503
     components:
