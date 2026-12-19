@@ -964,7 +964,7 @@
   startNode: start
   targetNode: straight
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctStraight
@@ -979,7 +979,7 @@
   startNode: start
   targetNode: straightAlt1
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctStraight
@@ -993,7 +993,7 @@
   startNode: start
   targetNode: straightAlt2
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctStraight
@@ -1008,7 +1008,7 @@
   startNode: start
   targetNode: bend
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctBend
@@ -1022,7 +1022,7 @@
   startNode: start
   targetNode: bendAlt1
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctBend
@@ -1036,7 +1036,7 @@
   startNode: start
   targetNode: bendAlt2
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctBend
@@ -1050,7 +1050,7 @@
   startNode: start
   targetNode: tJunction
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctTJunction
@@ -1064,7 +1064,7 @@
   startNode: start
   targetNode: tJunctionAlt1
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctTJunction
@@ -1078,7 +1078,7 @@
   startNode: start
   targetNode: tJunctionAlt2
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctTJunction
@@ -1092,7 +1092,7 @@
   startNode: start
   targetNode: fourway
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctFourway
@@ -1106,7 +1106,7 @@
   startNode: start
   targetNode: fourwayAlt1
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctFourway
@@ -1120,7 +1120,7 @@
   startNode: start
   targetNode: fourwayAlt2
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers
+  placementMode: AlignFluidDuctLayers
   canBuildInImpassable: true
   alternativePrototypes:
     - PlumbingDuctFourway
