@@ -178,6 +178,62 @@ namespace Content.Shared.Humanoid.Markings
             return res;
         }
 
+        // Starlight Variant
+
+        /// <summary>
+        ///     Markings by category, species, TRAITS, and sex.
+        /// </summary>
+        /// <param name="category"></param>
+        /// <param name="species"></param>
+        /// <param name="sex"></param>
+        /// <param name="traits"></param>
+        /// <remarks>
+        ///     This is done per category, as enumerating over every single marking by species isn't useful.
+        ///     Please make a pull request if you find a use case for that behavior.
+        /// </remarks>
+        /// <returns></returns>
+        public IReadOnlyDictionary<string, MarkingPrototype> MarkingsByCategoryAndSpeciesAndTraitsAndSex(MarkingCategories category,
+            string species, Sex sex, IReadOnlySet<ProtoId<TraitPrototype>> traits)
+        {
+            var speciesProto = _prototypeManager.Index<SpeciesPrototype>(species);
+            var onlyWhitelisted = _prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
+            var res = new Dictionary<string, MarkingPrototype>();
+
+            foreach (var (key, marking) in MarkingsByCategory(category))
+            {
+                if (onlyWhitelisted && marking.SpeciesRestrictions == null)
+                {
+                    continue;
+                }
+
+                if (marking.SpeciesRestrictions != null && !marking.SpeciesRestrictions.Contains(species))
+                {
+                    continue;
+                }
+
+                if (marking.SexRestriction != null && marking.SexRestriction != sex)
+                {
+                    continue;
+                }
+
+                var TraitCheck = false;
+                foreach (var trait in traits){
+                    if(marking.TraitRestriction != null && marking.TraitRestriction == trait.Id){
+                        TraitCheck = true;
+                    }
+                }
+                if (marking.TraitRestriction != null && !TraitCheck){
+                    continue;
+                }
+
+                res.Add(key, marking);
+            }
+
+            return res;
+        }
+
+        // End starlight block
+
         public bool TryGetMarking(Marking marking, [NotNullWhen(true)] out MarkingPrototype? markingResult)
         {
             #region Starlight
