@@ -1,0 +1,11 @@
+- type: shader
+  id: TacticalVisorPhosphor
+  kind: source
+  path: /Textures/_Starlight/Shaders/tactical_visor.swsl
+
+- type: shader
+  id: TacticalVisorSquadOutline
+  kind: source
+  path: /Textures/_Starlight/Shaders/tactical_visor_outline.swsl
+  params:
+    outline_color: "#FFFFFF"
