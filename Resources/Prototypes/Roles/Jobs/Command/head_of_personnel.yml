@@ -21,6 +21,15 @@
       traits:
         - Iterator
       inverted: true
+    - !type:AnyRequirement # Starlight
+      requirements:
+        - !type:SpeciesRequirement
+          species:
+            - Scurret
+          inverted: true
+        - !type:TraitsRequirement
+          traits:
+            - Exiled
   weight: 20
   startingGear: HoPGear
   icon: "JobIconHeadOfPersonnel"

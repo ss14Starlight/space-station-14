@@ -18,6 +18,15 @@
         - Iterator
         - Muted
       inverted: true
+    - !type:AnyRequirement # Starlight
+      requirements:
+        - !type:SpeciesRequirement
+          species:
+            - Scurret
+          inverted: true
+        - !type:TraitsRequirement
+          traits:
+            - Exiled
   startingGear: MagistrateGear
   icon: "JobIconMagistrate"
   rules: job-rules-corporate-aligned

@@ -15,6 +15,15 @@
     traits:
       - Iterator
     inverted: true
+  - !type:AnyRequirement # Starlight
+    requirements:
+      - !type:SpeciesRequirement
+        species:
+          - Scurret
+        inverted: true
+      - !type:TraitsRequirement
+        traits:
+          - Exiled
   startingGear: IAAGear
   icon: "JobIconIAA"
   rules: job-rules-corporate-aligned

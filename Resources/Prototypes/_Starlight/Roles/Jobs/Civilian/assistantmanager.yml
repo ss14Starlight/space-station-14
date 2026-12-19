@@ -17,6 +17,15 @@
       - Iterator # Can't delegate tasks if nobody can understand you.
       - Muted # Can't delegate tasks if you can't speak.
     inverted: true
+  - !type:AnyRequirement # Starlight
+    requirements:
+      - !type:SpeciesRequirement
+        species:
+          - Scurret
+        inverted: true
+      - !type:TraitsRequirement
+        traits:
+          - Exiled
   weight: 15
   startingGear: AssistantManagerGear
   icon: "JobIconAssistantManager"
