@@ -213,9 +213,35 @@ public abstract partial class SharedAbductorSystem : EntitySystem
             return;
 
         var netEntity = GetNetEntity(ent);
+        var displacedArmor = console.Armor;
         console.Armor = netEntity;
         ent.Comp.Linked = true;
         Dirty(ent);
+
+        if (displacedArmor != null && displacedArmor.Value != netEntity)
+        {
+            var displacedVest = GetEntity(displacedArmor.Value);
+
+            if (TryComp<AbductorVestComponent>(displacedVest, out var displacedVestComp))
+            {
+                var stillLinked = false;
+                var consoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
+                while (consoleQuery.MoveNext(out _, out var otherConsole))
+                {
+                    if (otherConsole.Armor == displacedArmor)
+                    {
+                        stillLinked = true;
+                        break;
+                    }
+                }
+
+                if (!stillLinked)
+                {
+                    displacedVestComp.Linked = false;
+                    Dirty(displacedVest, displacedVestComp);
+                }
+            }
+        }
 
         _popup.PopupPredicted(Loc.GetString("abductors-ui-vest-linked"), args.User, args.User);
         UpdateGui(netEntity, (args.Target.Value, console));
