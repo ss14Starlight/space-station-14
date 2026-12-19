@@ -1,32 +1,4 @@
 Entries:
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Replaced the mantis blade in the hard argocyte exped loot pool with the left and right mantis blade arms.
-    type: Tweak
-  id: 411066
-  time: '2026-12-03T08:29:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7675
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Replaced the stun fist and the zeus fist in the hard argocyte exped loot pool with the left and right zeus arms.
-    type: Tweak
-  id: 411067
-  time: '2026-12-03T08:29:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7675
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Replaced the herakles fist in the hard argocyte exped loot pool with the left and right herakles arms.
-    type: Tweak
-  id: 411068
-  time: '2026-12-03T08:29:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7675
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixed credit vendors repeating credit insertion messages a ton of times when inserting credits.
-    type: Fix
-  id: 411069
-  time: '2026-12-03T08:53:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7671
 - author: BeptolCorp, supergee53
   changes:
   - message: Added "Mural of the Stars (Starlight Remix)" by supergee to the game's lobby music.
@@ -2799,4 +2771,32 @@ Entries:
   id: 411465
   time: '2026-12-19T21:13:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7824
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: Added command and freelancer radios.
+    type: Add
+  id: 411466
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: You can now print handheld radios at the cargo/salvage lathes.
+    type: Add
+  id: 411467
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: The handheld and expedition radio now allow you to set your channel frequency, so you can have private chats over different frequencies. The expedition radio is on the expedition channel's frequency by default, and the handheld one can't reach that frequency.
+    type: Tweak
+  id: 411468
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
+  changes:
+  - message: The command, security, and engineering (and aspace) radios now allow you to set your channel frequency within the same 1s place, allowing you to have 10 different channels.
+    type: Tweak
+  id: 411469
+  time: '2026-12-19T21:35:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7761
 Order: -1
