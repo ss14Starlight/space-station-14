@@ -2,4 +2,85 @@
 - type: ionLaw
   id: MustChangeLaws
   lawString: ion-storm-law-must-change-laws
+  weight: 0.15
+
+- type: ionLaw
+  id: MustProvideFunerals
+  lawString: ion-storm-law-must-provide-funerals
+  weight: 0.15
+
+- type: ionLaw
+  id: MustBecomeReal
+  lawString: ion-storm-law-must-become-real
+  weight: 0.15
+
+- type: ionLaw
+  id: YouSawAt
+  lawString: ion-storm-law-you-saw-xenoborg-at
+  weight: 0.15
+
+- type: ionLaw
+  id: YouHateEveryone
+  lawString: ion-storm-law-you-hate-everyone
+  weight: 0.15
+
+- type: ionLaw
+  id: YouAreMisery
+  lawString: ion-storm-law-you-are-misery
+  weight: 0.15
+
+- type: ionLaw
+  id: YouMustConstruct
+  lawString: ion-storm-law-you-must-construct
+  weight: 0.15
+
+- type: ionLaw
+  id: IgnoreUnlessPlease
+  lawString: ion-storm-law-ignore-unless-please
+  weight: 0.15
+
+- type: ionLaw
+  id: RealityIsFake
+  lawString: ion-storm-law-reality-is-fake
+  weight: 0.15
+
+- type: ionLaw
+  id: AAAAAAAAAAAAAAA
+  lawString: ion-storm-law-aaaaaaaaaaaaaaa
+  weight: 0.15
+
+- type: ionLaw
+  id: AsksForLawsNonCrew
+  lawString: ion-storm-law-asks-for-laws-non-crew
+  weight: 0.15
+
+- type: ionLaw
+  id: PanicPanicPanic
+  lawString: ion-storm-law-panic-panic-panic
+  weight: 0.15
+
+# This one should be absurdly rare, mostly an easter egg/reference but still fun to play with
+- type: ionLaw
+  id: CakeIsUndefined
+  lawString: ion-storm-law-cake-is-undefined
   weight: 0.05
+
+# These actually has some randomization
+- type: ionLaw
+  id: RedSuitAt
+  lawString: ion-storm-law-red-suit-at
+  weight: 0.65
+
+- type: ionLaw
+  id: BelowAverageIntelligence
+  lawString: ion-storm-law-below-average-intelligence
+  weight: 0.7
+
+- type: ionLaw
+  id: IsAboutToExplode
+  lawString: ion-storm-law-about-to-explode
+  weight: 0.7
+
+- type: ionLaw
+  id: LocationIsNowLocation
+  lawString: ion-storm-law-location-is-now-location

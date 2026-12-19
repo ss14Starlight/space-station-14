@@ -207,6 +207,30 @@
     Gold: 1000
     Silver: 500
 
+# Dreamer
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: DreamerCircuitBoard
+  description: lawboard-generic-lathe-description
+  result: DreamerCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
+# Nihilist
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: NihilistCircuitBoard
+  description: lawboard-generic-lathe-description
+  result: NihilistCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
 # Author
 - type: latheRecipe
   parent: BaseLawboardRecipe
