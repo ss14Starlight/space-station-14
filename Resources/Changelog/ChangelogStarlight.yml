@@ -1,13 +1,6 @@
 Entries:
 - author: Makeshift
   changes:
-  - message: (Packed) Extended the Arrivals external dock to add proper meteor shielding to arrivals.
-    type: Tweak
-  id: 411056
-  time: '2026-12-02T09:18:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7647
-- author: Makeshift
-  changes:
   - message: (Elkridge) Added a Station Goals console to the Bridge.
     type: Add
   id: 411057
@@ -2799,4 +2792,11 @@ Entries:
   id: 411455
   time: '2026-12-19T04:25:10.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7787
+- author: CommanderAlex365
+  changes:
+  - message: Fixed Radio Host, Gunnery Sergeant, and Assistant Manager icons missing in the ID console.
+    type: Fix
+  id: 411456
+  time: '2026-12-19T04:46:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7866
 Order: -1
