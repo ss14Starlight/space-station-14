@@ -1,32 +1,4 @@
 Entries:
-- author: BeptolCorp, supergee53
-  changes:
-  - message: Added "Mural of the Stars (Starlight Remix)" by supergee to the game's lobby music.
-    type: Add
-  id: 411070
-  time: '2026-12-03T09:19:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7645
-- author: en2que
-  changes:
-  - message: Medical huds have been recalibrated to show a more accurate readout of sawians' health when not in a critical or soft critical state. NT-CC denies any harm done to sawians in this calibration process.
-    type: Fix
-  id: 411071
-  time: '2026-12-03T11:23:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7678
-- author: Talirson
-  changes:
-  - message: Removed slowdown from Elite Syndicate Suit, so now it won't affect on sprint/walk speed when you wear it.
-    type: Remove
-  id: 411072
-  time: '2026-12-03T11:44:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7676
-- author: Talirson
-  changes:
-  - message: Previous change also removed slowdown for Janitor and Engineering ERT suits since they share same stats.
-    type: Remove
-  id: 411073
-  time: '2026-12-03T11:44:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7676
 - author: Reestock
   changes:
   - message: Dungeon windows would build from "window or grille" instead of "window and grille", as would doors with cables.
@@ -2799,4 +2771,32 @@ Entries:
   id: 411469
   time: '2026-12-19T21:35:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7761
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: Blood Bound can now see icons on people to know who's convertible.
+    type: Add
+  id: 411470
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: Blood Bound will now actually share their objectives with each other (this means the converted one can also get the achievement now).
+    type: Tweak
+  id: 411471
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: If a Blood Bound cryos or goes catatonic, the remaining blood bound will be able to select a new Blood Bound.
+    type: Tweak
+  id: 411472
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
+- author: wonderfulnewworld, DuckManZach
+  changes:
+  - message: The blood bound cannibalism story objective has been made an actual trackable objective to eat X amount of organs/limbs/the cannibalism meals.
+    type: Tweak
+  id: 411473
+  time: '2026-12-19T21:35:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7878
 Order: -1
