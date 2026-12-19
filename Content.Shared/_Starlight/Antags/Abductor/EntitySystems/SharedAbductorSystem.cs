@@ -170,7 +170,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         if (!_emag.CompareFlag(args.Type, EmagType.Access))
             return;
 
-        var severed = false;
+        var severed = ent.Comp.Linked;
 
         var consoleQuery = EntityQueryEnumerator<AbductorConsoleComponent>();
         while (consoleQuery.MoveNext(out var consoleUid, out var consoleComp))
@@ -182,6 +182,12 @@ public abstract partial class SharedAbductorSystem : EntitySystem
             Dirty(consoleUid, consoleComp);
             UpdateGui(consoleComp.Target, (consoleUid, consoleComp));
             severed = true;
+        }
+
+        if (ent.Comp.Linked)
+        {
+            ent.Comp.Linked = false;
+            Dirty(ent);
         }
 
         var locked = ent.Comp.Locked;
@@ -208,6 +214,8 @@ public abstract partial class SharedAbductorSystem : EntitySystem
 
         var netEntity = GetNetEntity(ent);
         console.Armor = netEntity;
+        ent.Comp.Linked = true;
+        Dirty(ent);
 
         _popup.PopupPredicted(Loc.GetString("abductors-ui-vest-linked"), args.User, args.User);
         UpdateGui(netEntity, (args.Target.Value, console));
