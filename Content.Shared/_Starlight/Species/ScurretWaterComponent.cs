@@ -25,6 +25,7 @@ public sealed partial class ScurretWaterSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     private static readonly DamageSpecifier WaterHealing = new()
     {
@@ -40,11 +41,12 @@ public sealed partial class ScurretWaterSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<ScurretWaterComponent, DamageModifyEvent>(OnDamageModify);
-        SubscribeLocalEvent<ScurretWaterComponent, IngestedEvent>(OnIngested);
+        SubscribeLocalEvent<ScurretWaterComponent, IngestingEvent>(OnIngested);
+        SubscribeLocalEvent<ScurretWaterComponent, ThirstThresholdChangedEvent>(OnThirstThresholdChanged);
         SubscribeLocalEvent<ScurretWaterComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
     }
 
-    private void OnIngested(Entity<ScurretWaterComponent> ent, ref IngestedEvent args)
+    private void OnIngested(Entity<ScurretWaterComponent> ent, ref IngestingEvent args)
     {
         var salt = args.Split.GetTotalPrototypeQuantity("TableSalt");
         if (salt <= 0)
@@ -58,7 +60,7 @@ public sealed partial class ScurretWaterSystem : EntitySystem
             },
         };
 
-        _damageable.TryChangeDamage(ent.Owner, damage, origin: args.User);
+        _damageable.TryChangeDamage(ent.Owner, damage, origin: args.Food);
     }
 
     public override void Update(float frameTime)
@@ -96,8 +98,7 @@ public sealed partial class ScurretWaterSystem : EntitySystem
 
     private void OnDamageModify(Entity<ScurretWaterComponent> ent, ref DamageModifyEvent args)
     {
-        if (args.CanHeal ||
-            !TryComp<ThirstComponent>(ent, out var thirst) ||
+        if (!TryComp<ThirstComponent>(ent, out var thirst) ||
             !IsThirstDamageState(thirst.CurrentThirstThreshold) ||
             !args.Damage.AnyPositive())
         {
@@ -116,6 +117,14 @@ public sealed partial class ScurretWaterSystem : EntitySystem
         }
 
         args.ModifySpeed(0.8f, 0.8f);
+    }
+
+    private void OnThirstThresholdChanged(Entity<ScurretWaterComponent> ent, ref ThirstThresholdChangedEvent args)
+    {
+        if (IsThirstDamageState(args.PreviousThreshold) == IsThirstDamageState(args.CurrentThreshold))
+            return;
+
+        _movement.RefreshMovementSpeedModifiers(ent);
     }
 
     private static bool IsThirstDamageState(ThirstThreshold threshold)

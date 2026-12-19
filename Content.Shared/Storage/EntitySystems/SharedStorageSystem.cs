@@ -2080,6 +2080,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, controllerUid)) // Starlight
             return false;
 
+        var interactAttempt = new StorageInteractAttemptEvent(Silent: true);
+        RaiseLocalEvent(storageUid.Value, ref interactAttempt);
+        if (interactAttempt.Cancelled)
+            return false;
+
         var playerUid = controllerUid; // Starlight
         var remoteControlCheck = new RemoteControlInteractionCheckEvent(controllerUid, storageUid.Value); // Starlight
         RaiseLocalEvent(ref remoteControlCheck); // Starlight

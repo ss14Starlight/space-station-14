@@ -788,6 +788,7 @@
   - type: SurgeryStepOrganExtract
     organ:
     - type: StomachPouch
+    slot: stomach_pouch
 
 - type: entity
   parent: SurgeryStepBase

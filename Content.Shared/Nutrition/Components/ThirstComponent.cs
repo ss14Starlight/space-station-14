@@ -86,3 +86,6 @@ public enum ThirstThreshold : byte
     Okay = 1 << 2,
     OverHydrated = 1 << 3,
 }
+
+[ByRefEvent]
+public record struct ThirstThresholdChangedEvent(ThirstThreshold PreviousThreshold, ThirstThreshold CurrentThreshold);

@@ -1,6 +1,6 @@
 # Scurret customization
 - type: marking
-  id: ScurretHeadWhiskers
+  id: scurret-head-whiskers
   bodyPart: Head
   markingCategory: Head
   speciesRestriction: [Scurret]
@@ -9,7 +9,7 @@
     state: whiskers
 
 - type: marking
-  id: ScurretHeadCheekFur
+  id: scurret-head-cheek-fur
   bodyPart: Head
   markingCategory: Head
   speciesRestriction: [Scurret]
@@ -18,7 +18,7 @@
     state: cheekfur
 
 - type: marking
-  id: ScurretHeadChubbyCheeks
+  id: scurret-head-chubby-cheeks
   bodyPart: Head
   markingCategory: Head
   speciesRestriction: [Scurret]
@@ -27,7 +27,7 @@
     state: chubbycheeks
 
 - type: marking
-  id: ScurretChestUnderbelly
+  id: scurret-chest-underbelly
   bodyPart: Chest
   markingCategory: Chest
   speciesRestriction: [Scurret]
@@ -36,7 +36,7 @@
     state: underbelly
 
 - type: marking
-  id: ScurretTailChubby
+  id: scurret-tail-chubby
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Scurret]

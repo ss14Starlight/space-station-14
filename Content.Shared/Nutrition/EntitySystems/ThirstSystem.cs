@@ -236,7 +236,10 @@ public sealed partial class ThirstSystem : EntitySystem
             if (calculatedThirstThreshold == thirst.CurrentThirstThreshold)
                 continue;
 
+            var previousThreshold = thirst.CurrentThirstThreshold;
             thirst.CurrentThirstThreshold = calculatedThirstThreshold;
+            var thresholdChanged = new ThirstThresholdChangedEvent(previousThreshold, calculatedThirstThreshold);
+            RaiseLocalEvent(uid, ref thresholdChanged);
             UpdateEffects(uid, thirst);
         }
     }
