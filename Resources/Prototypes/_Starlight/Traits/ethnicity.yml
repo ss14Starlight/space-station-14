@@ -159,7 +159,7 @@
               Slash: 8
     - !type:OverrideCompsEffect
       components:
-        - type: PassiveDamage # Added in order to compensate for taking damage from floor chemicals.
+        - type: PassiveDamage
           allowedStates:
           - Alive
           damage:
