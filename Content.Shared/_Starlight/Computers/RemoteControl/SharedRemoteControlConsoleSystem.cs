@@ -5,6 +5,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared._Starlight.Access;
+using Content.Shared.Vehicle.Components;
 using Robust.Shared.Containers;
 
 // ReSharper disable CheckNamespace
@@ -103,6 +104,18 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
     {
         if (TryGetControllerForRemoteEntity(uid, out var controller) && controller != uid)
             args.AccessSource = controller;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRemoteControlledBorgVehicleAccessRead(Entity<VehicleComponent> vehicle, ref AccessReadEvent args)
+    {
+        if (vehicle.Comp.Operator is not { } operatorUid
+            || !HasComp<BorgChassisComponent>(operatorUid)
+            || !TryGetControllerForRemoteEntity(operatorUid, out var controller)
+            || controller == operatorUid)
+            return;
+
+        args.AccessSource = controller;
     }
 
     [SubscribeLocalEvent]
