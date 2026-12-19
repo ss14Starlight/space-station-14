@@ -35,6 +35,8 @@
     sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
     state: AssistantManager
   jobName: job-name-assistantmanager
+  tags:
+  - JobIconCrew
 
 - type: jobIcon
   parent: JobIcon
@@ -76,6 +78,7 @@
   isCrewJob: false
   tags:
   - JobIconCrew
+  - JobIconSalvage
 
 - type: jobIcon
   parent: JobIcon
@@ -87,6 +90,7 @@
   jobName: job-name-salvagemedic
   tags:
   - JobIconCrew
+  - JobIconSalvage
 
 - type: jobIcon
   parent: JobIcon
@@ -98,6 +102,7 @@
   isCrewJob: false
   tags:
   - JobIconCrew
+  - JobIconSalvage
 
 - type: jobIcon
   parent: JobIcon
@@ -136,6 +141,8 @@
     sprite: *starlight-job-icon-rsi
     state: GunnerySergeant
   jobName: job-name-gunnerysergeant
+  tags:
+  - JobIconCrew
 
 - type: jobIcon
   parent: JobIcon

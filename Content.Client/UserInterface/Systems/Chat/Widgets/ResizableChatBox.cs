@@ -132,7 +132,7 @@ public sealed partial class ResizableChatBox : ChatBox
                         break;
 
                     case DragMode.Bottom | DragMode.Left:
-                        cursor = CursorShape.Crosshair;
+                        cursor = CursorShape.NESWResize; // Starlight edit
                         break;
                 }
 

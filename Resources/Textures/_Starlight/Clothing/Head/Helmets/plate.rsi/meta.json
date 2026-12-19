@@ -1,30 +1,35 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by DieselMohawk for use in SS14, plate variant made by Killer Tamashi",
+  "copyright": "State based copyright.",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
-      "name": "icon"
+      "name": "icon",
+      "copyright": "Made by Killer Tamashi, touched a bit by Littlemen/Romero."
     },
     {
       "name": "equipped-HELMET",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Killer Tamashi, touched a bit by Littlemen/Romero."
     },
     {
       "name": "equipped-HELMET-vox",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Killer Tamashi, touched a bit by Littlemen/Romero."
     },
     {
       "name": "inhand-left",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Killer Tamashi."
     },
     {
       "name": "inhand-right",
-      "directions": 4
+      "directions": 4,
+      "copyright": "Made by Killer Tamashi."
     }
   ]
 }

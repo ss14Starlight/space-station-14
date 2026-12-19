@@ -159,7 +159,7 @@
   description: devil-damnation-all-seeing-desc
   cost: 6
   components:
-    - type: ThermalVision
+    - type: NoFov
   reverseOnRemove: true
 
 - type: damnation

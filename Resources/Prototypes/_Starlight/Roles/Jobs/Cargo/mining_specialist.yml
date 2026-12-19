@@ -25,11 +25,8 @@
 - type: startingGear
   id: MiningSpecialistGear
   equipment:
-    ears: ClothingHeadsetMining
+    ears: ClothingHeadsetCargo
     belt: OreBag
-    #storage:
-    #back:
-    #- Stuff
 
 - type: chameleonOutfit
   id: MiningSpecialistChameleonOutfit
@@ -37,7 +34,7 @@
   equipment:
     head: ClothingHeadHatCargosoft
     eyes: ClothingEyesGlassesCheapSunglasses
-    mask: ClothingMaskGasExplorer
-    outerClothing: ClothingOuterWinterMiner
+    mask: ClothingMaskBreath
+    outerClothing: ClothingOuterWinterMiningSpecialist
     neck: ClothingNeckScarfStripedBrown
-    gloves: ClothingHandsGlovesColorBlack
+    gloves: ClothingHandsGlovesFingerless

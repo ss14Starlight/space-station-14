@@ -3,13 +3,13 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Client.Graphics;
 using Content.Client.Light.EntitySystems;
 using Content.Client.Parallax.Data;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Light;
 using Content.Shared.Parallax;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared.Maps;
 using Robust.Client.Graphics;
 using Robust.Client.GameObjects;
-using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
@@ -57,9 +57,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
-    [Dependency] private IEyeManager _eye = default!;
     [Dependency] private ILightManager _lightManager = default!;
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private ITileDefinitionManager _tileDefs = default!;
@@ -82,11 +80,13 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     private readonly SpriteSystem _sprite;
     private readonly SharedTransformSystem _xform;
     private readonly SharedMapSystem _map;
+    private readonly RemoteControlInterface _remoteControl;
     private readonly ShaderInstance _maskShaderInst;
     private readonly HashSet<Entity<SpriteComponent>> _movingSprites = [];
-    private readonly List<Box2> _movingSpriteBounds = [];
+    private readonly List<Box2Rotated> _movingSpriteBounds = [];
     private readonly ShaderInstance _albedoShaderInst;
     private readonly GridStencilSystem.TileStencilPredicate _isStationTile;
+    private readonly GridStencilSystem.TileStencilPredicate _isSolidFloor;
 
     private readonly CVarSubscriptions _cvars;
     private float _brightness;
@@ -123,9 +123,11 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _sprite = _entMan.System<SpriteSystem>();
         _xform = _entMan.System<SharedTransformSystem>();
         _map = _entMan.System<SharedMapSystem>();
+        _remoteControl = _entMan.System<RemoteControlInterface>();
         _maskShaderInst = _proto.Index(_maskShader).InstanceUnique();
         _albedoShaderInst = _proto.Index(_albedoShader).InstanceUnique();
         _isStationTile = IsStationTile;
+        _isSolidFloor = IsSolidFloor;
 
         _cvars = new CVarSubscriptions(_cfg);
         _cvars.Track(StarlightCCVars.ScreenBrightness, v => _brightness = Math.Clamp(v, MinBrightness, MaxBrightness));
@@ -168,15 +170,16 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (_player.LocalEntity == null || args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
+        var eye = args.Viewport.Eye;
+        if (eye == null || !_remoteControl.TryGetViewportEntity(args, out var viewer))
             return false;
 
-        return EmissionWanted() || ScreenEffectsWanted();
+        return EmissionWanted() || ScreenEffectsWanted(viewer, eye.Position.MapId);
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (ScreenTexture == null)
+        if (ScreenTexture == null || !_remoteControl.TryGetViewportEntity(args, out var viewer))
             return;
 
         var eye = args.Viewport.Eye!;
@@ -193,7 +196,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         if (lit && EmissionWanted())
             DrawEmission(args);
 
-        if (!ScreenEffectsWanted())
+        if (!ScreenEffectsWanted(viewer, eye.Position.MapId))
         {
             DrawEmissionDebug(args);
             return;
@@ -214,20 +217,29 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _shaderInst.SetParameter("bloom", bloomTexture != null ? bloom : 0f);
         _shaderInst.SetParameter("vignette", _vignette);
         _shaderInst.SetParameter("brightness", _brightness);
-        var grade = _grading.Current;
+        var grade = _grading.GetCurrent(viewer);
+        var impact = _impact.GetViewerEffects(viewer);
         _shaderInst.SetParameter("gradeTint", grade.Tint);
         _shaderInst.SetParameter("gradeShadows", grade.Shadows);
         _shaderInst.SetParameter("gradeSaturation", grade.Saturation);
         _shaderInst.SetParameter("gradeContrast", grade.Contrast);
         _shaderInst.SetParameter("grain", _grain);
-        _shaderInst.SetParameter("aberration", _impact.Aberration);
-        _shaderInst.SetParameter("flash", _impact.Flash);
-        _shaderInst.SetParameter("flashColor", _impact.FlashColor);
+        _shaderInst.SetParameter("aberration", impact.Aberration);
+        _shaderInst.SetParameter("flash", impact.Flash);
+        _shaderInst.SetParameter("flashColor", impact.FlashColor);
+        _shaderInst.SetParameter("wave0", _impact.Waves[0]);
+        _shaderInst.SetParameter("wave1", _impact.Waves[1]);
+        _shaderInst.SetParameter("wave2", _impact.Waves[2]);
+        _shaderInst.SetParameter("wave3", _impact.Waves[3]);
         _shaderInst.SetParameter("dust", lit ? _dust : 0f);
         args.WorldBounds.GetCorners(out var bottomLeft, out var bottomRight, out _, out var topLeft);
         _shaderInst.SetParameter("worldOrigin", bottomLeft);
         _shaderInst.SetParameter("worldAxisX", bottomRight - bottomLeft);
         _shaderInst.SetParameter("worldAxisY", topLeft - bottomLeft);
+        var fov = lit && eye.DrawFov && _lightManager.DrawHardFov;
+        _shaderInst.SetParameter("FOV_TEXTURE", args.Viewport.FovRenderTarget.Texture);
+        _shaderInst.SetParameter("fovEnabled", fov ? 1f : 0f);
+        _shaderInst.SetParameter("eyePosition", eye.Position.Position);
 
         var handle = args.WorldHandle;
         handle.SetTransform(Matrix3x2.Identity);
@@ -298,10 +310,14 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     private bool EmissionWanted()
         => _giOn && (_emissionOn || _starlightOn || _surfaceOn);
 
-    private bool ScreenEffectsWanted()
-        => !_grading.Current.IsIdentity
-            || _impact.Aberration > 0f
-            || _impact.Flash > 0f
+    private bool ScreenEffectsWanted(EntityUid viewer, MapId eyeMap)
+    {
+        _impact.UpdateWaves(eyeMap);
+        var impact = _impact.GetViewerEffects(viewer);
+        return !_grading.GetCurrent(viewer).IsIdentity
+            || impact.Aberration > 0f
+            || impact.Flash > 0f
+            || _impact.HasWaves
             || MathF.Abs(_brightness - 1f) > 0.001f
             || _nightVisionOn
             || _bloomOn
@@ -310,6 +326,7 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
             || _dustOn
             || _hazeOn
             || _glossOn;
+    }
 
     private void DrawEmission(in OverlayDrawArgs args)
     {
@@ -377,7 +394,21 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
 
             var (position, rotation) = _xform.GetWorldPositionRotation(sprite.Owner);
             var spriteBounds = _sprite.CalculateBounds(sprite, position, rotation, eyeRotation);
-            _movingSpriteBounds.Add(spriteBounds.CalcBoundingBox().Enlarged(MovingSpriteMargin));
+            _movingSpriteBounds.Add(spriteBounds.Enlarged(MovingSpriteMargin));
+        }
+
+        var excludedQuery = _entMan.AllEntityQueryEnumerator<ExcludeFromBounceLightingComponent, SpriteComponent, TransformComponent>();
+        while (excludedQuery.MoveNext(out var excludedUid, out _, out var excludedSprite, out var excludedXform))
+        {
+            if (!excludedSprite.Visible || excludedXform.Anchored || excludedXform.MapID != args.MapId)
+                continue;
+
+            var (excludedPos, excludedRot) = _xform.GetWorldPositionRotation(excludedUid);
+            var excludedBounds = _sprite.CalculateBounds((excludedUid, excludedSprite), excludedPos, excludedRot, eyeRotation);
+            if (!args.WorldAABB.Intersects(excludedBounds.CalcBoundingBox()))
+                continue;
+
+            _movingSpriteBounds.Add(excludedBounds.Enlarged(MovingSpriteMargin));
         }
 
         _movingSprites.Clear();
@@ -481,6 +512,14 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         return _defaultStarlightColor;
     }
 
+    private bool IsSolidFloor(Entity<MapGridComponent> grid, TileRef tile)
+    {
+        if (tile.Tile.IsEmpty)
+            return false;
+
+        return _tileDefs[tile.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: false, ShowsSpace: false };
+    }
+
     private void CutMovingSprites(DrawingHandleWorld handle)
     {
         handle.UseShader(_maskShaderInst);
@@ -516,6 +555,8 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _bloomShaderInst.SetParameter("LIGHT_TEXTURE", viewport.LightRenderTarget.Texture);
         _bloomShaderInst.SetParameter("targetSize", (Vector2) size);
         _bloomShaderInst.SetParameter("threshold", _bloomThreshold);
+        var solid = _gridStencil.GetTileStencil(args, "solid-floor", "solid-floor-stencil", _isSolidFloor);
+        _bloomShaderInst.SetParameter("STENCIL_TEXTURE", solid.Texture);
 
         handle.RenderInRenderTarget(target,
             (Action)(() =>

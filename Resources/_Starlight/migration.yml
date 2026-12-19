@@ -516,9 +516,147 @@ ClothingEyesGlassesCorpsman: null
 ClothingEyesHudCorpsman: null
 ClothingEyesHudBrigmedic: ClothingEyesHudMedSec
 
+# 2026-11-14 - Name doesn't match intended use
+HandheldRemoteControlExpedition: HandheldRemoteControlToy
+
 #2026-11-15 - Musician shades replaced with modular sunglasses
 ClothingEyesGlassesMusicianSunglasses: ClothingEyesModularHudSunglasses
 
 #2026-11-18
 PrintedDocumentEmploymentStatement: PrintedDocumentEmploymentContract
 PrintedDocumentSurgeryConsentPermit: PrintedDocumentSurgeryConsentForm
+
+# 2026-11-23
+SofaCorner: ComfyChair
+SofaEndLeft: ComfyChair
+SofaEndRight: ComfyChair
+SofaMiddle: ComfyChair
+SofaCornerWhite: ComfyChairWhite
+SofaEndLeftWhite: ComfyChairWhite
+SofaEndRightWhite: ComfyChairWhite
+SofaMiddleWhite: ComfyChairWhite
+SofaCornerBlue: ComfyChairBlue
+SofaEndLeftBlue: ComfyChairBlue
+SofaEndRightBlue: ComfyChairBlue
+SofaMiddleBlue: ComfyChairBlue
+SofaCornerRed: ComfyChairRed
+SofaEndLeftRed: ComfyChairRed
+SofaEndRightRed: ComfyChairRed
+SofaMiddleRed: ComfyChairRed
+SofaCornerGreen: ComfyChairGreen
+SofaEndLeftGreen: ComfyChairGreen
+SofaEndRightGreen: ComfyChairGreen
+SofaMiddleGreen: ComfyChairGreen
+SofaCornerBrown: ComfyChairBrown
+SofaEndLeftBrown: ComfyChairBrown
+SofaEndRightBrown: ComfyChairBrown
+SofaMiddleBrown: ComfyChairBrown
+
+#2026-11-23 - Legacy vehicle IDs, we probably won't ever run into a case where this matters since they're so old
+VehicleKeySkeleton: VehicleKeyMotorcycle
+VehicleKeySkeletonMotorcycle: VehicleKeyMotorcycle
+
+# 2026-11-24 - NPC diversity
+SalvageHumanCorpseSpawner: SLSalvageHumanCorpseSpawner
+RandomServiceCorpseSpawner: SLRandomServiceCorpseSpawner
+RandomEngineerCorpseSpawner: SLRandomEngineerCorpseSpawner
+RandomCargoCorpseSpawner: SLRandomCargoCorpseSpawner
+RandomMedicCorpseSpawner: SLRandomMedicCorpseSpawner
+RandomScienceCorpseSpawner: SLRandomScienceCorpseSpawner
+RandomSecurityCorpseSpawner: SLRandomSecurityCorpseSpawner
+RandomCommandCorpseSpawner: SLRandomCommandCorpseSpawner
+SpawnMobSyndicateFootSoldier: SLSpawnMobSyndicateFootSoldier
+SpawnMobSyndicateFootsoldierPilot: SLSpawnMobSyndicateFootSoldierPilot
+
+# 2026-12-04 - Benches and sofas moved to the Linear icon smoothing
+BenchWhiteComfy: BenchComfy
+BenchComfyCorner: BenchComfy
+BenchComfyEndLeft: BenchComfy
+BenchComfyEndRight: BenchComfy
+BenchComfyMiddle: BenchComfy
+BenchRedComfyCorner: BenchRedComfy
+BenchRedComfyEndLeft: BenchRedComfy
+BenchRedComfyEndRight: BenchRedComfy
+BenchRedComfyMiddle: BenchRedComfy
+BenchBlueComfyCorner: BenchBlueComfy
+BenchBlueComfyEndLeft: BenchBlueComfy
+BenchBlueComfyEndRight: BenchBlueComfy
+BenchBlueComfyMiddle: BenchBlueComfy
+BenchGrayComfyCorner: BenchGrayComfy
+BenchGrayComfyEndLeft: BenchGrayComfy
+BenchGrayComfyEndRight: BenchGrayComfy
+BenchGrayComfyMiddle: BenchGrayComfy
+BenchGreenComfyCorner: BenchGreenComfy
+BenchGreenComfyEndLeft: BenchGreenComfy
+BenchGreenComfyEndRight: BenchGreenComfy
+BenchGreenComfyMiddle: BenchGreenComfy
+PewEndLeft: Pew
+PewEndRight: Pew
+PewMiddle: Pew
+DinerEndLeft: DinerBooth
+DinerEndRight: DinerBooth
+DinerMiddle: DinerBooth
+SofaFancyEndLeft: SofaFancy
+SofaFancyEndRight: SofaFancy
+SofaFancyMiddle: SofaFancy
+
+# 2026-12-11 - Desktop computers use console boards
+AlertsComputerCircuitboardDesktop: AlertsComputerCircuitboard
+AtmosMonitoringComputerCircuitboardDesktop: AtmosMonitoringComputerCircuitboard
+SurveillanceCameraMonitorCircuitboardDesktop: SurveillanceCameraMonitorCircuitboard
+CargoBountyComputerCircuitboardDesktop: CargoBountyComputerCircuitboard
+CrewMonitoringComputerCircuitboardDesktop: CrewMonitoringComputerCircuitboard
+CriminalRecordsComputerCircuitboardDesktop: CriminalRecordsComputerCircuitboard
+StationRecordsComputerCircuitboardDesktop: StationRecordsComputerCircuitboard
+ComputerMassMediaCircuitboardDesktop: ComputerMassMediaCircuitboard
+PowerComputerCircuitboardDesktop: PowerComputerCircuitboard
+SalvageJobBoardComputerCircuitboardDesktop: SalvageJobBoardComputerCircuitboard
+CargoRequestComputerCircuitboardDesktop: CargoRequestComputerCircuitboard
+CargoRequestEngineeringComputerCircuitboardDesktop: CargoRequestEngineeringComputerCircuitboard
+CargoRequestMedicalComputerCircuitboardDesktop: CargoRequestMedicalComputerCircuitboard
+CargoRequestScienceComputerCircuitboardDesktop: CargoRequestScienceComputerCircuitboard
+CargoRequestSecurityComputerCircuitboardDesktop: CargoRequestSecurityComputerCircuitboard
+CargoRequestServiceComputerCircuitboardDesktop: CargoRequestServiceComputerCircuitboard
+
+# 2026-12-08 - mechs rework, old mechs are removed
+MechAirTankFilled: null
+MechEquipmentCamera: null
+MechEquipmentGrabber: null
+MechEquipmentGrabberSmall: null
+MechEquipmentHorn: null
+MechReactorAntique: null
+MechReactorStandard: null
+RipleyCentralElectronics: null
+RipleyHarness: null
+RipleyLArm: null
+RipleyLLeg: null
+RipleyMKIIChassis: null
+RipleyMKIIHarness: null
+RipleyPeripheralsElectronics: null
+RipleyRArm: null
+RipleyRLeg: null
+SpawnMechClarke: null
+SpawnMechDurand: null
+SpawnMechHonker: null
+SpawnMechHonkerFilled: null
+SpawnMechMarauderFilled: null
+SpawnMechPaddyFilled: null
+SpawnMechRipley: null
+SpawnMechRipley2: null
+SpawnMechSeraphFilled: null
+WeaponMechChainSword: null
+WeaponMechCombatAMLG90: null
+WeaponMechCombatImmolationGun: null
+WeaponMechCombatIon: null
+WeaponMechCombatMissileRack6: null
+WeaponMechCombatMissileRack8: null
+WeaponMechCombatPulseRifle: null
+WeaponMechCombatShotgunIncendiary: null
+WeaponMechCombatTaser: null
+WeaponMechCombatTeslaCannon: null
+WeaponMechCombatUltraRifle: null
+WeaponMechCombatXray: null
+WeaponMechIndustrialKineticAccelerator: null
+WeaponMechMelleDrill: null
+WeaponMechMelleDrillDiamond: null
+WeaponMechSpecialBananaMortar: null

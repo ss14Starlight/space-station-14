@@ -38,14 +38,20 @@ public sealed partial class PlantSystem : EntitySystem
             if (plantHolder.NextUpdate > _gameTiming.CurTime)
                 continue;
 
-            plantHolder.NextUpdate = _gameTiming.CurTime;
-            DirtyField(uid, plantHolder, nameof(plantHolder.NextUpdate));
-            _holdersToUpdate.Add((uid, plantHolder));
+            _holdersToUpdate.Add((uid, plantHolder)); // Starlight-edit
         }
 
         foreach (var ent in _holdersToUpdate)
         {
             UpdatePlant(ent.AsNullable());
+
+            // Starlight-start
+            if (TerminatingOrDeleted(ent))
+                continue;
+
+            ent.Comp.NextUpdate = ent.Comp.LastCycle + ent.Comp.CycleDelay;
+            DirtyField(ent, ent.Comp, nameof(ent.Comp.NextUpdate));
+            // Starlight-end
         }
     }
 

@@ -162,7 +162,8 @@ public partial class ChatBox : UIWidget
         formatted.Pop();
 
         // Starlight Start: chat stacking
-        if (_entManager.System<ChatStackingSystem>().TryRepetition(this, Contents, formatted, sender, senderKey, unwrapped, channel, repeatCheckSender, repeatChannel))
+        if (_entManager.EntitySysManager.TryGetEntitySystem<ChatStackingSystem>(out var stacking)
+            && stacking.TryRepetition(this, Contents, formatted, sender, senderKey, unwrapped, channel, repeatCheckSender, repeatChannel))
             return;
         // Starlight End
 

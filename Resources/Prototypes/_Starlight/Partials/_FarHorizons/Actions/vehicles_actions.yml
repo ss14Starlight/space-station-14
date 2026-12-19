@@ -1,0 +1,28 @@
+- type: !PartialOnly entity
+  id: ActionTurnKeys
+  name: Turn Keys
+  description: Turn the keys to start or stop the vehicle.
+  components:
+  - type: Action
+    icon:
+      sprite: _FarHorizons/Objects/Vehicles/atv.rsi
+
+- type: !PartialOnly entity
+  id: ActionVehicleToggleSecuritySiren
+  components:
+  - type: Action
+    icon:
+      sprite: _Starlight/Objects/Vehicles/siren.rsi
+      state: icon
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:VehicleSirenToggleEvent
+
+- type: !PartialOnly entity
+  id: ActionToggleTrunk
+  name: Unlock/Lock Trunk
+  description: Unlock or lock the vehicle's trunk.
+
+- type: !PartialOnly entity
+  id: ActionVehicleFanToggle
+  name: Toggle Life Support

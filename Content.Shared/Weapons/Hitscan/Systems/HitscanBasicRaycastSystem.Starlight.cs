@@ -4,7 +4,6 @@ using Content.Shared._Starlight.NullSpace.Components;
 using Content.Shared._Starlight.Weapons.Cover.Components;
 using Content.Shared._Starlight.Weapons.Hitscan.Events;
 using Content.Shared.Damage.Components;
-using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Physics;
 using Content.Shared.Weapons.Hitscan.Components;
@@ -130,9 +129,6 @@ public sealed partial class HitscanBasicRaycastSystem
         EntityUid? target,
         int seed)
     {
-        if (TryComp<MechPilotComponent>(shooter, out var pilot))
-            shooter = pilot.Mech;
-
         var traces = new List<HitscanTrace>();
         int? legSeed = seed;
 

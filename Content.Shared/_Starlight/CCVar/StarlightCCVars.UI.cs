@@ -97,6 +97,12 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("ui.character_setup_maximized", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Which color model the color picker shows numbers for: 0 is RGB, 1 HSV, 2 HSL and 3 grayscale.
+    /// </summary>
+    public static readonly CVarDef<int> ColorPickerMode =
+        CVarDef.Create("ui.color_picker_mode", 1, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// Where each button of the top menu bar goes: <c>Name=Pinned|Auto|Menu|Hidden;...</c>, see BarLayout.
     /// Buttons left out are Auto: on the bar while it fits, in the "more" menu otherwise.
     /// </summary>
@@ -205,6 +211,18 @@ public sealed partial class StarlightCCVars
     /// </summary>
     public static readonly CVarDef<int> ChatRepeatHistory =
         CVarDef.Create("starlight.chat_repeat_history", 4, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Open the surgery UI through the Perform Surgery verb instead of left clicking with a tool.
+    /// </summary>
+    public static readonly CVarDef<bool> SurgeryAlternativeUiAccess =
+        CVarDef.Create("ui.surgery_alternative_access", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether the one-time alternative surgery open hint has been shown.
+    /// </summary>
+    public static readonly CVarDef<bool> SurgeryAltOpenHintSeen =
+        CVarDef.Create("ui.surgery_alt_open_hint_seen", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
 
 public enum HeldItemShowMode

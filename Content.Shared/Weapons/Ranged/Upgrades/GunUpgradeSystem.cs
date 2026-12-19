@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -81,13 +82,13 @@ public sealed partial class GunUpgradeSystem : EntitySystem
         if (_entityWhitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Used))
             return;
 
-        if (GetCurrentUpgradeTags(ent).ToHashSet().IsSupersetOf(upgradeComponent.Tags))
+        if (GetCurrentUpgradeTags(ent).ToHashSet().Overlaps(upgradeComponent.Tags)) // Starlight-edit
         {
             _popup.PopupPredicted(Loc.GetString("upgradeable-gun-popup-already-present"), ent, args.User);
             return;
         }
 
-        _audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
+        _audio.PlayPredicted(ent.Comp.InsertSound, ent, EntityManager.GetPredictedAudioUser(args.User)); // Starlight
         _popup.PopupClient(Loc.GetString("gun-upgrade-popup-insert", ("upgrade", args.Used),("gun", ent.Owner)), args.User);
         _gun.RefreshModifiers(ent.Owner);
         args.Handled = _container.Insert(args.Used, _container.GetContainer(ent, ent.Comp.UpgradesContainerId));

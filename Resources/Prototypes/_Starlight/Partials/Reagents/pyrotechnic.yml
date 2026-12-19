@@ -1,4 +1,8 @@
 - type: !PartialOnly reagent
+  id: XenoborgOil
+  flammability: 1
+
+- type: !PartialOnly reagent
   id: Thermite
   contrabandTier: Tier1
   contrabandSeverity: !Remove

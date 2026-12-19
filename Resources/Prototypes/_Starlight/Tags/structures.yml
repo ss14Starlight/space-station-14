@@ -1,0 +1,27 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: DecorativeDoor # Doors with this tag don't prevent other doors on the same tile from closing (such as curtains)
+
+- type: Tag
+  id: DisposalPipe
+
+- type: Tag
+  id: Locker
+
+- type: Tag
+  id: PersonnelStorage
+
+- type: Tag
+  id: PlumbingDuct
+
+- type: Tag
+  id: SecuredLocker
+
+- type: Tag
+  id: ShowWires
+
+- type: Tag
+  id: Stairs
+
+- type: Tag
+  id: Table
