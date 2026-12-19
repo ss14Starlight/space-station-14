@@ -113,6 +113,11 @@
     - CantBecomeRevolutionary
 
 - type: !PartialOnly entity
+  id: MobGiantSpiderAngry
+  components:
+  - type: PacifismAllowedTarget
+
+- type: !PartialOnly entity
   id: MobBee
   components:
   - type: LanguageSpeaker
@@ -133,4 +138,3 @@
     understands:
     - Vespic
     - GalacticCommon
-

@@ -49,3 +49,8 @@
     - type: Contraband
       tier: Tier3
       contrabandType: Syndicate
+
+- type: !PartialOnly entity
+  id: EnergyDaggerLoudBlue
+  components:
+  - type: EmpDisruptibleToggle

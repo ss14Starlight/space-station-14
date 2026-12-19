@@ -34,8 +34,8 @@ public sealed class StereoTest : GameTest
             new ResPath("/Audio/Misc/ninja_greeting.ogg"), // Global
             new ResPath("/Audio/Misc/paradox_clone_greeting.ogg"), // Global
             new ResPath("/Audio/Misc/ratvar_reveal.ogg"), // Global
-            new ResPath("/Audio/Mecha/powerup.ogg"), // Global
-            new ResPath("/Audio/Mecha/skyfall_power_up.ogg"), // Global
+            new ResPath("/Audio/_Starlight/Mechs/powerup.ogg"), // Global
+            new ResPath("/Audio/_Starlight/Mechs/skyfall_power_up.ogg"), // Global
             new ResPath("/Audio/_Starlight/Admeme/announcement_horror.ogg"), // Global
             new ResPath("/Audio/_Starlight/Effects/sov_choir_global.ogg"), // Global
             new ResPath("/Audio/_Starlight/Misc/bluealert.ogg"), // Global

@@ -9,6 +9,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Content.Shared.Power.Generator;
+using Content.Shared._Starlight.EnergyDome;
 using Robust.Server.GameObjects;
 
 namespace Content.Server.Power.Generator;
