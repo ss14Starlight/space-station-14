@@ -17,8 +17,10 @@ public sealed class ProfileSignatureSystem : EntitySystem
         if (args.Profile.Signature == "" || !HasComp<HumanoidAppearanceComponent>(args.Mob))
             return;
 
-        var signature = EnsureComp<CustomSignatureComponent>(args.Mob);
-        signature.Config = signature.Config with { Drawing = args.Profile.Signature };
+        var existed = EnsureComp<CustomSignatureComponent>(args.Mob, out var signature);
+        signature.Config = existed
+            ? signature.Config with { Drawing = args.Profile.Signature }
+            : new SignatureConfig(null, null, args.Profile.Signature);
         Dirty(args.Mob, signature);
     }
 }

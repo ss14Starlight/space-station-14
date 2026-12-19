@@ -37,13 +37,8 @@ public static class SignatureDrawing
         return strokes.Sum(s => s.Count) > MaxPoints ? new List<List<Vector2>>() : strokes;
     }
 
-    public static string Serialize(IEnumerable<List<Vector2>> strokes)
-    {
-        return string.Join(';', strokes.Select(s => string.Join(' ', s.Select(p => $"{(int) p.X},{(int) p.Y}"))));
-    }
+    public static string Serialize(IEnumerable<List<Vector2>> strokes) =>
+        string.Join(';', strokes.Select(s => string.Join(' ', s.Select(p => $"{(int) p.X},{(int) p.Y}"))));
 
-    public static string Sanitize(string? drawing)
-    {
-        return Serialize(Parse(drawing));
-    }
+    public static string Sanitize(string? drawing) => Serialize(Parse(drawing));
 }

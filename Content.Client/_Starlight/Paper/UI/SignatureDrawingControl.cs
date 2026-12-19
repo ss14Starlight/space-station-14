@@ -97,7 +97,7 @@ public sealed class SignatureDrawingControl : Control
         if (Orientation != 0)
         {
             var (sin, cos) = MathF.SinCos(Orientation);
-            var offset = new Vector2(PixelPosition.X * cos - PixelPosition.Y * sin, PixelPosition.Y * cos + PixelPosition.X * sin);
+            var offset = new Vector2((PixelPosition.X * cos) - (PixelPosition.Y * sin), (PixelPosition.Y * cos) + (PixelPosition.X * sin));
             handle.SetTransform(GlobalPixelPosition - PixelPosition + offset, Orientation, Vector2.One);
         }
 

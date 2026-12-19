@@ -15,10 +15,8 @@ public sealed class SignatureDrawingTest
     }
 
     [Test]
-    public void ClampsAndDropsMalformedPoints()
-    {
+    public void ClampsAndDropsMalformedPoints() =>
         Assert.That(SignatureDrawing.Sanitize("-5,999 abc 7,x 7,7;;junk"), Is.EqualTo($"0,{SignatureDrawing.Height} 7,7"));
-    }
 
     [Test]
     public void RejectsOversizedDrawing()

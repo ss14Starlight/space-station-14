@@ -88,10 +88,7 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { ForcedPrototype = forcedPrototype };
     }
 
-    public HumanoidCharacterProfile WithSignature(string signature)
-    {
-        return new(this) { Signature = signature };
-    }
+    public HumanoidCharacterProfile WithSignature(string signature) => new(this) { Signature = signature };
 
     public HumanoidCharacterProfile WithCybernetics(List<string> cybernetics)
     {

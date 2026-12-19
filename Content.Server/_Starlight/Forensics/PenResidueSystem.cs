@@ -13,10 +13,7 @@ public sealed partial class PenResidueSystem : EntitySystem
         SubscribeLocalEvent<PaperComponent, PaperSignedEvent>(OnPaperSigned, after: [typeof(DevilSystem)]);
     }
 
-    private void OnPaperWrite(Entity<ResidueComponent> pen, ref PaperWriteEvent args)
-    {
-        AddResidue(pen.Comp, args.Paper);
-    }
+    private void OnPaperWrite(Entity<ResidueComponent> pen, ref PaperWriteEvent args) => AddResidue(pen.Comp, args.Paper);
 
     private void OnPaperSigned(Entity<PaperComponent> paper, ref PaperSignedEvent args)
     {

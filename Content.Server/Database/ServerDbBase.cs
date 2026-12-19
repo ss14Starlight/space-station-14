@@ -370,8 +370,8 @@ namespace Content.Server.Database
                 profile.StarLightProfile?.CyberneticIds ?? [], // Starlight
                 profile.Enabled,
                 speciesLoadout // Far Horizons
-            );
-            humanoid.Signature = profile.StarLightProfile?.Signature ?? ""; // Starlight
+            )
+            { Signature = profile.StarLightProfile?.Signature ?? "" }; // Starlight
             // Cosmatic Drift Record System: Rehydrate saved CD records into the mutable profile copy
             if (profile.CDProfile?.CharacterRecords != null)
             {
