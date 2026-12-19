@@ -15,9 +15,3 @@
         Blunt: 9
     soundHit:
       collection: MetalThud
-
-- type: !PartialOnly entity
-  id: CaneBlade
-  components:
-  - type: Contraband
-    tier: Tier2

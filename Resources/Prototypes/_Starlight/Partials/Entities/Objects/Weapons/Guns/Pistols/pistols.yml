@@ -17,6 +17,18 @@
     angleDecayDivider: 0.6
 
 - type: !PartialOnly entity
+  id: WeaponPistolViper
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: WeaponPistolViperWorn
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
   id: WeaponPistolEchis
   components:
   - type: Gun
