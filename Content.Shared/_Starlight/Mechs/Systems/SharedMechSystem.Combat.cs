@@ -90,9 +90,9 @@ public abstract partial class SharedMechSystem
     /// </summary>
     protected void UpdateCombatFacing(Entity<MechComponent> ent)
     {
-        var facing = ent.Comp.Powered &&
-                     Vehicle.GetOperatorOrNull(ent.Owner) is { } pilot &&
-                     _combatMode.IsInCombatMode(pilot);
+        var facing = ent.Comp.Powered && 
+                    Vehicle.GetOperatorOrNull(ent.Owner) is { } pilot &&
+                    _combatMode.IsInCombatMode(pilot);
 
         if (facing == HasComp<MouseRotatorComponent>(ent))
             return;
