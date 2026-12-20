@@ -44,3 +44,23 @@
       maxCharges: 4
     - type: UseDelay
       delay: 1
+
+- type: entity
+  parent: BasePDACartridge
+  id: SpesoVaultCartridge
+  name: NT SpesoVault cartridge
+  description: A pocket-sized vault with a corporate guarantee that your Spesos are probably safe.
+  components:
+  - type: Sprite
+    state: cart
+  - type: Icon
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart
+  - type: UIFragment
+    ui: !type:SpesoVaultUi
+  - type: Cartridge
+    programName: spesovault-program-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_100
+  - type: SpesoVaultCartridge

@@ -2,7 +2,7 @@
   id: VendorClownCar
   productEntity: VehicleClownCarFilled
   cost:
-    NTCredit: 2000
+    SpesoVault: 2000 # Starlight
   categories:
   - SLClown
   conditions:

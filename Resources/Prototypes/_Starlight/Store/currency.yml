@@ -31,3 +31,8 @@
   id: PollenPoints
   displayName: store-currency-display-pollen-points
   canWithdraw: false
+
+- type: currency
+  id: SpesoVault
+  displayName: materials-unit-speso
+  canWithdraw: false

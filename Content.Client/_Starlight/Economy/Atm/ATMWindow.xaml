@@ -9,16 +9,23 @@
             <Button Name="TransferTabButton" Access="Public" Text="{Loc 'economy-atm-ui-transfer'}" HorizontalExpand="True" StyleClasses="OpenBoth" />
         </BoxContainer>
         <cc:HSeparator Color="#57A3F7" />
-        <ScrollContainer VScrollEnabled="True" HorizontalExpand="True" VerticalExpand="True">
-            <BoxContainer Name="WithdrawTab" Access="Public" Orientation="Vertical" Visible="False">
+        <ScrollContainer VScrollEnabled="True" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="WithdrawTab" Access="Public" Orientation="Vertical" HorizontalExpand="True" Visible="False">
                 <RichTextLabel Name="BalanceLabel" Access="Public"/>
                 <LineEdit Name="WithdrawInput" Access="Public" MinSize="70 0" />
                 <Button Name="WithdrawButton" Access="Public" Text="{Loc 'economy-atm-ui-withdraw'}" HorizontalExpand="True" StyleClasses="OpenBoth" />
-                <RichTextLabel Name="DepositLabel" Text="{Loc 'economy-atm-ui-deposit'}" HorizontalExpand="false" VerticalExpand="True"/>
+                <Button Name="WithdrawToPdaButton" Access="Public" Text="{Loc 'economy-atm-ui-withdraw-to-pda'}" HorizontalExpand="True" StyleClasses="OpenBoth" />
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="0 12 0 0">
+                    <RichTextLabel Name="WithdrawMessageLabel" Access="Public" HorizontalExpand="True" Visible="False" Margin="0 0 0 4" />
+                    <RichTextLabel Name="DepositLabel" Text="{Loc 'economy-atm-ui-deposit'}" HorizontalExpand="True" Margin="0 0 0 2" />
+                    <RichTextLabel Name="DepositFeeLabel" Text="{Loc 'economy-atm-ui-deposit-fee'}" HorizontalExpand="True" Margin="0 0 0 2" />
+                    <RichTextLabel Name="WithdrawalInfoLabel" Text="{Loc 'economy-atm-ui-withdrawals-free'}" HorizontalExpand="True" Margin="0 0 0 2" />
+                    <RichTextLabel Name="WithdrawToPdaInfoLabel" Text="{Loc 'economy-atm-ui-withdraw-to-pda-help'}" HorizontalExpand="True" />
+                </BoxContainer>
             </BoxContainer>
-            <BoxContainer Name="TransferTab" Access="Public" Orientation="Vertical" Visible="False">
-                <BoxContainer Orientation="Vertical">
-                    <RichTextLabel Name="TransferHelpLabel" Access="Public"/>
+            <BoxContainer Name="TransferTab" Access="Public" Orientation="Vertical" HorizontalExpand="True" Visible="False">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <RichTextLabel Name="TransferHelpLabel" Access="Public" HorizontalExpand="True" />
                         <LineEdit Name="TransferTargetInput" Access="Public" PlaceHolder="{Loc 'economy-atm-ui-transfer-target-ph'}" MinSize="70 0" />
                         <LineEdit Name="TransferAmountInput" Access="Public" PlaceHolder="{Loc 'economy-atm-ui-transfer-amount-ph'}" MinSize="70 0" />
                     <Button Name="TransferButton" Access="Public" Text="{Loc 'economy-atm-ui-transfer'}" HorizontalExpand="True" StyleClasses="OpenBoth" />

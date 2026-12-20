@@ -12,6 +12,9 @@ using Content.Shared.Mind;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.PDA.Ringer;
+using Content.Shared.IdentityManagement;
+using Content.Shared._Starlight.Store;
+using Content.Shared._Starlight.Economy;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.UserInterface;
@@ -144,6 +147,7 @@ public sealed partial class StoreSystem
         var state = new StoreUpdateState(component.LastAvailableListings, allCurrency, showFooter, component.RefundAllowed, component.Grid); // Starlight
         _ui.SetUiState(store, StoreUiKey.Key, state);
         UpdateRemoteStores(store, state);
+        UpdateSpesoWalletBalancesForOpenUis(store); // Starlight
     }
 
     /// <summary>
@@ -231,8 +235,30 @@ public sealed partial class StoreSystem
 
         //check that we have enough money
         var cost = listing.Cost;
+        var spesoCurrency = SpesoVaultStoreCurrency.Id; // Starlight
+        var spesoAmount = cost.TryGetValue(spesoCurrency, out var spesoCost) && spesoCost > FixedPoint2.Zero // Starlight
+            ? SpesoVaultTransactionMath.CeilingToWholeSpesos(spesoCost) // Starlight
+            : 0; // Starlight
+        uint walletNumber = default; // Starlight
+        if (spesoAmount > 0) // Starlight
+        { // Starlight
+            if (!_spesoWallet.TryGetWalletForHolder(buyer, out walletNumber, out _)) // Starlight
+            { // Starlight
+                _popup.PopupEntity(Loc.GetString("spesovault-error-no-id"), uid, buyer); // Starlight
+                return; // Starlight
+            } // Starlight
+            if (_spesoWallet.GetBalance(walletNumber) < spesoAmount) // Starlight
+            { // Starlight
+                _popup.PopupEntity(Loc.GetString("spesovault-error-store-insufficient", ("amount", spesoAmount)), uid, buyer); // Starlight
+                return; // Starlight
+            } // Starlight
+        } // Starlight
+
         foreach (var (currency, amount) in cost)
         {
+            if (currency == spesoCurrency) // Starlight
+                continue; // Starlight
+
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
             {
                 return;
@@ -241,10 +267,30 @@ public sealed partial class StoreSystem
 
         if (!IsOnStartingMap(uid, component))
             DisableRefund(uid, component);
+        if (spesoAmount > 0) // Starlight
+            DisableRefund(uid, component); // Starlight
+
+        if (spesoAmount > 0) // Starlight
+        { // Starlight
+            var itemName = ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto); // Starlight
+            if (!_spesoWallet.TrySpend( // Starlight
+                    walletNumber, // Starlight
+                    spesoAmount, // Starlight
+                    Identity.Name(buyer, EntityManager), // Starlight
+                    Loc.GetString("spesovault-store-purchase", ("item", itemName)), // Starlight
+                    out _)) // Starlight
+            { // Starlight
+                _popup.PopupEntity(Loc.GetString("spesovault-error-store-insufficient", ("amount", spesoAmount)), uid, buyer); // Starlight
+                return; // Starlight
+            } // Starlight
+        } // Starlight
 
         //subtract the cash
         foreach (var (currency, amount) in cost)
         {
+            if (currency == spesoCurrency) // Starlight
+                continue; // Starlight
+
             component.Balance[currency] -= amount;
 
             component.BalanceSpent.TryAdd(currency, FixedPoint2.Zero);

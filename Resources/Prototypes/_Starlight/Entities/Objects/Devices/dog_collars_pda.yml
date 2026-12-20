@@ -19,6 +19,7 @@
     programs:
     - NanoTaskCartridge
     - NanoChatCartridge
+    - SpesoVaultCartridge
   - type: AnimalCollar
 
 - type: entity

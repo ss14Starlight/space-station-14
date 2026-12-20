@@ -28,6 +28,7 @@
     - CrewManifestCartridge
     - NewsReaderCartridge
     - NanoChatCartridge
+    - SpesoVaultCartridge
     cartridgeSlot:
       locked: true
   # Declare every PDA container and its slot component here so component initialization does not mutate the brain prototype.

@@ -53,10 +53,16 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("game.fuck_mapping", false, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     /// <summary>
-    /// A multiplier for how much everyone gets paid on salary ticks, e.g. for hazard pay to encourage playing on test branches.
+    /// A multiplier applied to credit salary payouts, e.g. for hazard pay on test branches.
     /// </summary>
     public static readonly CVarDef<float> SalaryMultiplier =
         CVarDef.Create("game.salary_multiplier", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Flat credit payment granted to each player on a salary tick.
+    /// </summary>
+    public static readonly CVarDef<int> SalaryCreditAmount =
+        CVarDef.Create("game.salary_credit_amount", 40, CVar.SERVERONLY);
 
     /// <summary>
     /// Amount of required fully charged rifts for automatic gamma calling

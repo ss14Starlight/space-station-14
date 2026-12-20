@@ -88,7 +88,7 @@
     name: store-preset-name-spellbook
     categories: []
     currencyWhitelist:
-    - NTCredit
+    - SpesoVault
 
 - type: entity
   parent: SLVendingMachine

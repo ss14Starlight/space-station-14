@@ -5,6 +5,75 @@
   - type: DarkLight
 
 - type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - BasePDA
+    - BaseSecurityPDA
+    - BaseMedicalPDA
+    - TechnicalAssistantPDA
+    - QuartermasterPDA
+    - SalvagePDA
+    - CEPDA
+    - EngineerPDA
+    - ParamedicPDA
+    - HoSPDA
+    - CentcomPDA
+    - AdminPDA
+    - AtmosPDA
+    - SyndiPDA
+    - SyndiCorpsmanPDA
+    - ERTLeaderPDA
+    - BrigmedicPDA
+    - SeniorEngineerPDA
+    - VeteranBrigmedicPDA
+    - CorpsmanPDA
+    - VeteranCorpsmanPDA
+    - DutyOfficerPDA
+    - GunnerySergeantPDA
+    - BlueShieldPDA
+    - SalvageLeadPDA
+    - MiningPDA
+    - NTNCBlueShieldPDA
+    - CentCommGreenShieldPDA
+    - NTNCCSPDA
+    - NTSFPDA
+    - DecimusPDA
+    - NanoTrasenCareerTrainerPDA
+    - SolGovPDA
+    - CentCommServiceWorkerPDA
+    - SalvageMedicPDA
+    - VeteranSalvageMedicPDA
+    - SeniorAtmosPDA
+    - CasinoPDA
+    - CasinoPDABrigmed
+    - MedTakPDA
+  components:
+  - type: !Append CartridgeLoader
+    preinstalled:
+    - SpesoVaultCartridge
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - CentcomPDA
+    - AdminPDA
+    - ERTLeaderPDA
+    - NTNCBlueShieldPDA
+    - CentCommGreenShieldPDA
+    - NTNCCSPDA
+    - NTSFPDA
+    - DecimusPDA
+  components:
+  - type: !Append CartridgeLoader
+    diskSpace: 10
+
+- type: !PartialOnly entity
+  id: DetectivePDA
+  components:
+  - type: !Append CartridgeLoader
+    diskSpace: 9
+
+- type: !PartialOnly entity
   parent: ClearPDA
   id: ScurretPDA
   name: scurret PDA
@@ -26,20 +95,15 @@
     - NanoTaskCartridge
     - NewsReaderCartridge
     - NanoChatCartridge
+    - SpesoVaultCartridge
     - PhotoCartridge
 
 - type: !PartialOnly entity
   id: DetectivePDA
   components:
-  - type: CartridgeLoader
+  - type: !Append CartridgeLoader
     preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - WantedListCartridge
-    - LogProbeCartridge
-    - NanoChatCartridge
+    - SpesoVaultCartridge
     - PhotoCartridge
 
 - type: !PartialOnly entity
@@ -52,4 +116,5 @@
     - NanoTaskCartridge
     - NewsReaderCartridge
     - NanoChatCartridge
+    - SpesoVaultCartridge
     - PhotoCartridge

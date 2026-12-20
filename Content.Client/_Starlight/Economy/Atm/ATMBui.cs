@@ -41,6 +41,8 @@ public sealed class ATMBui : BoundUserInterface
         _window = new ATMWindow();
         _window.OnClose += Close;
         _window.Title = Loc.GetString("ui-atm-title");
+        _window.WithdrawButton.Disabled = true;
+        _window.WithdrawToPdaButton.Disabled = true;
 
         _window.WithdrawTabButton.OnPressed += _ =>
         {
@@ -60,13 +62,24 @@ public sealed class ATMBui : BoundUserInterface
         };
 
         _window.WithdrawInput.OnTextChanged += _ =>
-            _window.WithdrawButton.Disabled = !int.TryParse(_window.WithdrawInput.Text, out _amount)
-                || _amount <= 0 || _amount > _currentBalance;
+        {
+            var validAmount = int.TryParse(_window.WithdrawInput.Text, out _amount)
+                              && _amount > 0
+                              && _amount <= _currentBalance;
+            _window.WithdrawButton.Disabled = !validAmount;
+            _window.WithdrawToPdaButton.Disabled = !validAmount;
+        };
 
         _window.WithdrawButton.OnPressed += _ =>
         {
             SendMessage(new ATMWithdrawBuiMsg { Amount = _amount });
             _window.WithdrawButton.Disabled = true;
+        };
+
+        _window.WithdrawToPdaButton.OnPressed += _ =>
+        {
+            SendMessage(new ATMWithdrawToPdaBuiMsg { Amount = _amount });
+            _window.WithdrawToPdaButton.Disabled = true;
         };
 
         _window.TransferAmountInput.OnTextChanged += _ =>
@@ -127,8 +140,24 @@ public sealed class ATMBui : BoundUserInterface
             _window.TransferHelpLabel.SetMessage(msg);
         }
 
-        _window.WithdrawButton.Disabled = !int.TryParse(_window.WithdrawInput.Text, out _amount)
-            || _amount <= 0 || _amount > _currentBalance;
+        _window.WithdrawMessageLabel.Clear();
+        _window.WithdrawMessageLabel.Visible = false;
+        if (!string.IsNullOrWhiteSpace(state.WithdrawMessage))
+        {
+            var withdrawMessage = new FormattedMessage();
+            var withdrawColor = state.WithdrawMessageIsError ? "red" : "green";
+            withdrawMessage.AddMarkupOrThrow($"[color={withdrawColor}]");
+            withdrawMessage.AddText(state.WithdrawMessage);
+            withdrawMessage.AddMarkupOrThrow("[/color]");
+            _window.WithdrawMessageLabel.SetMessage(withdrawMessage);
+            _window.WithdrawMessageLabel.Visible = true;
+        }
+
+        var validAmount = int.TryParse(_window.WithdrawInput.Text, out _amount)
+                          && _amount > 0
+                          && _amount <= _currentBalance;
+        _window.WithdrawButton.Disabled = !validAmount;
+        _window.WithdrawToPdaButton.Disabled = !validAmount;
 
         _window.TransferButton.Disabled = string.IsNullOrWhiteSpace(_transferRecipient)
             || _transferAmount <= 0 || _transferAmount > _currentBalance;

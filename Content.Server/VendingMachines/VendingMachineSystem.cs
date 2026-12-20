@@ -12,6 +12,7 @@ using Content.Shared.Throwing;
 using Content.Shared.VendingMachines;
 using Content.Shared.Wall;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -21,10 +22,9 @@ using Content.Shared.Tag;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared._NullLink;
-using Robust.Shared.Player;
 using Content.Server._Starlight.Economy;
 using Content.Shared._Starlight.Economy;
+using Content.Shared.IdentityManagement;
 #endregion
 
 namespace Content.Server.VendingMachines
@@ -38,7 +38,7 @@ namespace Content.Server.VendingMachines
         // 🌟Starlight🌟 start
         [Dependency] private ItemPriceManager _itemPriceManager = default!;
         [Dependency] private IComponentFactory _componentFactory = default!;
-        [Dependency] private ISharedNullLinkPlayerResourcesManager _playerResources = default!;
+        [Dependency] private SpesoWalletSystem _spesoWallet = default!;
         [Dependency] private TagSystem _tag = default!;
         [Dependency] private CargoSystem _cargoSystem = default!;
         [Dependency] private Content.Server.Station.Systems.StationSystem _stationSystem = default!;
@@ -228,47 +228,28 @@ namespace Content.Server.VendingMachines
                 _throwingSystem.TryThrow(ent, direction, vendComponent.NonLimitedEjectForce);
             }
 
-             // Starlight-start
-            // Perform idempotent debit and cargo credit after the item is spawned
-            // Only charge if prices are shown, not emagged, we have a buyer, and not charged yet this operation
+            // Starlight - start
+            // Starlight: Charge before starting the vend; credit Cargo after the item is spawned.
             var buyer = vendComponent.LastBuyer;
             var isEmagged = HasComp<EmaggedComponent>(uid);
 
-            if (!isEmagged && vendComponent.ShowPrices && buyer is { } buyerUid && !vendComponent.DebitApplied && itemProto != null)
+            if (!isEmagged && vendComponent.ShowPrices && buyer is { } buyerUid && vendComponent.DebitApplied && itemProto != null)
             {
                 var entry = GetEntry(uid, itemProto, vendComponent.CurrentItemType, vendComponent);
                 var price = entry?.Price ?? 0;
                 if (price > 0)
                 {
-                    if (_playerResources.TryGetResource(buyerUid, "credits", out var balance) && balance >= price) // Double-check sufficient funds
+                    var stationUid = _stationSystem.GetOwningStation(uid);
+                    if (stationUid != null && TryComp<StationBankAccountComponent>(stationUid, out var bank))
                     {
-                        _playerResources.TryUpdateResource(buyerUid, "credits", -price);
-                        vendComponent.DebitApplied = true;
-                        Popup.PopupEntity(Loc.GetString("vending-machine-debited", ("price", price), ("balance", balance -= price)), uid, buyerUid);
-                        SendBalanceUpdate(uid, buyerUid, (int)(balance -= price)!);
-
-                        // Alogs
-                        _adminLogger.Add(
-                            LogType.Action,
-                            LogImpact.Medium,
-                            $"{ToPrettyString(buyerUid):player} bought {ToPrettyString(ent):entity} for {price}₡ from {ToPrettyString(uid):entity} Balance left: {balance}₡");
-
-                        // Credit cargo 10x price
-                        var stationUid = _stationSystem.GetOwningStation(uid);
-
-                        if (stationUid != null && TryComp<StationBankAccountComponent>(stationUid, out var bank))
-                        {
-                            var creditLong = (long)price * 10L;
-                            var toCredit = (int)Math.Clamp(creditLong, int.MinValue, int.MaxValue);
-                            if (toCredit > 0)
-                                _cargoSystem.UpdateBankAccount((stationUid.Value, bank), toCredit, bank.PrimaryAccount);
-                        }
+                        var creditLong = (long) price * 10L;
+                        var toCredit = (int) Math.Clamp(creditLong, int.MinValue, int.MaxValue);
+                        if (toCredit > 0)
+                            _cargoSystem.UpdateBankAccount((stationUid.Value, bank), toCredit, bank.PrimaryAccount);
                     }
-                    else
-                        Popup.PopupEntity(Loc.GetString("vending-machine-insufficient-funds", ("price", price)), uid, buyerUid);
                 }
             }
-            // Starlight-end
+            // Starlight - end
 
             vendComponent.NextItemToEject = null;
             vendComponent.ThrowNextItem = false;
@@ -315,15 +296,18 @@ namespace Content.Server.VendingMachines
             args.Price += priceSets.Max();
         }
 
-        // 🌟Starlight🌟 Send balance to the opening player right away so it shows before any purchase
+        // Send balance to the opening player right away so it shows before any purchase. // Starlight
         private void OnUiOpened(EntityUid uid, VendingMachineComponent component, BoundUIOpenedEvent args)
         {
-            if (!Equals(args.UiKey, VendingMachineUiKey.Key)
-                || !component.ShowPrices
-                || !_playerResources.TryGetResource(args.Actor, "credits", out var balance))
+            // Starlight - start
+            if (!Equals(args.UiKey, VendingMachineUiKey.Key) || !component.ShowPrices)
                 return;
 
-            SendBalanceUpdate(uid, args.Actor, (int)balance);
+            var balance = _spesoWallet.TryGetBalanceForHolder(args.Actor, out _, out var current, out _)
+                ? current
+                : 0;
+            SendBalanceUpdate(uid, args.Actor, balance);
+            // Starlight - end
         }
 
         private void OnTryVocalize(Entity<VendingMachineComponent> ent, ref TryVocalizeEvent args)
@@ -438,17 +422,21 @@ namespace Content.Server.VendingMachines
         /// </summary>
         protected override void OnRequestBalanceMessage(Entity<VendingMachineComponent> entity, ref VendingMachineRequestBalanceMessage args)
         {
-            if (args.Actor is not { Valid: true } actor
-                || !_playerResources.TryGetResource(actor, "credits", out var balance))
+            // Starlight - start
+            if (args.Actor is not { Valid: true } actor)
                 return;
 
-            SendBalanceUpdate(entity.Owner, actor, (int)balance);
+            var balance = _spesoWallet.TryGetBalanceForHolder(actor, out _, out var current, out _)
+                ? current
+                : 0;
+            SendBalanceUpdate(entity.Owner, actor, balance);
+            // Starlight - end
         }
 
         /// <summary>
         /// Sends balance update to client
         /// </summary>
-        private void SendBalanceUpdate(EntityUid uid, EntityUid player, int balance)
+        private void SendBalanceUpdate(EntityUid uid, EntityUid player, long balance) // Starlight
         {
             if (TryComp<VendingMachineComponent>(uid, out var component))
             {
@@ -471,10 +459,6 @@ namespace Content.Server.VendingMachines
                 return;
 
             if (!TryComp<ActorComponent>(sender, out var actor))
-                return;
-
-            // Get balance for payment
-            if (!_playerResources.TryGetResource(sender, "credits", out var balance))
                 return;
 
             // Get inventory entry for the correct inventory bucket
@@ -529,18 +513,72 @@ namespace Content.Server.VendingMachines
                 }
             }
 
-            // If payment is required, pre-check funds but DO NOT! deduct yet
-            if (!isEmagged && component.ShowPrices && entry.Price > 0)
+            // Starlight - start
+            var requiresPayment = !isEmagged && component.ShowPrices && entry.Price > 0;
+            uint walletNumber = default;
+            if (requiresPayment)
             {
+                if (!_spesoWallet.TryGetBalanceForHolder(sender, out walletNumber, out var balance, out _))
+                {
+                    Popup.PopupEntity(Loc.GetString("spesovault-error-no-id"), uid, sender);
+                    return;
+                }
+
                 if (balance < entry.Price)
                 {
-                    Popup.PopupEntity(Loc.GetString("vending-machine-insufficient-funds", ("price", entry.Price)), uid, sender);
+                    Popup.PopupEntity(
+                        Loc.GetString("vending-machine-insufficient-funds", ("price", entry.Price), ("balance", balance)),
+                        uid,
+                        sender);
                     return;
                 }
             }
 
-            // Start the ejection, debit will ocur in EjectItem after item has spawned
             TryEjectVendorItem(uid, type, itemId, component.CanShoot, sender, component);
+            if (!requiresPayment
+                || !component.Ejecting
+                || component.LastBuyer != sender
+                || component.NextItemToEject != itemId)
+                return;
+
+            var itemName = PrototypeManager.TryIndex<EntityPrototype>(itemId, out var itemPrototype)
+                ? Loc.GetString(itemPrototype.Name)
+                : itemId;
+            if (!_spesoWallet.TrySpend(
+                    walletNumber,
+                    entry.Price,
+                    Identity.Name(sender, EntityManager),
+                    Loc.GetString("spesovault-vending-purchase", ("item", itemName)),
+                    out var balanceAfter))
+            {
+                entry.Amount++;
+                component.EjectEnd = null;
+                component.NextItemToEject = null;
+                component.ThrowNextItem = false;
+                component.LastBuyer = null;
+                component.DebitApplied = false;
+                Dirty(uid, component);
+                UpdateUI((uid, component));
+                TryUpdateVisualState((uid, component));
+                Popup.PopupEntity(
+                    Loc.GetString("vending-machine-insufficient-funds", ("price", entry.Price), ("balance", _spesoWallet.GetBalance(walletNumber))),
+                    uid,
+                    sender);
+                return;
+            }
+
+            component.DebitApplied = true;
+            var purchaseMessage = Loc.GetString(
+                "vending-machine-debited",
+                ("price", entry.Price),
+                ("balance", balanceAfter));
+            Popup.PopupEntity(purchaseMessage, uid, sender);
+            SendBalanceUpdate(uid, sender, balanceAfter);
+            _adminLogger.Add(
+                LogType.Action,
+                LogImpact.Medium,
+                $"{ToPrettyString(sender):player} purchased {itemName} for {entry.Price} Spesos from {ToPrettyString(uid):entity}. Balance: {balanceAfter}");
+            // Starlight - end
         }
 
     private static readonly ProtoId<TagPrototype> _foodSnackTag = "FoodSnack";

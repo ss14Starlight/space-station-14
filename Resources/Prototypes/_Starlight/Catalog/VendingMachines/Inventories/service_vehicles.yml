@@ -2,7 +2,7 @@
   id: VendorUnicycle
   productEntity: VehicleUnicycle
   cost:
-    NTCredit: 300
+    SpesoVault: 300
   categories:
   - SLClown
   - SLMime

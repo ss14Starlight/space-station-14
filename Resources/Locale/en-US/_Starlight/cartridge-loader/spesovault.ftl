@@ -1,0 +1,60 @@
+spesovault-program-name = NT SpesoVault
+
+spesovault-tab-cash = Cash
+spesovault-tab-transfer = Transfer
+spesovault-tab-log = Log
+
+spesovault-cash-header = Cash services
+spesovault-deposit-fee-policy = Deposit fee: 5%, rounded up.
+spesovault-withdraw-header = Withdraw Spesos
+spesovault-withdraw-preview-empty = Enter an amount.
+spesovault-withdraw-preview = No fee. Dispensed: {$amount} ₱.
+spesovault-amount-placeholder = Amount (₱)
+spesovault-recipient-placeholder = Recipient NanoChat ID
+spesovault-withdraw = Withdraw
+spesovault-transfer-header = Send Spesos
+spesovault-transfer = Send Spesos
+spesovault-log-header = Recent activity
+spesovault-log-empty = No transactions yet.
+spesovault-log-deposit = {$time} | {$actor} deposited {$gross}; fee {$fee}; net +{$credited} ₱.
+spesovault-log-withdrawal = {$time} | {$actor} withdrew {$amount} ₱.
+spesovault-log-transfer-sent = {$time} | {$actor} sent {$amount} to #{$number}; fee {$fee}; debited {$total} ₱.
+spesovault-log-transfer-received = {$time} | {$actor} sent {$amount} ₱ to this account; sender fee {$fee} ₱ (#{$number}).
+spesovault-log-purchase = {$time} | {$actor} bought {$details} for {$amount} ₱.
+spesovault-log-refund = {$time} | {$actor} received {$amount} ₱ back: {$details}.
+spesovault-log-credit-conversion = {$time} | {$actor} converted {$amount} credits 1:1 to {$amount} ₱ via {$source}.
+spesovault-log-salary = {$time} | {$actor} paid {$amount} ₱ in salary.
+spesovault-log-entry-unknown = Unknown transaction.
+spesovault-credit-source-atm = ATM account
+spesovault-credit-source-ntcredit = NTCredit deposit
+
+spesovault-account-number = ID #{$number}
+spesovault-account-unavailable = No NanoChat ID
+spesovault-balance = Balance: {$balance} ₱
+spesovault-transfer-preview-empty = Enter amount and NanoChat ID.
+spesovault-transfer-preview-too-large = This transfer amount is too large.
+spesovault-transfer-preview = Receives {$amount}; fee {$fee}; total debit {$total} ₱.
+
+spesovault-error-no-id = Insert an ID with a NanoChat number.
+spesovault-error-cartridge-required = Install SpesoVault in your PDA.
+spesovault-error-store-insufficient = Need {$amount} ₱.
+spesovault-error-invalid-amount = Enter a positive whole number.
+spesovault-error-invalid-cash = Invalid cash stack.
+spesovault-error-insufficient-cash = Cash stack changed; try again.
+spesovault-error-balance-limit = Account balance limit reached.
+spesovault-error-cash-unavailable = Cannot dispense cash here.
+spesovault-error-insufficient-balance = Insufficient funds.
+spesovault-error-withdraw-too-large = Maximum withdrawal: {$maximum} ₱.
+spesovault-error-no-recipient = NanoChat ID not found.
+spesovault-error-ambiguous-recipient = Duplicate NanoChat ID. Transfer cancelled.
+spesovault-error-self-transfer = Cannot transfer to your own ID.
+spesovault-error-insufficient-transfer-balance = Need {$total} ₱ (fee included); balance {$balance} ₱.
+spesovault-error-invalid-action = Vault request rejected.
+
+spesovault-deposit-success = Deposited {$gross}; fee {$fee}; credited {$credited}; balance {$balance} ₱.
+spesovault-credit-deposit-success = Converted {$amount} credits 1:1 to {$amount} ₱; balance {$balance} ₱.
+spesovault-store-purchase = Store: {$item}
+spesovault-vending-purchase = Vending: {$item}
+spesovault-withdraw-success = Withdrew {$amount}; balance {$balance} ₱.
+spesovault-withdraw-success-dropped = Cash dispensed nearby; balance {$balance} ₱.
+spesovault-transfer-success = Sent {$amount} to #{$recipient}; fee {$fee}; debit {$total} ₱.

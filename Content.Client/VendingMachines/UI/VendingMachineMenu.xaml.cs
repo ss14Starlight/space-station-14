@@ -40,7 +40,7 @@ namespace Content.Client.VendingMachines.UI
         /// Updates the balance display
         /// </summary>
         /// <param name="balance">Current player balance</param>
-        public void UpdateBalance(int balance) => BalanceLabel.Text = Loc.GetString("vending-machine-balance", ("balance", balance));
+        public void UpdateBalance(long balance) => BalanceLabel.Text = Loc.GetString("vending-machine-balance", ("balance", balance)); // Starlight
 
         /// <summary>
         /// Toggles the balance display
@@ -166,7 +166,7 @@ namespace Content.Client.VendingMachines.UI
                 var itemName = Identity.Name(dummy, _entityManager);
                 //🌟Starlight🌟 start
                 var itemText = showPrices && entry.Price > 0 ?
-                    $"{itemName} [{entry.Amount}] - {entry.Price} ₡" :
+                    $"{itemName} [{entry.Amount}] - {entry.Price} {Loc.GetString("materials-unit-speso")}" : // Starlight
                     $"{itemName} [{entry.Amount}]";
                 //🌟Starlight🌟 end
                 _amounts[entry.ID] = entry.Amount;
@@ -220,7 +220,7 @@ namespace Content.Client.VendingMachines.UI
         {
             var itemName = Identity.Name(dummy, _entityManager); // 🌟Starlight🌟
             return showPrices && price > 0 ?
-                $"{itemName} [{amount}] - {price} ₡" :
+                $"{itemName} [{amount}] - {price} {Loc.GetString("materials-unit-speso")}" : // Starlight
                 $"{itemName} [{amount}]";
         }
 

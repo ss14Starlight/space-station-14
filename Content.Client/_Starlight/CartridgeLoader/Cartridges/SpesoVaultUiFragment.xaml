@@ -1,0 +1,36 @@
+<cartridges:SpesoVaultUiFragment xmlns:cartridges="clr-namespace:Content.Client._Starlight.CartridgeLoader.Cartridges"
+                                 xmlns="https://spacestation14.io" Margin="4">
+    <PanelContainer StyleClasses="BackgroundDark" HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="6">
+            <Label Name="AccountLabel" />
+            <Label Name="BalanceLabel" />
+        </BoxContainer>
+    </PanelContainer>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+        <Button Name="CashTabButton" Text="{Loc 'spesovault-tab-cash'}" HorizontalExpand="True" />
+        <Button Name="TransferTabButton" Text="{Loc 'spesovault-tab-transfer'}" HorizontalExpand="True" />
+        <Button Name="LogTabButton" Text="{Loc 'spesovault-tab-log'}" HorizontalExpand="True" />
+    </BoxContainer>
+    <RichTextLabel Name="StatusLabel" HorizontalExpand="True" Visible="False" />
+    <BoxContainer Name="CashPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False">
+        <Label Text="{Loc 'spesovault-cash-header'}" />
+        <RichTextLabel Text="{Loc 'spesovault-deposit-fee-policy'}" HorizontalExpand="True" />
+        <Label Text="{Loc 'spesovault-withdraw-header'}" Margin="0 6 0 0" />
+        <LineEdit Name="WithdrawAmountInput" PlaceHolder="{Loc 'spesovault-amount-placeholder'}" />
+        <RichTextLabel Name="WithdrawPreviewLabel" HorizontalExpand="True" />
+        <Button Name="WithdrawButton" Text="{Loc 'spesovault-withdraw'}" HorizontalExpand="True" />
+    </BoxContainer>
+    <BoxContainer Name="TransferPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False">
+        <Label Text="{Loc 'spesovault-transfer-header'}" />
+        <LineEdit Name="RecipientInput" PlaceHolder="{Loc 'spesovault-recipient-placeholder'}" />
+        <LineEdit Name="TransferAmountInput" PlaceHolder="{Loc 'spesovault-amount-placeholder'}" />
+        <RichTextLabel Name="TransferPreviewLabel" HorizontalExpand="True" />
+        <Button Name="TransferButton" Text="{Loc 'spesovault-transfer'}" HorizontalExpand="True" />
+    </BoxContainer>
+    <BoxContainer Name="LogPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False">
+        <Label Text="{Loc 'spesovault-log-header'}" />
+        <ScrollContainer HScrollEnabled="False" VScrollEnabled="True" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="LogEntryList" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" />
+        </ScrollContainer>
+    </BoxContainer>
+</cartridges:SpesoVaultUiFragment>

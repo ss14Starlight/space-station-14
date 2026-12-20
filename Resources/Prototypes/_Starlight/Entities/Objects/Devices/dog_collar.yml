@@ -47,6 +47,7 @@
     programs:
     - NanoTaskCartridge
     - NanoChatCartridge
+    - SpesoVaultCartridge
   - type: AnimalCollar
   - type: Tag
     tags:

@@ -1,5 +1,6 @@
 // ReSharper disable CheckNamespace
 using Content.Shared.Store;
+using Content.Shared._Starlight.Store;
 using Robust.Client.UserInterface;
 
 namespace Content.Client.Store.Ui;
@@ -10,6 +11,7 @@ public sealed partial class StoreBoundUserInterface
     /// Stores the latest UI state received before the store menu is initialized.
     /// </summary>
     private StoreUpdateState? _pendingState;
+    private long? _spesoWalletBalance;
 
     protected override void Open()
     {
@@ -65,6 +67,17 @@ public sealed partial class StoreBoundUserInterface
         ApplyStoreUpdateState(msg);
     }
 
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is not SpesoVaultStoreBalanceUpdateMessage balanceMessage)
+            return;
+
+        _spesoWalletBalance = balanceMessage.Balance;
+        _menu?.UpdateSpesoWalletBalance(balanceMessage.Balance);
+    }
+
     private void ApplyStoreUpdateState(StoreUpdateState msg)
     {
         if (_menu is not { } menu)
@@ -73,6 +86,8 @@ public sealed partial class StoreBoundUserInterface
         _listings = msg.Listings;
 
         menu.UpdateBalance(msg.Balance);
+        if (_spesoWalletBalance is { } spesoBalance)
+            menu.UpdateSpesoWalletBalance(spesoBalance);
         menu.GridMode = msg.GridMode;
 
         UpdateListingsWithSearchFilter();

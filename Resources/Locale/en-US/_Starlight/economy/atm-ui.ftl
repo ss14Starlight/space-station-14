@@ -1,12 +1,20 @@
 economy-atm-ui-withdraw = Withdraw
+economy-atm-ui-withdraw-to-pda = Withdraw to PDA
 economy-atm-ui-transfer = Transfer
 
 economy-atm-ui-balance = Balance: {$balance} cr.
 
-economy-atm-ui-deposit = To make a deposit, insert money into the ATM,
-                        but remember that cash withdrawal has a 0% fee,
-                        while cash deposit incurs a 10% fee. Credits
-                        can be used as a 1:1 replacement for Spesos.
+economy-atm-ui-deposit = Insert credits to deposit.
+economy-atm-ui-deposit-fee = Deposits incur a 10% fee.
+economy-atm-ui-withdrawals-free = Withdrawals are free.
+economy-atm-ui-withdraw-to-pda-help = Withdraw to PDA converts credits(₡) 1:1 to spesos(₱).
+
+economy-atm-withdraw-to-pda-success = Converted {$amount} ₡ to {$amount} ₱. Balance: {$walletBalance} ₱.
+economy-atm-withdraw-pda-error-invalid-amount = Enter a positive amount.
+economy-atm-withdraw-pda-error-insufficient-funds = Insufficient credits.
+economy-atm-withdraw-pda-error-unavailable = No SpesoVault-ready PDA found.
+economy-atm-withdraw-pda-error-balance-limit = SpesoVault cannot accept that amount.
+economy-atm-withdraw-pda-error-generic = Conversion failed. No credits were withdrawn.
 
 # ATM transfer UX
 economy-atm-ui-transfer-help = Enter a recipient character name and amount to transfer
@@ -20,8 +28,12 @@ economy-atm-transfer-error-no-recipient = Recipient not found.
 economy-atm-transfer-error-ambiguous = Multiple recipients match that name. Be more specific.
 economy-atm-transfer-success = Transferred {$amount} cr. to {$recipient}.
 
-economy-chat-salary-message = Salary credited, {$amount} cr., sender: {$sender}.
-economy-chat-salary-wrapped-message = [bold]Salary credited, [color=green]{$amount}[/color][/bold] cr., sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
+economy-chat-salary-speso-message = Salary credited, {$spesos} ₱. sender: {$sender}.
+economy-chat-salary-speso-wrapped-message = [bold]Salary credited, [color=green]{$spesos}[/color]₱. NT wallet activity supports productivity compliance; sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
+economy-chat-salary-speso-withheld-message = Salary withheld: {$amount} ₱. No SpesoVault-ready PDA can receive it; NT retains 100% for wallet-activity compliance. Sender: {$sender}.
+economy-chat-salary-speso-withheld-wrapped-message = [bold]Salary withheld: [color=red]{$amount}[/color]₱. No SpesoVault-ready PDA can receive it. NT retains 100% for wallet-activity compliance. Sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
+economy-chat-salary-speso-rejected-message = Salary withheld: {$amount} ₱. SpesoVault ret-integrity compliance. Sender: {$sender}.
+economy-chat-salary-speso-rejected-wrapped-message = [bold]Salary withheld: [color=red]{$amount}[/color]₱. SpesoVault rejected the dejected the deposit. NT retains 100% for accounposit. NT retains 100% for account-integrity compliance. Sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
 
 economy-chat-donate-0-message = A generous tip has been sent to the content creator. Amount: {$amount} cr.
 economy-chat-donate-0-wrapped-message = [bold]A generous tip has been sent to the content creator. Amount: [color=green]{$amount}[/color][/bold] cr.

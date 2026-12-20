@@ -232,5 +232,7 @@ secure-terminal-unlock-escape-pods-desc = Escape pods will be unlocked and crew 
 secure-terminal-unlock-escape-pods-announcement = Command has authorized escape pods to be used for evacuation. They will be ready to launch in 1 minute.
 
 secure-terminal-ui-veto = Veto
-secure-terminal-insufficient-funds = Insufficient funds. Required: { $fee }₡
-secure-terminal-fee-held = Held { $fee }₡ pending authorization.
+secure-terminal-insufficient-funds = Insufficient funds. Required: { $fee } ₱
+secure-terminal-fee-held = Held { $fee } ₱ pending authorization.
+secure-terminal-fee-purpose = Secure terminal proposal: {$request}
+secure-terminal-fee-refund-purpose = Secure terminal fee refund: {$request}

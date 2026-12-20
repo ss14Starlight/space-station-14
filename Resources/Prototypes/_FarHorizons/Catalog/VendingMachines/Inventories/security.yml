@@ -2,7 +2,7 @@
   id: VendorVehicleScooterElectricCommand
   productEntity: VehicleScooterElectricSecurityFilled
   cost:
-    NTCredit: 1000
+    SpesoVault: 1000 # Starlight
   categories:
   - SLSecurity
   conditions:

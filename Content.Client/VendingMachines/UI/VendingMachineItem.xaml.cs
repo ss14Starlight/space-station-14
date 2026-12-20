@@ -41,7 +41,7 @@ public sealed partial class VendingMachineItem : BoxContainer
         }
 
         PriceLabel.Visible = true;
-        PriceLabel.Text = $" {price} \u20a1";
+        PriceLabel.Text = $" {price} {Loc.GetString("materials-unit-speso")}"; // Starlight
         PriceLabel.FontColorOverride = StyleNano.NanoGold;
         // 🌟Starlight🌟 end
     }

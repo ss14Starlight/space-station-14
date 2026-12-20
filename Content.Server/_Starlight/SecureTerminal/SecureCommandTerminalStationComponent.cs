@@ -50,6 +50,9 @@ public sealed class SecureTerminalProposalData
     /// <summary>The player who created the request.</summary>
     public EntityUid Requester = EntityUid.Invalid;
 
+    public uint? SpesoWalletNumber;
+    public string SpesoWalletActorName = string.Empty;
+
     /// <summary>The terminal used by the requester while creating the proposal.</summary>
     public EntityUid RequesterTerminal = EntityUid.Invalid;
 

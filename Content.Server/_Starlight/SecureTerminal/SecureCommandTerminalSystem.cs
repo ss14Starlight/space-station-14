@@ -7,6 +7,7 @@ using Content.Server.GameTicking;
 using Content.Server.Popups;
 using Content.Server.Station.Systems;
 using Content.Server._Starlight.AlertArmory;
+using Content.Server._Starlight.Economy;
 using Content.Server._Starlight.Statistics;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
@@ -32,7 +33,7 @@ using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Toggleable;
 using Content.Server._Starlight.Administration.Systems;
-using Content.Shared._NullLink;
+using Content.Shared.IdentityManagement;
 using Content.Shared._Starlight.Computers.PodConsole;
 using Content.Shared.Silicons.StationAi;
 
@@ -68,7 +69,7 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private AutoDiscordLogSystem _autolog = default!;
     [Dependency] private RoundStatisticsSystem _roundStatistics = default!;
-    [Dependency] private ISharedNullLinkPlayerResourcesManager _playerResources = default!;
+    [Dependency] private SpesoWalletSystem _spesoWallet = default!;
     [Dependency] private EuiManager _euiManager = default!;
 
     private static readonly TimeSpan UIUpdateInterval = TimeSpan.FromSeconds(5.0);
@@ -413,16 +414,29 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
             return;
         }
 
-        // We charge charge the requester when requested so we don't have to deal with them not having the funds when approved.
+        uint? spesoWalletNumber = null;
+        var spesoActorName = Identity.Name(actor, EntityManager);
         if (proto.Fee > 0)
         {
-            if (_playerResources.TryGetResource(actor, "credits", out var balance) && balance < proto.Fee)
+            if (!_spesoWallet.TryGetWalletForHolder(actor, out var walletNumber, out _))
+            {
+                _popup.PopupCursor(Loc.GetString("spesovault-error-no-id"), actor, PopupType.Medium);
+                return;
+            }
+
+            if (_spesoWallet.GetBalance(walletNumber) < proto.Fee
+                || !_spesoWallet.TrySpend(
+                    walletNumber,
+                    proto.Fee,
+                    spesoActorName,
+                    Loc.GetString("secure-terminal-fee-purpose", ("request", Loc.GetString(proto.Name))),
+                    out _))
             {
                 _popup.PopupCursor(Loc.GetString("secure-terminal-insufficient-funds", ("fee", proto.Fee)), actor, PopupType.Medium);
                 return;
             }
 
-            _playerResources.TryUpdateResource(actor, "credits", -proto.Fee);
+            spesoWalletNumber = walletNumber;
             _popup.PopupCursor(Loc.GetString("secure-terminal-fee-held", ("fee", proto.Fee)), actor, PopupType.Medium);
         }
 
@@ -431,6 +445,8 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
         {
             RequestId = msg.RequestId,
             Requester = actor,
+            SpesoWalletNumber = spesoWalletNumber,
+            SpesoWalletActorName = spesoActorName,
             RequesterTerminal = uid,
             CreatedAt = _timing.CurTime
         };
@@ -642,14 +658,6 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
             }
         }
 
-        // Gonna keep the code here, becuase I put in the time to write it and get it working,
-        // but if an armory is called it is probably going to arrive.
-        // And it can be recalled once on station so it dosen't make much sense for it to be refunded.
-        // Refund if armory is recalled
-        var refundTarget = hasActivatingArmory && proposal != null
-            ? proposal.Requester
-            : stationComp.DeployedArmoryRequesters.GetValueOrDefault(msg.RequestId, EntityUid.Invalid);
-
         // Attempt to recall the shuttle. If the recall fails abort the terminal state update.
         if (proto.ArmoryKey != null && !_armory.RecallArmory(stationUid.Value, proto.ArmoryKey))
             return;
@@ -660,8 +668,6 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
         stationComp.UsedOnce.Add(msg.RequestId);
 
         _roundStatistics.RecordSecureTerminalOutcome(msg.RequestId, proto.ActionType, SecureTerminalResult.Recalled);
-
-        RefundFee(refundTarget, proto, 0f);
 
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(actor):player} recalled armory via secure terminal: {msg.RequestId}");
@@ -909,8 +915,17 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
     /// </summary>
     private void RefundFee(SecureTerminalProposalData proposal, float fraction = 1f)
     {
-        if (_protos.TryIndex<SecureCommandTerminalRequestPrototype>(proposal.RequestId, out var proto))
-            RefundFee(proposal.Requester, proto, fraction);
+        if (proposal.SpesoWalletNumber is not { } walletNumber
+            || !_protos.TryIndex<SecureCommandTerminalRequestPrototype>(proposal.RequestId, out var proto))
+            return;
+
+        var amount = (int) (proto.Fee * fraction);
+        if (amount <= 0)
+            return;
+
+        var description = Loc.GetString("secure-terminal-fee-refund-purpose", ("request", Loc.GetString(proto.Name)));
+        if (_spesoWallet.TryCredit(walletNumber, amount, proposal.SpesoWalletActorName, description, out _))
+            _roundStatistics.RecordSecureTerminalRefund(proto.ID, proto.ActionType, amount);
     }
 
     private void CancelProposal(EntityUid stationUid, SecureCommandTerminalStationComponent stationComp,
@@ -981,19 +996,6 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
 
         if (refreshConsoles)
             UpdateAllConsolesForStation(stationUid);
-    }
-
-    private void RefundFee(EntityUid requester, SecureCommandTerminalRequestPrototype proto, float fraction = 1f)
-    {
-        if (proto.Fee <= 0 || !requester.IsValid())
-            return;
-
-        var amount = (int)(proto.Fee * fraction);
-        if (amount > 0)
-        {
-            _playerResources.TryUpdateResource(requester, "credits", amount);
-            _roundStatistics.RecordSecureTerminalRefund(proto.ID, proto.ActionType, amount);
-        }
     }
 
     /// <summary>Execute the prototype's configured action against the station.</summary>

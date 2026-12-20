@@ -1,4 +1,5 @@
 materials-unit-tickets = tickets
 materials-unit-credit = credit
 materials-unit-credits = credits
-currency-display-unit-credit = cr
+materials-unit-speso = ₱
+currency-display-unit-credit = ₡

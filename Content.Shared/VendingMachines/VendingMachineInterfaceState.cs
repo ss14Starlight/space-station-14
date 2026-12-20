@@ -29,8 +29,8 @@ namespace Content.Shared.VendingMachines
     [Serializable, NetSerializable]
     public sealed class VendingMachineBalanceUpdateMessage : BoundUserInterfaceMessage
     {
-        public readonly int Balance;
-        public VendingMachineBalanceUpdateMessage(int balance)
+        public readonly long Balance; // Starlight
+        public VendingMachineBalanceUpdateMessage(long balance)
         {
             Balance = balance;
         }
