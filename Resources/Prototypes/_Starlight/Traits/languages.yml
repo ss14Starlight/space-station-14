@@ -12,6 +12,7 @@
           baseTranslator: TranslatorForeigner
   conflicts:
     - Foreigner
+    - Exiled
   requirements:
     - !type:TraitsRequirement
       traits:
@@ -31,6 +32,7 @@
           baseTranslator: TranslatorForeigner
   conflicts:
     - ForeignerLight
+    - Exiled
   requirements:
     - !type:TraitsRequirement
       traits:
@@ -65,6 +67,10 @@
     - !type:TraitsRequirement
       traits:
         - ForeignerLight
+      inverted: true
+    - !type:TraitsRequirement
+      traits:
+        - Exiled
       inverted: true
 # Galactic Languages // Should cost: 1
 
@@ -177,6 +183,8 @@
         - ScurretSign
   conflicts:
     - Xenosocialized
+    - Foreigner
+    - ForeignerLight
   requirements:
     - !type:SpeciesRequirement
       species:

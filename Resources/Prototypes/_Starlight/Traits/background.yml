@@ -130,6 +130,11 @@
       item: TranslatorIterator
     - !type:BackgroundEffect
       background: Iterator
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Scurret
+      inverted: true
 
 
 - type: trait
