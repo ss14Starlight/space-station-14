@@ -29,48 +29,6 @@
 
 # Tier 2
 - type: technology
-  id: Paddy
-  name: research-technology-paddy
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/paddy.rsi
-    state: base
-  discipline: Arsenal
-  tier: 2
-  cost: 8500
-  recipeUnlocks:
-  - PaddyUpgradeKit
-#  - MechEquipmentSecGrabber
-  technologyPrerequisites:
-  - Ripley2
-  radioChannels:
-  - Security
-
-- type: technology
-  id: Gygax
-  name: research-technology-gygax
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/gygax.rsi
-    state: base
-  discipline: Arsenal
-  tier: 2
-  cost: 11600
-  recipeUnlocks:
-  - GygaxHarness
-  - GygaxArmor
-  - GygaxHead
-  - GygaxLArm
-  - GygaxLLeg
-  - GygaxRArm
-  - GygaxRLeg
-  - GygaxCentralElectronics
-  - GygaxPeripheralsElectronics
-  - GygaxTargetingElectronics
-  - WeaponMechCombatUltraRifle
-  - WeaponMechChainSword
-  radioChannels:
-  - Security
-
-- type: technology
   id: EnergyBarriers
   name: research-technology-energy_barriers
   icon:
@@ -121,7 +79,6 @@
   recipeUnlocks:
   - WeaponIonRifle
   - WeaponIonCarbine
-  - WeaponMechCombatIon
   radioChannels:
   - Security
 
@@ -168,33 +125,6 @@
 # Tier 3
 
 - type: technology
-  id: Durand
-  name: research-technology-durand
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/durand.rsi
-    state: base
-  discipline: Arsenal
-  tier: 3
-  cost: 16600
-  recipeUnlocks:
-  - DurandHarness
-  - DurandArmor
-  - DurandHead
-  - DurandLArm
-  - DurandLLeg
-  - DurandRArm
-  - DurandRLeg
-  - DurandCentralElectronics
-  - DurandPeripheralsElectronics
-  - DurandTargetingElectronics
-  - WeaponMechCombatShotgun
-  - WeaponMechCombatShotgunIncendiary
-  technologyPrerequisites:
-  - Gygax
-  radioChannels:
-  - Security
-
-- type: technology
   id: ScanGateTechnology
   name: research-technology-scan-gate
   icon:
@@ -221,21 +151,5 @@
   cost: 30000
   recipeUnlocks:
   - WeaponDecloner
-  radioChannels:
-  - Security
-
-- type: technology
-  id: ExplosiveMechAmmunition
-  name: research-technology-explosive-mech-ammunition
-  icon:
-    sprite: Objects/Specific/Mech/mecha_equipment.rsi
-    state: mecha_missilerack
-  discipline: Arsenal
-  tier: 4
-  cost: 15000
-  recipeUnlocks:
-  - WeaponMechCombatMissileRack8
-  technologyPrerequisites:
-  - ExplosiveTechnology
   radioChannels:
   - Security

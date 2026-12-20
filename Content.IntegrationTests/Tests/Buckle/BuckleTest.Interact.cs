@@ -1,5 +1,7 @@
-﻿using Content.Shared.Buckle;
+﻿using System.Linq;
+using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
+using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
@@ -9,11 +11,13 @@ namespace Content.IntegrationTests.Tests.Buckle;
 
 public sealed partial class BuckleTest
 {
-    [Test]
-    public async Task BuckleInteractUnbuckleOther()
+    [TestCase(false)] // Starlight
+    [TestCase(true)] // Starlight
+    public async Task BuckleInteractUnbuckleOther(bool clickOccupant)
     {
         var pair = Pair;
         var server = pair.Server;
+        var map = await pair.CreateTestMap(); // Starlight
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
         var buckleSystem = entMan.System<SharedBuckleSystem>();
@@ -26,9 +30,12 @@ public sealed partial class BuckleTest
 
         await server.WaitAssertion(() =>
         {
-            user = entMan.SpawnEntity(BuckleDummyId, MapCoordinates.Nullspace);
-            victim = entMan.SpawnEntity(BuckleDummyId, MapCoordinates.Nullspace);
-            chair = entMan.SpawnEntity(StrapDummyId, MapCoordinates.Nullspace);
+            // Starlight start
+            user = entMan.SpawnAtPosition(BuckleDummyId, map.GridCoords);
+            victim = entMan.SpawnAtPosition(BuckleDummyId, map.GridCoords);
+            chair = entMan.SpawnAtPosition(StrapDummyId, map.GridCoords);
+            var doAfter = entMan.EnsureComponent<DoAfterComponent>(user);
+            // Starlight end
 
             Assert.That(entMan.TryGetComponent(victim, out buckle));
             Assert.That(entMan.TryGetComponent(chair, out strap));
@@ -46,15 +53,23 @@ public sealed partial class BuckleTest
                 Assert.That(strap.BuckledEntities, Does.Contain(victim), "Chair does not have victim buckled to it.");
             });
 
-            // InteractHand with chair to unbuckle victim
-            entMan.EventBus.RaiseLocalEvent(chair, new InteractHandEvent(user, chair));
-            Assert.Multiple(() =>
+            // Starlight start
+            var target = clickOccupant ? victim : chair;
+            var interact = new InteractHandEvent(user, target);
+            entMan.EventBus.RaiseLocalEvent(target, interact);
+            Assert.That(interact.Handled, Is.True);
+            Assert.That(buckle.BuckledTo, Is.EqualTo(chair));
+            Assert.That(doAfter.DoAfters.Values.Single().Args.Delay, Is.EqualTo(TimeSpan.FromSeconds(strap.BuckleDoafterTime)));
+        });
+
+        await PoolManager.WaitUntil(server, () => !buckle.Buckled, maxTicks: 180, tickStep: 5);
+
+        await server.WaitAssertion(() => Assert.Multiple(() => // Starlight end
             {
                 Assert.That(buckle.BuckledTo, Is.Null);
                 Assert.That(buckle.Buckled, Is.False);
                 Assert.That(strap.BuckledEntities, Does.Not.Contain(victim));
-            });
-        });
+            }));
     }
 
     [Test]

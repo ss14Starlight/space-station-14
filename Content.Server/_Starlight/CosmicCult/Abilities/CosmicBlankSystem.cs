@@ -27,69 +27,21 @@ namespace Content.Server._Starlight.CosmicCult.Abilities;
 
 public sealed partial class CosmicBlankSystem : EntitySystem
 {
-    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private CosmicCultSystem _cult = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private NPCSystem _npc = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicBlank>(OnCosmicBlank);
         SubscribeLocalEvent<CosmicCultComponent, EventCosmicBlankDoAfter>(OnCosmicBlankDoAfter);
-    }
-
-    private void OnCosmicBlank(Entity<CosmicCultComponent> uid, ref EventCosmicBlank args)
-    {
-        if (_cosmicCult.EntityIsCultist(args.Target)
-            || HasComp<CosmicBlankComponent>(args.Target)
-            || (HasComp<ActiveNPCComponent>(args.Target) && !_cosmicCult.IsConvertible(args.Target))
-            || !_mobState.IsAlive(args.Target)
-            || (_cosmicCult.IsConvertible(args.Target) && !_mind.TryGetMind(args.Target, out _, out _))
-            || (!HasComp<HumanoidAppearanceComponent>(args.Target) && !_cosmicCult.IsConvertible(args.Target)))
-        {
-            _popup.PopupEntity(Loc.GetString("cosmicability-generic-fail"), uid, uid);
-            return;
-        }
-
-        foreach (var entity in _lookup.GetEntitiesIntersecting(Transform(uid).Coordinates))
-            if (HasComp<NullSpaceBlockerComponent>(entity))
-            {
-                _popup.PopupEntity(Loc.GetString("cosmicability-generic-fail"), uid, uid);
-                return;
-            }
-
-        if (args.Handled)
-            return;
-
-        // Target is in Nullspace? Shunt it!
-        if (HasComp<NullSpaceComponent>(args.Target))
-        {
-            var ev = new NullSpaceShuntEvent();
-            RaiseLocalEvent(args.Target, ref ev);
-        }
-
-        var doargs = new DoAfterArgs(EntityManager, uid, uid.Comp.CosmicBlankDelay, new EventCosmicBlankDoAfter(), uid, args.Target)
-        {
-            DistanceThreshold = 1.5f,
-            Hidden = false,
-            BreakOnDamage = true,
-            BreakOnMove = true,
-            BreakOnDropItem = true,
-        };
-        args.Handled = true;
-        _doAfter.TryStartDoAfter(doargs);
-        _popup.PopupEntity(Loc.GetString("cosmicability-blank-begin", ("target", Identity.Entity(uid, EntityManager))), uid, args.Target);
     }
 
     public override void Update(float frameTime)

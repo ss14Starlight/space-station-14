@@ -12,7 +12,6 @@ salv-job-board-name-BountySalvageCommieWeapons = Basic Communist Weapons
 salv-job-board-name-BountySalvageKeg = Nuclear Bomb Keg
 salv-job-board-name-BountySalvageCloning = Cloning Circuitboard
 salv-job-board-name-BountySalvageDragon = Dragon Meat
-salv-job-board-name-BountySalvageReactor = Expedition Reactors
 salv-job-board-name-BountySalvageAKMS = AKMS
 
 bounty-description-salvage-raw-xeno-meat = A modern day Iron Chef has requested unique proteins to create a new star dish with. Let's send them some of the best we can find!
@@ -23,7 +22,6 @@ bounty-description-salvage-bandolier = We have a certain collector of USSP merch
 bounty-description-salvage-commie-id = Again, this certain collector of USSP merchandise is really going out down to the ID Card, let's get them a few to get their LARP on fleek.
 bounty-description-salvage-vodkizine = The board of directors demand a quality drink to toast with during their next quarterly reports meeting, make sure you don't spill it!
 bounty-description-salvage-akms = We've been contracted to acquire high powered soviet weapons for a less-than-legal operation. Don't ask questions, just get the guns.
-bounty-description-salvage-reactor = A local militant cell is paying top credit for expedition reactors, don't disapoint them.
 bounty-description-salvage-dragon = Our Iron Chef is requesting a more exotic cut of meat than normal xenos can supply, don't let it bite you first.
 bounty-description-salvage-cloning = Loss Prevention needs cloning components to replace a client who recently disappeared.
 bounty-description-salvage-keg = The Annual cost cutting meeting is soon, and they need a proper drink supply.

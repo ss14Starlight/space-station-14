@@ -1,6 +1,7 @@
 - type: !PartialOnly entity
   id: ParticleAcceleratorControlBox
   components:
+  - type: StationAiWhitelist
   - type: AmbientSound
     enabled: false # Switched on by code while the machine works.
     range: 8
