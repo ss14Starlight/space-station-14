@@ -12,8 +12,19 @@ public sealed partial class ModularHudVisualizerSystem
     private const string FrameState = "icon-frame";
     private const string FrameUpState = "icon-frame-up";
 
+    [SubscribeLocalEvent(new[] { typeof(ItemToggleComponent) }, new[] { typeof(ComponentInit) })]
+    private void OnItemToggleInit(EntityUid uid, ItemToggleComponent component)
+    {
+        UpdateToggledSpriteStates(uid, component);
+    }
+
     [SubscribeLocalEvent(new[] { typeof(ItemToggleComponent) }, new[] { typeof(ItemToggledEvent) })]
     private void OnItemToggled(EntityUid uid, ItemToggleComponent component, ref ItemToggledEvent args)
+    {
+        UpdateToggledSpriteStates(uid, component);
+    }
+
+    private void UpdateToggledSpriteStates(EntityUid uid, ItemToggleComponent component)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;
