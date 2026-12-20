@@ -111,7 +111,6 @@
         blacklist:
           tags:
           - PotatoBattery
-          - MechReactor #Starlight
   - type: Item
     size: Ginormous
   - type: MultiHandedItem
@@ -179,7 +178,6 @@
         blacklist:
           tags:
           - PotatoBattery
-          - MechReactor #Starlight
   - type: Item
     size: Ginormous
   - type: MultiHandedItem
@@ -208,7 +206,6 @@
         blacklist:
           tags:
           - PotatoBattery
-          - MechReactor #Starlight
   - type: Item
     size: Ginormous
   - type: MultiHandedItem
@@ -240,7 +237,6 @@
         blacklist:
           tags:
           - PotatoBattery
-          - MechReactor #Starlight
 
 - type: entity
   parent: BaseRecharger

@@ -10,7 +10,7 @@ namespace Content.Client._Starlight.Placement.Modes;
 /// </summary>
 public sealed class AlignDirectionalSign : PlacementMode
 {
-    public AlignDirectionalSign(PlacementManager pMan) : base(pMan)
+    public AlignDirectionalSign(PlacementSystem pMan) : base(pMan)
     {
     }
 

@@ -13,7 +13,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared.Body.Components;
-using Content.Shared.Mech.Components;
 using Content.Shared.Vehicle.Systems;
 using Content.Shared.Weapons.Reflect;
 using Robust.Shared.Maths;
@@ -54,10 +53,6 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     private void OnHitscanFired(Entity<HitscanBasicRaycastComponent> ent, ref HitscanTraceEvent args)
     {
         var shooter = args.Shooter ?? args.Gun;
-        // Starlight start - handle the shooter being the mech, not the pilot
-        if (_mech.TryGetPilotMech(shooter, out var pilotA))
-            shooter = pilotA.Owner;
-        // Starlight end
 
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         // If you are in a container, use the raycast result

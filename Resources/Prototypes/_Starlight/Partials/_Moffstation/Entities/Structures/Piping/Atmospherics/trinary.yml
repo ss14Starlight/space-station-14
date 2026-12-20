@@ -2,5 +2,6 @@
 - type: !PartialOnly entity
   id: GasMolarMixer
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes

@@ -11,8 +11,8 @@
     sprite: Clothing/OuterClothing/Armor/security.rsi # Just a placeholder, since it's overwritten below.
     slots:
     - outerClothing2
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
   - type: ArmorSparkEffect
   - type: Item
     size: Huge
