@@ -44,6 +44,7 @@ public sealed partial class TacticalVisorOverlay : Robust.Client.Graphics.Overla
 
     private Color PanelBackground => Color.InterpolateBetween(Color.Black, Visor.Comp.PhosphorColor, 0.055f).WithAlpha(0.9f);
 
+    /// <summary>Starts the HUD and its boot sequence for the current wearer.</summary>
     public TacticalVisorOverlay(TacticalVisorHudSystem hud, Entity<TacticalVisorComponent> visor, EntityUid wearer)
     {
         IoCManager.InjectDependencies(this);

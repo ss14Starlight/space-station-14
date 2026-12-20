@@ -4,6 +4,7 @@ using Content.Client.UserInterface.Controls;
 using Content.Shared._Starlight.TacticalVisor;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Starlight.TacticalVisor;
 
@@ -16,8 +17,10 @@ public sealed class TacticalVisorRolesWindow : FancyWindow
     };
     private readonly List<Label> _names = new();
     private TacticalVisorContact[] _contacts = [];
+    private TacticalVisorContact[]? _pendingContacts;
     public event Action<BoundUserInterfaceMessage>? OrderIssued;
 
+    /// <summary>Creates the squad leader's scrollable list of role and fireteam assignments.</summary>
     public TacticalVisorRolesWindow()
     {
         Title = Loc.GetString("tactical-visor-roles-title");
@@ -30,8 +33,17 @@ public sealed class TacticalVisorRolesWindow : FancyWindow
         ContentsContainer.AddChild(panel);
     }
 
-    internal void SetMembers(TacticalVisorContact[] contacts)
+    internal void SetMembers(TacticalVisorContact[] contacts) => _pendingContacts = contacts;
+
+    protected override void FrameUpdate(FrameEventArgs args)
     {
+        base.FrameUpdate(args);
+        // Prediction can restore and replay several orders in one frame. Draw the final roster once.
+        if (_pendingContacts is not { } contacts)
+            return;
+
+        _pendingContacts = null;
+
         // Movement and injury update the same snapshot. Keep an open selector while either changes.
         var rebuild = !HasSameRoster(contacts);
         if (rebuild)

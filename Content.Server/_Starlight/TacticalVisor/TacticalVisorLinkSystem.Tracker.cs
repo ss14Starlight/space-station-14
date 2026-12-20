@@ -25,6 +25,7 @@ public sealed partial class TacticalVisorLinkSystem
             RefreshTracker(members);
     }
 
+    /// <inheritdoc/>
     public override void Update(float frameTime)
     {
         if (_timing.CurTime < _nextTrackerUpdate)

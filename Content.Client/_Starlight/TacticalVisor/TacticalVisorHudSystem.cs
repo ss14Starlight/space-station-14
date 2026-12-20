@@ -25,6 +25,9 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
 
     [SubscribeLocalEvent]
     private void OnTrackerState(Entity<TacticalVisorTrackerComponent> ent, ref AfterAutoHandleStateEvent args)
+        => RefreshTracker(ent);
+
+    internal void RefreshTracker(Entity<TacticalVisorTrackerComponent> ent)
     {
         if (_overlay?.Wearer == ent.Owner)
             _overlay.RefreshReadout();
@@ -66,6 +69,7 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
         _overlay = null;
     }
 
+    /// <inheritdoc/>
     public override void Shutdown()
     {
         Deactivate();

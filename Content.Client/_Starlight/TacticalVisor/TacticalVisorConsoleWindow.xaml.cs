@@ -22,6 +22,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
     private int _retries;
     private float? _retryIn;
 
+    /// <summary>Connects the roster and assignment controls to the selected visor.</summary>
     public TacticalVisorConsoleWindow()
     {
         RobustXamlLoader.Load(this);
@@ -85,6 +86,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         };
     }
 
+    /// <summary>Requests a fresh roster without repeating a pending order.</summary>
     public void RequestRoster() => SendOrder(new TacticalVisorRequestRosterMessage());
 
     private void UpdateOrderControls()
@@ -108,6 +110,19 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
             _pendingMoveId = move.MoveId;
             Release.ResetConfirmation(disabled: true);
             UpdateOrderControls();
+        }
+        else if (_selected is { Squad: > 0 } row && order is TacticalVisorAssignRoleMessage or TacticalVisorAssignFireteamMessage)
+        {
+            // Preview the selection. Only a console reply can change the roster or transfer command.
+            var assignment = new TacticalVisorAssignment(row.Role, row.Fireteam);
+            if (assignment.TryApply(order))
+            {
+                _selected = row with { Role = assignment.Role, Fireteam = assignment.Fireteam };
+                RoleSelect.SelectId((int)assignment.Role);
+                if (FireteamControls.Visible)
+                    FireteamSelect.SelectId((int)assignment.Fireteam);
+                SelectedVisor.FontColorOverride = TacticalVisorColors.ForRole(assignment.Role, assignment.Fireteam);
+            }
         }
 
         _retries = 0;
@@ -134,9 +149,9 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         OrderIssued?.Invoke(new TacticalVisorRequestRosterMessage());
     }
 
+    /// <summary>Applies the console roster once it acknowledges any pending move by this operator.</summary>
     public void SetRoster(TacticalVisorRosterMessage roster)
     {
-        // A roster already in flight must not unlock orders or stop the retry timer.
         if (_pendingMoveId is { } pending && roster.LastMoveId != pending)
             return;
 

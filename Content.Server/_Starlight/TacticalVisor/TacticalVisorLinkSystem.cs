@@ -1,12 +1,6 @@
-using System.Linq;
 using Content.Shared._Starlight.TacticalVisor;
-using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.Inventory;
-using Content.Shared.Item.ItemToggle;
-using Content.Shared.Popups;
-using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
 
 namespace Content.Server._Starlight.TacticalVisor;
@@ -14,101 +8,51 @@ namespace Content.Server._Starlight.TacticalVisor;
 /// <summary>
 /// Maintains physical visor links for field squads and console-managed squads.
 /// </summary>
-public sealed partial class TacticalVisorLinkSystem : EntitySystem
+public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSystem
 {
-    [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private ItemToggleSystem _toggle = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedToolSystem _tools = default!;
-    [Dependency] private TacticalVisorSystem _visors = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
-        Subs.BuiEvents<TacticalVisorComponent>(TacticalVisorUiKey.Roles, subs =>
-        {
-            subs.Event<TacticalVisorAssignRoleMessage>(OnAssignRole);
-            subs.Event<TacticalVisorAssignFireteamMessage>(OnAssignFireteam);
-        });
         InitializeConsole();
     }
 
-    private bool TryGetWornVisor(EntityUid wearer, out Entity<TacticalVisorComponent> visor)
-    {
-        var slots = _inventory.GetSlotEnumerator(wearer, SlotFlags.EYES | SlotFlags.HEAD);
-        while (slots.NextItem(out var item))
-        {
-            if (TryComp<TacticalVisorComponent>(item, out var component) && _visors.IsWornBy(item, wearer))
-            {
-                visor = (item, component);
-                return true;
-            }
-        }
+    // The displayed count can be out of date while a saved squad is being restored.
+    protected override int GetSquadSize(Entity<TacticalVisorComponent> visor)
+        => TryComp<TacticalVisorLinkComponent>(visor, out var link) ? GetRoster(link)?.Count ?? 1 : 0;
 
-        visor = default;
+    protected override bool CanRescan(EntityUid user, Entity<TacticalVisorComponent> source, Entity<TacticalVisorComponent> peer)
+    {
+        if (TryComp<TacticalVisorLinkComponent>(source, out var link)
+            && TryComp<TacticalVisorLinkComponent>(peer, out var other) && link.Leader == other.Leader)
+            return true;
+
+        var reason = source.Comp.Managed || peer.Comp.Managed ? "tactical-visor-link-managed" : "tactical-visor-link-other-squad";
+        _popup.PopupEntity(Loc.GetString(reason), Transform(peer).ParentUid, user);
         return false;
     }
 
-    [SubscribeLocalEvent]
-    private void OnInteractUsing(Entity<InventoryComponent> target, ref InteractUsingEvent args)
+    protected override void OnPaired(EntityUid source, EntityUid peer, InteractUsingEvent args, bool rescan, bool online)
     {
-        if (args.Handled || args.User == target.Owner || !_tools.HasQuality(args.Used, SharedToolSystem.PulseQuality)
-            || !TryGetWornVisor(target, out var peer) || !TryGetWornVisor(args.User, out var source))
-            return;
-
-        args.Handled = true;
-        if (source.Comp.UsesFireteams != peer.Comp.UsesFireteams)
+        if (!rescan)
         {
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-incompatible"), target, args.User);
-            return;
-        }
-
-        if (HasComp<EmpDisabledComponent>(source) || HasComp<EmpDisabledComponent>(peer))
-        {
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-emp"), target, args.User);
-            return;
-        }
-
-        TryComp<TacticalVisorLinkComponent>(source, out var sourceLink);
-        var alreadyLinked = TryComp<TacticalVisorLinkComponent>(peer, out var peerLink);
-        if ((HasComp<TacticalVisorRegistrationComponent>(source) || HasComp<TacticalVisorRegistrationComponent>(peer))
-            && (!alreadyLinked || peerLink!.Leader != sourceLink?.Leader))
-        {
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-managed"), target, args.User);
-            return;
-        }
-        if (alreadyLinked && peerLink!.Leader != sourceLink?.Leader)
-        {
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-other-squad"), target, args.User);
-            return;
-        }
-
-        var members = GetRoster(sourceLink) ?? [source.Owner];
-        if (!alreadyLinked && members.Count >= TacticalVisorComponent.MaxSquadSize)
-        {
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-full", ("max", TacticalVisorComponent.MaxSquadSize)), target, args.User);
-            return;
-        }
-
-        // A wearer without a player cannot press their clothing action. A physical rescan also
-        // lets the operator restart an already-linked visor after replacing its cell.
-        var online = _toggle.TryActivate(peer.Owner, target.Owner, predicted: false, showPopup: false);
-        if (!alreadyLinked)
-        {
-            members.Add(peer.Owner);
+            TryComp<TacticalVisorLinkComponent>(source, out var link);
+            var members = GetRoster(link) ?? [source];
+            members.Add(peer);
             UpdateRoster(members);
         }
 
         var localId = ReadIdLabel(args.User, Comp<TacticalVisorLinkComponent>(source));
-        var peerId = ReadIdLabel(target, Comp<TacticalVisorLinkComponent>(peer));
-        var confirmation = Loc.GetString(alreadyLinked ? "tactical-visor-link-already" : "tactical-visor-link-success",
+        var peerId = ReadIdLabel(args.Target, Comp<TacticalVisorLinkComponent>(peer));
+        var confirmation = Loc.GetString(rescan ? "tactical-visor-link-already" : "tactical-visor-link-success",
             ("local", localId), ("peer", peerId));
         if (!online)
             confirmation = Loc.GetString("tactical-visor-link-check-cell", ("confirmation", confirmation));
-        _popup.PopupEntity(confirmation, target, args.User);
-        if (!alreadyLinked)
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-success", ("local", peerId), ("peer", localId)), args.User, target);
+        _popup.PopupEntity(confirmation, args.Target, args.User);
+        if (!rescan)
+            _popup.PopupEntity(Loc.GetString("tactical-visor-link-success", ("local", peerId), ("peer", localId)), args.User, args.Target);
     }
 
     private string ReadIdLabel(EntityUid wearer, TacticalVisorLinkComponent? link = null)
@@ -141,48 +85,29 @@ public sealed partial class TacticalVisorLinkSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnAssignRole(Entity<TacticalVisorComponent> ent, ref TacticalVisorAssignRoleMessage args)
+    protected override void ApplyAssignment(Entity<TacticalVisorTrackerComponent> tracker, int index, TacticalVisorAssignment assignment)
     {
-        if (GetCommandRoster(ent, args.Actor) is not { } members || !TryGetEntity(args.Visor, out var target)
-            || IsLocked(target.Value))
+        var contact = tracker.Comp.Contacts[index];
+        // The console may have transferred or locked this visor since the last report.
+        if (GetCommandRoster(tracker.Comp.Visor, tracker.Owner) is not { } members
+            || !TryGetEntity(contact.Visor, out var target) || target == tracker.Comp.Visor
+            || !members.Contains(target.Value) || IsLocked(target.Value)
+            || !TryComp<TacticalVisorLinkComponent>(target, out var link)
+            || link.Role != contact.Role || link.ActiveFireteam != contact.Fireteam)
             return;
 
-        SetMemberRole(members, target.Value, args.Role);
+        UpdateAssignment(link, members, assignment);
     }
 
-    private void OnAssignFireteam(Entity<TacticalVisorComponent> ent, ref TacticalVisorAssignFireteamMessage args)
+    private void UpdateAssignment(TacticalVisorLinkComponent link, List<EntityUid> members, TacticalVisorAssignment assignment)
     {
-        if (GetCommandRoster(ent, args.Actor) is not { } members || !TryGetEntity(args.Visor, out var target)
-            || IsLocked(target.Value))
-            return;
-
-        SetFireteam(members, target.Value, args.Team);
+        link.AssignedRole = assignment.Role;
+        link.Fireteam = assignment.Fireteam;
+        RefreshTracker(members);
     }
 
     private bool IsLocked(EntityUid visor)
         => TryComp<TacticalVisorRegistrationComponent>(visor, out var registration) && registration.Locked;
-
-    private void SetFireteam(List<EntityUid> members, EntityUid target, TacticalVisorFireteam team)
-    {
-        if (team is not (TacticalVisorFireteam.A or TacticalVisorFireteam.B) || !members.Contains(target)
-            || !TryComp<TacticalVisorLinkComponent>(target, out var link)
-            || link.ActiveFireteam == TacticalVisorFireteam.None || link.ActiveFireteam == team)
-            return;
-
-        link.Fireteam = team;
-        RefreshTracker(members);
-    }
-
-    private void SetMemberRole(List<EntityUid> members, EntityUid target, TacticalVisorRole role)
-    {
-        if (target == members[0] || !members.Contains(target)
-            || !TryComp<TacticalVisorLinkComponent>(target, out var peer) || peer.AssignedRole == role
-            || !TacticalVisorRoles.Assignable(peer.UsesFireteams).Contains(role))
-            return;
-
-        peer.AssignedRole = role;
-        RefreshTracker(members);
-    }
 
     [SubscribeLocalEvent]
     private void OnGetSquadVerbs(Entity<TacticalVisorLinkComponent> ent, ref GetVerbsEvent<Verb> args)
@@ -333,15 +258,5 @@ public sealed partial class TacticalVisorLinkSystem : EntitySystem
 
         if (members.Count > 0)
             RefreshTracker(members);
-    }
-
-    private void SetSquadSize(EntityUid visor, int size)
-    {
-        if (TerminatingOrDeleted(visor) || !TryComp<TacticalVisorComponent>(visor, out var device)
-            || device.LifeStage >= ComponentLifeStage.Stopping || device.SquadSize == size)
-            return;
-
-        device.SquadSize = size;
-        Dirty(visor, device);
     }
 }

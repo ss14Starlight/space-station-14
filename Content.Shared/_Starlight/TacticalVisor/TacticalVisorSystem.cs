@@ -31,9 +31,12 @@ public sealed partial class TacticalVisorSystem : EntitySystem
     private void OnRefreshHud(Entity<InventoryComponent> ent, ref RefreshEquipmentHudEvent<TacticalVisorDisplayComponent> args)
         => _inventory.RelayEvent(ent, ref args);
 
+    /// <summary>Checks that the visor occupies a compatible clothing slot on this wearer.</summary>
     public bool IsWornBy(EntityUid visor, EntityUid wearer)
-        => Transform(visor).ParentUid == wearer
-            && TryComp<ClothingComponent>(visor, out var clothing)
+        => Transform(visor).ParentUid == wearer && IsWorn(visor);
+
+    private bool IsWorn(EntityUid visor)
+        => TryComp<ClothingComponent>(visor, out var clothing)
             && _inventory.InSlotWithAnyFlags(visor, clothing.Slots);
 
     /// <summary>Used for squad reports on the server and visible allied markers on the client.</summary>
@@ -64,6 +67,7 @@ public sealed partial class TacticalVisorSystem : EntitySystem
         return limit > 0 && MathF.Round((damage / limit).Float() * 4) >= 2;
     }
 
+    /// <summary>Reads the equipped ID or returns the localized fallback name and assignment.</summary>
     public (string Name, string Job) ReadIdentity(EntityUid wearer)
     {
         string? name = null;
@@ -87,7 +91,8 @@ public sealed partial class TacticalVisorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnActivateAttempt(Entity<TacticalVisorComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
-        if (args.User is not { } user || !IsWornBy(ent, user))
+        // The clothing action belongs to the wearer. A multitool scan is initiated by the operator.
+        if (args.User == null || !IsWorn(ent))
         {
             args.Cancelled = true;
             args.Popup = Loc.GetString("tactical-visor-wear-first");

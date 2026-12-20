@@ -6,18 +6,22 @@ namespace Content.Server._Starlight.TacticalVisor;
 [RegisterComponent]
 public sealed partial class TacticalVisorLinkComponent : Component
 {
+    /// <summary>Visor that holds the roster, even when the squad has no commanding officer.</summary>
     [DataField]
     public EntityUid Leader;
 
+    /// <summary>Ordered squad roster on the first visor. Other visors refer to it through <see cref="Leader"/>.</summary>
     [DataField]
     public List<EntityUid>? Members;
 
     /// <summary>Last immutable report shared by this roster's active receivers.</summary>
     public TacticalVisorContact[] LastContacts = [];
 
+    /// <summary>Role the wearer has when they are not in command.</summary>
     [DataField]
     public TacticalVisorRole AssignedRole = TacticalVisorRole.Member;
 
+    /// <summary>Stored fireteam, or None for a model without fireteams.</summary>
     [DataField]
     public TacticalVisorFireteam Fireteam;
 
@@ -26,7 +30,7 @@ public sealed partial class TacticalVisorLinkComponent : Component
     // A squad leader keeps their previous fireteam for when command changes hands.
     public TacticalVisorFireteam ActiveFireteam => Role == TacticalVisorRole.Captain ? TacticalVisorFireteam.None : Fireteam;
 
-    // A console can give the roster holder a specialist role, even in a one-person squad.
+    /// <summary>Lets the roster holder serve in a specialist role until the console assigns a leader.</summary>
     [DataField]
     public bool CommandVacant;
 

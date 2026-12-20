@@ -215,12 +215,22 @@ public sealed partial class TacticalVisorLinkSystem
     }
 
     private void OnConsoleRole(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorAssignRoleMessage args)
-    {
-        if (!TryGetRegistration(ent, args.Visor, args.Squad, out var visor) || args.Squad == TacticalVisorMoveMessage.Unassigned
-            || !TryComp<TacticalVisorLinkComponent>(visor, out var link) || GetRoster(link) is not { } members)
-            return;
+        => ApplyConsoleOrder(ent, args.Visor, args.Squad, args);
 
-        if (args.Role == TacticalVisorRole.Captain && link.Role != TacticalVisorRole.Captain)
+    private void OnConsoleFireteam(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorAssignFireteamMessage args)
+        => ApplyConsoleOrder(ent, args.Visor, args.Squad, args);
+
+    private void ApplyConsoleOrder(Entity<TacticalVisorConsoleComponent> ent, NetEntity target, int? squad, BoundUserInterfaceMessage order)
+    {
+        if (squad == TacticalVisorMoveMessage.Unassigned || !TryGetRegistration(ent, target, squad, out var visor)
+            || !TryComp<TacticalVisorLinkComponent>(visor, out var link) || GetRoster(link) is not { } members
+            || !members.Contains(visor.Owner))
+        {
+            RefreshConsole(ent, order.Actor);
+            return;
+        }
+
+        if (order is TacticalVisorAssignRoleMessage { Role: TacticalVisorRole.Captain } && link.Role != TacticalVisorRole.Captain)
         {
             _ui.CloseUi(members[0], TacticalVisorUiKey.Roles);
             link.CommandVacant = false;
@@ -228,27 +238,22 @@ public sealed partial class TacticalVisorLinkSystem
             members.Insert(0, visor.Owner);
             UpdateRoster(members);
         }
-        else if (visor.Owner == link.Leader && TacticalVisorRoles.Assignable(link.UsesFireteams).Contains(args.Role))
+        else if (link.Role == TacticalVisorRole.Captain && order is TacticalVisorAssignRoleMessage role
+            && TacticalVisorRoles.Assignable(link.UsesFireteams).Contains(role.Role))
         {
             _ui.CloseUi(visor.Owner, TacticalVisorUiKey.Roles);
             link.CommandVacant = true;
-            link.AssignedRole = args.Role;
+            link.AssignedRole = role.Role;
             RefreshTracker(members);
         }
         else
-            SetMemberRole(members, visor.Owner, args.Role);
+        {
+            var assignment = new TacticalVisorAssignment(link.Role, link.ActiveFireteam);
+            if (assignment.TryApply(order))
+                UpdateAssignment(link, members, assignment);
+        }
 
-        RefreshConsole(ent);
-    }
-
-    private void OnConsoleFireteam(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorAssignFireteamMessage args)
-    {
-        if (!TryGetRegistration(ent, args.Visor, args.Squad, out var visor)
-            || !TryComp<TacticalVisorLinkComponent>(visor, out var link) || GetRoster(link) is not { } members)
-            return;
-
-        SetFireteam(members, visor.Owner, args.Team);
-        RefreshConsole(ent);
+        RefreshConsole(ent, order.Actor);
     }
 
     private void OnLockOrders(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorLockMessage args)
@@ -316,6 +321,20 @@ public sealed partial class TacticalVisorLinkSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnRegistrationStartup(Entity<TacticalVisorRegistrationComponent> ent, ref ComponentStartup args)
+        => SetManaged(ent.Owner, true);
+
+    private void SetManaged(EntityUid visor, bool managed)
+    {
+        if (!TryComp<TacticalVisorComponent>(visor, out var device) || device.Managed == managed
+            || device.LifeStage >= ComponentLifeStage.Stopping)
+            return;
+
+        device.Managed = managed;
+        Dirty(visor, device);
+    }
+
+    [SubscribeLocalEvent]
     private void OnRegisteredEquipped(Entity<TacticalVisorRegistrationComponent> ent, ref GotEquippedEvent args)
     {
         if (!_visors.IsWornBy(ent, args.EquipTarget))
@@ -349,6 +368,7 @@ public sealed partial class TacticalVisorLinkSystem
     [SubscribeLocalEvent]
     private void OnRegistrationShutdown(Entity<TacticalVisorRegistrationComponent> ent, ref ComponentShutdown args)
     {
+        SetManaged(ent.Owner, false);
         if (TryComp<TacticalVisorConsoleComponent>(ent.Comp.Console, out var console))
             console.Visors.Remove(ent.Owner);
 

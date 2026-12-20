@@ -13,10 +13,11 @@ public sealed class TacticalVisorRolesBoundUserInterface(EntityUid owner, Enum u
     {
         base.Open();
         _window = this.CreateWindow<TacticalVisorRolesWindow>();
-        _window.OrderIssued += SendMessage;
+        _window.OrderIssued += SendPredictedMessage;
         Update();
     }
 
+    /// <inheritdoc/>
     public override void Update()
     {
         if (PlayerManager.LocalEntity is { } wearer
