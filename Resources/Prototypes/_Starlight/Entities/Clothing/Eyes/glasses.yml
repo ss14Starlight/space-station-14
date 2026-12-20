@@ -320,10 +320,10 @@
       action: ActionToggleWeldingMask
     - type: ComponentToggler
       components:
-      - type: IdentityBlocker
-        coverage: EYES
       - type: FlashImmunity
       - type: EyeProtection
+    - type: IdentityBlocker
+      coverage: EYES
 
 # Fashion
 - type: entity
