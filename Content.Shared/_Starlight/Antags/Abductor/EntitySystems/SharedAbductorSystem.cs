@@ -221,7 +221,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         ent.Comp.Linked = true;
         Dirty(ent);
 
-        if (displacedArmor != null && displacedArmor.Value != netEntity)
+        if (_net.IsServer && displacedArmor != null && displacedArmor.Value != netEntity)
         {
             var displacedVest = GetEntity(displacedArmor.Value);
 
