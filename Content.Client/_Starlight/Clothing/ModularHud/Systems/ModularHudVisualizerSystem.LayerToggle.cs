@@ -13,7 +13,7 @@ public sealed partial class ModularHudVisualizerSystem
     private const string FrameUpState = "icon-frame-up";
 
     [SubscribeLocalEvent(new[] { typeof(ItemToggleComponent) }, new[] { typeof(ComponentInit) })]
-    private void OnItemToggleInit(EntityUid uid, ItemToggleComponent component)
+    private void OnItemToggleInit(EntityUid uid, ItemToggleComponent component, ComponentInit args)
     {
         UpdateToggledSpriteStates(uid, component);
     }
@@ -22,6 +22,12 @@ public sealed partial class ModularHudVisualizerSystem
     private void OnItemToggled(EntityUid uid, ItemToggleComponent component, ref ItemToggledEvent args)
     {
         UpdateToggledSpriteStates(uid, component);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnItemToggleAutoState(Entity<ItemToggleComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        UpdateToggledSpriteStates(ent, ent.Comp);
     }
 
     private void UpdateToggledSpriteStates(EntityUid uid, ItemToggleComponent component)
