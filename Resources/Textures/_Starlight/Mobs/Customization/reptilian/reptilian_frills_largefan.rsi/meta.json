@@ -8,11 +8,11 @@
     "copyright": "Made by Kazolotl",
     "states": [
         {
-            "name": "frills_aquatic2_base",
+            "name": "frills_largefan_base",
             "directions": 4
         },
         {
-            "name": "frills_aquatic2_overlay",
+            "name": "frills_largefan_overlay",
             "directions": 4
         }
     ]

@@ -71,7 +71,7 @@
   markingCategory: HeadSide
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
   sprites:
-  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_aquatic2.rsi
-    state: frills_aquatic2_base
-  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_aquatic2.rsi
-    state: frills_aquatic2_overlay
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_largefan.rsi
+    state: frills_largefan_base
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_largefan.rsi
+    state: frills_largefan_overlay

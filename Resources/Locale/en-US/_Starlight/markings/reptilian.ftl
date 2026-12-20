@@ -26,5 +26,5 @@ marking-LizardHeadGuilmon-guilmon = Guilmon Snout
 
 # Axolotl Markings
 marking-LizardFrillsAquatic2 = Lizard Frills (Aquatic 2)
-marking-LizardFrillsAquatic2-frills_aquatic2_base = Aquatic Frills 2 Base
-marking-LizardFrillsAquatic2-frills_aquatic2_overlay = Aquatic Frills 2 Overlay
+marking-LizardFrillsAquatic2-frills_largefan_base = Aquatic Frills 2 Base
+marking-LizardFrillsAquatic2-frills_largefan_overlay = Aquatic Frills 2 Overlay
