@@ -126,10 +126,6 @@
       species:
         - Reptilian
         - NeoReptilian
-#    - !type:TraitsRequirement
-#      traits:
-#        - lizardborn
-#      inverted: true
     - !type:TraitsRequirement
       traits:
         - ColdSensitive
