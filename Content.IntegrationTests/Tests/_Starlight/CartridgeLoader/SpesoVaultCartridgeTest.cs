@@ -18,13 +18,16 @@ public sealed class SpesoVaultCartridgeTest : InteractionTest
     private const uint MissingNumber = 4_000_000_003;
 
     [TestPrototypes] private const string TestPrototypes = @"
-- type: entity
-    id: SpesoVaultTestPDAWithoutProgram
-    parent: AssistantPDA
-    components:
-    - type: RemovePreinstalledPrograms
-        programs:
-        - SpesoVaultCartridge
+    -
+        type: entity
+        id: SpesoVaultTestPDAWithoutProgram
+        parent: AssistantPDA
+        components:
+            -
+                type: RemovePreinstalledPrograms
+                programs:
+                    -
+                        SpesoVaultCartridge
 ";
 
     [Test]

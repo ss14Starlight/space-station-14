@@ -25,12 +25,15 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
     protected override string PlayerPrototype => "MobHuman";
 
     [TestPrototypes] private const string TestPrototypes = @"
-- type: entity
-    id: SalarySpesoIntegrationUniform
-    components:
-    - type: Clothing
-        slots:
-        - innerclothing
+    -
+        type: entity
+        id: SalarySpesoIntegrationUniform
+        components:
+            -
+                type: Clothing
+                slots:
+                    -
+                        innerclothing
 ";
 
     [Test]
