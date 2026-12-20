@@ -17,9 +17,9 @@ namespace Content.Shared.Entry
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IResourceManager _resMan = default!;
-#if DEBUG
+// Starlight-start: also needed outside DEBUG
         [Dependency] private IConfigurationManager _configurationManager = default!;
-#endif
+// Starlight-end
 
         private readonly ResPath _ignoreFileDirectory = new("/IgnoredPrototypes/");
         private readonly ResPath _partialFileDirectory = new("/PartialPrototypes/");
@@ -41,6 +41,10 @@ namespace Content.Shared.Entry
             base.PostInit();
 
             Dependencies.Resolve<MarkingManager>().Initialize();
+
+            // Starlight-start
+            _configurationManager.OverrideDefault(CVars.NetInputRedundant, false);
+            // Starlight-end
 
 #if DEBUG
             _configurationManager.OverrideDefault(CVars.NetFakeLagMin, 0.075f);
