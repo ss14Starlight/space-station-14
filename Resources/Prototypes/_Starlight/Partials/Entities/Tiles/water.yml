@@ -2,5 +2,4 @@
   id: FloorWaterEntity
   components:
   - type: WaterTile
-  - type: WaterClothingWash
   - type: PassiveWash

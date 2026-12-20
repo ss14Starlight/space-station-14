@@ -354,6 +354,7 @@
   - type: Inventory
     templateId: human
     ignoreSuitStorageDependencies: true
+    femaleDisplacements: { }
     displacements:
       eyes:
         sizeMaps:
@@ -431,6 +432,7 @@
   - type: Inventory
     templateId: human
     ignoreSuitStorageDependencies: true
+    femaleDisplacements: { }
     displacements:
       eyes:
         sizeMaps:

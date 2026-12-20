@@ -52,6 +52,7 @@
       species:
         - Neocyte
         - IPC
+        - Scurret
       inverted: true
     - !type:TraitsRequirement
       traits:
