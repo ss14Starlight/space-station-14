@@ -152,17 +152,18 @@ public sealed partial class SalarySystem : SharedSalarySystem
 
     private int PaySalary(ICommonSession session, Entity<MindComponent?> mind)
     {
-        if (!_playerResources.TryGetResource(session, "credits", out _))
-            return 0;
-
         var roles = _roles.MindGetAllRoleInfo(mind).ToArray();
-        var creditSalarySource = roles
-            .Where(role => _salaries.Jobs.ContainsKey(role.Prototype))
-            .Select(role => _salaries.Sender.GetValueOrDefault(role.Prototype, "NanoTrasen"))
-            .FirstOrDefault() ?? "NanoTrasen";
-        var creditAmount = CalculateCreditSalaryWithBonuses(_salaryCreditAmount, session, creditSalarySource);
-        if (creditAmount > 0)
-            _playerResources.TryUpdateResource(session, "credits", creditAmount);
+        var creditAmount = 0;
+        if (_playerResources.TryGetResource(session, "credits", out _))
+        {
+            var creditSalarySource = roles
+                .Where(role => _salaries.Jobs.ContainsKey(role.Prototype))
+                .Select(role => _salaries.Sender.GetValueOrDefault(role.Prototype, "NanoTrasen"))
+                .FirstOrDefault() ?? "NanoTrasen";
+            creditAmount = CalculateCreditSalaryWithBonuses(_salaryCreditAmount, session, creditSalarySource);
+            if (creditAmount > 0)
+                _playerResources.TryUpdateResource(session, "credits", creditAmount);
+        }
 
         foreach (var role in roles)
         {

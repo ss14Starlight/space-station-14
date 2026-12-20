@@ -1,4 +1,5 @@
 using Content.Server._Starlight.Economy;
+using Content.Shared.Access.Components;
 using Content.Shared._Starlight.Store;
 using Content.Shared._Starlight.Economy;
 using Content.Shared.PDA;
@@ -29,6 +30,22 @@ public sealed partial class StoreSystem
     private void OnPdaRemovedFromContainer(Entity<PdaComponent> pda, ref EntGotRemovedFromContainerMessage args)
     {
         if (args.Entity == pda.Owner)
+            UpdateOpenSpesoStoreBalances();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPdaIdInserted(Entity<IdCardComponent> idCard, ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID == PdaComponent.PdaIdSlotId
+            && HasComp<PdaComponent>(args.Container.Owner))
+            UpdateOpenSpesoStoreBalances();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPdaIdRemoved(Entity<IdCardComponent> idCard, ref EntGotRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID == PdaComponent.PdaIdSlotId
+            && HasComp<PdaComponent>(args.Container.Owner))
             UpdateOpenSpesoStoreBalances();
     }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._CD.NanoChat;
 using Content.Server.CartridgeLoader;
@@ -173,6 +174,15 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
                 var roundStartTransaction = wallet.GetTransactions(NanoChatNumber)[0];
                 Assert.That(roundStartTransaction.Type, Is.EqualTo(SpesoVaultLogEntryType.Salary));
                 Assert.That(roundStartTransaction.Amount, Is.EqualTo(regularSpesoSalary * 2));
+
+                Assert.That(resources.TryGetResources(ServerSession, out var currentResources), Is.True);
+                var savedResources = new Dictionary<string, double>(currentResources!);
+                var walletBeforeMissingCredits = wallet.GetBalance(NanoChatNumber);
+                Assert.That(resources.TrySetResources(ServerSession, new Dictionary<string, double>()), Is.True);
+                Assert.That(salary.PaySalary(ServerSession), Is.Zero);
+                Assert.That(wallet.GetBalance(NanoChatNumber), Is.EqualTo(walletBeforeMissingCredits + regularSpesoSalary));
+                Assert.That(resources.TryGetResource(ServerSession, "credits", out _), Is.False);
+                Assert.That(resources.TrySetResources(ServerSession, savedResources), Is.True);
             });
         }
         finally
