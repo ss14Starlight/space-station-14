@@ -57,32 +57,32 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
                 platoon = createIn;
             }
 
-            SendOrder(new TacticalVisorMoveMessage(row.Visor, row.Squad, destination, platoon));
+            SendOrder(new TacticalVisorMoveMessage(row.Visor, row.Registration, destination, platoon));
         };
         FireteamSelect.OnItemSelected += args =>
         {
             if (_selected is { } row && row.Fireteam != (TacticalVisorFireteam)args.Id)
-                SendOrder(new TacticalVisorAssignFireteamMessage(row.Visor, (TacticalVisorFireteam)args.Id, row.Squad));
+                SendOrder(new TacticalVisorAssignFireteamMessage(row.Visor, (TacticalVisorFireteam)args.Id, row.Registration));
         };
         LockOrders.OnToggled += args =>
         {
             if (_selected is { } row && row.Locked != args.Pressed)
-                SendOrder(new TacticalVisorLockMessage(row.Visor, row.Squad, args.Pressed));
+                SendOrder(new TacticalVisorLockMessage(row.Visor, row.Registration, args.Pressed));
         };
         OfficerSelect.OnItemSelected += args =>
         {
             if (_selected is { } row && row.Officer != (TacticalVisorOfficer)args.Id)
-                SendOrder(new TacticalVisorOfficerMessage(row.Visor, row.Squad, (TacticalVisorOfficer)args.Id));
+                SendOrder(new TacticalVisorOfficerMessage(row.Visor, row.Registration, (TacticalVisorOfficer)args.Id));
         };
         RoleSelect.OnItemSelected += args =>
         {
             if (_selected is { } row && row.Role != (TacticalVisorRole)args.Id)
-                SendOrder(new TacticalVisorAssignRoleMessage(row.Visor, (TacticalVisorRole)args.Id, row.Squad));
+                SendOrder(new TacticalVisorAssignRoleMessage(row.Visor, (TacticalVisorRole)args.Id, row.Registration));
         };
         Release.OnPressed += _ =>
         {
             if (_selected is { } row)
-                SendOrder(new TacticalVisorReleaseMessage(row.Visor, row.Squad));
+                SendOrder(new TacticalVisorReleaseMessage(row.Visor, row.Registration));
         };
     }
 
@@ -163,9 +163,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         if (moveCompleted)
             Release.Disabled = false;
 
-        var selected = _selected?.Visor;
-        if (first && rows.Length > 0)
-            selected = rows[0].Visor;
+        var selected = first && rows.Length > 0 ? rows[0] : _selected;
         var squadsChanged = roster.Squads.Count != _squads.Count;
         var models = new Dictionary<int, bool>();
         _squads = roster.Squads;
@@ -200,8 +198,9 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
                 var designation = row.Unit.Designation(row.Fireteam, row.Officer);
                 name = Loc.GetString("tactical-visor-roster-entry", ("role", designation), ("id", name));
             }
-            SetItem(index++, name, row, row.Visor == selected);
-            if (row.Visor == selected)
+            var isSelected = row.Visor == selected?.Visor && row.Number == selected?.Number;
+            SetItem(index++, name, row, isSelected);
+            if (isSelected)
                 selection = row;
         }
         while (Roster.Count > index)
@@ -264,7 +263,7 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
     private void SelectVisor(TacticalVisorConsoleRow row)
     {
-        if (_selected?.Visor != row.Visor || _selected?.Squad != row.Squad)
+        if (_selected?.Visor != row.Visor || _selected?.Registration != row.Registration)
             Release.ResetConfirmation(disabled: _pendingMoveId.HasValue);
 
         _selected = row;

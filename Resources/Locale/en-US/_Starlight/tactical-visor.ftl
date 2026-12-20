@@ -108,6 +108,7 @@ tactical-visor-console-refresh = Refresh
 tactical-visor-console-sync-failed = No response. Press Refresh to retry.
 tactical-visor-console-registered-count = Registered visors · { $count }
 tactical-visor-console-registered = Visor #{ $number } is registered at this console.
+tactical-visor-console-power-hint = Your visor is assigned to a squad. Use “Toggle tactical visor” to share your position and condition.
 tactical-visor-console-tag = The registration tag reads #{ $number }.
 tactical-visor-console-no-power = The registration reader has no power.
 tactical-visor-console-unit = #{ $number } · { $name }

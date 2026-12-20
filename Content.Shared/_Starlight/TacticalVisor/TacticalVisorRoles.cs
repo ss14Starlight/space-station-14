@@ -123,17 +123,19 @@ public enum TacticalVisorUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class TacticalVisorAssignRoleMessage(NetEntity visor, TacticalVisorRole role, int? squad = null) : BoundUserInterfaceMessage
+public sealed class TacticalVisorAssignRoleMessage(NetEntity visor, TacticalVisorRole role, TacticalVisorRegistration? registration = null)
+    : BoundUserInterfaceMessage
 {
     public readonly NetEntity Visor = visor;
     public readonly TacticalVisorRole Role = role;
-    public readonly int? Squad = squad;
+    public readonly TacticalVisorRegistration? Registration = registration;
 }
 
 [Serializable, NetSerializable]
-public sealed class TacticalVisorAssignFireteamMessage(NetEntity visor, TacticalVisorFireteam team, int? squad = null) : BoundUserInterfaceMessage
+public sealed class TacticalVisorAssignFireteamMessage(NetEntity visor, TacticalVisorFireteam team, TacticalVisorRegistration? registration = null)
+    : BoundUserInterfaceMessage
 {
     public readonly NetEntity Visor = visor;
     public readonly TacticalVisorFireteam Team = team;
-    public readonly int? Squad = squad;
+    public readonly TacticalVisorRegistration? Registration = registration;
 }

@@ -72,8 +72,9 @@ public sealed partial class TacticalVisorLinkSystem
         foreach (var visor in members)
         {
             var link = Comp<TacticalVisorLinkComponent>(visor);
-            var wearer = Transform(visor).ParentUid;
-            var worn = _visors.IsWornBy(visor, wearer);
+            var transform = Transform(visor);
+            var wearer = transform.ParentUid;
+            var worn = _visors.IsWornBy((visor, transform), wearer);
             var online = worn && HasComp<TacticalVisorDisplayComponent>(visor);
             if (online && IsJammed(visor))
             {

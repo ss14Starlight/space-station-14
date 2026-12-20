@@ -120,7 +120,7 @@ public abstract partial class SharedTacticalVisorLinkSystem : EntitySystem
 
     private void IssueOrder(Entity<TacticalVisorComponent> visor, EntityUid user, NetEntity target, BoundUserInterfaceMessage order)
     {
-        if (!_visors.IsWornBy(visor, user) || !HasComp<TacticalVisorDisplayComponent>(visor)
+        if (!_visors.IsWornBy(visor.Owner, user) || !HasComp<TacticalVisorDisplayComponent>(visor)
             || !TryComp<TacticalVisorTrackerComponent>(user, out var tracker) || tracker.Visor != visor.Owner
             || tracker.Jammed || tracker.Contacts.Length == 0)
             return;

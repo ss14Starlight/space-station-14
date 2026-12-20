@@ -1,10 +1,13 @@
 using System.Linq;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.TacticalVisor;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Mind.Components;
 using Content.Shared.Power.EntitySystems;
+using Robust.Shared.Player;
 
 namespace Content.Server._Starlight.TacticalVisor;
 
@@ -86,7 +89,7 @@ public sealed partial class TacticalVisorLinkSystem
     private void OnConsoleAttempt(Entity<TacticalVisorConsoleComponent> ent, ref BoundUserInterfaceMessageAttempt args)
     {
         if (args.UiKey is not TacticalVisorUiKey.Administration
-            || (_power.IsPowered(ent.Owner) && _interaction.InRangeUnobstructed(args.Actor, ent.Owner)))
+            || (_power.IsPowered(ent.Owner) && CanReachConsole(args.Actor, ent.Owner)))
             return;
 
         args.Cancel();
@@ -95,12 +98,20 @@ public sealed partial class TacticalVisorLinkSystem
             ent.Comp.LastMoveIds[args.Actor] = move.MoveId;
     }
 
+    private bool CanReachConsole(EntityUid actor, EntityUid console)
+    {
+        // Check reach from the controlled body. Replies still belong to the operator's UI.
+        var check = new RemoteControlInteractionCheckEvent(actor, console);
+        RaiseLocalEvent(ref check);
+        return check.RemoteEntity != null ? check.Allowed : _interaction.InRangeUnobstructed(actor, console);
+    }
+
     private void OnConsoleClosed(Entity<TacticalVisorConsoleComponent> ent, ref BoundUIClosedEvent args)
         => ent.Comp.LastMoveIds.Remove(args.Actor);
 
     private void OnMoveVisor(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorMoveMessage args)
     {
-        if (TryGetRegistration(ent, args.Visor, args.FromSquad, out var visor) && args.Squad != args.FromSquad)
+        if (TryGetRegistration(ent, args.Visor, args.Registration, out var visor) && args.Squad != args.Registration.Squad)
             AssignSquad(ent, visor, args);
 
         // A rejected move also completes the request, even though the roster hasn't changed.
@@ -153,6 +164,7 @@ public sealed partial class TacticalVisorLinkSystem
         List<EntityUid>? members)
     {
         // Removing the old link promotes its successor and clears the old assignment.
+        var wasUnassigned = visor.Comp.Squad == TacticalVisorMoveMessage.Unassigned;
         var officer = visor.Comp.Platoon == unit.Platoon ? visor.Comp.Officer : TacticalVisorOfficer.None;
         RemComp<TacticalVisorLinkComponent>(visor);
         visor.Comp.Squad = squad;
@@ -169,10 +181,10 @@ public sealed partial class TacticalVisorLinkSystem
         link.CommandVacant = members.Count == 0 && link.AssignedRole != TacticalVisorRole.Member;
 
         members.Add(visor.Owner);
-        var wearer = Transform(visor).ParentUid;
-        if (_visors.IsWornBy(visor, wearer))
-            _toggle.TryActivate(visor.Owner, wearer, predicted: false, showPopup: false);
         UpdateRoster(members);
+
+        if (wasUnassigned)
+            ShowPowerHint(visor.Owner, Transform(visor).ParentUid);
     }
 
     private static void EnsureFirstSquad(TacticalVisorConsoleComponent console, int platoon)
@@ -215,14 +227,15 @@ public sealed partial class TacticalVisorLinkSystem
     }
 
     private void OnConsoleRole(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorAssignRoleMessage args)
-        => ApplyConsoleOrder(ent, args.Visor, args.Squad, args);
+        => ApplyConsoleOrder(ent, args.Visor, args.Registration, args);
 
     private void OnConsoleFireteam(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorAssignFireteamMessage args)
-        => ApplyConsoleOrder(ent, args.Visor, args.Squad, args);
+        => ApplyConsoleOrder(ent, args.Visor, args.Registration, args);
 
-    private void ApplyConsoleOrder(Entity<TacticalVisorConsoleComponent> ent, NetEntity target, int? squad, BoundUserInterfaceMessage order)
+    private void ApplyConsoleOrder(Entity<TacticalVisorConsoleComponent> ent, NetEntity target,
+        TacticalVisorRegistration? registration, BoundUserInterfaceMessage order)
     {
-        if (squad == TacticalVisorMoveMessage.Unassigned || !TryGetRegistration(ent, target, squad, out var visor)
+        if (registration is not { Squad: > 0 } selected || !TryGetRegistration(ent, target, selected, out var visor)
             || !TryComp<TacticalVisorLinkComponent>(visor, out var link) || GetRoster(link) is not { } members
             || !members.Contains(visor.Owner))
         {
@@ -258,7 +271,7 @@ public sealed partial class TacticalVisorLinkSystem
 
     private void OnLockOrders(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorLockMessage args)
     {
-        if (!TryGetRegistration(ent, args.Visor, args.Squad, out var visor)
+        if (!TryGetRegistration(ent, args.Visor, args.Registration, out var visor)
             || !Comp<TacticalVisorComponent>(visor).UsesFireteams)
             return;
 
@@ -270,7 +283,8 @@ public sealed partial class TacticalVisorLinkSystem
 
     private void OnOfficer(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorOfficerMessage args)
     {
-        if (!TryGetRegistration(ent, args.Visor, args.Squad, out var visor) || args.Squad == TacticalVisorMoveMessage.Unassigned
+        if (!TryGetRegistration(ent, args.Visor, args.Registration, out var visor)
+            || visor.Comp.Squad == TacticalVisorMoveMessage.Unassigned
             || !Comp<TacticalVisorComponent>(visor).UsesFireteams || args.Officer == visor.Comp.Officer
             || args.Officer is not (TacticalVisorOfficer.None or TacticalVisorOfficer.PlatoonCommander or TacticalVisorOfficer.PlatoonSergeant))
             return;
@@ -284,21 +298,21 @@ public sealed partial class TacticalVisorLinkSystem
                     && other.Officer == args.Officer)
                 {
                     other.Officer = TacticalVisorOfficer.None;
-                    if (other.Squad != args.Squad && FindConsoleSquad(ent, other.Squad) is { } oldSquad)
+                    if (other.Squad != visor.Comp.Squad && FindConsoleSquad(ent, other.Squad) is { } oldSquad)
                         RefreshTracker(oldSquad);
                 }
             }
         }
 
         visor.Comp.Officer = args.Officer;
-        if (FindConsoleSquad(ent, args.Squad) is { } squad)
+        if (FindConsoleSquad(ent, visor.Comp.Squad) is { } squad)
             RefreshTracker(squad);
         RefreshConsole(ent);
     }
 
     private void OnReleaseVisor(Entity<TacticalVisorConsoleComponent> ent, ref TacticalVisorReleaseMessage args)
     {
-        if (!TryGetRegistration(ent, args.Visor, args.Squad, out var visor))
+        if (!TryGetRegistration(ent, args.Visor, args.Registration, out var visor))
             return;
 
         RemComp<TacticalVisorLinkComponent>(visor);
@@ -307,11 +321,12 @@ public sealed partial class TacticalVisorLinkSystem
     }
 
     /// <summary>Reject orders from a stale roster or another console.</summary>
-    private bool TryGetRegistration(EntityUid console, NetEntity target, int? expectedSquad,
+    private bool TryGetRegistration(EntityUid console, NetEntity target, TacticalVisorRegistration selected,
         out Entity<TacticalVisorRegistrationComponent> visor)
     {
         if (TryGetEntity(target, out var uid) && TryComp<TacticalVisorRegistrationComponent>(uid, out var registration)
-            && registration.Console == console && registration.Squad == expectedSquad && !TerminatingOrDeleted(uid.Value))
+            && registration.Console == console && registration.Number == selected.Number
+            && registration.Squad == selected.Squad && !TerminatingOrDeleted(uid.Value))
         {
             visor = (uid.Value, registration);
             return true;
@@ -337,12 +352,23 @@ public sealed partial class TacticalVisorLinkSystem
     [SubscribeLocalEvent]
     private void OnRegisteredEquipped(Entity<TacticalVisorRegistrationComponent> ent, ref GotEquippedEvent args)
     {
-        if (!_visors.IsWornBy(ent, args.EquipTarget))
+        var wearer = args.EquipTarget;
+        if (!_visors.IsWornBy(ent.Owner, wearer))
             return;
 
-        ent.Comp.LastWearer = _visors.ReadIdentity(args.EquipTarget).Name;
-        if (ent.Comp.Squad != TacticalVisorMoveMessage.Unassigned)
-            _toggle.TryActivate(ent.Owner, args.EquipTarget, predicted: false, showPopup: false);
+        ent.Comp.LastWearer = _visors.ReadIdentity(wearer).Name;
+        // Unclaimed bodies cannot use the clothing action. Only physical equip can start
+        // their visor here, so a later console transfer preserves the wearer's power choice.
+        if (!HasComp<ActorComponent>(wearer) && (!TryComp<MindContainerComponent>(wearer, out var mind) || !mind.HasMind))
+            _toggle.TryActivate(ent.Owner, wearer, predicted: false, showPopup: false);
+        else if (ent.Comp.Squad != TacticalVisorMoveMessage.Unassigned)
+            ShowPowerHint(ent.Owner, wearer);
+    }
+
+    private void ShowPowerHint(EntityUid visor, EntityUid wearer)
+    {
+        if (HasComp<ActorComponent>(wearer) && !_toggle.IsActivated(visor) && _visors.IsWornBy(visor, wearer))
+            _popup.PopupEntity(Loc.GetString("tactical-visor-console-power-hint"), wearer, wearer);
     }
 
     [SubscribeLocalEvent]
@@ -406,8 +432,9 @@ public sealed partial class TacticalVisorLinkSystem
             if (registration.Squad != TacticalVisorMoveMessage.Unassigned)
                 continue;
 
-            var wearer = Transform(uid).ParentUid;
-            if (_visors.IsWornBy(uid, wearer))
+            var transform = Transform(uid);
+            var wearer = transform.ParentUid;
+            if (_visors.IsWornBy((uid, transform), wearer))
                 UpdateReceiver(wearer, uid, registration.Unit, []);
         }
 
@@ -450,8 +477,9 @@ public sealed partial class TacticalVisorLinkSystem
             if (!TryComp<TacticalVisorRegistrationComponent>(uid, out var registration))
                 continue;
 
-            var wearer = Transform(uid).ParentUid;
-            if (_visors.IsWornBy(uid, wearer))
+            var transform = Transform(uid);
+            var wearer = transform.ParentUid;
+            if (_visors.IsWornBy((uid, transform), wearer))
                 registration.LastWearer = _visors.ReadIdentity(wearer).Name;
             TryComp<TacticalVisorLinkComponent>(uid, out var link);
             rows.Add(new TacticalVisorConsoleRow(GetNetEntity(uid), registration.Number,

@@ -32,20 +32,25 @@ public sealed partial class TacticalVisorSystem : EntitySystem
         => _inventory.RelayEvent(ent, ref args);
 
     /// <summary>Checks that the visor occupies a compatible clothing slot on this wearer.</summary>
-    public bool IsWornBy(EntityUid visor, EntityUid wearer)
-        => Transform(visor).ParentUid == wearer && IsWorn(visor);
+    public bool IsWornBy(Entity<TransformComponent?> visor, EntityUid wearer)
+    {
+        if (!Resolve(visor, ref visor.Comp, logMissing: false))
+            return false;
 
-    private bool IsWorn(EntityUid visor)
+        return visor.Comp.ParentUid == wearer && IsWorn(visor);
+    }
+
+    private bool IsWorn(Entity<TransformComponent?> visor)
         => TryComp<ClothingComponent>(visor, out var clothing)
-            && _inventory.InSlotWithAnyFlags(visor, clothing.Slots);
+            && _inventory.InSlotWithAnyFlags((visor.Owner, visor.Comp, null), clothing.Slots);
 
     /// <summary>Used for squad reports on the server and visible allied markers on the client.</summary>
-    public TacticalVisorCondition ReadCondition(EntityUid wearer)
+    public TacticalVisorCondition ReadCondition(Entity<MobStateComponent?> wearer)
     {
-        if (!TryComp<MobStateComponent>(wearer, out var mob))
+        if (!Resolve(wearer, ref wearer.Comp, logMissing: false))
             return TacticalVisorCondition.Unknown;
 
-        return mob.CurrentState switch
+        return wearer.Comp.CurrentState switch
         {
             MobState.Dead => TacticalVisorCondition.Dead,
             MobState.Critical or MobState.SoftCritical => TacticalVisorCondition.Critical,
@@ -68,12 +73,13 @@ public sealed partial class TacticalVisorSystem : EntitySystem
     }
 
     /// <summary>Reads the equipped ID or returns the localized fallback name and assignment.</summary>
-    public (string Name, string Job) ReadIdentity(EntityUid wearer)
+    public (string Name, string Job) ReadIdentity(Entity<InventoryComponent?> wearer)
     {
         string? name = null;
         string? job = null;
         // A borrowed card in a hand or pocket is not the wearer's registered ID.
-        if (_inventory.TryGetSlotEntity(wearer, "id", out var id)
+        if (Resolve(wearer, ref wearer.Comp, logMissing: false)
+            && _inventory.TryGetSlotEntity(wearer.Owner, "id", out var id, wearer.Comp)
             && _cards.TryGetIdCard(id.Value, out var card))
         {
             name = card.Comp.FullName;
@@ -86,13 +92,13 @@ public sealed partial class TacticalVisorSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnCheckAction(Entity<TacticalVisorComponent> ent, ref ToggleClothingCheckEvent args)
-        => args.Cancelled |= !IsWornBy(ent, args.User);
+        => args.Cancelled |= !IsWornBy(ent.Owner, args.User);
 
     [SubscribeLocalEvent]
     private void OnActivateAttempt(Entity<TacticalVisorComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
         // The clothing action belongs to the wearer. A multitool scan is initiated by the operator.
-        if (args.User == null || !IsWorn(ent))
+        if (args.User == null || !IsWorn(ent.Owner))
         {
             args.Cancelled = true;
             args.Popup = Loc.GetString("tactical-visor-wear-first");
@@ -122,7 +128,7 @@ public sealed partial class TacticalVisorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<TacticalVisorComponent> ent, ref GetVerbsEvent<Verb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || !IsWornBy(ent, args.User))
+        if (!args.CanAccess || !args.CanInteract || !IsWornBy(ent.Owner, args.User))
             return;
 
         var user = args.User;
@@ -132,7 +138,7 @@ public sealed partial class TacticalVisorSystem : EntitySystem
             Text = Loc.GetString(enable ? "tactical-visor-enable-filter" : "tactical-visor-disable-filter"),
             Act = () =>
             {
-                if (!IsWornBy(ent, user))
+                if (!IsWornBy(ent.Owner, user))
                     return;
 
                 ent.Comp.FilterEnabled = enable;

@@ -46,7 +46,7 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
         ref RefreshEquipmentHudEvent<TacticalVisorDisplayComponent> args)
     {
         if (args.Active || ent.Comp.LifeStage >= ComponentLifeStage.Stopping
-            || _player.LocalEntity is not { } wearer || !_visors.IsWornBy(ent, wearer)
+            || _player.LocalEntity is not { } wearer || !_visors.IsWornBy(ent.Owner, wearer)
             || !TryComp<TacticalVisorComponent>(ent, out var visor))
             return;
 

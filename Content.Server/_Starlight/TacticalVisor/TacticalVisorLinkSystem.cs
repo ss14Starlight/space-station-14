@@ -112,7 +112,7 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
     [SubscribeLocalEvent]
     private void OnGetSquadVerbs(Entity<TacticalVisorLinkComponent> ent, ref GetVerbsEvent<Verb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || !_visors.IsWornBy(ent, args.User))
+        if (!args.CanAccess || !args.CanInteract || !_visors.IsWornBy(ent.Owner, args.User))
             return;
 
         var wearer = args.User;
@@ -133,7 +133,7 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
             Text = Loc.GetString("tactical-visor-leave"),
             Act = () =>
             {
-                if (!_visors.IsWornBy(ent, wearer) || IsLocked(ent))
+                if (!_visors.IsWornBy(ent.Owner, wearer) || IsLocked(ent))
                     return;
 
                 RemComp<TacticalVisorLinkComponent>(ent);
@@ -145,7 +145,7 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
     [SubscribeLocalEvent]
     private void OnExamine(Entity<TacticalVisorLinkComponent> ent, ref ExaminedEvent args)
     {
-        if (!_visors.IsWornBy(ent, args.Examiner) || !HasComp<TacticalVisorDisplayComponent>(ent)
+        if (!_visors.IsWornBy(ent.Owner, args.Examiner) || !HasComp<TacticalVisorDisplayComponent>(ent)
             || GetRoster(ent.Comp) is not { } members)
             return;
 
@@ -157,8 +157,9 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
 
         foreach (var member in members)
         {
-            var wearer = Transform(member).ParentUid;
-            var id = HasComp<TacticalVisorDisplayComponent>(member) && _visors.IsWornBy(member, wearer) && !IsJammed(member)
+            var transform = Transform(member);
+            var wearer = transform.ParentUid;
+            var id = HasComp<TacticalVisorDisplayComponent>(member) && _visors.IsWornBy((member, transform), wearer) && !IsJammed(member)
                 ? ReadIdLabel(wearer)
                 : Loc.GetString("tactical-visor-link-offline");
             var link = Comp<TacticalVisorLinkComponent>(member);
@@ -217,24 +218,29 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
         if (GetRoster(ent.Comp) is not { } members || !members.Remove(ent.Owner))
             return;
 
-        if (registration != null && ent.Comp.Members != null && members.Count > 0)
+        var outgoingLeader = registration != null && ent.Comp.Members != null ? ent.Comp : null;
+        UpdateRoster(members, outgoingLeader);
+    }
+
+    private void UpdateRoster(List<EntityUid> members, TacticalVisorLinkComponent? outgoingLeader = null)
+    {
+        // A container deletion can terminate the leader and several potential successors at once.
+        members.RemoveAll(uid => TerminatingOrDeleted(uid) || !HasComp<TacticalVisorComponent>(uid));
+        if (members.Count == 0)
+            return;
+
+        if (outgoingLeader != null)
         {
             // In a managed squad, pass command to a regular member without displacing a specialist.
             var successor = members.FindIndex(uid => TryComp<TacticalVisorLinkComponent>(uid, out var link)
                 && link.AssignedRole == TacticalVisorRole.Member);
-            if (!ent.Comp.CommandVacant && successor > 0)
+            if (!outgoingLeader.CommandVacant && successor > 0)
                 (members[0], members[successor]) = (members[successor], members[0]);
 
             if (TryComp<TacticalVisorLinkComponent>(members[0], out var next))
-                next.CommandVacant = ent.Comp.CommandVacant || successor < 0;
+                next.CommandVacant = outgoingLeader.CommandVacant || successor < 0;
         }
-        UpdateRoster(members);
-    }
 
-    private void UpdateRoster(List<EntityUid> members)
-    {
-        // A map or container deletion can terminate several members in the same tick.
-        members.RemoveAll(uid => TerminatingOrDeleted(uid) || !HasComp<TacticalVisorComponent>(uid));
         if (members.Count == 1 && !HasComp<TacticalVisorRegistrationComponent>(members[0]))
         {
             RemComp<TacticalVisorLinkComponent>(members[0]);
@@ -256,7 +262,6 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
             SetSquadSize(member, members.Count);
         }
 
-        if (members.Count > 0)
-            RefreshTracker(members);
+        RefreshTracker(members);
     }
 }
