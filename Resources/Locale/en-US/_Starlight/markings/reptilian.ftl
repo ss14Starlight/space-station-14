@@ -33,3 +33,11 @@ marking-LizardFrillsLargeFan-frills_largefan_overlay = Dilo Frills Overlay
 marking-LizardGillsBubbly = Axolotl Gills (Bubbly)
 marking-LizardGillsBubbly-gills_aquaticbubbly_fluff = Axolotl Gills Fluff
 marking-LizardGillsBubbly-gills_aquaticbubbly_solid = Axolotl Gills Branches
+
+marking-LizardGillsPointy = Axolotl Gills (Pointy)
+marking-LizardGillsPointy-gills_aquaticpointy_fluff = Axolotl Gills Fluff
+marking-LizardGillsPointy-gills_aquaticpointy_solid = Axolotl Gills Branches
+
+marking-LizardGillsLong = Axolotl Gills (Long)
+marking-LizardGillsLong-gills_aquaticlong_fluff = Axolotl Gills Fluff
+marking-LizardGillsLong-gills_aquaticlong_solid = Axolotl Gills Branches

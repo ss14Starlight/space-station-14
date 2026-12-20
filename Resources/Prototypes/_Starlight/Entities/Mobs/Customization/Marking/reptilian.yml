@@ -86,3 +86,25 @@
     state: gills_aquaticbubbly_fluff
   - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticbubbly.rsi
     state: gills_aquaticbubbly_solid
+
+- type: marking
+  id: LizardGillsLong
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticlong.rsi
+    state: gills_aquaticlong_fluff
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticlong.rsi
+    state: gills_aquaticlong_solid
+
+- type: marking
+  id: LizardGillsPointy
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticpointy.rsi
+    state: gills_aquaticpointy_fluff
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticpointy.rsi
+    state: gills_aquaticpointy_solid
