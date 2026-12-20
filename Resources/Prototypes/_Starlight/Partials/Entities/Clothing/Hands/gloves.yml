@@ -62,3 +62,7 @@
   components:
   - type: MeleeWeapon
     mustBeUnEquippedToUse: false
+    soundHit:
+      collection: Knuckles #Starlight
+      params:
+        variation: 0.125
