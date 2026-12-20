@@ -19,12 +19,12 @@ public sealed class SpesoVaultCartridgeTest : InteractionTest
 
     [TestPrototypes] private const string TestPrototypes = @"
 - type: entity
-  id: SpesoVaultTestPDAWithoutProgram
-  parent: AssistantPDA
-  components:
-  - type: RemovePreinstalledPrograms
-    programs:
-    - SpesoVaultCartridge
+    id: SpesoVaultTestPDAWithoutProgram
+    parent: AssistantPDA
+    components:
+    - type: RemovePreinstalledPrograms
+        programs:
+        - SpesoVaultCartridge
 ";
 
     [Test]

@@ -64,8 +64,8 @@ public sealed class ATMBui : BoundUserInterface
         _window.WithdrawInput.OnTextChanged += _ =>
         {
             var validAmount = int.TryParse(_window.WithdrawInput.Text, out _amount)
-                              && _amount > 0
-                              && _amount <= _currentBalance;
+                                && _amount > 0
+                                && _amount <= _currentBalance;
             _window.WithdrawButton.Disabled = !validAmount;
             _window.WithdrawToPdaButton.Disabled = !validAmount;
         };
@@ -154,8 +154,8 @@ public sealed class ATMBui : BoundUserInterface
         }
 
         var validAmount = int.TryParse(_window.WithdrawInput.Text, out _amount)
-                          && _amount > 0
-                          && _amount <= _currentBalance;
+                            && _amount > 0
+                            && _amount <= _currentBalance;
         _window.WithdrawButton.Disabled = !validAmount;
         _window.WithdrawToPdaButton.Disabled = !validAmount;
 

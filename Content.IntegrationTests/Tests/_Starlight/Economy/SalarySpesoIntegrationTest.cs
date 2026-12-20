@@ -26,11 +26,11 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
 
     [TestPrototypes] private const string TestPrototypes = @"
 - type: entity
-  id: SalarySpesoIntegrationUniform
-  components:
-  - type: Clothing
-    slots:
-    - innerclothing
+    id: SalarySpesoIntegrationUniform
+    components:
+    - type: Clothing
+        slots:
+        - innerclothing
 ";
 
     [Test]
