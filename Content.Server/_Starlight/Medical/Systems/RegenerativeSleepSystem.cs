@@ -1,16 +1,21 @@
 using Content.Server._Starlight.Medical.Body.Systems;
-using Content.Server.Chat.Systems;
-using Content.Shared.ActionBlocker;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Body.Components;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Popups;
+using Content.Shared.Sound.Components;
+using Content.Shared.StatusEffectNew;
 using Content.Shared._Starlight.Medical.Components;
 using Content.Shared._Starlight.Sleepiness.Components;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.StatusEffectNew;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Starlight.Medical.Systems;
@@ -19,12 +24,15 @@ public sealed partial class RegenerativeSleepSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
-    [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private bool CanHealPassive(EntityUid uid)
     {
@@ -57,30 +65,57 @@ public sealed partial class RegenerativeSleepSystem : EntitySystem
         var query = EntityQueryEnumerator<RegenerativeSleepComponent>();
         while (query.MoveNext(out var uid, out var regenerativeSleep))
         {
+            var sleeping = HasComp<SleepingComponent>(uid);
+            var holder = GetHolder(uid);
+            var canHeal = CanHealPassive(uid);
+            var selfHealing = canHeal && sleeping && HasHealableDamage(uid, regenerativeSleep);
+            var holderHealing = canHeal && holder != null && HasHealableDamage(holder.Value, regenerativeSleep);
+            SyncSnoreAudio(uid, regenerativeSleep, selfHealing || holderHealing);
+
             if (regenerativeSleep.NextHeal > curTime)
                 continue;
 
             regenerativeSleep.NextHeal = curTime + regenerativeSleep.UpdateInterval;
 
-            if(!CanHealPassive(uid))
-                continue;
-
-            var sleeping = HasComp<SleepingComponent>(uid);
-            var holder = GetHolder(uid);
-            var selfHealing = sleeping && IsDamaged(uid);
-            var purringForHolder = false;
-
             if (selfHealing)
                 Heal(uid, uid, regenerativeSleep);
 
-            if (holder is { } holderUid)
-            {
-                purringForHolder = IsDamaged(holderUid);
+            if (holderHealing && holder is { } holderUid)
                 Heal(holderUid, uid, regenerativeSleep);
-            }
 
-            if (selfHealing || purringForHolder)
-                _chat.TryEmoteWithoutChat(uid, "Purr", ignoreActionBlocker: sleeping);
+            if ((selfHealing || holderHealing) && curTime >= regenerativeSleep.NextPurr)
+            {
+                regenerativeSleep.NextPurr = curTime + TimeSpan.FromSeconds(_random.NextFloat(
+                    (float) regenerativeSleep.MinPurrInterval.TotalSeconds,
+                    (float) regenerativeSleep.MaxPurrInterval.TotalSeconds));
+                _audio.PlayPvs(regenerativeSleep.PurrSound, uid,
+                    regenerativeSleep.PurrSound.Params.WithVariation(0.125f));
+                _popup.PopupEntity(Loc.GetString(regenerativeSleep.PurrPopup), uid);
+            }
+        }
+    }
+
+    private void SyncSnoreAudio(EntityUid uid, RegenerativeSleepComponent regenerativeSleep, bool purring)
+    {
+        if (!TryComp<SpamEmitSoundComponent>(uid, out var snore))
+        {
+            regenerativeSleep.StashedSnore = null;
+            return;
+        }
+
+        if (purring && (snore.PopUp != null || snore.Sound != null))
+        {
+            regenerativeSleep.StashedSnore ??= (snore.PopUp, snore.Sound);
+            snore.PopUp = null;
+            snore.Sound = null;
+            Dirty(uid, snore);
+        }
+        else if (!purring && regenerativeSleep.StashedSnore is { } stashed)
+        {
+            snore.PopUp = stashed.Popup;
+            snore.Sound = stashed.Sound;
+            regenerativeSleep.StashedSnore = null;
+            Dirty(uid, snore);
         }
     }
 
@@ -93,12 +128,67 @@ public sealed partial class RegenerativeSleepSystem : EntitySystem
         return container.Owner;
     }
 
-    private bool IsDamaged(EntityUid uid)
+    private bool HasHealableDamage(EntityUid uid, RegenerativeSleepComponent regenerativeSleep)
     {
         if (!TryComp<DamageableComponent>(uid, out var damageable))
             return false;
 
-        return _damageable.GetTotalDamage((uid, damageable)) > FixedPoint2.Zero;
+        if (regenerativeSleep.BleedHealPerUpdate > 0
+            && TryComp<BloodstreamComponent>(uid, out var bloodstream)
+            && bloodstream.BleedAmount > 0)
+            return true;
+
+        var heal = -regenerativeSleep.HealingPerUpdate;
+        var positive = _damageable.GetPositiveDamage((uid, damageable));
+
+        bool HasHealable(ProtoId<DamageTypePrototype> type) =>
+            _damageable.CanBeDamagedBy((uid, damageable), type)
+            && positive.DamageDict.TryGetValue(type, out var current)
+            && current > FixedPoint2.Zero;
+
+        bool HasHealableGroup(ProtoId<DamageGroupPrototype> groupId)
+        {
+            if (!_prototypeManager.TryIndex(groupId, out var group))
+                return false;
+
+            foreach (var type in group.DamageTypes)
+            {
+                if (HasHealable(type))
+                    return true;
+            }
+
+            return false;
+        }
+
+        foreach (var (type, amount) in heal.DamageDict)
+        {
+            if (amount < FixedPoint2.Zero && HasHealable(type))
+                return true;
+        }
+
+        foreach (var (groupId, amount) in heal.DamageGroupDict)
+        {
+            if (amount < FixedPoint2.Zero && HasHealableGroup(groupId))
+                return true;
+        }
+
+        var mixMax = heal.MixMax;
+        if (mixMax != null && mixMax.Value < FixedPoint2.Zero)
+        {
+            foreach (var type in mixMax.Types)
+            {
+                if (HasHealable(type))
+                    return true;
+            }
+
+            foreach (var groupId in mixMax.Groups)
+            {
+                if (HasHealableGroup(groupId))
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private void Heal(EntityUid target, EntityUid origin, RegenerativeSleepComponent regenerativeSleep)

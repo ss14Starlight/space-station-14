@@ -1,12 +1,12 @@
 using Content.Shared.Medical.CrewMonitoring;
 
 #region Starlight
-
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Client._Starlight.UserInterface;
+using Content.Shared._Starlight.Medical.CrewMonitoring;
 #endregion
 
 namespace Content.Client.Medical.CrewMonitoring;
@@ -40,9 +40,14 @@ public sealed partial class CrewMonitoringBoundUserInterface : BoundUserInterfac
             gridUid = xform.GridUid;
         }
 
-        _menu = this.CreatePopOutableWindow<CrewMonitoringWindow>(EntMan); // Starlight
-        _menu.Set(gridUid, Owner); // Starlight
-        _menu.MapClicked += OnMapClicked; // Starlight
+        //Starlight Start
+        _menu = this.CreatePopOutableWindow<CrewMonitoringWindow>(EntMan);
+        _menu.Set(gridUid, Owner);
+        _menu.MapClicked += OnMapClicked;
+        _menu.FilterSelected += OnFilterSelected;
+
+        UpdateFilter();
+        //Starlight End
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -61,32 +66,4 @@ public sealed partial class CrewMonitoringBoundUserInterface : BoundUserInterfac
                 break;
         }
     }
-
-    // Starlight-start
-    private void OnMapClicked(EntityCoordinates coordinates)
-    {
-        var local = _playerManager.LocalEntity;
-
-        if (local is null || !EntMan.HasComponent<StationAiHeldComponent>(local.Value))
-            return;
-
-        var netCoordinates = EntMan.GetNetCoordinates(coordinates);
-        SendMessage(new CrewMonitoringWarpRequestMessage(netCoordinates));
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            if (_menu != null)
-            {
-                _menu.MapClicked -= OnMapClicked;
-                _menu.DisposePopOut(); // Starlight: close the popout
-                _menu = null;
-            }
-        }
-
-        base.Dispose(disposing);
-    }
-    // Starlight-end
 }

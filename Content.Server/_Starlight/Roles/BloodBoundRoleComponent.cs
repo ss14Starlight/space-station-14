@@ -13,4 +13,16 @@ public sealed partial class BloodBoundRoleComponent : BaseMindRoleComponent
     /// </summary>
     [DataField]
     public EntityUid? Partner;
+
+    /// <summary>
+    /// This mind's right to recruit a replacement after losing a partner.
+    /// </summary>
+    public BloodBoundReplacementRecruitment ReplacementRecruitment;
+}
+
+public enum BloodBoundReplacementRecruitment : byte
+{
+    Unavailable,
+    Pending,
+    Active,
 }

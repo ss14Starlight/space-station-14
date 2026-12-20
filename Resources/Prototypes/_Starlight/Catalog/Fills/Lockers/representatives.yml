@@ -19,6 +19,7 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetAltRepresentative
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: LuxuryPen
         - id: BoxFolderClipboardFilled
         - id: PrinterDocFlatpack
@@ -54,9 +55,11 @@
         - id: MagistrateUniformSuit
         - id: MagistrateUniformSkirt
         - id: ClothingOuterRobesMagistrate
+        - id: ClothingNeckCloakMagistrate
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetMagistrate
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: BookSpaceLaw
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard

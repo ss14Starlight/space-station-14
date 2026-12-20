@@ -243,17 +243,24 @@
           cost: 5
         - proto: PKAUpgradeFireRateExp
           cost: 5
-        - proto: CyberMantisBlade
+        - proto: RightArmCyberMantisBlade
           cost: 25
           prob: 0.25
-        - proto: MeleeWeaponCyberEmpFist
+        - proto: LeftArmCyberMantisBlade
+          cost: 25
+          prob: 0.25
+        - proto: RightArmCyberZeus
           cost: 15
           prob: 0.5
-        - proto: MeleeWeaponCyberStunFist
+        - proto: LeftArmCyberZeus
           cost: 15
           prob: 0.5
-        - proto: MeleeWeaponCyberHerakles
+        - proto: LeftArmCyberHerakles
           cost: 15
+          prob: 0.5
+        - proto: RightArmCyberHerakles
+          cost: 15
+          prob: 0.5
 #baseloot
         - proto: WaterTankHighCapacity
         - proto: WeldingFuelTankHighCapacity

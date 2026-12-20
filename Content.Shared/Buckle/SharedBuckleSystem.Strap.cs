@@ -83,7 +83,8 @@ public abstract partial class SharedBuckleSystem
         var avail = strapComp.Size;
         foreach (var buckle in strapComp.BuckledEntities)
         {
-            avail -= CompOrNull<BuckleComponent>(buckle)?.Size ?? 0;
+            if (TryComp<BuckleComponent>(buckle, out var occupant) && occupant != buckleComp) // Starlight
+                avail -= occupant.Size; // Starlight
         }
 
         return avail >= buckleComp.Size;

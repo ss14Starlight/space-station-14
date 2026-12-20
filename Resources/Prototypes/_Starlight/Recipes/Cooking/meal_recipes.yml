@@ -12,6 +12,18 @@
     FoodCakePlain: 1
 
 - type: microwaveMealRecipe
+  id: RecipeDreamingCakeNeoResomi
+  name: Broken-Dreams Cake Recipe
+  result: FoodResomiCake
+  time: 25
+  reagents:
+    Sugar: 5
+  solids:
+    LeftHandNeoResomi: 1
+    RightHandNeoResomi: 1
+    FoodCakePlain: 1
+
+- type: microwaveMealRecipe
   id: RecipeBakedVulpkanin
   name: baked vulpkanin recipe
   result: FoodBakedVulpkaninPlate
@@ -39,6 +51,19 @@
     RightLegFelionoid: 1
 
 - type: microwaveMealRecipe
+  id: RecipeFoodFriedNeoFelionoid
+  name: kentucky fried neo-felionoid recipe
+  result: FoodFriedfelionoid
+  time: 10
+  reagents:
+    Egg: 5
+    Flour: 10
+    Water: 5
+  solids:
+    LeftLegNeoFelionoid: 1
+    RightLegNeoFelionoid: 1
+
+- type: microwaveMealRecipe
   id: RecipeFoodFriedRodentia
   name: kentucky fried rodentia recipe
   result: FoodFriedRodentia
@@ -63,6 +88,20 @@
     FoodPlate: 1
     FoodOrange: 1
     RightHandReptilian: 1
+    FoodCabbage: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFoodCookedNeoReptilian
+  name: Volcanic explosion recipe
+  result: FoodCookedLizardPlate
+  time: 20
+  reagents:
+    Ketchup: 3
+    Blackpepper: 1
+  solids:
+    FoodPlate: 1
+    FoodOrange: 1
+    RightHandNeoReptilian: 1
     FoodCabbage: 1
 
 - type: deepFryingRecipe
@@ -1041,7 +1080,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTIceCream
-  name: nanotrasen ice cream
+  name: NanoTrasen ice cream
   result: FoodNTIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1056,7 +1095,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTMarineIceCream
-  name: nanotrasen marine ice cream
+  name: NanoTrasen marine ice cream
   result: FoodNTMarineIceCream
   deviceType: IceCreamMaker
   time: 5

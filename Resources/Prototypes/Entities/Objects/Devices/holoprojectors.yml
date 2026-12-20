@@ -18,11 +18,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: Sprite
     sprite: Objects/Devices/Holoprojectors/custodial.rsi
     state: icon
@@ -41,11 +36,6 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: Holoprojector
@@ -118,11 +108,6 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: HolofanProjector
@@ -137,6 +122,25 @@
         startingItem: PowerCellMicroreactor
         disableEject: true
         swap: false
+
+- type: entity
+  parent: [ BaseXenoborgContraband, HolofanProjectorBorg ]
+  id: HoloprojectorXenoField
+  name: Xenoborg deflector field projector
+  description: An alien device, projecting fields that deflect projectiles.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/Holoprojectors/xenoborg.rsi
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMicroreactor
+        disableEject: true
+        swap: false
+  - type: HolosignProjector
+    signProto: XenoborgDeflectorField
+    chargeUse: 200
 
 - type: entity
   parent: Holoprojector
@@ -166,11 +170,6 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   parent: Holoprojector
@@ -201,8 +200,3 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End

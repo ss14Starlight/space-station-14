@@ -3,8 +3,6 @@
   recipeUnlocks:
   - FiringPinAdvancedLaserReplacement
   - FiringPinSmartLMGReplacement
-  - WeaponMechCombatAMLG90
-  - WeaponMechCombatImmolationGun
   radioChannels:
   - Security
 
@@ -33,7 +31,6 @@
   recipeUnlocks:
   - FiringPinExpedition
   - BorgModuleMiningDefense
-  - MechEquipmentKineticAccelerator
   technologyPrerequisites:
   - SalvageEquipment
   radioChannels:
@@ -43,17 +40,13 @@
   id: WeaponizedLaserManipulation
   recipeUnlocks:
   - FiringPinLaser
-  - WeaponMechCombatFiredartLaser
   radioChannels:
   - Security
 
 - type: !PartialOnly technology
   id: NonlethalAmmunition
   recipeUnlocks:
-  - WeaponMechCombatTaser
   - MagazineShotgunBeanbag
-  - WeaponMechCombatDisabler
-  - WeaponMechCombatFlashbangLauncher
   - CartridgePistolRubber
   - CartridgeMagnumRubber
   - CartridgeLightRifleRubber
@@ -67,8 +60,6 @@
 
 - type: !PartialOnly technology
   id: WaveParticleHarnessing
-  recipeUnlocks:
-  - WeaponMechCombatXray
   radioChannels:
   - Security
 
@@ -98,7 +89,6 @@
 - type: !PartialOnly technology
   id: ConcentratedLaserWeaponry
   recipeUnlocks:
-  - WeaponMechCombatSolarisLaser
   - WeaponLaserImmolator
   radioChannels:
   - Security

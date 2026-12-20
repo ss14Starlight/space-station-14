@@ -1,0 +1,13 @@
+- type: !PartialOnly latheRecipePack
+  id: EmptyXenoborgs
+  recipes:
+  - XenoroachRecipe
+
+- type: !PartialOnly latheRecipePack
+  id: XenoborgUpgradeModules
+  recipes:
+  - XenoborgModuleTileGunRecipe
+  - XenoborgModuleSuperHeavyLaserRecipe
+  - XenoborgModuleEnergyBladeRecipe
+  - XenoborgModuleHypoRecipe
+  - XenoborgModuleHypoPlusRecipe

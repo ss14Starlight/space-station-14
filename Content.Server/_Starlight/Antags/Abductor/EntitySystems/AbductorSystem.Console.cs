@@ -1,4 +1,6 @@
 using Content.Server.Objectives.Systems;
+using Content.Server.Respawn;
+using Content.Server.Station.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Mind.Components;
@@ -13,6 +15,7 @@ using System.Linq;
 using Content.Server.VendingMachines;
 using Content.Shared.VendingMachines;
 using Robust.Shared.Audio;
+using Robust.Shared.Map;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
 using Content.Shared._Starlight.Antags.Abductor.Components;
 using Content.Shared._Starlight.Antags.Abductor.UI;
@@ -27,6 +30,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private VendingMachineSystem _vending = default!;
     [Dependency] private SharedGridTraversalSystem _gridTraversal = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private SpecialRespawnSystem _specialRespawn = default!;
 
     private readonly SoundSpecifier _sendSound = new SoundPathSpecifier("/Audio/Voice/Human/wilhelm_scream.ogg");
     private readonly SoundSpecifier _alienTeleport = new SoundPathSpecifier("/Audio/_Starlight/Misc/alien_teleport.ogg");
@@ -125,7 +130,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         _audioSystem.PlayPvs(_sendSound, experimentatorId.Value);
 
-        if (victimComp.Position is { } position)
+        if ((victimComp.Position ?? GetFallbackReturnPosition()) is { } position)
         {
             _xformSys.SetCoordinates(victim, position);
 
@@ -134,6 +139,21 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             if (xform.MapUid is { } map)
                 _gridTraversal.CheckTraversal(victim, xform, map);
         }
+    }
+
+    private EntityCoordinates? GetFallbackReturnPosition()
+    {
+        foreach (var station in _station.GetStations())
+        {
+            if (_station.GetLargestGrid(station) is not { } grid
+                || Transform(grid).MapUid is not { } map)
+                continue;
+
+            if (_specialRespawn.TryFindRandomTile(grid, map, 10, out var coords))
+                return coords;
+        }
+
+        return null;
     }
 
     private void TryUpdateObjectiveProgress(EntityUid actor, EntityUid victim, AbductorVictimComponent victimComp, AbductorConsoleComponent component)

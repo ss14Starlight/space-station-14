@@ -424,8 +424,6 @@
     - id: DeviceQuantumSpinInverter
       amount: 2
       weight: .5
-    - id: MechVim
-      weight: .5
     - id: CrateITGMedicalSurplus
       weight: .5
     - id: WeaponShotgunCombat
