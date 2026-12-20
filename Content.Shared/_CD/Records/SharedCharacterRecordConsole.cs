@@ -32,6 +32,7 @@ public sealed class CharacterRecordConsoleState : BoundUserInterfaceState
     {
         public string CharacterDisplayName;
         public uint? StationRecordKey;
+        public string? JobIcon;
     }
 
     public RecordConsoleType ConsoleType { get; set; }
