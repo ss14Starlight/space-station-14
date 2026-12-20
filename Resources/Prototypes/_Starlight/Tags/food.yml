@@ -12,6 +12,9 @@
   id: Birthday
 
 - type: Tag
+  id: Cannibalism
+
+- type: Tag
   id: Citrus # Artifact citrus trigger
 
 - type: Tag

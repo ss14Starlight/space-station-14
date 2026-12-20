@@ -1,0 +1,24 @@
+- type: entity
+  parent: [ BaseMechEquipment, BaseCargoContraband ]
+  id: MechEquipmentClamp
+  name: hydraulic clamp
+  description: Equipment for working mechs. Loads crates, closets and other heavy objects into mech's cargo hold.
+  components:
+  - type: Sprite
+    state: mecha_clamp
+  - type: MechEquipment
+    mechWhitelist:
+      tags:
+      - MechIndustrial
+  - type: MechClamp
+    blacklist:
+      components:
+      - WallMount
+      - Anomaly
+      - Mech
+    squeezeDamage:
+      types:
+        Blunt: 15
+  - type: ContainerContainer
+    containers:
+      mech-clamp-cargo: !type:Container
