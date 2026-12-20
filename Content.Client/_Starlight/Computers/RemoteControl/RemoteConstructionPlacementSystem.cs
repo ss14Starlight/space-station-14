@@ -106,7 +106,7 @@ public sealed partial class RemoteConstructionPlacementSystem : EntitySystem
     {
         if (!_mapSystem.TryFindGridAt(mouse, out var grid, out _)
             || !grid.IsValid()
-            || prototype.PlacementMode is not ("SnapgridCenter" or "AlignAtmosPipeLayers"))
+            || prototype.PlacementMode is not ("SnapgridCenter" or "AlignAtmosPipeLayers" or "AlignFluidDuctLayers"))
             return (_transformSystem.ToCoordinates(mouse), prototype);
 
         var gridComponent = Comp<MapGridComponent>(grid);
@@ -117,11 +117,15 @@ public sealed partial class RemoteConstructionPlacementSystem : EntitySystem
             (float) (MathF.Round((rawLocal.Y / tileSize) - 0.5f, MidpointRounding.AwayFromZero) + 0.5f) * tileSize);
 
         var location = new EntityCoordinates(grid, snapped);
-        if (prototype.PlacementMode != "AlignAtmosPipeLayers"
+        if (prototype.PlacementMode is not ("AlignAtmosPipeLayers" or "AlignFluidDuctLayers")
             || prototype.AlternativePrototypes.Length == 0)
             return (location, prototype);
+        
 
         var layer = GetPipeLayer(rawLocal - snapped, grid);
+        if (prototype.PlacementMode != "AlignAtmosPipeLayers"){
+            layer=GetDuctLayer(rawLocal - snapped, grid);}
+        
         if ((int) layer >= prototype.AlternativePrototypes.Length
             || !_prototypeManager.TryIndex(prototype.AlternativePrototypes[(int) layer], out ConstructionPrototype? alternative))
             return (location, prototype);
@@ -142,5 +146,18 @@ public sealed partial class RemoteConstructionPlacementSystem : EntitySystem
         return distance > InnerRadius * 2
             ? direction is Direction.North or Direction.East ? AtmosPipeLayer.Quaternary : AtmosPipeLayer.Quinary
             : direction is Direction.North or Direction.East ? AtmosPipeLayer.Secondary : AtmosPipeLayer.Tertiary;
+    }
+
+    private AtmosPipeLayer GetDuctLayer(Vector2 mouseOffset, EntityUid grid)
+    {
+        const float InnerRadius = 0.177f;
+        var distance = mouseOffset.Length();
+        if (distance <= InnerRadius)
+            return AtmosPipeLayer.Primary;
+
+        var gridRotation = _transformSystem.GetWorldRotation(grid);
+        var eyeRotation = EntityManager.System<RemoteControlInterface>().ControlledEye?.Rotation ?? Angle.Zero;
+        var direction = (new Angle(mouseOffset) + eyeRotation + gridRotation + (Math.PI / 2)).GetCardinalDir();
+        return direction is Direction.North or Direction.East ? AtmosPipeLayer.Secondary : AtmosPipeLayer.Tertiary;
     }
 }
