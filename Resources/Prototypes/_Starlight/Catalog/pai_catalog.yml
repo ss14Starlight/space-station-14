@@ -317,10 +317,10 @@
       stock: 1
 
 - type: listing
-  id: AmphibiiLanguage
-  name: language-AmphibiiLanguage-name
+  id: Phibia
+  name: language-Phibia-name
   description: language-AmphibiiLanguage-description
-  productLanguage: AmphibiiLanguage
+  productLanguage: Phibia
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
     state: phibia
