@@ -18,3 +18,6 @@ fire-breath-napalm-self = The napalm in your gut erupts as a roaring fireball!
 fire-breath-napalm-others = {CAPITALIZE(THE($user))} spews a roaring napalm fireball!
 fire-breath-light-self = You breathe a tiny flame onto {THE($target)}.
 fire-breath-light-others = {CAPITALIZE(THE($user))} breathes a tiny flame onto {THE($target)}.
+
+# Porous skin
+porous-syringe-faster = You  push the needle into {THE($target)}'s skin with shocking ease...
