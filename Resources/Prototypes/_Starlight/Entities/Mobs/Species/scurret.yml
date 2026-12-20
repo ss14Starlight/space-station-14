@@ -395,16 +395,22 @@
           32:
             sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
             state: back
-      suitStorage:
+      suitstorage:
         sizeMaps:
           32:
             sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
             state: suitStorage
-      inHand:
-        sizeMaps:
-          32:
-            sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
-            state: inHand
+  - type: Hands
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
+          state: inHand
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
+          state: inHand
   - type: HumanoidAppearance
     species: Scurret
     allowProfileOverride: true
@@ -461,7 +467,7 @@
           32:
             sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi
             state: back
-      suitStorage:
+      suitstorage:
         sizeMaps:
           32:
             sprite: _Starlight/Mobs/Species/Scurret/displacement.rsi

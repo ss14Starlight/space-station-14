@@ -87,5 +87,7 @@ public enum ThirstThreshold : byte
     OverHydrated = 1 << 3,
 }
 
+// Starlight - start
 [ByRefEvent]
 public record struct ThirstThresholdChangedEvent(ThirstThreshold PreviousThreshold, ThirstThreshold CurrentThreshold);
+// Starlight - end

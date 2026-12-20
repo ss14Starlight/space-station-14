@@ -898,6 +898,9 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return;
         }
 
+        if (!ValidateInput(args, msg.StorageEnt, out _, out _))
+            return;
+
         if (!_sharedHandsSystem.TryPickup(sourcePlayer.AsNullable(), itemEnt, handsComp: sourcePlayer.Comp, animate: false))
             return;
 
@@ -2080,10 +2083,12 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, controllerUid)) // Starlight
             return false;
 
+        // Starlight - start
         var interactAttempt = new StorageInteractAttemptEvent(Silent: true);
         RaiseLocalEvent(storageUid.Value, ref interactAttempt);
         if (interactAttempt.Cancelled)
             return false;
+        // Starlight - end
 
         var playerUid = controllerUid; // Starlight
         var remoteControlCheck = new RemoteControlInteractionCheckEvent(controllerUid, storageUid.Value); // Starlight

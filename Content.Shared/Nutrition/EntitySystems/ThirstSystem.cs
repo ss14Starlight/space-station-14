@@ -238,8 +238,10 @@ public sealed partial class ThirstSystem : EntitySystem
 
             var previousThreshold = thirst.CurrentThirstThreshold;
             thirst.CurrentThirstThreshold = calculatedThirstThreshold;
+            // Starlight - start
             var thresholdChanged = new ThirstThresholdChangedEvent(previousThreshold, calculatedThirstThreshold);
             RaiseLocalEvent(uid, ref thresholdChanged);
+            // Starlight - end
             UpdateEffects(uid, thirst);
         }
     }

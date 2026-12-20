@@ -23,6 +23,7 @@ public sealed partial class SharedStomachStorageSystem : EntitySystem
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -62,11 +63,13 @@ public sealed partial class SharedStomachStorageSystem : EntitySystem
 
     private void OnPouchRemoved(Entity<StomachPouchComponent> ent, ref OrganRemovedFromBodyEvent args)
     {
-        if (ent.Comp.ActionEntity is {} action &&
-            TryComp<ActionsComponent>(args.OldBody, out var actions))
+        if (ent.Comp.ActionEntity is {} action)
         {
-            _actions.RemoveAction((args.OldBody, actions), action);
+            if (TryComp<ActionsComponent>(args.OldBody, out var actions))
+                _actions.RemoveAction((args.OldBody, actions), action);
+
             _actionContainer.RemoveAction(action);
+            QueueDel(action);
             ent.Comp.ActionEntity = null;
         }
 
