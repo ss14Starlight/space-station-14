@@ -66,7 +66,7 @@
     state: guilmon
 
 - type: marking
-  id: LizardFrillsAquatic2
+  id: LizardFrillsLargeFan
   bodyPart: HeadSide
   markingCategory: HeadSide
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
@@ -75,3 +75,14 @@
     state: frills_largefan_base
   - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_largefan.rsi
     state: frills_largefan_overlay
+
+- type: marking
+  id: LizardGillsBubbly
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticbubbly.rsi
+    state: gills_aquaticbubbly_fluff
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticbubbly.rsi
+    state: gills_aquaticbubbly_solid
