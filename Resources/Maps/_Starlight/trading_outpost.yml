@@ -4599,8 +4599,8 @@ entities:
       pos: 6.5,-2.5
     - type: AccessReader
       accessListsOriginal:
-      - - Shuttle
       - - Salvage
+      - - SalvageLead
       access:
       - - Salvage
       - - SalvageLead
