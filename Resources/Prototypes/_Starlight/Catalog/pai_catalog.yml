@@ -319,7 +319,7 @@
 - type: listing
   id: Phibia
   name: language-Phibia-name
-  description: language-AmphibiiLanguage-description
+  description: language-Phibia-description
   productLanguage: Phibia
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
