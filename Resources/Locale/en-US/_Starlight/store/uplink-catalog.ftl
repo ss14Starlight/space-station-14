@@ -221,3 +221,6 @@ uplink-suspicious-trenchcoat-desc = An armored trenchcoat stolen from the Detect
 
 uplink-evil-synthesizer-name = Syndicate Synthesizer
 uplink-evil-synthesizer-desc = The perfect instrument to soundtrack your dastardly schemes with.
+
+uplink-fulton-briefcase-name = Thieving Briefcase
+uplink-fulton-briefcase-desc = A standard thieving set made by our brightest criminals on behalf of MI13. It contains 5 Fultons and 1 NOT thieving beacon. You might really be in need if you are using this, or you're just a kleptomaniac...
