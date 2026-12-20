@@ -70,16 +70,16 @@
           cost: 3
         - proto: PKAUpgradeDamageStruct
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeDamageCaus
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeFireRateExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeRangeExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
 
 #baseloot
         - proto: WaterTankHighCapacity
@@ -160,16 +160,16 @@
           cost: 3
         - proto: PKAUpgradeDamageStruct
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeDamageCaus
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeFireRateExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeRangeExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
 #baseloot
         - proto: WaterTankHighCapacity
         - proto: WeldingFuelTankHighCapacity
@@ -266,16 +266,16 @@
           cost: 10
         - proto: PKAUpgradeDamageStruct
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeDamageCaus
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeFireRateExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: PKAUpgradeRangeExp
           cost: 3
-	  prob: 0.5
+          prob: 0.25
         - proto: RightArmCyberMantisBlade
           cost: 25
           prob: 0.25
