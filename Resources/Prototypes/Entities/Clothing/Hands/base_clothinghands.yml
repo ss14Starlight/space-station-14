@@ -39,6 +39,15 @@
     solutions:
     - SolutionStain
   # Forky - end
+  # Starlight - start - Glove slapping
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 0.1
+    soundHit:
+      path: /Audio/Items/snap.ogg
+  # Starlight - end
 
 - type: entity
   abstract: true
