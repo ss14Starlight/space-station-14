@@ -567,3 +567,7 @@ RandomSecurityCorpseSpawner: SLRandomSecurityCorpseSpawner
 RandomCommandCorpseSpawner: SLRandomCommandCorpseSpawner
 SpawnMobSyndicateFootSoldier: SLSpawnMobSyndicateFootSoldier
 SpawnMobSyndicateFootsoldierPilot: SLSpawnMobSyndicateFootSoldierPilot
+
+# 2023-12-19 Better tide weapons part 1
+WeaponRevolverMakeshift: WeaponRevolverForged
+WeaponRevolverImprovised: WeaponRevolverForged

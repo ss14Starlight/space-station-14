@@ -39,26 +39,6 @@
   description: crafting-menu-text-IPM
 
 - type: construction
-  name: crafting-menu-name-MR
-  id: WeaponRevolverMakeshift
-  graph: MakeshiftRevolverGraph
-  startNode: start
-  targetNode: shotgun
-  category: construction-category-weapons
-  objectType: Item
-  description: crafting-menu-text-MR
-
-- type: construction
-  name: crafting-menu-name-IR
-  id: WeaponRevolverImprovised
-  graph: ImprovisedRevolverGraph
-  startNode: start
-  targetNode: shotgun
-  category: construction-category-weapons
-  objectType: Item
-  description: crafting-menu-text-IR
-
-- type: construction
   name: crafting-menu-name-FR
   id: WeaponRevolverForged
   graph: ForgedRevolverGraph
