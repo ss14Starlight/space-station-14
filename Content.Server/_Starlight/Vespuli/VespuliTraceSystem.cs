@@ -39,7 +39,6 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
         SubscribeLocalEvent<VespuliTraceActionComponent, MapInitEvent>(OnActionMapInit);
         SubscribeLocalEvent<VespuliTraceActionComponent, ComponentShutdown>(OnActionShutdown);
-        SubscribeLocalEvent<VespuliTraceActionComponent, MapInitEvent>(OnVespuliTraceViewerMapInit);
         SubscribeLocalEvent<VespuliTraceActionComponent, ComponentRemove>(OnVespuliTraceViewerRemove);
         SubscribeLocalEvent<VespuliTraceActionComponent, GetVisMaskEvent>(OnVespuliTraceGetVisMask);
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggerAttemptEvent>(OnVespuliTraceStepAttempt);
@@ -48,17 +47,17 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         SubscribeLocalEvent<VespuliTraceActionEvent>(OnSpawnTrace);
     }
 
-    private void OnVespuliTraceViewerMapInit(EntityUid uid, VespuliTraceActionComponent component, MapInitEvent args) =>
-        _eye.RefreshVisibilityMask(uid);
-
     private void OnVespuliTraceViewerRemove(EntityUid uid, VespuliTraceActionComponent component, ComponentRemove args) =>
         _eye.RefreshVisibilityMask(uid);
 
     private void OnVespuliTraceGetVisMask(Entity<VespuliTraceActionComponent> ent, ref GetVisMaskEvent args) =>
         args.VisibilityMask |= (int) VisibilityFlags.VespuliTrace;
 
-    private void OnActionMapInit(EntityUid uid, VespuliTraceActionComponent component, MapInitEvent args) =>
+    private void OnActionMapInit(EntityUid uid, VespuliTraceActionComponent component, MapInitEvent args)
+    {
         _actions.AddAction(uid, ref component.ActionEntity, component.Action);
+        _eye.RefreshVisibilityMask(uid);
+    }
 
     private void OnActionShutdown(EntityUid uid, VespuliTraceActionComponent component, ComponentShutdown args)
     {
