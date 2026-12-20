@@ -290,11 +290,8 @@
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
-    - type: FlashImmunity
-    - type: EyeProtection
-    - type: IdentityBlocker
-      coverage: EYES
     - type: ModularHudVisuals
+      toggledLayerSuffix: "-up"
       innateVisuals:
         specular:
           color: "#FFFFFF10"
@@ -317,6 +314,17 @@
         - state: inhand-left
         right:
         - state: inhand-right
+    - type: ItemToggle
+      activated: false
+      onUse: true
+    - type: ToggleClothing
+      action: ActionToggleWeldingMask
+    - type: ComponentToggler
+      components:
+      - type: IdentityBlocker
+        coverage: EYES
+      - type: FlashImmunity
+      - type: EyeProtection
 
 # Fashion
 - type: entity
