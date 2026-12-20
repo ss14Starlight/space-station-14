@@ -5,7 +5,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.CartridgeLoader;
 
 
-public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
+public abstract partial class CartridgeLoaderBoundUserInterface : BoundUserInterface // Starlight
 {
     [ViewVariables]
     private EntityUid? _activeProgram;

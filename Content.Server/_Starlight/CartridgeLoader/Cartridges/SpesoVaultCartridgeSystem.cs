@@ -20,6 +20,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Starlight.CartridgeLoader.Cartridges;
@@ -50,6 +51,33 @@ public sealed partial class SpesoVaultCartridgeSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnWalletBalanceChanged(ref SpesoWalletBalanceChangedEvent args)
         => RefreshOpenWalletUis(args.NanoChatNumber);
+
+    public void RefreshActiveWalletUi(EntityUid loader)
+    {
+        if (!TryComp<CartridgeLoaderComponent>(loader, out var cartridgeLoader)
+            || cartridgeLoader.ActiveProgram is not { } activeProgram
+            || !HasComp<SpesoVaultCartridgeComponent>(activeProgram))
+            return;
+
+        var state = TryGetNanoChatNumber(loader, out var number)
+            ? CreateUiState(number)
+            : CreateUiState(null);
+        if (!TryComp<UserInterfaceComponent>(loader, out var ui))
+            return;
+
+        var actors = EntityQueryEnumerator<ActorComponent>();
+        while (actors.MoveNext(out var actor, out _))
+        {
+            if (!_userInterface.IsUiOpen((loader, ui), cartridgeLoader.UiKey, actor))
+                continue;
+
+            _userInterface.ServerSendUiMessage(
+                (loader, ui),
+                cartridgeLoader.UiKey,
+                new SpesoVaultUiStateUpdateMessage(state),
+                actor);
+        }
+    }
 
     [SubscribeLocalEvent]
     private void OnCashUsedOnPda(EntityUid uid, CartridgeLoaderComponent component, ref InteractUsingEvent args)
@@ -524,13 +552,19 @@ public sealed partial class SpesoVaultCartridgeSystem : EntitySystem
         uint? nanoChatNumber,
         string? message = null,
         bool isError = false)
+        => _cartridgeLoader.UpdateCartridgeUiState(
+            loader,
+            CreateUiState(nanoChatNumber, message, isError));
+
+    private SpesoVaultUiState CreateUiState(
+        uint? nanoChatNumber,
+        string? message = null,
+        bool isError = false)
     {
         var balance = nanoChatNumber is { } number ? _wallet.GetBalance(number) : 0;
         var transactions = nanoChatNumber is { } accountNumber
             ? _wallet.GetTransactions(accountNumber)
             : new List<SpesoVaultLogEntry>();
-        _cartridgeLoader.UpdateCartridgeUiState(
-            loader,
-            new SpesoVaultUiState(nanoChatNumber, balance, transactions, message, isError));
+        return new SpesoVaultUiState(nanoChatNumber, balance, transactions, message, isError);
     }
 }

@@ -16,7 +16,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
-#region Starlight
 using Content.Shared.Emag.Components;
 using Content.Shared.Tag;
 using Content.Shared.Cargo.Components;
@@ -25,7 +24,6 @@ using Content.Shared.Database;
 using Content.Server._Starlight.Economy;
 using Content.Shared._Starlight.Economy;
 using Content.Shared.IdentityManagement;
-#endregion
 
 namespace Content.Server.VendingMachines
 {
@@ -242,10 +240,7 @@ namespace Content.Server.VendingMachines
                     var stationUid = _stationSystem.GetOwningStation(uid);
                     if (stationUid != null && TryComp<StationBankAccountComponent>(stationUid, out var bank))
                     {
-                        var creditLong = (long) price * 10L;
-                        var toCredit = (int) Math.Clamp(creditLong, int.MinValue, int.MaxValue);
-                        if (toCredit > 0)
-                            _cargoSystem.UpdateBankAccount((stationUid.Value, bank), toCredit, bank.PrimaryAccount);
+                        _cargoSystem.UpdateBankAccount((stationUid.Value, bank), price, bank.PrimaryAccount);
                     }
                 }
             }

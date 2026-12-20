@@ -3,6 +3,7 @@ using Content.Server._CD.NanoChat;
 using Content.Server.CartridgeLoader;
 using Content.Server.Mind;
 using Content.Server.Roles;
+using Content.Server._NullLink.PlayerData;
 using Content.Server._Starlight.CartridgeLoader.Cartridges;
 using Content.Server._Starlight.Economy;
 using Content.Shared._CD.NanoChat;
@@ -15,12 +16,14 @@ using Content.Shared.Inventory;
 using Content.Shared.PDA;
 using Content.Shared.Preferences;
 using Content.Shared.Silicons.StationAi;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Starlight.Economy;
 
 public sealed class SalarySpesoIntegrationTest : InteractionTest
 {
     private const uint NanoChatNumber = 4_000_000_777;
+    private static readonly ProtoId<SalariesPrototype> _salariesPrototypeId = "standart";
 
     protected override string PlayerPrototype => "MobHuman";
 
@@ -46,12 +49,23 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
 
         var originalCreditAmount = Server.CfgMan.GetCVar(StarlightCCVars.SalaryCreditAmount);
         var originalSalaryMultiplier = Server.CfgMan.GetCVar(StarlightCCVars.SalaryMultiplier);
+        var nullLinkPlayerManager = Server.ResolveDependency<INullLinkPlayerManager>();
+        PlayerData salaryPlayerData = default!;
+        System.Collections.Immutable.ImmutableHashSet<ulong> originalRoles = [];
+        var hasSalaryPlayerData = false;
         try
         {
             await Server.WaitAssertion(() =>
             {
                 Server.CfgMan.SetCVar(StarlightCCVars.SalaryCreditAmount, 50);
                 Server.CfgMan.SetCVar(StarlightCCVars.SalaryMultiplier, 2f);
+                if (nullLinkPlayerManager.TryGetPlayerData(ServerSession.UserId, out var playerData))
+                {
+                    salaryPlayerData = playerData;
+                    originalRoles = salaryPlayerData.Roles;
+                    salaryPlayerData.Roles = [];
+                    hasSalaryPlayerData = true;
+                }
 
                 var pdaComponent = SEntMan.GetComponent<PdaComponent>(pda);
                 Assert.That(pdaComponent.ContainedId, Is.Not.Null);
@@ -81,12 +95,12 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
                 Assert.That(HandSys.TryPickup(SPlayer, pda, checkActionBlocker: false), Is.True);
                 Assert.That(wallet.TryGetWalletForHolder(SPlayer, out _, out _), Is.True);
                 var firstCreditPayout = salary.PaySalary(ServerSession);
-                Assert.That(firstCreditPayout, Is.GreaterThanOrEqualTo(100));
+                Assert.That(firstCreditPayout, Is.EqualTo(100));
                 Assert.That(resources.TryGetResource(SPlayer, "credits", out var credits), Is.True);
                 Assert.That(credits, Is.EqualTo(100 + firstCreditPayout));
                 Assert.That(wallet.GetBalance(NanoChatNumber), Is.Zero);
 
-                var aiSpesoSalary = ProtoMan.Index<SalariesPrototype>("standart").Jobs["StationAi"];
+                var aiSpesoSalary = ProtoMan.Index(_salariesPrototypeId).Jobs["StationAi"];
                 SEntMan.EnsureComponent<StationAiHeldComponent>(SPlayer);
                 salary.OnPlayerSpawnComplete(
                     new PlayerSpawnCompleteEvent(
@@ -116,7 +130,7 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
                 Assert.That(walletNumber, Is.EqualTo(NanoChatNumber));
 
                 var secondCreditPayout = salary.PaySalary(ServerSession);
-                Assert.That(secondCreditPayout, Is.GreaterThanOrEqualTo(50));
+                Assert.That(secondCreditPayout, Is.EqualTo(50));
                 Assert.That(resources.TryGetResource(SPlayer, "credits", out credits), Is.True);
                 var creditsBeforeStartBonus = credits;
                 Assert.That(credits, Is.EqualTo(100 + firstCreditPayout + secondCreditPayout));
@@ -124,7 +138,7 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
                 var regularSpesoSalary = wallet.GetBalance(NanoChatNumber);
                 Assert.That(
                     regularSpesoSalary,
-                    Is.EqualTo(ProtoMan.Index<SalariesPrototype>("standart").Jobs["Assistant"]));
+                    Is.EqualTo(ProtoMan.Index(_salariesPrototypeId).Jobs["Assistant"]));
                 var regularTransaction = wallet.GetTransactions(NanoChatNumber)[0];
                 Assert.That(regularTransaction.Type, Is.EqualTo(SpesoVaultLogEntryType.Salary));
                 Assert.That(regularTransaction.Amount, Is.EqualTo(regularSpesoSalary));
@@ -167,6 +181,8 @@ public sealed class SalarySpesoIntegrationTest : InteractionTest
             {
                 Server.CfgMan.SetCVar(StarlightCCVars.SalaryCreditAmount, originalCreditAmount);
                 Server.CfgMan.SetCVar(StarlightCCVars.SalaryMultiplier, originalSalaryMultiplier);
+                if (hasSalaryPlayerData)
+                    salaryPlayerData.Roles = originalRoles;
             });
         }
     }

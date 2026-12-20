@@ -116,6 +116,10 @@ namespace Content.Server.PDA
             if (id != null)
                 pda.OwnerName = id.FullName;
             UpdatePdaUi(uid, pda);
+            // Starlight - start
+            if (args.Container.ID == PdaComponent.PdaIdSlotId)
+                _spesoVaultCartridge.RefreshActiveWalletUi(uid);
+            // Starlight - end
         }
 
         protected override void OnItemRemoved(EntityUid uid, PdaComponent pda, EntRemovedFromContainerMessage args)
@@ -129,6 +133,10 @@ namespace Content.Server.PDA
 
             base.OnItemRemoved(uid, pda, args);
             UpdatePdaUi(uid, pda);
+            // Starlight - start
+            if (args.Container.ID == PdaComponent.PdaIdSlotId)
+                _spesoVaultCartridge.RefreshActiveWalletUi(uid);
+            // Starlight - end
         }
 
         private void OnLightToggle(EntityUid uid, PdaComponent pda, LightToggleEvent args)

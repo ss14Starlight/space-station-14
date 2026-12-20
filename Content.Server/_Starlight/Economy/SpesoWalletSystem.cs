@@ -50,7 +50,7 @@ public sealed partial class SpesoWalletSystem : EntitySystem
         var query = EntityQueryEnumerator<PdaComponent>();
         while (query.MoveNext(out var candidatePda, out var pda))
         {
-            if (!TryGetWalletForPda(candidatePda, holder, out var number))
+            if (!TryGetWalletForPda((candidatePda, pda), holder, out var number))
                 continue;
 
             if (found && nanoChatNumber != number)
@@ -64,11 +64,11 @@ public sealed partial class SpesoWalletSystem : EntitySystem
         return found;
     }
 
-    public bool TryGetWalletForPda(EntityUid pdaUid, EntityUid holder, out uint nanoChatNumber)
+    public bool TryGetWalletForPda(Entity<PdaComponent?> pda, EntityUid holder, out uint nanoChatNumber)
     {
         nanoChatNumber = default;
-        if (!TryComp<PdaComponent>(pdaUid, out var pda)
-            || pda.ContainedId is not { } cardUid
+        if (!Resolve(pda, ref pda.Comp)
+            || pda.Comp.ContainedId is not { } cardUid
             || !TryComp<NanoChatCardComponent>(cardUid, out var card)
             || card.Number is not { } number
             || _nanoChat.GetPdaHolder((cardUid, card)) != holder)

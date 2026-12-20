@@ -32,8 +32,8 @@ economy-chat-salary-speso-message = Salary credited, {$spesos} ₱. sender: {$se
 economy-chat-salary-speso-wrapped-message = [bold]Salary credited, [color=green]{$spesos}[/color]₱. NT wallet activity supports productivity compliance; sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
 economy-chat-salary-speso-withheld-message = Salary withheld: {$amount} ₱. No SpesoVault-ready PDA can receive it; NT retains 100% for wallet-activity compliance. Sender: {$sender}.
 economy-chat-salary-speso-withheld-wrapped-message = [bold]Salary withheld: [color=red]{$amount}[/color]₱. No SpesoVault-ready PDA can receive it. NT retains 100% for wallet-activity compliance. Sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
-economy-chat-salary-speso-rejected-message = Salary withheld: {$amount} ₱. SpesoVault ret-integrity compliance. Sender: {$sender}.
-economy-chat-salary-speso-rejected-wrapped-message = [bold]Salary withheld: [color=red]{$amount}[/color]₱. SpesoVault rejected the dejected the deposit. NT retains 100% for accounposit. NT retains 100% for account-integrity compliance. Sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
+economy-chat-salary-speso-rejected-message = Salary withheld: {$amount} ₱. SpesoVault rejected the deposit. NT retains 100% for account-integrity compliance. Sender: {$sender}.
+economy-chat-salary-speso-rejected-wrapped-message = [bold]Salary withheld: [color=red]{$amount}[/color] ₱. SpesoVault rejected the deposit. NT retains 100% for account-integrity compliance. Sender: [bold][color={$senderColor}]{$sender}[/color][/bold].
 
 economy-chat-donate-0-message = A generous tip has been sent to the content creator. Amount: {$amount} cr.
 economy-chat-donate-0-wrapped-message = [bold]A generous tip has been sent to the content creator. Amount: [color=green]{$amount}[/color][/bold] cr.

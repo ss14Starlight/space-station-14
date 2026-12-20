@@ -12,6 +12,12 @@ public sealed class SpesoVaultUiMessageEvent(SpesoVaultUiAction action, long amo
 }
 
 [Serializable, NetSerializable]
+public sealed class SpesoVaultUiStateUpdateMessage(SpesoVaultUiState state) : BoundUserInterfaceMessage
+{
+    public readonly SpesoVaultUiState State = state;
+}
+
+[Serializable, NetSerializable]
 public enum SpesoVaultUiAction : byte
 {
     Withdraw,

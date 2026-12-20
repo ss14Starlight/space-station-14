@@ -15,6 +15,7 @@ using Content.Shared.Mind;
 using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.Inventory;
+using Content.Shared.PDA;
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
@@ -256,7 +257,8 @@ public sealed partial class SalarySystem : SharedSalarySystem
 
             if (!_inventory.TryGetSlotEntity(holder, "id", out var idSlotPda)
                 || idSlotPda is not { } idPda
-                || !_spesoWallet.TryGetWalletForPda(idPda, holder, out nanoChatNumber))
+                || !TryComp<PdaComponent>(idPda, out var idPdaComponent)
+                || !_spesoWallet.TryGetWalletForPda((idPda, idPdaComponent), holder, out nanoChatNumber))
             {
                 nanoChatNumber = default;
                 return false;

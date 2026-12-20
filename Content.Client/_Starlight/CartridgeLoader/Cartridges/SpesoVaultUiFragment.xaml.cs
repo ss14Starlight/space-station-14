@@ -52,6 +52,9 @@ public sealed partial class SpesoVaultUiFragment : BoxContainer
         UpdateTransferPreview();
     }
 
+    /// <summary>
+    /// Applies the current NanoChat account, Speso balance, transaction history, and optional action result.
+    /// </summary>
     public void UpdateState(SpesoVaultUiState state)
     {
         AccountLabel.Text = state.NanoChatNumber is { } number

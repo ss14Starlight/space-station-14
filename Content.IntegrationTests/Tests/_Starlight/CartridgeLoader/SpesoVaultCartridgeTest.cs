@@ -2,6 +2,7 @@ using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._CD.NanoChat;
 using Content.Server.CartridgeLoader;
 using Content.Server._Starlight.CartridgeLoader.Cartridges;
+using Content.Server._Starlight.Economy;
 using Content.Shared._CD.NanoChat;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
@@ -95,8 +96,36 @@ public sealed class SpesoVaultCartridgeTest : InteractionTest
             SendWalletMessage(installedSenderProgram, senderPda, SpesoVaultUiAction.Transfer, 90, SenderNumber);
             SendWalletMessage(installedSenderProgram, senderPda, SpesoVaultUiAction.Transfer, 90, RecipientNumber);
 
+            var wallet = SEntMan.System<SpesoWalletSystem>();
+            var senderTransactions = wallet.GetTransactions(SenderNumber);
+            Assert.That(wallet.GetBalance(SenderNumber), Is.EqualTo(95));
+            Assert.That(wallet.GetBalance(RecipientNumber), Is.Zero);
+            Assert.That(senderTransactions, Has.Count.EqualTo(1));
+            Assert.That(senderTransactions[0].Type, Is.EqualTo(SpesoVaultLogEntryType.Deposit));
+            Assert.That(senderTransactions[0].Amount, Is.EqualTo(100));
+            Assert.That(senderTransactions[0].Fee, Is.EqualTo(5));
+            Assert.That(wallet.GetTransactions(RecipientNumber), Is.Empty);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
             SEntMan.DeleteEntity(duplicateRecipientId);
             SendWalletMessage(installedSenderProgram, senderPda, SpesoVaultUiAction.Transfer, 90, RecipientNumber);
+
+            var wallet = SEntMan.System<SpesoWalletSystem>();
+            Assert.That(wallet.GetBalance(SenderNumber), Is.Zero);
+            Assert.That(wallet.GetBalance(RecipientNumber), Is.EqualTo(90));
+            var senderTransactions = wallet.GetTransactions(SenderNumber);
+            Assert.That(senderTransactions, Has.Count.EqualTo(2));
+            Assert.That(senderTransactions[0].Type, Is.EqualTo(SpesoVaultLogEntryType.TransferSent));
+            Assert.That(senderTransactions[0].Amount, Is.EqualTo(90));
+            Assert.That(senderTransactions[0].Fee, Is.EqualTo(5));
+            Assert.That(senderTransactions[0].BalanceChange, Is.EqualTo(-95));
+            var recipientTransactions = wallet.GetTransactions(RecipientNumber);
+            Assert.That(recipientTransactions, Has.Count.EqualTo(1));
+            Assert.That(recipientTransactions[0].Type, Is.EqualTo(SpesoVaultLogEntryType.TransferReceived));
+            Assert.That(recipientTransactions[0].Amount, Is.EqualTo(90));
+            Assert.That(recipientTransactions[0].BalanceChange, Is.EqualTo(90));
         });
 
         await Server.WaitAssertion(() =>

@@ -1,8 +1,10 @@
 using Content.Server._Starlight.Economy;
 using Content.Shared._Starlight.Store;
 using Content.Shared._Starlight.Economy;
+using Content.Shared.PDA;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
+using Robust.Shared.Containers;
 using Robust.Shared.Player;
 
 // ReSharper disable once CheckNamespace
@@ -14,6 +16,23 @@ public sealed partial class StoreSystem
 
     [SubscribeLocalEvent]
     private void OnSpesoWalletChanged(ref SpesoWalletBalanceChangedEvent args)
+        => UpdateOpenSpesoStoreBalances();
+
+    [SubscribeLocalEvent]
+    private void OnPdaEnteredContainer(Entity<PdaComponent> pda, ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (args.Entity == pda.Owner)
+            UpdateOpenSpesoStoreBalances();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPdaRemovedFromContainer(Entity<PdaComponent> pda, ref EntGotRemovedFromContainerMessage args)
+    {
+        if (args.Entity == pda.Owner)
+            UpdateOpenSpesoStoreBalances();
+    }
+
+    private void UpdateOpenSpesoStoreBalances()
     {
         var stores = EntityQueryEnumerator<StoreComponent>();
         while (stores.MoveNext(out var storeUid, out var store))

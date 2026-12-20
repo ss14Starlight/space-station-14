@@ -6,6 +6,9 @@ namespace Content.Client.Store.Ui;
 
 public sealed partial class StoreMenu
 {
+    /// <summary>
+    /// Updates the displayed SpesoVault balance and recalculates listing affordability.
+    /// </summary>
     public void UpdateSpesoWalletBalance(long balance)
     {
         var displayBalance = balance >= FixedPoint2.MaxValue.Int()
