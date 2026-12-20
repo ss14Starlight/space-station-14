@@ -27,7 +27,7 @@
         - proto: PKAUpgradeDamageExp
           cost: 3
           prob: 0.25
-        - proto: PKAUpgradeRangeExp
+        - proto: PKAUpgradeFireRateExp
           cost: 3
           prob: 0.25
 
@@ -75,7 +75,7 @@
         - proto: PKAUpgradeDamageExp
           cost: 3
           prob: 0.25
-        - proto: PKAUpgradeRangeExp
+        - proto: PKAUpgradeFireRateExp
           cost: 3
           prob: 0.25
 
@@ -138,7 +138,7 @@
         - proto: PKAUpgradeDamageExp
           cost: 3
           prob: 0.25
-        - proto: PKAUpgradeRangeExp
+        - proto: PKAUpgradeFireRateExp
           cost: 3
           prob: 0.25
 
