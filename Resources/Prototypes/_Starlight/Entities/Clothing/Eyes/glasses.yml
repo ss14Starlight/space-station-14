@@ -291,7 +291,6 @@
     - type: Clothing
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
     - type: ModularHudVisuals
-      toggledLayerSuffix: "-up"
       innateVisuals:
         specular:
           color: "#FFFFFF10"
