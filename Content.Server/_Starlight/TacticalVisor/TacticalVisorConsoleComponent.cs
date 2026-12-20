@@ -47,6 +47,12 @@ public sealed partial class TacticalVisorRegistrationComponent : Component
     [DataField]
     public int Squad;
 
+    /// <summary>Distinguishes successive assignments to the same squad under one registration tag.</summary>
+    [DataField]
+    public int TransferCount;
+
+    public TacticalVisorRegistration Snapshot => new(Number, Squad, TransferCount);
+
     /// <summary>Platoon number used in the visor's squad designation.</summary>
     [DataField]
     public int Platoon = 1;

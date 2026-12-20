@@ -2,16 +2,17 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Starlight.TacticalVisor;
 
-/// <summary>Tag and squad the operator selected. Registering the same visor again gives it a new tag.</summary>
+/// <summary>The registration and squad assignment shown when the operator issued an order.</summary>
 [Serializable, NetSerializable]
-public readonly record struct TacticalVisorRegistration(int Number, int Squad);
+public readonly record struct TacticalVisorRegistration(int Number, int Squad, int TransferCount);
 
 [Serializable, NetSerializable]
-public readonly record struct TacticalVisorConsoleRow(NetEntity Visor, int Number, string Name, int Squad,
+public readonly record struct TacticalVisorConsoleRow(NetEntity Visor, TacticalVisorRegistration Registration, string Name,
     TacticalVisorSquad Unit, TacticalVisorRole Role, bool UsesFireteams, TacticalVisorFireteam Fireteam, bool Locked,
     TacticalVisorOfficer Officer)
 {
-    public TacticalVisorRegistration Registration => new(Number, Squad);
+    public int Number => Registration.Number;
+    public int Squad => Registration.Squad;
 }
 
 [Serializable, NetSerializable]

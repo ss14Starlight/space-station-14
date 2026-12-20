@@ -71,6 +71,7 @@ public sealed partial class TacticalVisorLinkSystem
             registration.Console = ent.Owner;
             registration.Number = ent.Comp.NextVisorNumber++;
             registration.Squad = TacticalVisorMoveMessage.Unassigned;
+            registration.TransferCount = 0;
             registration.Locked = device.UsesFireteams;
             ent.Comp.Visors.Add(visor);
         }
@@ -168,6 +169,7 @@ public sealed partial class TacticalVisorLinkSystem
         var officer = visor.Comp.Platoon == unit.Platoon ? visor.Comp.Officer : TacticalVisorOfficer.None;
         RemComp<TacticalVisorLinkComponent>(visor);
         visor.Comp.Squad = squad;
+        visor.Comp.TransferCount++;
         visor.Comp.Platoon = unit.Platoon;
         visor.Comp.SquadNumber = unit.Number;
         visor.Comp.Officer = officer;
@@ -325,8 +327,7 @@ public sealed partial class TacticalVisorLinkSystem
         out Entity<TacticalVisorRegistrationComponent> visor)
     {
         if (TryGetEntity(target, out var uid) && TryComp<TacticalVisorRegistrationComponent>(uid, out var registration)
-            && registration.Console == console && registration.Number == selected.Number
-            && registration.Squad == selected.Squad && !TerminatingOrDeleted(uid.Value))
+            && registration.Console == console && registration.Snapshot == selected && !TerminatingOrDeleted(uid.Value))
         {
             visor = (uid.Value, registration);
             return true;
@@ -482,8 +483,8 @@ public sealed partial class TacticalVisorLinkSystem
             if (_visors.IsWornBy((uid, transform), wearer))
                 registration.LastWearer = _visors.ReadIdentity(wearer).Name;
             TryComp<TacticalVisorLinkComponent>(uid, out var link);
-            rows.Add(new TacticalVisorConsoleRow(GetNetEntity(uid), registration.Number,
-                registration.LastWearer ?? Loc.GetString("tactical-visor-unregistered"), registration.Squad, registration.Unit,
+            rows.Add(new TacticalVisorConsoleRow(GetNetEntity(uid), registration.Snapshot,
+                registration.LastWearer ?? Loc.GetString("tactical-visor-unregistered"), registration.Unit,
                 link?.Role ?? registration.LastRole, Comp<TacticalVisorComponent>(uid).UsesFireteams,
                 link?.ActiveFireteam ?? registration.LastFireteam, registration.Locked, registration.Officer));
         }
