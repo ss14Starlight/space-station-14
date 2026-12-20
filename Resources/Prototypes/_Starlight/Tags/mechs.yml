@@ -1,0 +1,21 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: MechIndustrial
+
+- type: Tag
+  id: RipleyCentralControlModule
+
+- type: Tag
+  id: RipleyLArm
+
+- type: Tag
+  id: RipleyLLeg
+
+- type: Tag
+  id: RipleyPeripheralsControlModule
+
+- type: Tag
+  id: RipleyRArm
+
+- type: Tag
+  id: RipleyRLeg

@@ -29,6 +29,7 @@
             Quantity: 10
     - type: Tag
       tags:
+        - Cannibalism
         - Meat
         - Citrus
 
@@ -62,6 +63,7 @@
             Quantity: 3
     - type: Tag
       tags:
+        - Cannibalism
         - Meat
 
 - type: entity
@@ -92,6 +94,7 @@
             Quantity: 10
     - type: Tag
       tags:
+        - Cannibalism
         - Meat
 
 - type: entity
@@ -239,6 +242,7 @@
         Quantity: 10
   - type: Tag
     tags:
+    - Cannibalism
     - Meat
 
 - type: entity
