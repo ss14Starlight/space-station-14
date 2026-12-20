@@ -37,12 +37,9 @@ public sealed partial class TacticalVisorSystem : EntitySystem
         if (!Resolve(visor, ref visor.Comp, logMissing: false))
             return false;
 
-        return visor.Comp.ParentUid == wearer && IsWorn(visor);
-    }
-
-    private bool IsWorn(Entity<TransformComponent?> visor)
-        => TryComp<ClothingComponent>(visor, out var clothing)
+        return visor.Comp.ParentUid == wearer && TryComp<ClothingComponent>(visor, out var clothing)
             && _inventory.InSlotWithAnyFlags((visor.Owner, visor.Comp, null), clothing.Slots);
+    }
 
     /// <summary>Used for squad reports on the server and visible allied markers on the client.</summary>
     public TacticalVisorCondition ReadCondition(Entity<MobStateComponent?> wearer)
@@ -97,8 +94,7 @@ public sealed partial class TacticalVisorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnActivateAttempt(Entity<TacticalVisorComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
-        // The clothing action belongs to the wearer. A multitool scan is initiated by the operator.
-        if (args.User == null || !IsWorn(ent.Owner))
+        if (args.User is not { } wearer || !IsWornBy(ent.Owner, wearer))
         {
             args.Cancelled = true;
             args.Popup = Loc.GetString("tactical-visor-wear-first");

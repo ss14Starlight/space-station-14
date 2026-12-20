@@ -1,7 +1,6 @@
 using Content.Shared.Emp;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
-using Content.Shared.Item.ItemToggle;
 using Content.Shared.Popups;
 using Content.Shared.Tools.Systems;
 
@@ -12,7 +11,6 @@ public abstract partial class SharedTacticalVisorLinkSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedToolSystem _tools = default!;
-    [Dependency] protected ItemToggleSystem _toggle = default!;
     [Dependency] protected SharedPopupSystem _popup = default!;
     [Dependency] protected TacticalVisorSystem _visors = default!;
 
@@ -27,7 +25,7 @@ public abstract partial class SharedTacticalVisorLinkSystem : EntitySystem
         });
     }
 
-    private bool TryGetWornVisor(EntityUid wearer, out Entity<TacticalVisorComponent> visor)
+    protected bool TryGetWornVisor(EntityUid wearer, out Entity<TacticalVisorComponent> visor)
     {
         var slots = _inventory.GetSlotEnumerator(wearer, SlotFlags.EYES | SlotFlags.HEAD);
         while (slots.NextItem(out var item))
@@ -89,16 +87,14 @@ public abstract partial class SharedTacticalVisorLinkSystem : EntitySystem
             SetSquadSize(peer.Owner, size);
         }
 
-        // Only the scanning player predicts the activation sound.
-        var online = _toggle.TryActivate(peer.Owner, args.User, showPopup: false);
-        OnPaired(source.Owner, peer.Owner, args, rescan, online);
+        OnPaired(source.Owner, peer.Owner, args, rescan);
     }
 
     protected virtual int GetSquadSize(Entity<TacticalVisorComponent> visor) => visor.Comp.SquadSize;
 
     protected abstract bool CanRescan(EntityUid user, Entity<TacticalVisorComponent> source, Entity<TacticalVisorComponent> peer);
 
-    protected virtual void OnPaired(EntityUid source, EntityUid peer, InteractUsingEvent args, bool rescan, bool online)
+    protected virtual void OnPaired(EntityUid source, EntityUid peer, InteractUsingEvent args, bool rescan)
     {
     }
 

@@ -30,13 +30,13 @@ public sealed partial class TacticalVisorLinkComponent : Component
     // A squad leader keeps their previous fireteam for when command changes hands.
     public TacticalVisorFireteam ActiveFireteam => Role == TacticalVisorRole.Captain ? TacticalVisorFireteam.None : Fireteam;
 
-    /// <summary>Lets the roster holder serve in a specialist role until the console assigns a leader.</summary>
+    /// <summary>Keeps the roster holder's role and fireteam active while the squad has no captain.</summary>
     [DataField]
     public bool CommandVacant;
 
     public TacticalVisorRole Role => Members != null && !CommandVacant ? TacticalVisorRole.Captain : AssignedRole;
 
-    /// <summary>Last ID read during pairing or while the visor was transmitting.</summary>
+    /// <summary>Last ID recorded by the console or transmitted by this visor.</summary>
     [DataField]
     public string? RegisteredName;
 }

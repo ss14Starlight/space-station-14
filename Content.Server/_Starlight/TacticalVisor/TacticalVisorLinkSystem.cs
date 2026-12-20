@@ -1,7 +1,12 @@
 using Content.Shared._Starlight.TacticalVisor;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory;
+using Content.Shared.Item.ItemToggle;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Verbs;
+using Robust.Shared.Player;
 
 namespace Content.Server._Starlight.TacticalVisor;
 
@@ -10,6 +15,8 @@ namespace Content.Server._Starlight.TacticalVisor;
 /// </summary>
 public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSystem
 {
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     /// <inheritdoc/>
@@ -34,8 +41,12 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
         return false;
     }
 
-    protected override void OnPaired(EntityUid source, EntityUid peer, InteractUsingEvent args, bool rescan, bool online)
+    protected override void OnPaired(EntityUid source, EntityUid peer, InteractUsingEvent args, bool rescan)
     {
+        var unclaimed = IsUnclaimed(args.Target);
+        if (unclaimed)
+            _toggle.TryActivate(peer, args.Target, predicted: false, showPopup: false);
+
         if (!rescan)
         {
             TryComp<TacticalVisorLinkComponent>(source, out var link);
@@ -44,22 +55,63 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
             UpdateRoster(members);
         }
 
-        var localId = ReadIdLabel(args.User, Comp<TacticalVisorLinkComponent>(source));
-        var peerId = ReadIdLabel(args.Target, Comp<TacticalVisorLinkComponent>(peer));
-        var confirmation = Loc.GetString(rescan ? "tactical-visor-link-already" : "tactical-visor-link-success",
-            ("local", localId), ("peer", peerId));
-        if (!online)
-            confirmation = Loc.GetString("tactical-visor-link-check-cell", ("confirmation", confirmation));
+        var localId = ReadIdLabel(args.User);
+        var peerId = ReadIdLabel(args.Target);
+        var online = _toggle.IsActivated(peer);
+        var confirmation = online
+            ? Loc.GetString(rescan ? "tactical-visor-link-already" : "tactical-visor-link-success",
+                ("local", localId), ("peer", peerId))
+            : Loc.GetString(unclaimed ? "tactical-visor-link-check-cell" : "tactical-visor-link-awaiting-power", ("local", localId));
         _popup.PopupEntity(confirmation, args.Target, args.User);
-        if (!rescan)
-            _popup.PopupEntity(Loc.GetString("tactical-visor-link-success", ("local", peerId), ("peer", localId)), args.User, args.Target);
+        if (rescan)
+            return;
+
+        _popup.PopupEntity(Loc.GetString("tactical-visor-link-success", ("local", peerId), ("peer", localId)), args.User, args.Target);
+        if (!online)
+            ShowPowerHint(peer, args.Target);
     }
 
-    private string ReadIdLabel(EntityUid wearer, TacticalVisorLinkComponent? link = null)
+    private string ReadIdLabel(EntityUid wearer)
     {
         var (name, job) = _visors.ReadIdentity(wearer);
-        link?.RegisteredName = name;
         return Loc.GetString("tactical-visor-link-id", ("name", name), ("job", job));
+    }
+
+    // Only the server knows whether a disconnected wearer still has a mind.
+    private bool IsUnclaimed(EntityUid wearer)
+        => !HasComp<ActorComponent>(wearer) && !_minds.TryGetMind(wearer, out _, out _);
+
+    [SubscribeLocalEvent]
+    private void OnPlayerAttached(Entity<InventoryComponent> ent, ref PlayerAttachedEvent args)
+    {
+        // Reconnecting to your own body preserves your power choice.
+        if (_minds.TryGetMind(ent.Owner, out _, out var mind) && mind.OwnedEntity == ent.Owner && mind.UserId == args.Player.UserId)
+            return;
+
+        ResetInheritedPower(ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMindAdded(Entity<InventoryComponent> ent, ref MindAddedMessage args)
+        => ResetInheritedPower(ent.Owner);
+
+    private void ResetInheritedPower(EntityUid wearer)
+    {
+        // A body can be claimed before its registered visor has a squad or tracker.
+        if (!TryGetWornVisor(wearer, out var visor) || !_toggle.IsActivated(visor.Owner)
+            || !_toggle.TryDeactivate(visor.Owner, predicted: false, showPopup: false))
+            return;
+
+        if (TryComp<TacticalVisorLinkComponent>(visor, out var link) && GetRoster(link) is { } members)
+            RefreshTracker(members);
+
+        ShowPowerHint(visor.Owner, wearer);
+    }
+
+    private void ShowPowerHint(EntityUid visor, EntityUid wearer)
+    {
+        if (HasComp<ActorComponent>(wearer) && !_toggle.IsActivated(visor) && _visors.IsWornBy(visor, wearer))
+            _popup.PopupEntity(Loc.GetString("tactical-visor-power-hint"), wearer, wearer);
     }
 
     private List<EntityUid>? GetRoster(TacticalVisorLinkComponent? link)
@@ -231,9 +283,9 @@ public sealed partial class TacticalVisorLinkSystem : SharedTacticalVisorLinkSys
 
         if (outgoingLeader != null)
         {
-            // In a managed squad, pass command to a regular member without displacing a specialist.
+            // A locked member or specialist can hold the roster until the console assigns a captain.
             var successor = members.FindIndex(uid => TryComp<TacticalVisorLinkComponent>(uid, out var link)
-                && link.AssignedRole == TacticalVisorRole.Member);
+                && link.AssignedRole == TacticalVisorRole.Member && !IsLocked(uid));
             if (!outgoingLeader.CommandVacant && successor > 0)
                 (members[0], members[successor]) = (members[successor], members[0]);
 

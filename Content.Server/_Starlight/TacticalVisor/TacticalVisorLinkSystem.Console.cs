@@ -5,9 +5,7 @@ using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
-using Content.Shared.Mind.Components;
 using Content.Shared.Power.EntitySystems;
-using Robust.Shared.Player;
 
 namespace Content.Server._Starlight.TacticalVisor;
 
@@ -360,16 +358,10 @@ public sealed partial class TacticalVisorLinkSystem
         ent.Comp.LastWearer = _visors.ReadIdentity(wearer).Name;
         // Unclaimed bodies cannot use the clothing action. Only physical equip can start
         // their visor here, so a later console transfer preserves the wearer's power choice.
-        if (!HasComp<ActorComponent>(wearer) && (!TryComp<MindContainerComponent>(wearer, out var mind) || !mind.HasMind))
+        if (IsUnclaimed(wearer))
             _toggle.TryActivate(ent.Owner, wearer, predicted: false, showPopup: false);
         else if (ent.Comp.Squad != TacticalVisorMoveMessage.Unassigned)
             ShowPowerHint(ent.Owner, wearer);
-    }
-
-    private void ShowPowerHint(EntityUid visor, EntityUid wearer)
-    {
-        if (HasComp<ActorComponent>(wearer) && !_toggle.IsActivated(visor) && _visors.IsWornBy(visor, wearer))
-            _popup.PopupEntity(Loc.GetString("tactical-visor-console-power-hint"), wearer, wearer);
     }
 
     [SubscribeLocalEvent]
