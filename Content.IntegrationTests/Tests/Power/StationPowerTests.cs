@@ -72,7 +72,7 @@ public sealed class StationPowerTests : GameTest
         "StarlightPlasma",
         "StarlightSepultum",
         "StarlightRemix",
-        "StarlightDownpour"
+        "StarlightDownpour",
         "StarlightBoxcars"
         #endregion
     ];
