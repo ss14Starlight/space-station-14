@@ -71,6 +71,54 @@
     organ: Vent
 
 - type: entity
+  id: OrganDubiousEmp
+  parent: [OrganHumanHeart]
+  name: gland
+  description: Suspicious alien gland, replaces the heart.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Cyberlimbs/dubious-organs.rsi
+    state: emp
+  - type: AbductorOrgan
+    organ: Emp
+
+- type: entity
+  id: OrganDubiousMindshock
+  parent: [OrganHumanHeart]
+  name: gland
+  description: Suspicious alien gland, replaces the heart.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Cyberlimbs/dubious-organs.rsi
+    state: mindshock
+  - type: AbductorOrgan
+    organ: Mindshock
+
+- type: entity
+  id: OrganDubiousViral
+  parent: [OrganHumanHeart]
+  name: gland
+  description: Suspicious alien gland, replaces the heart.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Cyberlimbs/dubious-organs.rsi
+    state: viral
+  - type: AbductorOrgan
+    organ: Viral
+
+- type: entity
+  id: OrganDubiousSpecies
+  parent: [OrganHumanHeart]
+  name: gland
+  description: Suspicious alien gland, replaces the heart.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Cyberlimbs/dubious-organs.rsi
+    state: species
+  - type: AbductorOrgan
+    organ: Species
+
+- type: entity
   id: RandomOrganDubious
   name: random gland
   description: A random abductor gland.
@@ -93,3 +141,7 @@
       - id: OrganDubiousEgg
       - id: OrganDubiousSpider
       - id: OrganDubiousVent
+      - id: OrganDubiousEmp
+      - id: OrganDubiousMindshock
+      - id: OrganDubiousViral
+      - id: OrganDubiousSpecies

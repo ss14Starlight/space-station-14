@@ -16,7 +16,11 @@ public enum AbductorOrganType : byte
     Gravity,
     Egg,
     Spider,
-    Vent
+    Vent,
+    Emp,
+    Mindshock,
+    Viral,
+    Species
 }
 [Serializable, NetSerializable]
 public enum AbductorArmorModeType : byte

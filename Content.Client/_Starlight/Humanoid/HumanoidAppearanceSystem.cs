@@ -10,6 +10,7 @@ using Content.Shared.Preferences;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -22,6 +23,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IComponentFactory _factory = default!;
 
     public override void Initialize()
     {
@@ -52,8 +54,18 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         }
     }
 
+    // Starlight start
     public void UpdateSprite(Entity<HumanoidAppearanceComponent, SpriteComponent> entity) // Starlight-edit: Make public so things like tippy can force this
     {
+        if (_prototypeManager.TryIndex<SpeciesPrototype>(entity.Comp1.Species, out var speciesProto) &&
+            _prototypeManager.TryIndex<EntityPrototype>(speciesProto.Prototype, out var mobProto) &&
+            mobProto.TryComp<HumanoidAppearanceComponent>(out var protoHumanoid, _factory))
+        {
+            entity.Comp1.MarkingsDisplacement =
+                new Dictionary<HumanoidVisualLayers, DisplacementData>(protoHumanoid.MarkingsDisplacement);
+        }
+    // Starlight end
+
         UpdateLayers(entity);
         ApplyMarkingSet(entity);
 
