@@ -1,7 +1,7 @@
 - type: entity
   parent: [BaseItem, BaseEngineeringContraband ]
   id: AmmoSawBlade
-  name: saw blade
+  name: saw blades
   description: A steel rotary blade for heavy duty cutting..... do we even still use those?
   components:
   - type: Item
@@ -44,3 +44,12 @@
   - type: Stack
     stackType: SawBlade
     count: 5
+
+- type: entity
+  parent: AmmoSawBlade
+  id: AmmoSawBlade1
+  name: saw blade
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1

@@ -37,7 +37,7 @@
 - type: latheRecipe
   parent: BaseToolRecipe
   id: SawBlade
-  result: AmmoSawBlade
+  result: AmmoSawBlade1
   completetime: 3
   materials:
     Steel: 100

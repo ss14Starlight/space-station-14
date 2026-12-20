@@ -286,10 +286,10 @@
 
 - type: latheRecipe
   id: SawBladetider
-  result: AmmoSawBlade
+  result: AmmoSawBlade1
   completetime: 6
   materials:
-    Steel: 200
+    Steel: 150
 
 
 # MAKESHIFT MODULES

@@ -285,7 +285,7 @@
     size: Large
   - type: AmmoCounter
   - type: Gun
-    fireRate: 1
+    fireRate: 0.6
     maxAngle: 10
     minAngle: 0
     selectedMode: SemiAuto
