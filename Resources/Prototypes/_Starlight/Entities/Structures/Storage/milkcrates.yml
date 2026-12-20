@@ -166,7 +166,7 @@
   id: SyndicateMilkCrate
   parent: [BaseRecordCrate, BaseSyndicateContraband]
   name: syndicate milk crate
-  description: A blood-red plastic milk crate for filing away records. Nanotrasen would rather you didn't listen to these.
+  description: A blood-red plastic milk crate for filing away records. NanoTrasen would rather you didn't listen to these.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Storage/milkcrate.rsi

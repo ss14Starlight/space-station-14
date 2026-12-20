@@ -1,0 +1,39 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: CombatRemote # Tag: used on the RemoteSignallerCombat
+
+- type: Tag
+  id: EmergencyWelder
+
+- type: Tag
+  id: GasTank
+
+- type: Tag
+  id: HandheldEngineeringMonitor #CE's handheld monitor
+
+- type: Tag
+  id: HighTierCell #Blacklist for stunprod, used by the hyper and microreactor.
+
+- type: Tag
+  id: Labelable
+
+- type: Tag
+  id: LabellerRefillPaper
+
+- type: Tag
+  id: Lighters
+
+- type: Tag
+  id: NotLabelable
+
+- type: Tag
+  id: PowerCellTiny
+
+- type: Tag
+  id: PrototypeJawsOfLife
+
+- type: Tag
+  id: Stamp
+
+- type: Tag
+  id: SyndicateJawsOfLife

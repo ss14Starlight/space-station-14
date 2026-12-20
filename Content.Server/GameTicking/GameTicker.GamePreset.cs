@@ -359,6 +359,13 @@ public sealed partial class GameTicker
         });
 
         _taskManager.BlockWaitOnTask(task);
+
+        // Starlight-start
+        _replayRoundPlayerInfo = null;
+        _replayRoundText = null;
+        _replayCardsText = null;
+        // Starlight-end
+
         RoundId = task.GetAwaiter().GetResult();
     }
 }

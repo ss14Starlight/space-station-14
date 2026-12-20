@@ -1,8 +1,8 @@
 using System.Numerics;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client.Graphics;
 using Content.Shared.Ghost;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
@@ -21,8 +21,8 @@ public sealed partial class HalfBrightOverlay : Robust.Client.Graphics.Overlay
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private ILightManager _lightManager = default!;
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    private readonly RemoteControlInterface _remoteControl = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
@@ -38,6 +38,7 @@ public sealed partial class HalfBrightOverlay : Robust.Client.Graphics.Overlay
         IoCManager.InjectDependencies(this);
         ZIndex = ContentZIndex;
 
+        _remoteControl = _entMan.System<RemoteControlInterface>();
         _copyShaderInst = _proto.Index(_copyShader).InstanceUnique();
         _halfBrightShaderInst = _proto.Index(_halfBrightShader).InstanceUnique();
     }
@@ -45,11 +46,12 @@ public sealed partial class HalfBrightOverlay : Robust.Client.Graphics.Overlay
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
         var eye = args.Viewport.Eye;
-        if (eye == null || !eye.DrawLight || !_lightManager.Enabled || !_lightManager.DrawLighting)
-            return false;
-
-        // Never brighten a living player's view, even if a detach was missed.
-        if (_player.LocalEntity is not { } local || !_entMan.HasComponent<GhostComponent>(local))
+        if (eye == null
+            || !eye.DrawLight
+            || !_lightManager.Enabled
+            || !_lightManager.DrawLighting
+            || !_remoteControl.TryGetViewportEntity(args, out var viewer)
+            || !_entMan.HasComponent<GhostComponent>(viewer))
             return false;
 
         return _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;

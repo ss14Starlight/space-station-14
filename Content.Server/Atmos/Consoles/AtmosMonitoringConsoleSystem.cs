@@ -18,6 +18,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.NodeContainer;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 

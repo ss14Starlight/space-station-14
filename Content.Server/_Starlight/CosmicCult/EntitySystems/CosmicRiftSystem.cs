@@ -1,6 +1,6 @@
 using Content.Server.Actions;
 using Content.Server.Antag;
-using Content.Server.Atmos.Components;
+using Content.Shared._Starlight.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Popups;
 using Content.Shared._Starlight.CosmicCult;
@@ -228,8 +228,9 @@ public sealed partial class CosmicRiftSystem : EntitySystem
         comp.CosmicGlareStun = TimeSpan.FromSeconds(1);
         comp.CosmicImpositionDuration = TimeSpan.FromSeconds(7.4);
         comp.CosmicBlankDuration = TimeSpan.FromSeconds(26);
-        comp.CosmicBlankDelay = TimeSpan.FromSeconds(0.4);
+        comp.CosmicBlankDelay = CosmicCultComponent.EmpoweredCosmicBlankDelay;
         comp.Respiration = false;
+        Dirty(uid, comp);
         EnsureComp<PressureImmunityComponent>(args.User);
         EnsureComp<TemperatureImmunityComponent>(args.User);
         _popup.PopupCoordinates(

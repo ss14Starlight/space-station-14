@@ -51,7 +51,7 @@
         Slash: -0.05
         Piercing: -0.05
   - type: Thirst
-    baseDecayRate: 0.3
+    baseDecayRate: 0.12
   - type: Icon
     sprite: _Starlight/Mobs/Species/Experiment/parts.rsi
     state: full

@@ -1,12 +1,13 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Audio;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Electrocution;
 
 /// <summary>
 ///     Component for things that shock users on touch.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class ElectrifiedComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -105,6 +106,21 @@ public sealed partial class ElectrifiedComponent : Component
     [DataField, AutoNetworkedField]
     public float ShockTime = 5f;
 
+    /// <summary>
+    /// Delay between consecutive shocks
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan? ShockDelay;
+
+    /// <summary>
+    /// When the entity will be able to shock again
+    /// </summary>
+    [DataField(customTypeSerializer:typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    public TimeSpan? NextShock;
+
+    /// <summary>
+    /// Base conductivity, is combined coefficient of electrocution targets to check if electrocution attempts works.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public float SiemensCoefficient = 1f;
 

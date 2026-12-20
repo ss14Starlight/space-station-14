@@ -3,6 +3,7 @@
   constructionEntries:
     - !Remove MachineFrame
     - !Remove Computer
+    - DiagonalGirder
   categoryEntries:
     - !Remove Pipes
     - Atmospheric

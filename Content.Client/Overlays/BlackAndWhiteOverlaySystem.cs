@@ -15,6 +15,7 @@ public sealed partial class BlackAndWhiteOverlaySystem : EquipmentHudSystem<Blac
         base.Initialize();
 
         _overlay = new();
+        RefreshOverlay(); // Starlight
     }
 
     protected override void UpdateInternal(RefreshEquipmentHudEvent<BlackAndWhiteOverlayComponent> component)

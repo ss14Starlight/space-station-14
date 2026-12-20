@@ -116,7 +116,7 @@
     baseDecayRate: 0
   - type: RandomFootstepSound # 1/1000 steps will be a heavy clank. not very subtle.
     sound:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
       params:
         volume: -6
         pitch: 0.7

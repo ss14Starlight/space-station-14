@@ -10,6 +10,7 @@ using Content.Server._Starlight.Shuttles.Systems;
 using Content.Shared._Starlight.Shuttles.Components;
 using Content.Server._Starlight.Shuttles.Components; // _Starlight
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 

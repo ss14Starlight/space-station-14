@@ -4,4 +4,11 @@
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/_Starlight/Items/Handling/matchbox_pickup.ogg
-
+  - type: Storage
+    grid:
+    - 0,0,5,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Matchstick
+        amount: 12

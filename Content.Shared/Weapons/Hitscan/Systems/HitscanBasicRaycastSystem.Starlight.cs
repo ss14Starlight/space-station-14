@@ -1,11 +1,9 @@
-using Content.Shared.Mech.EntitySystems;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Starlight.NullSpace.Components;
 using Content.Shared._Starlight.Weapons.Cover.Components;
 using Content.Shared._Starlight.Weapons.Hitscan.Events;
 using Content.Shared.Damage.Components;
-using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Physics;
 using Content.Shared.Weapons.Hitscan.Components;
@@ -21,7 +19,6 @@ namespace Content.Shared.Weapons.Hitscan.Systems;
 public sealed partial class HitscanBasicRaycastSystem
 {
     [Dependency] private PierceSystem _pierce = default!;
-    [Dependency] private SharedMechSystem _mech = default!;
 
     private RayCastResults? SelectHit(
         Entity<HitscanBasicRaycastComponent> hitscan,
@@ -132,9 +129,6 @@ public sealed partial class HitscanBasicRaycastSystem
         EntityUid? target,
         int seed)
     {
-        if (_mech.TryGetPilotMech(shooter, out var pilot))
-            shooter = pilot.Owner;
-
         var traces = new List<HitscanTrace>();
         int? legSeed = seed;
 

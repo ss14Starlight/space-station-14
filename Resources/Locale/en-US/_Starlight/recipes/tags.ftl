@@ -9,7 +9,6 @@ construction-graph-tag-undamaged-shadekin-core = bright-eye core
 
 construction-graph-tag-fireextinguisher = fire extinguisher
 construction-graph-tag-airtank = any gas tank
-construction-graph-tag-mech-reactor = mech reactor
 
 construction-graph-tag-mime-mask = Mime Mask
 construction-graph-tag-cheap-sunglasses = Cheap Sunglasses
@@ -19,4 +18,6 @@ construction-graph-tag-remote-signaller-adv = an advanced remote signaler
 
 drone-construction-guide-string = Insert a left and right cyborg arm into the drone shell.
 
+construction-recipe-inline-heat-exchanger = inline radiator
+construction-recipe-inline-heat-exchanger-bend = inline radiator bend
 construction-graph-tag-mining-hardsuit = a mining hardsuit

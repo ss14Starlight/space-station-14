@@ -81,3 +81,10 @@
       components:
       - MobState
     maximumDuration: 40m
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectFlashed
+  name: flashed
+  components:
+  - type: Flashed

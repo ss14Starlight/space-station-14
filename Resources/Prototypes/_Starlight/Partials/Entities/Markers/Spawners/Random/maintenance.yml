@@ -2,7 +2,6 @@
   id: MaintToolsTable
   table: !type:GroupSelector
     children:
-    - !type:GroupSelector
-      !CombineIndex:2 children: # Rare tools
-      - id: ClothingEyesTacticalVisor
-        weight: 0.5
+    - !CombineIndex:0 # Common Group
+      children:
+      - id: RadioHandheld # Far Horizons

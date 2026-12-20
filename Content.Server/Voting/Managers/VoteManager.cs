@@ -360,6 +360,11 @@ namespace Content.Server.Voting.Managers
             if (voteType != null && _standardVoteTimeout.TryGetValue(voteType.Value, out timeSpan))
                 return false;
 
+            // Starlight-start
+            if (voteType == StandardVoteType.ExtendLobby && !CanCallExtendLobbyVote())
+                return false;
+            // Starlight-end
+
             // If only one Preset available thats not really a vote
             // Still allow vote if availbable one is different from current one
             if (voteType == StandardVoteType.Preset)

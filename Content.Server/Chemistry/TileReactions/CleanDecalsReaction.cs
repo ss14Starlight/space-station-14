@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Explosion;
 using Content.Server.Decals;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
@@ -41,6 +42,11 @@ public sealed partial class CleanDecalsReaction : ITileReaction
         var decals = decalSystem
             .GetDecalsIntersecting(tile.GridUid, lookupSystem.GetLocalBounds(tile, grid.TileSize).Enlarged(0.5f).Translated(new Vector2(-0.5f, -0.5f)));
         var amount = FixedPoint2.Zero;
+
+        // Starlight-start
+        if (entityManager.System<ExplosionAftermathSystem>().CleanTile(tile.GridUid, tile.GridIndices, 128))
+            amount += CleanCost;
+        // Starlight-end
 
         foreach (var decal in decals)
         {
