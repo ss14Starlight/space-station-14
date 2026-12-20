@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis,Ming,Orwell,Manor,Starboard,Kiloton,Lagan.) Added janicart to janitor.
-    type: Add
-  id: 411135
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Oasis) Removed windoors in mining tech room.
     type: Remove
   id: 411136
@@ -2799,4 +2792,11 @@ Entries:
   id: 411534
   time: '2026-12-19T23:16:54.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7895
+- author: Tjmaxmillion
+  changes:
+  - message: M7s Ventilator.
+    type: Add
+  id: 411535
+  time: '2026-12-20T08:03:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7908
 Order: -1
