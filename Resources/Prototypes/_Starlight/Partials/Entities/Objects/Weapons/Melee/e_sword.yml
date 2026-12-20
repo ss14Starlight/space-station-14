@@ -54,19 +54,19 @@
   id: EnergySword
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: EnergySwordDouble
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: EnergySwordWorn
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: EnergyDaggerLoudBlue

@@ -15,13 +15,13 @@
   id: WeaponLightMachineGunL6
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: WeaponLightMachineGunL6Worn
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: WeaponLightMachineGunL6C

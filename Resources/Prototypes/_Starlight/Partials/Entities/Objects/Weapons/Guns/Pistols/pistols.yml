@@ -26,7 +26,7 @@
   id: WeaponPistolViperWorn
   components:
   - type: Contraband
-    tier: Tier4
+    tier: Tier3
 
 - type: !PartialOnly entity
   id: WeaponPistolEchis
