@@ -54,7 +54,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         SubscribeLocalEvent<AbductorVestComponent, ExaminedEvent>(OnVestExamine);
         SubscribeLocalEvent<AbductorVestComponent, BeingUnequippedAttemptEvent>(OnVestBeingUnequipped);
         SubscribeLocalEvent<AbductorVestComponent, BeingEquippedAttemptEvent>(OnVestBeingEquipped);
-        SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnVestItemSwitched);
+        SubscribeLocalEvent<AbductorVestComponent, ItemSwitchedEvent>(OnVestItemSwitched, after: new[] { typeof(SharedItemSwitchSystem) });
         SubscribeLocalEvent<AbductorVestComponent, GotEmaggedEvent>(OnVestEmagged);
         SubscribeLocalEvent<AbductorConsoleComponent, ComponentShutdown>(OnConsoleShutdown);
         SubscribeLocalEvent<AbductorVestComponent, AfterInteractEvent>(OnVestInteract);
@@ -123,7 +123,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         if (!TryComp<ClothingComponent>(ent.Owner, out var clothingComponent))
             return;
 
-        _clothing.SetEquippedPrefix(ent.Owner, state == AbductorArmorModeType.Combat ? "combat" : null, clothingComponent);
+        _clothing.SetEquippedPrefix(ent.Owner, state == AbductorArmorModeType.Combat ? "combat" : "stealth", clothingComponent);
 
         if (!_net.IsServer)
             return;
@@ -218,6 +218,7 @@ public abstract partial class SharedAbductorSystem : EntitySystem
         var netEntity = GetNetEntity(ent);
         var displacedArmor = console.Armor;
         console.Armor = netEntity;
+        Dirty(args.Target.Value, console);
         ent.Comp.Linked = true;
         Dirty(ent);
 
