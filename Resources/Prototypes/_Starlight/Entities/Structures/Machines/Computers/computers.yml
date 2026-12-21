@@ -990,7 +990,7 @@
 
 - type: entity
   id: ComputerShipyard
-  parent: BaseComputer
+  parent: BaseComputerAiAccess
   name: shipyard console
   description: Used to purchase shuttles.
   components:
@@ -1017,6 +1017,8 @@
     interfaces:
       enum.ShipyardConsoleUiKey.Shipyard:
         type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
   - type: Computer
     board: ShipyardComputerCircuitboard
   - type: PointLight
