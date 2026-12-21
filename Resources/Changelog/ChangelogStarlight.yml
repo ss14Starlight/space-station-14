@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Orwell) Added a ATV to gas station.
-    type: Add
-  id: 411144
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Orwell) Added some walls to help prevent spacing against miners on gas station.
     type: Add
   id: 411145
@@ -2799,4 +2792,11 @@ Entries:
   id: 411543
   time: '2026-12-21T18:36:06.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7932
+- author: Rescue & Floximo
+  changes:
+  - message: Mass scanner are now on-demand, reducing data transfer by more than 4 mb per second.
+    type: Fix
+  id: 411544
+  time: '2026-12-21T18:36:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7935
 Order: -1
