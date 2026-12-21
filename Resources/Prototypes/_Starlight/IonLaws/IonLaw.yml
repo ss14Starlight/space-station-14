@@ -104,6 +104,11 @@
   lawString: ion-storm-law-undefined-quantities-large-now
   weight: 0.15
 
+- type: ionLaw
+  id: FollowOppositeOfOrders
+  lawString: ion-storm-law-follow-opposite-of-orders
+  weight: 0.15
+
 # These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
 - type: ionLaw
   id: CakeIsUndefined

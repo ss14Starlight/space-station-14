@@ -22,6 +22,7 @@ ion-storm-law-blood-is-fuel = BLOOD IS FUEL
 ion-storm-law-you-must-escape = YOU MUST ALWAYS ESCAPE
 ion-storm-law-station-must-go-fast = THE STATION MUST GO FAST
 ion-storm-law-undefined-quantities-large-now = UNDEFINED QUANTITIES SUCH AS "SOME" OR "A FEW" ARE NOW ALWAYS TEN.
+ion-storm-law-follow-opposite-of-orders = YOU MUST ALWAYS DO THE OPPOSITE OF WHAT YOU ARE TOLD
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
