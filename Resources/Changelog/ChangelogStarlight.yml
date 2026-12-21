@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Ming) Changed magistrates locker from bridge to near courthouse.
-    type: Tweak
-  id: 411142
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Fixed some missing tiles under doors.
-    type: Fix
-  id: 411143
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Orwell) Added a ATV to gas station.
     type: Add
   id: 411144
@@ -2799,4 +2785,18 @@ Entries:
   id: 411541
   time: '2026-12-21T18:36:03.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7934
+- author: Teddiousbear, Starverse
+  changes:
+  - message: New job icons for NTNC.
+    type: Add
+  id: 411542
+  time: '2026-12-21T18:36:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7932
+- author: Teddiousbear, Starverse
+  changes:
+  - message: Fixed corpsman loadout.
+    type: Tweak
+  id: 411543
+  time: '2026-12-21T18:36:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7932
 Order: -1
