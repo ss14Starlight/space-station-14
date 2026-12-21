@@ -2,7 +2,7 @@
   id: StarlightPillbug
   mapName: 'Pillbug'
   mapPath: /Maps/_Starlight/Stations/Pillbug.yml
-  minPlayers: 60
+  minPlayers: 50
   maxPlayers: 350
   stations:
     StarlightPillbug:
