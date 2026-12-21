@@ -1,95 +1,4 @@
 Entries:
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Fixed security maints doors being the wrong paint.
-    type: Fix
-  id: 411138
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a sink to janitors closet.
-    type: Add
-  id: 411139
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a crew monitor computer to the front of medical.
-    type: Add
-  id: 411140
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a janitors door to medicals janitor closet room.
-    type: Add
-  id: 411141
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Changed magistrates locker from bridge to near courthouse.
-    type: Tweak
-  id: 411142
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Fixed some missing tiles under doors.
-    type: Fix
-  id: 411143
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added a ATV to gas station.
-    type: Add
-  id: 411144
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added some walls to help prevent spacing against miners on gas station.
-    type: Add
-  id: 411145
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added a ton of NCT dispatch all around station.
-    type: Add
-  id: 411146
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Changed kitchen freezer to use all freezer prototypes.
-    type: Fix
-  id: 411147
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added curtains to robotics surgery bay.
-    type: Add
-  id: 411148
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added a operating computer to IPC repair bay.
-    type: Add
-  id: 411149
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Removed items from borg bar counter.
-    type: Remove
-  id: 411150
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
 - author: adroithill
   changes:
   - message: Allowed NTSF Sextus operatives to be able to open doors normally.
@@ -2799,4 +2708,95 @@ Entries:
   id: 411537
   time: '2026-12-20T13:53:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7913
+- author: Rinary
+  changes:
+  - message: Fixed lags in combat mode.
+    type: Fix
+  id: 411538
+  time: '2026-12-20T19:15:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7923
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can see dead mobs in ghost roles menu.
+    type: Fix
+  id: 411539
+  time: '2026-12-20T19:15:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7923
+- author: Hartlys
+  changes:
+  - message: Increased minimum age of Experiments to that of Nanotrasen's required minimum age.
+    type: Tweak
+  id: 411540
+  time: '2026-12-21T10:10:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7924
+- author: RenMeow1
+  changes:
+  - message: Fixed items held by other players sometimes appearing on the floor or stuck to them, and vanishing when picked up.
+    type: Fix
+  id: 411541
+  time: '2026-12-21T18:36:03.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7934
+- author: Teddiousbear, Starverse
+  changes:
+  - message: New job icons for NTNC.
+    type: Add
+  id: 411542
+  time: '2026-12-21T18:36:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7932
+- author: Teddiousbear, Starverse
+  changes:
+  - message: Fixed corpsman loadout.
+    type: Tweak
+  id: 411543
+  time: '2026-12-21T18:36:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7932
+- author: Rescue & Floximo
+  changes:
+  - message: Mass scanner are now on-demand, reducing data transfer by more than 4 mb per second.
+    type: Fix
+  id: 411544
+  time: '2026-12-21T18:36:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7935
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") There is now a pipe network within the ship that can be used by roaches.
+    type: Add
+  id: 411545
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") There is now a cold nitrogen atmosphere within the ship.
+    type: Add
+  id: 411546
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") The ship now has a name and IFF signature (yeah you aint ever seeing it ingame because the xeno ship is invisible 90% of the time).
+    type: Add
+  id: 411547
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") Reworked the power to be split up and use RTGs.
+    type: Tweak
+  id: 411548
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") DIAGONAL TILES.
+    type: Tweak
+  id: 411549
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Johnny
+  changes:
+  - message: (XM-67 "Progeny") The blast doors are actually connected to buttons, so the borgs arent stuck inside of the core.
+    type: Fix
+  id: 411550
+  time: '2026-12-21T18:58:01.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7916
 Order: -1

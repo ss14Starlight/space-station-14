@@ -1,22 +1,6 @@
 #NTNC FILLS
 
 - type: entity
-  id: ClothingBeltNTNCRigFilledMed
-  parent: ClothingBeltNTNCRig
-  suffix: Filled
-  components:
-    - type: EntityTableContainerFill
-      containers:
-        storagebase: !type:AllSelector
-          children:
-            - id: Handcuffs
-            - id: Handcuffs
-            - id: Stunbaton
-            - id: GrenadeFlashBang
-            - id: TearGasGrenade
-            - id: MedkitCombatFilled
-
-- type: entity
   id: ClothingBeltNTNCRigMarineFilled
   parent: ClothingBeltNTNCRig
   suffix: Filled
