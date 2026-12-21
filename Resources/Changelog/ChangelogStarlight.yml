@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Fixed security maints doors being the wrong paint.
-    type: Fix
-  id: 411138
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a sink to janitors closet.
-    type: Add
-  id: 411139
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Ming) Added a crew monitor computer to the front of medical.
     type: Add
   id: 411140
@@ -2799,4 +2785,18 @@ Entries:
   id: 411537
   time: '2026-12-20T13:53:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7913
+- author: Rinary
+  changes:
+  - message: Fixed lags in combat mode.
+    type: Fix
+  id: 411538
+  time: '2026-12-20T19:15:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7923
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can see dead mobs in ghost roles menu.
+    type: Fix
+  id: 411539
+  time: '2026-12-20T19:15:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7923
 Order: -1
