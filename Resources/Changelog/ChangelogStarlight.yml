@@ -1,20 +1,6 @@
 Entries:
 - author: adroithill
   changes:
-  - message: Allowed NTSF Sextus operatives to be able to open doors normally.
-    type: Fix
-  id: 411151
-  time: '2026-12-06T07:20:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7714
-- author: adroithill
-  changes:
-  - message: Allowed NTSF Sextus operatives to be able to fly shuttles.
-    type: Fix
-  id: 411152
-  time: '2026-12-06T07:20:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7714
-- author: adroithill
-  changes:
   - message: Allowed NTSF Sextus operatives to be able to have anomalies.
     type: Fix
   id: 411153
@@ -2799,4 +2785,18 @@ Entries:
   id: 411550
   time: '2026-12-21T18:58:01.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7916
+- author: Twinkyeater2000
+  changes:
+  - message: Moved highly destructive syndicate gear to T4 contraband.
+    type: Tweak
+  id: 411551
+  time: '2026-12-21T22:55:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7892
+- author: Twinkyeater2000
+  changes:
+  - message: Outlier contraband tweaks.
+    type: Tweak
+  id: 411552
+  time: '2026-12-21T22:55:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7892
 Order: -1
