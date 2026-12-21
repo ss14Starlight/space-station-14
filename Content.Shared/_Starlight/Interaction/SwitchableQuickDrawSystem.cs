@@ -24,7 +24,11 @@ public sealed partial class SwitchableQuickDrawSystem : EntitySystem
                 ? Loc.GetString("quick-draw-switch-extract")
                 : Loc.GetString("quick-draw-switch-unequip"),
 
-            Act = () => component.ForceQuickDraw = !component.ForceQuickDraw
+            Act = () =>
+            {
+                component.ForceQuickDraw = !component.ForceQuickDraw;
+                Dirty(uid, component);
+            }
         });
     }
 }

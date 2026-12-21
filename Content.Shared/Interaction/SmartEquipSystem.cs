@@ -159,7 +159,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
 
                 _hands.TryPickup(uid, slotItem, handsComp: hands);
                 return;
-            } 
+            }
             // Starlight End
             switch (handItem)
             {

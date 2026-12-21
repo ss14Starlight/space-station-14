@@ -89,7 +89,6 @@
       - ShellShotgun
     quickInsert: false
     clickInsert: false
-    
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
