@@ -57,7 +57,7 @@
     back: ClothingBackpackNTNCMarineFill
     shoes: ClothingShoesBootsJackFilled
     outerClothing: ClothingOuterVestNTNC
-    id: NTNCCSPDA
+    id: NTNCMedicSL
     head: ClothingHeadHatBeretBlueShield
     neck: ClothingNeckMantleDecoratedMarineSergeant
     eyes: ClothingEyesGlassesNTNC
@@ -75,7 +75,7 @@
     back: ClothingBackpackNTNCMarineFill
     shoes: ClothingShoesBootsJackFilled
     outerClothing: ClothingOuterVestNTNC
-    id: NTNCCSPDA
+    id: NTNCMedicOfficer
     head: ClothingHeadHatBeretBlueShield
     neck: ClothingNeckMantleDecoratedMarineMajor
     eyes: ClothingEyesGlassesNTNC
