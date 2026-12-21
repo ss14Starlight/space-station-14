@@ -4,6 +4,7 @@
 
 - type: !PartialOnly listing
   id: uplinkRiggedBoxingGloves
-  Telecrystal: 4 # Starlight
+  cost:
+   Telecrystal: 4 # Starlight
   categories:
   - UplinkWeaponry
