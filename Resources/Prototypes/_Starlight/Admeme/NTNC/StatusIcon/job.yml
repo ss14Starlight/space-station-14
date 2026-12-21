@@ -4,7 +4,7 @@
   icon:
     sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
     state: captain
-  jobName: job-name-ntncmarineofficer
+  jobName: job-name-ntncblueshield-officer
   tags:
     - JobIconCentComm
 
