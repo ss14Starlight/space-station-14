@@ -36,7 +36,7 @@ public sealed partial class AlignFluidDuctLayers : SnapgridCenter
 
     private const float SearchBoxSize = 2f;
     private EntityCoordinates _unalignedMouseCoords = default;
-    private const float MouseDeadzoneRadius = 0.177f;
+    private const float MouseDeadzoneRadius = 0.125f;
 
     private Color _guideColor = new Color(0, 0, 0.5785f);
     // Carpmosia-start - 5 pipe layers

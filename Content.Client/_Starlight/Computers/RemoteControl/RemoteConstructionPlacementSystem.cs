@@ -120,12 +120,12 @@ public sealed partial class RemoteConstructionPlacementSystem : EntitySystem
         if (prototype.PlacementMode is not ("AlignAtmosPipeLayers" or "AlignFluidDuctLayers")
             || prototype.AlternativePrototypes.Length == 0)
             return (location, prototype);
-        
+
 
         var layer = GetPipeLayer(rawLocal - snapped, grid);
         if (prototype.PlacementMode != "AlignAtmosPipeLayers"){
             layer=GetDuctLayer(rawLocal - snapped, grid);}
-        
+
         if ((int) layer >= prototype.AlternativePrototypes.Length
             || !_prototypeManager.TryIndex(prototype.AlternativePrototypes[(int) layer], out ConstructionPrototype? alternative))
             return (location, prototype);
@@ -150,7 +150,7 @@ public sealed partial class RemoteConstructionPlacementSystem : EntitySystem
 
     private AtmosPipeLayer GetDuctLayer(Vector2 mouseOffset, EntityUid grid)
     {
-        const float InnerRadius = 0.177f;
+        const float InnerRadius = 0.125f;
         var distance = mouseOffset.Length();
         if (distance <= InnerRadius)
             return AtmosPipeLayer.Primary;
