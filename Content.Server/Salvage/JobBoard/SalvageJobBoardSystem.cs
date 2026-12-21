@@ -194,7 +194,7 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
             while (computerQuery.MoveNext(out var uid, out _))
             {
                 var message = Loc.GetString("job-board-radio-announce", ("rank", FormattedMessage.RemoveMarkupPermissive(Loc.GetString(newRank.Title))));
-                _radio.SendRadioMessage(uid, message, UnlockChannel, uid, null, false); // Starlight
+                _radio.SendRadioMessage(uid, message, UnlockChannel, uid, escapeMarkup: false); // Starlight
                 break;
             }
 

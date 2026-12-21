@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Starlight.Objectives.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared._Starlight.Objectives.ObjectivePicker;
@@ -7,7 +8,73 @@ namespace Content.Server._Starlight.Objectives.ObjectivePicker;
 
 public sealed partial class AntagRandomObjectivesSystem
 {
+    [Dependency] private FirestakeConditionSystem _firestakeConditions = default!;
+
     private readonly float _unlockRequirement = .75f; // The fraction of objectives that need to be completed before unlocking the next batch.
+
+    /// <summary>
+    /// Moves the objective picker to the successor, transferring all picker state and pending offers.
+    /// Call this after the successor has inherited the assigned objectives.
+    /// </summary>
+    public void TransferPicker(Entity<ObjectivePickerConfigurationComponent?> previous, Entity<MindComponent> successor)
+    {
+        if (!Resolve(previous, ref previous.Comp, logMissing: false) ||
+            HasComp<ObjectivePickerConfigurationComponent>(successor))
+            return;
+
+        var old = previous.Comp;
+        var config = new ObjectivePickerConfigurationComponent
+        {
+            Rule = old.Rule,
+            Weights = old.Weights,
+            StoryWeights = old.StoryWeights,
+            StoryObjectiveCount = old.StoryObjectiveCount,
+            PreferredOptions = old.PreferredOptions,
+            MinimumDifficulty = old.MinimumDifficulty,
+            SelectionDelay = old.SelectionDelay,
+            MulliganUsed = old.MulliganUsed,
+            Finished = true,
+            CurrentBatch = old.CurrentBatch,
+            CompletedObjectives = old.CompletedObjectives,
+            BatchUnlocked = old.BatchUnlocked,
+        };
+        AddComp(successor, config);
+
+        if (!old.Finished && TryComp<PotentialObjectivesComponent>(previous, out var pending))
+        {
+            var offers = new PotentialObjectivesComponent
+            {
+                ObjectiveOptions = pending.ObjectiveOptions,
+                Difficulties = pending.Difficulties,
+                AutoSelectionDelay = pending.AutoSelectionDelay,
+                AutoSelectionTime = pending.AutoSelectionTime,
+                MaxChoices = pending.MaxChoices,
+                MinChoices = pending.MinChoices,
+                MinimumDifficulty = pending.MinimumDifficulty,
+                MulliganUsed = pending.MulliganUsed,
+                RetainedObjective = pending.RetainedObjective,
+            };
+            config.Finished = false;
+            config.DeferredTargets = old.DeferredTargets;
+            foreach (var id in offers.ObjectiveOptions.Keys)
+                _firestakeConditions.TransferOwner(GetEntity(id), previous, successor); // we have to do this specifically so this doesn't "reroll" the zone/target count
+
+            pending.ObjectiveOptions = [];
+            old.Finished = true;
+            RemComp(previous, pending);
+            UpdateOfferState(successor, successor.Comp, offers, CountAssignedObjectives(successor), config);
+            AddComp(successor, offers);
+        }
+
+        RemComp(previous, old);
+        RemComp<ObjectivePickerProgressComponent>(previous);
+
+        var progress = EnsureComp<ObjectivePickerProgressComponent>(successor);
+        progress.CanPickMore = config.Finished && config.BatchUnlocked;
+        Dirty(successor, progress);
+        UpdateProgression(successor, successor.Comp, config);
+    }
+
     private void RecordConfirmedBatch(EntityUid mindId, ObjectivePickerConfigurationComponent config,
         IEnumerable<NetEntity> selected)
     {

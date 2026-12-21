@@ -16,6 +16,7 @@ public sealed partial class ThermalSightOverlaySystem : EquipmentHudSystem<Therm
         base.Initialize();
 
         _temperatureOverlay = new();
+        _temperatureOverlay.SetViewerActivity(viewer => IsActiveForViewer(viewer)); // Starlight
     }
 
     protected override void UpdateInternal(RefreshEquipmentHudEvent<ThermalSightComponent> component)

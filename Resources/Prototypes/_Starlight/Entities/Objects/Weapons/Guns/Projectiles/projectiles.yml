@@ -192,7 +192,7 @@
       types:
         Radiation: 20
     impactEffect: BulletImpactEffectDisabler
-    ignoreShooter: false
+    delayToAcknowledgeShooter: 0
     armingTime: 0.5
   - type: TimedDespawn
     lifetime: 10
@@ -544,6 +544,23 @@
     ensnareFreedPrototype: BolaWeakened
     canMoveBreakout: true
     maxEnsnares: 1
+
+- type: entity
+  parent: BulletAcid
+  id: BulletTurretHarm
+  name: soul spit
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Projectile
+      damage:
+        types:
+          Poison: 10
+    - type: Sprite
+      sprite: Objects/Weapons/Guns/Projectiles/xeno_toxic.rsi
+      layers:
+        - state: xeno_toxic
+    - type: Ammo
+      muzzleFlash: null
 
 - type: entity
   id: CosmicLambdaBeam

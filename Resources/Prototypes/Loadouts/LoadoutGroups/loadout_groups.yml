@@ -352,6 +352,12 @@
   - TieDye
   - VintageClothes
   - MaidOutfit # Starlight
+  - SleekTurtleneckBlack # Starlight
+  - SleekTurtleneckGrey # Starlight
+  - SleekTurtleneckNavy # Starlight
+  - SleekTurtleneckBurgundy # Starlight
+  - SleekTurtleneckGreen # Starlight
+  - SleekTurtleneckCamel # Starlight
 
 
 - type: loadoutGroup

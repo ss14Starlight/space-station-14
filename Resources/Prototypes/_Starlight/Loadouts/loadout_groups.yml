@@ -171,6 +171,7 @@
   - SyndieCap
   - GreyFedoraA
   - SolidHeadband
+  - AssistantTacticalMaidHeadband
   - GreytideBizarreAdventures
   - BrimHat
   - FeatheredHat
@@ -286,6 +287,8 @@
   minLimit: 0
   loadouts:
     - NanoTrasenRepresentativeCloak
+    - NanoTrasenRepresentativeExecutiveCloak
+    - NanoTrasenRepresentativeOperationsCloak
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
@@ -809,6 +812,8 @@
   - BotanistHead
   - BotanistBandana
   - ChefHead
+  - ServiceWorkerSolidHeadband
+  - ServiceWorkerTacticalMaidHeadband
 
 - type: loadoutGroup
   id: ServiceWorkerJumpsuit
