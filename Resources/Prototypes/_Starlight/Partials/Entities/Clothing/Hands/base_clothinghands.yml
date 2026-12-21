@@ -19,4 +19,7 @@
         Blunt: 0.1
     soundHit:
       path: /Audio/Items/snap.ogg
+      params:
+        variation: 0.125
+        volume: -1.5
     mustBeUnEquippedToUse: true
