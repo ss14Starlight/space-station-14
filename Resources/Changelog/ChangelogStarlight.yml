@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Ming) Added a janitors door to medicals janitor closet room.
-    type: Add
-  id: 411141
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Ming) Changed magistrates locker from bridge to near courthouse.
     type: Tweak
   id: 411142
@@ -2799,4 +2792,11 @@ Entries:
   id: 411540
   time: '2026-12-21T10:10:05.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7924
+- author: RenMeow1
+  changes:
+  - message: Fixed items held by other players sometimes appearing on the floor or stuck to them, and vanishing when picked up.
+    type: Fix
+  id: 411541
+  time: '2026-12-21T18:36:03.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7934
 Order: -1
