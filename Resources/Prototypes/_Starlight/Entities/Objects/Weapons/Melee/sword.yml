@@ -172,12 +172,11 @@
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Melee/tidebreaker.rsi
   - type: MeleeWeapon
-    attackRate: 0.75
+    attackRate: 0.80
     damage:
       types:
         Slash: 20
-        Structural: 20
-        Blunt : 2
+        Structural: 22
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Item
