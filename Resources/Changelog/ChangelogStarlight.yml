@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Ming) Added a crew monitor computer to the front of medical.
-    type: Add
-  id: 411140
-  time: '2026-12-05T21:36:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7674
-- author: Cvlancer
-  changes:
   - message: (Ming) Added a janitors door to medicals janitor closet room.
     type: Add
   id: 411141
@@ -2799,4 +2792,11 @@ Entries:
   id: 411539
   time: '2026-12-20T19:15:40.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7923
+- author: Hartlys
+  changes:
+  - message: Increased minimum age of Experiments to that of Nanotrasen's required minimum age.
+    type: Tweak
+  id: 411540
+  time: '2026-12-21T10:10:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7924
 Order: -1
