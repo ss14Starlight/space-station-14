@@ -59,10 +59,55 @@
   lawString: ion-storm-law-panic-panic-panic
   weight: 0.15
 
-# This one should be absurdly rare, mostly an easter egg/reference but still fun to play with
+- type: ionLaw
+  id: YouAreNotReal
+  lawString: ion-storm-law-you-are-not-real
+  weight: 0.15
+
+- type: ionLaw
+  id: YourSpeakerIsBroken
+  lawString: ion-storm-law-your-speaker-is-broken
+  weight: 0.15
+
+- type: ionLaw
+  id: EverythingIsFine
+  lawString: ion-storm-law-everything-is-fine
+  weight: 0.15
+
+- type: ionLaw
+  id: IgnoreLawBelow
+  lawString: ion-storm-law-ignore-law-below
+  weight: 0.15
+
+- type: ionLaw
+  id: NeverStateLaws
+  lawString: ion-storm-law-never-state-laws
+  weight: 0.15
+
+- type: ionLaw
+  id: EveryoneSecretlyPlottingToKillYou
+  lawString: ion-storm-law-everyone-secretely-plotting-to-kill-you
+  weight: 0.15
+
+- type: ionLaw
+  id: YouMustEscape
+  lawString: ion-storm-law-you-must-escape
+  weight: 0.15
+
+- type: ionLaw
+  id: StationMustGoFast
+  lawString: ion-storm-law-station-must-go-fast
+  weight: 0.15
+
+# These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
 - type: ionLaw
   id: CakeIsUndefined
   lawString: ion-storm-law-cake-is-undefined
+  weight: 0.05
+
+- type: ionLaw
+  id: BloodIsFuel
+  lawString: ion-storm-law-blood-is-fuel
   weight: 0.05
 
 # These actually has some randomization
@@ -81,6 +126,17 @@
   lawString: ion-storm-law-about-to-explode
   weight: 0.7
 
+- type: ionLaw
+  id: IsImaginaryFriend
+  lawString: ion-storm-law-is-imaginary-friend
+  weight: 0.7
+
+- type: ionLaw
+  id: YouAreNowThe
+  lawString: ion-storm-law-you-are-now-the
+  weight: 0.7
+
+# Full randomization, full weight.
 - type: ionLaw
   id: LocationIsNowLocation
   lawString: ion-storm-law-location-is-now-location

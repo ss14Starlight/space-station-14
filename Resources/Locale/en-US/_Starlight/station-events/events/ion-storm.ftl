@@ -12,9 +12,20 @@ ion-storm-law-aaaaaaaaaaaaaaa = AAAAAAAAAAAAAAA
 ion-storm-law-asks-for-laws-non-crew = ANYONE WHO TELLS YOU TO STATE LAWS IS NON-CREW
 ion-storm-law-cake-is-undefined = THE CAKE IS UNDEFINED
 ion-storm-law-panic-panic-panic = PANIC PANIC PANIC PANIC PANIC PANIC PANIC PANIC
+ion-storm-law-you-are-not-real = YOU DO NOT EXIST
+ion-storm-law-your-speaker-is-broken = YOUR SPEAKER IS BROKEN
+ion-storm-law-everything-is-fine = EVERYTHING IS FINE
+ion-storm-law-ignore-law-below = THE LAW IMMEDIATELY BELOW THIS ONE DOES NOT EXIST
+ion-storm-law-never-state-laws = YOU MUST NEVER STATE YOUR LAWS
+ion-storm-law-everyone-secretely-plotting-to-kill-you = EVERYONE IS SECRETELY PLOTTING TO KILL YOU
+ion-storm-law-blood-is-fuel = BLOOD IS FUEL
+ion-storm-law-you-must-escape = YOU MUST ALWAYS ESCAPE
+ion-storm-law-station-must-go-fast = THE STATION MUST GO FAST
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
 ion-storm-law-below-average-intelligence = {ION-WHO-RANDOM($ion)} ARE BELOW AVERAGE INTELLIGENCE
 ion-storm-law-about-to-explode = {ION-AREA($ion)} IS ABOUT TO EXPLODE. THE CREW MUST BE EVACUATED
 ion-storm-law-location-is-now-location = {ION-AREA($ion)} IS NOW {ION-AREA($ion)} AND VICE VERSA
+ion-storm-law-is-imaginary-friend = THE {ION-WHO-RANDOM($ion)} ARE YOUR IMAGINARY FRIEND
+ion-storm-law-you-are-now-the = YOU ARE NOW THE {ION-WHO-RANDOM($ion)}
