@@ -1,0 +1,39 @@
+- type: alertCategory
+  id: MechIntegrity
+
+- type: alertCategory
+  id: MechCharge
+
+- type: alert
+  id: MechIntegrity
+  category: MechIntegrity
+  icons:
+  - sprite: /Textures/_Starlight/Interface/Alerts/mech_integrity.rsi
+    state: health0
+  - sprite: /Textures/_Starlight/Interface/Alerts/mech_integrity.rsi
+    state: health1
+  - sprite: /Textures/_Starlight/Interface/Alerts/mech_integrity.rsi
+    state: health2
+  - sprite: /Textures/_Starlight/Interface/Alerts/mech_integrity.rsi
+    state: health3
+  - sprite: /Textures/_Starlight/Interface/Alerts/mech_integrity.rsi
+    state: health4
+  name: alerts-mech-integrity-name
+  description: alerts-mech-integrity-desc
+  minSeverity: 0
+  maxSeverity: 4
+  clientHandled: true
+
+- type: alert
+  parent: BorgBattery
+  id: MechCharge
+  category: MechCharge
+  name: alerts-mech-charge-name
+  description: alerts-mech-charge-desc
+
+- type: alert
+  parent: BorgBatteryNone
+  id: MechNoCell
+  category: MechCharge
+  name: alerts-mech-no-cell-name
+  description: alerts-mech-no-cell-desc

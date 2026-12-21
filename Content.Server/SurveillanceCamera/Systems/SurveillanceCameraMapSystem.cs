@@ -43,6 +43,15 @@ public sealed partial class SurveillanceCameraMapSystem : EntitySystem
             }
         }
 
+        // Starlight-start: batch same-grid moves (SurveillanceCameraMapSystem.Throttle.cs).
+        // Moving xenoborg cameras otherwise re-send the whole grid's camera map every tick.
+        if (newGridUid is not null && oldGridUid == newGridUid)
+        {
+            QueueMarkerMove(uid);
+            return;
+        }
+        // Starlight-end
+
         if (newGridUid is not null && !Terminating(newGridUid.Value))
             UpdateCameraMarker((uid, comp));
     }

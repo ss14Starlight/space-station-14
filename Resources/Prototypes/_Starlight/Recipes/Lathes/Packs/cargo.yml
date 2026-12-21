@@ -14,6 +14,7 @@
   - ClothingOuterVestTank
   - HandheldStationMap
   - HandLabeler
+  - RadioHandheld
 
 - type: latheRecipePack
   id: StarlightCargoDynamic

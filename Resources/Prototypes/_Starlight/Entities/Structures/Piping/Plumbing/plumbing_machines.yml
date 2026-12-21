@@ -429,6 +429,7 @@
   name: plumbing reactor
   description: Pulls target reagents in up to configured quantities from its inlet and triggers reactions. Requires power.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     layers:
@@ -529,6 +530,7 @@
   name: plumbing smart dispenser
   description: Pulls in all reagents from its inlets and stores up to 240u of each type. Use a labeled container to auto-dispense a matching reagent, or use a refillable container on it to manually dispense. Requires power to auto-dispense.
   components:
+  - type: StationAiWhitelist
   - type: Transform
     noRot: true
   - type: Sprite
@@ -642,6 +644,7 @@
   name: plumbing pill press
   description: Pulls in reagents and presses them into pills or patches at a configurable dosage. Has optional mixing inlets for ratio-controlled mixing. Requires power.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     layers:
@@ -751,6 +754,7 @@
   name: plumbing filter
   description: Filters up to 10 specific reagents from a duct network. Filtered reagents are sent to the side outlet while other reagents passthrough.
   components:
+  - type: StationAiWhitelist
   - type: Physics
     bodyType: Static
     canCollide: false
@@ -894,6 +898,7 @@
   name: inline plumbing filter
   description: Sits inline on a duct run and draws up to 10 specific reagents off it, holding 10u of each. Everything else is left on the network.
   components:
+  - type: StationAiWhitelist
   - type: Physics
     bodyType: Static
     canCollide: false
@@ -974,6 +979,7 @@
   name: plumbing synthesizer
   description: Generates basic reagents using power from an internal battery.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     noRot: false
@@ -1044,9 +1050,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist:
-          tags:
-          - MechReactor
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot
