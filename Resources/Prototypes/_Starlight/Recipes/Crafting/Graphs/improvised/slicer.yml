@@ -1,5 +1,5 @@
 - type: constructionGraph
-  id: SlicerGraph
+  id: WeaponSlicerGraph
   start: start
   graph:
   - node: start

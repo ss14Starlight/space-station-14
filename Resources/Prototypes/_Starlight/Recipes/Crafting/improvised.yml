@@ -544,7 +544,7 @@
 
 - type: construction
   id: WeaponSlicerGraph
-  graph: SlicerGraph
+  graph: WeaponSlicerGraph
   startNode: start
   targetNode: slicer
   category: construction-category-weapons

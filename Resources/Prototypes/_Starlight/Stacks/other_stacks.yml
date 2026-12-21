@@ -57,5 +57,5 @@
 - type: stack
   id: SawBlade
   name: stack-sawblade
-  spawn: AmmoSawBlade
+  spawn: AmmoSawBlade1
   maxCount: 5

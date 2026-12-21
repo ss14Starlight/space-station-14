@@ -218,7 +218,7 @@ crafting-menu-text-molo = a timeless classic for any malcontent, anarchy in the 
 construction-graph-tag-drink-bottle = any large glass bottle
 
 crafting-menu-text-slicer = A makeshift saw blade launcher.
-construction-graph-oxytank = any gas tank.
+construction-graph-oxytank = any gas tank
 
 crafting-menu-text-crossbow = An ingenious magnetic crossbow design, the weapon of the free man.
 construction-graph-signaltrigger = A signal trigger
