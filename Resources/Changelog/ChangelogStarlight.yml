@@ -1,11 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: Remote control supports now contextual overlays (blinding, health bars, smelling are such overlays).
-    type: Add
-  id: 411155
-  time: '2026-12-06T07:41:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7662
 - author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
   changes:
   - message: Added a new sprite for the xenoborg laser cannon.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411554
   time: '2026-12-22T06:29:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7927
+- author: Scarlet.
+  changes:
+  - message: Added blackstar pattern team visor version 1 and 2.
+    type: Add
+  id: 411555
+  time: '2026-12-22T06:52:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7907
 Order: -1
