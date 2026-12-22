@@ -124,6 +124,7 @@
   lawString: ion-storm-law-you-are-blind
   weight: 0.15
 
+- type: ionLaw
   id: YouHaveNoObjectPermanence
   lawString: ion-storm-law-you-have-no-object-permanence
   weight: 0.15
