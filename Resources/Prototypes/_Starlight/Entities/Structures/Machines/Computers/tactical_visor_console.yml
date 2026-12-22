@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseComputer
+  id: ComputerTacticalVisorAdministration
+  name: visor administration console
+  description: Registers field visors and assigns their wearers to squads. Tap the console with a visor to register it.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: crew
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: Computer
+    board: TacticalVisorAdministrationCircuitboard
+  - type: TacticalVisorConsole
+  - type: ActivatableUI
+    key: enum.TacticalVisorUiKey.Administration
+  - type: UserInterface
+    interfaces:
+      enum.TacticalVisorUiKey.Administration:
+        type: TacticalVisorConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

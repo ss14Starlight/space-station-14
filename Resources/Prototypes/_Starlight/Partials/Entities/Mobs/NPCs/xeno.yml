@@ -19,6 +19,17 @@
   - type: Tag
     tags:
       - Xeno
+  - type: Vocal
+    sounds:
+      Male: UnisexXeno
+      Female: UnisexXeno
+      Unsexed: UnisexXeno
+  - type: BodyEmotes
+    soundsId: UnisexXeno
+  - type: Speech
+    speechSounds: UnisexXeno
+    allowedEmotes: ['Scream', 'Crying', 'Hisses', 'Purr', 'Growl', 'Scree']
+    restrictVocalEmotesToAllowed: true
 
 - type: !PartialOnly entity
   id: MobXenoLonePraetorianNoGhost

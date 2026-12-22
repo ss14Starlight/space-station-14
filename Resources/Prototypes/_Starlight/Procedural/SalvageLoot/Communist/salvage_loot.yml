@@ -198,12 +198,6 @@
         - proto: AmmoTechFabCircuitboard
           cost: 15
         - proto: NuclearBombKeg
-        - proto: MechReactorBurnout
-          cost: 10
-        - proto: MechReactorCavalier
-          cost: 13
-        - proto: MechReactorMicro
-          cost: 10
         - proto: Weaponpkashotgun
           cost: 10
         - proto: PKAUpgradeFireRateExp

@@ -11,6 +11,7 @@
 - type: latheRecipePack
   id: StarlightSalvageToolsStatic
   recipes:
+    - VoiceSensor
     - Wirecutter
     - Screwdriver
     - Welder
@@ -19,4 +20,7 @@
     - Multitool
     - FlashlightLantern
     - HandheldGPSBasic
+    - UtilityBelt
     - HandheldStationMap
+    - HandLabeler
+    - RadioHandheld

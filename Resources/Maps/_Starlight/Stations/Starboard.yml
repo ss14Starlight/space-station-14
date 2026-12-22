@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/02/2026 16:49:57
-  entityCount: 42952
+  entityCount: 42951
 maps:
 - 1
 grids:
@@ -234832,16 +234832,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 56.510406,34.54403
-- proto: RipleyMKIIChassis
-  entities:
-  - uid: 33853
-    components:
-    - type: Transform
-      parent: 2
-      pos: 55.5,35.5
-    - type: Construction
-      step: 4
-      edge: 0
 - proto: RitualDagger
   entities:
   - uid: 33854
