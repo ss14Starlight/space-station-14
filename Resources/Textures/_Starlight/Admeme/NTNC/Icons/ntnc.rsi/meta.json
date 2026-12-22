@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright",
+  "size": {
+    "x": 8,
+    "y": 8
+  },
+  "states": [
+    {
+      "name": "captain",
+      "copyright" : "Starverse"
+    },
+    {
+      "name": "sargeant",
+      "copyright" : "Starverse"
+    },
+    {
+      "name": "medic",
+      "copyright" : "Starverse"
+    }
+  ]
+}

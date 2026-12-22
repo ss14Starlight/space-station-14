@@ -1,0 +1,17 @@
+- type: !PartialOnly entity
+  id: AccessBreakerUnlimited
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: AccessBreaker
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: AccessBreakerWorn
+  components:
+  - type: Contraband
+    tier: Tier4

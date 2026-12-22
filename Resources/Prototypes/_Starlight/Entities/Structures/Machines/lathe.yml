@@ -476,7 +476,6 @@
     - SecurityDisablers
     - SecurityCyberLimbs
     - SecurityImplants
-    - StarlightSecurityMechsWeapons
     - StarlightSurgeryDynamic
     - StarlightAutomendersDynamic
     - StarlightCyberlimbDynamic
@@ -633,7 +632,6 @@
     - SecurityDisablers
     - SecurityCyberLimbs
     - SecurityImplants
-    - StarlightSecurityMechsWeapons
     - StarlightSurgeryDynamic
     - StarlightAutomendersDynamic
     - StarlightCyberlimbDynamic
@@ -690,7 +688,7 @@
       runningState: icon
       staticPacks:
         # Static stuff that Salvage could reasonable use
-        - StarlightCargoToolsStatic
+        - StarlightSalvageToolsStatic
         - PartsStatic
         - CablesStatic
         - MaterialsStatic

@@ -24,45 +24,14 @@ construction-recipe-window-blinds = window blinds
 
 ## Benches
 construction-recipe-white-comf-bench = comfortable bench (white)
-construction-recipe-comfy-bench-white-corner = comfortable bench (white, corner)
-construction-recipe-comfy-bench-white-left = comfortable bench (white, end, left)
-construction-recipe-comfy-bench-white-right = comfortable bench (white, end, right)
-construction-recipe-comfy-bench-white-mid = comfortable bench (white, middle)
-
-construction-recipe-comfy-bench-red-corner = comfortable bench (red, corner)
-construction-recipe-comfy-bench-red-left = comfortable bench (red, end, left)
-construction-recipe-comfy-bench-red-right = comfortable bench (red, end, right)
-construction-recipe-comfy-bench-red-mid = comfortable bench (red, middle)
-
-construction-recipe-comfy-bench-blue-corner = comfortable bench (blue, corner)
-construction-recipe-comfy-bench-blue-left = comfortable bench (blue, end, left)
-construction-recipe-comfy-bench-blue-right = comfortable bench (blue, end, right)
-construction-recipe-comfy-bench-blue-mid = comfortable bench (blue, middle)
-
 construction-recipe-gray-comf-bench = comfortable bench (gray)
-construction-recipe-comfy-bench-gray-corner = comfortable bench (gray, corner)
-construction-recipe-comfy-bench-gray-left = comfortable bench (gray, end, left)
-construction-recipe-comfy-bench-gray-right = comfortable bench (gray, end, right)
-construction-recipe-comfy-bench-gray-mid = comfortable bench (gray, middle)
-
 construction-recipe-green-comf-bench = comfortable bench (green)
-construction-recipe-comfy-bench-green-corner = comfortable bench (green, corner)
-construction-recipe-comfy-bench-green-left = comfortable bench (green, end, left)
-construction-recipe-comfy-bench-green-right = comfortable bench (green, end, right)
-construction-recipe-comfy-bench-green-mid = comfortable bench (green, middle)
 
-construction-recipe-pew-left = wooden pew (left)
-construction-recipe-pew-mid = wooden pew (middle)
-construction-recipe-pew-right = wooden pew (right)
+construction-recipe-pew = wooden pew
 
 ## Sofas
-construction-recipe-sofa-fancy-left = fancy sofa (left)
-construction-recipe-sofa-fancy-right = fancy sofa (right)
-construction-recipe-sofa-fancy-mid = fancy sofa (middle)
-
-construction-recipe-booth-left = diner booth (left)
-construction-recipe-booth-mid = diner booth (middle)
-construction-recipe-booth-right = diner booth (right)
+construction-recipe-sofa-fancy = fancy sofa
+construction-recipe-booth = diner booth
 
 ## Retro Counter
 construction-recipe-counter-retro-steel = retro counter steel

@@ -65,6 +65,7 @@ public sealed partial class CosmicCultComponent : Component
     /// </summary>
     [DataField] public TimeSpan CosmicBlankDelay = TimeSpan.FromSeconds(0.6f);
     public static readonly TimeSpan DefaultCosmicBlankDelay = TimeSpan.FromSeconds(0.6f);
+    public static readonly TimeSpan EmpoweredCosmicBlankDelay = TimeSpan.FromSeconds(0.4f);
 
     /// <summary>
     /// The duration of Shunt Subjectivity's trip to the cosmic void

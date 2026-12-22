@@ -138,11 +138,6 @@
         - proto: LeftArmCyber
         - proto: LeftHandCyber
         - proto: LeftFootCyber
-        - proto: SpawnMechRipley
-          cost: 5
-          prob: 0.15
-        - proto: SpawnMechRipley
-          cost: 5
 #Aliens synth reference
         - proto: TorsoIPC
         - proto: HeadIPC
@@ -243,9 +238,6 @@
         - proto: LeftArmCyber
         - proto: LeftHandCyber
         - proto: LeftFootCyber
-        - proto: SpawnMechRipley
-          cost: 5
-          prob: 0.1
 #Aliens synth reference
         - proto: TorsoIPC
         - proto: HeadIPC
@@ -259,9 +251,6 @@
         - proto: OrganIPCTongue
         - proto: OrganIPCEars
         - proto: OrganIPCHeart
-        - proto: MechRipley2
-          cost: 20
-          prob: 0.15
         - proto: WeaponShotgunKammerer
           cost: 5
         - proto: BoxMagazineShotgunIncendiary
@@ -279,8 +268,6 @@
         - proto: CrateArmoryShotgun
           cost: 15
         - proto: AnomalyCoreShadow
-          cost: 15
-        - proto: PaddyUpgradeKit
           cost: 15
         - proto: Weaponpkashotgun
           cost: 10

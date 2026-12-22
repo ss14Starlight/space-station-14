@@ -287,6 +287,8 @@
   minLimit: 0
   loadouts:
     - NanoTrasenRepresentativeCloak
+    - NanoTrasenRepresentativeExecutiveCloak
+    - NanoTrasenRepresentativeOperationsCloak
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
