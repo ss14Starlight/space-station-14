@@ -38,6 +38,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
@@ -49,6 +50,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
