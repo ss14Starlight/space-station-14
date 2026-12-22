@@ -1,34 +1,6 @@
 Entries:
 - author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
   changes:
-  - message: Added a new sprite for the xenoborg laser cannon.
-    type: Add
-  id: 411156
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
-  - message: Added new sprites for the xenoborg lasers.
-    type: Add
-  id: 411157
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
-  - message: Added engi xenoborg deflector field module. (New modules are not printable in this pr still.).
-    type: Add
-  id: 411158
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
-  - message: Added heavy xenoborg guided missile launcher + range finder module.
-    type: Add
-  id: 411159
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
   - message: Added heavy xenoborg rocket module.
     type: Add
   id: 411160
@@ -2799,4 +2771,32 @@ Entries:
   id: 411555
   time: '2026-12-22T06:52:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7907
+- author: Cloudzvv
+  changes:
+  - message: increased the plasteel cost of tide breaker by 2 and steel by 15. also increased in the crafting menu.
+    type: Tweak
+  id: 411556
+  time: '2026-12-22T07:19:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7826
+- author: Cloudzvv
+  changes:
+  - message: tide breaker now has 10 + structural and +2 blunt damage.
+    type: Tweak
+  id: 411557
+  time: '2026-12-22T07:19:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7826
+- author: Cloudzvv
+  changes:
+  - message: dawnbreaker is a bit hotter.
+    type: Tweak
+  id: 411558
+  time: '2026-12-22T07:19:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7826
+- author: Cloudzvv
+  changes:
+  - message: dawnbreaker costs a little bit more. also increased in the crafting menu.
+    type: Tweak
+  id: 411559
+  time: '2026-12-22T07:19:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7826
 Order: -1
