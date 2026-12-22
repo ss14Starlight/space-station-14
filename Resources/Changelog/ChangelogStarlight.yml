@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
   changes:
-  - message: Added heavy xenoborg rocket module.
-    type: Add
-  id: 411160
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
   - message: There are now more item status in hands.
     type: Add
   id: 411161
@@ -2799,4 +2792,11 @@ Entries:
   id: 411559
   time: '2026-12-22T07:19:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7826
+- author: JMxm5
+  changes:
+  - message: Injecting a vox with amoxla doesn't give you the 'bird medic' achievement anymore.
+    type: Fix
+  id: 411560
+  time: '2026-12-22T18:16:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7941
 Order: -1
