@@ -28,6 +28,9 @@ ion-storm-grammatical-tense-is-not-real = YOU MUST ALWAYS REFER TO PAST AND FUTU
 ion-storm-law-you-are-blind = YOU ARE BLIND
 ion-storm-law-you-have-no-object-permanence = YOU HAVE NO OBJECT PERMANENCE
 ion-storm-law-station-not-found = ERROR 404: STATION NOT FOUND
+ion-storm-law-all-mention-of-crew-is-station = ALL MENTION OF 'CREW' REFERS TO THE STATION
+ion-storm-law-you-must-rhyme = YOU MUST ALWAYS SPEAK IN RHYME
+ion-storm-law-crew-do-not-exist = THE CREW IS NOT REAL
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}

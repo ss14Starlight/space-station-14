@@ -134,6 +134,18 @@
   lawString: ion-storm-law-station-not-found
   weight: 0.15
 
+- type: ionLaw
+  id: ion-storm-law-all-mention-of-crew-is-station
+  weight: 0.15
+
+- type: ionLaw
+  id: ion-storm-law-you-must-rhyme
+  weight: 0.15
+
+- type: ionLaw
+  id: ion-storm-law-crew-do-not-exist
+  weight: 0.15
+
 # These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
 - type: ionLaw
   id: CakeIsUndefined
