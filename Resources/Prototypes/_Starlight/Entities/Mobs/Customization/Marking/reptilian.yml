@@ -15,6 +15,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large
@@ -26,6 +27,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large_wagging
