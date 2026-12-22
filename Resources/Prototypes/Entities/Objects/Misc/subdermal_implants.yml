@@ -186,6 +186,7 @@
     range: 2.75
     energyConsumption: 50000
     disableDuration: 10
+    strength: 5 # FH
 
 - type: entity
   parent: BaseSubdermalImplant

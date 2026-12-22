@@ -16,7 +16,7 @@ language-SolCommon-name = Sol Common
 language-SolCommon-description = An artifical language designed by the Trans-Solar Federation for ease of use and concise communication.
 
 language-CygniStandard-name = Cygni Standard
-language-CygniStandard-description = An artifical language designed to remind speakers of the warsaw pact, with little accuracy. Spoken widely across the USSP, alongside Galactic Common and Sol Common.
+language-CygniStandard-description = An artificial language designed to remind speakers of the Warsaw pact, with little accuracy. Spoken widely across the USSP, alongside Galactic Common and Sol Common.
 
 language-Marish-name = Marish
 language-Marish-description = Where shadekin have a language rooted in empathy, there are still subtle tones and syllables that are as delicate as the emotions that shadekin normally communicate with.
@@ -171,3 +171,6 @@ language-Penguin-description = Squawk!
 
 language-Spore-name = Spores
 language-Spore-description = Communication over fungal spores.
+
+language-Phibia-name = Phibia
+language-Phibia-description = The language of the amphibii, this tongue is spoken among the fragile descendants of those lizardfolk who took to the rivers and oceans rather than stay purely bound to the land and stars.

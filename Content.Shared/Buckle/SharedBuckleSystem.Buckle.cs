@@ -85,7 +85,19 @@ public abstract partial class SharedBuckleSystem
 
     private void OnPullStarted(Entity<BuckleComponent> ent, ref PullStartedMessage args)
     {
-        Unbuckle(ent!, args.PullerUid);
+        // Starlight start
+        if (ent.Owner == args.PulledUid)
+        {
+            Unbuckle(ent!, args.PullerUid);
+            return;
+        }
+
+        if (!_gameTiming.ApplyingState && ent.Comp.BuckledTo is { } strap && args.PulledUid != strap &&
+            HasComp<StrapVehicleComponent>(strap))
+        {
+            _joints.SetRelay(ent, strap);
+        }
+        // Starlight end
     }
 
     private void OnUnbuckleAlert(Entity<BuckleComponent> ent, ref UnbuckleAlertEvent args)
@@ -278,7 +290,7 @@ public abstract partial class SharedBuckleSystem
             return false;
         }
 
-        if (buckleComp.Buckled && !TryUnbuckle(buckleUid, user, buckleComp))
+        if (buckleComp.Buckled && !CanUnbuckle((buckleUid, buckleComp), user, popup: true, out _)) // Starlight
         {
             if (popup)
             {
@@ -361,6 +373,9 @@ public abstract partial class SharedBuckleSystem
 
         if (!CanBuckle(buckle, user, strap, popup, out var strapComp, buckleComp))
             return false;
+
+        if (buckleComp.Buckled) // Starlight
+            Unbuckle((buckle, buckleComp), user); // Starlight
 
         Buckle((buckle, buckleComp), (strap, strapComp), user);
         return true;
@@ -560,6 +575,9 @@ public abstract partial class SharedBuckleSystem
         if (args.Cancelled || args.Handled || args.Target == null || args.Used == null)
             return;
 
+        if (!IsBuckleDoAfterCurrent(entity, args)) // Starlight
+            return; // Starlight
+
         args.Handled = TryBuckle(args.Target.Value, args.User, args.Used.Value, popup: false);
     }
 
@@ -574,6 +592,9 @@ public abstract partial class SharedBuckleSystem
     {
         if (args.Target == null || args.Used == null)
             return;
+
+        if (!IsBuckleDoAfterCurrent(entity, args) || (entity.Comp.Buckled && _gameTiming.CurTime - args.DoAfter.StartTime < args.UnbuckleDelay)) // Starlight
+            return; // Starlight
 
         if (TryComp<CuffableComponent>(args.Target, out var targetCuffableComp) && targetCuffableComp.CuffedHandCount > 0
             || _mobState.IsIncapacitated(args.Target.Value) || _mobState.IsSoftCritical(args.Target.Value) ) //starlight change

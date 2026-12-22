@@ -388,13 +388,9 @@ public abstract partial class SharedMoverController : VirtualController
 
     public void SetWishDir(Entity<InputMoverComponent> mover, Vector2 wishDir)
     {
-        if (mover.Comp.WishDir.Equals(wishDir))
-            return;
-
+        // Starlight-start: upstream #47313, WishDir isn't part of the state, dirtying it only spammed states.
         mover.Comp.WishDir = wishDir;
-        // Starlight start
-        DirtyMover(mover.Owner, mover.Comp);
-        // Starlight end
+        // Starlight-end
     }
 
     // Starlight start

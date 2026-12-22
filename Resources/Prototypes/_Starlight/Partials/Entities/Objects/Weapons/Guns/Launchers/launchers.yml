@@ -24,6 +24,9 @@
 - type: !PartialOnly entity
   id: WeaponLauncherChinaLake
   description: A pump-action grenade launcher commonly used by the infamous Nuclear Operatives. PLOOP!
+  components:
+  - type: Contraband
+    tier: Tier4
 
 - type: !PartialOnly entity
   id: WeaponLauncherHydra
@@ -80,6 +83,18 @@
       Felionoid:
         knockback: 5 # half of what resomi take
         staminaMultiplier: 18
+
+- type: !PartialOnly entity
+  id: WeaponGuidedMissileLauncherXenoborg
+  components:
+  - type: BallisticAmmoSelfRefiller
+    empRefillExtraPause: 10s
+
+- type: !PartialOnly entity
+  id: WeaponRocketLauncherXenoborg
+  components:
+  - type: BallisticAmmoSelfRefiller
+    empRefillExtraPause: 10s
 
 - type: !PartialOnly entity
   id: WeaponGrapplingGun

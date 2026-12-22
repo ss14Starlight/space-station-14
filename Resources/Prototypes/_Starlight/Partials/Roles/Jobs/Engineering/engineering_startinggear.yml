@@ -1,0 +1,23 @@
+- type: !PartialOnly startingGear
+  id: StationEngineerGear
+  storage:
+    back:
+    - RadioHandheldEngineering
+
+- type: !PartialOnly startingGear
+  id: AtmosphericTechnicianGear
+  storage:
+    back:
+    - RadioHandheldEngineering
+
+- type: !PartialOnly startingGear
+  id: TechnicalAssistantGear
+  storage:
+    back:
+    - RadioHandheldEngineering
+
+- type: !PartialOnly startingGear
+  id: ChiefEngineerGear
+  storage:
+    back:
+    - RadioHandheldEngineering

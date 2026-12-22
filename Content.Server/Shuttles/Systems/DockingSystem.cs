@@ -193,10 +193,11 @@ namespace Content.Server.Shuttles.Systems
         if (!component.Docked || args.OnlyRotation)
             return;
 
-            var other = Comp<DockingComponent>(entity.Comp.DockedWith!.Value);
+            var otherDock = component.DockedWith;
+            var other = Comp<DockingComponent>(otherDock!.Value);
 
             Undock(entity);
-            Dock(entity, (entity.Comp.DockedWith.Value, other)); // Starlight-edit
+            Dock((uid, component), (otherDock.Value, other));
             _console.RefreshShuttleConsoles();
         }
 

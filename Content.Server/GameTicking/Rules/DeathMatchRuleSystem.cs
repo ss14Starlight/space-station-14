@@ -37,7 +37,7 @@ public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRule
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DeathmatchComponent, ComponentStartup>(OnStartup); // Starlight
+        SubscribeLocalEvent<DeathmatchComponent, MapInitEvent>(OnMapInit); // Starlight
         SubscribeLocalEvent<PlayerBeforeSpawnEvent>(OnBeforeSpawn);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
         SubscribeLocalEvent<KillReportedEvent>(OnKillReported);
@@ -45,7 +45,7 @@ public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRule
     }
 
     #region Starlight
-    private void OnStartup(EntityUid uid, DeathmatchComponent comp, ref ComponentStartup args)
+    private void OnMapInit(EntityUid uid, DeathmatchComponent comp, ref MapInitEvent args)
     {
         // add actions
         foreach (var actionId in comp.BaseDeathmatchActions)

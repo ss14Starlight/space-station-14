@@ -535,16 +535,6 @@
 
 #SL start
 - type: entity
-  parent: StationAiBrain
-  id: StationAiBrainConstructed
-  categories: [ HideSpawnMenu, DoNotMap ]
-  components:
-    - type: StationAiCustomization
-      renameAvailable: true
-#SL end
-
-# Hologram projection that the AI's eye tracks.
-- type: entity
   parent:
   - Incorporeal
   - BaseMob
@@ -627,11 +617,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: StartingMindRole
     mindRole: "MindRoleSiliconBrain"
     silent: true
@@ -666,11 +651,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   id: PlayerBorgSyndicateAssaultGhostRole
@@ -720,11 +700,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
 
 - type: entity
   id: PlayerBorgSyndicateSaboteurGhostRole
@@ -780,11 +755,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -822,11 +792,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -866,11 +831,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -911,11 +871,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -955,11 +910,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
 
@@ -989,7 +939,6 @@
       borg_brain:
       - PositronicBrain
       borg_module:
-      - BorgModuleTool # starlight
       - BorgModuleOperative
       - BorgModuleC20r
       - BorgModuleEsword
@@ -998,13 +947,11 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
-    nameSegments: [NamesDeathCommando]
+    nameSegments:
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
 
 - type: entity
   parent: PlayerSyndicateAssaultBorgDerelict

@@ -1,4 +1,5 @@
 using System.Numerics;
+using DrawDepth = Content.Shared.DrawDepth.DrawDepth;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Maps;
 using Content.Shared.Tag;
@@ -13,6 +14,7 @@ namespace Content.Client._Starlight.Light;
 public sealed partial class ScreenPostProcessOverlay
 {
     private static readonly ProtoId<ShaderPrototype> _wetMaskShader = "WetMask";
+    private static readonly ProtoId<ShaderPrototype> _wetCoverShader = "WetCover";
 
     /// <summary>
     /// Resolution of the wet floor mask relative to the viewport.
@@ -21,15 +23,18 @@ public sealed partial class ScreenPostProcessOverlay
 
     private ShaderInstance? _wetTileShaderInst;
     private ShaderInstance? _wetSpriteShaderInst;
+    private ShaderInstance? _wetCoverShaderInst;
     private TagSystem? _tags;
 
     private static readonly ProtoId<TagPrototype> _carpetTag = "Carpet";
 
     private List<Entity<MapGridComponent>> _wetGrids = [];
     private readonly HashSet<Entity<PuddleComponent>> _puddles = [];
+    private readonly HashSet<Entity<SpriteComponent>> _coverCandidates = [];
     private readonly List<(Matrix3x2 Transform, int Start, int Count)> _shinyGrids = [];
     private readonly List<(Box2 Box, float Shine)> _shinyTiles = [];
     private readonly List<(Entity<SpriteComponent> Sprite, Vector2 Position, Angle Rotation)> _wetSprites = [];
+    private readonly List<(Entity<SpriteComponent> Sprite, Vector2 Position, Angle Rotation)> _coverSprites = [];
 
     /// <summary>
     /// Draws polished tiles and puddles into a soft mask, its alpha says how glossy the floor is.
@@ -56,8 +61,9 @@ public sealed partial class ScreenPostProcessOverlay
                 name: "wet-floor");
         }
 
-        if (_wetTileShaderInst == null || _wetSpriteShaderInst == null)
+        if (_wetTileShaderInst == null || _wetSpriteShaderInst == null || _wetCoverShaderInst == null)
         {
+            _wetCoverShaderInst = _proto.Index(_wetCoverShader).Instance();
             _wetTileShaderInst = _proto.Index(_wetMaskShader).InstanceUnique();
             _wetTileShaderInst.SetParameter("softness", 0.02f);
             _wetTileShaderInst.SetParameter("fromTexture", 0f);
@@ -84,11 +90,16 @@ public sealed partial class ScreenPostProcessOverlay
                     }
                 }
 
-                var spriteHandle = new TransformedWorldHandle(handle, matrix);
+                var spriteHandle = new TransformedWorldHandle(handle, matrix, _wetSpriteShaderInst);
                 foreach (var (sprite, position, rotation) in _wetSprites)
                 {
-                    spriteHandle.UseShader(_wetSpriteShaderInst);
                     _sprite.RenderSprite(sprite, spriteHandle, eyeRotation, rotation, position);
+                }
+
+                var coverHandle = new TransformedWorldHandle(handle, matrix, _wetCoverShaderInst);
+                foreach (var (sprite, position, rotation) in _coverSprites)
+                {
+                    _sprite.RenderSprite(sprite, coverHandle, eyeRotation, rotation, position);
                 }
             }, Color.Transparent);
 
@@ -97,6 +108,7 @@ public sealed partial class ScreenPostProcessOverlay
         _shinyGrids.Clear();
         _shinyTiles.Clear();
         _wetSprites.Clear();
+        _coverSprites.Clear();
         return res.Wet.Texture;
     }
 
@@ -105,6 +117,7 @@ public sealed partial class ScreenPostProcessOverlay
         _shinyGrids.Clear();
         _shinyTiles.Clear();
         _wetSprites.Clear();
+        _coverSprites.Clear();
 
         _wetGrids.Clear();
         _map.FindGridsIntersecting(mapId, worldBounds, ref _wetGrids);
@@ -139,7 +152,29 @@ public sealed partial class ScreenPostProcessOverlay
         }
 
         _puddles.Clear();
-        return _shinyTiles.Count > 0 || _wetSprites.Count > 0;
+        if (_shinyTiles.Count == 0 && _wetSprites.Count == 0)
+            return false;
+
+        CollectCovers(mapId, worldAABB);
+        return true;
+    }
+
+    private void CollectCovers(MapId mapId, Box2 worldAABB)
+    {
+        _coverSprites.Clear();
+        _coverCandidates.Clear();
+        _lookup.GetEntitiesIntersecting(mapId, worldAABB.Enlarged(1f), _coverCandidates,
+            LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries | LookupFlags.Approximate);
+        foreach (var sprite in _coverCandidates)
+        {
+            if (!sprite.Comp.Visible || sprite.Comp.DrawDepth <= (int) DrawDepth.Puddles)
+                continue;
+
+            var (position, rotation) = _xform.GetWorldPositionRotation(sprite.Owner);
+            _coverSprites.Add((sprite, position, rotation));
+        }
+
+        _coverCandidates.Clear();
     }
 
     /// <summary>

@@ -26,37 +26,35 @@ public sealed partial class DrunkSystem : SharedDrunkSystem
         SubscribeLocalEvent<DrunkStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnPlayerDetached);
 
         _overlay = new();
+        InitializeStarlight(); // Starlight
     }
 
     private void OnStatusApplied(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectAppliedEvent args)
     {
-        if (!_overlayMan.HasOverlay<DrunkOverlay>())
-        {
-            _overlay.Phase = _random.NextFloat(MathF.Tau); // random starting phase for movement effect
-            _overlayMan.AddOverlay(_overlay);
-        }
+        // Starlight - start
+        if (IsViewportEntity(args.Target) && !_overlay.HasViewer(args.Target))
+            _overlay.EnsureViewer(args.Target, _random.NextFloat(MathF.Tau));
+
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
     private void OnStatusRemoved(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRemovedEvent args)
     {
-        if (Status.HasEffectComp<DrunkStatusEffectComponent>(args.Target))
-            return;
+        // Starlight - start
+        if (!Status.HasEffectComp<DrunkStatusEffectComponent>(args.Target))
+            _overlay.RemoveViewer(args.Target);
 
-        if (_player.LocalEntity != args.Target)
-            return;
-
-        _overlay.CurrentBoozePower = 0;
-        _overlayMan.RemoveOverlay(_overlay);
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
     private void OnPlayerAttached(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRelayedEvent<LocalPlayerAttachedEvent> args)
-    {
-        _overlayMan.AddOverlay(_overlay);
-    }
+        => UpdateOverlayRegistration(); // Starlight
 
     private void OnPlayerDetached(Entity<DrunkStatusEffectComponent> entity, ref StatusEffectRelayedEvent<LocalPlayerDetachedEvent> args)
     {
-        _overlay.CurrentBoozePower = 0;
-        _overlayMan.RemoveOverlay(_overlay);
+        _overlay.RemoveViewer(entity.Owner);
+        UpdateOverlayRegistration();
     }
 }

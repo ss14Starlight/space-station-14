@@ -171,6 +171,7 @@
   - SyndieCap
   - GreyFedoraA
   - SolidHeadband
+  - AssistantTacticalMaidHeadband
   - GreytideBizarreAdventures
   - BrimHat
   - FeatheredHat
@@ -286,6 +287,8 @@
   minLimit: 0
   loadouts:
     - NanoTrasenRepresentativeCloak
+    - NanoTrasenRepresentativeExecutiveCloak
+    - NanoTrasenRepresentativeOperationsCloak
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
@@ -348,6 +351,8 @@
   name: loadout-group-magistrate-neck
   minLimit: 0
   loadouts:
+    - MagistrateCloak
+    - MagistrateCeremonialCloak
     - MagistrateMantle
 
 - type: loadoutGroup
@@ -807,6 +812,8 @@
   - BotanistHead
   - BotanistBandana
   - ChefHead
+  - ServiceWorkerSolidHeadband
+  - ServiceWorkerTacticalMaidHeadband
 
 - type: loadoutGroup
   id: ServiceWorkerJumpsuit
