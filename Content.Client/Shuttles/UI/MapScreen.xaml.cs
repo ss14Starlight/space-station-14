@@ -260,6 +260,11 @@ public sealed partial class MapScreen : BoxContainer
 
         while (mapComps.MoveNext(out var mapUid, out var mapComp, out var mapXform, out var mapMetadata))
         {
+            // Starlight - start
+            if (mapComp.MapId != ourMap)
+                continue;
+            // Starlight - end
+
             if (_console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
             {
                 continue;

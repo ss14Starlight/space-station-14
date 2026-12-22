@@ -8,8 +8,10 @@ using Content.Server.Parallax;
 using Content.Server.Procedural;
 using Content.Server.Salvage.Expeditions;
 using Content.Server.Shuttles.Components;
+using Content.Server._Starlight.Shuttles.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
+using Content.Shared._Starlight.Shuttles;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Gravity;
 using Content.Shared.Parallax.Biomes;
@@ -31,7 +33,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Salvage;
 
-public sealed class SpawnSalvageMissionJob : Job<bool>
+public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
 {
     private readonly IEntityManager _entManager;
     private readonly IGameTiming _timing;
@@ -62,6 +64,9 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         EntityUid station,
         EntityUid? coordinatesDisk,
         SalvageMissionParams missionParams,
+        SectorCoordinate sectorCoordinate, // Starlight
+        bool sectorLocationHidden, // Starlight
+        bool requireCoordinateDisk, // Starlight
         CancellationToken cancellation = default) : base(maxTime, cancellation)
     {
         _entManager = entManager;
@@ -75,6 +80,11 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         Station = station;
         CoordinatesDisk = coordinatesDisk;
         _missionParams = missionParams;
+        // Starlight - start
+        _sectorCoordinate = sectorCoordinate;
+        _sectorLocationHidden = sectorLocationHidden;
+        _requireCoordinateDisk = requireCoordinateDisk;
+        // Starlight - end
         _sawmill = logManager.GetSawmill("salvage_job");
 #if !DEBUG
         _sawmill.Level = LogLevel.Info;
@@ -85,13 +95,15 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
     {
         _sawmill.Debug("salvage", $"Spawning salvage mission with seed {_missionParams.Seed}");
         var mapUid = _map.CreateMap(out var mapId, runMapInit: false);
+        MapUid = mapUid; // Starlight
         MetaDataComponent? metadata = null;
         var grid = _entManager.EnsureComponent<MapGridComponent>(mapUid);
         var random = new RobustRandom();
         random.SetSeed(_missionParams.Seed);
+        _entManager.System<SectorCoordinateSystem>().SetMapCoordinate(mapUid, _sectorCoordinate, _sectorLocationHidden); // Starlight
         var destComp = _entManager.AddComponent<FTLDestinationComponent>(mapUid);
         destComp.BeaconsOnly = true;
-        destComp.RequireCoordinateDisk = true;
+        destComp.RequireCoordinateDisk = _requireCoordinateDisk; // Starlight
         destComp.Enabled = true;
         _metaData.SetEntityName(
             mapUid,
@@ -177,6 +189,10 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         // Aborty
         if (dungeon.Rooms.Count == 0)
         {
+            // Starlight - start
+            _map.DeleteMap(mapId);
+            MapUid = null;
+            // Starlight - end
             return false;
         }
 

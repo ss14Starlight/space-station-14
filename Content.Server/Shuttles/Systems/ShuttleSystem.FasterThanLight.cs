@@ -299,7 +299,7 @@ public sealed partial class ShuttleSystem
             return false; // Starlight
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= DefaultTravelTime;
+        hyperspaceTime ??= GetSectorTravelTime(shuttleUid, _mapSystem.GetMap(_transform.GetMapId(coordinates))); // Starlight
 
         hyperspace.StartupTime = startupTime.Value;
         hyperspace.TravelTime = hyperspaceTime.Value;
@@ -309,6 +309,7 @@ public sealed partial class ShuttleSystem
         hyperspace.TargetCoordinates = coordinates;
         hyperspace.TargetAngle = angle;
         hyperspace.PriorityTag = priorityTag;
+        hyperspace.DockOnArrival = false; // Starlight
 
         _console.RefreshShuttleConsoles(shuttleUid);
 
@@ -329,21 +330,28 @@ public sealed partial class ShuttleSystem
         EntityUid target,
         float? startupTime = null,
         float? hyperspaceTime = null,
-        string? priorityTag = null)
+        string? priorityTag = null, // Starlight
+        string? excludedPriorityTag = null, // Starlight
+        string? requiredPriorityTag = null) // Starlight
     {
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= DefaultTravelTime;
+        hyperspaceTime ??= GetSectorTravelTime(shuttleUid, Transform(target).MapUid ?? target); // Starlight
 
-        var config = _dockSystem.GetDockingConfig(shuttleUid, target, priorityTag);
+        var config = _dockSystem.GetDockingConfig(shuttleUid, target, priorityTag, excludedPriorityTag, requiredPriorityTag); // Starlight
         hyperspace.StartupTime = startupTime.Value;
         hyperspace.TravelTime = hyperspaceTime.Value;
         hyperspace.StateTime = StartEndTime.FromStartDuration(
             _gameTiming.CurTime,
             TimeSpan.FromSeconds(hyperspace.StartupTime));
         hyperspace.PriorityTag = priorityTag;
+        // Starlight - start
+        hyperspace.DockOnArrival = true;
+        hyperspace.ExcludedDockPriorityTag = excludedPriorityTag;
+        hyperspace.RequiredDockPriorityTag = requiredPriorityTag;
+        // Starlight - end
 
         _console.RefreshShuttleConsoles(shuttleUid);
 
@@ -570,14 +578,31 @@ public sealed partial class ShuttleSystem
         else if (HasComp<MapGridComponent>(target.EntityId) &&
                  !HasComp<MapComponent>(target.EntityId))
         {
-            var config = _dockSystem.GetDockingConfigAt(uid, target.EntityId, target, entity.Comp1.TargetAngle);
+            // Starlight - start
+            var config = _dockSystem.GetDockingConfigAt(
+                uid,
+                target.EntityId,
+                target,
+                entity.Comp1.TargetAngle,
+                fallback: entity.Comp1.DockOnArrival,
+                priorityTag: entity.Comp1.PriorityTag?.ToString(),
+                excludedPriorityTag: entity.Comp1.ExcludedDockPriorityTag,
+                requiredPriorityTag: entity.Comp1.RequiredDockPriorityTag);
+            // Starlight - end
             var mapCoordinates = _transform.ToMapCoordinates(target);
 
             //starlight
-            if (config == null)
+            if (config == null && entity.Comp1.DockOnArrival)
             {
                 //try to find a dock, ignoring the angle information
-                config = _dockSystem.GetDockingConfig(uid, target.EntityId);
+                // Starlight - start
+                config = _dockSystem.GetDockingConfig(
+                    uid,
+                    target.EntityId,
+                    entity.Comp1.PriorityTag?.ToString(),
+                    entity.Comp1.ExcludedDockPriorityTag,
+                    entity.Comp1.RequiredDockPriorityTag);
+                // Starlight - end
             }
             //starlight end
 

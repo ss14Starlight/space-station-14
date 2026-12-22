@@ -12,6 +12,7 @@ using Robust.Shared.Physics.Systems;
 #region Starlight
 using Robust.Shared.Configuration;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared._Starlight.Shuttles.Components;
 #endregion
 
 namespace Content.Shared.Shuttles.Systems;
@@ -84,18 +85,24 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
             if (itemSlot.Item is { Valid: true } disk)
             {
-                ShuttleDestinationCoordinatesComponent? diskCoordinates = null;
-                if (!Resolve(disk, ref diskCoordinates))
+                // Starlight - start
+                // The survey disk is an override for the destination disks, so we can test
+                if (!HasComp<SectorCoordinateRevealComponent>(disk))
                 {
-                    return false;
-                }
+                    ShuttleDestinationCoordinatesComponent? diskCoordinates = null;
+                    if (!Resolve(disk, ref diskCoordinates))
+                    {
+                        return false;
+                    }
 
-                var diskCoords = diskCoordinates.Destination;
+                    var diskCoords = diskCoordinates.Destination;
 
-                if (diskCoords == null || !TryComp<FTLDestinationComponent>(diskCoords.Value, out var diskDestination) || diskDestination != destination)
-                {
-                    return false;
+                    if (diskCoords == null || !TryComp<FTLDestinationComponent>(diskCoords.Value, out var diskDestination) || diskDestination != destination)
+                    {
+                        return false;
+                    }
                 }
+                // Starlight - end
             }
             else
             {
@@ -230,11 +237,21 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             return false;
         }
 
-        // Check range even if it's cross-map.
-        if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid)) //starlight modification
+        // Starlight - start
+        var targetMapUid = Maps.GetMapOrInvalid(mapCoordinates.MapId);
+        if (shuttleXform.MapUid is { } sourceMapUid &&
+            sourceMapUid != targetMapUid &&
+            TryComp<SectorMapLocationComponent>(sourceMapUid, out var sourceSector) &&
+            TryComp<SectorMapLocationComponent>(targetMapUid, out var targetSector))
+        {
+            if (sourceSector.Coordinates.DistanceTo(targetSector.Coordinates) > GetFTLRange(shuttleUid))
+                return false;
+        }
+        else if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid))
         {
             return false;
         }
+        // Starlight - end
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.

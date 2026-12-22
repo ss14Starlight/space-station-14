@@ -110,13 +110,14 @@ public sealed partial class DockingSystem
     /// <summary>
     /// Tries to get a valid docking configuration for the shuttle to the target grid.
     /// </summary>
-    /// <param name="priorityTag">Priority docking tag to prefer, e.g. for emergency shuttle</param>
-    public DockingConfig? GetDockingConfig(EntityUid shuttleUid, EntityUid targetGrid, string? priorityTag = null)
+    public DockingConfig? GetDockingConfig(EntityUid shuttleUid,EntityUid targetGrid, string? priorityTag = null,
+        string? excludedPriorityTag = null, // Starlight
+        string? requiredPriorityTag = null) // Starlight
     {
         var gridDocks = GetDocks(targetGrid);
         var shuttleDocks = GetDocks(shuttleUid);
 
-        return GetDockingConfigPrivate(shuttleUid, targetGrid, shuttleDocks, gridDocks, priorityTag);
+        return GetDockingConfigPrivate(shuttleUid, targetGrid, shuttleDocks, gridDocks, priorityTag, excludedPriorityTag, requiredPriorityTag); // Starlight
     }
 
     /// <summary>
@@ -126,12 +127,16 @@ public sealed partial class DockingSystem
         EntityUid targetGrid,
         EntityCoordinates coordinates,
         Angle angle,
-        bool fallback = true)
+        bool fallback = true, // Starlight
+        string? priorityTag = null, // Starlight
+        string? excludedPriorityTag = null, // Starlight
+        string? requiredPriorityTag = null) // Starlight
     {
         var gridDocks = GetDocks(targetGrid);
         var shuttleDocks = GetDocks(shuttleUid);
 
         var configs = GetDockingConfigs(shuttleUid, targetGrid, shuttleDocks, gridDocks);
+        FilterPriorityDockConfigs(configs, excludedPriorityTag, requiredPriorityTag); // Starlight
 
         foreach (var config in configs)
         {
@@ -143,7 +148,11 @@ public sealed partial class DockingSystem
 
         if (fallback && configs.Count > 0)
         {
-            return configs.First();
+            // Starlight - start
+            return priorityTag == null
+                ? configs.First()
+                : configs.OrderByDescending(config => IsConfigPriority(config, priorityTag)).First();
+            // Starlight - end
         }
 
         return null;
@@ -307,9 +316,12 @@ public sealed partial class DockingSystem
         EntityUid targetGrid,
         List<Entity<DockingComponent>> shuttleDocks,
         List<Entity<DockingComponent>> gridDocks,
-        string? priorityTag = null)
+        string? priorityTag = null, // Starlight
+        string? excludedPriorityTag = null, // Starlight
+        string? requiredPriorityTag = null) // Starlight
     {
         var validDockConfigs = GetDockingConfigs(shuttleUid, targetGrid, shuttleDocks, gridDocks);
+        FilterPriorityDockConfigs(validDockConfigs, excludedPriorityTag, requiredPriorityTag); // Starlight
 
         if (validDockConfigs.Count <= 0)
             return null;
@@ -343,6 +355,24 @@ public sealed partial class DockingSystem
             TryComp<PriorityDockComponent>(docks.DockBUid, out var priority)
             && priority.Tag?.Equals(priorityTag) == true);
     }
+
+    #region Starlight
+    private void FilterPriorityDockConfigs(
+        List<DockingConfig> configs,
+        string? excludedPriorityTag,
+        string? requiredPriorityTag)
+    {
+        if (excludedPriorityTag != null)
+        {
+            configs.RemoveAll(config => config.Docks.Any(docks =>
+                TryComp<PriorityDockComponent>(docks.DockBUid, out var priority)
+                && priority.Tag?.Equals(excludedPriorityTag) == true));
+        }
+
+        if (requiredPriorityTag != null)
+            configs.RemoveAll(config => !IsConfigPriority(config, requiredPriorityTag));
+    }
+    #endregion
 
     /// <summary>
     /// Checks whether the shuttle can warp to the specified position.

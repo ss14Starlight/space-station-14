@@ -651,6 +651,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
         _metaData.SetEntityName(map, Loc.GetString("map-name-centcomm"));
         component.Entity = grid;
         _shuttle.TryAddFTLDestination(mapId, true, out _);
+        AssignCentcommSectorCoordinates(); // Starlight
         Log.Info($"Created centcomm grid {ToPrettyString(grid)} on map {ToPrettyString(map)} for station {ToPrettyString(station)}");
     }
 
