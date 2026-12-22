@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
-  - message: Fixed bow and arrow shooting yourself.
-    type: Fix
-  id: 411163
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
 - author: neomoth
   changes:
   - message: Adds an alert icon that can be clicked to stop escaping from a container. No more accidentally leaving someone's inventory because you fat fingered a movement key and had no way to cancel it.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411562
   time: '2026-12-22T18:37:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7933
+- author: Medtronic
+  changes:
+  - message: Added dump ability from Chemaster to most containers.
+    type: Add
+  id: 411563
+  time: '2026-12-22T18:37:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7754
 Order: -1
