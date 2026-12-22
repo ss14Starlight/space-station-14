@@ -90,6 +90,7 @@ public sealed partial class ExplosionFireOverlay : Robust.Client.Graphics.Overla
             field.Shader ??= _proto.Index(FireShader).InstanceUnique();
             field.Shader.SetParameter("tint", blast.Tint ?? Vector3.One);
             field.Shader.SetParameter("tinted", blast.Tint != null ? 1f : 0f);
+            field.Shader.SetParameter("coverSmoke", blast.SmokeUntilFinished ? 1f : 0f);
             field.Upload(_clyde, matrix, tileSize, args.WorldBounds);
 
             handle.SetTransform(Matrix3x2.Identity);

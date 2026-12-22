@@ -1,0 +1,30 @@
+- type: entity
+  id: MagazineBox5x23mmM443FMJ
+  name: ammunition box (5x23mm M443 caseless FMJ)
+  parent: [ BaseContrabandTier4, BaseItem, BaseNanoTrasenContraband ]
+  description: A compact military-issue refill box holding 300 rounds of 5x23mm M443 caseless FMJ ammunition, enough to replenish five M7S Ventilator magazines.
+  components:
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - Cartridge5x23mmM443
+    proto: Cartridge5x23mmM443FMJ
+    capacity: 300
+  - type: Item
+    size: Small
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/caseless_rifle.rsi
+    layers:
+    - state: base-b
+      map: ["enum.GunVisualLayers.Base"]
+    - state: magb-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: magb
+    steps: 4
+    zeroVisible: false
+  - type: Appearance

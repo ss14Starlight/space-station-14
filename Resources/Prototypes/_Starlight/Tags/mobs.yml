@@ -18,6 +18,9 @@
   id: CantInteract
 
 - type: Tag
+  id: DarkWizard
+
+- type: Tag
   id: Ghost
 
 - type: Tag

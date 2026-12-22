@@ -1,0 +1,7 @@
+- type: !PartialOnly entityTable
+  id: MaintToolsTable
+  table: !type:GroupSelector
+    children:
+    - !CombineIndex:0 # Common Group
+      children:
+      - id: RadioHandheld # Far Horizons

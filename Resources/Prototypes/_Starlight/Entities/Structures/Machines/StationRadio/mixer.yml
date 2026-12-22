@@ -4,6 +4,7 @@
   parent: [ BaseMachinePowered, SmallConstructibleMachine ]
   description: A mixing desk for the station radio. Sets how loud each deck, the host's voice and the whole broadcast are.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Machines/StationRadio/mixer.rsi
     snapCardinals: true

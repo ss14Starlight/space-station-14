@@ -7,7 +7,7 @@ namespace Content.Shared.Electrocution
     public abstract partial class SharedElectrocutionSystem : EntitySystem
     {
         [Dependency] private SharedAppearanceSystem _appearance = default!;
-        [Dependency] private IGameTiming _timing = default!;
+        // [Dependency] private IGameTiming _timing = default!; // Starlight-edit: upstream #47278
 
         public override void Initialize()
         {
@@ -17,7 +17,7 @@ namespace Content.Shared.Electrocution
             // as long as legally distinct electric-mice are never added, this should be fine (otherwise a mouse-hat will transfer it's power to the wearer).
             SubscribeLocalEvent<InsulatedComponent, InventoryRelayedEvent<ElectrocutionAttemptEvent>>((e, c, ev) => OnInsulatedElectrocutionAttempt(e, c, ev.Args));
 
-            SubscribeLocalEvent<ElectrifiedComponent, MapInitEvent>(OnInit);
+            // SubscribeLocalEvent<ElectrifiedComponent, MapInitEvent>(OnInit); // Starlight-edit: upstream #47278
         }
 
         public void SetInsulatedSiemensCoefficient(EntityUid uid, float siemensCoefficient, InsulatedComponent? insulated = null)
@@ -78,10 +78,14 @@ namespace Content.Shared.Electrocution
             args.SiemensCoefficient *= insulated.Coefficient;
         }
 
+        // Starlight-start: upstream #47278, NextShock being CurTime or null means the same, the dirty was useless.
+        /*
         private void OnInit(Entity<ElectrifiedComponent> entity, ref MapInitEvent args)
         {
             entity.Comp.NextShock = _timing.CurTime;
             Dirty(entity);
         }
+        */
+        // Starlight-end
     }
 }
