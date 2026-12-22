@@ -135,23 +135,28 @@
   weight: 0.15
 
 - type: ionLaw
-  id: ion-storm-law-all-mention-of-crew-is-station
+  id: AllMentionOfCrewIsStation
+  lawString: ion-storm-law-all-mention-of-crew-is-station
   weight: 0.15
 
 - type: ionLaw
-  id: ion-storm-law-you-must-rhyme
+  id: YouMustRhyme
+  lawString: ion-storm-law-you-must-rhyme
   weight: 0.15
 
 - type: ionLaw
-  id: ion-storm-law-crew-do-not-exist
+  id: CrewDoNotExist
+  lawString: ion-storm-law-crew-do-not-exist
   weight: 0.15
 
 - type: ionLaw
-  id: ion-storm-law-you-are-high
+  id: YouAreHigh
+  lawString: ion-storm-law-you-are-high
   weight: 0.15
 
 - type: ionLaw
-  id: ion-storm-law-you-do-not-have-laws
+  id: YouDoNotHaveLaws
+  lawString: ion-storm-law-you-do-not-have-laws
   weight: 0.15
 
 # These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
