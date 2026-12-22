@@ -253,9 +253,9 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
                 continue;
 
             var authorized = !destination.IsGenerating &&
-                             (!destination.RequiresCoordinateDisk ||
-                              diskEntityUid == destinationUid ||
-                              revealAll);
+                (!destination.RequiresCoordinateDisk ||
+                    diskEntityUid == destinationUid ||
+                    revealAll);
             var name = string.IsNullOrWhiteSpace(destination.Name)
                 ? metadata.EntityName
                 : destination.Name;
@@ -289,9 +289,9 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
             return false;
 
         return disk == destinationUid ||
-               HasComp<SectorCoordinateRevealComponent>(disk) ||
-               TryComp<ShuttleDestinationCoordinatesComponent>(disk, out var coordinates) &&
-               coordinates.Destination == destinationUid;
+            HasComp<SectorCoordinateRevealComponent>(disk) ||
+            TryComp<ShuttleDestinationCoordinatesComponent>(disk, out var coordinates) &&
+                coordinates.Destination == destinationUid;
     }
 
     private string GetDestinationName(

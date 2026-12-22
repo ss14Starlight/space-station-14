@@ -81,15 +81,15 @@ public sealed partial class SectorMapControl : Control
                                         _currentPosition.DistanceTo(target) <= 0.01f;
 
     public bool IsSelectedInRange => SelectedCoordinates is { } target &&
-                                     _currentPosition.DistanceTo(target) <= _sectorRange;
+        _currentPosition.DistanceTo(target) <= _sectorRange;
 
     public bool CanJump => _ftlState == FTLState.Available &&
-                           _calculatingJumpTargetName == null &&
-                           _hasSectorPosition &&
-                           SelectedCoordinates != null &&
-                           SelectedDestinationAuthorized &&
-                           !IsAtSelectedLocation &&
-                           IsSelectedInRange;
+        _calculatingJumpTargetName == null &&
+        _hasSectorPosition &&
+        SelectedCoordinates != null &&
+        SelectedDestinationAuthorized &&
+        !IsAtSelectedLocation &&
+        IsSelectedInRange;
 
     public SectorMapControl()
     {
