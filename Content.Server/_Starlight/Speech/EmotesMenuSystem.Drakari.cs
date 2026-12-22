@@ -1,3 +1,4 @@
+using Content.Server._Starlight.NPC.Systems;
 using Content.Server._Starlight.Speech.EntitySystems;
 using Content.Server.Speech.EntitySystems;
 using Content.Server.Speech.Muting;
@@ -21,6 +22,7 @@ public sealed partial class EmotesMenuSystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private NPCFleeSystem _npcFlee = default!;
 
     private static readonly ProtoId<EmotePrototype> DragonRoar = "DragonRoar";
 
@@ -55,6 +57,7 @@ public sealed partial class EmotesMenuSystem
             return;
 
         args.Handled = true;
+        _npcFlee.FleeInRange(ent.Owner, ent.Comp.FleeRadius, ent.Comp.FleeDuration, _prototypeManager.Index(ent.Comp.FleeTargets));
 
         // A typed or radial emote must also start the action bar cooldown.
         var now = _gameTiming.CurTime;

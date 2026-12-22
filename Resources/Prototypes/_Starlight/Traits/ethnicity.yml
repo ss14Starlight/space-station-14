@@ -84,6 +84,9 @@
       components:
         - type: DrakariRoar
           cooldown: 150
+          fleeTargets: DrakariRoarTargets
+          fleeRadius: 6
+          fleeDuration: 5
           minPitch: 0.95
           maxPitch: 0.99
         - type: ActionGrant
@@ -91,9 +94,9 @@
             - ActionDrakariRoar
     - !type:LanguageEffect
       languagesSpoken:
-        - RunicDraconic
+        - runic-draconic
       languagesUnderstood:
-        - RunicDraconic
+        - runic-draconic
   requirements:
     - !type:SpeciesRequirement
       species:

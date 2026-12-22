@@ -19,7 +19,7 @@
   parent: BaseAction
   id: ActionDrakariRoar
   name: Dragon Roar
-  description: Let out a thunderous roar.
+  description: Let out a thunderous roar that sends nearby wildlife fleeing for 5 seconds. Affects creatures within 6 tiles.
   components:
   - type: Action
     icon: { sprite: _Starlight/Interface/Actions/actions_retilian.rsi, state: player_roar }

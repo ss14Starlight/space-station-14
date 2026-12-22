@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by Corrupt Omega (Discord)",
+  "copyright": "Per state",
   "rsic": false,
   "size": {
     "x": 32,
@@ -9,10 +9,12 @@
   },
   "states": [
     {
-      "name": "rattle"
+      "name": "rattle",
+      "copyright": "Made by Corrupt Omega (Discord)"
     },
     {
-      "name": "reptile_call"
+      "name": "reptile_call",
+      "copyright": "Made by Corrupt Omega (Discord)"
     },
     {
       "name": "player_roar",
