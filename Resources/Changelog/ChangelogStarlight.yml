@@ -1,18 +1,4 @@
 Entries:
-- author: adroithill
-  changes:
-  - message: Allowed NTSF Sextus operatives to be able to have anomalies.
-    type: Fix
-  id: 411153
-  time: '2026-12-06T07:20:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7714
-- author: adroithill
-  changes:
-  - message: Gave NTSF Sextus operatives their footsteps back.
-    type: Fix
-  id: 411154
-  time: '2026-12-06T07:20:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7714
 - author: Floximo
   changes:
   - message: Remote control supports now contextual overlays (blinding, health bars, smelling are such overlays).
@@ -2799,4 +2785,18 @@ Entries:
   id: 411552
   time: '2026-12-21T22:55:28.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7892
+- author: Talirson
+  changes:
+  - message: Salvage wallmount ticket vendor is now rotated correctly and can no longer be accessed from the other side of the armoury wall.
+    type: Fix
+  id: 411553
+  time: '2026-12-22T06:29:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7927
+- author: Talirson
+  changes:
+  - message: Salvage remote shuttle console can no longer be accessed by cargo techs or anybody else with basic shuttle access, now requiring only salvage access.
+    type: Fix
+  id: 411554
+  time: '2026-12-22T06:29:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7927
 Order: -1
