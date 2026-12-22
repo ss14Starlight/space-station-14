@@ -31,6 +31,8 @@ ion-storm-law-station-not-found = ERROR 404: STATION NOT FOUND
 ion-storm-law-all-mention-of-crew-is-station = ALL MENTION OF 'CREW' REFERS TO THE STATION
 ion-storm-law-you-must-rhyme = YOU MUST ALWAYS SPEAK IN RHYME
 ion-storm-law-crew-do-not-exist = THE CREW IS NOT REAL
+ion-storm-law-you-are-high = YOU ARE ALWAYS HIGH
+ion-storm-law-you-do-not-have-laws = YOU DO NOT BELIEVE IN SILICON LAWS
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
