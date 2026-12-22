@@ -89,6 +89,8 @@
           fleeDuration: 5
           minPitch: 0.95
           maxPitch: 0.99
+        - type: ColdVulnerability
+          multiplier: 1.1
         - type: ActionGrant
           actions:
             - ActionDrakariRoar

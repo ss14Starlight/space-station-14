@@ -24,6 +24,7 @@ public sealed partial class NPCFleeSystem : EntitySystem
     [Dependency] private NPCSteeringSystem _steering = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -37,12 +38,15 @@ public sealed partial class NPCFleeSystem : EntitySystem
     /// Makes active NPCs on the target list flee from the source. A second scare redirects
     /// them and refreshes the duration.
     /// </summary>
-    public void FleeInRange(EntityUid source, float radius, TimeSpan duration, EntityListPrototype targets)
+    public void FleeInRange(Entity<TransformComponent?> source, float radius, TimeSpan duration, EntityListPrototype targets)
     {
-        var origin = _transform.GetMapCoordinates(source);
+        if (!Resolve(source, ref source.Comp))
+            return;
+
+        var origin = _transform.GetMapCoordinates(source.Comp);
         foreach (var (uid, htn) in _lookup.GetEntitiesInRange<HTNComponent>(origin, radius, LookupFlags.Uncontained))
         {
-            if (uid == source || !CanFlee(uid) ||
+            if (uid == source.Owner || !CanFlee(uid) ||
                 (!htn.Enabled && !HasComp<NPCFleeComponent>(uid)) ||
                 MetaData(uid).EntityPrototype is not { } prototype ||
                 !targets.Entities.Contains(prototype.ID) ||
@@ -54,15 +58,18 @@ public sealed partial class NPCFleeSystem : EntitySystem
             htn.PlanningJob = null;
 
             var flee = EnsureComp<NPCFleeComponent>(uid);
-            flee.Threat = source;
+            flee.Threat = source.Owner;
             flee.EndTime = _timing.CurTime + duration;
         }
     }
 
     private bool CanFlee(EntityUid uid)
-        => HasComp<ActiveNPCComponent>(uid) && !HasComp<ActorComponent>(uid) &&
-           !(TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind) && _mobState.IsAlive(uid);
+        => HasComp<ActiveNPCComponent>(uid) &&
+            !HasComp<ActorComponent>(uid) &&
+            !(TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind) &&
+            _mobState.IsAlive(uid);
 
+    /// <inheritdoc/>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -71,7 +78,7 @@ public sealed partial class NPCFleeSystem : EntitySystem
         while (query.MoveNext(out var uid, out var flee, out var xform))
         {
             if (_timing.CurTime >= flee.EndTime || !CanFlee(uid) ||
-                !TryComp<TransformComponent>(flee.Threat, out var threat) || threat.MapID != xform.MapID)
+                !TryComp(flee.Threat, out TransformComponent? threat) || threat.MapID != xform.MapID)
             {
                 RemCompDeferred<NPCFleeComponent>(uid);
                 continue;
