@@ -1,88 +1,4 @@
 Entries:
-- author: neomoth
-  changes:
-  - message: Adds an alert icon that can be clicked to stop escaping from a container. No more accidentally leaving someone's inventory because you fat fingered a movement key and had no way to cancel it.
-    type: Add
-  id: 411164
-  time: '2026-12-06T14:23:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7706
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Emagging a lathe now instantly updates the printable item list instead of requiring the player to close and re-open the UI to refresh it.
-    type: Fix
-  id: 411165
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Items with long names no longer shift the lathe UI around when in the build queue.
-    type: Fix
-  id: 411166
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Tooltips in the lathe UI now show the name of the item, as well as the time to print.
-    type: Tweak
-  id: 411167
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Items being printed in a lathe now show a progress bar in the build queue.
-    type: Tweak
-  id: 411168
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Lathes now show a lubrication indicator, indicating whether a lathe has been lubricated, the speed bonus, and for how many subsequent prints.
-    type: Tweak
-  id: 411169
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Some UIs, including the lathe UI and other UIs using progress bars, now adapt better to different themes.
-    type: Tweak
-  id: 411170
-  time: '2026-12-06T14:44:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7702
-- author: Caws
-  changes:
-  - message: (Hotel) Added Station Goals console to Bridge.
-    type: Add
-  id: 411171
-  time: '2026-12-06T15:43:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7718
-- author: Caws
-  changes:
-  - message: (Hotel) Added Medical Records console to Bridge.
-    type: Add
-  id: 411172
-  time: '2026-12-06T15:43:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7718
-- author: Caws
-  changes:
-  - message: (Hotel) Added a paperbin to the Bridge and moved Hamlet's cage and the document printer towards the center greenery area.
-    type: Tweak
-  id: 411173
-  time: '2026-12-06T15:43:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7718
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Added Station Goals console to Bridge.
-    type: Add
-  id: 411174
-  time: '2026-12-06T16:08:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7719
-- author: Caws
-  changes:
-  - message: (Novo Lobster) Mapped 4 extra security winter coats and boots to the Security locker room.
-    type: Add
-  id: 411175
-  time: '2026-12-06T16:08:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7719
 - author: Caws
   changes:
   - message: (Silica) Added Station Goals console to Bridge.
@@ -2799,4 +2715,88 @@ Entries:
   id: 411563
   time: '2026-12-22T18:37:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7754
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Added Amphibii, a new amphibian-themed reptilian ethnicity selectable via the trait menu.
+    type: Add
+  id: 411564
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Phibia, a new language spoken by the Amphibii. Due to their relative rarity among the stars, learning this language as a non-native speaker costs 3 points rather than the usual two. However, pAIs still use the same amount of memory as with any other language to learn it. Consider asking one of them to if you need it to communicate!
+    type: Add
+  id: 411565
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Porous skin, a unique trait to the amphibii causing injections to occur faster whilst also leading them to absorb chemicals over which they walk akin to a rooted diona.
+    type: Add
+  id: 411566
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii regeneration, to compensate somewhat for amphibii being so prone to poisoning themselves on messy floors they will slowly regenerate much like the salamanders on which they are based. Unlike most characters, amphibii can naturally heal wounds in crit though it will rarely if ever be enough to pull them out of it before they asphyxiate.
+    type: Add
+  id: 411567
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: A subpage in the guidebook has been added for amphibii under the reptilian entry for purposes of better elaborating on their unique mechanics and culture.
+    type: Add
+  id: 411568
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: markings can now be implemented to show up or not based on the presence or absence of a trait (not a dragon, no wings. Sorry!).
+    type: Add
+  id: 411569
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: traits have a priority field now so prototypers can add things that would care about trait load order.
+    type: Add
+  id: 411570
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: vestigial remnant of pre-draconic reptilians drakari trait has been removed.
+    type: Remove
+  id: 411571
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Librarians now know Phibia.
+    type: Tweak
+  id: 411572
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Found a bug in the rooted diona puddle handling that caused some misassignment, while that code is left untouched for now I have made a note to come back to it later in a future bugfix PR as it seems to be doing nothing noticeably harmful at present.
+    type: Fix
+  id: 411573
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Neo-reptilians now have the firebreath and thick scales components they were for some reason missing as noted in https://github.com/ss14Starlight/space-station-14/issues/7835.
+    type: Fix
+  id: 411574
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Firebreath ability (and likely other things using the same underlying handler) are now functional again as well. Enjoy.
+    type: Fix
+  id: 411575
+  time: '2026-12-22T20:30:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7805
 Order: -1
