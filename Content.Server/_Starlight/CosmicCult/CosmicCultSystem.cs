@@ -25,6 +25,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared._Starlight.Bluespace;
 
 namespace Content.Server._Starlight.CosmicCult;
 
@@ -155,7 +156,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     }
 
     private void OnGetVisMask(Entity<CosmicCultComponent> uid, ref GetVisMaskEvent args)
-        => args.VisibilityMask |= (int)VisibilityFlags.NullSpace;
+        => args.VisibilityMask |= (int)(VisibilityFlags.NullSpace | VisibilityFlags.NullSpaceNoGhost | VisibilityFlags.MonumentCosmicCult);
 
     /// <summary>
     /// Called by Cosmic Siphon. Increments the Cult's global objective tracker.

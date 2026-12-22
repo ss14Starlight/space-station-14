@@ -1321,3 +1321,10 @@
       collection: FemaleDeathGasp
     Yawn:
       collection: FemaleYawn
+
+- type: emoteSounds
+  id: Jil
+  sound:
+    path: /Audio/_Starlight/Animals/merp.ogg
+    params:
+      variation: 0.125
