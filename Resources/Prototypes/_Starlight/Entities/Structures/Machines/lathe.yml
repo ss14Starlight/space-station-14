@@ -688,7 +688,7 @@
       runningState: icon
       staticPacks:
         # Static stuff that Salvage could reasonable use
-        - StarlightCargoToolsStatic
+        - StarlightSalvageToolsStatic
         - PartsStatic
         - CablesStatic
         - MaterialsStatic

@@ -223,6 +223,7 @@ cosmiccult-entropy-inserted = You infuse {$count} entropy into The Monument.
 cosmiccult-entropy-unavailable = You can't do that right now.
 cosmiccult-astral-ascendant = {$name}, Ascendant
 cosmiccult-astral-minion = {$name}, Malign
+cosmiccult-astral-ghost = {$name}, Lost
 cosmiccult-gear-pickup = You can feel yourself unravelling while you hold the {$ITEM}!
 
 cosmiccult-silicon-subverted-briefing =

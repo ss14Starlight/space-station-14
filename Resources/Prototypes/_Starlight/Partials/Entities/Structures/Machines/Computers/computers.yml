@@ -177,3 +177,7 @@
   id: ComputerSurveillanceWirelessCameraMonitor
   components:
     - type: ChatRepeatIgnoreSender
+
+- type: !PartialOnly entity
+  id: StationAiFixerComputer
+  parent: BaseComputerAiAccess

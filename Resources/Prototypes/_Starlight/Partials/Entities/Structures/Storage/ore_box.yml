@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: OreBox
+  components:
+  - type: Construction
+    graph: OreBox
+    node: orebox
+  - type: StaticPrice
+    price: 0

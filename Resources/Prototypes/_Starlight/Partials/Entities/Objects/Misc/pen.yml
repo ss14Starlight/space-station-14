@@ -6,12 +6,15 @@
     timeToMix: 3.0
     reactionTypes:
     - Stir
+
 - type: !PartialOnly entity
   id: CyberPen
   components:
   - type: SignatureCopier
   - type: Residue
     residueAdjective: residue-hardlight
+  - type: Contraband
+    tier: Tier1
 
 - type: !PartialOnly entity
   id: PenCentcom

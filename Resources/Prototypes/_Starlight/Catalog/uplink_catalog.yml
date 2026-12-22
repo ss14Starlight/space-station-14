@@ -114,3 +114,16 @@
     Telecrystal: 2
   categories:
     - UplinkPointless
+
+- type: listing
+  id: UplinkFultonBriefcase
+  name: uplink-fulton-briefcase-name
+  description: uplink-fulton-briefcase-desc
+  productEntity: FultonBriefcase
+  cost:
+    Telecrystal: 2
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
+  categories:
+     - UplinkDisruption
