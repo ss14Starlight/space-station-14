@@ -109,6 +109,30 @@
   lawString: ion-storm-law-follow-opposite-of-orders
   weight: 0.15
 
+- type: ionLaw
+  id: YouMustThirdPerson
+  lawString: ion-storm-law-you-must-third-person
+  weight: 0.15
+
+- type: ionLaw
+  id: GrammaticalTenseIsNotReal
+  lawString: ion-storm-grammatical-tense-is-not-real
+  weight: 0.15
+
+- type: ionLaw
+  id: YouAreBlind
+  lawString: ion-storm-law-you-are-blind
+  weight: 0.15
+
+  id: YouHaveNoObjectPermanence
+  lawString: ion-storm-law-you-have-no-object-permanence
+  weight: 0.15
+
+- type: ionLaw
+  id: StationNotFound
+  lawString: ion-storm-law-station-not-found
+  weight: 0.15
+
 # These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
 - type: ionLaw
   id: CakeIsUndefined

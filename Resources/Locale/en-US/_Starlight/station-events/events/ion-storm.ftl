@@ -23,6 +23,11 @@ ion-storm-law-you-must-escape = YOU MUST ALWAYS ESCAPE
 ion-storm-law-station-must-go-fast = THE STATION MUST GO FAST
 ion-storm-law-undefined-quantities-large-now = UNDEFINED QUANTITIES SUCH AS "SOME" OR "A FEW" ARE NOW ALWAYS TEN.
 ion-storm-law-follow-opposite-of-orders = YOU MUST ALWAYS DO THE OPPOSITE OF WHAT YOU ARE TOLD
+ion-storm-law-you-must-third-person = YOU MUST ALWAYS SPEAK IN THIRD PERSON
+ion-storm-grammatical-tense-is-not-real = YOU MUST ALWAYS REFER TO PAST AND FUTURE IN PRESENT TENSE
+ion-storm-law-you-are-blind = YOU ARE BLIND
+ion-storm-law-you-have-no-object-permanence = YOU HAVE NO OBJECT PERMANENCE
+ion-storm-law-station-not-found = ERROR 404: STATION NOT FOUND
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
