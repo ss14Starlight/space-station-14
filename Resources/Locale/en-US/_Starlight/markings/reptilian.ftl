@@ -41,3 +41,5 @@ marking-LizardGillsPointy-gills_aquaticpointy_solid = Axolotl Gills Branches
 marking-LizardGillsLong = Axolotl Gills (Long)
 marking-LizardGillsLong-gills_aquaticlong_fluff = Axolotl Gills Fluff
 marking-LizardGillsLong-gills_aquaticlong_solid = Axolotl Gills Branches
+
+marking-GillsWooper = Wooper Gills

@@ -113,3 +113,12 @@
     state: gills_aquaticpointy_fluff
   - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticpointy.rsi
     state: gills_aquaticpointy_solid
+
+- type: marking
+  id: GillsWooper
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_wooper.rsi
+    state: gills_gills_wooper
