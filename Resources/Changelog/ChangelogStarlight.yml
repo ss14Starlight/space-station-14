@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
   changes:
-  - message: There are now more item status in hands.
-    type: Add
-  id: 411161
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
-  - message: The xenoborg laser cannon deals slightly less damage but has more shots per full charge.
-    type: Tweak
-  id: 411162
-  time: '2026-12-06T07:41:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7680
-- author: wonderfulnewworld, iaada, Mehnix, Samuka, August Sun, jessicamaybe, Beck Thompson, Pok27
-  changes:
   - message: Fixed bow and arrow shooting yourself.
     type: Fix
   id: 411163
@@ -2799,4 +2785,18 @@ Entries:
   id: 411560
   time: '2026-12-22T18:16:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7941
+- author: Medtronic
+  changes:
+  - message: New verb that allows the shotgun to be toggled to be smart-equipping or drawing from the internal shell storage.
+    type: Add
+  id: 411561
+  time: '2026-12-22T18:37:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7933
+- author: Medtronic
+  changes:
+  - message: Fixed Combat shotgun not being able to be loaded via boxes or speedloader.
+    type: Fix
+  id: 411562
+  time: '2026-12-22T18:37:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7933
 Order: -1
