@@ -80,11 +80,20 @@
   category: EthnicityTraits
   cost: 1
   effects:
+    - !type:AddCompsEffect
+      components:
+        - type: DrakariRoar
+          cooldown: 150
+          minPitch: 0.95
+          maxPitch: 0.99
+        - type: ActionGrant
+          actions:
+            - ActionDrakariRoar
     - !type:LanguageEffect
       languagesSpoken:
-        - Draconic
+        - RunicDraconic
       languagesUnderstood:
-        - Draconic
+        - RunicDraconic
   requirements:
     - !type:SpeciesRequirement
       species:

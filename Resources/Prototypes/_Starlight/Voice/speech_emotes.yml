@@ -345,6 +345,25 @@
   - lisses?
 
 - type: emote
+  id: DragonRoar
+  name: chat-emote-name-dragon-roar
+  priority: 18
+  category: Vocal
+  icon: { sprite: _Starlight/Interface/Actions/actions_retilian.rsi, state: player_roar }
+  whitelist:
+    requireAll: true
+    components:
+    - Vocal
+    - DrakariRoar
+  chatMessages: ["chat-emote-msg-dragon-roar"]
+  chatTriggers:
+  - roar
+  - roars
+  - roaring
+  - dragon roar
+  - dragonroar
+
+- type: emote
   id: Rattle
   name: chat-emote-name-lizardrattle
   priority: 17

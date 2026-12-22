@@ -13,6 +13,10 @@
     },
     {
       "name": "reptile_call"
+    },
+    {
+      "name": "player_roar",
+      "copyright": "player_roar.png icon by mocha_rosensteel for Starlight."
     }
   ]
 }
