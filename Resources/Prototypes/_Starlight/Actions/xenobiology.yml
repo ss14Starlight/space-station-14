@@ -89,7 +89,7 @@
       checkConsciousness: false
       checkCanInteract: false
       icon:
-        sprite: Interface/Actions/actions_mecha.rsi
+        sprite: _Starlight/Interface/Actions/actions_mech.rsi
         state: mech_overload_off
     - type: InstantAction
       event: !type:ConsoleApplyMutationPotionEvent
@@ -105,7 +105,7 @@
       checkConsciousness: false
       checkCanInteract: false
       icon:
-        sprite: Interface/Actions/actions_mecha.rsi
+        sprite: _Starlight/Interface/Actions/actions_mech.rsi
         state: mech_defense_mode_off
     - type: InstantAction
       event: !type:ConsoleApplyStabilizerPotionEvent

@@ -85,9 +85,6 @@
           prob: 0.5
         - proto: ResearchDisk5000
           prob: 0.5
-        - proto: RipleyHarness
-          cost: 3
-          prob: 0.5
         - proto: SpaceCash1000
         - proto: SpaceCash10000
           cost: 10

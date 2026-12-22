@@ -7,6 +7,8 @@ using Content.Shared.Inventory;
 using Content.Shared._Starlight.Language;
 using Content.Shared._Starlight.Language.Systems;
 using Content.Shared._Starlight.Language.Components;
+using Content.Shared._FarHorizons.Traits;
+using Content.Shared._Starlight.Reptilian.Components;
 using Content.Shared.Storage;
 using Robust.Shared.Prototypes;
 using NetCord;
@@ -54,7 +56,11 @@ public sealed partial class XenosocializedTraitSystem : EntitySystem // Talita h
             return;
         }
 
-        _languages.RemoveLanguage(entity.Owner, nativeLanguage, true, true);
+        if (HasComp<AmphibiiPorousComponent>(entity)){
+            _languages.RemoveLanguage(entity.Owner,entity.Comp.AmphibiiLanguage,true,true);
+        }else{
+            _languages.RemoveLanguage(entity.Owner, nativeLanguage, true, true);
+        }
     }
 }
 // Derived from ForeignerTraitSystem.cs

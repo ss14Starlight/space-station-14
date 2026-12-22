@@ -479,7 +479,7 @@
       tags:
         - CartridgePistol
         - CartridgePistolImprovised
-    capacity: 6
+    capacity: 8
   - type: Item
     inhandVisuals:
       left:

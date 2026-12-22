@@ -30,5 +30,13 @@ construction-recipe-cell-bars-end = cell bars (end)
 construction-recipe-cell-bars-gate = cell bars (gate)
 construction-recipe-cell-bars-broken = cell bars (broken)
 
+construction-recipe-shuttle-window-diagonal = shuttle window (diagonal)
+construction-recipe-mining-window-diagonal = mining shuttle window (diagonal)
+construction-recipe-mining-window = mining shuttle window
+construction-recipe-mining-wall = mining shuttle wall
+construction-recipe-diagonal-mining-wall = mining shuttle wall (diagonal)
+construction-recipe-diagonal-reinforced-wall = reinforced wall (diagonal)
+construction-recipe-diagonal-solid-wall = solid wall (diagonal)
+
 ## Lights
 construction-recipe-floor-light = floor light
