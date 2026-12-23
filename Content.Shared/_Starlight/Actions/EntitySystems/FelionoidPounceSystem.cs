@@ -244,8 +244,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     }
 
     private bool IsTirednessMaxed(EntityUid uid)
-        => TryComp<TirednessComponent>(uid, out var tiredness)
-           && tiredness.CurrentTiredness >= SharedTirednessSystem.MaximumTiredness;
+        => TryComp<TirednessComponent>(uid, out var tiredness) && tiredness.CurrentTiredness >= SharedTirednessSystem.MaximumTiredness;
 
     private void ApplyPounceClawEffects(EntityUid attacker, EntityUid target)
     {
