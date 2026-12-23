@@ -287,8 +287,9 @@ public sealed partial class MarkingSet
         {
             foreach (var marking in list)
             {
-                if (markingManager.TryGetMarking(marking, out var prototype) &&
-                    prototype.TraitBlacklist?.Any(traits.Contains) == true)
+                if ((markingManager.TryGetMarking(marking, out var prototype) &&
+                    prototype.TraitBlacklist?.Any(traits.Contains) == true) ||
+                    (prototype.TraitRequirement != null && prototype.TraitRequirement == marking.MarkingId))
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }
