@@ -1,4 +1,3 @@
-using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -25,17 +24,10 @@ public sealed partial class GeneSamplerComponent : Component
     public bool IsCurrentlySampling = true;
 
     /// <summary>
-    /// The genes in this sampler.
+    /// The genes in this sampler. These are references to shared gene entities.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
     public HashSet<EntityUid> Genes = [];
-
-    public const string GeneContainerId = "genes";
-
-    /// <summary>
-    /// The actual container for the gene entities.
-    /// </summary>
-    [ViewVariables] public Container GeneContainer;
 }
 
 [Serializable, NetSerializable]

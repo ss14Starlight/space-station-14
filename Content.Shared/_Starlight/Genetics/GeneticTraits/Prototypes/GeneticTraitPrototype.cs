@@ -59,6 +59,14 @@ public sealed partial class GeneticTraitPrototype: IPrototype
     [DataField(required: true)]
     public List<IGeneticTraitSetup> Parts = new();
 
+    /// <summary>
+    /// Optional hue (0 to 1) this trait pulls an entity's genetic color towards. If null, a hue is derived from the ID.
+    /// See <see cref="GeneticColor"/>.
+    /// </summary>
+    [ViewVariables]
+    [DataField]
+    public float? Hue;
+
     public const string GenericTraitIcon = "/Textures/_Starlight/Interface/Genetics/trait_generic.png";
 
     [ViewVariables, DataField] public ResPath TexturePath = new(GenericTraitIcon);

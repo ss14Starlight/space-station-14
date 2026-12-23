@@ -1,13 +1,14 @@
 using System.Linq;
 using System.Text;
-using System.Threading;
 using Content.Shared._Starlight.Abstract.Extensions;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.Genes.Prototypes;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
 using Content.Shared.GameTicking;
 using Content.Shared.Random.Helpers;
-using Robust.Shared.Containers;
+using Content.Shared._Starlight.Genetics.Components;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -21,6 +22,8 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     [Dependency] private IGameTiming _timing = null!;
     [Dependency] private IRobustRandom _random = null!;
     [Dependency] private IPrototypeManager _proto = null!;
+    [Dependency] private SharedPvsOverrideSystem _pvsOverride = null!;
+    [Dependency] private INetManager _net = null!;
 
     /// <summary>
     /// Keeps track of genes that were generated this round, associating generated
@@ -29,36 +32,77 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     private readonly Dictionary<string, string> _existingGenes = [];
 
     /// <summary>
-    /// Collection of genes that were previously removed from a container have yet to be inserted into a new one.
-    /// If any gene entities are in this state and thus present in this collection for more than 20 seconds, they
-    /// are deleted to avoid unnecessary entities being piled up until round restart.
+    /// Genes that may have lost their last holder. Each one is checked once its timer runs out, and deleted only if
+    /// nothing holds it by then. This keeps unused gene entities from piling up until round restart.
+    /// It is the only place gene entities get deleted.
     /// </summary>
-    private readonly Dictionary<EntityUid, CancellationTokenSource> _unparentedGenes = [];
+    private readonly HashSet<EntityUid> _unparentedGenes = [];
 
     private const int GarbageCheckInterval = 20;
 
     [SubscribeLocalEvent]
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent args) => _existingGenes.Clear();
 
+    /// <summary>
+    /// Gene entities are shared by many holders and live in no container, so PVS would never send them to clients
+    /// on its own. Send them to everyone instead; the override is dropped when the gene is deleted.
+    /// </summary>
     [SubscribeLocalEvent]
-    private void OnContainerRemove(Entity<IndividualGeneComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    private void OnStartup(Entity<IndividualGeneComponent> ent, ref ComponentStartup args) =>
+        _pvsOverride.AddGlobalOverride(ent);
+
+    /// <summary>
+    /// Starts the cleanup timer for a gene that may no longer be held by anything. Safe to call for a gene that is
+    /// still held or already scheduled: the gene is only deleted if, when the timer runs out, no genome, gene sampler
+    /// or genetics console lists it.
+    /// </summary>
+    public void ScheduleCleanup(EntityUid gene)
     {
-        var source = new CancellationTokenSource();
-        _unparentedGenes.Add(ent, source);
+        // Deletion is server-authoritative; the client just receives it.
+        if (_net.IsClient) return;
+        // Genes that are already being deleted need no cleanup.
+        if (TerminatingOrDeleted(gene)) return;
+        if (!_unparentedGenes.Add(gene)) return;
+
         Timer.Spawn(TimeSpan.FromSeconds(GarbageCheckInterval), () =>
         {
-            if (!_unparentedGenes.Remove(ent)) return;
+            if (!_unparentedGenes.Remove(gene)) return;
+            if (TerminatingOrDeleted(gene)) return;
+            if (IsHeld(gene)) return;
             Log.Info(
-                $"Genome entity {ToPrettyString(ent)} being cleaned up due to not being in any container for 20 seconds.");
-            PredictedQueueDel(ent);
-        }, source.Token);
+                $"Genome entity {ToPrettyString(gene)} being cleaned up due to not being held by anything for {GarbageCheckInterval} seconds.");
+            QueueDel(gene);
+        });
     }
 
-    [SubscribeLocalEvent]
-    private void OnContainerInsert(Entity<IndividualGeneComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    /// <summary>
+    /// Whether any genome, gene sampler or genetics console that is not being deleted lists the gene.
+    /// Every system that holds gene references must be checked here.
+    /// </summary>
+    private bool IsHeld(EntityUid gene)
     {
-        if (!_unparentedGenes.Remove(ent, out var source)) return;
-        source.Cancel();
+        var genomes = EntityQueryEnumerator<GenesComponent>();
+        while (genomes.MoveNext(out var uid, out var comp))
+        {
+            if (comp.Genes.Contains(gene) && !TerminatingOrDeleted(uid))
+                return true;
+        }
+
+        var samplers = EntityQueryEnumerator<GeneSamplerComponent>();
+        while (samplers.MoveNext(out var uid, out var comp))
+        {
+            if (comp.Genes.Contains(gene) && !TerminatingOrDeleted(uid))
+                return true;
+        }
+
+        var consoles = EntityQueryEnumerator<GeneticsConsoleComponent>();
+        while (consoles.MoveNext(out var uid, out var comp))
+        {
+            if (comp.AllGenes.Contains(gene) && !TerminatingOrDeleted(uid))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -142,7 +186,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
         if (proto.Sequence is not null)
         {
             individualGene.Sequence = proto.Sequence;
-            _existingGenes.Add(individualGene.TechnicalName, proto.Sequence);
+            _existingGenes.TryAdd(individualGene.TechnicalName, proto.Sequence);
         }
         else
         {

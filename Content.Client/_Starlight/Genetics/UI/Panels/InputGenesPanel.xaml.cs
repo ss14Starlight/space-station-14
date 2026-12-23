@@ -14,8 +14,6 @@ namespace Content.Client._Starlight.Genetics.UI.Panels;
 public sealed partial class InputGenesPanel : Control
 {
     [Dependency] private IEntityManager _ent = null!;
-    [Dependency] private IEntitySystemManager _sys = null!;
-    private ContainerSystem? _container;
 
     private GeneticsConsoleWindow _window = null!;
     private readonly List<Entity<IndividualGeneComponent>> _pool = [];
@@ -45,11 +43,9 @@ public sealed partial class InputGenesPanel : Control
 
     private void UpdatePool()
     {
-        _container ??= _sys.GetEntitySystem<ContainerSystem>();
         _pool.Clear();
         SortWidget.Button.SelectId(_window.Entity.Comp.InputGenesSortIndex);
-        var container = _container.GetContainer(_window.Entity, GeneticsConsoleComponent.InputGenesContainerId);
-        foreach (var gene in container.ContainedEntities)
+        foreach (var gene in _window.Entity.Comp.InputGenes)
         {
             if (!_ent.TryGetComponent<IndividualGeneComponent>(gene, out var comp)) continue;
             if (_ent.IsQueuedForDeletion(gene)) continue;

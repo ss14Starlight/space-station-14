@@ -18,6 +18,13 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
     [Dependency] private HungerSystem _hungerSystem = null!;
     [Dependency] private IPrototypeManager _prototypeManager = null!;
     [Dependency] private IRobustRandom _robustRandom = null!;
+    [Dependency] private SharedAppearanceSystem _appearance = null!;
+
+    /// <summary>
+    /// True while <see cref="Split"/> is spawning children. A child's MapInit runs inside the spawn call, before
+    /// <see cref="GeneticSlimeComponent.ShouldAddStarters"/> can be set on it, so this stops it adding starter genes.
+    /// </summary>
+    private bool _splitting;
 
     public override void Initialize()
     {
@@ -28,15 +35,25 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
 
     private void OnMapInit(Entity<GeneticSlimeComponent> entity, ref MapInitEvent args)
     {
-        if (!entity.Comp.ShouldAddStarters) return;
+        if (_splitting || !entity.Comp.ShouldAddStarters) return;
         if (!TryComp<GenesComponent>(entity.Owner, out var genesComponent)) return;
         foreach (var id in entity.Comp.StartingGeneIDs)
         {
             var gene = _individualGeneSystem.GeneFromSample(id);
             if (gene is null) continue;
-            genesComponent.Genes.Add(gene.Value);
+            _genesSystem.InsertGene((entity, genesComponent), gene.Value);
         }
         _genesSystem.UpdateTraits((entity, genesComponent));
+        UpdateColor((entity, genesComponent));
+    }
+
+    /// <summary>
+    /// Sets the slime's body color in its appearance data from its genome. The client visualizer applies it.
+    /// </summary>
+    public void UpdateColor(Entity<GenesComponent> entity)
+    {
+        var color = _genesSystem.GetGenomeColor(entity);
+        _appearance.SetData(entity.Owner, GeneticSlimeVisuals.Color, color);
     }
 
     private void OnAfterMeleeHit(Entity<GeneticSlimeComponent> entity, ref AfterMeleeHitEvent args)
@@ -61,13 +78,24 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
         for (var i = 0; i < entity.Comp.SplitAmount; i++)
         {
             var protoName = entity.Comp.SplitEntity;
-            var split = PredictedSpawnAtPosition(protoName, entity.Owner.ToCoordinates());
+            EntityUid split;
+            _splitting = true;
+            try
+            {
+                split = PredictedSpawnAtPosition(protoName, entity.Owner.ToCoordinates());
+            }
+            finally
+            {
+                _splitting = false;
+            }
             _hungerSystem.SetHunger(split, newNutrition);
             var newGeneticSlimeComponent = EnsureComp<GeneticSlimeComponent>(split);
             newGeneticSlimeComponent.ShouldAddStarters = false; // Just in case an attempt to add the starter genes happens after Split
             var newGenesComponent = EnsureComp<GenesComponent>(split);
 
-            newGenesComponent.Genes = new HashSet<EntityUid>(genesComponent.Genes); // shallow copy
+            // Children share the parent's gene entities; only the references are copied.
+            foreach (var gene in genesComponent.Genes)
+                _genesSystem.InsertGene((split, newGenesComponent), gene);
 
             if (_robustRandom.NextDouble() < 0.25d)
             {
@@ -92,17 +120,18 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
                     shouldRemove = false;
                 if (shouldRemove)
                 {
-                    var indexToRemove = _robustRandom.Next(0, newGenesComponent.Genes.Count - 1);
+                    var indexToRemove = _robustRandom.Next(newGenesComponent.Genes.Count);
                     var geneToRemove = newGenesComponent.Genes.ElementAt(indexToRemove);
-                    _genesSystem.RemoveGene((entity, newGenesComponent), geneToRemove);
+                    _genesSystem.RemoveGene((split, newGenesComponent), geneToRemove);
                 }
                 if (shouldAdd)
                 {
                     var newGene = _individualGeneSystem.GenerateGeneFromEntity((split, newGenesComponent));
-                    _genesSystem.InsertGene((entity, newGenesComponent), newGene);
+                    _genesSystem.InsertGene((split, newGenesComponent), newGene);
                 }
             }
             _genesSystem.UpdateTraits((split, newGenesComponent));
+            UpdateColor((split, newGenesComponent));
         }
         PredictedQueueDel(entity.Owner);
     }

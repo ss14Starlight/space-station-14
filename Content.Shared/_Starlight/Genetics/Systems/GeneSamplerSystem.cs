@@ -2,7 +2,6 @@ using Content.Shared._Starlight.Genetics.Components;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
 using Content.Shared.Interaction;
-using Robust.Shared.Containers;
 
 // ReSharper disable UseCollectionExpression
 
@@ -12,13 +11,15 @@ public sealed partial class GeneSamplerSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = null!;
     [Dependency] private SharedInteractionSystem _interactionSystem = null!;
-    [Dependency] private SharedContainerSystem _container = null!;
     [Dependency] private IndividualGeneSystem _iGene = null!;
     [Dependency] private GenesSystem _genes = null!;
 
     [SubscribeLocalEvent]
-    private void OnComponentInit(Entity<GeneSamplerComponent> ent, ref ComponentInit args) =>
-        ent.Comp.GeneContainer = _container.EnsureContainer<Container>(ent, GeneSamplerComponent.GeneContainerId);
+    private void OnComponentShutdown(Entity<GeneSamplerComponent> ent, ref ComponentShutdown args)
+    {
+        foreach (var gene in ent.Comp.Genes)
+            _iGene.ScheduleCleanup(gene);
+    }
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<GeneSamplerComponent> ent, ref MapInitEvent args) => StateChanged(ent);
@@ -52,13 +53,11 @@ public sealed partial class GeneSamplerSystem : EntitySystem
     /// <param name="genes">The genes it will receive.</param>
     public void FillGenes(Entity<GeneSamplerComponent> entity, HashSet<EntityUid> genes)
     {
-        entity.Comp.Genes.Clear();
+        DropGenes(entity);
         foreach (var gene in genes)
         {
-            if (!TryComp<IndividualGeneComponent>(gene, out var comp)) continue;
-            var clone = _iGene.Clone((gene, comp));
-            entity.Comp.Genes.Add(clone);
-            _container.Insert(clone.Owner, entity.Comp.GeneContainer);
+            if (!HasComp<IndividualGeneComponent>(gene)) continue;
+            entity.Comp.Genes.Add(gene);
         }
         entity.Comp.IsCurrentlySampling = false;
         StateChanged(entity);
@@ -72,8 +71,7 @@ public sealed partial class GeneSamplerSystem : EntitySystem
     /// <param name="entity">The gene sampler.</param>
     public void ClearGenes(Entity<GeneSamplerComponent> entity)
     {
-        entity.Comp.Genes.Clear();
-        _container.CleanContainer(entity.Comp.GeneContainer);
+        DropGenes(entity);
         entity.Comp.IsCurrentlySampling = true;
         StateChanged(entity);
     }
@@ -82,12 +80,21 @@ public sealed partial class GeneSamplerSystem : EntitySystem
     {
         if (!Resolve(gene, ref gene.Comp)) return;
 
-        entity.Comp.Genes.Clear();
-        _container.CleanContainer(entity.Comp.GeneContainer);
+        DropGenes(entity);
         entity.Comp.IsCurrentlySampling = false;
         entity.Comp.Genes.Add(gene);
-        _container.Insert(gene.Owner, entity.Comp.GeneContainer);
         StateChanged(entity);
+    }
+
+    /// <summary>
+    /// Forgets every gene in the sampler. The genes are shared, so they are not deleted; the cleanup timer deletes
+    /// any that nothing else holds.
+    /// </summary>
+    private void DropGenes(Entity<GeneSamplerComponent> entity)
+    {
+        foreach (var gene in entity.Comp.Genes)
+            _iGene.ScheduleCleanup(gene);
+        entity.Comp.Genes.Clear();
     }
 
     private void StateChanged(Entity<GeneSamplerComponent> entity)
