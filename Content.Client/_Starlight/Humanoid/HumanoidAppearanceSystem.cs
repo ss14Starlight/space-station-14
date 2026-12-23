@@ -24,6 +24,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IComponentFactory _factory = default!;
+    private readonly Dictionary<EntityUid, string> _displacementSpecies = [];
 
     public override void Initialize()
     {
@@ -31,6 +32,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
         SubscribeLocalEvent<HumanoidAppearanceComponent, MapInitEvent>(OnMapInit); // Starlight
         SubscribeLocalEvent<HumanoidAppearanceComponent, AfterAutoHandleStateEvent>(OnHandleState);
+        SubscribeLocalEvent<HumanoidAppearanceComponent, ComponentRemove>(OnDisplacementCacheRemove);
         Subs.CVar(_configurationManager, CCVars.AccessibilityClientCensorNudity, OnCvarChanged, true);
         Subs.CVar(_configurationManager, CCVars.AccessibilityServerCensorNudity, OnCvarChanged, true);
     }
@@ -45,6 +47,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         UpdateSprite((uid, component, Comp<SpriteComponent>(uid)));
     }
 
+    private void OnDisplacementCacheRemove(EntityUid uid, HumanoidAppearanceComponent component, ComponentRemove args)
+    {
+        _displacementSpecies.Remove(uid);
+    }
+
     private void OnCvarChanged(bool value)
     {
         var humanoidQuery = AllEntityQuery<HumanoidAppearanceComponent, SpriteComponent>();
@@ -57,12 +64,21 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     // Starlight start
     public void UpdateSprite(Entity<HumanoidAppearanceComponent, SpriteComponent> entity) // Starlight-edit: Make public so things like tippy can force this
     {
-        if (_prototypeManager.TryIndex<SpeciesPrototype>(entity.Comp1.Species, out var speciesProto) &&
-            _prototypeManager.TryIndex<EntityPrototype>(speciesProto.Prototype, out var mobProto) &&
-            mobProto.TryComp<HumanoidAppearanceComponent>(out var protoHumanoid, _factory))
+        if (!_displacementSpecies.TryGetValue(entity.Owner, out var cachedSpecies))
         {
-            entity.Comp1.MarkingsDisplacement =
-                new Dictionary<HumanoidVisualLayers, DisplacementData>(protoHumanoid.MarkingsDisplacement);
+            _displacementSpecies[entity.Owner] = entity.Comp1.Species;
+        }
+        else if (cachedSpecies != entity.Comp1.Species)
+        {
+            _displacementSpecies[entity.Owner] = entity.Comp1.Species;
+
+            if (_prototypeManager.TryIndex<SpeciesPrototype>(entity.Comp1.Species, out var speciesProto) &&
+                _prototypeManager.TryIndex<EntityPrototype>(speciesProto.Prototype, out var mobProto) &&
+                mobProto.TryComp<HumanoidAppearanceComponent>(out var protoHumanoid, _factory))
+            {
+                entity.Comp1.MarkingsDisplacement =
+                    new Dictionary<HumanoidVisualLayers, DisplacementData>(protoHumanoid.MarkingsDisplacement);
+            }
         }
     // Starlight end
 

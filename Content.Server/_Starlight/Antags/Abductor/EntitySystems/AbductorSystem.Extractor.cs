@@ -7,6 +7,7 @@ using Content.Shared.Body.Organ;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
 using Content.Shared._Starlight.Antags.Abductor.Components;
 using Content.Shared._Starlight.Medical.Surgery.Components;
+using Content.Shared._Starlight.Medical.Surgery.Events;
 
 namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
@@ -58,6 +59,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         _admin.Add(LogType.InteractUsing, LogImpact.Low, $"Heart successfully extracted from {ToPrettyString(args.Target.Value)} using {ToPrettyString(ent.Owner)} by {ToPrettyString(args.User)}");
 
         foreach (var heart in hearts)
-            _body.RemoveOrgan(heart, _entityManager.GetComponent<OrganComponent>(heart));
+        {
+            var bodyPart = Transform(heart).ParentUid;
+            if (!_body.RemoveOrgan(heart, _entityManager.GetComponent<OrganComponent>(heart)))
+                continue;
+
+            var extracted = new SurgeryOrganExtracted(args.Target.Value, bodyPart, heart, args.User);
+            RaiseLocalEvent(heart, ref extracted);
+        }
     }
 }

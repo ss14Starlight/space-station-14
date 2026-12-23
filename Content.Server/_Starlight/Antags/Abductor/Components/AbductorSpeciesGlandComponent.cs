@@ -1,4 +1,3 @@
-using Content.Shared.Chat.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Speech;
@@ -19,11 +18,11 @@ public sealed partial class AbductorSpeciesGlandComponent : Component
 
     public bool OriginalEyeGlowing;
 
+    public string? GlandSpecies;
+
     public bool Transformed;
 
     public SpeechComponent? OriginalSpeech;
-
-    public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? OriginalVocalSounds;
 
     public bool OriginalEmotesCaptured;
 

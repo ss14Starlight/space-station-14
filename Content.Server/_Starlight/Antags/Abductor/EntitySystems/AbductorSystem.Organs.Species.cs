@@ -86,6 +86,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             ent.Comp.Transformed = false;
         }
 
+        ent.Comp.OverchargeUntil = TimeSpan.Zero;
+        ent.Comp.NextOverchargeChange = TimeSpan.Zero;
         ScheduleNextSpeciesChange(ent.Owner, _revertGapDuration);
     }
 
@@ -99,6 +101,20 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         state.OriginalSkinColor = humanoid.SkinColor;
         state.OriginalEyeColor = humanoid.EyeColor;
         state.OriginalEyeGlowing = humanoid.EyeGlowing;
+        state.GlandSpecies = humanoid.Species;
+    }
+
+    private void RecaptureOriginalAppearance(EntityUid uid, AbductorSpeciesGlandComponent state, HumanoidAppearanceComponent humanoid)
+    {
+        state.OriginalSpecies = humanoid.Species;
+        state.OriginalMarkings = new MarkingSet(humanoid.MarkingSet);
+        state.OriginalSkinColor = humanoid.SkinColor;
+        state.OriginalEyeColor = humanoid.EyeColor;
+        state.OriginalEyeGlowing = humanoid.EyeGlowing;
+        state.OriginalCustomBaseLayers = null;
+        state.OriginalSpeech = null;
+        state.OriginalEmotesCaptured = false;
+        state.GlandSpecies = humanoid.Species;
     }
 
     private void TryAdvanceSpeciesOrgan(EntityUid uid)
@@ -131,7 +147,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     private bool SpeciesOvercharge(EntityUid uid, ref EmpPulseEvent args)
     {
         if (!TryComp<AbductorSpeciesGlandComponent>(uid, out var state)
-            || !TryComp<HumanoidAppearanceComponent>(uid, out _))
+            || !TryComp<HumanoidAppearanceComponent>(uid, out _)
+            || _mobState.IsDead(uid))
             return false;
 
         args.Affected = true;
@@ -155,7 +172,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         var query = EntityQueryEnumerator<AbductorSpeciesGlandComponent>();
         while (query.MoveNext(out var uid, out var state))
         {
-            if (state.OverchargeUntil <= _time.CurTime || state.NextOverchargeChange > _time.CurTime)
+            if (!state.Transformed || _mobState.IsDead(uid) || state.OverchargeUntil <= _time.CurTime || state.NextOverchargeChange > _time.CurTime)
                 continue;
 
             state.NextOverchargeChange = _time.CurTime + TimeSpan.FromSeconds(0.2);
@@ -176,8 +193,12 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (candidates.Count == 0)
             return;
 
+        if (state.GlandSpecies != null && humanoid.Species != state.GlandSpecies)
+            RecaptureOriginalAppearance(uid, state, humanoid);
+
         var newSpecies = _random.Pick(candidates);
         _humanoidAppearance.SetSpecies(uid, newSpecies);
+        state.GlandSpecies = newSpecies;
         _inv.CopyDisplacementsForSpecies(uid, newSpecies);
         RandomizeTransformMarkings(uid, state, newSpecies, humanoid);
         ApplyTransformVisualLayers(uid, state, newSpecies, humanoid);
@@ -196,6 +217,17 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
             return;
 
+        state.OverchargeUntil = TimeSpan.Zero;
+        state.NextOverchargeChange = TimeSpan.Zero;
+
+        if (state.GlandSpecies != null && humanoid.Species != state.GlandSpecies)
+        {
+            RecaptureOriginalAppearance(uid, state, humanoid);
+            state.Transformed = false;
+            return;
+        }
+
+        state.GlandSpecies = state.OriginalSpecies;
         _humanoidAppearance.SetSpecies(uid, state.OriginalSpecies);
         _inv.CopyDisplacementsForSpecies(uid, state.OriginalSpecies);
 
@@ -234,24 +266,20 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             if (TryComp<SpeechComponent>(uid, out var speech))
             {
+                var emotes = speech.AllowedEmotes.ToList();
+                if (originalMobProto != null && ResolveSpeciesTongue(originalMobProto) is { } originalTongue)
+                    emotes = emotes.Except(originalTongue.AllowedEmotes).ToList();
+
                 if (currentTongue != null)
-                {
-                    speech.AllowedEmotes = speech.AllowedEmotes.Union(currentTongue.AllowedEmotes).ToList();
-                    Dirty(uid, speech);
-                }
-                else if (originalMobProto != null && ResolveSpeciesTongue(originalMobProto) is { } originalTongue)
-                {
-                    speech.AllowedEmotes = speech.AllowedEmotes.Except(originalTongue.AllowedEmotes).ToList();
-                    Dirty(uid, speech);
-                }
+                    emotes = emotes.Union(currentTongue.AllowedEmotes).ToList();
+
+                speech.AllowedEmotes = emotes.Distinct().ToList();
+                Dirty(uid, speech);
             }
 
             if (TryComp<VocalComponent>(uid, out var vocal))
             {
-                var vocalSounds = state.OriginalVocalSounds is { Count: > 0 }
-                    ? new Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>(state.OriginalVocalSounds)
-                    : ResolveVocalSounds(null, currentTongue);
-
+                var vocalSounds = ResolveVocalSounds(originalMobProto, currentTongue);
                 SetVocalSounds(uid, vocal, vocalSounds);
             }
 
@@ -358,6 +386,12 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
                         // If a species wearing a thong, panties, or tanga transforms into a species that has none of those, fall back to briefs
                         candidate ??= PickCandidate(candidate => GetUndergarmentType(candidate.ID) is "Briefs");
+                    }
+
+                    // Thaven's "gross sleeveless" undershirt is their tanktop equivalent
+                    if (candidate == null && garmentType is "Tanktop" or "Gross")
+                    {
+                        candidate = PickCandidate(candidate => GetUndergarmentType(candidate.ID) is "Tanktop" or "Gross");
                     }
 
                     if (candidate == null)
@@ -469,6 +503,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 toggledLayers.Add(layer);
         }
 
+        var toggledBaseLayers = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>();
+        foreach (var layer in toggledLayers)
+        {
+            if (humanoid.CustomBaseLayers.TryGetValue(layer, out var info))
+                toggledBaseLayers[layer] = info;
+        }
+
         foreach (var limbLayer in LimbVisualLayers)
         {
             if (!toggledLayers.Contains(limbLayer))
@@ -479,6 +520,12 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         {
             if (!HasComp<BaseLayerIdToggledComponent>(partId))
                 _limbSystem.AddLimbVisual((uid, humanoid), (partId, partComp));
+        }
+
+        foreach (var (layer, info) in toggledBaseLayers)
+        {
+            _humanoidAppearance.SetBaseLayerId(uid, layer, info.Id, humanoid: humanoid);
+            _humanoidAppearance.SetBaseLayerColor(uid, layer, info.Color, true, humanoid);
         }
     }
 
@@ -568,13 +615,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         if (TryComp<SpeechComponent>(uid, out var originalSpeech))
             state.OriginalSpeech = _serialization.CreateCopy(originalSpeech, notNullableOverride: true);
-
-        if (TryComp<VocalComponent>(uid, out var originalVocal))
-        {
-            state.OriginalVocalSounds = originalVocal.Sounds == null
-                ? null
-                : new Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>(originalVocal.Sounds);
-        }
 
         state.OriginalEmotesCaptured = true;
     }
