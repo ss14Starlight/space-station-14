@@ -76,7 +76,7 @@ public sealed partial class AdminCameraEui : BaseEui
 
     public override EuiStateBase GetNewState()
     {
-        var name = _entityManager.GetComponent<MetaDataComponent>(_target).EntityName;
+        var name = _entityManager.TryGetComponent(_target, out MetaDataComponent? meta) ? meta.EntityName : string.Empty; // Starlight-edit
         var netEnt = _entityManager.GetNetEntity(_camera);
         return new AdminCameraEuiState(netEnt, name, _timing.CurTick);
     }

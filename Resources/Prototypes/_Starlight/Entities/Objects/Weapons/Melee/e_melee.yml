@@ -116,3 +116,4 @@
   components:
   - type: EnergyColor
     color: "#2288ff"
+  - type: EmpDisruptibleToggle

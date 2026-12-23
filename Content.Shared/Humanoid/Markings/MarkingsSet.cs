@@ -272,6 +272,35 @@ public sealed partial class MarkingSet
             }
         }
     }
+// Starlight block
+
+    /// <summary>
+    /// Removes markings blacklisted by any selected trait.
+    /// </summary>
+    public void EnsureTraitBlacklist(IReadOnlySet<string> traits, MarkingManager? markingManager = null)
+    {
+        IoCManager.Resolve(ref markingManager);
+
+        var toRemove = new List<(MarkingCategories category, string id)>();
+
+        foreach (var (category, list) in Markings)
+        {
+            foreach (var marking in list)
+            {
+                if (markingManager.TryGetMarking(marking, out var prototype) &&
+                    prototype.TraitBlacklist?.Any(traits.Contains) == true)
+                {
+                    toRemove.Add((category, marking.MarkingId));
+                }
+            }
+        }
+
+        foreach (var (removalCategory, removalID) in toRemove)
+        {
+            Remove(removalCategory,removalID);
+        }
+    }
+// end starlight block
 
     /// <summary>
     ///     Ensures that the default markings as defined by the marking point set in this marking set are applied.

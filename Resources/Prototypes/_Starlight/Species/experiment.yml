@@ -21,10 +21,10 @@
   standardSize: 145
   standardWeight: 50
   standardDensity: 45
-  minAge: 16
+  minAge: 18
   maxAge: 35
-  youngAge: 16
-  oldAge: 23
+  youngAge: 18
+  oldAge: 25
 
 - type: speciesBaseSprites
   id: MobExperimentSprites

@@ -12,11 +12,12 @@ blood-bound-round-end = [color=white]{CAPITALIZE($name)}[/color] ([color=gray]{$
 blood-bound-recruiter-greeting =
     You are a Blood Bound.
     You have been given the ability to take a blood oath with one member of the crew.
+    Look for the icon above crewmembers who can join your oath.
     Use this ability wisely and finish your objectives given to you by the Children of Nar'Sie.
 
 blood-bound-role-greeting =
     You have been sworn into a blood oath.
-    Listen to your Blood Bound and help them accomplish their objectives.
+    You and your Blood Bound share the same objectives. Work together to complete them.
 
 blood-bound-briefing = Collaborate with your Blood Bound to accomplish all your objectives.
 
@@ -30,8 +31,8 @@ blood-bound-convert-failed-shielded = {CAPITALIZE(THE($converted))}'s mind is to
 blood-bound-convert-failed-dead = {CAPITALIZE(THE($converted))} is dead
 blood-bound-convert-failed-preference = {CAPITALIZE(THE($converted))}'s mind is unaffected by the conversion
 
-blood-bound-convert-convertible = {CAPITALIZE(THE($converted))} is convertible
 blood-bound-conversion-popup = {CAPITALIZE(THE($converter))} grabs {THE($converted)} firmly and digs deep symbols into their arms.
+blood-bound-partner-departed = Your Blood Bound has left. You keep your objectives and may swear a new partner into the oath.
 
 guide-entry-blood-bound = Blood Bound
 
@@ -42,7 +43,8 @@ roles-antag-blood-bound-objective = On behalf of Nar'Sie, collaborate with your 
 
 blood-bound-convert-failed-bound = You have already taken your blood oath.
 
-objective-condition-blood-bound-progress-title = Help {$targetName} accomplish their objectives.
+objective-condition-blood-bound-cannibalism = Consume {$count} portions of sentient meat.
+objective-condition-blood-bound-cannibalism-description = We need to eat organs, body parts, or meat from different people, or eat different dishes made from sentient meat.
 
 objective-condition-blood-bound-steal-description = We need to get the {$itemName}.
 objective-condition-blood-bound-steal-multiply-description = We need to get {$count} {MAKEPLURAL($itemName)}.

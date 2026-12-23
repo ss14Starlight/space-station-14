@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Shared.Buckle.Components;
-using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -21,6 +20,7 @@ public abstract partial class SharedBuckleSystem
 
         SubscribeLocalEvent<BuckleComponent, InteractHandEvent>(OnBuckleInteractHand, before: [typeof(InteractionPopupSystem)]);
         SubscribeLocalEvent<BuckleComponent, GetVerbsEvent<InteractionVerb>>(AddUnbuckleVerb);
+        SubscribeLocalEvent<BuckleComponent, UnbuckleDoAfterEvent>(OnUnbuckleDoAfter); // Starlight
     }
 
     private void OnCanDropTarget(EntityUid uid, StrapComponent component, ref CanDropTargetEvent args)
@@ -47,14 +47,7 @@ public abstract partial class SharedBuckleSystem
                 !CanBuckle(args.Dragged, args.User, uid, true, out var _, buckle))
                 return;
 
-            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.BuckleDoafterTime, new BuckleDoAfterEvent(), args.Dragged, args.Dragged, uid)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                AttemptFrequency = AttemptFrequency.EveryTick
-            };
-
-            _doAfter.TryStartDoAfter(doAfterArgs);
+            StartBuckleDoAfter((args.Dragged, buckle), (uid, component), args.User); // Starlight
         }
     }
 
@@ -109,7 +102,7 @@ public abstract partial class SharedBuckleSystem
         }
 
         // Unbuckle others
-        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryUnbuckle(buckled.Value, args.User))
+        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryStartUnbuckle((buckled.Value, null), args.User)) // Starlight
         {
             args.Handled = true;
             args.InteractionParticle = false; // ES
@@ -126,7 +119,7 @@ public abstract partial class SharedBuckleSystem
 
         if (ent.Comp.BuckledTo != null)
         {
-            args.Handled = TryUnbuckle(ent!, args.User, popup: true);
+            args.Handled = TryStartUnbuckle(ent!, args.User); // Starlight
             if (args.Handled) // ES
                 args.InteractionParticle = false; // ES
         }
@@ -152,7 +145,7 @@ public abstract partial class SharedBuckleSystem
 
             var verb = new InteractionVerb()
             {
-                Act = () => TryUnbuckle(entity, args.User, buckleComp: buckledComp),
+                Act = () => TryStartUnbuckle((entity, buckledComp), args.User), // Starlight
                 Category = VerbCategory.Unbuckle,
                 Text = entity == args.User
                     ? Loc.GetString("verb-self-target-pronoun")
@@ -219,7 +212,7 @@ public abstract partial class SharedBuckleSystem
 
         InteractionVerb verb = new()
         {
-            Act = () => TryUnbuckle(uid, args.User, buckleComp: component),
+            Act = () => TryStartUnbuckle((uid, component), args.User), // Starlight
             Text = Loc.GetString("verb-categories-unbuckle"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/unbuckle.svg.192dpi.png"))
         };

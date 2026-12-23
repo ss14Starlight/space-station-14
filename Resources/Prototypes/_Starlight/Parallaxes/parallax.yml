@@ -103,28 +103,34 @@
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipseBackground_space.png"
+      slowness: 0.9959
       scale: "1, 1"
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipseStars_Background.png"
+      slowness: 0.9929
       scale: "1, 1"
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipseDust.png"
+      slowness: 0.9919
       scale: "1, 1"
-      scrolling: "-0.02, 0.02"
+      scrolling: "-0.002, 0.002"
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipseNebulae.png"
+      slowness: 0.9999
       scale: "1, 1"
-      scrolling: "-0.02, 0.02"
+      scrolling: "-0.002, 0.002"
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipseStars.png"
+      slowness: 0.9929
       scale: "1, 1"
     - texture:
         !type:ImageParallaxTextureSource
         path: "/Textures/_Starlight/Parallaxes/EclipsePlanets.png"
+      slowness: 0.9989
       scale: "1, 1"
       tiled: false
   layersLQ:

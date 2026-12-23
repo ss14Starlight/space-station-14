@@ -419,10 +419,15 @@ public abstract partial class SharedGunSystem
 
     private void OnRefillerEmpPulsed(Entity<BallisticAmmoSelfRefillerComponent> entity, ref EmpPulseEvent args)
     {
-        if (!entity.Comp.AffectedByEmp)
+        // Starlight begin
+        var extraPause = entity.Comp.EmpRefillExtraPause;
+        if (!entity.Comp.AffectedByEmp && extraPause <= TimeSpan.Zero)
             return;
 
-        PauseSelfRefill(entity, args.Duration);
+        var pause = entity.Comp.AffectedByEmp ? args.Duration + extraPause : extraPause;
+        PauseSelfRefill(entity, pause);
+        args.Affected = true;
+        // Starlight end
     }
 
     private void OnBallisticAmmoLoad(Entity<BallisticAmmoInteractLoaderComponent> ent, ref AfterInteractEvent args)
