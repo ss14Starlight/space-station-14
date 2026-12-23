@@ -135,6 +135,17 @@ public sealed partial class SalvageSystem
             if (generatedMap == null && Exists(pending.Destination))
                 QueueDel(pending.Destination);
 
+            // Starlight - start
+            if (generatedMap is { } readyMap)
+            {
+                var expedition = Comp<SalvageExpeditionComponent>(readyMap);
+                expedition.SectorMapGenerationComplete = true;
+                var ftldestination = Comp<FTLDestinationComponent>(readyMap);
+                ftldestination.Enabled = true;
+                Dirty(readyMap, ftldestination);
+            }
+            // Starlight - end
+
             pending.OnFinished(generatedMap);
             refreshShuttleConsoles = true;
         }

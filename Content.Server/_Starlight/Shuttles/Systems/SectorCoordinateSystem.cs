@@ -1,6 +1,7 @@
 using Content.Server._Starlight.Shuttles.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Server.Salvage.Expeditions;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
 using Content.Shared._Starlight.Shuttles;
@@ -233,6 +234,10 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
         while (query.MoveNext(out var mapUid, out var location, out _, out var map, out var metadata))
         {
+            if (TryComp(mapUid, out SalvageExpeditionComponent? expedition) &&
+                !expedition.SectorMapGenerationComplete)
+                continue;
+
             if (!ShouldRevealDestination(location, mapUid, diskDestination, revealAll))
                 continue;
 

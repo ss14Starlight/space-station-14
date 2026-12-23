@@ -30,6 +30,7 @@ public sealed partial class ShuttleConsoleSystem
     {
         state.SectorDestinations = _sectorCoordinates.GetVisibleDestinations(consoleUid, shuttleUid);
         state.SectorRange = _shuttle.GetFTLRange(shuttleUid);
+        state.SectorMinimumTravelTime = _shuttle.DefaultArrivalTime;
 
         state.IsSectorTravelling = false;
         state.SectorTravelTargetName = null;
@@ -127,6 +128,8 @@ public sealed partial class ShuttleConsoleSystem
     {
         if (!TryComp(targetMap, out MapComponent? map) ||
             !map.MapInitialized ||
+            (TryComp(targetMap, out SalvageExpeditionComponent? expedition) &&
+                !expedition.SectorMapGenerationComplete) ||
             !_sectorCoordinates.TryGetMapCoordinate(targetMap, out _))
             return;
 

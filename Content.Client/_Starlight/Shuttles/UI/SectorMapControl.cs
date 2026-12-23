@@ -38,6 +38,7 @@ public sealed partial class SectorMapControl : Control
     private SectorCoordinate _viewCenter;
     private SectorMapDestination? _selectedDestination;
     private float _sectorRange;
+    private float _minimumSectorTravelTime;
     private float _pixelsPerSecond = InitialPixelsPerSecond;
     private float _targetPixelsPerSecond = InitialPixelsPerSecond;
     private FTLState _ftlState;
@@ -63,18 +64,18 @@ public sealed partial class SectorMapControl : Control
 
     public string? SectorTravelTargetName { get; private set; }
 
-    public float SectorTravelDistance => _sectorTravelStart.DistanceTo(_sectorTravelTarget);
+    public float SectorTravelDuration => (float) _sectorTravelTime.Length.TotalSeconds;
 
     public SectorCoordinate? SelectedCoordinates { get; private set; }
 
-    public string? SelectedDestinationName => _selectedDestination?.Name;
+    public NetEntity? SelectedDestinationId => _selectedDestination?.Destination;
 
-    public bool SelectedDestinationGenerating => _selectedDestination?.IsGenerating ?? false;
+    public string? SelectedDestinationName => _selectedDestination?.Name;
 
     public bool SelectedDestinationAuthorized => _selectedDestination?.Authorized ?? true;
 
     public float SelectedTravelTime => SelectedCoordinates is { } target
-        ? _currentPosition.DistanceTo(target)
+        ? MathF.Max(_minimumSectorTravelTime, _currentPosition.DistanceTo(target))
         : 0f;
 
     public bool IsAtSelectedLocation => SelectedCoordinates is { } target &&
@@ -109,6 +110,7 @@ public sealed partial class SectorMapControl : Control
         _destinations = state.SectorDestinations;
         _ftlState = state.FTLState;
         _sectorRange = state.SectorRange;
+        _minimumSectorTravelTime = state.SectorMinimumTravelTime;
         _hasSectorPosition = state.HasSectorPosition;
         IsSectorTravelling = state.IsSectorTravelling;
         _sectorTravelStart = state.SectorTravelStart;
@@ -142,13 +144,6 @@ public sealed partial class SectorMapControl : Control
                 _selectedDestination = _destinations[selectedIndex];
                 SelectedCoordinates = _selectedDestination.Value.Coordinates;
             }
-        }
-        else if (_ftlState == FTLState.Available)
-        {
-            var generatingIndex = _destinations.FindIndex(destination => destination.IsGenerating);
-            if (generatingIndex < 0) return;
-            _selectedDestination = _destinations[generatingIndex];
-            SelectedCoordinates = _selectedDestination.Value.Coordinates;
         }
     }
 

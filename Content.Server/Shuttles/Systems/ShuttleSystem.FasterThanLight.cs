@@ -247,6 +247,14 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
+        // Starlight - start
+        if (TryComp(shuttleUid, out ShuttleComponent? shuttle) && !shuttle.Enabled)
+        {
+            reason = Loc.GetString("shuttle-console-disabled");
+            return false;
+        }
+        // Starlight - end
+
         if (TryComp<PhysicsComponent>(shuttleUid, out var shuttlePhysics))
         {
 

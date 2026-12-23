@@ -16,6 +16,8 @@ public sealed partial class ShuttleMapInterfaceState
 
     public float SectorRange;
 
+    public float SectorMinimumTravelTime;
+
     public bool IsSectorTravelling;
 
     public SectorCoordinate SectorTravelStart;

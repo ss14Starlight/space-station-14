@@ -34,6 +34,9 @@ public sealed partial class SectorMapScreen : BoxContainer
     private bool _jumpRequestPending;
     private TimeSpan _jumpRequestStartedAt;
     private string? _pendingTargetName;
+    private NetEntity? _pendingDestination;
+    private SectorCoordinate? _pendingCoordinates;
+    private float _pendingTravelTime;
 
     public event Action<NetEntity>? DestinationRequested;
     public event Action<SectorCoordinate>? CoordinateRequested;
@@ -168,12 +171,18 @@ public sealed partial class SectorMapScreen : BoxContainer
         };
         var jumpRequestLockElapsed =
             _timing.CurTime - _jumpRequestStartedAt >= _minimumJumpRequestLockDuration;
+        var pendingDestinationGenerating = _pendingDestination is { } pendingDestination &&
+            state.SectorDestinations.FindIndex(destination =>
+                destination.Destination == pendingDestination && destination.IsGenerating) >= 0;
         if (_jumpRequestPending &&
             jumpRequestLockElapsed &&
-            (state.FTLState != FTLState.Available || !_map.SelectedDestinationGenerating))
+            (state.FTLState != FTLState.Available || !pendingDestinationGenerating))
         {
             _jumpRequestPending = false;
             _pendingTargetName = null;
+            _pendingDestination = null;
+            _pendingCoordinates = null;
+            _pendingTravelTime = 0f;
         }
 
         var canAbort = state is { HasSectorPosition: true, IsSectorTravelling: true, FTLState: FTLState.Travelling };
@@ -206,19 +215,19 @@ public sealed partial class SectorMapScreen : BoxContainer
                 ("y", travelCoordinate.Y.ToString("0.0")));
             _travelTimeLabel.Text = Loc.GetString(
                 "sector-map-travel-time",
-                ("seconds", _map.SectorTravelDistance.ToString("0.0")));
+                ("seconds", _map.SectorTravelDuration.ToString("0.0")));
             _selectionStatusLabel.Text = string.Empty;
             _jumpButton.Disabled = true;
             return;
         }
 
-        if (_jumpRequestPending || _map.SelectedDestinationGenerating)
+        if (_jumpRequestPending)
         {
             var pendingTarget = _pendingTargetName ??
                                 _map.SelectedDestinationName ??
                                 Loc.GetString("sector-map-open-space");
             _targetLabel.Text = Loc.GetString("sector-map-target-label", ("target", pendingTarget));
-            if (_map.SelectedCoordinates is { } pendingCoordinates)
+            if (_pendingCoordinates is { } pendingCoordinates)
             {
                 _coordinateLabel.Text = Loc.GetString(
                     "sector-map-coordinate-label",
@@ -226,7 +235,7 @@ public sealed partial class SectorMapScreen : BoxContainer
                     ("y", pendingCoordinates.Y.ToString("0.0")));
                 _travelTimeLabel.Text = Loc.GetString(
                     "sector-map-travel-time",
-                    ("seconds", _map.SelectedTravelTime.ToString("0.0")));
+                    ("seconds", _pendingTravelTime.ToString("0.0")));
             }
             else
             {
@@ -287,6 +296,9 @@ public sealed partial class SectorMapScreen : BoxContainer
             return;
 
         _pendingTargetName = _map.SelectedDestinationName ?? Loc.GetString("sector-map-open-space");
+        _pendingDestination = _map.SelectedDestinationId;
+        _pendingCoordinates = _map.SelectedCoordinates;
+        _pendingTravelTime = _map.SelectedTravelTime;
         _map.ConfirmSelection();
         _jumpRequestPending = true;
         _jumpRequestStartedAt = _timing.CurTime;
@@ -296,12 +308,7 @@ public sealed partial class SectorMapScreen : BoxContainer
 
     private void UpdateCalculatingJumpDisplay()
     {
-        var targetName = _jumpRequestPending
-            ? _pendingTargetName
-            : _map.SelectedDestinationGenerating
-                ? _map.SelectedDestinationName ?? Loc.GetString("shuttle-console-unknown")
-                : null;
-        _map.SetCalculatingJumpTarget(targetName);
+        _map.SetCalculatingJumpTarget(_jumpRequestPending ? _pendingTargetName : null);
     }
 
     private static StripeBack CreateSectionHeader(string text)

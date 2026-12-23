@@ -502,42 +502,7 @@ public sealed partial class ArrivalsSystem : EntitySystem
                 if (comp.NextTransfer > curTime)
                     continue;
 
-                var tripTime = _shuttles.DefaultTravelTime + _shuttles.DefaultStartupTime;
-
-                // Go back to arrivals source
-                if (xform.MapUid != arrivalsXform.MapUid)
-                {
-                    if (arrivals.IsValid())
-                        _shuttles.FTLToDock(uid, shuttle, arrivals);
-
-                    comp.NextArrivalsTime = _timing.CurTime + TimeSpan.FromSeconds(tripTime);
-                }
-                // Go to station
-                else
-                {
-                    // Starlight BEGIN
-                    EntityUid? targetGrid = null;
-
-                    // Grab the "main grid" from the StationData comp.
-                    if (TryComp<StationDataComponent>(comp.Station, out var stationData) &&
-                        stationData.MainGrids.TryFirstOrNull(out var mainGridId))
-                        targetGrid = mainGridId;
-
-                    // If that didn't work, try to find the biggest grid.
-                    targetGrid ??= _station.GetLargestGrid(comp.Station);
-
-                    // Only FTL if we found somewhere to go to.
-                    if (targetGrid.HasValue)
-                        _shuttles.FTLToDock(uid, shuttle, targetGrid.Value, priorityTag: ArrivalsPriorityTag);
-                    // Starlight END
-
-                    // The ArrivalsCooldown includes the trip there, so we only need to add the time taken for
-                    // the trip back.
-                    comp.NextArrivalsTime = _timing.CurTime + TimeSpan.FromSeconds(
-                        _cfgManager.GetCVar(CCVars.ArrivalsCooldown) + tripTime);
-                }
-
-                comp.NextTransfer += TimeSpan.FromSeconds(_cfgManager.GetCVar(CCVars.ArrivalsCooldown));
+                ProcessArrivalsTransfer(uid, comp, shuttle, xform, arrivals, arrivalsXform, curTime); // Starlight
             }
         }
     }

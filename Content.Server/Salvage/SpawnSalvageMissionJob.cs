@@ -101,10 +101,23 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
         var random = new RobustRandom();
         random.SetSeed(_missionParams.Seed);
         _entManager.System<SectorCoordinateSystem>().SetMapCoordinate(mapUid, _sectorCoordinate, _sectorLocationHidden); // Starlight
+
+        // Starlight - start
+        var difficultyId = _missionParams.Difficulty;
+        var difficultyProto = _prototypeManager.Index<SalvageDifficultyPrototype>(difficultyId);
+        var mission = _entManager.System<SharedSalvageSystem>()
+            .GetMission(difficultyProto, _missionParams.Seed);
+        var expedition = _entManager.AddComponent<SalvageExpeditionComponent>(mapUid);
+        expedition.Station = Station;
+        expedition.EndTime = _timing.CurTime + mission.Duration;
+        expedition.MissionParams = _missionParams;
+        expedition.SectorMapGenerationComplete = false;
+        // Starlight - end
+
         var destComp = _entManager.AddComponent<FTLDestinationComponent>(mapUid);
         destComp.BeaconsOnly = true;
         destComp.RequireCoordinateDisk = _requireCoordinateDisk; // Starlight
-        destComp.Enabled = true;
+        destComp.Enabled = false; // Starlight: Wait for the mission map and dungeon to finish generating.
         _metaData.SetEntityName(
             mapUid,
             _entManager.System<SharedSalvageSystem>().GetFTLName(_prototypeManager.Index(SalvageSystem.PlanetNames), _missionParams.Seed));
@@ -120,12 +133,6 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
 
         // Setup mission configs
         // As we go through the config the rating will deplete so we'll go for most important to least important.
-        var difficultyId = _missionParams.Difficulty;
-        var difficultyProto = _prototypeManager.Index<SalvageDifficultyPrototype>(difficultyId);
-
-        var mission = _entManager.System<SharedSalvageSystem>()
-            .GetMission(difficultyProto, _missionParams.Seed);
-
         var missionBiome = _prototypeManager.Index<SalvageBiomeModPrototype>(mission.Biome);
 
         if (missionBiome.BiomePrototype != null)
@@ -160,12 +167,6 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
 
         _map.InitializeMap(mapId);
         _map.SetPaused(mapUid, true);
-
-        // Setup expedition
-        var expedition = _entManager.AddComponent<SalvageExpeditionComponent>(mapUid);
-        expedition.Station = Station;
-        expedition.EndTime = _timing.CurTime + mission.Duration;
-        expedition.MissionParams = _missionParams;
 
         // Starlight - start
         const float MinDungeonOffset = 28f;
