@@ -12,7 +12,8 @@
     "states": [
         {
             "name": "eyes",
-            "directions": 4
+            "directions": 4,
+            "copyright": "Offsets derived from the equipped-EYES-dog sprites by Sparlight (GitHub)"
         }
     ]
 }
