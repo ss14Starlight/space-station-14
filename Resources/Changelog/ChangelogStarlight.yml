@@ -1,11 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Fixed vocal cyber tongue allowing you to mimic other humanoid species their vocals again.
-    type: Fix
-  id: 411187
-  time: '2026-12-06T21:12:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7704
 - author: Hartlys
   changes:
   - message: Experiments now become thirsty 1.2x faster than base (was 3x).
@@ -2799,4 +2792,11 @@ Entries:
   id: 411586
   time: '2026-12-23T11:07:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7929
+- author: 0warie
+  changes:
+  - message: Welders show their flame again when lit.
+    type: Fix
+  id: 411587
+  time: '2026-12-23T19:29:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7946
 Order: -1
