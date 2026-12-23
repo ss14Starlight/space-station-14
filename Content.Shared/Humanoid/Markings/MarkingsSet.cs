@@ -275,7 +275,7 @@ public sealed partial class MarkingSet
 // Starlight block
 
     /// <summary>
-    /// Removes markings blacklisted by any selected trait.
+    /// Removes markings blacklisted by a selected trait or restricted to an unselected trait.
     /// </summary>
     public void EnsureTraitBlacklist(IReadOnlySet<string> traits, MarkingManager? markingManager = null)
     {
@@ -287,9 +287,9 @@ public sealed partial class MarkingSet
         {
             foreach (var marking in list)
             {
-                if ((markingManager.TryGetMarking(marking, out var prototype) &&
-                    prototype.TraitBlacklist?.Any(traits.Contains) == true) ||
-                    (prototype.TraitRequirement != null && prototype.TraitRequirement == marking.MarkingId))
+                if (markingManager.TryGetMarking(marking, out var prototype) &&
+                    (prototype.TraitBlacklist?.Any(traits.Contains) == true ||
+                     (prototype.TraitRestriction != null && !traits.Contains(prototype.TraitRestriction))))
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }
