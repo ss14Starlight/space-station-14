@@ -113,4 +113,4 @@
   traitRequirement: Amphibii
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_wooper.rsi
-    state: gills_gills_wooper
+    state: gills_wooper
