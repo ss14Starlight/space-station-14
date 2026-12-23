@@ -1,4 +1,7 @@
+using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Systems;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
 using Robust.Shared.GameObjects;
@@ -48,6 +51,28 @@ public sealed class SalvageFtlInitializationTest : GameTest
             mapSystem.SetPaused(targetMapId, false);
 
             Assert.That(mapSystem.IsPaused(targetMapId), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task FTLExclusionCheckRejectsApproachesInsideEnabledZones()
+    {
+        var server = Pair.Server;
+        var entManager = server.EntMan;
+        var mapSystem = entManager.System<SharedMapSystem>();
+        var consoleSystem = entManager.System<ShuttleConsoleSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var map = mapSystem.CreateMap(out _);
+            var exclusionUid = entManager.SpawnEntity(null, new EntityCoordinates(map, Vector2.Zero));
+            entManager.AddComponent<FTLExclusionComponent>(exclusionUid);
+
+            var approach = new EntityCoordinates(map, new Vector2(9f, 0f));
+            Assert.That(consoleSystem.IsFTLExclusionFree(approach), Is.False);
+
+            var outside = new EntityCoordinates(map, new Vector2(50f, 0f));
+            Assert.That(consoleSystem.IsFTLExclusionFree(outside), Is.True);
         });
     }
 }

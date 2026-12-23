@@ -246,9 +246,8 @@ public sealed partial class ArrivalsSystem : EntitySystem
                 var shuttleComponent = Comp<ShuttleComponent>(shuttleUid);
                 var startupTime = ftlComp?.StartupTime ?? _shuttles.DefaultStartupTime;
                 var travelTime = ftlComp?.TravelTime ?? _shuttles.DefaultTravelTime;
-                var (tripTime, minimumTransferDelay) =
-                    GetArrivalsTransferSchedule(shuttleComponent, startupTime, travelTime);
-                sourceTime = minimumTransferDelay + tripTime;
+                var schedule = GetArrivalsTransferSchedule(shuttleComponent, startupTime, travelTime);
+                sourceTime = schedule.MinimumTransferDelay + ftlTime;
                 // Starlight - end
             }
 

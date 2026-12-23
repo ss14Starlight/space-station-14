@@ -13,4 +13,11 @@ public sealed partial class ShuttleConsoleSystem
         GetExclusions(ref exclusions);
         return _shuttle.FTLFree(shuttleUid, coordinates, angle, exclusions);
     }
+
+    internal bool IsFTLExclusionFree(EntityCoordinates coordinates)
+    {
+        List<ShuttleExclusionObject>? exclusions = null;
+        GetExclusions(ref exclusions);
+        return _shuttle.FTLExclusionFree(coordinates, exclusions);
+    }
 }

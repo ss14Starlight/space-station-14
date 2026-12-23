@@ -48,13 +48,14 @@ public sealed partial class DockingSystem
         bool isMap,
         out Matrix3x2 matty,
         out Box2 shuttleDockedAABB,
-        out Angle gridRotation)
+        out Angle gridRotation,
+        bool assumeShuttleDocksUndocked = false) // Starlight
     {
         shuttleDockedAABB = Box2.UnitCentered;
         gridRotation = Angle.Zero;
         matty = Matrix3x2.Identity;
 
-        if (shuttleDock.Docked ||
+        if ((!assumeShuttleDocksUndocked && shuttleDock.Docked) || // Starlight
             gridDock.Docked ||
             !shuttleDockXform.Anchored ||
             !gridDockXform.Anchored)
@@ -165,7 +166,8 @@ public sealed partial class DockingSystem
         EntityUid shuttleUid,
         EntityUid targetGrid,
         List<Entity<DockingComponent>> shuttleDocks,
-        List<Entity<DockingComponent>> gridDocks)
+        List<Entity<DockingComponent>> gridDocks,
+        bool assumeShuttleDocksUndocked = false) // Starlight
     {
         var validDockConfigs = new List<DockingConfig>();
 
@@ -202,7 +204,8 @@ public sealed partial class DockingSystem
                             isMap,
                             out var matty,
                             out var dockedAABB,
-                            out var targetAngle))
+                            out var targetAngle,
+                            assumeShuttleDocksUndocked)) // Starlight
                     {
                         continue;
                     }
@@ -256,7 +259,8 @@ public sealed partial class DockingSystem
                                     isMap,
                                     out _,
                                     out var otherdockedAABB,
-                                    out var otherTargetAngle))
+                                    out var otherTargetAngle,
+                                    assumeShuttleDocksUndocked)) // Starlight
                             {
                                 continue;
                             }
@@ -318,9 +322,15 @@ public sealed partial class DockingSystem
         List<Entity<DockingComponent>> gridDocks,
         string? priorityTag = null, // Starlight
         string? excludedPriorityTag = null, // Starlight
-        string? requiredPriorityTag = null) // Starlight
+        string? requiredPriorityTag = null, // Starlight
+        bool assumeShuttleDocksUndocked = false) // Starlight
     {
-        var validDockConfigs = GetDockingConfigs(shuttleUid, targetGrid, shuttleDocks, gridDocks);
+        var validDockConfigs = GetDockingConfigs(
+            shuttleUid,
+            targetGrid,
+            shuttleDocks,
+            gridDocks,
+            assumeShuttleDocksUndocked); // Starlight
         FilterPriorityDockConfigs(validDockConfigs, excludedPriorityTag, requiredPriorityTag); // Starlight
 
         if (validDockConfigs.Count <= 0)

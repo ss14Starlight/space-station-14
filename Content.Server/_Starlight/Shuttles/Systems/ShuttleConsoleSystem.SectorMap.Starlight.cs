@@ -24,6 +24,7 @@ namespace Content.Server.Shuttles.Systems;
 public sealed partial class ShuttleConsoleSystem
 {
     [Dependency] private Content.Server._Starlight.Shuttles.Systems.SectorCoordinateSystem _sectorCoordinates = default!;
+    [Dependency] private DockingSystem _dockingSystem = default!;
     [Dependency] private SalvageSystem _salvage = default!;
 
     private void PopulateSectorMapState(EntityUid consoleUid, EntityUid shuttleUid, ShuttleMapInterfaceState state)
@@ -279,8 +280,6 @@ public sealed partial class ShuttleConsoleSystem
     {
         var tagEv = new FTLTagEvent();
         RaiseLocalEvent(shuttleUid, ref tagEv);
-        var travelStart = new ShuttleConsoleFTLTravelStartEvent(consoleUid);
-        RaiseLocalEvent(ref travelStart);
 
         const string EmergencyDockTag = "DockEmergency";
         var isEmergencyShuttle = HasComp<EmergencyShuttleComponent>(shuttleUid);
@@ -288,13 +287,47 @@ public sealed partial class ShuttleConsoleSystem
         var excludedPriorityTag = isCentcomm && !isEmergencyShuttle ? EmergencyDockTag : null;
         var requiredPriorityTag = isCentcomm && isEmergencyShuttle ? EmergencyDockTag : null;
 
+        EntityCoordinates approachCoordinates;
+        Angle approachAngle;
+        var dockingConfig = _dockingSystem.GetFTLDockingConfig(
+            shuttleUid,
+            targetGrid,
+            priorityTag,
+            excludedPriorityTag,
+            requiredPriorityTag);
+        if (dockingConfig is { } config)
+        {
+            approachCoordinates = config.Coordinates;
+            approachAngle = config.Angle;
+        }
+        else if (!_shuttle.TryGetFTLProximityCoordinates(
+            shuttleUid,
+            targetGrid,
+            out approachCoordinates,
+            out approachAngle))
+        {
+            _sawmill.Error("Unable to find a sector FTL docking approach.");
+            return;
+        }
+
+        if (!IsFTLExclusionFree(approachCoordinates))
+        {
+            _sawmill.Error("Sector FTL approach is inside an exclusion zone.");
+            return;
+        }
+
+        var travelStart = new ShuttleConsoleFTLTravelStartEvent(consoleUid);
+        RaiseLocalEvent(ref travelStart);
+
         _shuttle.FTLToDock(
             shuttleUid,
             shuttle,
             targetGrid,
             priorityTag: priorityTag,
             excludedPriorityTag: excludedPriorityTag,
-            requiredPriorityTag: requiredPriorityTag);
+            requiredPriorityTag: requiredPriorityTag,
+            fallbackCoordinates: approachCoordinates,
+            fallbackAngle: approachAngle);
 
         if (!HasComp<FTLComponent>(shuttleUid) ||
             Transform(targetGrid).MapUid is not { } destinationMapUid ||

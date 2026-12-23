@@ -255,19 +255,10 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.
-        if (exclusionZones != null)
-        {
-            foreach (var exclusion in exclusionZones)
-            {
-                var exclusionCoords = XformSystem.ToMapCoordinates(GetCoordinates(exclusion.Coordinates));
-
-                if (exclusionCoords.MapId != mapCoordinates.MapId)
-                    continue;
-
-                if ((mapCoordinates.Position - exclusionCoords.Position).Length() <= exclusion.Range)
-                    return false;
-            }
-        }
+        // Starlight - start
+        if (!FTLExclusionFree(mapCoordinates, exclusionZones))
+            return false;
+        // Starlight - end
 
         var ourFTLBuffer = GetFTLBufferRange(shuttleUid);
         var circle = new PhysShapeCircle(ourFTLBuffer + FTLBufferRange, targetPosition);

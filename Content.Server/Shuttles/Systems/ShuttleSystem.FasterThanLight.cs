@@ -340,7 +340,9 @@ public sealed partial class ShuttleSystem
         float? hyperspaceTime = null,
         string? priorityTag = null, // Starlight
         string? excludedPriorityTag = null, // Starlight
-        string? requiredPriorityTag = null) // Starlight
+        string? requiredPriorityTag = null, // Starlight
+        EntityCoordinates? fallbackCoordinates = null, // Starlight
+        Angle? fallbackAngle = null) // Starlight
     {
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;
@@ -369,6 +371,13 @@ public sealed partial class ShuttleSystem
             hyperspace.TargetCoordinates = config.Coordinates;
             hyperspace.TargetAngle = config.Angle;
         }
+        // Starlight - start
+        else if (fallbackCoordinates is { } safeCoordinates)
+        {
+            hyperspace.TargetCoordinates = safeCoordinates;
+            hyperspace.TargetAngle = fallbackAngle ?? Angle.Zero;
+        }
+        // Starlight - end
         else if (TryGetFTLProximity(shuttleUid, new EntityCoordinates(target, Vector2.Zero), out var coords, out var targAngle))
         {
             hyperspace.TargetCoordinates = coords;
