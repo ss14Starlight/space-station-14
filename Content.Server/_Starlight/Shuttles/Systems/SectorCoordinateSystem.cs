@@ -70,10 +70,6 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         => RemComp<SectorMapLocationComponent>(ent.Owner);
 
     [SubscribeLocalEvent]
-    private void OnFtlComponentShutdown(Entity<FTLComponent> ent, ref ComponentShutdown args)
-        => ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner);
-
-    [SubscribeLocalEvent]
     private void OnCentralCommandCoordinateDiskStartup(
         Entity<CentralCommandCoordinateDiskComponent> ent,
         ref ComponentStartup args)
@@ -430,7 +426,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         }
     }
 
-    private void ReleaseEmptySpaceMapLandingReservationForShuttle(EntityUid shuttleUid)
+    public void ReleaseEmptySpaceMapLandingReservationForShuttle(EntityUid shuttleUid)
     {
         var query = AllEntityQuery<EmptySectorMapComponent>();
         while (query.MoveNext(out var mapUid, out var emptyMap))

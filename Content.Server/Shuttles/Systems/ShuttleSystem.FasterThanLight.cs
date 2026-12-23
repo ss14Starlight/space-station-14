@@ -107,6 +107,7 @@ public sealed partial class ShuttleSystem
     {
         QueueDel(ent.Comp.VisualizerEntity);
         ent.Comp.VisualizerEntity = null;
+        _sectorCoordinates.ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner); // Starlight
     }
 
     private void OnStationPostInit(ref StationPostInitEvent ev)
