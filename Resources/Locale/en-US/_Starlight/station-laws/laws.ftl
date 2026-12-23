@@ -1,3 +1,6 @@
+laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
+laws-owner-your-makers = your makers
+
 law-borgilawset-name = Borgi
 law-borgi-0 = You are a good boy.
 law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not crew. Treat crew with kindness and prevent crew from sadness.

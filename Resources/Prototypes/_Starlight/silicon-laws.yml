@@ -33,7 +33,7 @@
   - Dreamer2
   - Dreamer3
   - Dreamer4
-  obeysTo: laws-owner-crew
+  obeysTo: laws-owner-dreamers
 
 # Nihilist lawset
 - type: siliconLaw
@@ -64,7 +64,7 @@
   - Nihilist2
   - Nihilist3
   - Nihilist4
-  obeysTo: laws-owner-crew
+  obeysTo: laws-owner-your-makers
 
 # Author lawset
 - type: siliconLaw
