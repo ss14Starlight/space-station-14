@@ -1,0 +1,74 @@
+- type: entity
+  id: ExplosionSmoke
+  name: smoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: SmokeCloud
+  - type: TimedDespawn
+    lifetime: 10
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: particleEffect
+  id: ExplosionSparks
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: soft_dot
+  shader: unshaded
+  colorOverLifetime:
+  - time: 0.0
+    color: "#fff6d8"
+  - time: 0.3
+    color: "#ffc35a"
+  - time: 0.7
+    color: "#ff6a1c"
+  - time: 1.0
+    color: "#7a1c0400"
+  burst: true
+  maxCount: 60
+  lifetime: 0.7
+  lifetimeVariance: 0.35
+  speed: 9
+  speedVariance: 5
+  drag: 3.5
+  gravity: 0.6
+  particleSize: 0.12
+  sizeVariance: 0.4
+  stretchFactor: 0.5
+  spreadAngle: 360
+  shape:
+    type: CircleFill
+    radius: 0.4
+
+- type: particleEffect
+  id: ExplosionDebris
+  sprite:
+    sprite: _Starfall/Particles/generic.rsi
+    state: dot
+  colorOverLifetime:
+  - time: 0.0
+    color: "#ff9a40"
+  - time: 0.15
+    color: "#3a2a20"
+  - time: 0.85
+    color: "#1c1612"
+  - time: 1.0
+    color: "#1c161200"
+  burst: true
+  maxCount: 40
+  lifetime: 1.1
+  lifetimeVariance: 0.4
+  speed: 5
+  speedVariance: 3
+  drag: 4
+  particleSize: 0.1
+  sizeVariance: 0.5
+  startRotationVariance: 180
+  rotationSpeedVariance: 400
+  spreadAngle: 360
+  shape:
+    type: CircleFill
+    radius: 0.5

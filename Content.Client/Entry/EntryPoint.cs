@@ -1,6 +1,7 @@
 using Content.Client._Starlight.Managers;
 using Content.Client._Starlight.Achievement;
-using Content.Client._NullLink; // NullLink
+using Content.Client._Starlight.Graphics;
+using Content.Client._NullLink;
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
@@ -86,9 +87,12 @@ namespace Content.Client.Entry
         [Dependency] private INullLinkPlayerRolesManager _nullLinkPlayerRolesManager = default!; //NullLink
         [Dependency] private INullLinkPlayerResourcesManager _nullLinkResourcesManager = default!; //NullLink
         [Dependency] private ISharedNullLinkPlayerRolesReqManager _sharedNullLinkPlayer = default!; //NullLink
-        [Dependency] private PreWrittenDocumentManager _documentManager = default!; // Starlight
-        [Dependency] private IClientAchievementManager _achievementManager = default!; // Starlight
         [Dependency] private ClientFeedbackManager _feedbackManager = null!;
+        #region Starlight
+        [Dependency] private PreWrittenDocumentManager _documentManager = default!;
+        [Dependency] private IClientAchievementManager _achievementManager = default!;
+        [Dependency] private GraphicsQualityManager _graphicsQuality = default!;
+        #endregion
 
         public override void PreInit()
         {
@@ -167,6 +171,10 @@ namespace Content.Client.Entry
             _configManager.SetCVar("interface.resolutionAutoScaleLowerCutoffX", 520);
             _configManager.SetCVar("interface.resolutionAutoScaleLowerCutoffY", 240);
             _configManager.SetCVar("interface.resolutionAutoScaleMinimum", 0.5f);
+
+            // Starlight-start
+            _configManager.OverrideDefault(CVars.NetInputRedundant, false);
+            // Starlight-end
         }
 
         public override void PostInit()
@@ -210,7 +218,10 @@ namespace Content.Client.Entry
             _sharedNullLinkPlayer.Initialize();
             // NullLink end
 
-            _achievementManager.Initialize(); // Starlight
+            // Starlight-start
+            _achievementManager.Initialize();
+            _graphicsQuality.Initialize();
+            // Starlight-end
 
             // Disable engine-default viewport since we use our own custom viewport control.
             _userInterfaceManager.MainViewport.Visible = false;
@@ -257,6 +268,7 @@ namespace Content.Client.Entry
             if (level == ModUpdateLevel.FramePreEngine)
             {
                 _debugMonitorManager.FrameUpdate();
+                _graphicsQuality.FrameUpdate(frameEventArgs); // Starlight-edit
             }
 
             if (level == ModUpdateLevel.PreEngine)

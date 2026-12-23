@@ -1,0 +1,10 @@
+blend_mode none;
+light_mode unshaded;
+
+void fragment()
+{
+    if (zTexture(UV).a < 0.5)
+        discard;
+
+    COLOR = vec4(0.0);
+}

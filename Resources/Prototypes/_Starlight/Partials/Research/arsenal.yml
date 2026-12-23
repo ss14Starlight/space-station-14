@@ -3,3 +3,99 @@
   recipeUnlocks:
   - FiringPinAdvancedLaserReplacement
   - FiringPinSmartLMGReplacement
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: DraconicMunitions
+  tier: 2
+  cost: 8000
+  recipeUnlocks:
+  - MagazineDMRIncendiary
+  - MagazineShotgunIncendiary
+  - SpeedLoaderShotgunIncendiary
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: UraniumMunitions
+  tier: 2
+  recipeUnlocks:
+  - MagazineDMRUranium
+  - SpeedLoaderShotgunUranium
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: SalvageWeapons
+  recipeUnlocks:
+  - FiringPinExpedition
+  - BorgModuleMiningDefense
+  technologyPrerequisites:
+  - SalvageEquipment
+  radioChannels:
+  - Supply
+
+- type: !PartialOnly technology
+  id: WeaponizedLaserManipulation
+  recipeUnlocks:
+  - FiringPinLaser
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: NonlethalAmmunition
+  recipeUnlocks:
+  - MagazineShotgunBeanbag
+  - CartridgePistolRubber
+  - CartridgeMagnumRubber
+  - CartridgeLightRifleRubber
+  - CartridgeRifleRubber
+  - MagazineBoxPistolRubber
+  - MagazineBoxMagnumRubber
+  - MagazineBoxLightRifleRubber
+  - MagazineBoxRifleRubber
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: WaveParticleHarnessing
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: KineticModifications
+  technologyPrerequisites:
+  - SalvageWeapons
+  radioChannels:
+  - Supply
+
+- type: !PartialOnly technology
+  id: BasicShuttleArmament
+  cost: 8000
+  recipeUnlocks:
+  - GrenadeBaton
+  technologyPrerequisites:
+  - Shuttlecraft
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: AdvancedRiotControl
+  tier: 1
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: ConcentratedLaserWeaponry
+  recipeUnlocks:
+  - WeaponLaserImmolator
+  radioChannels:
+  - Security
+
+- type: !PartialOnly technology
+  id: ThermalWeaponry
+  recipeUnlocks:
+  - WeaponLaserSvalinn
+  radioChannels:
+  - Security

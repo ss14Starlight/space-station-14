@@ -114,11 +114,23 @@
   id: Marble
   name: lathe-category-marble
 
-# Science
 - type: latheCategory
-  id: Mech
-  name: lathe-category-mechs
+  id: Shuttle
+  name: lathe-category-shuttle-tile
 
+- type: latheCategory
+  id: Plastic
+  name: lathe-category-plastic-tile
+
+- type: latheCategory
+  id: Precious
+  name: lathe-category-precious-tile
+
+- type: latheCategory
+  id: Industrial
+  name: lathe-category-industrial-tile
+
+# Science
 - type: latheCategory
   id: Modules
   name: lathe-category-modules

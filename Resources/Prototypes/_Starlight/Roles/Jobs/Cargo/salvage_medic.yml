@@ -1,5 +1,6 @@
 ﻿- type: job
   id: SalvageMedic
+  roleSubtype: role-subtype-itg
   name: job-name-salvagemedic
   description: job-description-salvagemedic
   rules: job-rules-itg-aligned
@@ -10,7 +11,10 @@
       time: 36000 # 10 hours
     - !type:RoleTimeRequirement
       role: JobParamedic
-      time: 18000 # 5 hours
+      time: 5h # 5 hours
+    - !type:RoleTimeRequirement
+      role: JobChemist
+      time: 2.5h # 5 hours
   icon: "JobIconSalvageMedic"
   startingGear: SalvageMedicGear
   supervisors: job-supervisors-itg
@@ -21,15 +25,17 @@
   - External
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ ITGMindShieldImplant ]
   - !type:AddComponentSpecial
     components:
       - type: NoObjectiveTarget
+  antagScalingSalvageWeight: 2 # 2 * 0.25
 
 - type: startingGear
   id: SalvageMedicGear
   equipment:
     ears: ClothingHeadsetSalvageLead
+    pocket1: ITGResourceReclaimer
 
 - type: chameleonOutfit
   id: SalvageMedicChameleonOutfit

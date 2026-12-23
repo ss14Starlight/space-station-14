@@ -10,6 +10,7 @@ using Content.Server._Starlight.Shuttles.Systems;
 using Content.Shared._Starlight.Shuttles.Components;
 using Content.Server._Starlight.Shuttles.Components; // _Starlight
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 
@@ -19,12 +20,14 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
 {
     [Dependency] private ShuttleConsoleSystem _console = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private SharedTransformSystem _transformSystem = default!; // _Starlight
-    [Dependency] private RadarLaserSystem _laserSystem = default!; // _Starlight
-    [Dependency] private IGameTiming _timing = default!; // _Starlight
-    [Dependency] private StationAiSystem _stationAiSystem = default!; // Starlight "OnWarpRequest"
 
     #region Starlight
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private RadarLaserSystem _laserSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private RadarDockingStateSystem _radarDockingStateSystem = default!;
+    [Dependency] private StationAiSystem _stationAiSystem = default!; // "OnWarpRequest"
+
     // Periodic blip/laser update
     // How often (in seconds) to push fresh blip state to all open radar consoles.
     private const float BlipUpdateInterval = 0.25f;
@@ -34,12 +37,6 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
     /// How often to transmit UI updates when a player is actively looking at a console.
     /// </summary>
     private static readonly TimeSpan _activeUpdateInterval = TimeSpan.FromMilliseconds(250);
-
-    /// <summary>
-    /// How often to transmit UI updates when nobody is actively looking at a console. This makes it so that the
-    /// consoles show a slightly outdated state initially when opened, rather than just a blank screen.
-    /// </summary>
-    private static readonly TimeSpan _idleUpdateInterval = TimeSpan.FromSeconds(10);
     #endregion
 
     public override void Initialize()
@@ -93,6 +90,14 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
 
     protected override void UpdateState(EntityUid uid, RadarConsoleComponent component)
     {
+        // Starlight - start
+        if (!_uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key) ||
+            component.LastInterfaceUpdateTime + _activeUpdateInterval >= _timing.CurTime)
+            return;
+        if (!TryGetRadarViewers(uid, out var viewers))
+            return;
+        // Starlight - end
+
         var xform = Transform(uid);
         var onGrid = xform.ParentUid == xform.GridUid;
         EntityCoordinates? coordinates = onGrid ? xform.Coordinates : null;
@@ -105,15 +110,11 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         }
 
         // Starlight BEGIN
-        var shouldIdleUpdate = component.LastInterfaceUpdateTime + _idleUpdateInterval < _timing.CurTime;
-        var shouldActiveUpdate = component.LastInterfaceUpdateTime + _activeUpdateInterval < _timing.CurTime &&
-                                 _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key);
-        if (_uiSystem.HasUi(uid, RadarConsoleUiKey.Key) && (shouldIdleUpdate || shouldActiveUpdate))
+        if (_uiSystem.HasUi(uid, RadarConsoleUiKey.Key)) // Starlight-edit: the interface must exist; the active-viewer gate is above.
         {
             component.LastInterfaceUpdateTime = _timing.CurTime;
             // Starlight END
             NavInterfaceState state;
-            var docks = _console.GetDockingPortStates(); // Starlight
 
             if (coordinates != null && angle != null)
             {
@@ -163,7 +164,9 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
                 }
             }
 
-            _uiSystem.SetUiState(uid, RadarConsoleUiKey.Key, new NavBoundUserInterfaceState(state, docks)); // Starlight: +docks
+            // Starlight - start
+            SendRadarState(uid, viewers, state);
+            // Starlight - end
         }
     }
 }

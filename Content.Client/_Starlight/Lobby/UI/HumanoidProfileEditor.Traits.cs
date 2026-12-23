@@ -1,3 +1,5 @@
+using System.Linq;
+using Content.Shared.Humanoid;
 using Content.Shared._Starlight.Traits;
 using Robust.Shared.Prototypes;
 
@@ -13,10 +15,15 @@ public sealed partial class HumanoidProfileEditor
         foreach (var existingTrait in Profile.TraitPreferences)
             Profile = Profile.WithoutTraitPreference(existingTrait, _prototypeManager);
 
-        foreach (var trait in traits)
+        foreach (var trait in TraitOrdering.OrderForValidation(traits, _prototypeManager))
             Profile = Profile.WithTraitPreference(trait.Id, _prototypeManager);
 
-        SetDirty();
+        var traitIds = Profile.TraitPreferences.Select(trait => trait.Id).ToHashSet();
+        var appearance = HumanoidCharacterAppearance.EnsureValid(Profile.Appearance, Profile.Species, Profile.Sex, traitIds);
+        Profile = Profile.WithCharacterAppearance(appearance);
+        _bodyBackend.Reload();
+
+        ReloadProfilePreview();
     }
 
     private void UpdateTraitsSelection()

@@ -51,8 +51,6 @@
   - type: Gun
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/code-6.ogg
-      params:
-        volume: -5
     minAngle: 24
     maxAngle: 40
     angleIncrease: 2
@@ -86,8 +84,6 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/aussec.ogg
-      params:
-        volume: -4
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -136,8 +132,6 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/aussec.ogg
-      params:
-        volume: -4
   - type: MagazineVisuals
     magState: mag
     steps: 3
@@ -224,8 +218,6 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/pdw90_shot.ogg
-      params:
-        volume: -2
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -297,8 +289,6 @@
     autoCycle: false
     soundRack:
       path: /Audio/_Starlight/Weapons/Guns/Cock/gun_boomslang_lever.ogg
-      params:
-        volume: 3
   - type: MagazineVisuals
     magState: mag
     steps: 4

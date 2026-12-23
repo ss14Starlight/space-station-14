@@ -1,0 +1,34 @@
+<Document>
+  # Blood Bound
+
+  <Box>
+    [color=#999999][italic]"I must help my blood bound, no matter the cost."[/italic][/color]
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="PlushieNar" Caption=""/>
+  </Box>
+
+  The Blood Bound are an alliance of various seemingly disparate hemomancers unified in worshipping Nar'Sie. In truth these are her agents on the physical realm; bound to her service in exchange for minuscule scraps of her power. They operate as a team of two people working together to complete a list of objectives. These objectives are mostly equal to the objectives given to [textlink="Traitors" link="Traitors"] and [textlink="Thieves" link="Thieves"].
+
+  ## What to do
+
+  ### Finding a suitable crewmember
+
+  The first thing you will want to do is to find a suitable crewmember.
+
+  Crewmembers you can convert are marked with an icon only you can see while you are unpaired.
+
+  You cannot convert anyone who is mindshielded, another antagonist, or someone who is a target of your objectives.
+
+  A crewmember must have the Blood Bound antagonist preference enabled or have the Blood Bound trait.
+
+  ### Converting a crewmember
+
+  After finding a suitable and convertible crewmember, you will want to convert them to your side.
+
+  To do so, you must first bring them to a hidden location where no one will see and then use the "Convert" action. This action is [bold]very visible[/bold], do not use it in public.
+
+  The crewmember will then becoome your Blood Bound and shares your objectives.
+
+  If one of you enters cryostorage or becomes catatonic, the remaining Blood Bound may recruit a new partner.
+</Document>

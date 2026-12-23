@@ -1,4 +1,21 @@
 - type: entity
+  abstract: true
+  id: BaseHoloSign
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: TimedDespawn
+    lifetime: 90
+  - type: Clickable
+  - type: Damageable
+  # Starlight: Injurable is unavailable; damageContainer is set in the partial.
+
+- type: entity
   id: HolosignWetFloor
   name: wet floor sign
   description: The words flicker as if they mean nothing.
@@ -113,6 +130,39 @@
       radius: 3
       color: red
     - type: Climbable
+
+- type: entity
+  parent: BaseHoloSign
+  id: XenoborgDeflectorField
+  name: deflector field
+  description: An energy matrix, comprised of interlocking fields that deflect projectiles. Powerful, but short-lived.
+  components:
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Sprite
+    sprite: Structures/Holo/xenoborg.rsi
+    state: icon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        hard: true
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+  - type: TimedDespawn
+    lifetime: 15
+  - type: PointLight
+    enabled: true
+    radius: 3
+    color: purple
+  - type: Reflect
+    reflectProb: 1
+  - type: Climbable
 
 - type: entity
   id: HolosignForcefield

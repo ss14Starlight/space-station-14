@@ -1,4 +1,14 @@
 - type: latheRecipe
+  parent: VehicleWheelchairFolded
+  id: VehicleWheelchairBlueFolded
+  result: VehicleWheelchairBlueFolded
+
+- type: latheRecipe
+  parent: VehicleWheelchairFolded
+  id: VehicleWheelchairRedFolded
+  result: VehicleWheelchairRedFolded
+
+- type: latheRecipe
   id: ScalpelAdvanced
   result: ScalpelAdvanced
   categories:
@@ -635,6 +645,17 @@
 - type: latheRecipe
   id: HandImplantThrusters
   result: HandImplantThrusters
+  categories:
+  - Implants
+  completetime: 4
+  materials:
+    Steel: 200
+    Plasma: 300
+    Glass: 150
+
+- type: latheRecipe
+  id: HandImplantInjectorPort
+  result: HandImplantInjectorPort
   categories:
   - Implants
   completetime: 4

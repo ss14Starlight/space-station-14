@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Client.UserInterface.Systems.Chat.Controls;
 using Content.Shared.Chat;
 using Content.Shared.Input;
@@ -12,6 +11,7 @@ using Robust.Shared.Input;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.LineEdit;
+using Content.Client._Starlight.Chat;
 
 namespace Content.Client.UserInterface.Systems.Chat.Widgets;
 
@@ -32,6 +32,10 @@ public partial class ChatBox : UIWidget
 
     public ChatSelectChannel SelectedChannel => ChatInput.ChannelSelector.SelectedChannel;
     public RichTextLabel SelectedLanguage => LanguageNotifier; // Starlight
+
+    #region Starlight
+    internal readonly Queue<RepeatedMessage> RepeatQueue = new();
+    #endregion
 
     public ChatBox()
     {
@@ -78,7 +82,7 @@ public partial class ChatBox : UIWidget
 
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
 
-        AddLine(msg.WrappedMessage, color);
+        AddLine(msg.WrappedMessage, color, msg.SenderEntity, msg.SenderKey, msg.Message, msg.Channel, msg.RepeatCheckSender, msg.RepeatChannel); // Starlight Edit: Chat stacking
     }
 
     private void OnHighlightsUpdated(string highlights)
@@ -104,14 +108,7 @@ public partial class ChatBox : UIWidget
     public void Repopulate()
     {
         Contents.Clear();
-
-        foreach (var child in Contents.Children.ToArray())
-        {
-            if (child.Name != "_v_scroll")
-            {
-                Contents.RemoveChild(child);
-            }
-        }
+        RepeatQueue.Clear(); // Starlight: Chat stacking - indexes are invalid after clearing
 
         foreach (var message in _controller.History)
         {
@@ -122,14 +119,7 @@ public partial class ChatBox : UIWidget
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
         Contents.Clear();
-
-        foreach (var child in Contents.Children.ToArray())
-        {
-            if (child.Name != "_v_scroll")
-            {
-                Contents.RemoveChild(child);
-            }
-        }
+        RepeatQueue.Clear(); // Starlight: Chat stacking - indexes are invalid after clearing
 
         foreach (var message in _controller.History)
         {
@@ -147,12 +137,19 @@ public partial class ChatBox : UIWidget
         _controller.UpdateHighlights(highlighs);
     }
 
-    public void AddLine(string message, Color color)
+    public void AddLine(string message, Color color, NetEntity sender, int? senderKey, string unwrapped, ChatChannel channel, bool repeatCheckSender, string? repeatChannel) // Starlight Edit: Chat stacking
     {
         var formatted = new FormattedMessage(FormattedMessageDefaultCapacity);
         formatted.PushColor(color);
         formatted.AddMarkupPermissive(message);
         formatted.Pop();
+
+        // Starlight Start: chat stacking
+        if (_entManager.EntitySysManager.TryGetEntitySystem<ChatStackingSystem>(out var stacking)
+            && stacking.TryRepetition(this, Contents, formatted, sender, senderKey, unwrapped, channel, repeatCheckSender, repeatChannel))
+            return;
+        // Starlight End
+
         Contents.AddMessage(formatted, tagsAllowed: null);
     }
 
@@ -226,18 +223,27 @@ public partial class ChatBox : UIWidget
 
         // Warn typing indicator about change
         _controller.NotifyChatTextChange();
+
+        // Update the typing preview speech bubble above character's head.
+        _controller.UpdateTypingPreview(this);
     }
 
     private void OnFocusEnter(LineEditEventArgs args)
     {
         // Warn typing indicator about focus
         _controller.NotifyChatFocus(true);
+
+        // Update the typing preview speech bubble above character's head.
+        _controller.UpdateTypingPreview(this);
     }
 
     private void OnFocusExit(LineEditEventArgs args)
     {
         // Warn typing indicator about focus
         _controller.NotifyChatFocus(false);
+
+        // Remove the typing preview when the chat box loses focus
+        _controller.ClearTypingPreview();
     }
 
     protected override void Dispose(bool disposing)

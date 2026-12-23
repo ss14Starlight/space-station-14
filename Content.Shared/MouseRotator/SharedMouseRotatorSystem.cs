@@ -1,5 +1,4 @@
-﻿using Content.Shared.Interaction;
-using Content.Shared.Mech.Components;
+using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
 
 namespace Content.Shared.MouseRotator;
@@ -32,16 +31,8 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
             if (rotator.GoalRotation == null)
                 continue;
 
-            var target = uid;
-
-            if (TryComp<MechPilotComponent>(uid, out var mechPilot))
-            {
-                target = mechPilot.Mech;
-                xform = Transform(mechPilot.Mech);
-            }
-
             if (_rotate.TryRotateTo(
-                    target,
+                    uid,
                     rotator.GoalRotation.Value,
                     frameTime,
                     rotator.AngleTolerance,
@@ -78,6 +69,11 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
 
         if (!TryComp<MouseRotatorComponent>(ent, out var rotator))
         {
+            // Starlight - start
+            if (TryComp<RelayInputMoverComponent>(ent, out _))
+                return;
+            // Starlight - end
+
             Log.Error($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!");
             return;
         }

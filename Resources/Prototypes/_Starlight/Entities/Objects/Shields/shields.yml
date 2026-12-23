@@ -42,6 +42,8 @@
         path: "/Audio/Weapons/smash.ogg"
     - type: Damageable
       damageContainer: Shield
+    - type: ExaminableDamage
+      messages: ShieldMessages
     - type: Destructible
       thresholds:
         - trigger:
@@ -419,6 +421,14 @@
       level: HardenedMetal
     - type: EnergyColor
       color: '#66b4fd'
+
+- type: entity
+  parent: EnergyShieldUnbreakable
+  id: EnergyShieldXenoborg
+  suffix: Xenoborg
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: EmpDisruptibleToggle
 
 - type: entity
   parent: BaseShield

@@ -6,7 +6,7 @@ using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests.Movement;
 
-public sealed class PullingTest : MovementTest
+public sealed partial class PullingTest : MovementTest
 {
     protected override int Tiles => 4;
 
@@ -70,4 +70,3 @@ public sealed class PullingTest : MovementTest
         Assert.That(Delta(), Is.GreaterThan(2f));
     }
 }
-

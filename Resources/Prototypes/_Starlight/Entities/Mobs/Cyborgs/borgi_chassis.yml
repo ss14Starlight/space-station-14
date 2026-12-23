@@ -2,7 +2,7 @@
   parent: BaseBorgiChassis
   id: DerelictBorgiChassis
   name: derelict borgi
-  description: even after all these years. still loves chasing it's tail.
+  description: Even after all these years, still loves chasing its tail.
   components:
     - type: ContainerFill
       containers:
@@ -28,9 +28,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: StartIonStormed
       ionStormAmount: 3
     - type: IonStormTarget
@@ -46,9 +43,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -68,9 +62,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -87,9 +78,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -264,9 +252,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: XenoBorgiPrinted
@@ -338,15 +323,12 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: [ BaseXenoBorgiLanguages, BaseXenoborgChassisDerelict, BaseXenoborgTransponder, DerelictBorgiChassis ]
   id: DerelictXenoBorgiBase
   name: derelict xenoborgi
-  description:  even after all these years. still loves the color blue.
+  description:  Even after all these years, still loves the color blue.
   components:
     - type: Sprite
       drawdepth: Mobs
@@ -463,9 +445,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: BaseBorgiChassis
@@ -493,9 +472,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: SiliconLawProvider
       laws: itgLawset
     - type: Access

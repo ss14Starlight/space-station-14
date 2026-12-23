@@ -6,6 +6,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Fluids;
 using Content.Shared.Interaction;
 using Content.Shared.Timing;
+using Content.Shared.Vehicle.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -20,6 +21,7 @@ namespace Content.Server.Fluids.EntitySystems;
 
 public sealed partial class SpraySystem : SharedSpraySystem
 {
+    [Dependency] private VehicleSystem _rideVehicles = default!; // Starlight
     [Dependency] private GravitySystem _gravity = default!;
     [Dependency] private PhysicsSystem _physics = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
@@ -74,10 +76,8 @@ public sealed partial class SpraySystem : SharedSpraySystem
     public override void Spray(Entity<SprayComponent> entity, EntityUid? user = null)
     {
         var xform = Transform(entity);
-        var throwing = xform.LocalRotation.ToWorldVec() * entity.Comp.SprayDistance;
-        var direction = xform.Coordinates.Offset(throwing);
-
-        Spray(entity, _transform.ToMapCoordinates(direction), user);
+        var targetMapPosition = SharedSpraySystem.CalculateSprayTargetMapCoordinates(xform, entity.Comp, _transform); // Starlight
+        Spray(entity, targetMapPosition, user); // Starlight
     }
 
     public override void Spray(Entity<SprayComponent> entity, MapCoordinates mapcoord, EntityUid? user = null)
@@ -110,31 +110,23 @@ public sealed partial class SpraySystem : SharedSpraySystem
         var sprayerMapPos = _transform.GetMapCoordinates(sprayerXform);
         var clickMapPos = mapcoord;
 
-        var diffPos = clickMapPos.Position - sprayerMapPos.Position;
-        if (diffPos == Vector2.Zero || diffPos == Vector2Helpers.NaN)
+        if (!SharedSpraySystem.TryCalculateSprayDirection(sprayerMapPos, clickMapPos, out var diffNorm, out var diffLength, out var diffAngle)) // Starlight
             return;
-
-        var diffNorm = diffPos.Normalized();
-        var diffLength = diffPos.Length();
 
         if (diffLength > entity.Comp.SprayDistance)
         {
             diffLength = entity.Comp.SprayDistance;
         }
 
-        var diffAngle = diffNorm.ToAngle();
-
         // Vectors to determine the spawn offset of the vapor clouds.
         var threeQuarters = diffNorm * 0.75f;
         var quarter = diffNorm * 0.25f;
 
-        var amount = Math.Max(Math.Min((solution.Volume / entity.Comp.TransferAmount).Int(), entity.Comp.VaporAmount), 1);
-        var spread = entity.Comp.VaporSpread / amount;
+        var amount = CalculateSprayAmount(entity.Comp, solution.Volume); // Starlight
 
         for (var i = 0; i < amount; i++)
         {
-            var rotation = new Angle(diffAngle + Angle.FromDegrees(spread * i) -
-                                     Angle.FromDegrees(spread * (amount - 1) / 2));
+            var rotation = CalculateSprayRotation(entity.Comp, diffAngle, amount, i); // Starlight
 
             // Calculate the destination for the vapor cloud. Limit to the maximum spray distance.
             var target = sprayerMapPos
@@ -161,16 +153,13 @@ public sealed partial class SpraySystem : SharedSpraySystem
 
             _vapor.Start(vapor, vaporXform, impulseDirection * diffLength, entity.Comp.SprayVelocity, target, time, user);
 
-            var thingGettingPushed = entity.Owner;
-            if (_container.TryGetOuterContainer(entity, sprayerXform, out var container))
-                thingGettingPushed = container.Owner;
-
+            var thingGettingPushed = SharedSpraySystem.GetSprayRecoilTarget(entity.Owner, sprayerXform, user, _container, _rideVehicles); // Starlight
             if (TryComp<PhysicsComponent>(thingGettingPushed, out var body))
             {
                 if (_gravity.IsWeightless(thingGettingPushed))
                 {
                     // push back the player
-                    _physics.ApplyLinearImpulse(thingGettingPushed, -impulseDirection * entity.Comp.PushbackAmount, body: body);
+                    _physics.ApplyLinearImpulse(thingGettingPushed, CalculatePushbackImpulse(entity.Comp, diffAngle), body: body); // Starlight
                 }
                 else
                 {
@@ -180,7 +169,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
                     {
                         // apply both linear and angular momentum depending on the player position
                         // multiply by a cvar because grid mass is currently extremely small compared to all other masses
-                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, -impulseDirection * _gridImpulseMultiplier * entity.Comp.PushbackAmount, userTransform.LocalPosition);
+                        _physics.ApplyLinearImpulse(userTransform.GridUid.Value, CalculatePushbackImpulse(entity.Comp, diffAngle, _gridImpulseMultiplier), userTransform.LocalPosition); // Starlight
                     }
                 }
             }

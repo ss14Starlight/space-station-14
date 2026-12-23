@@ -1724,7 +1724,7 @@
     Bloodstream:
       effects:
         - !type:ReduceRotting
-          seconds: 20
+          seconds: 30 # Starlight: 20 -> 30
           conditions:
           #Patient must be dead and in a cryo tube (or something cold)
           - !type:TemperatureCondition
@@ -1752,6 +1752,15 @@
   metabolisms:
     Bloodstream:
       effects:
+      # Starlight-Start: Percentage Healing
+      - !type:PercentHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        damage:
+          Brute: -0.5
+          Burn: -0.5
+      # Starlight-End
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1813,6 +1822,14 @@
   metabolisms:
     Bloodstream:
       effects:
+      # Starlight-Start: Percentage Healing
+      - !type:PercentHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+        damage:
+          Burn: -1
+      # Starlight-End
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1826,7 +1843,7 @@
           type: [ Cyclorite ]
         reagent: Aloxadone
         amount: -0.5
-        # Starlight-End
+      # Starlight-End
 
 - type: reagent
   id : Mannitol # currently this is just a way to create psicodine
@@ -1921,9 +1938,8 @@
   metabolisms:
     Bloodstream:
       effects:
-      - !type:GenericStatusEffect
-        key: RadiationProtection
-        component: RadiationProtection
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectRadiationProtection
         time: 2
         type: Add
       - !type:HealthChange

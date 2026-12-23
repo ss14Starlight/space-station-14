@@ -279,7 +279,10 @@
         flatReductions:
           Heat: 10 # capable of touching light bulbs and stoves without feeling pain!
     #region Starlight
-    - type: CyborgSparkEffect
+    - type: ArmorSparkEffect
+      alwaysSparks: true
+      ricochetSoundCollection: armor_ricochet_cyborg
+      maxOffset: 0.3
     - type: StationAIShunt #Starlight allow shunting into all borgs
     - type: BorgSwitchableSubtype # Afterlight change
     - type: Crawler
@@ -330,9 +333,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: TypingIndicator
       proto: xenoborg
     - type: Speech
@@ -477,9 +477,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHighPrinted
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: MobXenomoproach

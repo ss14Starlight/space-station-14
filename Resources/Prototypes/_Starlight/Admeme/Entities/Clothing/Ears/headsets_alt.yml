@@ -6,9 +6,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyCommand
-      - EncryptionKeyCommon
-      - EncryptionKeySecurity
+        - EncryptionKeyNTNC
+        - EncryptionKeyCommand
+        - EncryptionKeySecurity
+  - type: EncryptionKeyHolder
+    keySlots: 5
   - type: Sprite
     sprite: _Starlight/Admeme/Clothing/Ears/Headsets/ntnc.rsi
   - type: Clothing

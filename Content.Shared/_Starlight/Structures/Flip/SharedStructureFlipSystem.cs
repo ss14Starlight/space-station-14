@@ -56,11 +56,7 @@ public sealed partial class SharedStructureFlipSystem : EntitySystem
         if (!args.CanAccess || !args.CanInteract || !args.CanComplexInteract)
             return;
 
-        if (HasComp<FlippedStructureComponent>(ent))
-            return;
-
-        // An open locker swaps its collision layers on its own, it has to be shut before it can be tipped.
-        if (TryComp<EntityStorageComponent>(ent, out var storage) && storage.Open)
+        if (!CanFlip(ent))
             return;
 
         var user = args.User;
@@ -109,18 +105,10 @@ public sealed partial class SharedStructureFlipSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnFlipDoAfter(Entity<FlippableStructureComponent> ent, ref StructureFlipDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || HasComp<FlippedStructureComponent>(ent))
+        if (args.Cancelled || args.Handled)
             return;
 
-        if (TryComp<EntityStorageComponent>(ent, out var storage) && storage.Open)
-            return;
-
-        args.Handled = true;
-
-        if (ent.Comp.FlippedPrototype is { } flipped)
-            Swap(ent.Owner, flipped, args.User, faceUser: true);
-        else
-            FlipInPlace(ent, args.User, fallTowards: false, predictedBy: args.User);
+        args.Handled = TryFlip(ent.AsNullable(), args.User, predicted: true);
     }
 
     [SubscribeLocalEvent]
@@ -132,12 +120,34 @@ public sealed partial class SharedStructureFlipSystem : EntitySystem
         args.Handled = true;
 
         if (ent.Comp.UprightPrototype is { } upright)
-            Swap(ent.Owner, upright, args.User, faceUser: false);
+            Swap(ent.Owner, upright, Angle.Zero, args.User);
         else
             UnflipInPlace(ent);
     }
 
-    private void Swap(EntityUid target, EntProtoId prototype, EntityUid user, bool faceUser)
+    /// <summary>
+    /// Tips a structure away from the entity that pushed it.
+    /// </summary>
+    public bool TryFlip(Entity<FlippableStructureComponent?> ent, EntityUid source, bool predicted = false)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || !CanFlip(ent))
+            return false;
+
+        EntityUid? predictedBy = predicted ? source : null;
+        if (ent.Comp.FlippedPrototype is { } flipped)
+            Swap(ent, flipped, GetRotationTowards(ent, source, Transform(ent)), predictedBy);
+        else
+            FlipInPlace((ent.Owner, ent.Comp), source, fallTowards: false, predictedBy);
+
+        return true;
+    }
+
+    //  An open locker swaps its collision layers on its own, it has to be shut before it can be tipped.
+    private bool CanFlip(EntityUid uid) =>
+        !TerminatingOrDeleted(uid) && !HasComp<FlippedStructureComponent>(uid) &&
+        (!TryComp<EntityStorageComponent>(uid, out var storage) || !storage.Open);
+
+    private void Swap(EntityUid target, EntProtoId prototype, Angle rotation, EntityUid? predictedBy)
     {
         var xform = Transform(target);
         var coordinates = xform.Coordinates;
@@ -147,13 +157,9 @@ public sealed partial class SharedStructureFlipSystem : EntitySystem
         if (TryComp<DamageableComponent>(target, out var damageComp) && _damageable.GetAllDamage((target, damageComp)) is { } oldDamage)
             damage = new DamageSpecifier(oldDamage);
 
-        var rotation = faceUser
-            ? GetRotationTowards(target, user, xform)
-            : Angle.Zero;
+        _audio.PlayPredicted(_flipSound, target, predictedBy);
 
-        _audio.PlayPredicted(_flipSound, target, user);
-
-        PredictedDel(target);
+        Del(target);
 
         var replacement = PredictedSpawnAtPosition(prototype, coordinates);
         _transform.SetLocalRotation(replacement, rotation);
@@ -363,10 +369,7 @@ public sealed partial class SharedStructureFlipSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return;
 
-        if (ent.Comp.CrushDamage is not { } damage || HasComp<FlippedStructureComponent>(ent))
-            return;
-
-        if (TryComp<EntityStorageComponent>(ent, out var storage) && storage.Open)
+        if (ent.Comp.CrushDamage is not { } damage || !CanFlip(ent))
             return;
 
         FlipInPlace((ent.Owner, ent.Comp), victim, fallTowards: true, predictedBy: null);

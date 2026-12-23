@@ -1,7 +1,9 @@
 using System.Numerics;
+using Content.Shared._Starlight.Magic.Events;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Coordinates.Helpers;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Examine;
@@ -15,9 +17,12 @@ using Content.Shared.Magic.Components;
 using Content.Shared.Magic.Events;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
+using Content.Shared._Starlight.Teleportation.Systems;
+using Content.Shared.Objectives.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Speech.Muting;
+using Content.Shared.Station;
 using Content.Shared.Storage;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
@@ -32,18 +37,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Spawners;
-
-#region Starlight
-using System.Linq;
-using Content.Shared._Starlight.Language;
-using Content.Shared._Starlight.Language.Components;
-using Content.Shared._Starlight.Language.Systems;
-using Content.Shared._Starlight.Magic.Events;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
-using Content.Shared.Ninja.Systems;
-using Content.Shared.Station;
-#endregion Starlight
+using Content.Shared.CombatMode.Pacification;
 
 namespace Content.Shared.Magic;
 
@@ -78,10 +72,12 @@ public abstract partial class SharedMagicSystem : EntitySystem
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private ExamineSystemShared _examine= default!;
+    [Dependency] private TargetSystem _target = default!;
 
     #region Starlight
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private SharedTeleportSystem _teleports = default!;
 
     private static readonly EntProtoId TowerOfBabel = "TowerOfBabel";
     #endregion
@@ -133,6 +129,13 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         if (comp.RequiresSpeech && HasComp<MutedComponent>(args.Performer))
             hasReqs = false;
+
+        //Starlight Start
+        if (comp.IsAggressive && HasComp<PacifiedComponent>(args.Performer))
+        {
+            args.Cancelled = true; //continue the requirements check after, so if you don't meet the requirements you still get the popup
+        }
+        //Starlight End
 
         if (hasReqs)
             return;
@@ -291,10 +294,13 @@ public abstract partial class SharedMagicSystem : EntitySystem
     #region Projectile Spells
     private void OnProjectileSpell(ProjectileSpellEvent ev)
     {
-        if (ev.Handled || !PassesSpellPrerequisites(ev.Action, ev.Performer) || !_net.IsServer)
+        if (ev.Handled || !PassesSpellPrerequisites(ev.Action, ev.Performer))
             return;
 
         ev.Handled = true;
+
+        if (!_net.IsServer)
+            return; // client returns handled for predicted audio
 
         var xform = Transform(ev.Performer);
         var fromCoords = xform.Coordinates;
@@ -383,8 +389,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         if (transform.MapID != _transform.GetMapId(args.Target) || (!args.IgnoreWalls && !_interaction.InRangeUnobstructed(args.Performer, args.Target, range: 1000F, collisionMask: CollisionGroup.Opaque, popup: true)))
             return;
 
-        _transform.SetCoordinates(args.Performer, args.Target);
-        _transform.AttachToGridOrMap(args.Performer, transform);
+        _teleports.Teleport((args.Performer, transform), args.Target, new TeleportOptions()); // Starlight: teleport helper
         args.Handled = true;
     }
 
@@ -543,7 +548,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         ev.Handled = true;
 
-        var allHumans = _mind.GetAliveHumans();
+        var allHumans = _target.GetAliveHumans();
 
         foreach (var human in allHumans)
         {

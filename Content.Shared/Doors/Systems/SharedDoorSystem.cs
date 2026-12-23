@@ -474,10 +474,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Closing, door))
             return;
 
-        if (predicted)
-            Audio.PlayPredicted(door.CloseSound, uid, user, AudioParams.Default.WithVolume(-5));
-        else if (_net.IsServer)
-            Audio.PlayPvs(door.CloseSound, uid, AudioParams.Default.WithVolume(-5));
+        PlayClosingSound(uid, door, user, predicted); // Starlight
     }
 
     /// <summary>
@@ -597,6 +594,10 @@ public abstract partial class SharedDoorSystem : EntitySystem
             // In order to make firelocks behave consistently between glass and non-glass airlocks, we
             // need to match upstream's exclusion of glass airlock collision from the following block.
             if (otherPhysics.Comp.CollisionLayer == (int) CollisionGroup.AirlockLayer)
+                continue;
+
+            // Decorative doors (such as curtains) shouldn't block doors from closing
+            if (Tags.HasTag(otherPhysics.Owner, DecorativeDoorTag))
                 continue;
             // Starlight end
 
@@ -783,6 +784,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
                 CheckDoorBump((ent, door, doorBody));
             }
         }
+
     }
 
     /// <summary>

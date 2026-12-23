@@ -1,0 +1,63 @@
+# PLEASE, KEEP THIS FILE ALPHABETIZED
+- type: Tag
+  id: BladePlasteel
+
+- type: Tag
+  id: BladeSteel
+
+- type: Tag
+  id: Bola
+
+- type: Tag
+  id: Bow
+
+- type: Tag
+  id: CentcommVibroblade
+
+- type: Tag
+  id: Cleanade
+
+- type: Tag
+  id: CommieAdvancedWeapon # BountySalvageAKMS
+
+- type: Tag
+  id: CommieBasicWeapon # BountySalvageCommieWeapons
+
+- type: Tag
+  id: Disabler
+
+- type: Tag
+  id: GunUpgradeDamageExp
+
+- type: Tag
+  id: GunUpgradeRangeExp
+
+- type: Tag
+  id: GunUpgradeReloadSpeedExp
+
+- type: Tag
+  id: HiltPlasteel
+
+- type: Tag
+  id: HiltWood
+
+- type: Tag
+  id: L6Saw
+
+- type: Tag
+  id: ModularBarrel
+
+- type: Tag
+  id: ParaKnife
+
+- type: Tag
+  id: PrototypeVibroblade
+
+- type: Tag
+  id: Shield
+
+- type: Tag
+  id: SwordForged
+
+- type: Tag
+  id: ThermiteIgnitor

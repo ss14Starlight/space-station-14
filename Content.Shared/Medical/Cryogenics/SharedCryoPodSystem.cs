@@ -56,6 +56,7 @@ public abstract partial class SharedCryoPodSystem : EntitySystem
     private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
     private EntityQuery<ItemSlotsComponent> _itemSlotsQuery;
     private EntityQuery<FitsInDispenserComponent> _dispenserQuery;
+    //[Dependency] private EntityQuery<SolutionContainerManagerComponent> _solutionContainerQuery = default!; // Starlight - solution access goes through SharedSolutionContainerSystem.
 
     public override void Initialize()
     {
@@ -199,6 +200,7 @@ public abstract partial class SharedCryoPodSystem : EntitySystem
         {
             EnsureComp<ActiveCryoPodComponent>(ent);
             ent.Comp.NextInjectionTime = Timing.CurTime + ent.Comp.BeakerTransferTime;
+            ent.Comp.NextUiUpdateTime = Timing.CurTime + ent.Comp.UiUpdateInterval; // Starlight-edit: upstream #47394
             Dirty(ent);
         }
         else

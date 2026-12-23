@@ -7,6 +7,7 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Popups;
@@ -15,6 +16,7 @@ using Content.Shared.Standing;
 using Content.Shared.Storage.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
+using Content.Shared.Vehicle.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -83,7 +85,19 @@ public abstract partial class SharedBuckleSystem
 
     private void OnPullStarted(Entity<BuckleComponent> ent, ref PullStartedMessage args)
     {
-        Unbuckle(ent!, args.PullerUid);
+        // Starlight start
+        if (ent.Owner == args.PulledUid)
+        {
+            Unbuckle(ent!, args.PullerUid);
+            return;
+        }
+
+        if (!_gameTiming.ApplyingState && ent.Comp.BuckledTo is { } strap && args.PulledUid != strap &&
+            HasComp<StrapVehicleComponent>(strap))
+        {
+            _joints.SetRelay(ent, strap);
+        }
+        // Starlight end
     }
 
     private void OnUnbuckleAlert(Entity<BuckleComponent> ent, ref UnbuckleAlertEvent args)
@@ -99,6 +113,12 @@ public abstract partial class SharedBuckleSystem
 
     private void OnParentChanged(Entity<BuckleComponent> ent, ref EntParentChangedMessage args)
     {
+        // Starlight start
+        if ((HasComp<StrapVehicleComponent>(args.OldParent) || HasComp<StrapVehicleComponent>(args.Transform.ParentUid)) &&
+            TryComp<PhysicsComponent>(ent, out var body) && body.CanCollide)
+                _physics.RegenerateContacts((ent.Owner, body));
+        // Starlight end
+
         BuckleTransformCheck(ent, args.Transform);
     }
 
@@ -153,6 +173,9 @@ public abstract partial class SharedBuckleSystem
     {
         if (args.OtherEntity == component.BuckledTo && component.DontCollide)
             args.Cancelled = true;
+
+        if (args.OurFixture.Hard && args.OtherFixture.Hard && HasComp<StrapVehicleComponent>(component.BuckledTo)) // Starlight, let vehicle system handle it
+            args.Cancelled = true; // Starlight
     }
 
     private void OnBuckleDownAttempt(EntityUid uid, BuckleComponent component, DownAttemptEvent args)
@@ -175,6 +198,10 @@ public abstract partial class SharedBuckleSystem
 
     private void OnBuckleUpdateCanMove(EntityUid uid, BuckleComponent component, UpdateCanMoveEvent args)
     {
+        // If we're relaying then don't cancel.
+        if (HasComp<RelayInputMoverComponent>(uid))
+            return;
+
         if (component.Buckled)
             args.Cancel();
     }
@@ -230,7 +257,7 @@ public abstract partial class SharedBuckleSystem
         BuckleComponent buckleComp)
     {
         strapComp = null;
-        if (!Resolve(strapUid, ref strapComp, false))
+        if (!Resolve(strapUid, ref strapComp, false) || !strapComp.Enabled) // Starlight
             return false;
 
         // Does it pass the Whitelist
@@ -263,7 +290,7 @@ public abstract partial class SharedBuckleSystem
             return false;
         }
 
-        if (buckleComp.Buckled && !TryUnbuckle(buckleUid, user, buckleComp))
+        if (buckleComp.Buckled && !CanUnbuckle((buckleUid, buckleComp), user, popup: true, out _)) // Starlight
         {
             if (popup)
             {
@@ -346,6 +373,9 @@ public abstract partial class SharedBuckleSystem
 
         if (!CanBuckle(buckle, user, strap, popup, out var strapComp, buckleComp))
             return false;
+
+        if (buckleComp.Buckled) // Starlight
+            Unbuckle((buckle, buckleComp), user); // Starlight
 
         Buckle((buckle, buckleComp), (strap, strapComp), user);
         return true;
@@ -545,6 +575,9 @@ public abstract partial class SharedBuckleSystem
         if (args.Cancelled || args.Handled || args.Target == null || args.Used == null)
             return;
 
+        if (!IsBuckleDoAfterCurrent(entity, args)) // Starlight
+            return; // Starlight
+
         args.Handled = TryBuckle(args.Target.Value, args.User, args.Used.Value, popup: false);
     }
 
@@ -559,6 +592,9 @@ public abstract partial class SharedBuckleSystem
     {
         if (args.Target == null || args.Used == null)
             return;
+
+        if (!IsBuckleDoAfterCurrent(entity, args) || (entity.Comp.Buckled && _gameTiming.CurTime - args.DoAfter.StartTime < args.UnbuckleDelay)) // Starlight
+            return; // Starlight
 
         if (TryComp<CuffableComponent>(args.Target, out var targetCuffableComp) && targetCuffableComp.CuffedHandCount > 0
             || _mobState.IsIncapacitated(args.Target.Value) || _mobState.IsSoftCritical(args.Target.Value) ) //starlight change

@@ -22,7 +22,7 @@
     - AnomalyFlora
     - AnomalyShadow
     - AnomalyTech
-    #- AnomalySanta
+    - AnomalySanta
     rareChance: 0.3
     rarePrototypes:
     - RandomAnomalyInjectorSpawner
@@ -73,5 +73,5 @@
     - AnomalyTrapTech
     - AnomalyTrapRock
     - CosmicAnomalyTrap # Funky
-    #- AnomalyTrapSanta
+    - AnomalyTrapSanta
     chance: 1

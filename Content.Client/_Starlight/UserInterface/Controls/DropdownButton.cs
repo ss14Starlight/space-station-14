@@ -17,6 +17,11 @@ public sealed class DropdownButton : Button
     private readonly PanelContainer _panel = new();
     private readonly HashSet<BaseButton> _items = new();
 
+    /// <summary>
+    /// When true the dropdown opens above the button instead of below it.
+    /// </summary>
+    public bool OpenAbove { get; set; }
+
     public DropdownButton()
     {
         _panel.AddStyleClass(StyleClassDropdownPanel);
@@ -72,11 +77,17 @@ public sealed class DropdownButton : Button
             root.ModalRoot.AddChild(_popup);
         }
 
-        _popup.Measure(Vector2Helpers.Infinity);
-        var size = _popup.DesiredSize;
+        _panel.Measure(Vector2Helpers.Infinity);
+        var size = _panel.DesiredSize;
 
-        var pos = GlobalPosition + new Vector2(0, Height);
+        var pos = OpenAbove
+            ? new Vector2(GlobalPosition.X, GlobalPosition.Y - size.Y)
+            : GlobalPosition + new Vector2(0, Height);
         pos.X = Math.Min(pos.X, root.Width - size.X);
-        _popup.Open(UIBox2.FromDimensions(pos, size));
+        pos.Y = Math.Max(pos.Y, 0);
+        var altPosUp = OpenAbove
+            ? new Vector2(pos.X, GlobalPosition.Y + Height + size.Y)
+            : new Vector2(pos.X, GlobalPosition.Y);
+        _popup.Open(UIBox2.FromDimensions(pos, size), altPosUp: altPosUp);
     }
 }

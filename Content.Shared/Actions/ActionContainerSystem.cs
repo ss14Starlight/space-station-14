@@ -23,13 +23,11 @@ public sealed partial class ActionContainerSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMindSystem _mind = default!;
 
-    private EntityQuery<ActionComponent> _query;
+    [Dependency] private EntityQuery<ActionComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<ActionComponent>();
 
         SubscribeLocalEvent<ActionsContainerComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<ActionsContainerComponent, ComponentShutdown>(OnShutdown);
@@ -117,6 +115,14 @@ public sealed partial class ActionContainerSystem : EntitySystem
         // Client cannot predict entity spawning.
         if (_netMan.IsClient && !IsClientSide(uid))
             return false;
+
+        // Actions should be added on MapInitEvent instead.
+        // I hate the metadata cost but stops callers doing bad things with inadequate tests.
+        if (MetaData(uid).EntityLifeStage < EntityLifeStage.MapInitialized)
+        {
+            Log.Error($"Tried to spawn action {actionPrototypeId} for {ToPrettyString(uid)} before it was map-initialized. Add actions on {nameof(MapInitEvent)} instead.");
+            return false;
+        }
 
         actionId = Spawn(actionPrototypeId);
         if (!_query.TryComp(actionId, out action))

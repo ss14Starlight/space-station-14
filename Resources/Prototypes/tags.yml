@@ -315,6 +315,9 @@
   id: Cleaver # Storage whitelist: ClothingBeltChef. ItemMapper: ClothingBeltChef
 
 - type: Tag
+  id: CleanerGrenade # Storage whitelist: ClothingBeltJanitor. ItemMapper: ClothingBeltJanitor
+
+- type: Tag
   id: ClothMade # SpecialDigestible: OrganMothStomach. Storage whitelist: FoodBoxCloth
 
 - type: Tag
@@ -684,24 +687,6 @@
   id: HamsterWearable # Used by inventoryTemplate:hamster to whitelist clothes wearable by brown rats
 
 - type: Tag
-  id: HamtrCentralControlModule # ConstructionGraph: Hamtr
-
-- type: Tag
-  id: HamtrLArm # PartAssembly: HamtrHarness. ItemMapper: HamtrHarness
-
-- type: Tag
-  id: HamtrLLeg # PartAssembly: HamtrHarness. ItemMapper: HamtrHarness
-
-- type: Tag
-  id: HamtrPeripheralsControlModule # ConstructionGraph: Hamtr
-
-- type: Tag
-  id: HamtrRArm # PartAssembly: HamtrHarness. ItemMapper: HamtrHarness
-
-- type: Tag
-  id: HamtrRLeg # PartAssembly: HamtrHarness. ItemMapper: HamtrHarness
-
-- type: Tag
   id: Handcuffs # It's handcuffs. ConstructionGraph: makeshiftstunprod, Bola, PneumaticCannon
 
 - type: Tag
@@ -754,27 +739,6 @@
   id: HolosignProjector # Storage whitelist: ClothingBeltJanitor
 
 - type: Tag
-  id: HonkerCentralControlModule # ConstructionGraph: Honker
-
-- type: Tag
-  id: HonkerLArm # PartAssembly: HonkerHarness. ItemMapper: HonkerHarness
-
-- type: Tag
-  id: HonkerLLeg # PartAssembly: HonkerHarness. ItemMapper: HonkerHarness
-
-- type: Tag
-  id: HonkerPeripheralsControlModule # ConstructionGraph: Honker
-
-- type: Tag
-  id: HonkerRArm # PartAssembly: HonkerHarness. ItemMapper: HonkerHarness
-
-- type: Tag
-  id: HonkerRLeg # PartAssembly: HonkerHarness. ItemMapper: HonkerHarness
-
-- type: Tag
-  id: HonkerTargetingControlModule # ConstructionGraph: Honker
-
-- type: Tag
   id: Hotsauce # Storage whitelist: ClothingBeltChef and FoodCartHot. ItemMapper: ClothingBeltChef and FoodCartHot
 
 - type: Tag
@@ -821,6 +785,9 @@
 - type: Tag
   id: JawsOfLife # Storage whitelist: BaseClothingBeltEngineering. ItemMapper: BaseClothingBeltEngineering
 
+- type: Tag
+  id: JanicartKeys # Uses for GenericKeyedVehicle of Janicart
+
 ## K ##
 
 - type: Tag
@@ -855,6 +822,9 @@
 
 - type: Tag
   id: LightBulb # Storage whitelist: BoxLightbulb. ConstructionGraph: HelmetJustice
+
+- type: Tag
+  id: LightReplacer # Storage whitelist: ClothingBeltJanitor. ItemMapper: ClothingBeltJanitor
 
 - type: Tag
   id: Lime # CargoBounty: BountyLime
@@ -1197,24 +1167,6 @@
   id: Ring # CargoBounty: BountyRing
 
 - type: Tag
-  id: RipleyCentralControlModule # ConstructionGraph: Ripley
-
-- type: Tag
-  id: RipleyLArm # PartAssembly: RipleyHarness. ItemMapper: RipleyHarness
-
-- type: Tag
-  id: RipleyLLeg # PartAssembly: RipleyHarness. ItemMapper: RipleyHarness
-
-- type: Tag
-  id: RipleyPeripheralsControlModule # ConstructionGraph: Ripley
-
-- type: Tag
-  id: RipleyRArm # PartAssembly: RipleyHarness. ItemMapper: RipleyHarness
-
-- type: Tag
-  id: RipleyRLeg # PartAssembly: RipleyHarness. ItemMapper: RipleyHarness
-
-- type: Tag
   id: RollingPaper # Storage whitelist: PackPaperRolling, PackPaperRollingFilters
 
 - type: Tag
@@ -1293,9 +1245,6 @@
 
 - type: Tag
   id: SmallAIChip # ConstructionGraph: PotatoAI
-
-- type: Tag # Used on mech equipment.
-  id: SmallMech # Equipment whitelist on MechHamtr
 
 - type: Tag
   id: Smokable # Storage whitelist: BaseSmokingPipe (and children)
@@ -1440,6 +1389,9 @@
   id: TrashBag # Storage whitelist: BoxTrashbag, ClothingBeltJanitor, JanitorialTrolley. ItemMapper: JanitorialTrolley
 
 - type: Tag
+  id: TrashBagBlue # Storage whitelist: BoxTrashbag, ClothingBeltJanitor, JanitorialTrolley. ItemMapper: JanitorialTrolley
+
+- type: Tag
   id: Truncheon # Storage whitelist: ClothingBeltSecurity
 
 - type: Tag
@@ -1560,6 +1512,9 @@
 ## X ##
 
 - type: Tag
+  id: XenoborgCrystal # MaterialStorage whitelist: Mothership core
+
+- type: Tag
   id: XenoborgGhostrole # spawn whitelist : SpawnPointGhostRoleXenoborg
 
 - type: Tag
@@ -1576,6 +1531,21 @@
 
 - type: Tag
   id: XenoborgModuleStealth # Cyborg module category for evil stealth xenoborg
+
+- type: Tag
+  id: XenoborgModuleAccessBreaker # Used for module blacklisting
+
+- type: Tag
+  id: XenoborgModuleInvisibility # Used for module blacklisting
+
+- type: Tag
+  id: XenoborgModulePrimaryWeapon # Used for module blacklisting
+
+- type: Tag
+  id: XenoborgModuleSecondaryWeapon # Used for module blacklisting
+
+- type: Tag
+  id: XenoborgModuleWithSimpleOverlay # Used for module blacklisting
 
 ## Y ##
 ## Z ##

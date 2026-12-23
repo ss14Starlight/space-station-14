@@ -85,13 +85,14 @@
   id: MechBorgUplink
   name: research-technology-mech-borg-uplink
   icon:
-    sprite: _Starlight/Objects/Specific/Mechs/equipment.rsi
+    sprite: _Starlight/Objects/Specific/Mechs/Equipment/equipment.rsi # Starlight-edit
     state: exosuit_beacon
   discipline: Experimental
   tier: 1
   cost: 5000
   recipeUnlocks:
-  - MechEquipmentBorgBeacon
+  - RemoteControlBrain # Starlight
+  - RemoteControlConsoleCircuitboard # Starlight
 
 # Tier 2
 

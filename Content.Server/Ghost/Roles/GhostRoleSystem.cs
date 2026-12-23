@@ -323,6 +323,17 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
     public void RegisterGhostRole(Entity<GhostRoleComponent> role)
     {
+        // Starlight-start
+        if (TerminatingOrDeleted(role.Owner))
+        {
+            Log.Error($"Attempt to register terminating/deleted ghost role: {ToPrettyString(role)}");
+            return;
+        }
+
+        if (IsNonAliveTakeover(role.Owner))
+            return;
+        // Starlight-end
+
         if (_ghostRoles.ContainsValue(role))
             return;
 
@@ -350,6 +361,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Starlight - End
 
         _ghostRoles[role.Comp.Identifier = GetNextRoleIdentifier()] = role;
+        RecordOfferOnce(role); // Starlight-edit
         UpdateAllEui();
     }
 
@@ -672,6 +684,14 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
         foreach (var (id, (uid, role)) in _ghostRoles)
         {
+            // Starlight-start
+            if (TerminatingOrDeleted(uid))
+            {
+                Log.Warning($"Ghost role {id} referenced deleted entity {uid}. This should not happen.");
+                continue;
+            }
+            // Starlight-end
+
             if (metaQuery.GetComponent(uid).EntityPaused)
                 continue;
 
@@ -755,6 +775,11 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (!ghostRole.ReregisterOnGhost || component.LifeStage > ComponentLifeStage.Running)
             return;
 
+        // Starlight-start: Don't re-register if deleting
+        if (TerminatingOrDeleted(uid))
+            return;
+        // Starlight-end
+
         ghostRole.Taken = false;
         RegisterGhostRole((uid, ghostRole));
     }
@@ -797,7 +822,6 @@ public sealed partial class GhostRoleSystem : EntitySystem
     private void OnRoleStartup(Entity<GhostRoleComponent> ent, ref ComponentStartup args)
     {
         RegisterGhostRole(ent);
-        _roundStatistics.RecordGhostRoleOffered(ent); // Starlight
     }
 
     private void OnRoleShutdown(Entity<GhostRoleComponent> role, ref ComponentShutdown args)

@@ -66,7 +66,7 @@
 - type: entity
   parent: BaseVendingMachineRestock
   id: VendingMachineRestockDonk
-  name: donk on the go restock box
+  name: Donk on the go restock box
   description: A box full of what is legally food. Load it into a Donk on the Go Vendor for a refill.
   components:
   - type: VendingMachineRestock

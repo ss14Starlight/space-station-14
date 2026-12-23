@@ -26,7 +26,6 @@
       - Classical
       - ClassicalSign
       - CygniStandard
-      - Darktongue
       - Draconic
       - Felyaic
       - GalacticCommon
@@ -43,6 +42,8 @@
       - Terrum
       - Thaveyan
       - VoxPidgin
+      - Xeno
+      - Phibia
       understands:
       - Aielic
       - Bubblish
@@ -51,7 +52,6 @@
       - Classical
       - ClassicalSign
       - CygniStandard
-      - Darktongue
       - Draconic
       - Felyaic
       - GalacticCommon
@@ -68,6 +68,8 @@
       - Terrum
       - Thaveyan
       - VoxPidgin
+      - Xeno
+      - Phibia
   # Starlight end
 
 - type: startingGear

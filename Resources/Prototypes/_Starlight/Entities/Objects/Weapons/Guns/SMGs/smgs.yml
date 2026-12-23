@@ -38,9 +38,10 @@
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
-    fireRate: 13
-    selectedMode: Burst
+    fireRate: 8
+    burstFireRate: 8
     shotsPerBurst: 5
+    selectedMode: Burst
     availableModes:
       - Burst
     soundGunshot:
@@ -386,7 +387,6 @@
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/wt550r.rsi
   - type: StealTarget
     stealGroup: HOSWeapon # Proto5x and WT550r
-
 
 - type: entity
   name: WT550g

@@ -1,14 +1,19 @@
+using System.Linq;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash.Components;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Light;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
@@ -17,14 +22,10 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using System.Linq;
-using Content.Shared.Movement.Systems;
-using Content.Shared.Random.Helpers;
-using Content.Shared.Clothing.Components;
 using Content.Shared._Starlight.Abstract.Extensions;
 using Content.Shared._Starlight.Flash.Components;
+using Robust.Shared.Random;
 
 namespace Content.Shared.Flash;
 
@@ -40,19 +41,21 @@ public abstract partial class SharedFlashSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!; // Starlight
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private IRobustRandom _rand = default!;
 
-    private EntityQuery<StatusEffectsComponent> _statusEffectsQuery;
-    private EntityQuery<DamagedByFlashingComponent> _damagedByFlashingQuery;
+    [Dependency] private EntityQuery<StatusEffectsComponent> _statusEffectsQuery = default!;
+    [Dependency] private EntityQuery<DamagedByFlashingComponent> _damagedByFlashingQuery = default!;
+    [Dependency] private EntityQuery<StatusEffectContainerComponent> _statusEffectContainerQuery; // Starlight
+
     private HashSet<EntityUid> _entSet = new();
 
     // The tag to add when a flash has no charges left.
     private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
     // The key string for the status effect.
-    public ProtoId<StatusEffectPrototype> FlashedKey = "Flashed";
+    public EntProtoId FlashedKey = "StatusEffectFlashed"; // Starlight
 
     public override void Initialize()
     {
@@ -60,6 +63,7 @@ public abstract partial class SharedFlashSystem : EntitySystem
 
         SubscribeLocalEvent<FlashComponent, MeleeHitEvent>(OnFlashMeleeHit);
         SubscribeLocalEvent<FlashComponent, UseInHandEvent>(OnFlashUseInHand);
+        SubscribeLocalEvent<FlashComponent, BeforeRangedInteractEvent>(OnRangedInteract);
         SubscribeLocalEvent<FlashComponent, LightToggleEvent>(OnLightToggle);
         SubscribeLocalEvent<PermanentBlindnessComponent, FlashAttemptEvent>(OnPermanentBlindnessFlashAttempt);
         SubscribeLocalEvent<TemporaryBlindnessComponent, FlashAttemptEvent>(OnTemporaryBlindnessFlashAttempt);
@@ -67,9 +71,23 @@ public abstract partial class SharedFlashSystem : EntitySystem
         SubscribeLocalEvent<FlashImmunityComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<FlashComponent, MapInitEvent>(OnFlashMapInit); // Starlight
 
-        _statusEffectsQuery = GetEntityQuery<StatusEffectsComponent>();
-        _damagedByFlashingQuery = GetEntityQuery<DamagedByFlashingComponent>();
     }
+
+    // Moffstation - Start
+    /// <summary>
+    /// Returns true if the given entity CANNOT be affected by flashes. This is generally the result of the entity
+    /// having <see cref="FlashImmunityComponent">flash immune</see> equipment on.
+    /// </summary>
+    public bool IsFlashImmune(EntityUid uid)
+    {
+        var ev = new FlashAttemptEvent(uid, User: null, Used: null)
+        {
+            IsImmunityQuery = true // Starlight
+        };
+        RaiseLocalEvent(uid, ref ev);
+        return ev.Cancelled;
+    }
+    // Moffstation - End
 
     // Starlight begin
     /// <summary>
@@ -77,7 +95,7 @@ public abstract partial class SharedFlashSystem : EntitySystem
     /// </summary>
     private void OnFlashMapInit(EntityUid uid, FlashComponent flash, ref MapInitEvent args)
     {
-        if (TryComp<LimitedChargesComponent>(uid, out var charges) && ((charges.MaxCharges == 0)))
+        if (TryComp<LimitedChargesComponent>(uid, out var charges) && (charges.MaxCharges == 0))
         {
             _appearance.SetData(uid, FlashVisuals.Burnt, true);
             _tag.AddTag(uid, TrashTag);
@@ -90,7 +108,7 @@ public abstract partial class SharedFlashSystem : EntitySystem
         if (!ent.Comp.FlashOnMelee ||
             !args.IsHit ||
             !args.HitEntities.Any() ||
-            !UseFlash(ent, args.User))
+            !TryUseFlashItem(ent.AsNullable(), args.User))
         {
             return;
         }
@@ -100,41 +118,66 @@ public abstract partial class SharedFlashSystem : EntitySystem
         {
             Flash(target, args.User, ent.Owner, ent.Comp.MeleeDuration, ent.Comp.SlowTo, melee: true, stunDuration: ent.Comp.MeleeStunDuration);
         }
+
+        EntityUid? firstTarget = args.HitEntities.Count > 0 ? args.HitEntities.First() : null; // Just pick the first hit entity.
+        var ev = new AfterFlashActivatedEvent(firstTarget, args.User);
+        RaiseLocalEvent(ent, ref ev);
     }
 
     private void OnFlashUseInHand(Entity<FlashComponent> ent, ref UseInHandEvent args)
     {
-        if (!ent.Comp.FlashOnUse || args.Handled || !UseFlash(ent, args.User))
+        if (!ent.Comp.FlashOnUse || args.Handled || !TryUseFlashItem(ent.AsNullable(), args.User))
             return;
 
         args.Handled = true;
         FlashArea(ent.Owner, args.User, ent.Comp.Range, ent.Comp.AoeFlashDuration, ent.Comp.SlowTo, true, ent.Comp.Probability);
+        var ev = new AfterFlashActivatedEvent(null, args.User); // No direct target.
+        RaiseLocalEvent(ent, ref ev);
+    }
+
+    // TODO: This or most of the other systems subscribing to BeforeRangedInteractEvent shouldn't be using this event as handling it stops contact interaction with the used tool,
+    // but this will need some cleanup of how SharedInteractionSystem handles the code flow. Also the event is raised for both in-range and out of range interactions, which
+    // is what the subscribers are using it for, but does not seem originally intended from the naming convention.
+    private void OnRangedInteract(Entity<FlashComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (!ent.Comp.FlashOnRangedInteract || args.Handled || !TryUseFlashItem(ent.AsNullable(), args.User))
+            return;
+
+        args.Handled = true;
+        FlashArea(ent.Owner, args.User, ent.Comp.Range, ent.Comp.AoeFlashDuration, ent.Comp.SlowTo, true, ent.Comp.Probability);
+        var ev = new AfterFlashActivatedEvent(args.Target, args.User);
+        RaiseLocalEvent(ent, ref ev);
     }
 
     // needed for the flash lantern and interrogator lamp
     // TODO: This is awful and all the different components for toggleable lights need to be unified and changed to use Itemtoggle
     private void OnLightToggle(Entity<FlashComponent> ent, ref LightToggleEvent args)
     {
-        if (!args.IsOn || !UseFlash(ent, null))
+        if (!args.IsOn || !TryUseFlashItem(ent.AsNullable(), null))
             return;
 
         FlashArea(ent.Owner, null, ent.Comp.Range, ent.Comp.AoeFlashDuration, ent.Comp.SlowTo, true, ent.Comp.Probability);
+        var ev = new AfterFlashActivatedEvent(null, null); // TODO: Add user once someone made toggleable lights not a total mess.
+        RaiseLocalEvent(ent, ref ev);
     }
 
     /// <summary>
-    /// Use charges and set the visuals.
+    /// Try to use charges, play the sound and set the visuals of a flash item.
+    /// This does not actually cause the flash status effect by itself, you will need to either call <see cref="Flash"/> or <see cref="FlashArea"/> as well.
     /// </summary>
     /// <returns>False if no charges are left or the flash is currently in use.</returns>
-    private bool UseFlash(Entity<FlashComponent> ent, EntityUid? user)
+    public bool TryUseFlashItem(Entity<FlashComponent?> ent, EntityUid? user)
     {
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
         if (_useDelay.IsDelayed(ent.Owner))
             return false;
 
         if (TryComp<LimitedChargesComponent>(ent.Owner, out var charges)
-            && _sharedCharges.IsEmpty((ent.Owner, charges)))
+            && !_sharedCharges.TryUseCharge((ent.Owner, charges)))
             return false;
 
-        _sharedCharges.TryUseCharge((ent.Owner, charges));
         _audio.PlayPredicted(ent.Comp.Sound, ent.Owner, user);
 
         var active = EnsureComp<ActiveFlashComponent>(ent.Owner);
@@ -144,7 +187,7 @@ public abstract partial class SharedFlashSystem : EntitySystem
 
         if (_sharedCharges.IsEmpty((ent.Owner, charges)))
         {
-            _appearance.SetData(ent.Owner, FlashVisuals.Burnt, true);
+            _appearance.SetData(ent.Owner, FlashVisuals.Burnt, true); // TODO: Reset if charges are refilled.
             _tag.AddTag(ent.Owner, TrashTag);
             _popup.PopupClient(Loc.GetString("flash-component-becomes-empty"), user);
         }
@@ -191,8 +234,10 @@ public abstract partial class SharedFlashSystem : EntitySystem
         #endregion Starlight
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
-        if (!_statusEffectsSystem.TryAddStatusEffect<FlashedComponent>(target, FlashedKey, flashDuration, true))
+        // Starlight - start
+        if (!_statusEffectsSystem.TryRefreshStatusEffectDuration(target, FlashedKey, flashDuration))
             return;
+        // Starlight - end
 
         if (stunDuration != null)
             _stun.TryUpdateParalyzeDuration(target, stunDuration.Value);
@@ -255,8 +300,12 @@ public abstract partial class SharedFlashSystem : EntitySystem
                 continue;
 
             // Is the entity affected by the flash either through status effects or by taking damage?
-            if (!_statusEffectsQuery.HasComponent(entity) && !_damagedByFlashingQuery.HasComponent(entity))
+            // Starlight - start
+            if (!_statusEffectsQuery.HasComponent(entity)
+                && !_statusEffectContainerQuery.HasComponent(entity)
+                && !_damagedByFlashingQuery.HasComponent(entity))
                 continue;
+            // Starlight - end
 
             // Check for entites in view.
             // Put DamagedByFlashingComponent in the predicate because shadow anomalies block vision.

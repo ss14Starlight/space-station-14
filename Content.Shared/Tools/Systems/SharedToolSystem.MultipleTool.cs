@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Interaction;
 using Content.Shared.Prying.Components;
 using Content.Shared.Tools.Components;
@@ -70,13 +71,16 @@ public abstract partial class SharedToolSystem
 
         var current = multiple.Entries[multiple.CurrentEntry];
         tool.UseSound = current.UseSound;
-        tool.Qualities = current.Behavior;
+        tool.Qualities.Clear();
+        tool.Qualities.UnionWith(current.Behavior);
         tool.SpeedModifier = current.SpeedModifier; /// Starlight
+        Dirty(uid, tool);
 
         // TODO: Replace this with a better solution later
         if (TryComp<PryingComponent>(uid, out var pryComp))
         {
             pryComp.Enabled = current.Behavior.Contains("Prying");
+            Dirty(uid, pryComp);
         }
 
         /// STARLIGHT Start
@@ -96,10 +100,9 @@ public abstract partial class SharedToolSystem
         // STARLIGHT End
 
         if (playSound && current.ChangeSound != null)
-            _audioSystem.PlayPredicted(current.ChangeSound, uid, user);
+            _audioSystem.PlayPredicted(current.ChangeSound, uid, EntityManager.GetPredictedAudioUser(user)); // Starlight
 
         if (_protoMan.TryIndex(current.Behavior.First(), out ToolQualityPrototype? quality))
             multiple.CurrentQualityName = Loc.GetString(quality.Name);
     }
 }
-

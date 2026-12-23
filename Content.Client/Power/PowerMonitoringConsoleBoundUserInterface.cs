@@ -1,5 +1,6 @@
 using Content.Shared.Power;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.UserInterface;
 using Robust.Shared.Map;

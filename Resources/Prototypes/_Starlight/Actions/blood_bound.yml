@@ -1,0 +1,19 @@
+- type: entity
+  id: ActionBloodBoundConvert
+  name: Convert
+  description: Convert a crewmember to your blood oath.
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/Interface/Alerts/bleed.rsi
+      state: bleed10
+    itemIconStyle: BigAction
+  - type: TargetAction
+    repeat: false
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:BloodBoundConvertActionEvent
+    whitelist:
+      components:
+      - HumanoidAppearance
+    canTargetSelf: false

@@ -6,7 +6,7 @@
   suffix: Full
   components:
     - type: Sprite
-      sprite: _FarHorizons/Objects/Specific/Medical/medical.rsi
+      sprite: _Starlight/Objects/Specific/Medical/medical.rsi
       state: oilpack-empty
     - type: Stack
       stackType: EmptyOilPack

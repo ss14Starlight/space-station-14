@@ -1,0 +1,203 @@
+- type: constructionGraph
+  id: DiagonalGirder
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: diagonalGirder
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 1
+
+    - node: diagonalGirder
+      entity: DiagonalGirder
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+            - !type:DeleteEntity {}
+          conditions:
+            - !type:EntityAnchored
+              anchored: false
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+        - to: diagonalWall
+          completed:
+            - !type:SnapToGrid
+          conditions:
+            - !type:EntityAnchored {}
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 2
+        - to: reinforcedDiagonalGirder
+          completed:
+            - !type:SnapToGrid
+          conditions:
+            - !type:EntityAnchored {}
+          steps:
+            - material: Plasteel
+              amount: 1
+              doAfter: 1
+#diagonal wall
+    - node: diagonalWall
+      entity: WallSolidDiagonal
+      edges:
+        - to: diagonalGirder
+          completed:
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 10
+
+    - node: reinforcedDiagonalGirder
+      entity: DiagonalReinforcedGirder
+      edges:
+        - to: reinforcedDiagonalWall
+          completed:
+            - !type:SnapToGrid
+          conditions:
+            - !type:EntityAnchored { }
+          steps:
+            - material: Plasteel
+              amount: 1
+              doAfter: 1
+
+        - to: diagonalshuttleWall
+          conditions:
+            - !type:EntityAnchored { }
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 1
+            - tool: Welding
+              doAfter: 4
+            - material: Plasteel
+              amount: 1
+              doAfter: 1
+
+        - to: diagonalminingWall
+          steps:
+          - material: MetalRod
+            amount: 3
+            doAfter: 4
+          - material: Plasteel
+            amount: 1
+            doAfter: 6
+
+        - to: diagonalGirder
+          completed:
+            - !type:SnapToGrid
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+          conditions:
+            - !type:EntityAnchored { }
+          steps:
+            - tool: Cutting
+              doAfter: 2
+
+    - node: reinforcedDiagonalWall
+      entity: WallReinforcedDiagonal
+      edges:
+        - to: reinforcedDiagonalGirder
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+          steps:
+            - tool: Cutting
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+            - tool: Welding
+              doAfter: 5
+            - tool: Prying
+              doAfter: 1
+            - tool: Anchoring
+              doAfter: 1
+            - tool: Welding
+              doAfter: 10
+            - tool: Prying
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+            - tool: Cutting
+              doAfter: 1
+
+    - node: diagonalshuttleWall
+      entity: WallShuttleDiagonal
+      edges:
+        - to: reinforcedDiagonalGirder
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+          #To-Do: Add deconstruct visuals
+            - tool: Welding
+              doAfter: 5
+            - tool: Cutting
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+            - tool: Welding
+              doAfter: 5
+            - tool: Prying
+              doAfter: 1
+            - tool: Anchoring
+              doAfter: 1
+            - tool: Welding
+              doAfter: 10
+            - tool: Prying
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+            - tool: Cutting
+              doAfter: 1
+
+
+    - node: diagonalminingWall
+      entity: WallMiningDiagonal
+      edges:
+        - to: reinforcedDiagonalGirder
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 3
+          steps:
+            - tool: Welding
+              doAfter: 10
+            - tool: Cutting
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 2
+            - tool: Welding
+              doAfter: 5
+            - tool: Prying
+              doAfter: 2
+            - tool: Anchoring
+              doAfter: 1
+            - tool: Welding
+              doAfter: 10
+            - tool: Prying
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+            - tool: Cutting
+              doAfter: 4

@@ -19,6 +19,7 @@
       - Marish
       - Moffic
       - Nekomimetic
+      - RunicDraconic
       - Scratch
       - Sign
       - SolCommon
@@ -44,6 +45,7 @@
       - Marish
       - Moffic
       - Nekomimetic
+      - RunicDraconic
       - Scratch
       - Sign
       - SolCommon
@@ -52,3 +54,11 @@
       - Terrum
       - Thaveyan
       - VoxPidgin
+
+- type: !PartialOnly randomHumanoidSettings
+  id: SyndieVisitor
+  components:
+    - type: GhostRole
+      rules: ghost-role-information-survivor-rules
+      mindRoles:
+      - MindRoleGhostSurvivorAligned

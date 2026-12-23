@@ -4,7 +4,6 @@ using Content.Client.UserInterface.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
-using Robust.Client.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -12,13 +11,12 @@ using Robust.Shared.Containers;
 
 namespace Content.Client.DoAfter;
 
-public sealed class DoAfterOverlay : Overlay
+public sealed partial class DoAfterOverlay : Overlay // Starlight
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
 
     private readonly IEntityManager _entManager;
     private readonly IGameTiming _timing;
-    private readonly IPlayerManager _player;
     private readonly SharedTransformSystem _transform;
     private readonly MetaDataSystem _meta;
     private readonly ProgressColorSystem _progressColor;
@@ -48,11 +46,11 @@ public sealed class DoAfterOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
-    public DoAfterOverlay(IEntityManager entManager, IPrototypeManager protoManager, IGameTiming timing, IPlayerManager player)
+    public DoAfterOverlay(IEntityManager entManager, IPrototypeManager protoManager, IGameTiming timing) // Starlight
     {
         _entManager = entManager;
         _timing = timing;
-        _player = player;
+        InitializeStarlight(); // Starlight
         _transform = _entManager.EntitySysManager.GetEntitySystem<SharedTransformSystem>();
         _meta = _entManager.EntitySysManager.GetEntitySystem<MetaDataSystem>();
         _container = _entManager.EntitySysManager.GetEntitySystem<SharedContainerSystem>();
@@ -78,7 +76,10 @@ public sealed class DoAfterOverlay : Overlay
         var curTime = _timing.CurTime;
 
         var bounds = args.WorldAABB.Enlarged(5f);
-        var localEnt = _player.LocalSession?.AttachedEntity;
+        // Starlight - start
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
+            return;
+        // Starlight - end
 
         var metaQuery = _entManager.GetEntityQuery<MetaDataComponent>();
         var enumerator = _entManager.AllEntityQueryEnumerator<ActiveDoAfterComponent, DoAfterComponent, SpriteComponent, TransformComponent>();
@@ -96,7 +97,7 @@ public sealed class DoAfterOverlay : Overlay
 
             // shades the do-after bar if the do-after bar belongs to other players
             // does not shade do-afters belonging to the local player
-            if (uid != localEnt)
+            if (uid != viewer) // Starlight
                 handle.UseShader(null);
             else
                 handle.UseShader(_unshadedShader);
@@ -122,7 +123,7 @@ public sealed class DoAfterOverlay : Overlay
                 var maxAlpha = 1f;
                 if (doAfter.Args.Hidden || isInContainer)
                 {
-                    if (uid != localEnt)
+                    if (uid != viewer) // Starlight
                         continue;
 
                     // Hints to the local player that this do-after is not visible to other players.

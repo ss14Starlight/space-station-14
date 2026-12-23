@@ -32,6 +32,7 @@ public abstract partial class SharedBorgSystem
         SubscribeLocalEvent<SelectableBorgModuleComponent, BorgModuleActionSelectedEvent>(OnSelectableAction);
 
         SubscribeLocalEvent<ItemBorgModuleComponent, ComponentStartup>(OnProvideItemStartup);
+        SubscribeLocalEvent<ItemBorgModuleComponent, BorgModuleInstalledEvent>(OnItemModuleInstalled); // Starlight
         SubscribeLocalEvent<ItemBorgModuleComponent, BorgModuleSelectedEvent>(OnItemModuleSelected);
         SubscribeLocalEvent<ItemBorgModuleComponent, BorgModuleUnselectedEvent>(OnItemModuleUnselected);
         SubscribeLocalEvent<ItemBorgModuleComponent, AfterInteractUsingEvent>(OnInteractUsing);//Starlight
@@ -63,6 +64,9 @@ public abstract partial class SharedBorgSystem
 
     private void OnWhitelistExamine(Entity<BorgModuleWhitelistComponent> ent, ref ExaminedEvent args)
     {
+        if (ent.Comp.WhitelistInfo is null)
+            return;
+
         using (args.PushGroup(nameof(BorgModuleComponent), 1))
         {
             args.PushMarkup(Loc.GetString(ent.Comp.WhitelistInfo));
@@ -109,6 +113,11 @@ public abstract partial class SharedBorgSystem
             return;
 
         UninstallModule((chassis, chassisComp), module.AsNullable());
+
+        // Starlight-start
+        if (module.Comp.DefaultModule && !TerminatingOrDeleted(module))
+            SetBorgModuleDefault(module, false);
+        // Starlight-end
     }
      #endregion
 

@@ -21,7 +21,7 @@ public sealed partial class SleepEmitSoundComponent : Component
     /// Maximum interval between snore attempts in seconds
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public TimeSpan MaxInterval = TimeSpan.FromSeconds(15);
+    public TimeSpan MaxInterval = TimeSpan.FromSeconds(12); // Starlight: 15 to 12
 
     /// <summary>
     /// Popup for snore (e.g. Zzz...)

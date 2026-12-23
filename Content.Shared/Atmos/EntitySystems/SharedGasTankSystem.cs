@@ -75,6 +75,9 @@ public abstract partial class SharedGasTankSystem : EntitySystem
 
     private void OnGetActions(EntityUid uid, GasTankComponent component, GetItemActionsEvent args)
     {
+        if (!TryGetInternalsComp((uid, component), out _, out _, args.User))
+            return;
+
         args.AddAction(ref component.ToggleActionEntity, component.ToggleAction);
         Dirty(uid, component);
     }
@@ -84,7 +87,7 @@ public abstract partial class SharedGasTankSystem : EntitySystem
         using var _ = args.PushGroup(nameof(GasTankComponent));
 
         if (args.IsInDetailsRange)
-            args.PushMarkup(Loc.GetString("comp-gas-tank-examine", ("pressure", Math.Round(component.Air?.Pressure ?? 0))));
+            args.PushMarkup(Loc.GetString("comp-gas-tank-examine", ("pressure", Math.Round(GetPredictedPressure(component), 1)))); // Starlight
 
         if (component.IsConnected)
             args.PushMarkup(Loc.GetString("comp-gas-tank-connected"));

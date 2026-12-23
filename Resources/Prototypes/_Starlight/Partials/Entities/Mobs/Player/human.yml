@@ -1,0 +1,12 @@
+- type: !PartialOnly 'entity'
+  id: MobHumanSyndicateAgentBase
+  components:
+  - type: RandomHumanoidAppearance
+    hair: HairBald
+
+- type: !PartialOnly entity
+  id: MobHumanSyndicateAgentNukeops
+  components:
+  - type: !Append Tag
+    tags:
+    - CantBecomeRevolutionary

@@ -1,0 +1,26 @@
+<ui:VoteCallWindow xmlns="https://spacestation14.io"
+                   xmlns:ui="clr-namespace:Content.Client._Starlight.Voting.UI"
+                   MouseFilter="Stop" SetWidth="560">
+    <PanelContainer StyleClasses="BackgroundPanel" />
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="WindowHeadingBackground">
+            <BoxContainer Margin="8 4" Orientation="Horizontal">
+                <Label Text="{Loc 'ui-vote-create-title'}"
+                       HorizontalExpand="True" VAlign="Center" StyleClasses="FancyWindowTitle" />
+                <TextureButton Name="CloseButton" StyleClasses="windowCloseButton"
+                               VerticalAlignment="Center" />
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="LowDivider" />
+
+        <TabContainer Name="VoteTabs" Margin="8 8 8 4" SetHeight="260" />
+
+        <BoxContainer Orientation="Vertical" Margin="10 4 10 8" SeparationOverride="6">
+            <RichTextLabel Name="StatusLabel" StyleClasses="LabelSubText" MinHeight="36" VerticalAlignment="Center" />
+            <Button Name="CreateButton" Text="{Loc 'ui-vote-create-button'}" StyleClasses="positive" />
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" />
+        <Label Margin="10 2" StyleClasses="LabelSubText" Text="{Loc 'ui-vote-fluff'}" />
+    </BoxContainer>
+</ui:VoteCallWindow>

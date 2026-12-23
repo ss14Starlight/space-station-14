@@ -7,15 +7,15 @@ namespace Content.Server._Starlight.GhostTheme;
 public sealed class GhostThemeEui : BaseEui
 {
     private readonly GhostThemeSystem _ghostThemeSystem;
-    private readonly HashSet<string> _availableThemes;
-    public GhostThemeEui(HashSet<string> availableThemes)
+    private readonly Dictionary<string, ThemeState> _themeStates;
+    public GhostThemeEui(Dictionary<string, ThemeState> themeStates)
     {
         _ghostThemeSystem = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<GhostThemeSystem>();
-        _availableThemes = availableThemes;
+        _themeStates = themeStates;
     }
 
     public override GhostThemeEuiState GetNewState() => new(){
-        AvailableThemes = _availableThemes
+        ThemeStates = _themeStates
     };
 
     public override void HandleMessage(EuiMessageBase msg)

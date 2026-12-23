@@ -1,4 +1,6 @@
 using System.Numerics;
+using Content.Shared._Starlight.Teleportation.Systems;
+using Content.Server._Starlight.Tools.Towing;
 using Content.Shared.Salvage.Fulton;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
@@ -11,6 +13,8 @@ namespace Content.Server.Salvage;
 public sealed partial class FultonSystem : SharedFultonSystem
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTeleportSystem _teleports = default!; // Starlight
+    [Dependency] private TowingSystem _towing = default!; // Starlight
 
     public override void Initialize()
     {
@@ -65,7 +69,8 @@ public sealed partial class FultonSystem : SharedFultonSystem
                     TransformSystem.GetWorldPosition(beaconXform),
                     TransformSystem.GetInvWorldMatrix(beaconXform.ParentUid)) + offset;
 
-            TransformSystem.SetCoordinates(uid, new EntityCoordinates(beaconXform.ParentUid, localPos));
+            _towing.Unlink(uid); // Starlight
+            _teleports.Teleport((uid, xform), new EntityCoordinates(beaconXform.ParentUid, localPos), new TeleportOptions()); // Starlight: teleport helper
 
             RaiseNetworkEvent(new FultonAnimationMessage()
             {

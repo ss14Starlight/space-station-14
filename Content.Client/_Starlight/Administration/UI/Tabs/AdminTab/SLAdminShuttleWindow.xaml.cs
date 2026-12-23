@@ -14,8 +14,8 @@ public sealed partial class SLAdminShuttleWindow : DefaultWindow
     [Dependency] private IClientConGroupController _console = null!;
     [Dependency] private IClientConsoleHost _host = null!;
 
-    private const string CallShuttleCmd = "> eshuttle:callshuttle";
-    private const string RecallShuttleCmd = "> eshuttle:recallshuttle";
+    private const string CallShuttleCmd = "eshuttle:callshuttle";
+    private const string RecallShuttleCmd = "eshuttle:recallshuttle";
 
     // this stinks but whateverrrrrrrrrr, need this otherwise its ambiguous and the timespan will parse via its own dumb rules.
     private static readonly HashSet<string> _formats =
@@ -47,12 +47,12 @@ public sealed partial class SLAdminShuttleWindow : DefaultWindow
 
             var time = (float)duration.TotalSeconds;
             if (!_console.CanCommand(CallShuttleCmd)) return;
-            _host.ExecuteCommand($"{CallShuttleCmd} {time}");
+            _host.ExecuteCommand($"> {CallShuttleCmd} {time.ToString(CultureInfo.InvariantCulture)}");
         };
         RecallShuttleButton.OnPressed += _ =>
         {
             if (!_console.CanCommand(RecallShuttleCmd)) return;
-            _host.ExecuteCommand(RecallShuttleCmd);
+            _host.ExecuteCommand($"> {RecallShuttleCmd}");
         };
     }
 }

@@ -1,12 +1,23 @@
 <widgets:GhostGui xmlns="https://spacestation14.io"
                   xmlns:widgets="clr-namespace:Content.Client.UserInterface.Systems.Ghost.Widgets"
-                  HorizontalAlignment="Center">
+                  xmlns:sc="clr-namespace:Content.Client._Starlight.UserInterface.Controls"
+                  HorizontalAlignment="Center"> <!-- Starlight-edit: added xmlns:sc -->
+    <!-- Starlight-start -->
+    <BoxContainer Orientation="Vertical">
+        <Label Name="ShiftTimeLabel" HorizontalAlignment="Center" StyleClasses="LabelSubText" />
+    <!-- Starlight-end -->
     <BoxContainer Orientation="Horizontal">
-        <Button Name="NewLifeButton" Text="{Loc ghost-gui-new-life-button}" />
-        <Button Name="CharacterEditorButton" Text="{Loc ghost-gui-character-editor-button}" />
-        <Button Name="GhostThemeButton" Text="{Loc ghost-gui-ghost-theme-button}" />
-        <Button Name="ReturnToBodyButton" Text="{Loc ghost-gui-return-to-body-button}" />
-        <Button Name="GhostWarpButton" Text="{Loc ghost-gui-ghost-warp-button}" />
-        <Button Name="GhostRolesButton" />
+        <!-- Starlight-start -->
+        <sc:DropdownButton Name="RespawnButton" Text="{Loc ghost-gui-respawn-button}" OpenAbove="True" StyleClasses="OpenRight" />
+        <BoxContainer Name="RespawnMenu" Orientation="Vertical">
+            <Button Name="NewLifeButton" Text="{Loc ghost-gui-new-life-button}" />
+            <Button Name="CharacterEditorButton" Text="{Loc ghost-gui-character-editor-button}" />
+        </BoxContainer>
+        <Button Name="GhostThemeButton" Text="{Loc ghost-gui-ghost-theme-button}" StyleClasses="OpenBoth" />
+        <Button Name="ReturnToBodyButton" Text="{Loc ghost-gui-return-to-body-button}" StyleClasses="OpenBoth" />
+        <Button Name="GhostWarpButton" Text="{Loc ghost-gui-ghost-warp-button}" StyleClasses="OpenBoth" />
+        <Button Name="GhostRolesButton" StyleClasses="OpenLeft" />
+        <!-- Starlight-end -->
     </BoxContainer>
+    </BoxContainer> <!-- Starlight-edit -->
 </widgets:GhostGui>

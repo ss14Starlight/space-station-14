@@ -332,6 +332,15 @@
 
 
 - type: entity
+  id: DisposalRouterFlippedMining
+  parent: DisposalRouterFlipped
+  suffix: Flipped, Mining
+  components:
+  - type: DisposalRouter
+    tags: ["Mining"]
+
+
+- type: entity
   id: DisposalRouterFlippedEngineering
   parent: DisposalRouterFlipped
   suffix: Flipped, Engineering

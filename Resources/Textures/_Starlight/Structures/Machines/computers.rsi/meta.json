@@ -421,6 +421,29 @@
             ]
         },
         {
+          "name": "comm-new",
+          "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/bd6873fd4dd6a61d7e46f1d75cd4d90f64c40894, updated for departmental edits by redmushie and then Vincolan for News Console (disord, github).",
+          "directions": 4,
+          "delays": [
+            [
+              0.2,
+              0.2
+            ],
+            [
+              0.2,
+              0.2
+            ],
+            [
+              0.2,
+              0.2
+            ],
+            [
+              0.2,
+              0.2
+            ]
+          ]
+        },
+        {
             "name": "gunnery_keyboard",
             "copyright": "Gunnery sprites by justanorang for Monolith.",
             "directions": 4
@@ -475,6 +498,17 @@
                     0.2
                 ]
             ]
+        },
+        {
+            "name": "turbine",
+            "copyright": "Taken from Aurora Station at commit https://github.com/Aurorastation/Aurora.3/commit/4c83a7bac48311e4e0fd9449a27980ca35eed7a7 (icons/obj/modular_computers/modular_terminal.dmi, turbinecomp)",
+            "directions": 4
+        },
+        {
+            "name": "accelerator",
+            "directions": 4,
+            "license": "CC-BY-SA-3.0",
+            "copyright": "Taken from ParadiseSS13 at commit b9c9ec7ceb99d74091598f2d362dda87c3777225 (icons/obj/computer.dmi)"
         }
     ]
 }

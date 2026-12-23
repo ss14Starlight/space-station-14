@@ -1,0 +1,38 @@
+- type: entity
+  id: CrateSecurityScooterElectric
+  parent: CrateSecgear
+  name: security electric scooter crate
+  description: A standard-issue electric scooter for apprehending criminals, or a poor substitute for exercise. Probably both.
+  components:
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleScooterElectricSecurityFilled
+  # Starlight-end
+
+- type: entity
+  id: CrateCommandScooterElectricTurbo
+  parent: [CrateCommandSecure, BaseCommandContraband]
+  name: turbo electric scooter crate
+  description: Contains a turbo electric scooter with an upgraded motor.
+  components:
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleScooterElectricTurboFilled
+  # Starlight-end
+
+- type: entity
+  id: CrateSecurityNTV
+  parent: CrateSecgear
+  name: ntv crate
+  description: Contains a luxurious ATV.
+  components:
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VehicleATVNanoTrasenFilled
+  # Starlight-end

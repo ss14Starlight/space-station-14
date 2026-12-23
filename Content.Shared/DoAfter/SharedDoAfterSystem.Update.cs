@@ -19,6 +19,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] EntityQuery<HandsComponent> _handsQuery = default!;
 #if EXCEPTION_TOLERANCE
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private IRuntimeLog _runtimeLog = default!;
@@ -31,8 +32,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         base.Update(frameTime);
 
         var time = GameTiming.CurTime;
-        var xformQuery = GetEntityQuery<TransformComponent>();
-        var handsQuery = GetEntityQuery<HandsComponent>();
 
         var enumerator = EntityQueryEnumerator<ActiveDoAfterComponent, DoAfterComponent>();
         while (enumerator.MoveNext(out var uid, out var active, out var comp))
@@ -40,7 +39,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
 
             try
             {
-                Update(uid, active, comp, time, xformQuery, handsQuery);
+                Update(uid, active, comp, time);
             }
             // ReSharper disable once RedundantCatchClause
 #if EXCEPTION_TOLERANCE
@@ -92,9 +91,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         EntityUid uid,
         ActiveDoAfterComponent active,
         DoAfterComponent comp,
-        TimeSpan time,
-        EntityQuery<TransformComponent> xformQuery,
-        EntityQuery<HandsComponent> handsQuery)
+        TimeSpan time)
     {
         var dirty = false;
 
@@ -127,7 +124,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                 continue;
             }
 
-            if (ShouldCancel(doAfter, xformQuery, handsQuery))
+            if (ShouldCancel(doAfter))
             {
                 InternalCancel(doAfter, comp);
                 dirty = true;
@@ -201,43 +198,38 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
     }
 
-    private bool ShouldCancel(DoAfter doAfter,
-        EntityQuery<TransformComponent> xformQuery,
-        EntityQuery<HandsComponent> handsQuery)
+    private bool ShouldCancel(DoAfter doAfter)
     {
         var args = doAfter.Args;
 
-        //re-using xformQuery for Exists() checks.
-        if (args.Used is { } used && !xformQuery.HasComponent(used))
+        if (args.Used is { } used && !Exists(used))
             return true;
 
-        if (args.EventTarget is { Valid: true } eventTarget && !xformQuery.HasComponent(eventTarget))
-            return true;
-
-        if (!xformQuery.TryGetComponent(args.User, out var userXform))
-            return true;
-
-        TransformComponent? targetXform = null;
-        if (args.Target is { } target && !xformQuery.TryGetComponent(target, out targetXform))
-            return true;
-
-        if (args.Used is { } @using && !xformQuery.HasComp(@using))
+        if (args.EventTarget is { Valid: true } eventTarget && !Exists(eventTarget))
             return true;
 
         // TODO: Re-use existing xform query for these calculations.
         if (args.BreakOnMove && !(!args.BreakOnWeightlessMove && _gravity.IsWeightless(args.User)))
         {
-            // Whether the user has moved too much from their original position.
-            if (!_transform.InRange(userXform.Coordinates, doAfter.UserPosition, args.MovementThreshold))
+            if (!TryComp(doAfter.MovementEntity, out TransformComponent? movementXform)) // Starlight
                 return true;
 
-            // Whether the distance between the user and target(if any) has changed too much.
-            if (targetXform != null &&
-                targetXform.Coordinates.TryDistance(EntityManager, userXform.Coordinates, out var distance))
+            // Whether the effective movement entity has moved too much from its original position.
+            if (!_transform.InRange(movementXform.Coordinates, doAfter.UserPosition, args.MovementThreshold))
+                return true;
+
+            // Whether the distance between the effective movement entity and the target(if any) has changed too much.
+            // Starlight Start
+            if (args.Target is { } target)
             {
-                if (Math.Abs(distance - doAfter.TargetDistance) > args.MovementThreshold)
+                if (!TryComp(target, out TransformComponent? targetXform))
+                    return true;
+
+                if (targetXform.Coordinates.TryDistance(EntityManager, movementXform.Coordinates, out var distance)
+                    && Math.Abs(distance - doAfter.TargetDistance) > args.MovementThreshold)
                     return true;
             }
+            // Starlight End
         }
 
         // Whether the user and the target are too far apart.
@@ -275,7 +267,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // This does not mean their hand needs to be empty.
         if (args.NeedHand)
         {
-            if (!handsQuery.TryGetComponent(args.User, out var hands) || (hands.Count == 0 && !HasComp<HandlessDoAfterComponent>(args.User))) // Starlight
+            if (!_handsQuery.TryGetComponent(args.User, out var hands) || (hands.Count == 0 && !HasComp<HandlessDoAfterComponent>(args.User))) // Starlight
                 return true;
 
             // If an item was in the user's hand to begin with,
@@ -291,7 +283,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         var hasNoSpecificComponents = !HasComp<StationAiOverlayComponent>(args.User) && !HasComp<AbductorScientistComponent>(args.User) && !HasComp<AbductorAgentComponent>(args.User);
         if (args.RequireCanInteract && !_actionBlocker.CanInteract(args.User, args.Target) && hasNoSpecificComponents)
             return true;
-
 
         return false;
     }

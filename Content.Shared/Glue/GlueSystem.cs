@@ -5,6 +5,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Item;
+using Content.Shared.Mobs.Components;
 using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
@@ -137,6 +138,11 @@ public sealed partial class GlueSystem : EntitySystem
         // So dropping the item would add UnRemoveableComponent on the client without this guard statement.
         if (_timing.ApplyingState)
             return;
+
+        // Starlight - start
+        if (HasComp<MobStateComponent>(entity))
+            EnsureComp<GluedCarriedComponent>(entity);
+        // Starlight - end
 
         var comp = EnsureComp<UnremoveableComponent>(entity);
         comp.DeleteOnDrop = false;

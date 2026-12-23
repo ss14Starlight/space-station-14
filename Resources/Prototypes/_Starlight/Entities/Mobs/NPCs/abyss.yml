@@ -1,5 +1,6 @@
 - type: entity
   name: elder
+  description: Either it's dead or you're standing too close.
   parent: [ SimpleSpaceMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinable ]
   id: MobElder
   components:
@@ -112,7 +113,6 @@
       - ForcedSleep
       - TemporaryBlindness
       - Pacified
-      - RadiationProtection
       - Drowsiness
     - type: ToolRefinable
       refineResult:
@@ -122,7 +122,8 @@
       actionId: ActionMobBlink
 
 - type: entity
-  name: worm
+  name: abyss worm
+  description: Weird little thing.
   parent: [ SimpleSpaceMobBase, MobCombat ]
   id: MobWorm
   components:
@@ -190,7 +191,6 @@
       - ForcedSleep
       - TemporaryBlindness
       - Pacified
-      - RadiationProtection
       - Drowsiness
 
 - type: entity

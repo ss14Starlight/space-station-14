@@ -292,6 +292,11 @@
             ]
         },
         {
+            "name": "GunnerySergeant",
+            "copyright": "AnyTap"
+        },
+        {
+
             "name": "SalvageMedic",
             "copyright": "Swonki"
         },
@@ -334,6 +339,28 @@
         {
             "name": "MakeshiftID",
             "copyright": "rhithebirdthing"
+        },
+        {
+            "name": "ITGMindshield",
+            "copyright": "Swonki",
+            "delays": [
+                [
+                    1.0,
+                    1.0
+                ]
+            ]
+        },
+        {
+            "name": "EmotionalSupportScurret",
+            "copyright": "baltdev"
+        },
+        {
+            "name": "SyndicateScurret",
+            "copyright": "baltdev"
+        },
+        {
+            "name": "BloodBoundRecruitable",
+            "copyright": "Ermucat (Harmony Blood Brother icon), modified by DuckManZach for Moff Station: https://github.com/moff-station/moff-station-14/pull/2055"
         }
     ]
 }

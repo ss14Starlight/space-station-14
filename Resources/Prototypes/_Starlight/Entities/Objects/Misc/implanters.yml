@@ -47,6 +47,9 @@
     implantOnly: false
     deimplantWhitelist:
     - MindShieldImplant
+    - MedTakMindShieldImplant
+    - TSFMindShieldImplant
+    - ITGMindShieldImplant
     deimplantFailureDamage:
         types:
           Heat: 30
@@ -166,14 +169,6 @@
     implant: DeathRattleImplantTSF
 
 - type: entity
-  id: DeathRattleImplanterSalvage
-  name: Salvage death rattle implanter
-  parent: BaseImplantOnlyImplanter
-  components:
-    - type: Implanter
-      implant: DeathRattleImplantSalvage
-
-- type: entity
   id: BluespaceImplanter
   name: bluespace implanter
   parent: BaseImplantOnlyImplanter
@@ -232,3 +227,11 @@
   components:
   - type: Implanter
     implant: ITGTrackingImplant
+
+- type: entity
+  id: ITGMindShieldImplanter
+  name: ITG mindshield implanter
+  parent: MindShieldImplanter
+  components:
+  - type: Implanter
+    implant: ITGMindShieldImplant

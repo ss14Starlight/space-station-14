@@ -1,0 +1,89 @@
+uniform sampler2D FIELD;
+uniform highp vec2 fieldOrigin;
+uniform highp vec2 fieldAxisX;
+uniform highp vec2 fieldAxisY;
+uniform highp vec2 fieldMin;
+uniform highp float fieldSize;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+
+highp float hash(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float sum = 0.0;
+    highp float amp = 0.5;
+    for (int i = 0; i < 4; i++)
+    {
+        sum += vnoise(p) * amp;
+        p = p * 2.03 + vec2(17.1, 9.4);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+highp vec2 toField(highp vec2 world)
+{
+    highp vec2 d = world - fieldOrigin;
+    return vec2(dot(d, fieldAxisX) / dot(fieldAxisX, fieldAxisX), dot(d, fieldAxisY) / dot(fieldAxisY, fieldAxisY));
+}
+
+highp vec4 sampleField(highp vec2 f)
+{
+    return texture2D(FIELD, f / fieldSize);
+}
+
+highp vec2 toLocal(highp vec2 f)
+{
+    return vec2(fieldMin.x + f.x, fieldMin.y - f.y);
+}
+
+uniform highp float mode;
+
+void fragment()
+{
+    highp vec2 world = worldOrigin + worldAxisX * Pos.x + worldAxisY * Pos.y;
+    highp vec2 f = toField(world);
+    highp vec2 local = toLocal(f);
+
+    highp vec4 cell = sampleField(floor(f) + 0.5);
+    highp float mask = mode < 0.5 ? cell.g : cell.b;
+
+    highp vec2 warp = vec2(fbm(local * 0.9), fbm(local * 0.9 + vec2(4.7, 2.3))) - 0.5;
+    highp float amount = sampleField(f + warp * 0.8).r;
+
+    highp float alpha;
+    highp vec3 color;
+    if (mode < 0.5)
+    {
+        highp float blotch = fbm(local * 1.4);
+        highp float grain = vnoise(local * 11.0);
+        highp float soot = amount * (0.35 + 0.95 * blotch) - 0.14 * grain;
+        alpha = smoothstep(0.1, 0.75, soot) * 0.8;
+        color = mix(vec3(0.012, 0.010, 0.009), vec3(0.05, 0.035, 0.025), grain * (1.0 - amount));
+    }
+    else
+    {
+        highp float streak = fbm(vec2(local.x * 3.5, local.y * 0.6));
+        highp float soot = amount * (0.4 + 0.9 * streak);
+        alpha = smoothstep(0.12, 0.75, soot) * 0.8;
+        color = vec3(0.015, 0.013, 0.012);
+    }
+
+    COLOR = vec4(color, alpha * mask);
+}

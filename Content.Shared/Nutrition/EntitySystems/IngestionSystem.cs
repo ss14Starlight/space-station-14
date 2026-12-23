@@ -407,7 +407,7 @@ public sealed partial class IngestionSystem : EntitySystem
             return;
 
         // Tell the food that it's time to die.
-        var finishedEv = new FullyEatenEvent(args.User);
+        var finishedEv = new FullyEatenEvent(args.User) { Eater = entity }; // Starlight, track the recipient.
         RaiseLocalEvent(food, ref finishedEv);
 
         #region Starlight railroading
@@ -438,17 +438,18 @@ public sealed partial class IngestionSystem : EntitySystem
     private DoAfterArgs GetEdibleDoAfterArgs(EntityUid user, EntityUid target, EntityUid food, TimeSpan delay = default)
     {
         var forceFeed = user != target;
+        var holding = _hands.IsHolding(user, food); // Starlight
 
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, new EatingDoAfterEvent(), target, food)
         {
             BreakOnHandChange = false,
-            BreakOnMove = forceFeed,
+            BreakOnMove = forceFeed || !holding, // Starlight-edit: no drinking puddles on the run
             BreakOnDamage = true,
             MovementThreshold = 0.01f,
             DistanceThreshold = MaxFeedDistance,
             // do-after will stop if item is dropped when trying to feed someone else
             // or if the item started out in the user's own hands
-            NeedHand = forceFeed || _hands.IsHolding(user, food),
+            NeedHand = forceFeed || holding, // Starlight-edit
         };
 
         return doAfterArgs;

@@ -43,18 +43,42 @@
 - type: !PartialOnly entity
   id: GasPressurePump
   components:
+    - type: StationAiWhitelist
+    - type: VentCrawlTube
+    - type: VentCrawlTransit
+    - type: DeviceNetwork
+      deviceNetId: Wireless
+      receiveFrequencyId: BasicDevice
+      prefix: device-address-prefix-gas-pump
+    - type: WirelessNetworkConnection
+      range: 200
+    - type: ToggleableDevice
+    - type: ToggleableDeviceSignaling
+    - type: DeviceLinkSink
+      ports:
+        - "On"
+        - "Off"
+        - "Toggle"
+        - "ToggleableDeviceState"
+        - "ToggleableDeviceStateInverted"
+    - type: DeviceLinkSource
+      ports:
+        - "Status"
+        - "ToggleableDeviceStatusInverted"
     - type: SubFloorHide
       subfloorLayer: Pipes
 
 - type: !PartialOnly entity
   id: GasVolumePump
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
 
 - type: !PartialOnly entity
   id: GasPressureRegulator
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
 
@@ -99,3 +123,13 @@
   components:
     - type: SubFloorHide
       subfloorLayer: Pipes
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - GasPressurePump
+    - GasVolumePump
+  components:
+  - type: DeviceLinkSink
+    ports:
+    - AirlockCyclerDevice

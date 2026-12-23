@@ -1,25 +1,24 @@
-﻿using JetBrains.Annotations;
+using Content.Shared.Preferences;
+using JetBrains.Annotations;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
 [ImplicitDataDefinitionForInheritors]
-[MeansImplicitUse]
+[Serializable, NetSerializable]
 public abstract partial class BaseRequirement
 {
-    [Dependency] protected IEntityManager Ent = default!;
+    [DataField]
+    public bool Inverted;
 
-    public virtual string GetRequirementDescription()
-    {
-        if (Ent == null)
-            IoCManager.InjectDependencies(this);
-        return "";
-    }
-
-    public virtual bool Handle(ICommonSession user)
-    {
-        if (Ent == null)
-            IoCManager.InjectDependencies(this);
-        return false;
-    }
+    public abstract bool Check(
+        IEntityManager entManager,
+        ICommonSession? player,
+        IPrototypeManager protoManager,
+        HumanoidCharacterProfile? profile,
+        IReadOnlyDictionary<string, TimeSpan>? playTimes,
+        out FormattedMessage reason); // Starlight: Always return reason
 }

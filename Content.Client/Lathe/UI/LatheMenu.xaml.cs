@@ -138,7 +138,7 @@ public sealed partial class LatheMenu : FancyWindow
         int idx = 0;
         foreach (var prototype in sortedRecipesToShow)
         {
-            var canProduce = _lathe.CanProduce(Entity, prototype, quantity, component: lathe);
+            var canProduce = CanProduceFromState(prototype, quantity, lathe); // Starlight
             var tooltipFunction = () => GenerateTooltipText(prototype);
 
             if (idx >= oldChildCount)
@@ -179,8 +179,17 @@ public sealed partial class LatheMenu : FancyWindow
 
     private string GenerateTooltipText(LatheRecipePrototype prototype)
     {
-        StringBuilder sb = new();
-        var multiplier = _entityManager.GetComponent<LatheComponent>(Entity).MaterialUseMultiplier;
+        // Starlight start
+        var top = $"[bold]{_lathe.GetRecipeName(prototype)}[/bold]";
+        var desc = _lathe.GetRecipeDescription(prototype);
+        if (!string.IsNullOrWhiteSpace(desc))
+            top += "\n" + Loc.GetString("lathe-menu-description-display", ("description", desc));
+        var sections = new List<string> { top };
+
+        var costs = new StringBuilder();
+        var latheComp = _entityManager.GetComponent<LatheComponent>(Entity);
+        var multiplier = latheComp.MaterialUseMultiplier;
+        // Starlight end
 
         foreach (var (id, amount) in prototype.Materials)
         {
@@ -193,35 +202,40 @@ public sealed partial class LatheMenu : FancyWindow
             var unit = Loc.GetString(proto.Unit);
             var sheets = adjustedAmount / (float) sheetVolume;
 
-            var availableAmount = _materialStorage.GetMaterialAmount(Entity, id);
+            var availableAmount = Materials.GetValueOrDefault(id); // Starlight
             var missingAmount = Math.Max(0, adjustedAmount - availableAmount);
             var missingSheets = missingAmount / (float) sheetVolume;
 
             var name = Loc.GetString(proto.Name);
 
-            string tooltipText;
             if (missingSheets > 0)
-            {
-                tooltipText = Loc.GetString("lathe-menu-material-amount-missing", ("amount", sheets), ("missingAmount", missingSheets), ("unit", unit), ("material", name));
-            }
+                costs.AppendLine(Loc.GetString("lathe-menu-material-amount-missing", ("amount", sheets), ("missingAmount", missingSheets), ("unit", unit), ("material", name))); // Starlight
             else
             {
                 var amountText = Loc.GetString("lathe-menu-material-amount", ("amount", sheets), ("unit", unit));
-                tooltipText = Loc.GetString("lathe-menu-tooltip-display", ("material", name), ("amount", amountText));
+                costs.AppendLine(Loc.GetString("lathe-menu-tooltip-display", ("material", name), ("amount", amountText))); // Starlight
             }
-
-            sb.AppendLine(tooltipText);
         }
 
-        var desc = _lathe.GetRecipeDescription(prototype);
-        if (!string.IsNullOrWhiteSpace(desc))
-            sb.AppendLine(Loc.GetString("lathe-menu-description-display", ("description", desc)));
+        // Starlight start
+        if (costs.Length > 0)
+            sections.Add(costs.ToString().TrimEnd());
 
-        // Remove last newline
-        if (sb.Length > 0)
-            sb.Remove(sb.Length - 1, 1);
+        sections.Add(Loc.GetString("lathe-menu-time-display", ("time", FormatPrintTime(prototype.CompleteTime * latheComp.TimeMultiplier))));
 
-        return sb.ToString();
+        return string.Join("\n\n", sections);
+    }
+
+    private static string FormatPrintTime(TimeSpan time)
+    {
+        if (time.TotalMinutes >= 1)
+            return time.Seconds == 0
+                ? $"{(int) time.TotalMinutes}m"
+                : $"{(int) time.TotalMinutes}m {time.Seconds:00}s";
+        if (time.TotalSeconds >= 10)
+            return $"{time.TotalSeconds:0}s";
+        return $"{time.TotalSeconds:0.#}s";
+        // Starlight end
     }
 
     public void UpdateCategories()

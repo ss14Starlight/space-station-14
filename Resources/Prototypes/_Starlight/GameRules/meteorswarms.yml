@@ -19,3 +19,19 @@
     - id: ImmovableRodSlug
       prob: 0.05
       orGroup: rodProto
+
+- type: entity
+  parent: BaseGameRule
+  id: ResonanceCascadeScheduler
+  components:
+  - type: GameRule
+  - type: ResonanceCascadeScheduler
+    possibleAnomalyPrototypes:
+    - AnomalyClown
+    - AnomalyFlesh
+    - AnomalyFlora
+    initialDelay: 900
+    baseInterval: 600
+    minimumInterval: 360
+    escalationStep: 600
+    escalationMultiplier: 0.85

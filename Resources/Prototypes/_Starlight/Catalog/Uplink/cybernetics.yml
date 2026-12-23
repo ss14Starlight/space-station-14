@@ -8,10 +8,8 @@
       state: eyes_night,
     }
   productEntity: CyberEyeNightVision
-  discountDownTo:
-    Telecrystal: 2
   cost:
-    Telecrystal: 4
+    Telecrystal: 2
   categories:
     - UplinkCybernetics
 
@@ -42,10 +40,8 @@
       state: nose_implant_scent,
     }
   productEntity: NoseImplantOlfactory
-  discountDownTo:
-    Telecrystal: 2
   cost:
-    Telecrystal: 4
+    Telecrystal: 2
   categories:
     - UplinkCybernetics
 
@@ -113,10 +109,35 @@
       state: eye_implant_syndicate,
     }
   productEntity: EyeImplantSyndie
-  discountCategory: rareDiscounts
-  discountDownTo:
+  cost:
     Telecrystal: 2
+  categories:
+    - UplinkCybernetics
+
+- type: listing
+  id: UplinkInjectorPort
+  name: uplink-injector-port-name
+  description: uplink-injector-port-desc
+  productEntity: HandImplantInjectorPort
+  discountDownTo:
+    Telecrystal: 1
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkCybernetics
+
+- type: listing
+  id: NukeOpRobotmedkit
+  name: uplink-nuke-op-robotkit-name
+  description: uplink-nuke-op-robotkit-desc
+  icon:
+    {
+      sprite: _Starlight/Objects/Specific/Medical/firstaidkits.rsi,
+      state: robotic,
+    }
+  productEntity: NukeOpRobotkit
   cost:
     Telecrystal: 5
   categories:
     - UplinkCybernetics
+

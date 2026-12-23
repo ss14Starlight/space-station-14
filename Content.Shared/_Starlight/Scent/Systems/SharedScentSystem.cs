@@ -33,6 +33,7 @@ public abstract partial class SharedScentSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SmellerComponent, ComponentInit>(OnSmellerInit);
+        SubscribeLocalEvent<SmellerComponent, MapInitEvent>(OnSmellerMapInit);
         SubscribeLocalEvent<SmellerComponent, ComponentShutdown>(OnSmellerShutdown);
         SubscribeLocalEvent<SmellerComponent, ToggleSniffActionEvent>(OnToggleSniff);
         SubscribeLocalEvent<SmellerComponent, SneezeActionEvent>(OnSneeze);
@@ -54,7 +55,11 @@ public abstract partial class SharedScentSystem : EntitySystem
     /// <param name="component">The newly added SmellerComponent.</param>
     /// <param name="args">Component initialization event args.</param>
     protected virtual void OnSmellerInit(EntityUid uid, SmellerComponent component, ComponentInit args)
-        => Actions.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
+    {
+    }
+
+    private void OnSmellerMapInit(Entity<SmellerComponent> ent, ref MapInitEvent args)
+        => Actions.AddAction(ent, ref ent.Comp.ToggleActionEntity, ent.Comp.ToggleAction);
 
     /// <summary>
     /// virtual so ClientScentSystem can override instead of subscribing to ComponentShutdown again.
@@ -124,6 +129,40 @@ public abstract partial class SharedScentSystem : EntitySystem
         Sneeze(ent);
         SetSniffing(ent, false);
         Actions.SetCooldown(ent.Comp.ToggleActionEntity, lockout);
+    }
+
+    /// <summary>
+    /// Not the voluntary sneeze action. Forces a sneeze on behalf of some
+    /// external cause (e.g. pollen allergy), locking out Toggle Smelling for
+    /// <paramref name="lockout"/>. Returns false (and does nothing) if the
+    /// entity has no SmellerComponent, is dead, or Toggle Smelling is already
+    /// on cooldown - in all of those cases no sneeze occurred, and callers
+    /// should not show sneeze-specific feedback.
+    /// </summary>
+    /// <param name="ent">Entity to sneeze; SmellerComponent is resolved if not provided.</param>
+    /// <param name="lockout">Lockout period, in seconds, to disable the smelling ability.</param>
+    /// <returns>True if the entity actually sneezed.</returns>
+    public bool ForceAllergySneeze(Entity<SmellerComponent?> ent, TimeSpan lockout)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return false;
+
+        if (MobState.IsDead(ent.Owner))
+            return false;
+
+        if (TryComp<ActionComponent>(ent.Comp.ToggleActionEntity, out var toggleAction) &&
+            Actions.IsCooldownActive(toggleAction))
+        {
+            Actions.SetCooldown(ent.Comp.ToggleActionEntity, lockout);
+            return false;
+        }
+
+        ClearTrackedScent((ent.Owner, ent.Comp!));
+        Audio.PlayPredicted(ent.Comp.SneezeSound, ent.Owner, null);
+
+        SetSniffing((ent.Owner, ent.Comp!), false);
+        Actions.SetCooldown(ent.Comp.ToggleActionEntity, lockout);
+        return true;
     }
 
     /// <summary>

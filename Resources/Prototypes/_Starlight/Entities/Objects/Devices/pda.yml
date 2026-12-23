@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: BasePDA
+  parent: BaseMedicalPDA
   id: RoboticistPDA
   name: roboticist PDA
   description: Covered in dirt and oil. The screen is covered in something sticky.
@@ -172,6 +172,36 @@
       - NewsReaderCartridge
       - WantedListCartridge
       - NanoChatCartridge
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: GunnerySergeantPDA
+  name: gunnery sergeant PDA
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/pda.rsi
+  - type: Pda
+    id: GunnerySergeantIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-gunnerysergeant
+  - type: PdaBorderColor
+    borderColor: "#A32D26"
+  - type: Icon
+    sprite: _Starlight/Objects/Devices/pda.rsi
+    state: pda-gunnerysergeant
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - NewsReaderCartridge
+      - WantedListCartridge
+      - NanoChatCartridge
+      - LogProbeCartridge
 
 - type: entity
   parent: BasePDA
@@ -361,7 +391,7 @@
   parent: SalvageLeadPDA
   id: VeteranSalvageLeadPDA
   name: veteran salvage lead PDA
-  description: looks like this was patched up with a bunch of scrap. barely.
+  description: Looks like this was patched up with a bunch of scrap. Barely.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -384,7 +414,7 @@
   parent: SalvagePDA
   id: VeteranSalvagePDA
   name: veteran salvage PDA
-  description: looks like this was patched up with a bunch of scrap. barely.
+  description: Looks like this was patched up with a bunch of scrap. Barely.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -406,7 +436,7 @@
   parent: BasePDA
   id: MiningPDA
   name: mining PDA
-  description: there is dirt in every crack.
+  description: There is dirt in every crack.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -437,7 +467,7 @@
   parent: MiningPDA
   id: VeteranMiningPDA
   name: veteran mining PDA
-  description: the screen is cracked, and the buttons barely work.
+  description: The screen is cracked, and the buttons barely work.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -669,7 +699,7 @@
 - type: entity
   parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, BasePDA ] # Blimpuf
   id: NTNCCSPDA
-  name: nt nc naval officer's PDA
+  name: NTNC marine officer PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -1070,3 +1100,35 @@
         - AstroNavCartridge
         - MedTekCartridge
         - NanoChatCartridge
+
+- type: entity
+  parent: BasePDA
+  id: SeniorAtmosPDA
+  name: senior atmos PDA
+  description: Smells like the glory of pressurised annihilation, and the stench of steel reduced to slag.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/pda.rsi
+  - type: Pda
+    id: AtmosIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-senioratmos
+  - type: PdaBorderColor
+    borderColor: "#949137"
+    accentHColor: "#447987"
+    accentVColor: "#447987"
+  - type: Icon
+    sprite: _Starlight/Objects/Devices/pda.rsi
+    state: pda-senioratmos
+  - type: CartridgeLoader #SL
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - NewsReaderCartridge
+      - AstroNavCartridge #FH
+      - NanoChatCartridge # CD

@@ -4,7 +4,7 @@
   id: RipleyAPLU
   name: research-technology-ripley-aplu
   icon:
-    sprite: Objects/Specific/Mech/Mechs/Basic/ripley.rsi
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
     state: base
   discipline: Industrial
   tier: 1
@@ -17,53 +17,41 @@
   - RipleyRLeg
   - RipleyCentralElectronics
   - RipleyPeripheralsElectronics
-  - MechEquipmentGrabber
+  - MechEquipmentClamp
   - BorgModuleAdvancedLoading
-  technologyPrerequisites:
-  - CritterMechs
   radioChannels:
   - Supply
+
+- type: technology
+  id: ModularHudModulesIndustrialT1
+  name: research-technology-modular-hud-modules-industrial-t1
+  icon:
+    entity: HudModuleShowAccessReaderSettings
+  discipline: Industrial
+  tier: 1
+  cost: 1000
+  technologyPrerequisites:
+  - ModularHudFrames
+  recipeUnlocks:
+  - HudModuleShowAccessReaderSettings
+  - HudModuleShowInorganicHealthBars
+  radioChannels:
+  - Engineering
+
+- type: technology
+  id: VehicleBasicParts
+  name: research-technology-vehicle-basic-parts
+  icon: { entity: BasicEngine }
+  discipline: Industrial
+  tier: 1
+  cost: 8000
+  recipeUnlocks:
+  - BasicHeadlight
+  - BasicTires
+  - BasicEngine
+  - ElectricEngine
 
 # Tier 2
-
-- type: technology
-  id: Ripley2
-  name: research-technology-ripley-mkii
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/ripleymkii.rsi
-    state: base
-  discipline: Industrial
-  tier: 2
-  cost: 7550
-  recipeUnlocks:
-  - RipleyMKIIHarness
-  - RipleyUpgradeKit
-  technologyPrerequisites:
-  - RipleyAPLU
-  radioChannels:
-  - Supply
-
-- type: technology
-  id: Clarke
-  name: research-technology-clarke
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/clarke.rsi
-    state: base
-  discipline: Industrial
-  tier: 2
-  cost: 11050
-  recipeUnlocks:
-  - ClarkeHarness
-  - ClarkeHead
-  - ClarkeLArm
-  - ClarkeRArm
-  - ClarkeTreads
-  - ClarkeCentralElectronics
-  - ClarkePeripheralsElectronics
-  technologyPrerequisites:
-  - RipleyAPLU
-  radioChannels:
-  - Supply
 
 - type: technology
   id: PointDefenseWeaponry
@@ -104,6 +92,56 @@
   radioChannels:
   - Medical
   - Supply
+
+- type: technology
+  id: CombustionTurbines
+  name: research-technology-combustion-turbines
+  icon:
+    sprite: _Starlight/Structures/Power/Generation/combustion_turbine.rsi
+    state: core_rotor
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - CombustionTurbineCompressorMachineCircuitboard
+  - CombustionTurbineRotorMachineCircuitboard
+  - CombustionTurbineOutletMachineCircuitboard
+  technologyPrerequisites:
+  - PowerGeneration
+  radioChannels:
+  - Engineering
+
+- type: technology
+  id: ModularHudModulesIndustrialT2
+  name: research-technology-modular-hud-modules-industrial-t2
+  icon:
+    entity: HudModuleEyeProtection
+  discipline: Industrial
+  tier: 2
+  cost: 3500
+  technologyPrerequisites:
+  - ModularHudFrames
+  - ModularHudModulesIndustrialT1
+  recipeUnlocks:
+  - HudModuleEyeProtection
+  - HudModuleThermalSight
+  radioChannels:
+  - Engineering
+
+- type: technology
+  id: VehicleAdvancedParts
+  name: research-technology-vehicle-advanced-parts
+  icon: { entity: AdvancedEngine }
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  technologyPrerequisites:
+  - VehicleBasicParts
+  recipeUnlocks:
+  - HeadlightLED
+  - AdvancedEngine
+  - ElectricTurboEngine
+  - BasicArmorKit
 
 # Tier 3
 

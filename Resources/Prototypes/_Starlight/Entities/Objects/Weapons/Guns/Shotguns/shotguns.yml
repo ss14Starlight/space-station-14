@@ -64,6 +64,10 @@
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/gun_shotgun_automatic.ogg
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
+    layers:
+    - state: icon
+    - map: [ "enum.StorageContainerVisualLayers.Fill" ]
+      visible: false
   - type: Clothing
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/cshotgun.rsi
   - type: GunRequiresWield
@@ -71,6 +75,30 @@
     capacity: 7
     soundRack:
       collection: CockPumpAction
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      firing_pin: !type:Container
+      storagebase: !type:Container
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,3,0
+    whitelist:
+      tags:
+      - ShellShotgun
+    quickInsert: false
+    clickInsert: false
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: Appearance
+  - type: StorageContainerVisuals
+    Exact: true
+    maxFillLevels: 1
+    fillBaseName: fill-
+  - type: SwitchableQuickDraw
 
 - type: entity
   name: cycler shotgun
@@ -110,7 +138,7 @@
   name: Tkach Ya-Sui GA 12 revolver
   parent: [ BaseContrabandTier3, BaseWeaponShotgunAny, BaseSecurityContraband, BaseSalvageContraband ] # Blimpuf
   id: WeaponShotgunGA12
-  description: An outdated sidearm rarely seen in use by certain PMCs that operate throughout the frontier systems, featuring a three-shell cylinder. Thats right, shell, this one shoots twelve gauge.
+  description: An outdated sidearm rarely seen in use by certain PMCs that operate throughout the frontier systems, featuring a three-shell cylinder. That's right, shell, this one shoots twelve gauge.
   components:
   - type: Item
     sprite: _Starlight/Objects/Weapons/Guns/Shotguns/ga12.rsi

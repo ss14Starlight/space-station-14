@@ -1,5 +1,13 @@
 - type: entity
   parent: Holopad
+  id: HolopadCargoMiningBay
+  suffix: Mining Bay
+  components:
+  - type: Label
+    currentLabel: holopad-cargo-mining-bay
+
+- type: entity
+  parent: Holopad
   id: HolopadServiceLawyer
   suffix: Lawyer
   components:

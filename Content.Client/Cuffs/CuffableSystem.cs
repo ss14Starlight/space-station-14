@@ -32,6 +32,7 @@ public sealed partial class CuffableSystem : SharedCuffableSystem
         if (args.Current is not CuffableComponentState cuffState)
             return;
 
+        component.CuffedHandCount = cuffState.NumHandsCuffed; // Starlight
         component.CanStillInteract = cuffState.CanStillInteract;
         _actionBlocker.UpdateCanMove(uid);
 
@@ -40,14 +41,15 @@ public sealed partial class CuffableSystem : SharedCuffableSystem
 
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;
-        var cuffed = cuffState.NumHandsCuffed > 0;
-        _sprite.LayerSetVisible((uid, sprite), HumanoidVisualLayers.Handcuffs, cuffed);
-
+        // Starlight - start
+        var showCuffOverlay = cuffState is { NumHandsCuffed: > 0, RSI: not null, IconState: not null, Color: not null };
+        _sprite.LayerSetVisible((uid, sprite), HumanoidVisualLayers.Handcuffs, showCuffOverlay);
         // if they are not cuffed, that means that we didn't get a valid color,
         // iconstate, or RSI. that also means we don't need to update the sprites.
-        if (!cuffed)
+        if (!showCuffOverlay)
             return;
         _sprite.LayerSetColor((uid, sprite), HumanoidVisualLayers.Handcuffs, cuffState.Color!.Value);
+        // Starlight - end
 
         if (!Equals(component.CurrentRSI, cuffState.RSI) && cuffState.RSI != null) // we don't want to keep loading the same RSI
         {
@@ -60,4 +62,3 @@ public sealed partial class CuffableSystem : SharedCuffableSystem
         }
     }
 }
-

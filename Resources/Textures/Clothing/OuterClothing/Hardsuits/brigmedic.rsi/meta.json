@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by PuroSlavKing (github) for SS14. Tail sprites by Tiniest Shark (github). Avali state by DocMoth (Github). Resomi state created by Huaqas (GitHub). Dog state created by Swonkus (Github).",
+  "copyright": "Made by PuroSlavKing (github) for SS14. Tail sprites by Tiniest Shark (github). Avali state by DocMoth (Github). Resomi state created by Huaqas (GitHub). Dog state created by Swonkus (Github). Vox state by Hartlys (Github)",
   "size": {
     "x": 32,
     "y": 32
@@ -28,6 +28,10 @@
     },
     {
       "name": "equipped-OUTERCLOTHING-dog",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-vox",
       "directions": 4
     },
     {

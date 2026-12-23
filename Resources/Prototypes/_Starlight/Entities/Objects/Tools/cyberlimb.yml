@@ -64,10 +64,6 @@
       - Screwing
     useSound:
       collection: Screwdriver
-  - type: RandomSprite
-    available:
-      - enum.DamageStateVisualLayers.Base:
-          screwdriver: Rainbow
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
@@ -255,6 +251,9 @@
     price: 40
   - type: IgnitionSource
     temperature: 700
+  - type: ESSparkOnItemToggle
+    count: 1
+    sparkPrototype: MoffEffectSparksSilent
   - type: Tag
     tags:
       - CyberHandItem
@@ -661,9 +660,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellTinyCyber
@@ -724,9 +720,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium
@@ -1148,9 +1141,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist:
-          tags:
-          - MechReactor
   - type: HoloItem
     itemPrototype: HandcuffsHolographic
     chargeUse: 90

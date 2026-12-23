@@ -27,9 +27,6 @@ public sealed partial class StyleThemePrototype : IPrototype
     [DataField]
     public bool Light;
 
-    [DataField]
-    public bool Stock;
-
     /// <summary>
     /// Primary accent color, controlling header text.
     /// If secondaryAccent is not specified, falls back to Accent.
@@ -84,6 +81,13 @@ public sealed partial class StyleThemePrototype : IPrototype
     [DataField]
     public Color? SurfaceInspect;
 
+    /// <summary>
+    /// Background for dark inset panels.
+    /// If PanelBackgroundDark is not specified, falls back to background.
+    /// </summary>
+    [DataField]
+    public Color? PanelBackgroundDark;
+
     [DataField]
     public Color SurfaceRaised;
 
@@ -120,6 +124,13 @@ public sealed partial class StyleThemePrototype : IPrototype
 
     [DataField]
     public Color Negative;
+
+    /// <summary>
+    /// Fill color for progress bars.
+    /// If not specified, derived from the positive palette.
+    /// </summary>
+    [DataField]
+    public Color? ProgressFill;
 
     /// <summary>
     /// How strongly the accent tints pressed and selected elements, from 0 (no tint) to 1 (pure accent).

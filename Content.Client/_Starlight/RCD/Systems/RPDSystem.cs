@@ -16,7 +16,7 @@ namespace Content.Client._Starlight.RCD.Systems;
 public sealed partial class RPDSystem : EntitySystem
 {
     [Dependency] private IInputManager _inputManager = default!;
-    [Dependency] private IPlacementManager _placementManager = default!;
+    [Dependency] private PlacementSystem _placementManager = default!;
     [Dependency] private RemoteControlInterface _remoteControl = default!;
 
     public override void Initialize()

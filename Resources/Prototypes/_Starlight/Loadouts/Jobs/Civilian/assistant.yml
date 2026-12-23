@@ -8,6 +8,16 @@
       role: JobPassenger
       time: 10h # silly reward for people who play Assistant a lot
 
+# Veteran Assistants (for the sleek turtleneck)
+- type: loadoutEffectGroup
+  id: VeteranAssistant
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPassenger
+      time: 40h # a sharp outfit for assistants who stuck around
+
 # Head of Assistants (for grey mantle)
 - type: loadoutEffectGroup
   id: MasterGrey
@@ -106,6 +116,14 @@
     head: ClothingHeadHatSolidHeadband
 
 - type: loadout
+  id: AssistantTacticalMaidHeadband
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: MasterGrey
+  equipment:
+    head: ClothingHeadHatTacticalMaidHeadband
+
+- type: loadout
   id: GreytideBizarreAdventures
   effects:
   - !type:GroupLoadoutEffect
@@ -132,6 +150,7 @@
 # Eyes
 - type: loadout
   id: CheapSunnies
+  groupBy: eyewear
   effects:
   - !type:GroupLoadoutEffect
     proto: HonoredAssistant
@@ -141,7 +160,7 @@
 - type: loadout
   id: AssistantNoirGlasses
   equipment:
-    Eyes: ClothingEyesGlassesNoirAssistant
+    eyes: ClothingEyesGlassesNoirAssistant
   effects:
   - !type:GroupLoadoutEffect
     proto: HonoredAssistant
@@ -534,6 +553,54 @@
     proto: HonoredAssistant
   equipment:
     jumpsuit: ClothingUniformJumpsuitAncient
+
+- type: loadout
+  id: SleekTurtleneckBlack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckBlack
+
+- type: loadout
+  id: SleekTurtleneckGrey
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckGrey
+
+- type: loadout
+  id: SleekTurtleneckNavy
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckNavy
+
+- type: loadout
+  id: SleekTurtleneckBurgundy
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckBurgundy
+
+- type: loadout
+  id: SleekTurtleneckGreen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckGreen
+
+- type: loadout
+  id: SleekTurtleneckCamel
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranAssistant
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSleekTurtleneckCamel
 
 
 # Back

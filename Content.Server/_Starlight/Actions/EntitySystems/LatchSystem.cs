@@ -64,7 +64,7 @@ public sealed partial class LatchSystem : SharedLatchSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<LatchComponent, ComponentStartup>(OnLatchStartup);
+        SubscribeLocalEvent<LatchComponent, MapInitEvent>(OnLatchMapInit);
         SubscribeLocalEvent<LatchComponent, ComponentShutdown>(OnLatchShutdown);
         SubscribeLocalEvent<LatchComponent, DamageChangedEvent>(OnLatcherDamaged);
         SubscribeLocalEvent<LatchComponent, MobStateChangedEvent>(OnLatcherMobStateChanged);
@@ -81,7 +81,7 @@ public sealed partial class LatchSystem : SharedLatchSystem
     /// <summary>
     /// Grants the latch action on component add.
     /// </summary>
-    private void OnLatchStartup(EntityUid uid, LatchComponent comp, ComponentStartup ev)
+    private void OnLatchMapInit(EntityUid uid, LatchComponent comp, MapInitEvent ev)
         => _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
 
     /// <summary>

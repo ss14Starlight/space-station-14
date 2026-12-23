@@ -41,3 +41,26 @@
         board: [ DoorElectronicsMedTak ]
     - type: Wires
       layoutId: AirlockMedTak
+
+- type: entity
+  parent: AirlockMaintBrigmedLocked
+  id: AirlockMaintMedTakLocked
+  suffix: MedTak, Locked
+  components:
+    - type: ContainerFill
+      containers:
+        board: [ DoorElectronicsMedTak ]
+    - type: Wires
+      layoutId: AirlockMedTak
+
+- type: entity
+  parent: AirlockEngineering
+  id: AirlockMedTakEngineeringLocked
+  suffix: MedTak, Locked
+  components:
+    - type: ContainerFill
+      containers:
+        board: [ DoorElectronicsMedTak ]
+    - type: Wires
+      layoutId: AirlockMedTak
+

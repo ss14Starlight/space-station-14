@@ -51,6 +51,7 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
         SubscribeAllEvent<RequestTetherMoveEvent>(OnTetherMove);
 
         SubscribeLocalEvent<TetheredComponent, BuckleAttemptEvent>(OnTetheredBuckleAttempt);
+        SubscribeLocalEvent<TetheredComponent, StrapAttemptEvent>(OnTetheredStrapAttempt); // Starlight
         SubscribeLocalEvent<TetheredComponent, UpdateCanMoveEvent>(OnTetheredUpdateCanMove);
         SubscribeLocalEvent<TetheredComponent, EntGotInsertedIntoContainerMessage>(OnTetheredContainerInserted);
 

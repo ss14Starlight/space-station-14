@@ -68,8 +68,9 @@
                         <TextureButton
                             Name="PowerButton"
                             ToolTip="{Loc 'moff-blade-server-rack-slot-power-toggle'}"
-                            TexturePath="/Textures/Interface/VerbIcons/spare/poweronoff.svg.192dpi.png"
+                            TexturePath="/Textures/Interface/VerbIcons/Spare/poweronoff.svg.192dpi.png"
                             Margin="5" />
+                        <!-- Starlight edit to texture button above: fix the path to poweronoff png -->
                         <!-- Extra margin on the power button because the texture has no built-in margin -->
                     </PanelContainer>
                     <!--Eject / Insert Button -->

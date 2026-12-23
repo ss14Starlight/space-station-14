@@ -1,7 +1,7 @@
 using Content.Shared.Eye;
 using Content.Shared.Atmos;
 using Robust.Server.GameObjects;
-using Content.Server.Atmos.Components;
+using Content.Shared._Starlight.Atmos.Components;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 using System.Linq;
@@ -125,7 +125,7 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
         RemComp<PressureImmunityComponent>(uid);
         RemComp<FTLSmashImmuneComponent>(uid);
 
-        if (_cosmicCult.AssociatedGamerule(uid) is not { } cult || cult.Comp.CurrentTier != 3)
+        if (!TerminatingOrDeleted(uid) && (_cosmicCult.AssociatedGamerule(uid) is not { } cult || cult.Comp.CurrentTier != 3))
             EnsureComp<TemperatureImmunityComponent>(uid);
 
         _virtualItem.DeleteInHandsMatching(uid, uid);

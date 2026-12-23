@@ -23,6 +23,8 @@
   # Small mob physics - passes under doors and hides under tables
   - type: Physics
     bodyType: KinematicController
+  - type: FootprintOwner
+    printState: Tire
   - type: Fixtures
     fixtures:
       fix1:
@@ -112,6 +114,7 @@
     - Bubblish
     - Chittin
     - Draconic
+    - RunicDraconic
     - Marish
     - Moffic
     - Nekomimetic
@@ -126,6 +129,11 @@
     - Grumbakul
     - Aielic
     - Lagomorphian
+    - Xeno
+    - Xenoqueen
+    - Xenocongress
+    - ClassicalSign
+    - CygniStandard
   # Surveillance - Mothership Core can watch through it
   - type: SurveillanceCamera
     networkSet: true

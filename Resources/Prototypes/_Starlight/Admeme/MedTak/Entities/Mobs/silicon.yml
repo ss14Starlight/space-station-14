@@ -13,12 +13,10 @@
       - BorgModuleTool
       - BorgModuleMedTakMedical
       - BorgModuleMedTakRifle
+      - BorgModuleMedTakDocuments
       - BorgModuleFireExtinguisher
   - type: ItemSlots
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMicroreactor
-        blacklist:
-          tags:
-          - MechReactor

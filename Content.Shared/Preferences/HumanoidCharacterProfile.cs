@@ -249,13 +249,27 @@ namespace Content.Shared.Preferences
             var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
             var random = IoCManager.Resolve<IRobustRandom>();
 
-            var species = random.Pick(prototypeManager
+            // Starlight-begin: some species should be more common than others for randomness
+
+            var speciesList = prototypeManager
                 .EnumeratePrototypes<SpeciesPrototype>()
                 .Where(x => ignoredSpecies == null ? x.RoundStart : x.RoundStart && !ignoredSpecies.Contains(x.ID))
-                .ToArray()
-            ).ID;
+                .ToArray();
+            var totalWeight = speciesList.Sum(x => x.Weight);
+            var randomPick = random.NextDouble() * totalWeight;
+            var rollingWeight = 0d;
+            var speciesIndex = 0;
 
-            return RandomWithSpecies(species);
+            SpeciesPrototype species;
+            do
+            {
+                rollingWeight += speciesList[speciesIndex].Weight;
+                species = speciesList[speciesIndex++];
+            } while (randomPick >= rollingWeight && speciesIndex < speciesList.Length);
+
+            // Starlight-end
+
+            return RandomWithSpecies(species.ID);
         }
 
         public static HumanoidCharacterProfile RandomWithSpecies(string? species = null)
@@ -682,7 +696,14 @@ namespace Content.Shared.Preferences
                 flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText);
             }
 
-            var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);
+// Starlight block start
+            var traits = GetValidTraits(TraitPreferences, prototypeManager);
+            var appearance = HumanoidCharacterAppearance.EnsureValid(
+                Appearance,
+                Species,
+                Sex,
+                traits.Select(trait => trait.Id).ToHashSet());
+// starlight block end
 
             var spawnPriority = SpawnPriority switch
             {
@@ -700,10 +721,6 @@ namespace Content.Shared.Preferences
                 .Where(id => prototypeManager.TryIndex(id, out var antag) && antag.SetPreference)
                 .ToList();
 
-            var traits = TraitPreferences
-                         .Where(prototypeManager.HasIndex)
-                         .ToList();
-
             Name = name;
             CustomSpecieName = customspeciename; // Starlight
             FlavorText = flavortext;
@@ -719,7 +736,7 @@ namespace Content.Shared.Preferences
             _antagPreferences.UnionWith(antags);
 
             _traitPreferences.Clear();
-            _traitPreferences.UnionWith(GetValidTraits(traits, prototypeManager));
+            _traitPreferences.UnionWith(traits);
 
             // Checks prototypes exist for all loadouts and dump / set to default if not.
             var toRemove = new ValueList<string>();
@@ -771,10 +788,14 @@ namespace Content.Shared.Preferences
         {
             // Track points count for each group.
             var groups = new Dictionary<string, int>();
-            var result = new List<ProtoId<TraitPrototype>>();
+            // Starlight start
+            var traitList = traits.ToList();
+            var valid = new bool[traitList.Count];
 
-            foreach (var trait in traits)
+            foreach (var index in TraitOrdering.OrderForValidation(Enumerable.Range(0, traitList.Count), i => traitList[i], protoManager))
             {
+                var trait = traitList[index];
+                // Starlight end
                 if (!protoManager.TryIndex(trait, out var traitProto))
                     continue;
 
@@ -797,7 +818,16 @@ namespace Content.Shared.Preferences
                     continue;
 
                 groups[category.ID] = existing;
-                result.Add(trait);
+                valid[index] = true; // Starlight
+            }
+
+            // Starlight-start
+            var result = new List<ProtoId<TraitPrototype>>();
+            for (var i = 0; i < traitList.Count; i++)
+            {
+                if (valid[i])
+                    result.Add(traitList[i]);
+            // Starlight-end
             }
 
             return result;

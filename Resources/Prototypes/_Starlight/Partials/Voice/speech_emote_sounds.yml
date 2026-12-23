@@ -21,6 +21,12 @@
       path: /Audio/Voice/Moth/moth_chitter.ogg
     ThavenGlub:
       path: /Audio/_Starlight/Voice/Thaven/thaven-bubble.ogg
+    Squee:
+      collection: LagomorphSqueak
+    Snort:
+      collection: LagomorphSnort
+    Sneeze:
+      collection: LagomorphSneeze
 
 - type: !PartialOnly emoteSounds
   id: FemaleHuman
@@ -45,16 +51,26 @@
       path: /Audio/Voice/Moth/moth_chitter.ogg
     ThavenGlub:
       path: /Audio/_Starlight/Voice/Thaven/thaven-bubble.ogg
+    Squee:
+      collection: LagomorphSqueak
+    Snort:
+      collection: LagomorphSnort
+    Sneeze:
+      collection: LagomorphSneeze
 
 - type: !PartialOnly emoteSounds
   id: MaleReptilian
   sounds:
+    DragonRoar:
+      path: /Audio/Animals/space_dragon_roar.ogg
     ThavenGlub:
       path: /Audio/_Starlight/Voice/Thaven/thaven-bubble.ogg
 
 - type: !PartialOnly emoteSounds
   id: FemaleReptilian
   sounds:
+    DragonRoar:
+      path: /Audio/Animals/space_dragon_roar.ogg
     ThavenGlub:
       path: /Audio/_Starlight/Voice/Thaven/thaven-bubble.ogg
 

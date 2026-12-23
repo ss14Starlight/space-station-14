@@ -83,6 +83,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
     private void OnInventoryTemplateUpdated(Entity<InventoryComponent> ent, ref InventoryTemplateUpdated args)
     {
+        ReserveSlots(ent); // Starlight
         UpdateAllSlots(ent.Owner, ent.Comp);
     }
 
@@ -288,6 +289,12 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                     break;
             }
         }
+
+        // Starlight-start
+        displacementData ??= slotDef.Displacement;
+        if (displacementData != null)
+            displacementData = GetHidingDisplacement(equipment, slotDef.SlotFlags, displacementData);
+        // Starlight-end
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)

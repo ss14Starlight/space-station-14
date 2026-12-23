@@ -46,7 +46,8 @@ namespace Content.Server.Voting.Managers
             {StandardVoteType.Restart, CCVars.VoteRestartEnabled},
             {StandardVoteType.Preset, CCVars.VotePresetEnabled},
             {StandardVoteType.Map, CCVars.VoteMapEnabled},
-            {StandardVoteType.Votekick, CCVars.VotekickEnabled}
+            {StandardVoteType.Votekick, CCVars.VotekickEnabled},
+            {StandardVoteType.ExtendLobby, StarlightCCVars.VoteExtendLobbyEnabled} // Starlight-edit
         };
 
         private static readonly ProtoId<GamePresetPrototype> SecretPrototype = "Secret";
@@ -79,6 +80,12 @@ namespace Content.Server.Voting.Managers
                     timeoutVote = false; // Allows the timeout to be updated manually in the create method
                     CreateVotekickVote(initiator, args);
                     break;
+                // Starlight-start
+                case StandardVoteType.ExtendLobby:
+                    timeoutVote = false;
+                    CreateExtendLobbyVote(initiator);
+                    break;
+                // Starlight-end
                 default:
                     throw new ArgumentOutOfRangeException(nameof(voteType), voteType, null);
             }
@@ -317,7 +324,7 @@ namespace Content.Server.Voting.Managers
                 // Starlight End
                 //add the key we picked to the cooldown list
                 //if its secret, never add it
-                if (!(secretPreset != null && pickedPreset.ID == secretPreset.ID))
+                if (!(secretPreset != null && pickedPreset.ID == secretPreset.ID) && !pickedPreset.BypassCooldowns) // Starlight
                 {
                     _presetCooldown.Add(pickedPreset.ID, pickedPreset.VoteCooldown);
                     _adminLogger.Add(LogType.Vote, LogImpact.Medium, $"Preset {pickedPreset.ID} added to cooldown for {pickedPreset.VoteCooldown} votes.");
@@ -716,7 +723,7 @@ namespace Content.Server.Voting.Managers
                 //STARLIGHT
                 //check if its on the cooldown list
                 //if the cooldown number is 0 or lower, we dont cooldown this selection anyway
-                if (preset.VoteCooldown > 0)
+                if (preset.VoteCooldown > 0 && !preset.BypassCooldowns) // Starlight
                 {
                     if (_presetCooldown.ContainsKey(preset.ID))
                     {

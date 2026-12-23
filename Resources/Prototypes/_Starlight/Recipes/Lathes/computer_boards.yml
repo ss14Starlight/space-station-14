@@ -8,14 +8,19 @@
   parent: [ BaseCircuitboardRecipe, BaseGeneralComputerRecipeCategory ]
   id: PersonalCircuitboardDesktop
   result: ComputerPersonalCircuitboardDesktop
-
-- type: latheRecipe
-  parent: [ BaseCircuitboardRecipe, BaseServiceComputerRecipeCategory ]
-  id: MassMediaCircuitboardDesktop
-  result: ComputerMassMediaCircuitboardDesktop
-
-- type: latheRecipe
-  parent: [ BaseCircuitboardRecipe, BaseSecurityComputerRecipeCategory ]
-  id: SurveillanceCameraMonitorCircuitboardDesktop
-  result: SurveillanceCameraMonitorCircuitboardDesktop
 # endregion: Desktop Computers
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseEngineeringComputerRecipeCategory ]
+  id: CombustionTurbineComputerCircuitboard
+  result: CombustionTurbineComputerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchComputerRecipeCategory ]
+  id: RemoteControlConsoleCircuitboard
+  result: RemoteControlConsoleCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchComputerRecipeCategory ]
+  id: BluespaceArtilleryComputerCircuitboard
+  result: BluespaceArtilleryComputerCircuitboard

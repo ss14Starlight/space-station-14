@@ -1,5 +1,7 @@
 - type: !PartialOnly npcFaction
   id: MoffNarsianDemon
+  friendly:
+  - BloodBound
   hostile:
   - CosmicCult
   - DungeonSoviet
@@ -8,3 +10,6 @@
   - Passive
   - Revolutionary
   - SyndicateSilicon
+  - HonkNeutral
+  - HonkHostile
+  - SimpleHostile

@@ -7,6 +7,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Dragon;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Pinpointer;
 using Content.Shared.Sprite;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -53,6 +54,13 @@ public sealed partial class DragonRiftSystem
                 comp.Accumulator += frameTime;
             }
 
+            var progress = comp.MaxAccumulator > 0 ? (int) MathF.Round(comp.Accumulator / comp.MaxAccumulator * 100) : 0;
+            if (comp.LastSentProgressPercentage != progress)
+            {
+                comp.LastSentProgressPercentage = progress;
+                Dirty(uid, comp);
+            }
+
             comp.SpawnAccumulator += frameTime;
 
             if (comp.State < DragonRiftState.AlmostFinished && comp.Accumulator > comp.MaxAccumulator / 2f)
@@ -75,6 +83,8 @@ public sealed partial class DragonRiftSystem
                     _chat.DispatchGlobalAnnouncement(msg, playSound: false, colorOverride: Color.Red);
                     _audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Misc/notice1.ogg"), Filter.Broadcast(), true);
                     _navMap.SetBeaconEnabled(uid, true);
+                    if (TryComp<NavMapBeaconComponent>(uid, out var beacon))
+                        _navMap.RefreshNavMapBeacon((uid, beacon));
                 }
 
                 // Spawn the guaranteed 50% SharkMinnow only for Dragon Rifts
@@ -92,15 +102,13 @@ public sealed partial class DragonRiftSystem
                 comp.SpawnAccumulator -= comp.SpawnCooldown;
 
                 var spawnPrototype = comp.SpawnPrototype;
-                var rareSpawn = false;
                 var isSharkminnow = false;
 
-                // Only Dragon Rifts with an linked Dragon use the special SharkMinnow/HoloCarp spawn rolls.
+                // Only Dragon Rifts with a linked Dragon use the SharkMinnow spawn roll.
                 if (comp.Dragon != null)
                 {
-
                     var totalCrewCount = _crewCount.GetTotalCrewCount();
-                    comp.SharkMinnowLimit = totalCrewCount / 8;
+                    comp.SharkMinnowLimit = totalCrewCount / 12;
                     Dirty(uid, comp);
 
                     var canSpawnSharkminnow = true;
@@ -109,49 +117,38 @@ public sealed partial class DragonRiftSystem
                     {
                         CleanupSharkMinnows(dragon);
 
-                        var sharkMinnowCount = dragon.SharkMinnows.Count;
-
-                        if (sharkMinnowCount >= comp.SharkMinnowLimit)
+                        if (dragon.SharkMinnows.Count >= comp.SharkMinnowLimit)
                             canSpawnSharkminnow = false;
                     }
 
                     var finishedMultiplier = comp.State == DragonRiftState.Finished ? 1 : 0;
-                    var rareChance = 7 * (1 + finishedMultiplier); // 7 -> 14 -4 sharks so when rift is done 10%
-                    var sharkChance = 2 * (1 + finishedMultiplier);
+                    var sharkChance = 2 * (1 + finishedMultiplier); // 1/50 unfinished, 1/25 finished
 
                     var roll = _random.Next(1, 101);
 
-                    if (roll <= rareChance)
+                    if (roll <= sharkChance && canSpawnSharkminnow)
                     {
-                        rareSpawn = true;
-
-                        if (roll <= sharkChance && canSpawnSharkminnow)
-                        {
-                            spawnPrototype = _sharkMinnowPrototype;
-                            isSharkminnow = true;
-                        }
-                        else
-                        {
-                            spawnPrototype = new EntProtoId("MobCarpDragon");
-                        }
+                        spawnPrototype = _sharkMinnowPrototype;
+                        isSharkminnow = true;
                     }
                 }
 
-                // Non-Dragon Rifts simply spawn their configured prototype.
+                // Non-SharkMinnow spawns inherit the Dragon's appearance.
                 var ent = Spawn(spawnPrototype, xform.Coordinates);
 
                 if (isSharkminnow && comp.Dragon != null && TryComp<DragonComponent>(comp.Dragon.Value, out var dragonComp))
                     dragonComp.SharkMinnows.Add(ent);
 
-                // Update their look to match the leader.
-                if (!rareSpawn && TryComp<RandomSpriteComponent>(comp.Dragon, out var randomSprite))
+                if (!isSharkminnow &&
+                    comp.Dragon is { } dragonUid &&
+                    TryComp<RandomSpriteComponent>(dragonUid, out var randomSprite))
                 {
                     var spawnedSprite = EnsureComp<RandomSpriteComponent>(ent);
                     _serManager.CopyTo(randomSprite, ref spawnedSprite, notNullableOverride: true);
                     Dirty(ent, spawnedSprite);
                 }
 
-                // Sharkminnows do not follow the Dragon.
+                // SharkMinnows do not follow the Dragon.
                 if (!isSharkminnow && comp.Dragon != null)
                 {
                     _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget,
@@ -166,6 +163,7 @@ public sealed partial class DragonRiftSystem
     {
         State = ent.Comp.State,
         SharkMinnowLimit = ent.Comp.SharkMinnowLimit,
+        Percentage = ent.Comp.MaxAccumulator > 0 ? (int) MathF.Round(ent.Comp.Accumulator / ent.Comp.MaxAccumulator * 100) : 0,
     };
 
     private void CleanupSharkMinnows(DragonComponent dragon) =>

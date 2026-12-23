@@ -1,0 +1,54 @@
+- type: !PartialOnly entity
+  id: MobXeno
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents: !Remove
+      - ReagentId: FluorosulfuricAcid
+        Quantity: 1300
+
+- type: !PartialOnly entity
+  id: MobXeno
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: XenoBlood
+        Quantity: 1300
+  - type: XenoSpeechAccent
+  - type: Tag
+    tags:
+      - Xeno
+  - type: Vocal
+    sounds:
+      Male: UnisexXeno
+      Female: UnisexXeno
+      Unsexed: UnisexXeno
+  - type: BodyEmotes
+    soundsId: UnisexXeno
+  - type: Speech
+    speechSounds: UnisexXeno
+    allowedEmotes: ['Scream', 'Crying', 'Hisses', 'Purr', 'Growl', 'Scree']
+    restrictVocalEmotesToAllowed: true
+
+- type: !PartialOnly entity
+  id: MobXenoLonePraetorianNoGhost
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents: !Remove
+      - ReagentId: FluorosulfuricAcid
+        Quantity: 600
+
+- type: !PartialOnly entity
+  id: MobXenoLonePraetorianNoGhost
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: XenoBlood
+        Quantity: 600
+  - type: XenoSpeechAccent
+  - type: Tag
+    tags:
+      - Xeno

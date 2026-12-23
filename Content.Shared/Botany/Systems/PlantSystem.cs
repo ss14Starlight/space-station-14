@@ -4,6 +4,7 @@ using Content.Shared.Botany.Events;
 using Content.Shared.Botany.Traits.Components;
 using Content.Shared.Examine;
 using JetBrains.Annotations;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Botany.Systems;
@@ -17,6 +18,7 @@ public sealed partial class PlantSystem : EntitySystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private PlantMutationSystem _mutation = default!;
     [Dependency] private PlantHolderSystem _plantHolder = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     [Dependency] private EntityQuery<PlantHolderComponent> _holderQuery;
     [Dependency] private EntityQuery<PlantTrayComponent> _trayQuery;
@@ -36,14 +38,20 @@ public sealed partial class PlantSystem : EntitySystem
             if (plantHolder.NextUpdate > _gameTiming.CurTime)
                 continue;
 
-            plantHolder.NextUpdate = _gameTiming.CurTime;
-            DirtyField(uid, plantHolder, nameof(plantHolder.NextUpdate));
-            _holdersToUpdate.Add((uid, plantHolder));
+            _holdersToUpdate.Add((uid, plantHolder)); // Starlight-edit
         }
 
         foreach (var ent in _holdersToUpdate)
         {
             UpdatePlant(ent.AsNullable());
+
+            // Starlight-start
+            if (TerminatingOrDeleted(ent))
+                continue;
+
+            ent.Comp.NextUpdate = ent.Comp.LastCycle + ent.Comp.CycleDelay;
+            DirtyField(ent, ent.Comp, nameof(ent.Comp.NextUpdate));
+            // Starlight-end
         }
     }
 
@@ -77,6 +85,16 @@ public sealed partial class PlantSystem : EntitySystem
         _mutation.CrossFloat(ref ent.Comp.Production, pollenData.Production);
         _mutation.CrossFloat(ref ent.Comp.Potency, pollenData.Potency);
         _mutation.CrossTrait(ent.Owner, args.PollenData);
+
+        // Hybrids have a high chance of being seedless. Balances very
+        // effective hybrid crossings.
+        if (args.PollenProtoId != null
+            && args.PollenProtoId != MetaData(ent).EntityPrototype?.ID
+            && _random.Prob(0.7f))
+        {
+            EnsureComp<PlantTraitSeedlessComponent>(ent);
+        }
+
         Dirty(ent);
     }
 

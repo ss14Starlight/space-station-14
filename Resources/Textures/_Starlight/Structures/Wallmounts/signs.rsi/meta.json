@@ -139,6 +139,18 @@
         {
             "name": "drone",
             "copyright": "Taken from Imp Station at PR https://github.com/impstation/imp-station-14/pull/1694. Made by FlippenPage(github)"
+        },
+        {
+			"name": "clothing",
+          	"copyright": "Conflee"
+        },
+        {
+          	"name": "garage",
+          	"copyright": "Conflee"
+        },
+        {
+          	"name": "transit_tube",
+          	"copyright": "Conflee"
         }
     ]
 }

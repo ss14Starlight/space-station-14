@@ -13,6 +13,7 @@ chat-emote-name-squawk = Squawk
 chat-emote-name-lizardpurr = Purr
 chat-emote-name-lizardhiss = Hiss
 chat-emote-name-lizardrattle = Rattle
+chat-emote-name-dragon-roar = Dragon Roar
 chat-emote-name-flap-wings = Flap wings
 chat-emote-name-bubble = Bubble
 chat-emote-name-pop = Pop
@@ -23,6 +24,7 @@ chat-emote-name-hum = Hum
 chat-emote-name-glub = Glub
 chat-emote-name-arf = Arf
 chat-emote-name-blink = Blink
+chat-emote-name-drool = Drools
 
 # Emote Messages
 chat-emote-msg-mew = mews.
@@ -39,6 +41,7 @@ chat-emote-msg-squawk = squawks!
 chat-emote-msg-lurr = purrs.
 chat-emote-msg-liss = hisses!
 chat-emote-msg-rattle = rattles.
+chat-emote-msg-dragon-roar = lets out a thunderous roar!
 chat-emote-msg-bubble = bubbles.
 chat-emote-msg-pop = pops.
 chat-emote-msg-squee = squeaks.
@@ -48,6 +51,8 @@ chat-emote-msg-hum = hums.
 chat-emote-msg-glub = glubs.
 chat-emote-msg-arf = arfs.
 chat-emote-msg-blink = blinks.
+chat-emote-msg-deathgaspipc = falls over with a metallic thud, {POSS-ADJ($entity)} LED eyes flickering off as {POSS-ADJ($entity)} ventilation fans falls silent...
+chat-emote-msg-drool = drools.
 
 # Emote binding
 

@@ -16,7 +16,7 @@ language-SolCommon-name = Sol Common
 language-SolCommon-description = An artifical language designed by the Trans-Solar Federation for ease of use and concise communication.
 
 language-CygniStandard-name = Cygni Standard
-language-CygniStandard-description = An artifical language designed to remind speakers of the warsaw pact, with little accuracy. Spoken widely across the USSP, alongside Galactic Common and Sol Common.
+language-CygniStandard-description = An artificial language designed to remind speakers of the Warsaw pact, with little accuracy. Spoken widely across the USSP, alongside Galactic Common and Sol Common.
 
 language-Marish-name = Marish
 language-Marish-description = Where shadekin have a language rooted in empathy, there are still subtle tones and syllables that are as delicate as the emotions that shadekin normally communicate with.
@@ -38,6 +38,9 @@ language-Nekomimetic-description = To the casual observer, this language is an i
 
 language-Draconic-name = Draconic
 language-Draconic-description = The common language of lizard-people, composed of sibilant hisses and rattles.
+
+language-RunicDraconic-name = Runic Draconic
+language-RunicDraconic-description = The language of true dragons. Each rune records both a sound and the way the speaker must shape their breath. Mastering the runes takes years of devotion. Only descendants of the dragon folk are said to pronounce them correctly.
 
 language-ScurretSign-name = Scurret Sign
 language-ScurretSign-description = Wawa! The secret Sign making you able to understand your fellows scurret!
@@ -80,7 +83,7 @@ language-Carptongue-name = Carptongue
 language-Carptongue-description = Various fishy sounds that might make sense to space carps.
 
 language-Xeno-name = Xeno
-language-Xeno-description = The common tongue of the xenos.
+language-Xeno-description = The common tongue of the xenos and their descendants.
 
 language-Cat-name = Cat
 language-Cat-description = Meow
@@ -154,8 +157,20 @@ language-Carpmind-description = Various fishy minds.
 language-Xenomind-name = Hivemind
 language-Xenomind-description = Various minds of xenos and terrors.
 
+language-Xenocongress-name = Xen'Kara Congress
+language-Xenocongress-description = The collective voices of the Xen'Kara people, heard only by the sender and their elected Queen.
+
+language-Xenoqueen-name = Words of the Queen
+language-Xenoqueen-description = The mental voice of the elected Voice of the Queen, heard by all individuals of a local hive.
+
 language-Squeakish-name = Squeakish
 language-Squeakish-description = The language of the Rodentia, made up of a series of chirps and squeaks.
 
 language-Penguin-name = Penguin
 language-Penguin-description = Squawk!
+
+language-Spore-name = Spores
+language-Spore-description = Communication over fungal spores.
+
+language-Phibia-name = Phibia
+language-Phibia-description = The language of the amphibii, this tongue is spoken among the fragile descendants of those lizardfolk who took to the rivers and oceans rather than stay purely bound to the land and stars.

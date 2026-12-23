@@ -5,10 +5,34 @@
 	<GuideEntityEmbed Entity="GuideExpie" Caption=""/>
   </Box>
 
-  Experiments are simple, unremarkable Sawians, often called cannon fodder. They're officially described as a mutated mix of a human, fox and rat.
+    Experiments are simple, unremarkable Sawians, often called cannon fodder. They're officially described as a mutated mix of a human, fox and rat.
 
-  While being a mix of multiple species, they are mostly canine so certain foods, like [color=red]coffee, chocolate, alcoholics and garlic/onions will poison them[/color]. They can, however, eat raw meat without issue.
-  Their claws make them adept at unarmed combat, and their eyes emit a permanent [color=yellow]bioluminescent glow[/color], allowing them to see in the dark.
+    Experiments are rather cowardly and anxious in nature, fitting more in worker roles rather than leading. Some would call them mischievous.
 
-  Experiments are rather cowardly and anxious in nature, fitting more in worker roles rather than leading. Some would call them mischievous.
+
+    ##Health
+    Experiments are remarkably durable, made to live in conditions deadly to most species
+    - Most are given brain implants allowing them an advanced readout of their bodies condition.
+    - Their durability allows them to endure the effects of being in [color=red]critical condition[/color] for some time.
+    At [color=red]100 damage[/color] they enter "soft critical" state, where they can [color=yellow]crawl, talk, and use items. [/color]
+    They will however take [color=red]Asphyxiation[/color] Damage,
+    eventually passing out at [color=red]150 damage[/color] before ultimately dying at [color=red]200 damage[/color].
+    - Their hastened metabolism makes them process ingested chemicals faster.
+
+    ##Diet
+    - While being a mix of multiple species, they are mostly canine so certain foods, like [color=red]coffee, chocolate, alcohol and garlic/onions will poison them[/color]. They can, however, eat raw meat without issue.
+    - They get hungry [color=red]3 times faster[/color] and thirsty [color=orange] 1.2 times faster [/color] than humans, but they [color=green]have an additional healing[/color] while they are [color=red]not starving[/color],
+    effectively making them [color=green]heal twice as fast passively[/color] while [color=red]not critical.[/color]
+    - While they are starving their body deteriorates, dealing [color=orange]0.5 Caustic[/color] damage every second until death
+
+    #Body Composition and Acclimation
+    -Experiments are not accustomed to wearing clothes. [color=yellow]The less they're wearing the faster they move[/color],
+    gradually going from [color=green]115% of base speed[/color] while wearing no clothes, to [color=red]91% of base speed[/color] with most slots filled.
+    -[color=lightgreen]Outer clothing and Headwear [/color] are often armored and reduce speed by [color=red] 6% per article [/color], while [color=lightgreen] Mask, Feet, Inner clothing and Gloves [/color] reduce speed by [color=orange] 2.5% per article.[/color]
+    [color=lightgreen] Eyewear, Scarves, Pins and Headsets [/color] are all light enough to [color=green]not reduce[/color] movement speed.
+
+    - Experiments are able to slash at others with their claws.
+    These attacks deal [color=red]4[/color] points of Slash damage with a hit rate that is the same as a human's fists attack.
+    -  Their eyes emit a permanent [color=yellow]bioluminescent glow[/color], allowing them to see and be seen in the dark. Facewear that protects from bright flashes will mitigate this.
+
 </Document>

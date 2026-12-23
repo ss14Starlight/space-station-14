@@ -1,0 +1,221 @@
+# Ripley APLU
+
+- type: entity
+  parent: [ BaseMech, BaseCargoContraband ]
+  id: MechRipley
+  name: Ripley APLU
+  description: Versatile and lightly armored, Ripley is useful for almost any heavy work scenario. "APLU" stands for Autonomous Power Loading Unit.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+    layers:
+    - state: base-open
+      map: [ "enum.VehicleVisuals.HasOperator" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.VehicleVisuals.HasOperator:
+        enum.VehicleVisuals.HasOperator:
+          True: { state: base }
+          False: { state: base-open }
+  - type: Mech
+    maxEquipment: 3
+    maxIntegrity: 200
+    movementDrawRate: 3
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: MechRipleyArmor
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:EmptyContainersBehaviour
+        containers:
+        - mech-pilot-slot
+        - mech-equipment
+        - cell_slot
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MechRipleyWreck:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3.2
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - MechIndustrial
+  - type: Construction
+    graph: Ripley
+    node: ripley
+  - type: StaticPrice
+    price: 2000
+
+- type: entity
+  parent: MechRipley
+  id: MechRipleyFilled
+  suffix: Filled
+  components:
+  - type: Mech
+    startingEquipment:
+    - MechEquipmentClamp
+  - type: ContainerFill
+    containers:
+      cell_slot:
+      - PowerCellHigh
+
+- type: entity
+  parent: BaseMechWreck
+  id: MechRipleyWreck
+  name: Ripley wreck
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+    state: base-broken
+  - type: Construction
+    graph: MechWreck
+    node: start
+
+# Parts
+
+- type: entity
+  parent: BaseMechPart
+  id: BaseRipleyPart
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: false
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+
+- type: entity
+  parent: BaseRipleyPart
+  id: BaseRipleyPartItem
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+
+- type: entity
+  parent: BaseRipleyPart
+  id: RipleyHarness
+  name: Ripley harness
+  description: Core of Ripley APLU. Attach limbs to start assembly.
+  components:
+  - type: Appearance
+  - type: ItemMapper
+    mapLayers:
+      ripley_l_arm+o:
+        whitelist:
+          tags:
+          - RipleyLArm
+      ripley_r_arm+o:
+        whitelist:
+          tags:
+          - RipleyRArm
+      ripley_l_leg+o:
+        whitelist:
+          tags:
+          - RipleyLLeg
+      ripley_r_leg+o:
+        whitelist:
+          tags:
+          - RipleyRLeg
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+  - type: ContainerContainer
+    containers:
+      mech-assembly-container: !type:Container
+  - type: MechAssemblyVisuals
+    statePrefix: ripley
+  - type: Sprite
+    state: ripley_harness+o
+    noRot: true
+  - type: PartAssembly
+    parts:
+      Ripley:
+      - RipleyLArm
+      - RipleyRArm
+      - RipleyLLeg
+      - RipleyRLeg
+    containerId: mech-assembly-container
+  - type: Construction
+    graph: Ripley
+    node: start
+
+- type: entity
+  parent: BaseRipleyPartItem
+  id: RipleyLArm
+  name: Ripley left arm
+  description: Left arm of Ripley APLU. It belongs on harness.
+  components:
+  - type: Sprite
+    state: ripley_l_arm
+  - type: Tag
+    tags:
+    - RipleyLArm
+
+- type: entity
+  parent: BaseRipleyPartItem
+  id: RipleyRArm
+  name: Ripley right arm
+  description: Right arm of Ripley APLU. It belongs on harness.
+  components:
+  - type: Sprite
+    state: ripley_r_arm
+  - type: Tag
+    tags:
+    - RipleyRArm
+
+- type: entity
+  parent: BaseRipleyPartItem
+  id: RipleyLLeg
+  name: Ripley left leg
+  description: Left leg of Ripley APLU. It belongs on harness.
+  components:
+  - type: Sprite
+    state: ripley_l_leg
+  - type: Tag
+    tags:
+    - RipleyLLeg
+
+- type: entity
+  parent: BaseRipleyPartItem
+  id: RipleyRLeg
+  name: Ripley right leg
+  description: Right leg of Ripley APLU. It belongs on harness.
+  components:
+  - type: Sprite
+    state: ripley_r_leg
+  - type: Tag
+    tags:
+    - RipleyRLeg
+
+# Spawner
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMechRipley
+  name: Ripley APLU spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
+      state: base
+    - state: mechicon
+  - type: ConditionalSpawner
+    prototypes:
+    - MechRipleyFilled

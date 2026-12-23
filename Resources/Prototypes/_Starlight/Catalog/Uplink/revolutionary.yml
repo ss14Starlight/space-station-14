@@ -64,6 +64,17 @@
   - !type:StockLimitedListingCondition
     stockLimit: 1
 
+- type: listing
+  id: UplinkPinpointerConversion
+  productEntity: PinpointerUSSPTracker
+  cost:
+    Conversion: 60
+  categories:
+  - RevUplinkConversionRewards
+  conditions:
+  - !type:StockLimitedListingCondition
+    stockLimit: 2
+
 ### Armaments Category
 
 - type: listing
@@ -600,20 +611,6 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 3
-  - !type:BuyBeforeCondition
-    whitelist:
-      - RevSupplyRiftListing
-
-- type: listing
-  id: RevolutionaryWarMechListing
-  productEntity: MechPobedaFilled
-  cost:
-    Conversion: 70
-  categories:
-  - RevUplinkWar
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
       - RevSupplyRiftListing

@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: SyndicateBomb
+  components:
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: SyndicateBombFake
+  components:
+  - type: Contraband
+    tier: Tier4

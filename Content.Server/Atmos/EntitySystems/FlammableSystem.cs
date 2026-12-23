@@ -29,6 +29,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Starlight.Interaction.Components;
 
 namespace Content.Server.Atmos.EntitySystems
 {
@@ -306,8 +307,21 @@ namespace Content.Server.Atmos.EntitySystems
             }
             else
             {
+                var wasOnFire = flammable.OnFire; // Starlight
                 flammable.OnFire |= ignite;
                 UpdateAppearance(uid, flammable);
+
+                #region Starlight
+                // ignition through fire stacks must notify listeners too so we can track stuff like people burning on stakesss
+                if (!wasOnFire && flammable.OnFire)
+                {
+                    var ev = new IgnitedEvent();
+                    RaiseLocalEvent(uid, ref ev);
+                }
+                // only add suppression component if it's not already there for whatever reason
+                if (flammable.OnFire && !HasComp<SuppressInteractionComponent>(uid))
+                    EnsureComp<SuppressInteractionComponent>(uid);
+                #endregion
             }
         }
 
@@ -322,6 +336,7 @@ namespace Content.Server.Atmos.EntitySystems
             _adminLogger.Add(LogType.Flammable, $"{ToPrettyString(uid):entity} stopped being on fire damage");
             flammable.OnFire = false;
             flammable.FireStacks = 0;
+            RemComp<SuppressInteractionComponent>(uid); // Starlight
 
             _ignitionSourceSystem.SetIgnited(uid, false);
 
@@ -349,6 +364,7 @@ namespace Content.Server.Atmos.EntitySystems
                 else
                     _adminLogger.Add(LogType.Flammable, $"{ToPrettyString(uid):target} set on fire by {ToPrettyString(ignitionSource):actor}");
                 flammable.OnFire = true;
+                EnsureComp<SuppressInteractionComponent>(uid); // Starlight
 
                 var extinguished = new IgnitedEvent();
                 RaiseLocalEvent(uid, ref extinguished);

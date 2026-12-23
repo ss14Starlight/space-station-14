@@ -2,6 +2,7 @@ using Content.Server.RoundEnd;
 using Content.Shared._Starlight.CosmicCult.Components;
 using Content.Server._Starlight.CosmicCult.EntitySystems;
 using Robust.Shared.Audio;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -39,7 +40,7 @@ public sealed partial class CosmicCultRuleComponent : Component
     public LocId RoundEndTextAnnouncement = "cosmiccult-elimination-announcement";
 
     /// <summary>
-    /// List of entities non-cultists are turned into at the end of the round.
+    /// List of entities alive non-cultists are turned into at the end of the round.
     /// </summary>
     [DataField]
     public List<EntProtoId> CosmicMobs =
@@ -56,6 +57,12 @@ public sealed partial class CosmicCultRuleComponent : Component
     public EntProtoId CosmicAscended = "MobCosmicAstralAscended";
 
     /// <summary>
+    /// The entity dead non-cultists are turned into at the end of the round.
+    /// </summary>
+    [DataField]
+    public EntProtoId CosmicGhost = "MobCosmicWisp";
+
+    /// <summary>
     /// Time for emergency shuttle arrival.
     /// </summary>
     [DataField]
@@ -69,6 +76,12 @@ public sealed partial class CosmicCultRuleComponent : Component
     /// </summary>
     [DataField]
     public bool WinLocked;
+
+    /// <summary>
+    /// The first steward ever elected.
+    /// </summary>
+    [DataField]
+    public EntityUid? InitialSteward;
 
     /// <summary>
     /// When true, Malign Rifts are unable to spawn.

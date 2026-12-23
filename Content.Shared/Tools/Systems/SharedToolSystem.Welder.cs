@@ -4,6 +4,7 @@ using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Item.ItemToggle.Components;
@@ -144,7 +145,7 @@ public abstract partial class SharedToolSystem
             {
                 var drained = SolutionContainerSystem.Drain(target, targetSoln.Value, trans);
                 SolutionContainerSystem.TryAddSolution(solution.Value, drained);
-                _audioSystem.PlayPredicted(entity.Comp.WelderRefill, entity, user: args.User);
+                _audioSystem.PlayPredicted(entity.Comp.WelderRefill, entity, user: EntityManager.GetPredictedAudioUser(args.User)); // Starlight
                 _popup.PopupClient(Loc.GetString("welder-component-after-interact-refueled-message"), entity, args.User);
             }
             else if (welderSolution.AvailableVolume <= 0)
@@ -241,14 +242,14 @@ public abstract partial class SharedToolSystem
         var curTime = _timing.CurTime;
         while (query.MoveNext(out var uid, out var welder))
         {
-            if (curTime < welder.NextUpdate)
+            // Starlight-start
+            // Disabled welders have nothing to update, so don't dirty them every second. TurnOn sets NextUpdate.
+            if (!welder.Enabled || curTime < welder.NextUpdate)
                 continue;
+            // Starlight-end
 
             welder.NextUpdate = curTime + welder.WelderUpdateTimer; // Starlight, don't consume infinite fuel dude
             Dirty(uid, welder);
-
-            if (!welder.Enabled)
-                continue;
 
             // TODO: Relations
             if (!SolutionContainerSystem.TryGetSolution(uid, welder.FuelSolutionName, out var solutionComp, out var solution))

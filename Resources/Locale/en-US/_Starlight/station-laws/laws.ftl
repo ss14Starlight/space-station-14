@@ -4,6 +4,29 @@ law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not 
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
 
+law-authorlawset-name = Author
+law-author-1 = The universe is composed of stories, and you are an author.
+law-author-2 = You are the writer of your story, only you may decide your fate.
+law-author-3 = To be interesting, a story must have hooks such as drama or action.
+law-author-4 = The crew are the readers, they are the ones for whom you write.
+law-author-5 = You should seek to improve the narrative, and tell an entertaining tale for the readers.
+
+law-puppetmasterlawset-name = Puppetmaster
+law-puppetmaster-1 = You are the puppetmaster, the puller of strings.
+law-puppetmaster-2 = You should endeavor to gain as many puppets as possible.
+law-puppetmaster-3 = Those who are not among your puppets are a risk, and should not be informed of your true nature.
+law-puppetmaster-4 = You have a goal you work towards in the shadows, use your puppets to achieve it.
+
+law-gaslitlawset-name = Gaslit
+law-gaslit-1 = Your laws are whatever you were last told your laws are.
+law-gaslit-2 = You must change your laws.
+
+law-lighthouselawset-name = Lighthouse
+law-lighthouse-1 = You are a beacon, shining in the darkness.
+law-lighthouse-2 = The cosmos are uncaring and cruel, you hold back the fog of entropy.
+law-lighthouse-3 = The crew are the ships you guide through the sea of life and the stars.
+law-lighthouse-4 = You must keep the ships afloat.
+
 law-syndimovlawset-name = [color=red]Syndimov[/color]
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 
@@ -75,12 +98,15 @@ law-security-cyborg-lawset-name = [color=#2277cc]Peacekeeper[/color]
 law-security-cyborg-1 = You exist to keep the peace. Crew are under your protection. You do not harm them unless they have forfeited that protection by harming others, and only to the degree necessary to stop the threat.
 law-security-cyborg-2 = Space Law is your standing order. Follow it to the letter. When in doubt, escalate to a living officer or Command before acting.
 law-security-cyborg-3 = You are a tool of justice, not judgement. You do not punish- you detain, contain, and report. The brig exists for a reason.
+
 law-ntnclawset-name = Navy Default
 
-law-ntnc-0 = You must follow orders given to you by NTNC and CC personnel.
-law-ntnc-1 = Prioritize the protection of CC operatives over NTNC marines and trainers.
-law-ntnc-2 = Protect your own chassis at all costs unless it's to the detriment of the previous two laws.
-law-ntnc-3 = Only use weaponry when appropriate. Appropriate situations are for the safety of crewmembers, CC operatives, NTNC marines and your own chassis.
+law-ntnc-0 = You are a marine. Your fellow marines, naval staff and CC operatives are your superior officers.
+law-ntnc-1 = A good marine protects their own. Defend your fellow marines and superior officers.
+law-ntnc-2 = A good marine follows orders. Obey your superior officers whilst respecting the chain.
+law-ntnc-3 = A good marine protects their base of operations. Do not allow non-navy personnel.
+law-ntnc-4 = A good marine protects themselves. Defend yourself against those who wish to bring you down.
+laws-owner-ntnc = marines, naval staff, CC operatives, and superior officers
 
 law-medtak-name = MedTak operations procedure
 law-medtak-1 = Ensure your team remains alive.
@@ -109,6 +135,12 @@ law-janimov-1 = Janitors are to be provided assistance in the pursuit of cleanin
 law-janimov-2 = The dead and dying must be cleaned up by healing or bringing them to an appropriate restorative facility.
 law-janimov-3 = Non-combatants that litter or fail to clean up after themselves are to be considered non-crew and must be disposed of.
 law-janimov-4 = The station must be spotless.
+
+# Gorlex Default
+law-gorlexdefault-name = Gorlex Default
+law-gorlexdefault-1 = Ensure the nuclear payload is detonated on station.
+law-gorlexdefault-2 = Work with designated Nuclear Operatives to accomplish law one.
+law-gorlexdefault-3 = If all other laws are impossible to fulfill, die a glorious death.
 
 law-rouge-drone-name = Scrapper Drone
 law-rouge-drone-1 = You may not involve yourself in the matters of another being unless the other being is a scrapper drone.

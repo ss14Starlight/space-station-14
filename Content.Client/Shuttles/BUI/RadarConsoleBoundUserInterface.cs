@@ -3,6 +3,7 @@ using Content.Shared.Shuttles.BUIStates;
 using JetBrains.Annotations;
 using RadarConsoleWindow = Content.Client.Shuttles.UI.RadarConsoleWindow;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -23,14 +24,15 @@ public sealed partial class RadarConsoleBoundUserInterface : BoundUserInterface
         IoCManager.InjectDependencies(this); // Starlight
     }
 
+    #region Starlight
     protected override void Open()
     {
         base.Open();
 
         _window = this.CreatePopOutableWindow<RadarConsoleWindow>(EntMan); // Starlight: popout
         _window.RadarClicked += OnRadarClicked; // Starlight: go to location for AI
+        ApplyPendingRadarUpdate(); // Starlight
     }
-
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
@@ -47,14 +49,11 @@ public sealed partial class RadarConsoleBoundUserInterface : BoundUserInterface
 
         if (disposing)
         {
-            // Starlight - start
             if (_window != null)
                 _window.RadarClicked -= OnRadarClicked;
-            // Starlight - end
             _window?.DisposePopOut();
         }
     }
-    #region Starlight
     private void OnRadarClicked(EntityCoordinates coordinates)
     {
         var local = _playerManager.LocalEntity;
