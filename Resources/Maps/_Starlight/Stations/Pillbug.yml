@@ -8808,7 +8808,7 @@ entities:
   - uid: 20
     components:
     - type: MetaData
-      name: air alarm (Security - Lobby)
+      name: air alarm (Security Lobby)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -8839,7 +8839,7 @@ entities:
   - uid: 21
     components:
     - type: MetaData
-      name: air alarm (Security - Locker Room)
+      name: air alarm (Security Locker Room)
     - type: Transform
       parent: 2
       pos: -12.5,19.5
@@ -9045,7 +9045,7 @@ entities:
   - uid: 30
     components:
     - type: MetaData
-      name: air alarm (Cargo - Front)
+      name: air alarm (Cargo Front)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -9074,7 +9074,7 @@ entities:
   - uid: 31
     components:
     - type: MetaData
-      name: air alarm (Cargo - Garage)
+      name: air alarm (Garage)
     - type: Transform
       parent: 2
       pos: -51.5,56.5
@@ -9092,7 +9092,7 @@ entities:
   - uid: 32
     components:
     - type: MetaData
-      name: air alarm (Cargo - Mining Bay)
+      name: air alarm (Mining Bay)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -9117,7 +9117,7 @@ entities:
   - uid: 33
     components:
     - type: MetaData
-      name: air alarm (Cargo - Mail Room)
+      name: air alarm (Mail Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9134,7 +9134,7 @@ entities:
   - uid: 34
     components:
     - type: MetaData
-      name: air alarm (Cargo - Cargo Bay)
+      name: air alarm (Cargo Bay)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -9168,7 +9168,7 @@ entities:
   - uid: 35
     components:
     - type: MetaData
-      name: air alarm (Cargo - Docking Arm)
+      name: air alarm (Cargo Docking Arm)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9186,7 +9186,7 @@ entities:
   - uid: 36
     components:
     - type: MetaData
-      name: air alarm (Cargo - Break Room)
+      name: air alarm (Cargo Break Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9205,7 +9205,7 @@ entities:
   - uid: 37
     components:
     - type: MetaData
-      name: air alarm (Cargo - QM)
+      name: air alarm (QM)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9228,7 +9228,7 @@ entities:
   - uid: 38
     components:
     - type: MetaData
-      name: air alarm (Atmos - Shuttle Bay)
+      name: air alarm (Atmos Shuttle Bay)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -9246,7 +9246,7 @@ entities:
   - uid: 39
     components:
     - type: MetaData
-      name: air alarm (Bridge - Captain)
+      name: air alarm (Captain)
     - type: Transform
       parent: 2
       pos: -14.5,115.5
@@ -9270,7 +9270,7 @@ entities:
   - uid: 40
     components:
     - type: MetaData
-      name: air alarm (Bridge - Conference Room)
+      name: air alarm (Conference Room)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -9330,7 +9330,7 @@ entities:
   - uid: 42
     components:
     - type: MetaData
-      name: air alarm (Bridge - West Hall)
+      name: air alarm (Bridge West Hall)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -9359,7 +9359,7 @@ entities:
   - uid: 43
     components:
     - type: MetaData
-      name: air alarm (Bridge - East Hall)
+      name: air alarm (Bridge East Hall)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -9390,7 +9390,7 @@ entities:
   - uid: 44
     components:
     - type: MetaData
-      name: air alarm (Bridge - AI Upload)
+      name: air alarm (AI Upload)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9413,7 +9413,7 @@ entities:
   - uid: 45
     components:
     - type: MetaData
-      name: air alarm (Bridge - NTR)
+      name: air alarm (NTR)
     - type: Transform
       parent: 2
       pos: 10.5,115.5
@@ -9432,7 +9432,7 @@ entities:
   - uid: 46
     components:
     - type: MetaData
-      name: air alarm (Atmos - Atmos Room)
+      name: air alarm (Atmos Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9463,7 +9463,7 @@ entities:
   - uid: 47
     components:
     - type: MetaData
-      name: air alarm (Atmos - Locker Room)
+      name: air alarm (Atmos Locker Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9484,7 +9484,7 @@ entities:
   - uid: 48
     components:
     - type: MetaData
-      name: air alarm (Atmos - Front)
+      name: air alarm (Atmos Front)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -9513,7 +9513,7 @@ entities:
   - uid: 49
     components:
     - type: MetaData
-      name: air alarm (Atmos - Air Chamber)
+      name: air alarm (Air Chamber)
     - type: Transform
       parent: 2
       pos: 36.5,96.5
@@ -9578,7 +9578,7 @@ entities:
   - uid: 52
     components:
     - type: MetaData
-      name: air alarm (Science - Front)
+      name: air alarm (Science Front)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9608,7 +9608,7 @@ entities:
   - uid: 53
     components:
     - type: MetaData
-      name: air alarm (Science - Anomaly)
+      name: air alarm (Anomaly)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -9626,7 +9626,7 @@ entities:
   - uid: 54
     components:
     - type: MetaData
-      name: air alarm (Science - Break Room)
+      name: air alarm (Science Break Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9646,7 +9646,7 @@ entities:
   - uid: 55
     components:
     - type: MetaData
-      name: air alarm (Bridge - Vault)
+      name: air alarm (Vault)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9680,7 +9680,7 @@ entities:
   - uid: 57
     components:
     - type: MetaData
-      name: air alarm (Security - Break Room)
+      name: air alarm (Security Break Room)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -9702,7 +9702,7 @@ entities:
   - uid: 58
     components:
     - type: MetaData
-      name: air alarm (Security - Shooting Range)
+      name: air alarm (Shooting Range)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -9724,7 +9724,7 @@ entities:
   - uid: 59
     components:
     - type: MetaData
-      name: air alarm (Security - Genpop)
+      name: air alarm (Genpop)
     - type: Transform
       parent: 2
       pos: -21.5,37.5
@@ -11883,7 +11883,7 @@ entities:
   - uid: 60
     components:
     - type: MetaData
-      name: chamber air alarm (Atmos - Chamber 3)
+      name: chamber air alarm (Atmos Chamber 3)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -11905,7 +11905,7 @@ entities:
   - uid: 61
     components:
     - type: MetaData
-      name: chamber air alarm (Atmos - Chamber 2)
+      name: chamber air alarm (Atmos Chamber 2)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -11927,7 +11927,7 @@ entities:
   - uid: 62
     components:
     - type: MetaData
-      name: chamber air alarm (Atmos - Chamber 1)
+      name: chamber air alarm (Atmos Chamber 1)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -12078,7 +12078,7 @@ entities:
   - uid: 73
     components:
     - type: MetaData
-      name: freezer air alarm (Science - Server Room)
+      name: freezer air alarm (Server Room)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -12220,7 +12220,7 @@ entities:
   - uid: 76
     components:
     - type: MetaData
-      name: air alarm (Vox - Bar)
+      name: air alarm (Vox Bar)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -12243,7 +12243,7 @@ entities:
   - uid: 77
     components:
     - type: MetaData
-      name: vox air alarm (Vox - Dorms)
+      name: vox air alarm (Vox Dorms)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -15895,7 +15895,7 @@ entities:
   - uid: 582
     components:
     - type: MetaData
-      name: APC (Service - Bar)
+      name: APC (Bar)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16020,7 +16020,7 @@ entities:
   - uid: 592
     components:
     - type: MetaData
-      name: APC (Science - Front)
+      name: APC (Science Front)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16054,7 +16054,7 @@ entities:
   - uid: 594
     components:
     - type: MetaData
-      name: APC (Security - North Substation)
+      name: APC (Security North Substation)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16069,7 +16069,7 @@ entities:
   - uid: 595
     components:
     - type: MetaData
-      name: APC (Security - Genpop)
+      name: APC (Genpop)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16084,7 +16084,7 @@ entities:
   - uid: 596
     components:
     - type: MetaData
-      name: APC (Science - Xenobiology)
+      name: APC (Xenobiology)
     - type: Transform
       parent: 2
       pos: 39.5,46.5
@@ -16095,7 +16095,7 @@ entities:
   - uid: 597
     components:
     - type: MetaData
-      name: APC (Science - Artifact)
+      name: APC (Artifact)
     - type: Transform
       parent: 2
       pos: 50.5,33.5
@@ -16106,7 +16106,7 @@ entities:
   - uid: 598
     components:
     - type: MetaData
-      name: APC (Engineering - Telecomms)
+      name: APC (Telecomms)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16253,7 +16253,7 @@ entities:
   - uid: 609
     components:
     - type: MetaData
-      name: APC (Security - Lawyer)
+      name: APC (Lawyer)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -16265,7 +16265,7 @@ entities:
   - uid: 610
     components:
     - type: MetaData
-      name: APC (Science - Robotics)
+      name: APC (Robotics)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -16277,7 +16277,7 @@ entities:
   - uid: 611
     components:
     - type: MetaData
-      name: APC (Engineering - CE)
+      name: APC (CE)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16307,7 +16307,7 @@ entities:
   - uid: 613
     components:
     - type: MetaData
-      name: APC (Security - Locker Room)
+      name: APC (Security Locker Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16338,7 +16338,7 @@ entities:
   - uid: 615
     components:
     - type: MetaData
-      name: APC (Engineering - Command Telecomms)
+      name: APC (Command Telecomms)
     - type: Transform
       parent: 2
       pos: -23.5,90.5
@@ -16639,7 +16639,7 @@ entities:
   - uid: 634
     components:
     - type: MetaData
-      name: APC (Cargo - Cargo Bay)
+      name: APC (Cargo Bay)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16651,7 +16651,7 @@ entities:
   - uid: 635
     components:
     - type: MetaData
-      name: APC (Cargo - Front)
+      name: APC (Cargo Front)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16666,7 +16666,7 @@ entities:
   - uid: 636
     components:
     - type: MetaData
-      name: APC (Cargo - Mail Room)
+      name: APC (Mail Room)
     - type: Transform
       parent: 2
       pos: -60.5,49.5
@@ -16680,7 +16680,7 @@ entities:
   - uid: 637
     components:
     - type: MetaData
-      name: APC (Cargo - Mining Bay)
+      name: APC (Mining Bay)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16695,7 +16695,7 @@ entities:
   - uid: 638
     components:
     - type: MetaData
-      name: APC (Cargo - Break Room)
+      name: APC (Cargo Break Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16707,7 +16707,7 @@ entities:
   - uid: 639
     components:
     - type: MetaData
-      name: APC (Cargo - QM)
+      name: APC (QM)
     - type: Transform
       parent: 2
       pos: -39.5,59.5
@@ -16721,7 +16721,7 @@ entities:
   - uid: 641
     components:
     - type: MetaData
-      name: APC (Atmos -  Front)
+      name: APC (Atmos Front)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16733,7 +16733,7 @@ entities:
   - uid: 642
     components:
     - type: MetaData
-      name: APC (Atmos - West Side)
+      name: APC (Atmos West Side)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16745,7 +16745,7 @@ entities:
   - uid: 643
     components:
     - type: MetaData
-      name: APC (Atmos - East Side)
+      name: APC (Atmos East Side)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -16769,7 +16769,7 @@ entities:
   - uid: 645
     components:
     - type: MetaData
-      name: APC (Bridge - Conference Room)
+      name: APC (Conference Room)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -16781,7 +16781,7 @@ entities:
   - uid: 646
     components:
     - type: MetaData
-      name: APC (Bridge - AI Upload)
+      name: APC (AI Upload)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16793,7 +16793,7 @@ entities:
   - uid: 647
     components:
     - type: MetaData
-      name: APC (Bridge - Captain)
+      name: APC (Captain)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16805,7 +16805,7 @@ entities:
   - uid: 648
     components:
     - type: MetaData
-      name: APC (Bridge - Vault)
+      name: APC (Vault)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16817,7 +16817,7 @@ entities:
   - uid: 649
     components:
     - type: MetaData
-      name: APC (Atmos - Shuttle Bay)
+      name: APC (Atmos Shuttle Bay)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16829,7 +16829,7 @@ entities:
   - uid: 650
     components:
     - type: MetaData
-      name: APC (Bridge - NTR)
+      name: APC (NTR)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16841,7 +16841,7 @@ entities:
   - uid: 651
     components:
     - type: MetaData
-      name: APC (Bridge - Tech Vault)
+      name: APC (Tech Vault)
     - type: Transform
       parent: 2
       pos: 9.5,111.5
@@ -16855,7 +16855,7 @@ entities:
   - uid: 652
     components:
     - type: MetaData
-      name: APC (Bridge - BSO)
+      name: APC (BSO)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -16891,7 +16891,7 @@ entities:
   - uid: 655
     components:
     - type: MetaData
-      name: APC (Service - Dining Area)
+      name: APC (Dining Area)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -16903,7 +16903,7 @@ entities:
   - uid: 656
     components:
     - type: MetaData
-      name: APC (AI - Power)
+      name: APC (AI Power)
     - type: Transform
       parent: 2
       pos: 61.5,21.5
@@ -16952,7 +16952,7 @@ entities:
   - uid: 660
     components:
     - type: MetaData
-      name: APC (Security - Break Room)
+      name: APC (Security Break Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16964,7 +16964,7 @@ entities:
   - uid: 661
     components:
     - type: MetaData
-      name: APC (Science - Anomaly)
+      name: APC (Anomaly)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -16979,7 +16979,7 @@ entities:
   - uid: 662
     components:
     - type: MetaData
-      name: APC (Science - Break Room)
+      name: APC (Science Break Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -17003,7 +17003,7 @@ entities:
   - uid: 664
     components:
     - type: MetaData
-      name: APC (Security - North Maints)
+      name: APC (Security North Maints)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -17015,7 +17015,7 @@ entities:
   - uid: 665
     components:
     - type: MetaData
-      name: APC (Security - Shooting Range)
+      name: APC (Shooting Range)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -17027,7 +17027,7 @@ entities:
   - uid: 666
     components:
     - type: MetaData
-      name: APC (Security - Lobby)
+      name: APC (Security Lobby)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -17039,7 +17039,7 @@ entities:
   - uid: 667
     components:
     - type: MetaData
-      name: APC (Medical - Exam Room)
+      name: APC (Medbay Exam Room)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -91816,7 +91816,7 @@ entities:
   - uid: 10665
     components:
     - type: MetaData
-      name: fire alarm (Service - Vox Box)
+      name: fire alarm (Vox Box)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -91868,7 +91868,7 @@ entities:
   - uid: 10668
     components:
     - type: MetaData
-      name: fire alarm (Security - Armory Lobby)
+      name: fire alarm (Armory Lobby)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -91893,7 +91893,7 @@ entities:
   - uid: 10669
     components:
     - type: MetaData
-      name: fire alarm (Cargo - Front)
+      name: fire alarm (Cargo Front)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -91913,7 +91913,7 @@ entities:
   - uid: 10670
     components:
     - type: MetaData
-      name: fire alarm (Cargo - Cargo Bay)
+      name: fire alarm (Cargo Bay)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -91976,7 +91976,7 @@ entities:
   - uid: 10673
     components:
     - type: MetaData
-      name: fire alarm (Bridge - Conference Room)
+      name: fire alarm (Conference Room)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -91997,7 +91997,7 @@ entities:
   - uid: 10674
     components:
     - type: MetaData
-      name: fire alarm (Bridge - East Hall)
+      name: fire alarm (Bridge East Hall)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -92023,7 +92023,7 @@ entities:
   - uid: 10675
     components:
     - type: MetaData
-      name: fire alarm (Bridge - West Hall)
+      name: fire alarm (Bridge West Hall)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -92047,7 +92047,7 @@ entities:
   - uid: 10676
     components:
     - type: MetaData
-      name: fire alarm (Security - Shooting Range)
+      name: fire alarm (Shooting Range)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -92064,7 +92064,7 @@ entities:
   - uid: 10677
     components:
     - type: MetaData
-      name: fire alarm (Security - Break Room)
+      name: fire alarm (Security Break Room)
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
@@ -92084,7 +92084,7 @@ entities:
   - uid: 10678
     components:
     - type: MetaData
-      name: fire alarm (Security - Locker Room)
+      name: fire alarm (Security Locker Room)
     - type: Transform
       parent: 2
       rot: 3.141592653589793 rad
@@ -92100,7 +92100,7 @@ entities:
   - uid: 10679
     components:
     - type: MetaData
-      name: fire alarm (Security - Genpop)
+      name: fire alarm (Genpop)
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
@@ -192948,7 +192948,7 @@ entities:
       pos: -37.5,-0.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - HoS
+      id: HoS
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21252
@@ -192958,7 +192958,7 @@ entities:
       pos: 62.5,16.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI - AI Storage Room
+      id: AI Storage Room
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21253
@@ -192969,7 +192969,7 @@ entities:
       pos: 60.5,23.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI - AI Power
+      id: AI Power
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21254
@@ -192980,7 +192980,7 @@ entities:
       pos: 65.5,21.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI - AI Core
+      id: AI Core
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21255
@@ -193097,7 +193097,7 @@ entities:
       pos: -36.5,55.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - QM
+      id: QM
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21267
@@ -193108,7 +193108,7 @@ entities:
       pos: -7.5,90.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering - CE
+      id: CE
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21268
@@ -193118,7 +193118,7 @@ entities:
       pos: 67.5,14.5
     - type: SurveillanceCamera
       nameSet: True
-      id: AI - AI Core South
+      id: AI Core South
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 21361
@@ -193139,7 +193139,7 @@ entities:
       pos: -12.5,110.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Bridge - Vault
+      id: Vault
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 26359
@@ -193150,7 +193150,7 @@ entities:
       pos: 13.5,106.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Bridge - Tech Vault
+      id: Tech Vault
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 26360
@@ -193183,7 +193183,7 @@ entities:
       pos: 12.5,88.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Command - NCT Office
+      id: NCT Office
       setupAvailableNetworks:
       - SurveillanceCameraCommand
   - uid: 26373
@@ -193216,7 +193216,7 @@ entities:
       pos: 29.5,109.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Atmos - Shuttle Bay
+      id: Atmos Shuttle Bay
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 21270
@@ -193367,7 +193367,7 @@ entities:
       pos: -13.5,83.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering - Materials
+      id: Engineering Materials
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 21285
@@ -193454,7 +193454,7 @@ entities:
       pos: -20.5,89.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering - Telecomms
+      id: Telecomms
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 21293
@@ -193465,7 +193465,7 @@ entities:
       pos: -4.5,85.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Engineering - Gravity Generator
+      id: Gravity Generator
       setupAvailableNetworks:
       - SurveillanceCameraEngineering
   - uid: 26383
@@ -194090,7 +194090,7 @@ entities:
       pos: 28.5,45.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Science - Anomaly
+      id: Anomaly
       setupAvailableNetworks:
       - SurveillanceCameraScience
   - uid: 26372
@@ -194176,7 +194176,7 @@ entities:
       pos: -38.5,28.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Detective
+      id: Detective
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21346
@@ -194186,7 +194186,7 @@ entities:
       pos: -44.5,5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Break Room
+      id: Security Break Room
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21347
@@ -194197,7 +194197,7 @@ entities:
       pos: -35.5,32.5
     - type: SurveillanceCamera
       nameSet: True
-      id: 'Security - Interrogation '
+      id: Interrogation
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21348
@@ -194208,7 +194208,7 @@ entities:
       pos: -22.5,-1.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Court
+      id: Court
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21349
@@ -194219,7 +194219,7 @@ entities:
       pos: -38.5,16.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Armory
+      id: Armory
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21350
@@ -194230,7 +194230,7 @@ entities:
       pos: -33.5,0.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Court Viewing
+      id: Court Viewing
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 21351
@@ -194241,7 +194241,7 @@ entities:
       pos: -16.5,2.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Lawyer
+      id: Lawyer
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 26352
@@ -194251,7 +194251,7 @@ entities:
       pos: -34.5,5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Armory Front
+      id: Armory Front
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 26353
@@ -194261,7 +194261,7 @@ entities:
       pos: -51.5,4.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Security - Shooting Range
+      id: Shooting Range
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
   - uid: 26858
@@ -194307,7 +194307,7 @@ entities:
       pos: 30.5,77.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Vox - Bar
+      id: Vox Bar
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21354
@@ -194327,7 +194327,7 @@ entities:
       pos: 27.5,-7.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Botany Office
+      id: Botany Office
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21356
@@ -194338,7 +194338,7 @@ entities:
       pos: 22.5,5.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Botany
+      id: Botany
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21357
@@ -194349,7 +194349,7 @@ entities:
       pos: 24.5,77.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Vox - Dorms Hallway
+      id: Vox Dorms Hallway
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21358
@@ -194360,7 +194360,7 @@ entities:
       pos: -7.5,-22.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Janitor
+      id: Janitor
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21360
@@ -194371,7 +194371,7 @@ entities:
       pos: 16.5,-8.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Kitchen
+      id: Kitchen
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 21856
@@ -194393,7 +194393,7 @@ entities:
       pos: -12.5,10.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Donut Shop
+      id: Donut Shop
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 26356
@@ -194404,7 +194404,7 @@ entities:
       pos: -35.5,74.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Radio Host
+      id: Radio Host
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 26357
@@ -194415,7 +194415,7 @@ entities:
       pos: -35.5,83.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Service - Ice Cream Shop
+      id: Ice Cream Shop
       setupAvailableNetworks:
       - SurveillanceCameraService
   - uid: 26398
@@ -194450,7 +194450,7 @@ entities:
       pos: -62.5,56.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - Cargo Bay
+      id: Cargo Bay
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 21363
@@ -194460,7 +194460,7 @@ entities:
       pos: -55.5,44.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - South
+      id: Cargo South
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 21364
@@ -194471,7 +194471,7 @@ entities:
       pos: -42.5,50.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - Front
+      id: Cargo Front
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 21365
@@ -194482,7 +194482,7 @@ entities:
       pos: -50.5,55.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - Garage
+      id: Garage
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 21366
@@ -194493,7 +194493,7 @@ entities:
       pos: -47.5,58.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - Break Room
+      id: Cargo Break Room
       setupAvailableNetworks:
       - SurveillanceCameraSupply
   - uid: 21367
@@ -194504,7 +194504,7 @@ entities:
       pos: -57.5,37.5
     - type: SurveillanceCamera
       nameSet: True
-      id: Cargo - Mining
+      id: Mining
       setupAvailableNetworks:
       - SurveillanceCameraSupply
 - proto: SurveillanceCameraWirelessRouterConstructed
