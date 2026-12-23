@@ -1406,6 +1406,7 @@
   - DiskAirportLounge
   - DiskBoogiePart
   - DiskBurnTheWorldWaltz
+  - DiskCorncob
 
 - type: loadoutGroup
   id: RadioHostAds
@@ -1419,3 +1420,9 @@
   - DiskCargoniaRecruitment
   - DiskChemistAdvert
   - DiskDanitosBurritos
+  - DiskDansTickets
+  - DiskPopeCrunchCereal
+  - DiskDansQuickNoodles
+  - DiskCloningPSA
+  - DiskSecurityPSA
+  - DiskBecomeSilicon

@@ -43,9 +43,88 @@
 
 - type: loadout
   id: DiskDanitosBurritos
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
   storage:
     back:
     - CDAdvertDanitosBurritos
+
+- type: loadout
+  id: DiskDansTickets
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Cargo
+      time: 18000
+  storage:
+    back:
+    - CDAdvertDansTickets
+
+- type: loadout
+  id: DiskPopeCrunchCereal
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertPopeCrunchCereal
+
+- type: loadout
+  id: DiskDansQuickNoodles
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertDansQuickNoodles
+
+- type: loadout
+  id: DiskCloningPSA
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: medical
+        time: 72000
+  storage:
+    back:
+    - CDAdvertCloningPSA
+
+- type: loadout
+  id: DiskSecurityPSA
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: security
+        time: 72000
+  storage:
+    back:
+    - CDAdvertSecurityPSA
+
+- type: loadout
+  id: DiskBecomeSilicon
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobBorg
+        time: 18000
+  storage:
+    back:
+    - CDAdvertBecomeSilicon
+
 
 # Vinyl Disks
 - type: loadout
@@ -65,3 +144,9 @@
   storage:
     back:
     - VinylBurnTheWorldWaltz
+
+- type: loadout
+  id: DiskCorncob
+  storage:
+    back:
+    - VinylCorncob
