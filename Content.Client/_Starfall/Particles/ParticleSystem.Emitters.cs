@@ -179,7 +179,7 @@ public sealed partial class ParticleSystem
                 if (proto.SubEmitterOnDeath.HasValue)
                 {
                     var coords = ComputeParticleMapCoordinates(p, emitter, RotateVector(p.LocalOffset, -eyeAngle)); // Starlight
-                    _pendingSubEmitters.Add((proto.SubEmitterOnDeath.Value,
+                    _pendingSubEmitters.Enqueue((proto.SubEmitterOnDeath.Value, // Starlight
                         coords, // Starlight
                         emitter.SubEmitterDepth + 1));
                 }
@@ -237,20 +237,14 @@ public sealed partial class ParticleSystem
             var capacity = Math.Min(scaledMax - emitter.LiveCount, available); // Starlight
             if (capacity > 0) // Starlight
             {
-                // EmissionOverTime rate multiplier
-                var emissionMult = 1f;
+                // Starlight start
+                // Apply the emission rate over the portion of this step when emission was active.
+                var emissionTime = reachesEnd ? (emissionEnd - previousAge).TotalSeconds : elapsed;
                 if (emitter.Curves.Emission is { } emissionCurve)
-                {
-                    // Starlight start
-                    var t = duration > TimeSpan.Zero
-                        ? Math.Clamp((float)(emissionEnd / duration), 0f, 1f)
-                        : Math.Clamp((float)emissionEnd.TotalSeconds, 0f, 1f);
-                    // Starlight end
-                    emissionMult = ParticleCurveCache.Sample(emissionCurve, t);
-                }
+                    emissionTime = emissionCurve.Integrate(previousAge, emissionEnd, duration);
 
-                var emissionElapsed = reachesEnd ? (float)(emissionEnd - previousAge).TotalSeconds : elapsed; // Starlight
-                emitter.EmitAccum += emissionRate * emissionMult * emissionElapsed * emitter.Intensity; // Starlight
+                emitter.EmitAccum += emissionRate * emissionTime * emitter.Intensity;
+                // Starlight end
                 var toEmit = (int)emitter.EmitAccum;
                 emitter.EmitAccum -= toEmit;
                 EmitParticles(emitter, Math.Min(toEmit, capacity), eyeAngle, attachmentRotation); // Starlight
@@ -356,7 +350,7 @@ public sealed partial class ParticleSystem
         if (proto.SubEmitterOnSpawn.HasValue)
         {
             var coords = ComputeParticleMapCoordinates(p, emitter, RotateVector(p.LocalOffset, -eyeAngle)); // Starlight
-            _pendingSubEmitters.Add((proto.SubEmitterOnSpawn.Value,
+            _pendingSubEmitters.Enqueue((proto.SubEmitterOnSpawn.Value, // Starlight
                 coords, // Starlight
                 emitter.SubEmitterDepth + 1));
         }

@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: ComputerFrame
+  components:
+  - type: SparksOnDamage
+    chance: 0

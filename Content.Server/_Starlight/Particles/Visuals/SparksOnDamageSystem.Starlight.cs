@@ -4,6 +4,7 @@ using Content.Shared._Starfall.Particles.Visuals;
 using Content.Shared._Starlight;
 using Content.Shared.Administration.Logs;
 using Robust.Shared.Containers;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 
 // ReSharper disable once CheckNamespace
@@ -14,6 +15,7 @@ public sealed partial class SparksOnDamageSystem
     [Dependency] private ESSparksSystem _sparks = null!;
     [Dependency] private ISharedAdminLogManager _adminLog = null!;
     [Dependency] private SharedContainerSystem _containers = null!;
+    [Dependency] private SharedMapSystem _map = null!;
 
     private readonly List<SparkIgnitionWindow> _ignitionWindows = [];
 
@@ -28,6 +30,32 @@ public sealed partial class SparksOnDamageSystem
 
         _ignitionWindows.Add(new SparkIgnitionWindow(grid, tile, source.Owner, sparks.IgnitionTemperature,
             sparks.IgnitionVolume, _timing.CurTime + sparks.IgnitionDuration, Pending: true));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGridSplit(ref GridSplitEvent args)
+    {
+        if (_ignitionWindows.Count == 0 || !TryComp(args.Grid, out MapGridComponent? oldGrid))
+            return;
+
+        for (var i = 0; i < _ignitionWindows.Count; i++)
+        {
+            var window = _ignitionWindows[i];
+            if (window.Grid != args.Grid || (_map.TryGetTile(oldGrid, window.Tile, out var oldTile) && !oldTile.IsEmpty))
+                continue;
+
+            var position = _map.GridTileToWorldPos(args.Grid, oldGrid, window.Tile);
+            foreach (var newGrid in args.NewGrids)
+            {
+                if (!TryComp(newGrid, out MapGridComponent? grid)
+                    || !_map.TryGetTileRef(newGrid, grid, position, out var tile)
+                    || tile.Tile.IsEmpty)
+                    continue;
+
+                _ignitionWindows[i] = window with { Grid = newGrid, Tile = tile.GridIndices };
+                break;
+            }
+        }
     }
 
     internal void CollectIgnitionExposures(IgnitionSourceSystem ignition)

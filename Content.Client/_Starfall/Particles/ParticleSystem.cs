@@ -28,7 +28,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private readonly List<ActiveEmitter> _emitters = new();
     private readonly Dictionary<uint, ActiveEmitter> _emittersByHandle = new();
-    private readonly List<(ProtoId<ParticleEffectPrototype> Id, MapCoordinates Coords, int Depth)> _pendingSubEmitters = new();
+    private readonly Queue<(ProtoId<ParticleEffectPrototype> Id, MapCoordinates Coords, int Depth)> _pendingSubEmitters = new(); // Starlight
 
     /// Maximum number of sub-emitter chains allowed. Prevents infinite recursive sub-emitter chains.
     public const int MaxSubEmitterDepth = 3;
@@ -111,6 +111,7 @@ public sealed partial class ParticleSystem : EntitySystem
         _overlayManager.RemoveOverlay(_overlay);
         _emitters.Clear();
         _emittersByHandle.Clear();
+        _pendingSubEmitters.Clear(); // Starlight
         _curveCache.Clear();
         _liveParticleCount = 0;
     }
@@ -140,7 +141,7 @@ public sealed partial class ParticleSystem : EntitySystem
                 e.LiveParticles.Clear();
                 RemoveEmitterAt(i);
             }
-            if (_emitters.Count == 0)
+            if (_emitters.Count == 0 && _pendingSubEmitters.Count == 0) // Starlight
                 return;
         }
 
@@ -152,7 +153,6 @@ public sealed partial class ParticleSystem : EntitySystem
         var viewBounds = new Box2(eyePos - halfSize, eyePos + halfSize);
         var currentMapId = eye.Position.MapId;
 
-        _pendingSubEmitters.Clear();
         // Iterate emitters in reverse so we can safely remove exhausted ones by index.
         // For each emitter: skip full simulation if off-screen (only age particles), otherwise tick it.
         // Remove any emitter that is exhausted and has no live particles left.
@@ -179,17 +179,11 @@ public sealed partial class ParticleSystem : EntitySystem
                 RemoveEmitterAt(i);
         }
 
-        // Spawn any sub-emitters collected during this tick.
-        // Use an index-based while loop instead of foreach because SpawnEffect can itself add
-        // new entries to _pendingSubEmitters (sub-emitters of sub-emitters (dont do that)), which would
-        // throw if we were iterating with an enumerator.
-        var subIdx = 0;
-        while (subIdx < _pendingSubEmitters.Count)
-        {
-            var (id, coords, depth) = _pendingSubEmitters[subIdx];
-            subIdx++;
-            SpawnEffect(id, coords, depth: depth);
-        }
+        // Starlight start
+        // Drain requests queued between frames as well as descendants queued by SpawnEffect.
+        while (_pendingSubEmitters.TryDequeue(out var request))
+            SpawnEffect(request.Id, request.Coords, depth: request.Depth);
+        // Starlight end
     }
 
     private void UpdateEmitterSimulation(ActiveEmitter emitter, float frameTime, float eyeAngle)

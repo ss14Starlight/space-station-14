@@ -20,7 +20,7 @@ public sealed partial class ParticleSystem
             Alpha = BakeCurve(prototype.AlphaOverLifetime, static key => key.Time, SampleCurve),
             Size = BakeCurve(prototype.SizeOverLifetime, static key => key.Time, SampleCurve),
             Speed = BakeCurve(prototype.SpeedOverLifetime, static key => key.Time, SampleCurve),
-            Emission = BakeCurve(prototype.EmissionOverTime, static key => key.Time, SampleCurve),
+            Emission = prototype.EmissionOverTime.Count == 0 ? null : new ParticleEmissionCurve(prototype.EmissionOverTime),
             Colors = BakeCurve(prototype.ColorOverLifetime, static key => key.Time, SampleColorCurve),
             Force = BakeCurve(prototype.ForceOverLifetime, static key => key.Time, SampleVector2Curve),
             Velocity = BakeCurve(prototype.VelocityOverLifetime, static key => key.Time, SampleVector2Curve),

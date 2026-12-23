@@ -1,4 +1,4 @@
-using Content.Shared._ES.Sparks; // Starlight
+using Content.Shared._ES.Sparks;
 using Content.Shared._Starfall.Particles.Visuals;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;

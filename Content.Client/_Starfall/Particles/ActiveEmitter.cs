@@ -46,7 +46,7 @@ public sealed class ActiveEmitter
     public TimeSpan Age;
 
     /// <summary>Emission accumulator for sub-tick emission rates.</summary>
-    public float EmitAccum;
+    public double EmitAccum; // Starlight
 
     /// <summary>Time accumulated between quality-scaled simulation steps.</summary>
     public float SimulationAccumulator;
