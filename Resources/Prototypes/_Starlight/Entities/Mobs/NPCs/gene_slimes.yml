@@ -15,6 +15,8 @@
           shader: unshaded
           color: "#333333"
         - state: base1
+          map: [ "enum.GeneticSlimeVisualLayers.Body" ]
+    - type: Appearance
     - type: RandomSprite
       available:
         - 0: #replaces layer 0 (eyes) with a random one and uses the "Black" color pallete

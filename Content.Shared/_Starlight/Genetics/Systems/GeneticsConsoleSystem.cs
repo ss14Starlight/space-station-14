@@ -22,23 +22,12 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     [Dependency] private INetManager _net = null!;
 
     [SubscribeLocalEvent]
-    private void OnComponentInit(Entity<GeneticsConsoleComponent> ent, ref ComponentInit args)
-    {
-        ent.Comp.GenePoolContainer =
-            _container.EnsureContainer<Container>(ent, GeneticsConsoleComponent.GenePoolContainerId);
-        ent.Comp.InputGenesContainer =
-            _container.EnsureContainer<Container>(ent, GeneticsConsoleComponent.InputGenesContainerId);
-    }
-
-    [SubscribeLocalEvent]
     private void OnMapInit(Entity<GeneticsConsoleComponent> ent, ref MapInitEvent args)
     {
         if (_net.IsClient) return; // Only do this part server-side.
-        var pool = ent.Comp.GenePoolContainer;
         foreach (var gene in ent.Comp.DefaultGenes.Select(proto => _iGene.GeneFromSample(proto)))
         {
             if (gene is null) continue;
-            _container.Insert(gene.Value.Owner, pool);
             ent.Comp.AllGenes.Add(gene.Value);
         }
         SetStatus(ent, null);
@@ -48,10 +37,9 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnComponentShutdown(Entity<GeneticsConsoleComponent> ent, ref ComponentShutdown args)
     {
-        _container.CleanContainer(ent.Comp.GenePoolContainer);
-        _container.CleanContainer(ent.Comp.InputGenesContainer);
-        _container.ShutdownContainer(ent.Comp.GenePoolContainer);
-        _container.ShutdownContainer(ent.Comp.InputGenesContainer);
+        // Genes are shared, so they are not deleted with the console; the cleanup timer deletes any nothing holds.
+        foreach (var gene in ent.Comp.AllGenes)
+            _iGene.ScheduleCleanup(gene);
     }
 
     [SubscribeLocalEvent(before: [typeof(SharedUserInterfaceSystem)])]
@@ -65,7 +53,6 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
                  select gene)
         {
             count++;
-            _container.Insert(gene, ent.Comp.GenePoolContainer);
             ent.Comp.AllGenes.Add(gene);
         }
 
@@ -85,8 +72,10 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     {
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
         if (!TryGetEntity(args.Uid, out var uid)) return;
+        if (!ent.Comp.AllGenes.Contains(uid.Value)) return;
 
-        _container.Insert(uid.Value, ent.Comp.InputGenesContainer);
+        ent.Comp.InputGenes.Add(uid.Value);
+        Dirty(ent);
 
         RefreshUI((ent, ui), args);
     }
@@ -97,7 +86,8 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
         if (!TryGetEntity(args.Uid, out var uid)) return;
 
-        _container.Insert(uid.Value, ent.Comp.GenePoolContainer);
+        ent.Comp.InputGenes.Remove(uid.Value);
+        Dirty(ent);
 
         RefreshUI((ent, ui), args);
     }
@@ -124,6 +114,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         var newName = CapName(args.NewName);
         gene.Name = newName;
         _meta.SetEntityName(uid.Value, $"{newName} ({gene.TechnicalName})");
+        Dirty(uid.Value, gene); // the gene is shared, so every holder sees the new name
         Dirty(ent);
 
         RefreshUI((ent, ui), args);
@@ -134,8 +125,8 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     {
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
 
-        foreach (var gene in ent.Comp.InputGenesContainer.ContainedEntities.ToList())
-            _container.Insert(gene, ent.Comp.GenePoolContainer);
+        ent.Comp.InputGenes.Clear();
+        Dirty(ent);
 
         RefreshUI((ent, ui), args);
     }
@@ -146,8 +137,10 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
         if (!TryGetEntity(args.Uid, out var uid)) return;
 
-        PredictedQueueDel(uid);
-        ent.Comp.AllGenes.Remove(uid.Value);
+        // Only forget the gene here: it may be shared, and the cleanup timer deletes it if nothing else holds it.
+        if (!ent.Comp.AllGenes.Remove(uid.Value)) return;
+        ent.Comp.InputGenes.Remove(uid.Value);
+        _iGene.ScheduleCleanup(uid.Value);
         Dirty(ent);
         RefreshUI((ent, ui), args);
     }
@@ -160,11 +153,10 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         if (!TryGetEntity(args.Uid, out var uid)) return;
         {
-            // Clone gene and store in applicator
-            if (!TryComp<IndividualGeneComponent>(uid, out var iGene)) return;
-            var clone = _iGene.Clone((uid.Value, iGene));
+            // Store a reference to the gene in the applicator
+            if (!ent.Comp.AllGenes.Contains(uid.Value)) return;
             if (!TryComp<GeneSamplerComponent>(sampler, out var comp)) return;
-            _sampler.SetGene((sampler, comp), clone.AsNullable());
+            _sampler.SetGene((sampler, comp), uid.Value);
         }
 
         _popup.PopupPredicted(Loc.GetString(ent.Comp.SamplerDispensePopup ?? string.Empty), ent, args.Actor);
@@ -178,7 +170,6 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         // Create and save gene
         var gene = _iGene.GenerateGeneFromTraits(args.Traits, args.Name is null ? null : CapName(args.Name));
-        _container.Insert(gene.Owner, ent.Comp.GenePoolContainer);
         ent.Comp.AllGenes.Add(gene);
 
         // TODO: Probably do this in individual gene system iunno...

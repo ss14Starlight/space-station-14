@@ -1,5 +1,4 @@
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
-using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -9,17 +8,12 @@ namespace Content.Shared._Starlight.Genetics.Genes.Components;
 public sealed partial class GenesComponent : Component
 {
     /// <summary>
-    /// The list of genes that this entity currently has.
+    /// The list of genes that this entity currently has. Gene entities are shared: the same gene may be listed by
+    /// many genomes, and is not deleted with any of them. See <see cref="Systems.IndividualGeneSystem.ScheduleCleanup"/>.
+    /// Change it through <see cref="Systems.GenesSystem"/> so the cleanup timer stays informed.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
     public HashSet<EntityUid> Genes = [];
-
-    public const string GeneContainerId = "genes";
-
-    /// <summary>
-    /// The actual container the gene entities live in.
-    /// </summary>
-    [ViewVariables] public Container GeneContainer = null!;
 
     /// <summary>
     /// The traits that can be pulled from to make a gene.

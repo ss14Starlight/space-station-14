@@ -1,5 +1,5 @@
+using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Prototypes;
-using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -12,22 +12,20 @@ namespace Content.Shared._Starlight.Genetics.Components;
 public sealed partial class GeneticsConsoleComponent : Component
 {
     /// <summary>
-    /// Container for the gene pool.
-    /// </summary>
-    [ViewVariables] public Container GenePoolContainer = null!;
-
-    /// <summary>
-    /// Container for the input pool.
-    /// </summary>
-    [ViewVariables] public Container InputGenesContainer = null!;
-
-    /// <summary>
-    /// All genes currently present in the console, irrespective of the pool container it is currently in.
+    /// All genes known to the console, whether in the gene pool or staged as inputs. These are references to
+    /// shared gene entities, not copies; the same gene may be in other consoles, samplers and genomes.
     /// </summary>
     [ViewVariables, AutoNetworkedField] public readonly HashSet<EntityUid> AllGenes = [];
 
-    public const string GenePoolContainerId = "gene_pool";
-    public const string InputGenesContainerId = "input_genes";
+    /// <summary>
+    /// The genes staged as inputs. Always a subset of <see cref="AllGenes"/>; the rest form the gene pool.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField] public readonly HashSet<EntityUid> InputGenes = [];
+
+    /// <summary>
+    /// The genes in the gene pool: every known gene that is not staged as an input.
+    /// </summary>
+    public IEnumerable<EntityUid> GenePool => AllGenes.Where(gene => !InputGenes.Contains(gene));
 
     /// <summary>
     /// Sorting type index of the gene pool.

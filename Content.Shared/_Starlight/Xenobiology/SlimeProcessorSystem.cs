@@ -111,7 +111,6 @@ public sealed partial class ActiveSlimeProcessorSystem : EntitySystem
 {
     [Dependency] private GenesSystem _genesSystem = null!;
     [Dependency] private SlimeProcessorSystem _processing = null!;
-    [Dependency] private IndividualGeneSystem _iGene = null!;
     [Dependency] private IGameTiming _gameTiming = null!;
     [Dependency] private IRobustRandom _robustRandom = null!;
 
@@ -155,7 +154,9 @@ public sealed partial class ActiveSlimeProcessorSystem : EntitySystem
                     var ec = new EntityCoordinates(uid, uid.ToCoordinates().Position + randomOffset);
                     var extract = PredictedSpawnAtPosition(geneticSlimeComponent.ExtractEntity, ec);
                     EnsureComp<GenesComponent>(extract, out var extractGenesComponent);
-                    extractGenesComponent.Genes = _iGene.Clone(slimeGenesComponent.Genes.ToList()).ToHashSet();
+                    // Copy the genome (the gene references), not the genes themselves: genes are shared.
+                    foreach (var gene in slimeGenesComponent.Genes)
+                        _genesSystem.InsertGene((extract, extractGenesComponent), gene);
                     _genesSystem.UpdateTraits((extract, extractGenesComponent));
 
                     PredictedQueueDel(entity);

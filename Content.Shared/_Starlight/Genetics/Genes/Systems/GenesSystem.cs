@@ -2,7 +2,6 @@ using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
-using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
@@ -11,28 +10,55 @@ namespace Content.Shared._Starlight.Genetics.Genes.Systems;
 public sealed partial class GenesSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypeManager = null!;
-    [Dependency] private SharedContainerSystem _container = null!;
     [Dependency] private INetManager _net = null!;
+    [Dependency] private IndividualGeneSystem _individualGene = null!;
 
+    /// <summary>
+    /// Genes are shared between genomes, so a genome going away never deletes them directly. Instead, each of its
+    /// genes is handed to the cleanup timer, which only deletes genes no longer held by anything.
+    /// </summary>
     [SubscribeLocalEvent]
-    private void OnComponentInit(Entity<GenesComponent> ent, ref ComponentInit args) =>
-        ent.Comp.GeneContainer = _container.EnsureContainer<Container>(ent, GenesComponent.GeneContainerId);
+    private void OnComponentShutdown(Entity<GenesComponent> ent, ref ComponentShutdown args)
+    {
+        foreach (var gene in ent.Comp.Genes)
+            _individualGene.ScheduleCleanup(gene);
+    }
 
     public TraitDict GetTraitsFromEnumerable(IEnumerable<EntityUid> genes) => TraitDict.Combine(genes.Select(g =>
         !TryComp<IndividualGeneComponent>(g, out var comp) ? new TraitDict() : comp.Traits));
 
     public TraitDict GetTraits(params EntityUid[] genes) => GetTraitsFromEnumerable(genes);
 
+    /// <summary>
+    /// Every trait in the entity's genome, without the class or threshold filtering done by <see cref="UpdateTraits"/>.
+    /// </summary>
+    public TraitDict GetAllTraits(Entity<GenesComponent> ent) => GetTraitsFromEnumerable(ent.Comp.Genes);
+
+    /// <summary>
+    /// The color of the entity's whole genome. See <see cref="GeneticColor"/>.
+    /// </summary>
+    public Color GetGenomeColor(Entity<GenesComponent> ent) =>
+        GeneticColor.FromTraits(GetAllTraits(ent),
+            id => _prototypeManager.TryIndex<GeneticTraitPrototype>(id, out var proto) ? proto.Hue : null);
+
+    /// <summary>
+    /// Removes a gene from a genome. The gene itself is not deleted, since other genomes may share it; the cleanup
+    /// timer deletes it later if nothing holds it.
+    /// </summary>
     public void RemoveGene(Entity<GenesComponent> ent, EntityUid gene)
     {
-        ent.Comp.Genes.Remove(gene);
-        _container.Remove(gene, ent.Comp.GeneContainer);
+        if (!ent.Comp.Genes.Remove(gene)) return;
+        Dirty(ent);
+        _individualGene.ScheduleCleanup(gene);
     }
 
+    /// <summary>
+    /// Adds a gene to a genome. The same gene entity may be in any number of genomes.
+    /// </summary>
     public void InsertGene(Entity<GenesComponent> ent, EntityUid gene)
     {
-        ent.Comp.Genes.Add(gene);
-        _container.Insert(gene, ent.Comp.GeneContainer);
+        if (!ent.Comp.Genes.Add(gene)) return;
+        Dirty(ent);
     }
 
     public void UpdateTraits(Entity<GenesComponent> entity)
@@ -52,7 +78,7 @@ public sealed partial class GenesSystem : EntitySystem
         foreach (var tk in traitsToSend.Traits.Keys.ToList())
         {
             if (!_prototypeManager.TryIndex<GeneticTraitPrototype>(tk, out var proto)) continue;
-            if (!entity.Comp.Classes.Intersect(proto.Classes).Any() || proto.Threshold < traitsToSend.Traits[tk])
+            if (!entity.Comp.Classes.Intersect(proto.Classes).Any() || proto.Threshold > traitsToSend.Traits[tk])
                 traitsToSend.Traits.Remove(tk);
         }
 
