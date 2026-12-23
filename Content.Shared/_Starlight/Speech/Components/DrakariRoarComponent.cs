@@ -13,6 +13,18 @@ namespace Content.Shared._Starlight.Speech.Components;
 public sealed partial class DrakariRoarComponent : Component
 {
     /// <summary>
+    /// Roar action granted independently of the character's role actions.
+    /// </summary>
+    [DataField(required: true)]
+    public EntProtoId Action;
+
+    /// <summary>
+    /// The action entity granted by this trait, separate from player-created emote bindings.
+    /// </summary>
+    [DataField]
+    public EntityUid? ActionEntity;
+
+    /// <summary>
     /// Minimum time between roars, shared by the action button, emote wheel, and chat.
     /// </summary>
     [DataField(required: true)]

@@ -26,6 +26,18 @@ public sealed partial class EmotesMenuSystem
 
     private static readonly ProtoId<EmotePrototype> DragonRoar = "DragonRoar";
 
+    // Antagonist assignment can replace ActionGrant, so the trait owns its roar button.
+    [SubscribeLocalEvent]
+    private void OnRoarMapInit(Entity<DrakariRoarComponent> ent, ref MapInitEvent args)
+        => _actions.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.Action);
+
+    [SubscribeLocalEvent]
+    private void OnRoarShutdown(Entity<DrakariRoarComponent> ent, ref ComponentShutdown args)
+    {
+        _actions.RemoveAction(ent.Comp.ActionEntity);
+        QueueDel(ent.Comp.ActionEntity);
+    }
+
     [SubscribeLocalEvent]
     private void OnBeforeDragonRoar(Entity<VocalComponent> ent, ref BeforeEmoteEvent args)
     {

@@ -83,6 +83,7 @@
     - !type:AddCompsEffect
       components:
         - type: DrakariRoar
+          action: ActionDrakariRoar
           cooldown: 150
           fleeTargets: DrakariRoarTargets
           fleeRadius: 6
@@ -91,9 +92,6 @@
           maxPitch: 0.99
         - type: ColdVulnerability
           multiplier: 1.1
-        - type: ActionGrant
-          actions:
-            - ActionDrakariRoar
     - !type:LanguageEffect
       languagesSpoken:
         - RunicDraconic
