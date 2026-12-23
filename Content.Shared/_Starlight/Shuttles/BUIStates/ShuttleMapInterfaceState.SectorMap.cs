@@ -20,6 +20,8 @@ public sealed partial class ShuttleMapInterfaceState
 
     public bool IsSectorTravelling;
 
+    public bool CanSectorAbort;
+
     public SectorCoordinate SectorTravelStart;
 
     public SectorCoordinate SectorTravelTarget;

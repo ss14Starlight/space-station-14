@@ -43,7 +43,8 @@ public sealed partial class ShuttleSystem
             shuttleUid,
             new EntityCoordinates(targetUid, Vector2.Zero),
             out coordinates,
-            out angle);
+            out angle,
+            zeroVelocity: false);
 
     public StartEndTime GetSectorTravelTimeWindow(FTLComponent ftl)
     {
@@ -89,6 +90,7 @@ public sealed partial class ShuttleSystem
         {
             Log.Warning($"Delaying FTL arrival for {ToPrettyString(entity.Owner)} because no approach is clear of exclusion zones.");
             ftl.FTLExclusionArrivalWarningLogged = true;
+            _console.RefreshShuttleConsoles(entity.Owner);
         }
 
         ftl.StateTime = StartEndTime.FromCurTime(_gameTiming, _ftlExclusionArrivalRetryInterval);
@@ -98,11 +100,16 @@ public sealed partial class ShuttleSystem
     public bool AbortFTLToCoordinates(EntityUid shuttleUid, EntityCoordinates coordinates)
     {
         if (!coordinates.IsValid(EntityManager) ||
-            !TryComp(shuttleUid, out FTLComponent? ftl) ||
-            ftl.State != FTLState.Travelling)
+            !TryComp(shuttleUid, out FTLComponent? ftl))
         {
             return false;
         }
+
+        if (!ftl.HasSectorTravelRoute ||
+            (ftl.State != FTLState.Travelling && ftl.State != FTLState.Arriving) ||
+            (ftl.SectorAbortInProgress &&
+                !(ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged)))
+            return false;
 
         _audio.Stop(ftl.StartupStream);
         _audio.Stop(ftl.TravelStream);
@@ -113,6 +120,9 @@ public sealed partial class ShuttleSystem
         ftl.DockOnArrival = false;
         ftl.ExcludedDockPriorityTag = null;
         ftl.RequiredDockPriorityTag = null;
+        ftl.ValidateFTLExclusionOnArrival = true;
+        ftl.FTLExclusionArrivalWarningLogged = false;
+        ftl.SectorAbortInProgress = true;
         ftl.State = FTLState.Arriving;
         ftl.StateTime = StartEndTime.FromCurTime(_gameTiming, TimeSpan.Zero);
         Dirty(shuttleUid, ftl);

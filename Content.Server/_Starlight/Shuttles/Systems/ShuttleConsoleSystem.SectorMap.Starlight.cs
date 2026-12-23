@@ -34,6 +34,7 @@ public sealed partial class ShuttleConsoleSystem
         state.SectorMinimumTravelTime = _shuttle.DefaultArrivalTime;
 
         state.IsSectorTravelling = false;
+        state.CanSectorAbort = false;
         state.SectorTravelTargetName = null;
         if (TryComp(shuttleUid, out FTLComponent? ftl) &&
             ftl.State is FTLState.Starting or FTLState.Travelling or FTLState.Arriving)
@@ -51,6 +52,10 @@ public sealed partial class ShuttleConsoleSystem
                 state.CurrentSectorPosition = ftl.SectorTravelStart;
                 state.HasSectorPosition = true;
                 state.IsSectorTravelling = true;
+                state.CanSectorAbort =
+                    ftl.State is FTLState.Travelling or FTLState.Arriving &&
+                    (!ftl.SectorAbortInProgress ||
+                        ftl is { State: FTLState.Arriving, FTLExclusionArrivalWarningLogged: true });
                 state.SectorTravelStart = ftl.SectorTravelStart;
                 state.SectorTravelTarget = ftl.SectorTravelTarget;
                 state.SectorTravelTargetName = ftl.SectorTravelTargetName;
@@ -244,28 +249,59 @@ public sealed partial class ShuttleConsoleSystem
 
         var shuttleUid = _xformQuery.GetComponent(consoleUid.Value).GridUid;
         if (!TryComp(shuttleUid, out FTLComponent? ftl) ||
-            ftl.State != FTLState.Travelling ||
             !ftl.HasSectorTravelRoute ||
+            (ftl.State != FTLState.Travelling && ftl.State != FTLState.Arriving) ||
+            (ftl.SectorAbortInProgress &&
+                !(ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged)) ||
             ftl.SectorTravelTargetMapUid is not { } targetMapUid)
             return;
 
         var sourcePosition = ftl.SectorTravelStart;
         var targetPosition = ftl.SectorTravelTarget;
-        var progress = _shuttle.GetSectorTravelProgress(ftl);
+        var progress = ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged
+            ? 1f
+            : _shuttle.GetSectorTravelProgress(ftl);
         if (!float.IsFinite(progress))
             progress = 0f;
         var routeDistance = sourcePosition.DistanceTo(targetPosition);
         if (routeDistance > 0f)
-            progress = MathF.Max(progress, MathF.Min(1f, 0.02f / routeDistance));
+        {
+            // Keep a diversion distinct from both route endpoints.
+            var minimumSeparation = MathF.Min(0.02f, routeDistance / 2f);
+            var minimumProgress = minimumSeparation / routeDistance;
+            progress = Math.Clamp(progress, minimumProgress, 1f - minimumProgress);
+        }
 
         var abortPosition = SectorCoordinate.FromVector2(Vector2.Lerp(
             sourcePosition.ToVector2(),
             targetPosition.ToVector2(),
             Math.Clamp(progress, 0f, 1f)));
         var emptyMapUid = _sectorCoordinates.GetOrCreateEmptySpaceMap(abortPosition);
+        var landingCoordinates = new EntityCoordinates(emptyMapUid, Vector2.Zero);
+        var previousTargetMapUid = _transform.GetMap(ftl.TargetCoordinates);
 
-        if (!_shuttle.AbortFTLToCoordinates(shuttleUid.Value, new EntityCoordinates(emptyMapUid, Vector2.Zero)))
+        if (!IsFTLFree(shuttleUid.Value, landingCoordinates, Angle.Zero, checkRange: false))
+        {
+            _sawmill.Error("Sector abort landing is occupied or inside an exclusion zone.");
             return;
+        }
+
+        var landingWasReserved = _sectorCoordinates.IsEmptySpaceMapReservedByShuttle(emptyMapUid, shuttleUid.Value);
+        if (!_sectorCoordinates.TryReserveEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value))
+        {
+            _sawmill.Error("Sector abort landing is already reserved.");
+            return;
+        }
+
+        if (!_shuttle.AbortFTLToCoordinates(shuttleUid.Value, landingCoordinates))
+        {
+            if (!landingWasReserved)
+                _sectorCoordinates.ReleaseEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value);
+            return;
+        }
+
+        if (previousTargetMapUid is { } oldMapUid && oldMapUid != emptyMapUid)
+            _sectorCoordinates.ReleaseEmptySpaceMapLanding(oldMapUid, shuttleUid.Value);
 
         if (HasComp<SalvageExpeditionComponent>(targetMapUid))
             _salvage.FailSalvageExpeditionFromSectorAbort(targetMapUid);

@@ -1,7 +1,9 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Server._Starlight.Shuttles.Systems;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._Starlight.Shuttles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
 using Robust.Shared.GameObjects;
@@ -73,6 +75,32 @@ public sealed class SalvageFtlInitializationTest : GameTest
 
             var outside = new EntityCoordinates(map, new Vector2(50f, 0f));
             Assert.That(consoleSystem.IsFTLExclusionFree(outside), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task EmptySectorLandingCanOnlyBeReservedByOneShuttle()
+    {
+        var server = Pair.Server;
+        var entManager = server.EntMan;
+        var mapSystem = entManager.System<SharedMapSystem>();
+        var sectorSystem = entManager.System<SectorCoordinateSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var emptyMap = sectorSystem.GetOrCreateEmptySpaceMap(new SectorCoordinate(120f, -80f));
+            var firstSourceMap = mapSystem.CreateMap(out _);
+            var secondSourceMap = mapSystem.CreateMap(out _);
+            var firstShuttle = entManager.SpawnAtPosition(null, new EntityCoordinates(firstSourceMap, Vector2.Zero));
+            var secondShuttle = entManager.SpawnAtPosition(null, new EntityCoordinates(secondSourceMap, Vector2.Zero));
+
+            Assert.That(sectorSystem.TryReserveEmptySpaceMapLanding(emptyMap, firstShuttle), Is.True);
+            Assert.That(sectorSystem.IsEmptySpaceMapReservedForOther(emptyMap, secondShuttle), Is.True);
+            Assert.That(sectorSystem.TryReserveEmptySpaceMapLanding(emptyMap, secondShuttle), Is.False);
+
+            sectorSystem.ReleaseEmptySpaceMapLanding(emptyMap, firstShuttle);
+
+            Assert.That(sectorSystem.TryReserveEmptySpaceMapLanding(emptyMap, secondShuttle), Is.True);
         });
     }
 }

@@ -185,7 +185,7 @@ public sealed partial class SectorMapScreen : BoxContainer
             _pendingTravelTime = 0f;
         }
 
-        var canAbort = state is { HasSectorPosition: true, IsSectorTravelling: true, FTLState: FTLState.Travelling };
+        var canAbort = state is { HasSectorPosition: true, IsSectorTravelling: true, CanSectorAbort: true };
         _jumpButton.Visible = !canAbort;
         _abortButton.Visible = canAbort;
         _abortButton.Disabled = !canAbort;

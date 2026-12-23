@@ -213,7 +213,12 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     /// <summary>
     /// Returns true if the spot is free to be FTLd to (not close to any objects and in range).
     /// </summary>
-    public bool FTLFree(EntityUid shuttleUid, EntityCoordinates coordinates, Angle angle, List<ShuttleExclusionObject>? exclusionZones)
+    public bool FTLFree(
+        EntityUid shuttleUid,
+        EntityCoordinates coordinates,
+        Angle angle,
+        List<ShuttleExclusionObject>? exclusionZones,
+        bool checkRange = true) // Starlight
     {
         if (!_physicsQuery.TryGetComponent(shuttleUid, out var shuttlePhysics) ||
             !TryComp(shuttleUid, out TransformComponent? shuttleXform))
@@ -224,8 +229,6 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         // Just checks if any grids inside of a buffer range at the target position.
         _grids.Clear();
         var mapCoordinates = XformSystem.ToMapCoordinates(coordinates);
-
-        var ourPos = Maps.GetGridPosition((shuttleUid, shuttlePhysics, shuttleXform));
 
         // This is the already adjusted position
         var targetPosition = mapCoordinates.Position;
@@ -238,18 +241,22 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         }
 
         // Starlight - start
-        var targetMapUid = Maps.GetMapOrInvalid(mapCoordinates.MapId);
-        if (shuttleXform.MapUid is { } sourceMapUid &&
-            sourceMapUid != targetMapUid &&
-            TryComp<SectorMapLocationComponent>(sourceMapUid, out var sourceSector) &&
-            TryComp<SectorMapLocationComponent>(targetMapUid, out var targetSector))
+        if (checkRange)
         {
-            if (sourceSector.Coordinates.DistanceTo(targetSector.Coordinates) > GetFTLRange(shuttleUid))
+            var ourPos = Maps.GetGridPosition((shuttleUid, shuttlePhysics, shuttleXform));
+            var targetMapUid = Maps.GetMapOrInvalid(mapCoordinates.MapId);
+            if (shuttleXform.MapUid is { } sourceMapUid &&
+                sourceMapUid != targetMapUid &&
+                TryComp<SectorMapLocationComponent>(sourceMapUid, out var sourceSector) &&
+                TryComp<SectorMapLocationComponent>(targetMapUid, out var targetSector))
+            {
+                if (sourceSector.Coordinates.DistanceTo(targetSector.Coordinates) > GetFTLRange(shuttleUid))
+                    return false;
+            }
+            else if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid))
+            {
                 return false;
-        }
-        else if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid))
-        {
-            return false;
+            }
         }
         // Starlight - end
 

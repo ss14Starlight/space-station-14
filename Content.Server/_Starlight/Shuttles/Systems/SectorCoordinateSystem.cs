@@ -70,6 +70,10 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         => RemComp<SectorMapLocationComponent>(ent.Owner);
 
     [SubscribeLocalEvent]
+    private void OnFtlComponentShutdown(Entity<FTLComponent> ent, ref ComponentShutdown args)
+        => ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner);
+
+    [SubscribeLocalEvent]
     private void OnCentralCommandCoordinateDiskStartup(
         Entity<CentralCommandCoordinateDiskComponent> ent,
         ref ComponentStartup args)
@@ -245,7 +249,8 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
                 GetNetEntity(mapUid),
                 location.Coordinates,
                 GetDestinationName(location, metadata),
-                _shuttle.CanFTLTo(shuttleUid, map.MapId, consoleUid),
+                !IsEmptySpaceMapReservedForOther(mapUid, shuttleUid) &&
+                    _shuttle.CanFTLTo(shuttleUid, map.MapId, consoleUid),
                 false));
         }
 
@@ -396,6 +401,41 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         Dirty(mapUid, destination);
         _metaData.SetEntityName(mapUid, Loc.GetString("sector-map-open-space"));
         return mapUid;
+    }
+
+    public bool IsEmptySpaceMapReservedForOther(EntityUid mapUid, EntityUid shuttleUid)
+        => TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+            emptyMap.ReservedForShuttle is { } reserved && reserved != shuttleUid;
+
+    public bool IsEmptySpaceMapReservedByShuttle(EntityUid mapUid, EntityUid shuttleUid)
+        => TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+            emptyMap.ReservedForShuttle == shuttleUid;
+
+    public bool TryReserveEmptySpaceMapLanding(EntityUid mapUid, EntityUid shuttleUid)
+    {
+        if (!TryComp(mapUid, out EmptySectorMapComponent? emptyMap) ||
+            IsEmptySpaceMapReservedForOther(mapUid, shuttleUid))
+            return false;
+
+        emptyMap.ReservedForShuttle = shuttleUid;
+        return true;
+    }
+
+    public void ReleaseEmptySpaceMapLanding(EntityUid mapUid, EntityUid shuttleUid)
+    {
+        if (TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+            emptyMap.ReservedForShuttle == shuttleUid)
+        {
+            emptyMap.ReservedForShuttle = null;
+        }
+    }
+
+    private void ReleaseEmptySpaceMapLandingReservationForShuttle(EntityUid shuttleUid)
+    {
+        var query = AllEntityQuery<EmptySectorMapComponent>();
+        while (query.MoveNext(out var mapUid, out var emptyMap))
+            if (emptyMap.ReservedForShuttle == shuttleUid)
+                emptyMap.ReservedForShuttle = null;
     }
 
     public override void Update(float frameTime)

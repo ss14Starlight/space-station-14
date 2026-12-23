@@ -7,4 +7,6 @@ public sealed partial class FTLComponent
     public bool ValidateFTLExclusionOnArrival;
 
     public bool FTLExclusionArrivalWarningLogged;
+
+    public bool SectorAbortInProgress;
 }

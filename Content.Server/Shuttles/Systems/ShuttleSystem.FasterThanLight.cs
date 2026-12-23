@@ -521,15 +521,13 @@ public sealed partial class ShuttleSystem
     /// <summary>
     ///  Shuttle arrived.
     /// </summary>
-    private void UpdateFTLArriving(Entity<FTLComponent, ShuttleComponent> entity)
+    private bool UpdateFTLArriving(Entity<FTLComponent, ShuttleComponent> entity) // Starlight
     {
         var uid = entity.Owner;
         var xform = _xformQuery.GetComponent(uid);
         var body = _physicsQuery.GetComponent(uid);
         var comp = entity.Comp1;
         var validateFTLExclusion = comp.ValidateFTLExclusionOnArrival; // Starlight
-        DoTheDinosaur(xform);
-        _dockSystem.SetDockBolts(entity, false);
 
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
         _physics.SetAngularVelocity(uid, 0f, body: body);
@@ -537,9 +535,6 @@ public sealed partial class ShuttleSystem
         var target = entity.Comp1.TargetCoordinates;
 
         MapId mapId;
-
-        QueueDel(entity.Comp1.VisualizerEntity);
-        entity.Comp1.VisualizerEntity = null;
 
         // Starlight - start
         if (!IsValidFTLTarget(target))
@@ -593,7 +588,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     DelayFTLArrivalForExclusion(entity);
-                    return;
+                    return false;
                 }
             }
             else
@@ -611,7 +606,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     DelayFTLArrivalForExclusion(entity);
-                    return;
+                    return false;
                 }
             }
             // Starlight edit End
@@ -679,7 +674,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     DelayFTLArrivalForExclusion(entity);
-                    return;
+                    return false;
                 }
             }
             else
@@ -706,10 +701,17 @@ public sealed partial class ShuttleSystem
             else
             {
                 DelayFTLArrivalForExclusion(entity);
-                return;
+                return false;
             }
             // Starlight - end
         }
+
+        // Starlight - start
+        DoTheDinosaur(xform);
+        _dockSystem.SetDockBolts(entity, false);
+        QueueDel(comp.VisualizerEntity);
+        comp.VisualizerEntity = null;
+        // Starlight - end
 
         if (_physicsQuery.TryGetComponent(uid, out body))
         {
@@ -750,6 +752,7 @@ public sealed partial class ShuttleSystem
 
         var ftlEvent = new FTLCompletedEvent(uid, _mapSystem.GetMap(mapId));
         RaiseLocalEvent(uid, ref ftlEvent, true);
+        return true;
     }
 
     private void UpdateFTLCooldown(Entity<FTLComponent, ShuttleComponent> entity)
@@ -858,7 +861,11 @@ public sealed partial class ShuttleSystem
                 // Arrived
                 case FTLState.Arriving:
                     {
-                        UpdateFTLArriving(entity);
+                        // Starlight - start
+                        if (!UpdateFTLArriving(entity))
+                            break;
+                        // Starlight - end
+
                         var shakers = _plr.Sessions.Where(session =>
                             session.AttachedEntity is not null &&
                             Transform(session.AttachedEntity.Value).GridUid == uid);
@@ -1065,7 +1072,8 @@ public sealed partial class ShuttleSystem
         EntityCoordinates targetCoordinates,
         out EntityCoordinates coordinates, out Angle angle,
         float minOffset = 0f, float maxOffset = 64f,
-        TransformComponent? xform = null, TransformComponent? targetXform = null)
+        TransformComponent? xform = null, TransformComponent? targetXform = null,
+        bool zeroVelocity = true) // Starlight
     {
         DebugTools.Assert(minOffset < maxOffset);
         coordinates = EntityCoordinates.Invalid;
@@ -1153,7 +1161,8 @@ public sealed partial class ShuttleSystem
         // Now we have a targetAABB. This has already been expanded to account for our fat ass.
         Vector2 spawnPos;
 
-        if (TryComp<PhysicsComponent>(shuttleUid, out var shuttleBody))
+        var hasShuttleBody = TryComp<PhysicsComponent>(shuttleUid, out var shuttleBody); // Starlight
+        if (zeroVelocity && hasShuttleBody) // Starlight
         {
             _physics.SetLinearVelocity(shuttleUid, Vector2.Zero, body: shuttleBody);
             _physics.SetAngularVelocity(shuttleUid, 0f, body: shuttleBody);

@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Shuttles.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Shared.Shuttles.Components;
@@ -164,6 +165,17 @@ public sealed partial class ShuttleConsoleSystem
         // Client sends the "adjusted" coordinates and we adjust it back to get the actual transform coordinates.
         var adjustedCoordinates = targetCoordinates.Offset(targetAngle.RotateVec(-shuttlePhysics.LocalCenter));
 
+        // Starlight - start
+        var destinationMapUid = _mapSystem.GetMap(targetMap);
+        var reserveEmptySectorMap = HasComp<EmptySectorMapComponent>(destinationMapUid);
+        if (reserveEmptySectorMap &&
+            !_sectorCoordinates.TryReserveEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value))
+        {
+            _sawmill.Error("Sector landing is already reserved.");
+            return;
+        }
+        // Starlight - end
+
         var tagEv = new FTLTagEvent();
         RaiseLocalEvent(shuttleUid.Value, ref tagEv);
 
@@ -172,9 +184,12 @@ public sealed partial class ShuttleConsoleSystem
 
         // Starlight - start
         if (!_shuttle.FTLToCoordinates(shuttleUid.Value, shuttleComp, adjustedCoordinates, targetAngle))
+        {
+            if (reserveEmptySectorMap)
+                _sectorCoordinates.ReleaseEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value);
             return;
+        }
 
-        var destinationMapUid = _mapSystem.GetMap(targetMap);
         if (_sectorCoordinates.ConsumeCoordinateDiskForDestination(ent.Owner, destinationMapUid))
             RefreshShuttleConsoles(shuttleUid.Value);
         // Starlight - end
