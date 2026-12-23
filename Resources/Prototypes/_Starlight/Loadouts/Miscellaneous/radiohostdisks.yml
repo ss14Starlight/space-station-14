@@ -8,12 +8,14 @@
         role: JobCaptain
         time: 18000
   storage:
-    back: CDAdvertCaptainTraining
+    back:
+    - CDAdvertCaptainTraining
 
 - type: loadout
   id: DiskBillMovie
   storage:
-    back: CDAdvertBillMovie
+    back:
+    - CDAdvertBillMovie
 
 - type: loadout
   id: DiskCargoniaRecruitment
@@ -21,10 +23,11 @@
     - !type:JobRequirementLoadoutEffect
       requirement:
         !type:DepartmentTimeRequirement
-        department: cargo
+        department: Cargo
         time: 72000
   storage:
-    back: CDAdvertCargoniaRecruitment
+    back:
+    - CDAdvertCargoniaRecruitment
 
 - type: loadout
   id: DiskChemistAdvert
@@ -32,28 +35,33 @@
     - !type:JobRequirementLoadoutEffect
       requirement:
         !type:RoleTimeRequirement
-        role: jobChemist
+        role: JobChemist
         time: 18000
   storage:
-    back: CDAdvertChemistryAdvert
+    back:
+    - CDAdvertChemistryAdvert
 
 - type: loadout
   id: DiskDanitosBurritos
   storage:
-    back: CDAdvertDanitosBurritos
+    back:
+    - CDAdvertDanitosBurritos
 
 # Vinyl Disks
 - type: loadout
   id: DiskAirportLounge
   storage:
-    back: VinylAirportLounge
+    back:
+    - VinylAirportLounge
 
 - type: loadout
   id: DiskBoogiePart
   storage:
-    back: VinylBoogiePart
+    back:
+    - VinylBoogiePart
 
 - type: loadout
   id: DiskBurnTheWorldWaltz
   storage:
-    back: VinylBurnTheWorldWaltz
+    back:
+    - VinylBurnTheWorldWaltz
