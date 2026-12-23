@@ -1,11 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Added handheld engineering radio, added to engineers loadout(you can take them or not) and their lockers.
-    type: Add
-  id: 411186
-  time: '2026-12-06T20:27:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7657
 - author: STARLIGHT TEAM
   changes:
   - message: Fixed vocal cyber tongue allowing you to mimic other humanoid species their vocals again.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411585
   time: '2026-12-23T11:07:30.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Talirson
+  changes:
+  - message: After spending a frankly exorbitant amount of money on the most cutting edge R&D that the starlight sector has to offer, the ITG has now managed to add a pair of hinges to the protective lenses of their scrapper glasses; the flash protective lenses can now be flipped up or down depending on need, and it seems to be a particularly popular change among species that can see in the dark.
+    type: Tweak
+  id: 411586
+  time: '2026-12-23T11:07:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7929
 Order: -1
