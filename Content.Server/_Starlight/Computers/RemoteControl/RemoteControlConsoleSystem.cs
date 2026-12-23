@@ -578,7 +578,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             || (_container.TryGetContainingContainer(brain, out var container)
                 && container.Owner == target);
 
-    public void RefreshRemoteConsoleStates(EntityUid remoteEntity)
+    private void RefreshRemoteConsoleStates(EntityUid remoteEntity)
     {
         var query = EntityQueryEnumerator<RemoteControlConsoleComponent>();
         while (query.MoveNext(out var consoleUid, out var console))
@@ -1079,7 +1079,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         EntityManager.System<SharedDragDropSystem>().TryPerformDragDrop(
             remoteEntity,
             GetEntity(args.Dragged),
-            GetEntity(args.Target));
+            GetEntity(args.Target),
+            args.Actor);
         RefreshRemoteState(uid, component, remoteEntity);
     }
 

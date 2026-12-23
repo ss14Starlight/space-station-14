@@ -30,6 +30,8 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
+using Content.Shared.Vehicle.Components;
+using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
@@ -61,6 +63,14 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
             parent: AiInterfaceCube
             components:
             -   type: RemoteControlBrain
+        -   type: entity
+            id: RemoteControlBorgMovementTestHumanoidOnlyMech
+            parent: MechRipleyFilled
+            components:
+            -   type: Vehicle
+                operatorWhitelist:
+                    components:
+                    - HumanoidAppearance
         """;
 
     protected override string PlayerPrototype => "RemoteControlBorgMovementTestAI";
@@ -334,6 +344,76 @@ public sealed class RemoteControlBorgMovementTest : MovementTest
                 }
             });
             await RunTicks(1);
+        }
+    }
+
+    [Test]
+    public async Task RemoteVehicleEntryDenialIsDeliveredToController()
+    {
+        var popupCapture = Client.System<RemoteControlPopupTestSystem>();
+        await Client.WaitAssertion(popupCapture.Clear);
+
+        EntityUid? map = null;
+        EntityUid consoleUid = default;
+        NetEntity vehicleNet = default;
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                map = Server.System<SharedMapSystem>().CreateMap(out var mapId);
+                var coordinates = new MapCoordinates(0, 0, mapId);
+                var borg = SpawnBorg(new EntityCoordinates(map.Value, 0, 0), out var brain);
+                var vehicle = SEntMan.Spawn(
+                    "RemoteControlBorgMovementTestHumanoidOnlyMech",
+                    coordinates);
+                vehicleNet = SEntMan.GetNetEntity(vehicle);
+                consoleUid = SEntMan.Spawn("RemoteControlConsole", coordinates);
+                var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(consoleUid);
+                console.RemoteBrain = brain;
+                console.Controller = SPlayer;
+                console.Users.Add(SPlayer);
+
+                var remoteControl = Server.System<RemoteControlConsoleSystem>();
+                Assert.That(remoteControl.TryGetRemoteEntity((consoleUid, console), out var controlledEntity), Is.True);
+                Assert.That(controlledEntity, Is.EqualTo(borg));
+                Assert.That(remoteControl.CanRemoteControlledEntityAct(borg), Is.True);
+                Assert.That(Server.System<VehicleSystem>().CanOperate(
+                    (vehicle, SEntMan.GetComponent<VehicleComponent>(vehicle)), borg), Is.False);
+
+                SEntMan.EventBus.RaiseLocalEvent(consoleUid, new RemoteControlDragDropMessage
+                {
+                    Actor = SPlayer,
+                    Entity = SEntMan.GetNetEntity(consoleUid),
+                    UiKey = RemoteControlUIKey.Key,
+                    Dragged = SEntMan.GetNetEntity(borg),
+                    Target = vehicleNet,
+                });
+            });
+
+            await RunTicks(5);
+            await Client.WaitAssertion(() =>
+            {
+                var popup = popupCapture.LastPopup;
+                Assert.That(popup, Is.Not.Null);
+                Assert.That(popup!.Uid, Is.EqualTo(vehicleNet));
+            });
+        }
+        finally
+        {
+            if (map is { } mapUid)
+            {
+                await Server.WaitPost(() =>
+                {
+                    if (SEntMan.TryGetComponent<RemoteControlConsoleComponent>(consoleUid, out var console))
+                    {
+                        console.Controller = null;
+                        console.Users.Remove(SPlayer);
+                    }
+
+                    SEntMan.DeleteEntity(mapUid);
+                });
+            }
         }
     }
 
