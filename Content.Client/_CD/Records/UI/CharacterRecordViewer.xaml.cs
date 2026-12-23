@@ -17,9 +17,12 @@ namespace Content.Client._CD.Records.UI;
 [GenerateTypedNameReferences]
 public sealed partial class CharacterRecordViewer : FancyWindow
 {
+    #region Starlight
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     private readonly SpriteSystem _spriteSystem;
+    private Dictionary<uint, CharacterRecordConsoleState.CharacterInfo> _lastCharacterList = new();
+    #endregion
 
     public struct CharacterListMetadata
     {
@@ -73,8 +76,10 @@ public sealed partial class CharacterRecordViewer : FancyWindow
     public CharacterRecordViewer()
     {
         RobustXamlLoader.Load(this);
+        // Starlight-start: job icon textures
         IoCManager.InjectDependencies(this);
         _spriteSystem = _entManager.System<SpriteSystem>();
+        // Starlight-end
 
         // There is no reason why we can't just steal the StationRecordFilter class.
         // If wizden adds a new kind of filtering we want to replicate it here.
@@ -204,6 +209,7 @@ public sealed partial class CharacterRecordViewer : FancyWindow
         OnClose += () => _historyEntryDialog?.Close();
     }
 
+    #region Starlight
     private Texture? GetJobIconTexture(string? jobIconId)
     {
         if (string.IsNullOrEmpty(jobIconId))
@@ -213,6 +219,7 @@ public sealed partial class CharacterRecordViewer : FancyWindow
             ? _spriteSystem.Frame0(proto.Icon)
             : null;
     }
+    #endregion
 
     // If we are using wizden's class we might as well use their localization.
     private string GetTypeFilterLocals(StationRecordFilterType type)
@@ -250,25 +257,24 @@ public sealed partial class CharacterRecordViewer : FancyWindow
         _isPopulating = false;
     }
 
+    // Starlight-start: refresh list rows when live role details change.
     private bool CharacterListNeedsRepopulating(IReadOnlyDictionary<uint, CharacterRecordConsoleState.CharacterInfo> newKeys)
     {
-        var newCount = newKeys.Count;
-        if (newCount != CharacterListing.Count)
+        if (newKeys.Count != CharacterListing.Count || newKeys.Count != _lastCharacterList.Count)
             return true;
 
-        // Given that there is the same number of keys in the dictionary as in items in the listing, they are not equal
-        // if and only if there exists a key in the listing that is not in the dictionary
-        foreach (var item in CharacterListing)
+        foreach (var (key, info) in newKeys)
         {
-            var key = ((CharacterListMetadata)item.Metadata!).CharacterRecordKey;
-            if (!newKeys.ContainsKey(key))
-            {
+            if (!_lastCharacterList.TryGetValue(key, out var old) ||
+                old.CharacterDisplayName != info.CharacterDisplayName ||
+                old.StationRecordKey != info.StationRecordKey ||
+                old.JobIcon != info.JobIcon)
                 return true;
-            }
         }
 
         return false;
     }
+    // Starlight-end
 
     public void UpdateState(CharacterRecordConsoleState state)
     {
@@ -344,11 +350,10 @@ public sealed partial class CharacterRecordViewer : FancyWindow
             _isPopulating = true;
 
             CharacterListing.Clear();
+            _selectedListingKey = null; // Starlight: restore selection after rebuilding the listing.
 
-            // Add the records to the listing in a sorted order. There is probably are faster way of doing this, but
-            // this is not really a hot code path.
+            // Starlight-start: add job icons and remember the displayed values for live updates.
             state.CharacterList
-                // The items in this tuple are as follows: (name of character, CharacterListMetadata, jobIcon)
                 .Select(r
                     => (CharacterName: r.Value.CharacterDisplayName,
                         Metadata: new CharacterListMetadata() { CharacterRecordKey = r.Key, StationRecordKey = r.Value.StationRecordKey },
@@ -356,6 +361,9 @@ public sealed partial class CharacterRecordViewer : FancyWindow
                 .OrderBy(r => r.CharacterName)
                 .ToList()
                 .ForEach(r => CharacterListing.AddItem(r.CharacterName, icon: GetJobIconTexture(r.JobIcon), metadata: r.Metadata, iconScale: 2f));
+
+            _lastCharacterList = state.CharacterList.ToDictionary(pair => pair.Key, pair => pair.Value);
+            // Starlight-end
 
             _isPopulating = false;
         }
@@ -379,6 +387,14 @@ public sealed partial class CharacterRecordViewer : FancyWindow
         RecordContainerStatus.Visible = false;
         RecordContainer.Visible = true;
 
+        // Starlight-start: always update role details, even for the same selected record.
+        var record = state.SelectedRecord!;
+        RecordContainerJob.Text = record.JobTitle;
+        var jobIconTexture = GetJobIconTexture(record.JobIcon);
+        RecordContainerJobIcon.Texture = jobIconTexture;
+        RecordContainerJobIcon.Visible = jobIconTexture != null;
+        // Starlight-end
+
         // Do not needlessly reload the record if not needed. This is mainly done to prevent a bug in the admin record viewer
         // AND the admin record filter.
         var sameRecord = state.SelectedIndex == _openRecordKey;
@@ -389,17 +405,12 @@ public sealed partial class CharacterRecordViewer : FancyWindow
 
         _openRecordKey = state.SelectedIndex;
 
-        var record = state.SelectedRecord!;
         var cr = record.PRecords;
 
         // Basic info
         RecordContainerName.Text = record.Name;
         var unknown = Loc.GetString("cd-character-records-viewer-unknown"); // Starlight
         RecordContainerAge.Text = record.Age > 0 ? record.Age.ToString() : unknown; // Starlight-edit: e.g. K9s
-        RecordContainerJob.Text = record.JobTitle;
-        var jobIconTexture = GetJobIconTexture(record.JobIcon);
-        RecordContainerJobIcon.Texture = jobIconTexture;
-        RecordContainerJobIcon.Visible = jobIconTexture != null;
         RecordContainerGender.Text = record.Gender.ToString();
         RecordContainerSpecies.Text = record.Species;
         RecordContainerHeight.Text = cr.Height > 0 ? cr.Height + " " + UnitConversion.GetImperialDisplayLength(cr.Height) : unknown; // Starlight-edit
