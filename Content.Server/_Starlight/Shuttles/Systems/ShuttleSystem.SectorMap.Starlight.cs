@@ -13,6 +13,9 @@ public sealed partial class ShuttleSystem
 {
     [Dependency] private SectorCoordinateSystem _sectorCoordinates = default!;
 
+    private const int FTLExclusionProximityAttempts = 16;
+    private static readonly TimeSpan _ftlExclusionArrivalRetryInterval = TimeSpan.FromSeconds(1);
+
     public bool CacheSectorTravelRoute(EntityUid shuttleUid, EntityUid sourceMapUid, EntityUid targetMapUid)
     {
         if (!TryComp(shuttleUid, out FTLComponent? ftl) ||
@@ -58,6 +61,39 @@ public sealed partial class ShuttleSystem
 
     public float GetSectorTravelProgress(FTLComponent ftl)
         => GetSectorTravelTimeWindow(ftl).ProgressAt(_gameTiming.CurTime);
+
+    private bool TryGetFTLProximityOutsideExclusions(
+        EntityUid shuttleUid,
+        EntityCoordinates targetCoordinates,
+        out EntityCoordinates coordinates,
+        out Angle angle)
+    {
+        coordinates = EntityCoordinates.Invalid;
+        angle = Angle.Zero;
+        for (var attempt = 0; attempt < FTLExclusionProximityAttempts; attempt++)
+        {
+            if (!TryGetFTLProximity(shuttleUid, targetCoordinates, out coordinates, out angle))
+                return false;
+
+            if (_console.IsFTLExclusionFree(coordinates))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void DelayFTLArrivalForExclusion(Entity<FTLComponent, ShuttleComponent> entity)
+    {
+        var ftl = entity.Comp1;
+        if (!ftl.FTLExclusionArrivalWarningLogged)
+        {
+            Log.Warning($"Delaying FTL arrival for {ToPrettyString(entity.Owner)} because no approach is clear of exclusion zones.");
+            ftl.FTLExclusionArrivalWarningLogged = true;
+        }
+
+        ftl.StateTime = StartEndTime.FromCurTime(_gameTiming, _ftlExclusionArrivalRetryInterval);
+        Dirty(entity.Owner, ftl);
+    }
 
     public bool AbortFTLToCoordinates(EntityUid shuttleUid, EntityCoordinates coordinates)
     {

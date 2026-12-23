@@ -329,11 +329,12 @@ public sealed partial class ShuttleConsoleSystem
             fallbackCoordinates: approachCoordinates,
             fallbackAngle: approachAngle);
 
-        if (!HasComp<FTLComponent>(shuttleUid) ||
-            Transform(targetGrid).MapUid is not { } destinationMapUid ||
-            !_sectorCoordinates.ConsumeCoordinateDiskForDestination(consoleUid, destinationMapUid))
+        if (!TryComp(shuttleUid, out FTLComponent? ftl) ||
+            Transform(targetGrid).MapUid is not { } destinationMapUid)
             return;
 
-        RefreshShuttleConsoles(shuttleUid);
+        ftl.ValidateFTLExclusionOnArrival = true;
+        if (_sectorCoordinates.ConsumeCoordinateDiskForDestination(consoleUid, destinationMapUid))
+            RefreshShuttleConsoles(shuttleUid);
     }
 }
