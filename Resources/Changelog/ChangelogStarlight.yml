@@ -1,20 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Silica) Added Station Goals console to Bridge.
-    type: Add
-  id: 411176
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Moved Shipyard console to Captain's room.
-    type: Tweak
-  id: 411177
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
   - message: (Silica) Fixed the Disposals tagger for the disposal bin by the Chief Engineer office.
     type: Fix
   id: 411178
@@ -2799,4 +2785,18 @@ Entries:
   id: 411575
   time: '2026-12-22T20:30:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Scarletlightweaver.
+  changes:
+  - message: Added 2 unique things to the Drakari! Roar and language.
+    type: Add
+  id: 411576
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: Scarletlightweaver.
+  changes:
+  - message: Added Drakari trait back.
+    type: Add
+  id: 411577
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
 Order: -1
