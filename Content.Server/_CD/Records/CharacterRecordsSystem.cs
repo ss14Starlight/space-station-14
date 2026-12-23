@@ -130,7 +130,7 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
         TryComp<DnaComponent>(player, out var dnaComponent);
 
         var jobTitle = jobPrototype.LocalizedName;
-        var jobIcon = jobPrototype.Icon; // Starlight
+        string jobIcon = jobPrototype.Icon; // Starlight
 
         // Cross-reference the station data so we can keep the runtime record in sync.
         var stationRecordsKey = FindStationRecordsKey(player);
