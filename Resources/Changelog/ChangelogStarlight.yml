@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Added the xenoborg crystal!
-    type: Add
-  id: 411197
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Added the xenoborg extractor which can produce the xenoborg crystal.
     type: Add
   id: 411198
@@ -2799,4 +2792,11 @@ Entries:
   id: 411596
   time: '2026-12-23T23:22:05.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7905
+- author: Sparlight
+  changes:
+  - message: Fixed modular eyewear seeming to float off of K9 and corgi heads.
+    type: Fix
+  id: 411597
+  time: '2026-12-23T23:52:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7955
 Order: -1
