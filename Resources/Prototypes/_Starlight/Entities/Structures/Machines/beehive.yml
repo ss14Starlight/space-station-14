@@ -1,5 +1,5 @@
 - type: entity
-  id: StructureBeehiveNew
+  id: StructureApiary
   parent: BaseStructure
   name: apiary
   description: A beehive that can mix honey and chemicals.

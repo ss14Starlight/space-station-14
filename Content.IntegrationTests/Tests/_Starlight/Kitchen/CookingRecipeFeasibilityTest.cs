@@ -117,7 +117,7 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
         {
             await Server.WaitAssertion(() =>
             {
-                var device = SEntity<CookingDeviceComponent>(SSpawnAtPosition("StructureBeehiveNew", _coordinates));
+                var device = SEntity<CookingDeviceComponent>(SSpawnAtPosition("StructureApiary", _coordinates));
                 deviceUid = device.Owner;
                 honeydropUid = SSpawnAtPosition("Honeydrop", _coordinates);
 

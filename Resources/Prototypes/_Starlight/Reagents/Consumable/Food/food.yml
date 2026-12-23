@@ -264,7 +264,7 @@
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
       - !type:SatiateHunger
-        factor: 6.0
+        factor: 2.0
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]

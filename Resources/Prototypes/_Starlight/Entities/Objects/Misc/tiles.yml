@@ -820,7 +820,7 @@
     state: honeycomb
   - type: Item
     sprite: _Starlight/Objects/Tiles/tiles.rsi
-    heldPrefix: honeycomb
+    heldPrefix: darkwood
   - type: FloorTile
     outputs:
       - Plating

@@ -82,6 +82,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             (string phrase) =>
             {
                 if (Deleted(performer)
+                    || !_actionBlocker.CanConsciouslyPerformAction(performer)
                     || !TryComp<ActorComponent>(performer, out var currentActor)
                     || currentActor.PlayerSession.AttachedEntity != performer
                     || !TryComp<VespuliTraceActionComponent>(performer, out var component))
