@@ -428,6 +428,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         }
 
         var currentTick = instrument.Renderer.SequencerTick;
+        var releases = CountLeadingReleases(midiEvents); // Starlight-edit
 
         // ReSharper disable once ForCanBeConvertedToForeach
         for (uint i = 0; i < midiEvents.Count; i++)
@@ -445,7 +446,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
             // The order of events with the same timestamp is undefined in Fluidsynth's sequencer...
             // Therefore we add the event index to the scheduled time to ensure every event has an unique timestamp.
-            instrument.Renderer?.ScheduleMidiEvent(ev, scheduled+i, true);
+            instrument.Renderer?.ScheduleMidiEvent(ev, scheduled + (i < releases ? 0 : i - releases), true); // Starlight-edit
         }
     }
 

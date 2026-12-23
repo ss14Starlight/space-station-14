@@ -123,6 +123,9 @@ public sealed partial class InstrumentSystem
     {
         var events = new List<RobustMidiEvent>();
 
+        if (tick > 0)
+            tick--;
+
         for (byte channel = 0; channel < RobustMidiEvent.MaxChannels; channel++)
         {
             if ((instrument.PendingChannelsOff & (1 << channel)) != 0)
