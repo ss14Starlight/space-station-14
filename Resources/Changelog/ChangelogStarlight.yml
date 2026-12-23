@@ -1,13 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Silica) Fixed the Disposals tagger for the disposal bin by the Chief Engineer office.
-    type: Fix
-  id: 411178
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
   - message: (Silica) Fixed a missing air vent in GenPop.
     type: Fix
   id: 411179
@@ -2799,4 +2792,11 @@ Entries:
   id: 411577
   time: '2026-12-23T09:54:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: VBlankFF
+  changes:
+  - message: Artifact segments are more likely to be large. Akashics are possible again.
+    type: Tweak
+  id: 411578
+  time: '2026-12-23T10:20:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7944
 Order: -1
