@@ -2,10 +2,10 @@
   parent: BaseAction
   id: FelionoidPounce
   name: "[color=orange]Pounce[/color]"
-  description: Wind up for 1 second before leaping toward a location and tackling creatures hit along the way.
+  description: Wind up for 1 second before leaping toward a location and tackling creatures hit along the way. Makes tired and can not be used while very tired.
   components:
   - type: Action
-    useDelay: 20
+    useDelay: 10
     itemIconStyle: BigAction
     icon:
       sprite: _Starlight/Interface/Actions/actions_pounce.rsi
@@ -13,7 +13,7 @@
   - type: LimitedCharges
     maxCharges: 1
   - type: AutoRecharge
-    rechargeDuration: 20
+    rechargeDuration: 10
   - type: TargetAction
     checkCanAccess: false
     range: 20

@@ -4,7 +4,8 @@ using Content.Shared.Actions;
 using Content.Shared._Starlight.Actions.Components;
 using Content.Shared._Starlight.Actions.Events;
 using Content.Shared._Starlight.Computers.RemoteControl;
-using Content.Shared.Charges.Systems;
+using Content.Shared._Starlight.Tiredness.Components;
+using Content.Shared._Starlight.Tiredness.Systems;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -13,14 +14,20 @@ using Content.Shared.DoAfter;
 using Content.Shared.Effects;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
+using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Map;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Actions.EntitySystems;
@@ -29,23 +36,59 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedActionsSystem _action = default!;
-    [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedColorFlashEffectSystem _colorFlash = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedStaminaSystem _stamina = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private MeleeSoundSystem _meleeSound = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedTirednessSystem _tiredness = default!;
     [Dependency] private ThrownItemSystem _thrown = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private static readonly TimeSpan _pounceTimeout = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan _pounceAttemptTirednessCost = TimeSpan.FromMinutes(2.5);
+    private static readonly TimeSpan _pounceKnockdownTirednessCost = TimeSpan.FromMinutes(2.5);
+    private static readonly TimeSpan _failedPounceStunDuration = TimeSpan.FromMilliseconds(500);
+    private const float HumanPounceChance = 1f;
+    private const float CycloritePounceChance = 0.5f;
+    private static readonly EntProtoId _humanPrototype = "MobHuman";
+    private static readonly EntProtoId _cycloritePrototype = "MobCyclorite";
+    private float _humanMass;
+    private float _cycloriteMass;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        _humanMass = GetPrototypeFixtureMass(_prototypes.Index(_humanPrototype));
+        _cycloriteMass = GetPrototypeFixtureMass(_prototypes.Index(_cycloritePrototype));
+    }
+
+    private float GetPrototypeFixtureMass(EntityPrototype prototype)
+    {
+        if (!prototype.TryComp<FixturesComponent>(out var fixtures, EntityManager.ComponentFactory))
+            throw new InvalidOperationException($"Entity prototype {prototype.ID} is missing its fixtures component.");
+
+        var mass = 0f;
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (fixture.Density <= 0f)
+                continue;
+
+            mass += FixtureSystem.GetMassData(fixture.Shape, fixture.Density).Mass;
+        }
+
+        return mass;
+    }
 
     [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, FelionoidPounceComponent comp, ComponentStartup ev)
@@ -68,7 +111,8 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         var uid = ev.Performer;
         if (!TryComp<FelionoidPounceComponent>(uid, out var comp)
-            || comp.Pouncing)
+            || comp.Pouncing
+            || IsTirednessMaxed(uid))
             return;
 
         var target = _transform.ToMapCoordinates(ev.Target);
@@ -89,6 +133,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             return;
 
         ev.Handled = true;
+        AddPounceTiredness(uid, _pounceAttemptTirednessCost);
     }
 
     [SubscribeLocalEvent]
@@ -98,8 +143,8 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (args.Cancelled || !TryPounce(ent.Owner, ent.Comp, args.Destination))
-            RefundPounce(ent.Comp);
+        if (!args.Cancelled)
+            TryPounce(ent.Owner, ent.Comp, args.Destination);
     }
 
     [SubscribeLocalEvent]
@@ -133,9 +178,75 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         else if (_hands.TryPickupAnyHand(target, pouncer, animate: false))
             return;
 
-        KnockdownPouncer(pouncer, comp);
-        _stun.TryKnockdown(target, TimeSpan.FromSeconds(comp.KnockdownDuration), force: false);
+        var shouldKnockdown = !inCombatMode;
+        if (inCombatMode)
+        {
+            var chance = GetWeightBasedPounceChance(target);
+            shouldKnockdown = chance > 0f && _random.Prob(chance);
+        }
+
+        // Keep this non-forced so knockdown blockers such as active magboots can cancel it.
+        var knockdownDuration = TimeSpan.FromSeconds(comp.KnockdownDuration);
+        if (!shouldKnockdown
+            || !CanKnockdownPouncer(pouncer, knockdownDuration)
+            || !_stun.TryKnockdown(target, knockdownDuration, force: false)
+            || !KnockdownPouncer(pouncer, comp))
+        {
+            StunPounceParticipants(pouncer, target);
+            return;
+        }
+
+        AddPounceTiredness(pouncer, _pounceKnockdownTirednessCost);
     }
+
+    private float GetWeightBasedPounceChance(EntityUid target)
+    {
+        var targetMass = TryComp<PhysicsComponent>(target, out var physics)
+            ? physics.FixturesMass
+            : _humanMass;
+        targetMass += GetWornHardsuitMass(target);
+        var massProgress = (targetMass - _humanMass) / (_cycloriteMass - _humanMass);
+        return Math.Clamp(
+            HumanPounceChance - (massProgress * (HumanPounceChance - CycloritePounceChance)),
+            0f,
+            1f);
+    }
+
+    private float GetWornHardsuitMass(EntityUid target)
+    {
+        if (!_inventory.TryGetSlotEntity(target, "outerClothing", out var outerClothing)
+            || outerClothing is not { } outerClothingUid
+            || !TryComp<ItemComponent>(outerClothingUid, out var item)
+            || item.Size != "Ginormous"
+            || !TryComp<PhysicsComponent>(outerClothingUid, out var physics))
+            return 0f;
+
+        return physics.FixturesMass;
+    }
+
+    private void StunPounceParticipants(EntityUid pouncer, EntityUid target)
+    {
+        _stun.TryUpdateStunDuration(pouncer, _failedPounceStunDuration);
+        _stun.TryUpdateStunDuration(target, _failedPounceStunDuration);
+    }
+
+    private bool CanKnockdownPouncer(EntityUid pouncer, TimeSpan duration)
+    {
+        TimeSpan? knockdownTime = duration;
+        var autoStand = true;
+        var drop = true;
+        return _stun.CanKnockdown(pouncer, ref knockdownTime, ref autoStand, ref drop, force: true);
+    }
+
+    private void AddPounceTiredness(EntityUid uid, TimeSpan amount)
+    {
+        if (TryComp<TirednessComponent>(uid, out var tiredness))
+            _tiredness.SetTiredness((uid, tiredness), tiredness.CurrentTiredness + amount);
+    }
+
+    private bool IsTirednessMaxed(EntityUid uid)
+        => TryComp<TirednessComponent>(uid, out var tiredness)
+           && tiredness.CurrentTiredness >= SharedTirednessSystem.MaximumTiredness;
 
     private void ApplyPounceClawEffects(EntityUid attacker, EntityUid target)
     {
@@ -160,13 +271,14 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         _colorFlash.RaiseEffect(Color.Red, new List<EntityUid> { target }, filter);
     }
 
-    private void KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
+    private bool KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
         => _stun.TryKnockdown(uid, TimeSpan.FromSeconds(comp.KnockdownDuration), force: true);
 
-    private bool TryPounce(EntityUid uid, FelionoidPounceComponent comp, MapCoordinates targetCoords)
+    private void TryPounce(EntityUid uid, FelionoidPounceComponent comp, MapCoordinates targetCoords)
     {
-        if (!TryGetPounceDirection(uid, comp, targetCoords, out var direction))
-            return false;
+        if (IsTirednessMaxed(uid)
+            || !TryGetPounceDirection(uid, comp, targetCoords, out var direction))
+            return;
 
         comp.Pouncing = true;
         comp.PounceEndTime = _timing.CurTime + _pounceTimeout;
@@ -182,12 +294,11 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             comp.Pouncing = false;
             comp.PounceEndTime = TimeSpan.Zero;
             Dirty(uid, comp);
-            return false;
+            return;
         }
 
         _chat.TryEmoteWithoutChat(uid, "Meow");
         _stamina.TakeStaminaDamage(uid, comp.StaminaCost, visual: false);
-        return true;
     }
 
     private bool TryGetPounceDirection(
@@ -212,15 +323,6 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             direction = Vector2.Normalize(direction) * comp.JumpDistance;
 
         return true;
-    }
-
-    private void RefundPounce(FelionoidPounceComponent comp)
-    {
-        if (comp.ActionEntity is not { } actionEntity)
-            return;
-
-        _charges.AddCharges((actionEntity, null, null), 1);
-        _action.ClearCooldown(actionEntity);
     }
 
     public override void Update(float frameTime)
