@@ -176,7 +176,6 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
-        // Starlight-start
         if (msg.Tracks is null || msg.Tracks.Length > RobustMidiEvent.MaxChannels) // Starlight-edit
         {
             Log.Warning($"{args.SenderSession.UserId.ToString()} - Tried to send tracks over the limit! Received: {msg.Tracks?.Length}; Limit: {RobustMidiEvent.MaxChannels}"); // Starlight-edit
