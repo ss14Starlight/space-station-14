@@ -1,13 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Silica) Fixed a missing air vent in GenPop.
-    type: Fix
-  id: 411179
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
   - message: (Silica) Removed an ATM that was like 3 tiles away from another ATM.
     type: Remove
   id: 411180
@@ -2799,4 +2792,11 @@ Entries:
   id: 411578
   time: '2026-12-23T10:20:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7944
+- author: Johnny
+  changes:
+  - message: Changed how ERT loadouts work.
+    type: Tweak
+  id: 411579
+  time: '2026-12-23T10:42:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7945
 Order: -1
