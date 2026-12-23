@@ -298,39 +298,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
         return sequence;
     }
 
-    /// <summary>
-    /// Clones the data of one genome to a new genome instance.
-    /// </summary>
-    public Entity<IndividualGeneComponent> Clone(Entity<IndividualGeneComponent> ent)
-    {
-        // if cloning a base gene that exists as a prototype and doesn't have any changes, just do the other method
-        if (ent.Comp.Prototype is not null)
-        {
-            var sampled = GeneFromSample(ent.Comp.Prototype.Value);
-            if (sampled is null)
-                throw new NullReferenceException(
-                    "Attempted to clone a gene with a set prototype but came back as null.");
-            return sampled.Value;
-        }
-        var clone = PredictedSpawn();
-        var comp = EnsureComp<IndividualGeneComponent>(clone);
-        comp.Name = ent.Comp.Name;
-        comp.TechnicalName = ent.Comp.TechnicalName;
-        comp.Sequence = ent.Comp.Sequence;
-        comp.Traits = new TraitDict { Traits = ent.Comp.Traits.Traits.ToDictionary() };
-        return (clone, comp);
-    }
-
-    public IEnumerable<Entity<IndividualGeneComponent>> Clone(IEnumerable<Entity<IndividualGeneComponent>> entities) =>
-        entities.Select(Clone);
-
-    public IEnumerable<EntityUid> Clone(IEnumerable<EntityUid> uids) =>
-        uids.Select(uid =>
-            !TryComp<IndividualGeneComponent>(uid, out var gene)
-                ? throw new Exception($"Tried to clone entity {ToPrettyString(uid)}, which was not a gene.")
-                : Clone((uid, gene))).Select(ent => ent.Owner);
-
-    // Technically doesn't check if they're truly identical, just checks if the tech names are since those are generated once and only ever copied.
+    // Technically doesn't check if they're truly identical, just checks if the tech names are since those are generated once.
     public bool IsIdentical(Entity<IndividualGeneComponent> ent1, Entity<IndividualGeneComponent> ent2) =>
         ent1.Comp.TechnicalName == ent2.Comp.TechnicalName;
 }
