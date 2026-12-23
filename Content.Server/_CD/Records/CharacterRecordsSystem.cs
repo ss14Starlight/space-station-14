@@ -33,7 +33,36 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn, after: new[] { typeof(StationRecordsSystem) });
+        SubscribeLocalEvent<RecordModifiedEvent>(OnStationRecordModified); // Starlight
     }
+
+    #region Starlight
+    /// <summary>
+    /// Keeps role details up to date after ID-console edits to station records.
+    /// </summary>
+    private void OnStationRecordModified(RecordModifiedEvent ev)
+    {
+        var station = ev.Key.OriginStation;
+        if (!_records.TryGetRecord<GeneralStationRecord>(ev.Key, out var stationRecord) ||
+            !TryComp<CharacterRecordsComponent>(station, out var recordsDb))
+            return;
+
+        var changed = false;
+        foreach (var record in recordsDb.Records.Values)
+        {
+            if (record.StationRecordsKey != ev.Key.Id ||
+                (record.JobTitle == stationRecord.JobTitle && record.JobIcon == stationRecord.JobIcon))
+                continue;
+
+            record.JobTitle = stationRecord.JobTitle;
+            record.JobIcon = stationRecord.JobIcon;
+            changed = true;
+        }
+
+        if (changed)
+            RaiseLocalEvent(station, new CharacterRecordsModifiedEvent());
+    }
+    #endregion
 
     /// <summary>
     /// Seeds the runtime record cache whenever a player joins or respawns.
@@ -101,6 +130,7 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
         TryComp<DnaComponent>(player, out var dnaComponent);
 
         var jobTitle = jobPrototype.LocalizedName;
+        var jobIcon = jobPrototype.Icon; // Starlight
 
         // Cross-reference the station data so we can keep the runtime record in sync.
         var stationRecordsKey = FindStationRecordsKey(player);
@@ -113,6 +143,7 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
         {
             // Prefer the live station record title in case the job changed after spawning.
             jobTitle = stationRecord.JobTitle;
+            jobIcon = stationRecord.JobIcon; // Starlight
         }
 
         // Resolve a readable species display name:
@@ -132,7 +163,7 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
             age: skipProfileRecords ? 0 : profile.Age, // Starlight-edit: 0 shows as unknown
             species: speciesName,
             jobTitle: jobTitle,
-            jobIcon: jobPrototype.Icon,
+            jobIcon: jobIcon, // Starlight
             gender: profile.Gender,
             sex: profile.Sex,
             fingerprint: fingerprintComponent?.Fingerprint,
