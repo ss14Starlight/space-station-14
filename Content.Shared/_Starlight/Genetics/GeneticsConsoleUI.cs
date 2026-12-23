@@ -49,26 +49,20 @@ public sealed class GeneticsConsoleDeleteGeneMessage(NetEntity uid) : BoundUserI
     public readonly NetEntity Uid = uid;
 }
 
+/// <summary>
+/// Dispenses an empty gene sampler, ready to take a sample.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class GeneticsConsoleDispenseSamplerMessage(NetEntity? uid = null) : BoundUserInterfaceMessage
-{
-    /// <summary>
-    /// If specified, dispenses sampler in applicator mode instead.
-    /// </summary>
-    public readonly NetEntity? Uid = uid;
-}
+public sealed class GeneticsConsoleDispenseSamplerMessage : BoundUserInterfaceMessage;
+
+/// <summary>
+/// Prints the genome made of the staged input genes into a gene sampler in applicator mode.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class GeneticsConsolePrintGenomeMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class GeneticsConsoleClearInputsMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class GeneticsConsoleSaveGeneMessage(HashSet<NetEntity> ancestors, TraitDict traits, string? name = null)
-    : BoundUserInterfaceMessage
-{
-    public readonly HashSet<NetEntity> Ancestors = ancestors;
-    public readonly TraitDict Traits = traits;
-    public readonly string? Name = name;
-}
 
 [Serializable, NetSerializable]
 public sealed class GeneticsConsoleUpdateStatusMessage(string? statusMessage) : BoundUserInterfaceMessage

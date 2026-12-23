@@ -18,7 +18,8 @@ public sealed partial class GeneticsConsoleComponent : Component
     [ViewVariables, AutoNetworkedField] public readonly HashSet<EntityUid> AllGenes = [];
 
     /// <summary>
-    /// The genes staged as inputs. Always a subset of <see cref="AllGenes"/>; the rest form the gene pool.
+    /// The genes staged as inputs: the genome that will be printed. Always a subset of <see cref="AllGenes"/>;
+    /// the rest form the gene pool.
     /// </summary>
     [ViewVariables, AutoNetworkedField] public readonly HashSet<EntityUid> InputGenes = [];
 
@@ -51,6 +52,11 @@ public sealed partial class GeneticsConsoleComponent : Component
     /// Popup for dispensing sampler.
     /// </summary>
     [DataField, AutoNetworkedField] public string? SamplerDispensePopup;
+
+    /// <summary>
+    /// Popup for printing a genome into a sampler.
+    /// </summary>
+    [DataField, AutoNetworkedField] public string? GenomePrintPopup;
 
     /// <summary>
     /// Popup for accepting sampler with gene data.

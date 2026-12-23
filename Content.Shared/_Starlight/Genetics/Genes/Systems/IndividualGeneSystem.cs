@@ -230,19 +230,6 @@ public sealed partial class IndividualGeneSystem : EntitySystem
         return gene;
     }
 
-    public Entity<IndividualGeneComponent> GenerateGeneFromTraits(TraitDict traits, string? name = null)
-    {
-        var gene = GenerateGene();
-        gene.Comp.Traits = traits;
-        gene.Comp.Name = name;
-        _meta.SetEntityName(gene, name is not null
-            ? $"{name} ({gene.Comp.TechnicalName})"
-            : gene.Comp.TechnicalName);
-        Dirty(gene);
-
-        return gene;
-    }
-
     private Entity<IndividualGeneComponent> GenerateGene()
     {
         var rand = _random.GetPredictedRandom(_timing);

@@ -27,8 +27,8 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
     public Action<EntityUid, string>? OnRenameGene;
     public Action? OnClearInputs;
     public Action<EntityUid>? OnDeleteGene;
-    public Action<EntityUid?>? OnDispenseSampler;
-    public Action<HashSet<EntityUid>, TraitDict, string?>? OnSave;
+    public Action? OnDispenseSampler;
+    public Action? OnPrintGenome;
     public Action<string?>? OnUpdateStatusMessage;
 
     public GeneticsConsoleWindow()
@@ -133,7 +133,9 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
         return name;
     }
 
-    public void DispenseSampler(EntityUid? gene = null) => OnDispenseSampler?.Invoke(gene);
+    public void DispenseSampler() => OnDispenseSampler?.Invoke();
+
+    public void PrintGenome() => OnPrintGenome?.Invoke();
 
     public void ClearInputs() => OnClearInputs?.Invoke();
 
@@ -155,8 +157,6 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
     public void SetGenePoolSort(int index) => OnSetGenePoolSort?.Invoke(index);
     public void SetInputGenesSort(int index) => OnSetInputGenesSort?.Invoke(index);
 
-    public void SaveGene(HashSet<EntityUid> ancestors, TraitDict traits, string? name) =>
-        OnSave?.Invoke(ancestors, traits, name);
     public void UpdateConsoleStatus(string? statusMessage) => OnUpdateStatusMessage?.Invoke(statusMessage);
 }
 

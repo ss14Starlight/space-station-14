@@ -42,9 +42,4 @@ public sealed partial class IndividualGeneComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public ProtoId<SampleGenePrototype>? Prototype = null;
-
-    /// <summary>
-    /// Genes that are ancestors of this gene. Tracked via technical name since gene entities can be cloned.
-    /// </summary>
-    [ViewVariables, AutoNetworkedField] public HashSet<string> AncestorGenes = [];
 }

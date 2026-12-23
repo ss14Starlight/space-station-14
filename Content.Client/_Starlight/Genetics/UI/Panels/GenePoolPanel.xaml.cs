@@ -40,13 +40,6 @@ public sealed partial class GenePoolPanel : Control
             _window.DispenseSampler();
             _window.UpdateConsoleStatus(Loc.GetString("genetics-ui-status-sampler-dispensed"));
         };
-
-        DispenseApplicatorButton.OnPressed += _ =>
-        {
-            _window.DispenseSampler(_window.SelectedGeneButton?.Gene);
-            _window.UpdateConsoleStatus(Loc.GetString("genetics-ui-status-applicator-dispensed",
-                ("gene", _window.GetDisplayName(_window.SelectedGeneButton!.Gene))));
-        };
     }
 
     private void UpdatePool()
@@ -96,8 +89,6 @@ public sealed partial class GenePoolPanel : Control
             }
             GeneSelectors.AddChild(selector);
         }
-
-        DispenseApplicatorButton.Disabled = selected is null;
     }
 }
 

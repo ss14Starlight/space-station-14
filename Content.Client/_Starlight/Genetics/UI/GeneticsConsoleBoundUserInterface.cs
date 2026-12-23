@@ -26,19 +26,8 @@ public sealed partial class GeneticsConsoleBoundUserInterface : BoundUserInterfa
         _window.OnClearInputs += () => SendPredictedMessage(new GeneticsConsoleClearInputsMessage());
         _window.OnDeleteGene +=
             uid => SendPredictedMessage(new GeneticsConsoleDeleteGeneMessage(_ent.GetNetEntity(uid)));
-        _window.OnDispenseSampler += gene =>
-            SendPredictedMessage(new GeneticsConsoleDispenseSamplerMessage(_ent.GetNetEntity(gene)));
-        _window.OnSave += (ancestors, traits, name) =>
-        {
-            var netAncestors = new HashSet<NetEntity>();
-            foreach (var ancestor in ancestors)
-            {
-                if (!_ent.TryGetNetEntity(ancestor, out var netAncestor)) continue;
-                netAncestors.Add(netAncestor.Value);
-            }
-
-            SendPredictedMessage(new GeneticsConsoleSaveGeneMessage(netAncestors, traits, name));
-        };
+        _window.OnDispenseSampler += () => SendPredictedMessage(new GeneticsConsoleDispenseSamplerMessage());
+        _window.OnPrintGenome += () => SendPredictedMessage(new GeneticsConsolePrintGenomeMessage());
         _window.OnUpdateStatusMessage += statusMessage =>
             SendPredictedMessage(new GeneticsConsoleUpdateStatusMessage(statusMessage));
     }

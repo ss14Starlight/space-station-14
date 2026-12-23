@@ -80,16 +80,7 @@ public sealed partial class GeneSelector : Control
         };
 
         if (!FaceLeft)
-        {
-            var inputs = _window.GetInputs();
-            // Disable children
-            if (inputs.Any(ent => ent.Comp.AncestorGenes.Contains(Gene.Comp.TechnicalName)))
-                _arrowButton.Disabled = true;
-            // Disable ancestors
-            if (inputs.Any(ent => Gene.Comp.AncestorGenes.Contains(ent.Comp.TechnicalName)))
-                _arrowButton.Disabled = true;
             return;
-        }
 
         Button.StyleClasses = new StyleClassCollection { StyleClass.ButtonOpenLeft };
         _arrowButton.SetPositionFirst();

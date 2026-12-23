@@ -26,16 +26,11 @@ public sealed partial class OutputGenomePanel : Control
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
-        GeneName.IsValid = text => text.Length <= IndividualGeneComponent.MaxNameLength;
-        SaveButton.OnPressed += _ =>
+        // Prints the staged genes as one genome. Console status is updated in the console's entity system.
+        PrintButton.OnPressed += _ =>
         {
-            var inputs = _window.GetInputs();
-            if (inputs.Count <= 1) return;
-            var name = GeneName.Text != string.Empty ? GeneName.Text : null;
-            GeneName.SetText(string.Empty);
-            // Console status updated in the console's entity system.
-            _window.SaveGene(inputs.Select(x => x.Owner).ToHashSet(), _combinedTraits, name);
-            _window.ClearInputs();
+            if (_window.GetInputs().Count == 0) return;
+            _window.PrintGenome();
         };
     }
 
@@ -57,7 +52,7 @@ public sealed partial class OutputGenomePanel : Control
             TraitSelectors.AddChild(selector);
         }
 
-        SaveButton.Disabled = _window.GetInputs().Count <= 1;
+        PrintButton.Disabled = inputs.Count == 0;
         _window.RestoreTraitSelection(TraitSource.Output, restored);
     }
 }

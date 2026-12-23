@@ -53,6 +53,19 @@ public sealed partial class GenesSystem : EntitySystem
     }
 
     /// <summary>
+    /// Replaces a genome's genes with the given ones. Genes that are dropped are not deleted, since other genomes
+    /// may share them; the cleanup timer deletes them later if nothing holds them.
+    /// </summary>
+    public void SetGenes(Entity<GenesComponent> ent, IEnumerable<EntityUid> genes)
+    {
+        var newGenes = genes.ToHashSet();
+        foreach (var old in ent.Comp.Genes.Where(g => !newGenes.Contains(g)).ToList())
+            RemoveGene(ent, old);
+        foreach (var gene in newGenes)
+            InsertGene(ent, gene);
+    }
+
+    /// <summary>
     /// Adds a gene to a genome. The same gene entity may be in any number of genomes.
     /// </summary>
     public void InsertGene(Entity<GenesComponent> ent, EntityUid gene)

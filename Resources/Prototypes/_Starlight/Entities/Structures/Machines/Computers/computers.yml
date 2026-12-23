@@ -1177,6 +1177,7 @@
         - debugGene4
       samplerPrototype: GeneSampler
       samplerDispensePopup: xenobiology-sampler-dispense-popup
+      genomePrintPopup: xenobiology-sampler-genome-print-popup
       samplerInsertPopup: xenobiology-sampler-insert-popup
 
 - type: entity

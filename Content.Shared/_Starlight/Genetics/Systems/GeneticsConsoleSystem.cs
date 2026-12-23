@@ -149,42 +149,26 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     private void OnDispenseSampler(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleDispenseSamplerMessage args)
     {
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
-        var sampler = PredictedSpawnAtPosition(ent.Comp.SamplerPrototype, Transform(ent).Coordinates);
-
-        if (!TryGetEntity(args.Uid, out var uid)) return;
-        {
-            // Store a reference to the gene in the applicator
-            if (!ent.Comp.AllGenes.Contains(uid.Value)) return;
-            if (!TryComp<GeneSamplerComponent>(sampler, out var comp)) return;
-            _sampler.SetGene((sampler, comp), uid.Value);
-        }
+        PredictedSpawnAtPosition(ent.Comp.SamplerPrototype, Transform(ent).Coordinates);
 
         _popup.PopupPredicted(Loc.GetString(ent.Comp.SamplerDispensePopup ?? string.Empty), ent, args.Actor);
         RefreshUI((ent, ui), args);
     }
 
     [SubscribeLocalEvent]
-    private void OnSaveGene(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleSaveGeneMessage args)
+    private void OnPrintGenome(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsolePrintGenomeMessage args)
     {
         if (!TryComp<UserInterfaceComponent>(ent, out var ui)) return;
+        if (ent.Comp.InputGenes.Count == 0) return;
 
-        // Create and save gene
-        var gene = _iGene.GenerateGeneFromTraits(args.Traits, args.Name is null ? null : CapName(args.Name));
-        ent.Comp.AllGenes.Add(gene);
+        var sampler = PredictedSpawnAtPosition(ent.Comp.SamplerPrototype, Transform(ent).Coordinates);
+        if (!TryComp<GeneSamplerComponent>(sampler, out var comp)) return;
 
-        // TODO: Probably do this in individual gene system iunno...
-        // Add direct ancestors, then add the ancestors from the ancestor genes.
-        foreach (var ancestor in args.Ancestors.Select(GetEntity))
-        {
-            if (!TryComp<IndividualGeneComponent>(ancestor, out var comp)) continue;
-            gene.Comp.AncestorGenes.Add(comp.TechnicalName);
-            foreach (var grandAncestor in comp.AncestorGenes) gene.Comp.AncestorGenes.Add(grandAncestor);
-        }
+        // The genome is a set of references to the staged genes; FillGenes copies the set, so the inputs stay staged.
+        _sampler.FillGenes((sampler, comp), ent.Comp.InputGenes);
 
-        SetStatus(ent,
-            Loc.GetString("genetics-ui-status-save-gene", ("gene", gene.Comp.Name ?? gene.Comp.TechnicalName)));
-
-        Dirty(ent);
+        _popup.PopupPredicted(Loc.GetString(ent.Comp.GenomePrintPopup ?? string.Empty), ent, args.Actor);
+        SetStatus(ent, Loc.GetString("genetics-ui-status-genome-printed", ("count", ent.Comp.InputGenes.Count)));
         RefreshUI((ent, ui), args);
     }
 

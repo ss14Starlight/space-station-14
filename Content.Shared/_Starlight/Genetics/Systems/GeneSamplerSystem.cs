@@ -36,8 +36,8 @@ public sealed partial class GeneSamplerSystem : EntitySystem
             FillGenes(entity, genesComponent.Genes);
         else
         {
-            foreach (var gene in entity.Comp.Genes)
-                _genes.InsertGene((args.Target.Value, genesComponent), gene);
+            // Injecting replaces the target's genome with the sampler's.
+            _genes.SetGenes((args.Target.Value, genesComponent), entity.Comp.Genes);
             _genes.UpdateTraits((args.Target.Value, genesComponent));
             ClearGenes(entity);
         }
@@ -73,16 +73,6 @@ public sealed partial class GeneSamplerSystem : EntitySystem
     {
         DropGenes(entity);
         entity.Comp.IsCurrentlySampling = true;
-        StateChanged(entity);
-    }
-
-    public void SetGene(Entity<GeneSamplerComponent> entity, Entity<IndividualGeneComponent?> gene)
-    {
-        if (!Resolve(gene, ref gene.Comp)) return;
-
-        DropGenes(entity);
-        entity.Comp.IsCurrentlySampling = false;
-        entity.Comp.Genes.Add(gene);
         StateChanged(entity);
     }
 

@@ -14,12 +14,8 @@
 		</ScrollContainer>
 		<customControls:HSeparator Margin="0 5 0 5"/>
 		<VBox HorizontalExpand="True" SizeFlagsStretchRatio="0.1">
-			<HBox Margin="4">
-				<Label Text="{Loc 'genetics-ui-panel-output-name-label'}" Margin="0 0 5 0" />
-				<LineEdit Name="GeneName" PlaceHolder="{Loc 'genetics-ui-panel-output-name-edit-placeholder'}" HorizontalExpand="True"/>
-			</HBox>
 			<HBox>
-				<Button Name="SaveButton" Text="{Loc 'genetics-ui-panel-output-button-write'}"/>
+				<Button Name="PrintButton" Text="{Loc 'genetics-ui-panel-output-button-print'}"/>
 			</HBox>
 		</VBox>
 	</BoxContainer>

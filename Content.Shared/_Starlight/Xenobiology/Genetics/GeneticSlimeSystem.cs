@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Genetics.GeneticTraits;
 using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
 using Content.Shared._Starlight.Weapons.Melee.Events;
@@ -31,6 +32,7 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<GeneticSlimeComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<GeneticSlimeComponent, AfterMeleeHitEvent>(OnAfterMeleeHit);
+        SubscribeLocalEvent<GeneticSlimeComponent, UpdateTraitComponentsEvent>(OnUpdateTraits);
     }
 
     private void OnMapInit(Entity<GeneticSlimeComponent> entity, ref MapInitEvent args)
@@ -44,7 +46,15 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
             _genesSystem.InsertGene((entity, genesComponent), gene.Value);
         }
         _genesSystem.UpdateTraits((entity, genesComponent));
-        UpdateColor((entity, genesComponent));
+    }
+
+    /// <summary>
+    /// Recolors the slime whenever its genome's traits are recomputed, whatever changed the genome.
+    /// </summary>
+    private void OnUpdateTraits(Entity<GeneticSlimeComponent> entity, ref UpdateTraitComponentsEvent args)
+    {
+        if (TryComp<GenesComponent>(entity, out var genes))
+            UpdateColor((entity, genes));
     }
 
     /// <summary>
@@ -131,7 +141,6 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
                 }
             }
             _genesSystem.UpdateTraits((split, newGenesComponent));
-            UpdateColor((split, newGenesComponent));
         }
         PredictedQueueDel(entity.Owner);
     }

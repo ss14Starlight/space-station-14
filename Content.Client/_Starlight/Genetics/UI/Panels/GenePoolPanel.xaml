@@ -20,8 +20,6 @@
 		<customControls:HSeparator Margin="0 5 0 5"/>
 		<HBox>
 			<Button Name="DispenseSamplerButton" Text="{Loc 'genetics-ui-panel-pool-button-sampler'}"/>
-			<Button Name="DispenseApplicatorButton" Text="{Loc 'genetics-ui-panel-pool-button-applicator'}"
-			        Disabled = "True"/>
 		</HBox>
 	</BoxContainer>
 </Control>

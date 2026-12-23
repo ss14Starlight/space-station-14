@@ -50,7 +50,6 @@ genetics-ui-panel-creation-title = Genome Creation Panel
 # Gene Pool Panel
 genetics-ui-panel-pool-title = Gene Pool
 genetics-ui-panel-pool-button-sampler = Dispense sampler
-genetics-ui-panel-pool-button-applicator = Dispense applicator
 
 # Input Genes Panel
 genetics-ui-panel-input-title = Input Genes
@@ -58,19 +57,20 @@ genetics-ui-panel-input-button-clear = Clear inputs
 
 # Output Genome Panel
 genetics-ui-panel-output-title = Output Genome
-genetics-ui-panel-output-name-label = Gene Name:
-genetics-ui-panel-output-name-edit-placeholder = <name>
-genetics-ui-panel-output-button-write = Save genome
+genetics-ui-panel-output-button-print = Print genome
 
 # Sampler popups
 xenobiology-sampler-dispense-popup = A sample tube pops out of the console.
+xenobiology-sampler-genome-print-popup = A filled gene applicator pops out of the console.
 xenobiology-sampler-insert-popup = {$amount} new genes added.
 
 # Status mesages
 genetics-ui-status-sampler-dispensed = Dispensed empty gene sampler.
-genetics-ui-status-applicator-dispensed = Dispensed gene sampler containing a copy of {$gene}.
+genetics-ui-status-genome-printed = Printed a genome of {$count} {$count ->
+    [one] gene
+   *[other] genes
+} into a gene applicator.
 genetics-ui-status-input-cleared = Cleared all input genes.
-genetics-ui-status-save-gene = Saved gene to gene pool as {$gene}.
 genetics-ui-status-update-sort-input-genes = Set sorting mode for input genes to {$mode}.
 genetics-ui-status-update-sort-gene-pool = Set sorting mode for gene pool to {$mode}.
 genetics-ui-status-select-gene = Selected {$gene}.
