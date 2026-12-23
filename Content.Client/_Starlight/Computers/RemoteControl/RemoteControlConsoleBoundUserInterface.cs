@@ -7,10 +7,9 @@ using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._DEN.QuickConstruction.Events;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Actions.Components;
-using Content.Shared.Mech.Components;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws.Components;
-using Content.Shared.Vehicle.Components;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -129,7 +128,11 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         window.SetControlState(controlling, remoteState.Controller != null);
         if (controlling)
         {
-            _remoteControl.SetControlledEntity(_remoteEntity, window.RemoteEye, window.RemoteViewport);
+            _remoteControl.SetControlledEntity(
+                _remoteEntity,
+                window.RemoteEye,
+                window.RemoteViewport,
+                isPilotingShuttle: remoteState.RemoteEntityIsPilotingShuttle);
         }
         else if ((wasControlling && _remoteControl.ControlledEntity == previouslyDisplayedRemote)
                     || (_remoteEntity is { } displayedRemote
@@ -174,9 +177,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
         if (_remoteEntity is { } remoteEntity && _window is { Disposed: false } window)
         {
-            if (EntMan.TryGetComponent<VehicleOperatorComponent>(remoteEntity, out var vehicleOperator)
-                && vehicleOperator.Vehicle is { } vehicle
-                && EntMan.TryGetComponent<MechComponent>(vehicle, out _))
+            if (EntMan.HasComponent<MechPilotComponent>(remoteEntity))
                 window.SetHands(Array.Empty<RemoteControlHandState>());
             else
                 window.RefreshPredictedRemoteHands(remoteEntity);
@@ -234,12 +235,10 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
     private void RemoteActionPressed(EntityUid action)
     {
         var message = new RemoteControlActionMessage { Action = EntMan.GetNetEntity(action) };
-        var ordinaryMessage = _remoteEntity is { } remoteEntity
+        if (_remoteEntity is { } remoteEntity
             && EntMan.HasComponent<BorgSwitchableTypeComponent>(remoteEntity)
             && EntMan.TryGetComponent<InstantActionComponent>(action, out var instantAction)
-            && instantAction.Event is BorgToggleSelectTypeEvent;
-
-        if (ordinaryMessage)
+            && instantAction.Event is BorgToggleSelectTypeEvent)
             SendMessage(message);
         else
             SendPredictedMessage(message);

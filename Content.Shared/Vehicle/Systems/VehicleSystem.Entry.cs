@@ -6,7 +6,6 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Vehicle.Components;
 using Content.Shared.Verbs;
-using Robust.Shared.Player;
 
 namespace Content.Shared.Vehicle.Systems;
 
@@ -122,9 +121,8 @@ public sealed partial class VehicleSystem
             return true;
 
         // Starlight - start
-        EntityUid? predictingRecipient = HasComp<ActorComponent>(user) ? user : null;
         _popup.PopupPredicted(Loc.GetString(vehicle.Comp.EntryDeniedPopup, ("vehicle", vehicle.Owner)),
-            Identity.Entity(user, EntityManager), predictingRecipient);
+            Identity.Entity(user, EntityManager), user);
         // Starlight - end
         return false;
     }

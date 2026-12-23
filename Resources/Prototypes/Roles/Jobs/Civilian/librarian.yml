@@ -43,6 +43,7 @@
       - Thaveyan
       - VoxPidgin
       - Xeno
+      - Phibia
       understands:
       - Aielic
       - Bubblish
@@ -68,6 +69,7 @@
       - Thaveyan
       - VoxPidgin
       - Xeno
+      - Phibia
   # Starlight end
 
 - type: startingGear

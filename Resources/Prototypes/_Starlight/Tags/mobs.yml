@@ -18,7 +18,13 @@
   id: CantInteract
 
 - type: Tag
+  id: DarkWizard
+
+- type: Tag
   id: Ghost
+
+- type: Tag
+  id: HiveMember
 
 - type: Tag
   id: IgnoreMele
@@ -37,3 +43,6 @@
 
 - type: Tag
   id: Wizard
+
+- type: Tag
+  id: XenoHealer

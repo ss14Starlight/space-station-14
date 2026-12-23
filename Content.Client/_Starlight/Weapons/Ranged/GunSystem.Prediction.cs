@@ -4,7 +4,6 @@ using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Weapons.Hitscan.Events;
 using Content.Shared.Damage.Components;
-using Content.Shared.Mech.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Systems;
@@ -23,7 +22,7 @@ public sealed partial class GunSystem
 
     private static readonly TimeSpan _pendingHitscanTimeout = TimeSpan.FromSeconds(2);
 
-    private const float MechMuzzleOffset = 0.8f;
+    private const float MountedMuzzleOffset = 0.8f;
 
     private bool _hitscanPrediction = true;
 
@@ -146,10 +145,10 @@ public sealed partial class GunSystem
 
     private MapCoordinates MuzzleFrom(MapCoordinates from, Vector2 direction, EntityUid? user)
     {
-        if (!TryGetMechShooter(user, out _))
+        if (RideVehicles.GetRideVehicle(user) == null)
             return from;
 
-        return from.Offset(direction.Normalized() * MechMuzzleOffset);
+        return from.Offset(direction.Normalized() * MountedMuzzleOffset);
     }
 
     private int TryConsumePredictedHitscan(HitscanEvent ev)

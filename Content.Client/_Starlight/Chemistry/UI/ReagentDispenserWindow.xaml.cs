@@ -221,7 +221,7 @@ public sealed partial class ReagentDispenserWindow : FancyWindow
             energyAmount = _battery.GetChargeLevel(battery.Value.AsNullable());
 
         EnergyDisplayBar.Value = energyAmount;
-        EnergyDisplay.Text = Loc.GetString("mech-energy-display", ("amount", (int)MathF.Round(energyAmount * 100)));
+        EnergyDisplay.Text = Loc.GetString("reagent-dispenser-energy-display", ("amount", (int)MathF.Round(energyAmount * 100)));
     }
 
     private void UpdateUIImpl()

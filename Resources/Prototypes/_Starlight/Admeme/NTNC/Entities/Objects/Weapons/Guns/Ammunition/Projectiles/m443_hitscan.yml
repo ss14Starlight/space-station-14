@@ -1,0 +1,21 @@
+- type: entity
+  id: Bullet5x23mmM443FMJTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    armorPenetration: 0.15
+    damage:
+      types:
+        Piercing: 10
+  - type: HitscanPierce
+    chance: 0.69
+    deviation: 0.2
+    pierceLevel: Wood
+  - type: HitscanRicochet
+    chance: 0.80
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: fmj

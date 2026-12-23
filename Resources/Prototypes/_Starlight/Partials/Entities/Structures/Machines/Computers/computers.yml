@@ -20,9 +20,6 @@
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
-          blacklist:
-            tags:
-              - MechReactor
     - type: PowerCellDraw
       drawRate: 3
       useCharge: 10
@@ -180,3 +177,7 @@
   id: ComputerSurveillanceWirelessCameraMonitor
   components:
     - type: ChatRepeatIgnoreSender
+
+- type: !PartialOnly entity
+  id: StationAiFixerComputer
+  parent: BaseComputerAiAccess

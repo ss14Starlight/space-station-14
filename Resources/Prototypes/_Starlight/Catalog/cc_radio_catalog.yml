@@ -6,7 +6,15 @@
     sprite: _Starlight/Objects/Weapons/Guns/Battery/energy_smg.rsi
     state: icon
   content:
-  - ClothingBackpackERTSecurityLaserVanguardFilled
+  - WeaponSubMachineGunEnergy
+  - MedkitCombatFilled
+  - MedkitCombatFilled
+  - SyringeEphedrine
+  - AntiPoisonMedipen
+  - HoloprojectorField
+  - PowerCellHigh
+  - TelescopicShield
+  - TelescopicShield
   - CombatKnife
 
 - type: thiefBackpackSet
@@ -17,8 +25,14 @@
     sprite: _Starlight/Objects/Weapons/Guns/Battery/Energy_Shotgun.rsi
     state: icon
   content:
-  - ClothingBackpackERTSecurityLaserBreacherFilled
+  - HammerBreachingNT
   - WeaponEnergyShotgun
+  - BoxDetonator
+  - CableDetStack
+  - CableDetStack
+  - C4
+  - RemoteSignallerCombat
+  - MedkitCombatFilled
   - CombatKnife
 
 - type: thiefBackpackSet
@@ -29,8 +43,14 @@
     sprite: _Starlight/Objects/Weapons/Guns/Battery/energy_sniper.rsi
     state: icon
   content:
-  - ClothingBackpackERTSecurityLaserSniperFilled
+  - SingularityGrenade
   - WeaponSniperEnergy
+  - MaterialSandbag
+  - MaterialSandbag
+  - WhiteholeGrenade
+  - SmokeGrenade
+  - SmokeGrenade
+  - MedkitCombatFilled
   - CombatKnife
 
 - type: thiefBackpackSet
@@ -41,6 +61,13 @@
     sprite: _Starlight/Objects/Weapons/Guns/Rifles/ert.rsi
     state: icon
   content:
-  - ClothingBackpackERTSecurityBallisticRiflemenFilled
+  - MagazineRifleIncendiary
   - WeaponRiflePeacemaker
+  - MagazineRifleFMJ
+  - MagazineRifleFMJ
+  - MagazineRifleFMJ
+  - MagazineRifleFMJ
+  - MaterialSandbag
+  - MedkitCombatFilled
+  - TelescopicShield
   - CombatKnife

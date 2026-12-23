@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared.Alert;
 using Content.Shared._Starlight.Hands;
-using Content.Shared._Starlight.Mech.Components;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared._Starlight.Weapons.DualWield;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
@@ -11,7 +11,6 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
-using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Silicons.Borgs.Components;
@@ -19,7 +18,6 @@ using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Systems;
-using Content.Shared.Vehicle.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -69,28 +67,18 @@ public abstract partial class SharedRemoteControlConsoleSystem
 
     private void OnRemoteAction(EntityUid uid, RemoteControlConsoleComponent component, RemoteControlActionMessage args)
     {
-        if (component.Controller != args.Actor)
-            return;
-
-        if (!TryGetRemoteEntity((uid, component), out var remoteEntity))
-            return;
-
-        if (!CanRemoteControlledEntityAct(remoteEntity))
+        if (!TryGetActionableControlledEntity((uid, component), args.Actor, out var remoteEntity))
             return;
 
         var action = GetEntity(args.Action);
-        var remoteActions = GetRemoteActionEntities(remoteEntity);
-
-        if (!remoteActions.Contains(action))
+        if (!GetRemoteActionEntities(remoteEntity).Contains(action))
             return;
 
         if (TryComp<InstantActionComponent>(action, out var instantAction)
             && instantAction.Event is BorgToggleSelectTypeEvent
-            && HasComp<BorgSwitchableTypeComponent>(remoteEntity))
-        {
-            if (TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
-                return;
-        }
+            && HasComp<BorgSwitchableTypeComponent>(remoteEntity)
+            && TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
+            return;
 
         if (!_remoteActions.TryPerformAction(remoteEntity, action))
             return;
@@ -191,10 +179,7 @@ public abstract partial class SharedRemoteControlConsoleSystem
     protected HashSet<EntityUid> GetRemoteActionEntities(EntityUid remoteEntity)
     {
         var result = new HashSet<EntityUid>();
-        var hideBorgModuleActions =
-            TryComp<VehicleOperatorComponent>(remoteEntity, out var vehicleOperator)
-            && vehicleOperator.Vehicle is { } vehicle
-            && HasComp<MechComponent>(vehicle);
+        var hideBorgModuleActions = HasComp<MechPilotComponent>(remoteEntity);
 
         if (TryComp<ActionsComponent>(remoteEntity, out var actions))
             foreach (var action in _remoteActions.GetActions(remoteEntity, actions))

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Paradise at https://github.com/ParadiseSS13/Paradise/blob/dddb3aec63990605b89d473e26ce09808f0070b4/icons/mob/screen_alert.dmi (low_mech_integrity)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "health0",
+      "copyright": "Taken from Paradise at https://github.com/ParadiseSS13/Paradise/blob/dddb3aec63990605b89d473e26ce09808f0070b4/icons/mob/screen_alert.dmi (low_mech_integrity), recolored and relabeled for Starlight by Rinary"
+    },
+    {
+      "name": "health1",
+      "copyright": "Taken from Paradise at https://github.com/ParadiseSS13/Paradise/blob/dddb3aec63990605b89d473e26ce09808f0070b4/icons/mob/screen_alert.dmi (low_mech_integrity), recolored and relabeled for Starlight by Rinary"
+    },
+    {
+      "name": "health2"
+    },
+    {
+      "name": "health3"
+    },
+    {
+      "name": "health4"
+    }
+  ]
+}

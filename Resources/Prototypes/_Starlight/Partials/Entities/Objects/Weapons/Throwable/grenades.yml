@@ -12,3 +12,9 @@
     - HolyHandGrenade
   components:
   - type: EorgPreventTrigger
+
+- type: !PartialOnly entity
+  id: HolyHandGrenade
+  components:
+  - type: Contraband
+    tier: Tier4

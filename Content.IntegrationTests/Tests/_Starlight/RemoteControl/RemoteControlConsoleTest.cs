@@ -10,6 +10,7 @@ using Content.Server.Silicons.Borgs;
 using Content.Server.Wires;
 using Content.Shared._Afterlight.Silicons.Borgs;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.CombatMode;
@@ -30,6 +31,7 @@ using Content.Shared.StatusIcon.Components;
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Wires;
 using Robust.Server.Player;
@@ -1177,6 +1179,123 @@ public sealed class RemoteControlConsoleTest : GameTest
                         && brain is { } brainUid
                         && SEntMan.TryGetComponent<BorgChassisComponent>(chassisUid, out var borg))
                         Server.System<SharedContainerSystem>().Remove(brainUid, borg.BrainContainer);
+
+                    SEntMan.DeleteEntity(mapUid);
+                });
+            }
+        }
+    }
+
+    [Test]
+    public async Task MechPilotRemoteControlHidesBorgModuleActionsAndHands()
+    {
+        EntityUid? map = null;
+        EntityUid? mech = null;
+        EntityUid? chassis = null;
+        EntityUid? module = null;
+        EntityUid? brain = null;
+        EntityUid consoleUid = default;
+        EntityUid controller = default;
+        NetEntity moduleAction = default;
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var mapSystem = Server.System<SharedMapSystem>();
+                map = mapSystem.CreateMap(out var mapId);
+                var coordinates = new MapCoordinates(0, 0, mapId);
+                mech = SEntMan.Spawn("MechRipleyFilled", coordinates);
+                chassis = SEntMan.Spawn("BorgChassisSelectable", coordinates);
+                module = SEntMan.Spawn("BorgModuleCable", coordinates);
+                brain = SEntMan.Spawn("RemoteControlBrain", coordinates);
+                consoleUid = SEntMan.Spawn("RemoteControlConsole", coordinates);
+                controller = SEntMan.Spawn(null, coordinates);
+            });
+
+            await Server.WaitRunTicks(5);
+
+            await Server.WaitAssertion(() =>
+            {
+                var chassisUid = chassis.Value;
+                var moduleUid = module.Value;
+                var brainUid = brain.Value;
+                var mechUid = mech.Value;
+                var containerSystem = Server.System<SharedContainerSystem>();
+                var borg = SEntMan.GetComponent<BorgChassisComponent>(chassisUid);
+                var borgSystem = Server.System<BorgSystem>();
+
+                Assert.That(containerSystem.Insert(moduleUid, borg.ModuleContainer), Is.True);
+                borgSystem.SetActive((chassisUid, borg), true);
+
+                var selectable = SEntMan.GetComponent<SelectableBorgModuleComponent>(moduleUid);
+                Assert.That(selectable.ModuleSwapActionEntity, Is.Not.Null);
+                moduleAction = SEntMan.GetNetEntity(selectable.ModuleSwapActionEntity!.Value);
+
+                Assert.That(containerSystem.Insert(brainUid, borg.BrainContainer), Is.True);
+
+                var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(consoleUid);
+                console.RemoteBrain = brainUid;
+                console.BorgActivatedByRemote = true;
+                SetTestController(consoleUid, console, controller);
+                SEntMan.EventBus.RaiseLocalEvent(consoleUid,
+                    new BoundUIOpenedEvent(RemoteControlUIKey.Key, consoleUid, controller));
+
+                var ui = Server.System<SharedUserInterfaceSystem>();
+                Assert.That(ui.TryGetUiState<RemoteControlConsoleBuiState>(
+                    consoleUid, RemoteControlUIKey.Key, out var initialState), Is.True);
+                Assert.That(initialState!.Actions, Does.Contain(moduleAction));
+                Assert.That(initialState.Hands, Is.Not.Empty);
+                Assert.That(borg.SelectedModule, Is.EqualTo(moduleUid));
+                Assert.That(Server.System<VehicleSystem>().TryEnter(mechUid, chassisUid), Is.True);
+            });
+
+            await Server.WaitRunTicks(1);
+            await Server.WaitAssertion(() =>
+            {
+                var chassisUid = chassis!.Value;
+                var borg = SEntMan.GetComponent<BorgChassisComponent>(chassisUid);
+                var ui = Server.System<SharedUserInterfaceSystem>();
+
+                Assert.That(SEntMan.HasComponent<MechPilotComponent>(chassisUid), Is.True);
+                Assert.That(borg.SelectedModule, Is.Null);
+                Assert.That(borg.SelectedModuleBeforeMech, Is.EqualTo(module));
+                Assert.That(ui.TryGetUiState<RemoteControlConsoleBuiState>(
+                    consoleUid, RemoteControlUIKey.Key, out var pilotingState), Is.True);
+                Assert.That(pilotingState!.Actions, Does.Not.Contain(moduleAction));
+                Assert.That(pilotingState.Hands, Is.Empty);
+
+                Assert.That(Server.System<VehicleSystem>().TryExit(mech.Value), Is.True);
+            });
+
+            await Server.WaitRunTicks(2);
+            await Server.WaitAssertion(() =>
+            {
+                var chassisUid = chassis!.Value;
+                var borg = SEntMan.GetComponent<BorgChassisComponent>(chassisUid);
+                var ui = Server.System<SharedUserInterfaceSystem>();
+
+                Assert.That(SEntMan.HasComponent<MechPilotComponent>(chassisUid), Is.False);
+                Assert.That(borg.SelectedModule, Is.EqualTo(module));
+                Assert.That(borg.SelectedModuleBeforeMech, Is.Null);
+                Assert.That(ui.TryGetUiState<RemoteControlConsoleBuiState>(
+                    consoleUid, RemoteControlUIKey.Key, out var exitedState), Is.True);
+                Assert.That(exitedState!.Actions, Does.Contain(moduleAction));
+                Assert.That(exitedState.Hands, Is.Not.Empty);
+            });
+        }
+        finally
+        {
+            if (map is { } mapUid)
+            {
+                await Server.WaitPost(() =>
+                {
+                    if (chassis is { } chassisUid
+                        && brain is { } brainUid
+                        && SEntMan.TryGetComponent<BorgChassisComponent>(chassisUid, out var borg))
+                    {
+                        Server.System<SharedContainerSystem>().Remove(brainUid, borg.BrainContainer);
+                    }
 
                     SEntMan.DeleteEntity(mapUid);
                 });

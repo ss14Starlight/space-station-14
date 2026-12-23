@@ -62,22 +62,22 @@
     title: objective-condition-blood-bound-firestake
     description: objective-condition-blood-bound-firestake-description
 
-# Support a sworn partner
 - type: entity
-  parent: [BaseBloodBoundObjective, BaseTargetObjective]
-  id: BloodBoundAssistObjective
-  name: Help your blood bound.
-  description: Assist your blood bound in completing all of their objectives no matter the cost.
+  parent: BaseBloodBoundObjective
+  id: BloodBoundCannibalismObjective
   components:
   - type: Objective
-    difficulty: 0 # never given randomly anyways
-    issuer: objective-issuer-blood-bound
+    difficulty: 2
+    unique: true
     icon:
-      sprite: /Textures/Interface/Alerts/bleed.rsi
-      state: bleed10
-  - type: TargetObjective
-    title: objective-condition-blood-bound-progress-title
-  - type: HelpProgressCondition
+      sprite: Objects/Consumable/Food/meat.rsi
+      state: cutlet
+  - type: NumberObjective
+    min: 3
+    max: 8
+    title: objective-condition-blood-bound-cannibalism
+    description: objective-condition-blood-bound-cannibalism-description
+  - type: CannibalismCondition
 
 # state
 
@@ -239,12 +239,6 @@
   id: BloodBoundBibleStealObjective
 
 # Blood bound story objectives
-- type: entity
-  parent: [BaseBloodBoundObjective, BaseStoryObjective]
-  id: BloodBoundCookSentientsObjective
-  name: Make food using sentient beings.
-  description: We need to make food using sentient beings.
-
 - type: entity
   parent: [BaseBloodBoundObjective, BaseStoryObjective]
   id: BloodBoundReplaceHeadObjective

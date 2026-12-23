@@ -13,7 +13,7 @@
     - Machine
   - type: Sprite
     drawdepth: Mobs
-    sprite: _FarHorizons/Mobs/Species/IPC/parts.rsi
+    sprite: _Starlight/Mobs/Species/IPC/parts.rsi
     layers:
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -152,7 +152,7 @@
     bloodlossThreshold: 0.75 # Everyone else start taking bloodloss damage at 90%, but with no natural bleeding stop - IPC can last for a bit longer
   - type: IPCWeldClosesWounds
   - type: Icon
-    sprite: _FarHorizons/Mobs/Species/IPC/parts.rsi
+    sprite: _Starlight/Mobs/Species/IPC/parts.rsi
     state: full
   - type: Body
     prototype: IPC
@@ -178,9 +178,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist:
-          tags:
-          - MechReactor
   # Brain
   - type: IPCBrainHolder
   - type: ContainerFill
@@ -201,7 +198,7 @@
       params:
         loop: true
         maxDistance: 5
-      path: /Audio/_FarHorizons/Effects/Alerts/healthpanel-alert.ogg
+      path: /Audio/_Starlight/Effects/Alerts/healthpanel-alert.ogg
     drainAllowedTargets:
       - APCConstructed
       - APCBasic
@@ -255,7 +252,7 @@
       params:
         loop: true
         maxDistance: 5
-      path: /Audio/_FarHorizons/Effects/Alerts/healthpanel-alert.ogg
+      path: /Audio/_Starlight/Effects/Alerts/healthpanel-alert.ogg
     damagedThreshold:
       min: 85
   - type: Repairable # So welder is just a special little snowflake in the code. I tried making healing with welder work through ConditionalHealing component, but it would require too many changes in too many places. So we will keep on the trend and have brute healing defined here. /shrug
