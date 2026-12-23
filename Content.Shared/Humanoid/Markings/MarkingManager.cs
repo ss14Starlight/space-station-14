@@ -298,7 +298,8 @@ namespace Content.Shared.Humanoid.Markings
             #endregion
         }
 
-        public bool CanBeApplied(string species, Sex sex, Marking marking, IPrototypeManager? prototypeManager = null)
+        // Params modified by starlight
+        public bool CanBeApplied(string species, Sex sex, Marking marking, IPrototypeManager? prototypeManager = null, IReadOnlySet<ProtoId<TraitPrototype>>? traitpreferences = null)
         {
             IoCManager.Resolve(ref prototypeManager);
 
@@ -326,10 +327,26 @@ namespace Content.Shared.Humanoid.Markings
                 return false;
             }
 
+            // Starlight start
+            if(traitpreferences is not null){
+                if(prototype.TraitRestriction != null && !traitpreferences.Any(trait => trait.Id == prototype.TraitRestriction)){
+                    return false;
+                }
+                if(prototype.TraitBlacklist != null){
+                    foreach(var blacklistedtrait in prototype.TraitBlacklist){
+                        if(blacklistedtrait != null && traitpreferences.Any(trait => trait.Id == blacklistedtrait)){
+                            return false;
+                        }
+                    }
+                }
+            }
+            // Starlight end
+
             return true;
         }
 
-        public bool CanBeApplied(string species, Sex sex, MarkingPrototype prototype, IPrototypeManager? prototypeManager = null)
+        // params modified by starlight
+        public bool CanBeApplied(string species, Sex sex, MarkingPrototype prototype, IPrototypeManager? prototypeManager = null, IReadOnlySet<ProtoId<TraitPrototype>>? traitpreferences = null)
         {
             IoCManager.Resolve(ref prototypeManager);
 
@@ -351,6 +368,21 @@ namespace Content.Shared.Humanoid.Markings
             {
                 return false;
             }
+
+            // Starlight start
+            if(traitpreferences is not null){
+                if(prototype.TraitRestriction != null && !traitpreferences.Any(trait => trait.Id == prototype.TraitRestriction)){
+                    return false;
+                }
+                if(prototype.TraitBlacklist != null){
+                    foreach(var blacklistedtrait in prototype.TraitBlacklist){
+                        if(blacklistedtrait != null && traitpreferences.Any(trait => trait.Id == blacklistedtrait)){
+                            return false;
+                        }
+                    }
+                }
+            }
+            // Starlight end
 
             return true;
         }
