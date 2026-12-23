@@ -64,3 +64,6 @@
     guides:
     - Chef
     - FoodRecipes
+  - type: Construction
+    graph: Apiary
+    node: apiary
