@@ -1,13 +1,6 @@
 Entries:
 - author: Hartlys
   changes:
-  - message: Experiments now become thirsty 1.2x faster than base (was 3x).
-    type: Tweak
-  id: 411188
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
   - message: partial rewrite of Experiment and Saiwan guidebook entries, to reduce potential confusion and further explain Experiment mechanics which were previously somewhat obfuscated.
     type: Tweak
   id: 411189
@@ -2799,4 +2792,11 @@ Entries:
   id: 411587
   time: '2026-12-23T19:29:59.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7946
+- author: Phantomcreator42
+  changes:
+  - message: Radiohosts can now select two signature vinyls and one advertisement in their loadout.
+    type: Add
+  id: 411588
+  time: '2026-12-23T20:44:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7952
 Order: -1
