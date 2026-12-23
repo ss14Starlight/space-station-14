@@ -538,6 +538,7 @@ public sealed partial class ShuttleSystem
         MapId mapId;
 
         // Starlight - start
+        var dockedOnArrival = false;
         if (!IsValidFTLTarget(target))
         {
             Log.Warning($"FTL target coordinates {target} for {ToPrettyString(uid)} are invalid; redirecting to a fallback map.");
@@ -682,6 +683,7 @@ public sealed partial class ShuttleSystem
             {
                 _dockSystem.SetDockBolts(entity, false); // Starlight
                 FTLDock((uid, xform), config);
+                dockedOnArrival = true; // Starlight
             }
             // Starlight - end
 
@@ -711,6 +713,9 @@ public sealed partial class ShuttleSystem
         }
 
         // Starlight - start
+        if (!dockedOnArrival)
+            _dockSystem.SetDockBolts(entity, false);
+
         DoTheDinosaur(xform);
         QueueDel(comp.VisualizerEntity);
         comp.VisualizerEntity = null;
