@@ -46,6 +46,18 @@
         - proto: LeftFootCyber
         - proto: PKAUpgradeDamageCaus
           cost: 3
+        - proto: PKAUpgradeFireRateExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageStruct
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeRangeExp
+          cost: 3
+          prob: 0.25
         - proto: ClothingHeadHelmetSwat
           cost: 5
           prob: 0.5
@@ -177,6 +189,18 @@
         - proto: Drill
         - proto: PKAUpgradeDamageCaus
           cost: 3
+        - proto: PKAUpgradeFireRateExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageStruct
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeRangeExp
+          cost: 3
+          prob: 0.25
         - proto: CrateITGMedicalSurplus
           cost: 15
           prob: 0.25
@@ -273,6 +297,18 @@
           cost: 10
         - proto: PKAUpgradeDamageCaus
           cost: 3
+        - proto: PKAUpgradeFireRateExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageStruct
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeDamageExp
+          cost: 3
+          prob: 0.25
+        - proto: PKAUpgradeRangeExp
+          cost: 3
+          prob: 0.25
         - proto: WeaponShotgunEnforcer
           cost: 5
         - proto: ClothingHeadHelmetSwat
