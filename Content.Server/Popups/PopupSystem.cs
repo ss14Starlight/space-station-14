@@ -145,7 +145,15 @@ namespace Content.Server.Popups
             if (message == null)
                 return;
 
-            if (recipient != null && Exists(recipient.Value)) // Starlight-edit: recipient may be deleted, e.g. the thrower of an item
+            // Starlight-start: the recipient may be deleted, e.g. the thrower of an item. Still only show this to players in PVS range.
+            if (recipient != null && !Exists(recipient.Value))
+            {
+                PopupEntity(message, uid, type);
+                return;
+            }
+            // Starlight-end
+
+            if (recipient != null)
             {
                 // Don't send to recipient, since they predicted it locally
                 var filter = Filter.PvsExcept(recipient.Value, entityManager: EntityManager);

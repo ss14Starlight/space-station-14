@@ -201,7 +201,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
                 return;
             }
         }
-        if (component.Tier3DelayTimer is { } tier3Timer && _timing.CurTime >= tier3Timer && Exists(component.MonumentInGame))
+        if (component.Tier3DelayTimer is { } tier3Timer && _timing.CurTime >= tier3Timer)
         {
             component.Tier3DelayTimer = null;
             component.ExtraRiftTimer = null; // stop spawning more rifts
@@ -212,6 +212,10 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             {
                 EnsureComp<CosmicStarMarkComponent>(cultist);
             }
+
+            // Everything below reveals the monument, so there is nothing left to do if it has been deleted.
+            if (!Exists(component.MonumentInGame))
+                return;
 
             var sender = Loc.GetString("cosmiccult-announcement-sender");
             var mapData = _map.GetMap(_transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()));
@@ -394,7 +398,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         while (query.MoveNext(out var ruleUid, out _, out var cultRule, out _))
         {
             SetWinType((ruleUid, cultRule), WinType.CultComplete); //here's no coming back from this. Cult wins this round
-            var monumentMap = CompOrNull<TransformComponent>(cultRule.MonumentInGame)?.MapUid;
+            var monumentMap = CompOrNull<TransformComponent>(cultRule.MonumentInGame)?.MapUid ?? Transform(uid).MapUid; // If the monument is gone, use the map the god spawned on
             QueueDel(cultRule.MonumentInGame); // The monument doesn't need to stick around postround! Into the bin with you.
             QueueDel(cultRule.MonumentSlowZone); // cease exist
 
