@@ -339,6 +339,11 @@ namespace Content.Shared.Humanoid.Markings
                         }
                     }
                 }
+            }else{
+                // If no traits input, assume all blacklist/whitelisting is failed so that generic sprites usable with or without a trait are used
+                if(prototype.TraitRestriction != null || prototype.TraitBlacklist != null){
+                    return false;
+                }
             }
             // Starlight end
 
@@ -380,6 +385,11 @@ namespace Content.Shared.Humanoid.Markings
                             return false;
                         }
                     }
+                }
+            }else{
+                // If no traits input, assume all blacklist/whitelisting is failed so that generic sprites usable with or without a trait are used
+                if(prototype.TraitRestriction != null || prototype.TraitBlacklist != null){
+                    return false;
                 }
             }
             // Starlight end
