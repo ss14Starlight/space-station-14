@@ -473,7 +473,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg);
+            RaiseNetworkEvent(PrepareRelay(instrument, msg, minTick)); // Starlight-edit
         }
         // Starlight-start
         else

@@ -1,4 +1,5 @@
 using Content.Shared.Instruments;
+using Robust.Shared.Audio.Midi;
 using Robust.Shared.Player;
 
 // ReSharper disable once CheckNamespace
@@ -8,11 +9,14 @@ namespace Content.Server.Instruments;
 public sealed partial class InstrumentComponent
 {
     /// <summary>
-    /// Bitmask of channels whose note-offs were in a batch that was not relayed.
+    /// Notes that listeners are currently holding, as a bitmask of keys for each channel.
     /// </summary>
-    [ViewVariables] public ushort PendingNotesOff;
+    public readonly UInt128[] HeldNotes = new UInt128[RobustMidiEvent.MaxChannels];
+
+    public readonly UInt128[] PendingNotesOff = new UInt128[RobustMidiEvent.MaxChannels];
+
+    [ViewVariables] public ushort PendingChannelsOff;
     [ViewVariables] public uint PendingNotesOffTick;
-    [ViewVariables] public TimeSpan NextNotesOff;
 
     /// <summary>
     /// Latest track metadata that was rate limited, applied at <see cref="PendingTracksTime"/>.
@@ -20,5 +24,5 @@ public sealed partial class InstrumentComponent
     public (ICommonSession Session, MidiTrack?[] Tracks)? PendingTracks;
     [ViewVariables] public TimeSpan PendingTracksTime;
 
-    [ViewVariables] public TimeSpan NextStartRejection;
+    public (ICommonSession Session, TimeSpan Until)? LastStartRejection;
 }

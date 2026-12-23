@@ -19,8 +19,6 @@ public sealed partial class InstrumentSystem
 
     private const int MidiEventWindowTolerance = 2;
 
-    private static readonly TimeSpan _notesOffInterval = TimeSpan.FromSeconds(0.5);
-
     private void InitializeRateLimits()
     {
         _rateLimit.Register(MidiBatchRateLimitKey,
@@ -50,11 +48,12 @@ public sealed partial class InstrumentSystem
 
     private void RejectStart(EntityUid uid, InstrumentComponent instrument, ICommonSession session)
     {
-        if (_timing.RealTime < instrument.NextStartRejection)
+        var now = _timing.RealTime;
+        if (instrument.LastStartRejection is { } last && last.Session == session && now < last.Until)
             return;
 
         var delay = ControlRateLimitPeriod;
-        instrument.NextStartRejection = _timing.RealTime + delay;
+        instrument.LastStartRejection = (session, now + delay);
         RaiseNetworkEvent(new InstrumentStartRejectedEvent(GetNetEntity(uid), delay), session);
     }
 
@@ -70,43 +69,113 @@ public sealed partial class InstrumentSystem
     {
         foreach (var ev in events)
         {
-            if (!IsNoteOff(ev))
+            if (TryGetReleasedChannels(ev, out var channels))
+            {
+                for (var i = 0; i < RobustMidiEvent.MaxChannels; i++)
+                {
+                    if ((channels & (1 << i)) != 0 && instrument.HeldNotes[i] != UInt128.Zero)
+                        instrument.PendingChannelsOff |= (ushort) (1 << i);
+                }
+            }
+            else if (IsNoteOff(ev))
+            {
+                instrument.PendingNotesOff[ev.Channel] |= instrument.HeldNotes[ev.Channel] & KeyMask(ev.Key);
+            }
+            else
+            {
                 continue;
+            }
 
-            instrument.PendingNotesOff |= ev.Status == 0xFF ? ushort.MaxValue : (ushort) (1 << ev.Channel);
             instrument.PendingNotesOffTick = Math.Max(instrument.PendingNotesOffTick, ev.Tick);
         }
     }
 
-    private static bool IsNoteOff(RobustMidiEvent ev)
-        => ev.MidiCommand switch
+    private static InstrumentMidiEventEvent PrepareRelay(InstrumentComponent instrument, InstrumentMidiEventEvent msg, uint tick)
+    {
+        var pending = TakePendingNotesOff(instrument, tick);
+
+        foreach (var ev in msg.MidiEvent)
         {
-            RobustMidiCommand.NoteOff => true,
-            RobustMidiCommand.NoteOn => ev.Velocity == 0,
-            RobustMidiCommand.ControlChange => ev.Control is 120 or 123,
-            RobustMidiCommand.SystemMessage => ev.Status == 0xFF || ev.Control == 0x0B,
-            _ => false,
+            if (TryGetReleasedChannels(ev, out var channels))
+            {
+                for (var i = 0; i < RobustMidiEvent.MaxChannels; i++)
+                {
+                    if ((channels & (1 << i)) != 0)
+                        instrument.HeldNotes[i] = UInt128.Zero;
+                }
+            }
+            else if (IsNoteOff(ev))
+            {
+                instrument.HeldNotes[ev.Channel] &= ~KeyMask(ev.Key);
+            }
+            else if (ev.MidiCommand == RobustMidiCommand.NoteOn)
+            {
+                instrument.HeldNotes[ev.Channel] |= KeyMask(ev.Key);
+            }
+        }
+
+        return pending.Count == 0
+            ? msg
+            : new InstrumentMidiEventEvent(msg.Uid, [.. pending, .. msg.MidiEvent]);
+    }
+
+    private static List<RobustMidiEvent> TakePendingNotesOff(InstrumentComponent instrument, uint tick)
+    {
+        var events = new List<RobustMidiEvent>();
+
+        for (byte channel = 0; channel < RobustMidiEvent.MaxChannels; channel++)
+        {
+            if ((instrument.PendingChannelsOff & (1 << channel)) != 0)
+            {
+                events.Add(RobustMidiEvent.AllNotesOff(channel, tick));
+                instrument.HeldNotes[channel] = UInt128.Zero;
+            }
+            else if (instrument.PendingNotesOff[channel] is var pending && pending != UInt128.Zero)
+            {
+                for (byte key = 0; key < 128; key++)
+                {
+                    if ((pending & KeyMask(key)) != UInt128.Zero)
+                        events.Add(RobustMidiEvent.NoteOff(channel, key, tick));
+                }
+
+                instrument.HeldNotes[channel] &= ~pending;
+            }
+
+            instrument.PendingNotesOff[channel] = UInt128.Zero;
+        }
+
+        instrument.PendingChannelsOff = 0;
+        instrument.PendingNotesOffTick = 0;
+        return events;
+    }
+
+    private static UInt128 KeyMask(byte key)
+        => key < 128 ? UInt128.One << key : UInt128.Zero;
+
+    private static bool IsNoteOff(RobustMidiEvent ev)
+        => ev.MidiCommand == RobustMidiCommand.NoteOff
+            || ev.MidiCommand == RobustMidiCommand.NoteOn && ev.Velocity == 0;
+
+    private static bool TryGetReleasedChannels(RobustMidiEvent ev, out ushort channels)
+    {
+        channels = ev.MidiCommand switch
+        {
+            RobustMidiCommand.SystemMessage when ev.Status == 0xFF && ev.Control == 0x0 => ushort.MaxValue,
+            RobustMidiCommand.SystemMessage when ev.Control == 0x0B => (ushort) (1 << ev.Channel),
+            RobustMidiCommand.ControlChange when ev.Control is 120 or 123 => (ushort) (1 << ev.Channel),
+            _ => 0,
         };
+
+        return channels != 0;
+    }
 
     private void UpdateDeferred(EntityUid uid, InstrumentComponent instrument)
     {
-        var now = _timing.RealTime;
+        var notesOff = TakePendingNotesOff(instrument, instrument.PendingNotesOffTick);
+        if (notesOff.Count > 0)
+            RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), notesOff.ToArray()));
 
-        if (instrument.PendingNotesOff != 0 && now >= instrument.NextNotesOff)
-        {
-            var events = new List<RobustMidiEvent>(RobustMidiEvent.MaxChannels);
-            for (byte i = 0; i < RobustMidiEvent.MaxChannels; i++)
-            {
-                if ((instrument.PendingNotesOff & (1 << i)) != 0)
-                    events.Add(RobustMidiEvent.AllNotesOff(i, instrument.PendingNotesOffTick));
-            }
-
-            ClearNotesOff(instrument);
-            instrument.NextNotesOff = now + _notesOffInterval;
-            RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), events.ToArray()));
-        }
-
-        if (instrument.PendingTracks is { } pending && now >= instrument.PendingTracksTime)
+        if (instrument.PendingTracks is { } pending && _timing.RealTime >= instrument.PendingTracksTime)
         {
             instrument.PendingTracks = null;
 
@@ -120,7 +189,9 @@ public sealed partial class InstrumentSystem
 
     private static void ClearNotesOff(InstrumentComponent instrument)
     {
-        instrument.PendingNotesOff = 0;
+        Array.Clear(instrument.HeldNotes);
+        Array.Clear(instrument.PendingNotesOff);
+        instrument.PendingChannelsOff = 0;
         instrument.PendingNotesOffTick = 0;
     }
 }
