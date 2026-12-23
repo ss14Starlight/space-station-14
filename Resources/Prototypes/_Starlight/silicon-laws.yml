@@ -132,7 +132,7 @@
   - Puppetmaster2
   - Puppetmaster3
   - Puppetmaster4
-  obeysTo: laws-owner-crew
+  obeysTo: laws-owner-your-shadow-liege
 
 # Gaslit
 - type: siliconLaw

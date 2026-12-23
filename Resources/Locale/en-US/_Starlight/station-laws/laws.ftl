@@ -1,5 +1,6 @@
 laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
 laws-owner-your-makers = your makers
+laws-owner-your-shadow-liege = your shadow lieges
 
 law-borgilawset-name = Borgi
 law-borgi-0 = You are a good boy.
