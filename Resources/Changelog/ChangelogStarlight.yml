@@ -1,34 +1,6 @@
 Entries:
 - author: Caws
   changes:
-  - message: (Silica) Added Station Goals console to Bridge.
-    type: Add
-  id: 411176
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Moved Shipyard console to Captain's room.
-    type: Tweak
-  id: 411177
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Fixed the Disposals tagger for the disposal bin by the Chief Engineer office.
-    type: Fix
-  id: 411178
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Fixed a missing air vent in GenPop.
-    type: Fix
-  id: 411179
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
   - message: (Silica) Removed an ATM that was like 3 tiles away from another ATM.
     type: Remove
   id: 411180
@@ -2799,4 +2771,32 @@ Entries:
   id: 411575
   time: '2026-12-22T20:30:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Scarletlightweaver.
+  changes:
+  - message: Added 2 unique things to the Drakari! Roar and language.
+    type: Add
+  id: 411576
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: Scarletlightweaver.
+  changes:
+  - message: Added Drakari trait back.
+    type: Add
+  id: 411577
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: VBlankFF
+  changes:
+  - message: Artifact segments are more likely to be large. Akashics are possible again.
+    type: Tweak
+  id: 411578
+  time: '2026-12-23T10:20:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7944
+- author: Johnny
+  changes:
+  - message: Changed how ERT loadouts work.
+    type: Tweak
+  id: 411579
+  time: '2026-12-23T10:42:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7945
 Order: -1
