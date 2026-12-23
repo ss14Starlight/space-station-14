@@ -85,7 +85,7 @@ public sealed partial class DarkHubSystem : EntitySystem
                 if (TryComp(brighteye.Portal, out TransformComponent? portalXform))
                 {
                     PredictedSpawnAtPosition(ent.Comp.ShadekinShadow, portalXform.Coordinates);
-                    PredictedQueueDel(brighteye.Portal);
+                    QueueDel(brighteye.Portal);
                 }
 
                 _portal.OnPortalShutdown((user, brighteye));
