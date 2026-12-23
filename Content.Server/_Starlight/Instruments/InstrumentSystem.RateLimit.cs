@@ -154,7 +154,7 @@ public sealed partial class InstrumentSystem
 
     private static bool IsNoteOff(RobustMidiEvent ev)
         => ev.MidiCommand == RobustMidiCommand.NoteOff
-            || ev.MidiCommand == RobustMidiCommand.NoteOn && ev.Velocity == 0;
+            || (ev.MidiCommand == RobustMidiCommand.NoteOn && ev.Velocity == 0);
 
     private static bool TryGetReleasedChannels(RobustMidiEvent ev, out ushort channels)
     {
