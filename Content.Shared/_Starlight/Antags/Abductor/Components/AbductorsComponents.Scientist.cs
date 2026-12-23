@@ -22,6 +22,16 @@ public sealed partial class AbductorVictimComponent : Component
 
     [DataField, AutoNetworkedField]
     public TimeSpan? LastActivation;
+
+    public TimeSpan NextOvercharge;
+
+    public TimeSpan GlandStartTime;
+
+    public TimeSpan HealingInvertedUntil;
+
+    public TimeSpan MindshockSpikeUntil;
+
+    public TimeSpan MindshockWhisperAt;
 }
 
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedAbductorSystem)), AutoGenerateComponentState]

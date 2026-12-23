@@ -12,6 +12,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.Zombies;
+using Content.Shared.Emp;
 using Content.Shared.Body.Components;
 using Content.Shared._Starlight.Medical.Body.Prototypes;
 using Content.Shared._Starlight.Medical.Limbs;
@@ -21,6 +22,7 @@ using Content.Server.Speech.EntitySystems;
 using Content.Server._Starlight.Antags.Abductor.Components;
 using Content.Server._Starlight.Medical.Limbs;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
+using Content.Shared._Starlight.Antags.Abductor.Components;
 
 namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
@@ -47,9 +49,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         "Neocyte", "Terminator",
     ];
 
-    // Delay before transformation so that the jig isn't up immediately
-    private readonly (TimeSpan Min, TimeSpan Max) _initialDelayDuration = (TimeSpan.FromSeconds(270), TimeSpan.FromSeconds(330));
-
     // Amount of time to remain transformed before reverting back
     private readonly (TimeSpan Min, TimeSpan Max) _transformedDuration = (TimeSpan.FromSeconds(300), TimeSpan.FromSeconds(600));
 
@@ -70,9 +69,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         HumanoidVisualLayers.HeadTop, HumanoidVisualLayers.Snout,
     ];
 
-    private void ScheduleNextSpeciesChange(AbductorSpeciesGlandComponent state, (TimeSpan Min, TimeSpan Max) duration)
+    private void ScheduleNextSpeciesChange(EntityUid uid, (TimeSpan Min, TimeSpan Max) duration)
     {
-        state.NextSpeciesChange = _time.CurTime + _random.Next(duration.Min, duration.Max);
+        if (TryComp<AbductorVictimComponent>(uid, out var victim))
+            victim.GlandStartTime = _time.CurTime + _random.Next(duration.Min, duration.Max);
     }
 
     private void OnSpeciesGlandMobStateChanged(Entity<AbductorSpeciesGlandComponent> ent, ref MobStateChangedEvent args)
@@ -86,7 +86,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             ent.Comp.Transformed = false;
         }
 
-        ScheduleNextSpeciesChange(ent.Comp, _revertGapDuration);
+        ScheduleNextSpeciesChange(ent.Owner, _revertGapDuration);
     }
 
     private void CaptureOriginalSpeciesAppearance(EntityUid uid, AbductorSpeciesGlandComponent state)
@@ -108,10 +108,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         CaptureOriginalSpeciesAppearance(uid, state);
 
-        if (state.NextSpeciesChange == TimeSpan.Zero)
-            ScheduleNextSpeciesChange(state, _initialDelayDuration);
+        if (!TryComp<AbductorVictimComponent>(uid, out var victim))
+            return;
 
-        if (_mobState.IsDead(uid) || _time.CurTime < state.NextSpeciesChange)
+        if (victim.GlandStartTime == TimeSpan.Zero)
+            ScheduleNextSpeciesChange(uid, _initialDelayDuration);
+
+        if (_mobState.IsDead(uid) || _time.CurTime < victim.GlandStartTime)
             return;
 
         if (!state.Transformed)
@@ -122,7 +125,44 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         RestoreOriginalSpeciesAppearance(uid, state);
         state.Transformed = false;
-        ScheduleNextSpeciesChange(state, _revertGapDuration);
+        ScheduleNextSpeciesChange(uid, _revertGapDuration);
+    }
+
+    private bool SpeciesOvercharge(EntityUid uid, ref EmpPulseEvent args)
+    {
+        if (!TryComp<AbductorSpeciesGlandComponent>(uid, out var state)
+            || !TryComp<HumanoidAppearanceComponent>(uid, out _))
+            return false;
+
+        args.Affected = true;
+        args.Disabled = true;
+
+        if (args.Duration > TimeSpan.FromSeconds(10))
+            args.Duration = TimeSpan.FromSeconds(10);
+
+        CaptureOriginalSpeciesAppearance(uid, state);
+
+        if (!state.Transformed)
+            TransformSpeciesVictim(uid, state);
+
+        state.OverchargeUntil = _time.CurTime + args.Duration;
+        state.NextOverchargeChange = TimeSpan.Zero;
+        return true;
+    }
+
+    private void UpdateSpeciesOvercharge()
+    {
+        var query = EntityQueryEnumerator<AbductorSpeciesGlandComponent>();
+        while (query.MoveNext(out var uid, out var state))
+        {
+            if (state.OverchargeUntil <= _time.CurTime || state.NextOverchargeChange > _time.CurTime)
+                continue;
+
+            state.NextOverchargeChange = _time.CurTime + TimeSpan.FromSeconds(0.2);
+
+            if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+                RandomizeTransformMarkings(uid, state, humanoid.Species, humanoid);
+        }
     }
 
     private void TransformSpeciesVictim(EntityUid uid, AbductorSpeciesGlandComponent state)
@@ -138,6 +178,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         var newSpecies = _random.Pick(candidates);
         _humanoidAppearance.SetSpecies(uid, newSpecies);
+        _inv.CopyDisplacementsForSpecies(uid, newSpecies);
         RandomizeTransformMarkings(uid, state, newSpecies, humanoid);
         ApplyTransformVisualLayers(uid, state, newSpecies, humanoid);
         ApplyTransformEmotes(uid, state, newSpecies);
@@ -146,7 +187,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         SpawnAttachedTo("EffectDesynchronizer", Transform(uid).Coordinates);
 
         state.Transformed = true;
-        ScheduleNextSpeciesChange(state, _transformedDuration);
+        ScheduleNextSpeciesChange(uid, _transformedDuration);
     }
 
     private void RestoreOriginalSpeciesAppearance(EntityUid uid, AbductorSpeciesGlandComponent state)
@@ -156,6 +197,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             return;
 
         _humanoidAppearance.SetSpecies(uid, state.OriginalSpecies);
+        _inv.CopyDisplacementsForSpecies(uid, state.OriginalSpecies);
 
         if (state.OriginalSkinColor is { } originalSkinColor)
             humanoid.SkinColor = originalSkinColor;
@@ -230,7 +272,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         // Gingerbread people, abductors, and exterminators aren't meant to have color variance
         var fixedColoration = newSpecies is "Gingerbread" or "Abductor" or "Terminator";
 
-        var (skinColor, eyeColor, eyeGlowing) = ResolveTransformColors(uid, newSpecies, speciesProto, humanoid, randomAppearance, fixedColoration);
+        // Skeletons and experiments should have clamped color palettes
+        var clampedColoration = newSpecies is "Skeleton" or "Experiment";
+
+        var (skinColor, eyeColor, eyeGlowing) = ResolveTransformColors(uid, newSpecies, speciesProto, humanoid, randomAppearance, fixedColoration, clampedColoration);
 
         humanoid.SkinColor = skinColor;
         humanoid.EyeColor = eyeColor;
@@ -297,12 +342,24 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                     if (garmentType == null)
                         continue;
 
-                    var candidate = candidatePool
-                        .Where(candidate => GetUndergarmentType(candidate.ID) == garmentType)
+                    MarkingPrototype? PickCandidate(Func<MarkingPrototype, bool> match) => candidatePool
+                        .Where(match)
                         .OrderByDescending(candidate => candidate.ID == marking.MarkingId ? 2
                             : candidate.ID.StartsWith(marking.MarkingId) || marking.MarkingId.StartsWith(candidate.ID) ? 1 : 0)
                         .ThenBy(candidate => candidate.ID, StringComparer.Ordinal)
                         .FirstOrDefault();
+
+                    var candidate = PickCandidate(candidate => GetUndergarmentType(candidate.ID) == garmentType);
+
+                    // Lagomorphs, resomi, and thaven decided to be a pain in the ass and have unique naming for these essentially equivalent markings, so we're semantically linking them
+                    if (candidate == null && garmentType is "Thong" or "Panties" or "Tanga")
+                    {
+                        candidate = PickCandidate(candidate => GetUndergarmentType(candidate.ID) is "Thong" or "Panties" or "Tanga");
+
+                        // If a species wearing a thong, panties, or tanga transforms into a species that has none of those, fall back to briefs
+                        candidate ??= PickCandidate(candidate => GetUndergarmentType(candidate.ID) is "Briefs");
+                    }
+
                     if (candidate == null)
                         continue;
 
@@ -368,7 +425,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         SpeciesPrototype speciesProto,
         HumanoidAppearanceComponent humanoid,
         HumanoidCharacterAppearance randomAppearance,
-        bool fixedColoration)
+        bool fixedColoration,
+        bool clampedColoration)
     {
         if (TryComp<ZombieComponent>(uid, out var zombieComp))
             return (zombieComp.SkinColor, zombieComp.EyeColor, humanoid.EyeGlowing);
@@ -379,8 +437,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 randomAppearance.EyeColor, randomAppearance.EyeGlowing);
         }
 
-        return (_prototypeManager.Index(speciesProto.SkinColoration).Strategy.EnsureVerified(humanoid.SkinColor),
-            EyeColor.ValidEyeColor(speciesProto.EyeColoration, humanoid.EyeColor), randomAppearance.EyeGlowing);
+        if (clampedColoration)
+        {
+            return (_prototypeManager.Index(speciesProto.SkinColoration).Strategy.EnsureVerified(humanoid.SkinColor),
+                EyeColor.ValidEyeColor(speciesProto.EyeColoration, humanoid.EyeColor), randomAppearance.EyeGlowing);
+        }
+
+        return (humanoid.SkinColor, humanoid.EyeColor, randomAppearance.EyeGlowing);
     }
 
     private void ApplyTransformVisualLayers(EntityUid uid, AbductorSpeciesGlandComponent state, string newSpecies, HumanoidAppearanceComponent humanoid)

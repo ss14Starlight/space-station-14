@@ -19,8 +19,6 @@ public sealed partial class AbductorSpeciesGlandComponent : Component
 
     public bool OriginalEyeGlowing;
 
-    public TimeSpan NextSpeciesChange;
-
     public bool Transformed;
 
     public SpeechComponent? OriginalSpeech;
@@ -30,4 +28,8 @@ public sealed partial class AbductorSpeciesGlandComponent : Component
     public bool OriginalEmotesCaptured;
 
     public Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>? OriginalCustomBaseLayers;
+
+    public TimeSpan OverchargeUntil;
+
+    public TimeSpan NextOverchargeChange;
 }

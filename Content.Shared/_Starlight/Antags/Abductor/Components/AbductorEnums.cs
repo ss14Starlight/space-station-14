@@ -19,7 +19,6 @@ public enum AbductorOrganType : byte
     Vent,
     Emp,
     Mindshock,
-    Viral,
     Species
 }
 [Serializable, NetSerializable]
