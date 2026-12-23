@@ -679,7 +679,10 @@ public sealed partial class ShuttleSystem
                 }
             }
             else
+            {
+                _dockSystem.SetDockBolts(entity, false); // Starlight
                 FTLDock((uid, xform), config);
+            }
             // Starlight - end
 
             mapId = mapCoordinates.MapId;
@@ -709,7 +712,6 @@ public sealed partial class ShuttleSystem
 
         // Starlight - start
         DoTheDinosaur(xform);
-        _dockSystem.SetDockBolts(entity, false);
         QueueDel(comp.VisualizerEntity);
         comp.VisualizerEntity = null;
         // Starlight - end
