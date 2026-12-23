@@ -17,6 +17,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
@@ -27,7 +28,6 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Actions.EntitySystems;
@@ -46,7 +46,6 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private MeleeSoundSystem _meleeSound = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedTirednessSystem _tiredness = default!;
     [Dependency] private ThrownItemSystem _thrown = default!;
@@ -182,7 +181,11 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         else if (_hands.TryPickupAnyHand(target, pouncer, animate: false))
             return;
 
-        var shouldKnockdown = _random.Prob(GetWeightBasedPounceChance(target));
+        var shouldKnockdown = SharedRandomExtensions.PredictedProb(
+            _timing,
+            GetWeightBasedPounceChance(target),
+            GetNetEntity(pouncer),
+            GetNetEntity(target));
 
         // Keep this non-forced so knockdown blockers such as active magboots can cancel it.
         var knockdownDuration = TimeSpan.FromSeconds(comp.KnockdownDuration);
@@ -278,8 +281,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         MapCoordinates targetCoords,
         bool inCombatMode)
     {
-        if (IsTirednessMaxed(uid)
-            || !TryGetPounceDirection(uid, comp, targetCoords, out var direction))
+        if (!TryGetPounceDirection(uid, comp, targetCoords, out var direction))
             return;
 
         comp.Pouncing = true;
