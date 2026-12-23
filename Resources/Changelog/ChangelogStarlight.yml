@@ -1,46 +1,4 @@
 Entries:
-- author: Hartlys
-  changes:
-  - message: Experiments now walk faster when nude, previously affected by the clothing speed reduction but not the base speed increase.
-    type: Fix
-  id: 411190
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorites now walk slower to match their guidebook entry.
-    type: Fix
-  id: 411191
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorite guidebook entry now mentions their reduced sprint speed to match their mechanics.
-    type: Fix
-  id: 411192
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Rinary
-  changes:
-  - message: Added graphics quality presets. Now you can pick preset from Low to Ultra instead of changing each setting by yourself.
-    type: Add
-  id: 411193
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: Rinary
-  changes:
-  - message: Added Auto-graphics quality preset picker, it measures your FPS and decides which Quality Preset better for you.
-    type: Add
-  id: 411194
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Xenoborgs and SubXenoborgs have returned to rotation!
-    type: Add
-  id: 411195
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
   - message: Added a new shuttle for the main gamemode Xenoborgs, scaling up to 8 Xenoborgs. (Alpha only, since Beta/Epsilon gets SubXenoborg as their main form of Xenoborgs.).
@@ -2799,4 +2757,46 @@ Entries:
   id: 411589
   time: '2026-12-23T22:49:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7855
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Fan Gills marking.
+    type: Add
+  id: 411590
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Wooper Gills marking.
+    type: Add
+  id: 411591
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Pointy Gills marking.
+    type: Add
+  id: 411592
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Reptilian large fan frills marking.
+    type: Add
+  id: 411593
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: fixed a bug in the traitRestriction application logic (my bad).
+    type: Fix
+  id: 411594
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: canbeapplied now checks for traitRestriction and traitBlacklist.
+    type: Fix
+  id: 411595
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
 Order: -1
