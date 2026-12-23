@@ -815,3 +815,42 @@
           reagent: Aurumine
           amount: -0.5
         # Starlight-End
+
+- type: reagent
+  id: ToughHoneydropBicaridine
+  parent: Bicaridine
+  name: reagent-name-bicaridine
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBruteProtection
+        time: 2
+        type: Add
+
+- type: reagent
+  id: CoolHoneydropDermaline
+  parent: Dermaline
+  name: reagent-name-dermaline
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBurnProtection
+        time: 2
+        type: Add
+
+- type: reagent
+  id: SweetHoneydropDylovene
+  parent: Dylovene
+  name: reagent-name-dylovene
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectToxinProtection
+        time: 2
+        type: Add

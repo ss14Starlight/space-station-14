@@ -7,9 +7,11 @@ using Content.Server.Kitchen.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Kitchen;
 using Content.Shared.Stacks;
+using Content.Shared.UserInterface;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -102,6 +104,52 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
                 SDeleteNow(map.MapUid);
             }
         });
+    }
+
+    [Test]
+    public async Task BeehiveMixFinishesAfterConfiguredTimeWithoutUi()
+    {
+        var map = await Pair.CreateTestMap();
+        _coordinates = map.GridCoords;
+        EntityUid? deviceUid = null;
+        EntityUid? honeydropUid = null;
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var device = SEntity<CookingDeviceComponent>(SSpawnAtPosition("StructureBeehiveNew", _coordinates));
+                deviceUid = device.Owner;
+                honeydropUid = SSpawnAtPosition("Honeydrop", _coordinates);
+
+                Assert.That(STryComp<ActivatableUIComponent>(device.Owner, out _), Is.False);
+                Assert.That(SEntMan.System<SharedContainerSystem>().Insert(honeydropUid.Value, device.Comp.Storage), Is.True);
+            });
+
+            await Pair.RunTicksSync(10);
+            await Server.WaitAssertion(() =>
+            {
+                var activate = new ActivateInWorldEvent(deviceUid.Value, deviceUid.Value, true);
+                SEntMan.EventBus.RaiseLocalEvent(deviceUid.Value, activate);
+
+                Assert.That(activate.Handled, Is.True);
+                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid.Value, out _), Is.True);
+            });
+
+            await Pair.RunTicksSync(305);
+            await Server.WaitAssertion(() =>
+                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid.Value, out _), Is.False));
+        }
+        finally
+        {
+            await Server.WaitAssertion(() =>
+            {
+                if (honeydropUid.HasValue)
+                    SDeleteNow(honeydropUid.Value);
+                if (deviceUid.HasValue)
+                    SDeleteNow(deviceUid.Value);
+                SDeleteNow(map.MapUid);
+            });
+        }
     }
 
     private string? CheckAppliance(

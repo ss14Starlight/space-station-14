@@ -183,3 +183,177 @@
   - type: Tag
     tags:
       - FoodSnack
+
+- type: entity
+  name: tough honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: BicaridineHoneydrop
+  description: A drop of honey that is infused with bicaridine, with a tart taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: bicaridine
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: ToughHoneydropBicaridine
+        Quantity: 5
+  - type: Tag
+    tags:
+      - FoodSnack
+
+- type: entity
+  name: cool honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: DermalineHoneydrop
+  description: A drop of honey that is infused with dermaline, with a cool taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: dermaline
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: CoolHoneydropDermaline
+        Quantity: 5
+  - type: Tag
+    tags:
+      - FoodSnack
+
+- type: entity
+  name: sweet honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: DyloveneHoneydrop
+  description: A drop of honey that is infused with dylovene, with a sweet taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: dylovene
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: SweetHoneydropDylovene
+        Quantity: 5
+  - type: Tag
+    tags:
+      - FoodSnack
+
+- type: entity
+  name: royal tough honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: AcrileniHoneydrop
+  description: A drop of honey that is infused with acrileni, with a strong tart taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: acrileni
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: ToughHoneydropBicaridine
+        Quantity: 15
+  - type: Tag
+    tags:
+      - FoodSnack
+
+- type: entity
+  name: royal cool honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: AloeHoneydrop
+  description: A drop of honey that is infused with aloe, with a strong cooling taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: aloe
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: CoolHoneydropDermaline
+        Quantity: 15
+  - type: Tag
+    tags:
+      - FoodSnack
+
+- type: entity
+  name: royal sweet honeydrop
+  parent: [SolutionFood, SolutionTiny, BaseItem]
+  id: UltravasculineHoneydrop
+  description: A drop of honey that is infused with ultravasculine, with a strong sweet taste.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
+    state: ultravasculine
+  - type: Item
+    size: Tiny
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: food
+  - type: FlavorProfile
+    flavors:
+      - honey
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Honey
+        Quantity: 5
+      - ReagentId: SweetHoneydropDylovene
+        Quantity: 15
+  - type: Tag
+    tags:
+      - FoodSnack

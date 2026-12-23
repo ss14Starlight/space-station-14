@@ -84,6 +84,7 @@ namespace Content.Server.Kitchen.EntitySystems
             SubscribeLocalEvent<CookingDeviceComponent, EntInsertedIntoContainerMessage>(OnContentUpdate);
             SubscribeLocalEvent<CookingDeviceComponent, EntRemovedFromContainerMessage>(OnContentUpdate);
             SubscribeLocalEvent<CookingDeviceComponent, InteractUsingEvent>(OnInteractUsing, after: new[] { typeof(AnchorableSystem) });
+            SubscribeLocalEvent<CookingDeviceComponent, ActivateInWorldEvent>(OnActivateInWorld);
             SubscribeLocalEvent<CookingDeviceComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
             SubscribeLocalEvent<CookingDeviceComponent, BreakageEventArgs>(OnBreak);
             SubscribeLocalEvent<CookingDeviceComponent, PowerChangedEvent>(OnPowerChanged);
@@ -455,6 +456,15 @@ namespace Content.Server.Kitchen.EntitySystems
             args.Handled = true;
             _handsSystem.TryDropIntoContainer(args.User, args.Used, ent.Comp.Storage);
             UpdateUserInterfaceState(ent, ent.Comp);
+        }
+
+        private void OnActivateInWorld(Entity<CookingDeviceComponent> ent, ref ActivateInWorldEvent args)
+        {
+            if (args.Handled || !args.Complex || !ent.Comp.CanActivateInWorld)
+                return;
+
+            Wzhzhzh(ent.Owner, ent.Comp, args.User);
+            args.Handled = true;
         }
 
         private void OnBreak(Entity<CookingDeviceComponent> ent, ref BreakageEventArgs args) // Starlight-edit
