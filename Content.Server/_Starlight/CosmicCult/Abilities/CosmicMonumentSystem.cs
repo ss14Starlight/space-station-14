@@ -71,6 +71,9 @@ public sealed partial class CosmicMonumentSystem : EntitySystem
         if (!VerifyPlacement(uid, out var pos))
             return;
 
+        if (!Exists(cult.Comp.MonumentInGame))
+            return;
+
         _actions.RemoveAction(uid.Owner, uid.Comp.CosmicMonumentMoveActionEntity);
 
         //delete all old monument colliders for 100% safety

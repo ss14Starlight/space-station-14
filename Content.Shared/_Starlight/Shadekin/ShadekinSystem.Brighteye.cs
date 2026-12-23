@@ -148,9 +148,10 @@ public sealed partial class ShadekinSystem
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.CreateShadeAction);
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.DarkTrapAction);
 
-        if (ent.Comp.Portal is not null)
+        // The portal can be deleted before us, e.g. while flushing entities on round restart.
+        if (ent.Comp.Portal is not null && TryComp(ent.Comp.Portal.Value, out TransformComponent? portalXform))
         {
-            PredictedSpawnAtPosition(ent.Comp.ShadekinShadow, Transform(ent.Comp.Portal.Value).Coordinates);
+            PredictedSpawnAtPosition(ent.Comp.ShadekinShadow, portalXform.Coordinates);
             PredictedQueueDel(ent.Comp.Portal.Value);
         }
 
