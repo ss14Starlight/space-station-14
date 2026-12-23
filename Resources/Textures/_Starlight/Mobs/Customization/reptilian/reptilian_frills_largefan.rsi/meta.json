@@ -5,15 +5,17 @@
         "y": 32
     },
     "license": "CC-BY-SA-3.0",
-    "copyright": "Made by Kazolotl",
+    "copyright": "State based attribution",
     "states": [
         {
             "name": "frills_largefan_base",
-            "directions": 4
+            "directions": 4,
+            "copyright": "Made by Kazolotl"
         },
         {
             "name": "frills_largefan_overlay",
-            "directions": 4
+            "directions": 4,
+            "copyright": "Made by Kazolotl"
         }
     ]
 }
