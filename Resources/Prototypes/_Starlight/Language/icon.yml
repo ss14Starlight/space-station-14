@@ -96,6 +96,14 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: LanguageIconRunicDraconic
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: runic_draconic
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
   id: LanguageIconMoth
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
