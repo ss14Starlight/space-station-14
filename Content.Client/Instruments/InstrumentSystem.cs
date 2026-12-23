@@ -31,6 +31,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         base.Initialize();
 
         UpdatesOutsidePrediction = true;
+        InitializeStartRetry(); // Starlight-edit
 
         Subs.CVar(_cfg, CCVars.MaxMidiEventsPerBatch, OnMaxMidiEventsPerBatchChanged, true);
         Subs.CVar(_cfg, CCVars.MaxMidiEventsPerSecond, OnMaxMidiEventsPerSecondChanged, true);
@@ -281,6 +282,12 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             return false;
 
         // Starlight-start: Input rate limiting
+        if (IsStartBlocked)
+        {
+            _pendingInput = uid;
+            return false;
+        }
+
         if (instrument.NextInputTime > _gameTiming.CurTime)
             return false;
 
@@ -310,6 +317,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!Resolve(uid, ref instrument))
             return false;
 
+        // Starlight-start
+        if (IsStartBlocked)
+            return true;
+        // Starlight-end
+
         SetupRenderer(uid, false, instrument);
 
         if (instrument.Renderer == null || !instrument.Renderer.OpenMidi(data))
@@ -324,6 +336,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     public bool CloseInput(EntityUid uid, bool fromStateChange, InstrumentComponent? instrument = null)
     {
+        // Starlight-start
+        if (!fromStateChange && _pendingInput == uid)
+            _pendingInput = null;
+        // Starlight-end
+
         if (!Resolve(uid, ref instrument))
             return false;
 
@@ -411,6 +428,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         }
 
         var currentTick = instrument.Renderer.SequencerTick;
+        var releases = CountLeadingReleases(midiEvents); // Starlight-edit
 
         // ReSharper disable once ForCanBeConvertedToForeach
         for (uint i = 0; i < midiEvents.Count; i++)
@@ -428,7 +446,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
             // The order of events with the same timestamp is undefined in Fluidsynth's sequencer...
             // Therefore we add the event index to the scheduled time to ensure every event has an unique timestamp.
-            instrument.Renderer?.ScheduleMidiEvent(ev, scheduled+i, true);
+            instrument.Renderer?.ScheduleMidiEvent(ev, scheduled + (i < releases ? 0 : i - releases), true); // Starlight-edit
         }
     }
 
@@ -459,6 +477,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         {
             return;
         }
+
+        UpdatePendingInput(); // Starlight-edit
 
         var query = EntityQueryEnumerator<InstrumentComponent>();
         while (query.MoveNext(out var uid, out var instrument))
