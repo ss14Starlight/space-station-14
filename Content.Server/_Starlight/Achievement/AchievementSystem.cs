@@ -607,7 +607,7 @@ public sealed partial class AchievementSystem : EntitySystem
     private void OnSuccessfulInject(SuccessfulInjectEvent args)
     {
         if (!TryComp<HumanoidAppearanceComponent>(args.TargetGettingInjected, out var humanoid)
-            || (humanoid.Species != AvaliSpeciesId && humanoid.Species != ResomiSpeciesId))
+            || (humanoid.Species != AvaliSpeciesId && humanoid.Species != ResomiSpeciesId && humanoid.Species != VoxSpeciesId))
         {
             if (args.TransferredSolution.Contents.Any(quantity => quantity.Reagent.Prototype == AmoxlaReagentId))
             {

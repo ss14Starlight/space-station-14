@@ -3,3 +3,11 @@
   components:
   - type: Explosive
     explosionType: SyndieMiniBombExplosion
+  - type: Contraband
+    tier: Tier4
+
+- type: !PartialOnly entity
+  id: X4
+  components:
+  - type: Contraband
+    tier: Tier4

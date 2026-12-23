@@ -87,6 +87,8 @@
     whitelist:
       tags:
       - ShellShotgun
+    quickInsert: false
+    clickInsert: false
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -96,6 +98,7 @@
     Exact: true
     maxFillLevels: 1
     fillBaseName: fill-
+  - type: SwitchableQuickDraw
 
 - type: entity
   name: cycler shotgun

@@ -44,6 +44,7 @@
       - Vespic
       - VoxPidgin
       - Xeno
+      - Phibia
       understands:
       - Aielic
       - Bubblish
@@ -70,6 +71,7 @@
       - Vespic
       - VoxPidgin
       - Xeno
+      - Phibia
   # Starlight end
 
 - type: startingGear

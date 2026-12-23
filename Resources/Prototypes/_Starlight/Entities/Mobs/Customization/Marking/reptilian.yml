@@ -3,6 +3,7 @@
   bodyPart: Tail
   markingCategory: Chest
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte] # FH + Starlight
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian.rsi
     state: body_dragonwings
@@ -14,6 +15,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large
@@ -25,6 +27,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large_wagging
@@ -37,6 +40,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
@@ -48,6 +52,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
