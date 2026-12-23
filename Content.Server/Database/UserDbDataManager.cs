@@ -44,8 +44,13 @@ public sealed partial class UserDbDataManager : IPostInjectInit
     public void ClientDisconnected(ICommonSession session)
     {
         _users.Remove(session.UserId, out var data);
+        // Starlight-start
         if (data == null)
-            throw new InvalidOperationException("Did not have cached data in ClientDisconnect!");
+        {
+            _sawmill.Debug($"User {session} disconnected before their data started loading");
+            return;
+        }
+        // Starlight-end
 
         data.Cancel.Cancel();
         data.Cancel.Dispose();
