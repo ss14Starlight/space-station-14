@@ -289,7 +289,7 @@ public sealed partial class MarkingSet
             {
                 if (markingManager.TryGetMarking(marking, out var prototype) &&
                     (prototype.TraitBlacklist?.Any(traits.Contains) == true ||
-                     (prototype.TraitRestriction != null && !traits.Contains(prototype.TraitRestriction))))
+                    (prototype.TraitRestriction != null && !traits.Contains(prototype.TraitRestriction))))
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }
