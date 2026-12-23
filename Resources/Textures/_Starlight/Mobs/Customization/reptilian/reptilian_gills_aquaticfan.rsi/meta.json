@@ -8,11 +8,11 @@
     "copyright": "Made by Kazolotl",
     "states": [
         {
-            "name": "gills_aquaticbubbly_fluff",
+            "name": "gills_aquaticfan_fluff",
             "directions": 4
         },
         {
-            "name": "gills_aquaticbubbly_solid",
+            "name": "gills_aquaticfan_solid",
             "directions": 4
         }
     ]
