@@ -12,7 +12,7 @@ public sealed partial class GuidebookDataSystem
     private const string RateLimitKey = "GuidebookData";
 
     private void InitializeRateLimit()
-       => _rateLimit.Register(RateLimitKey,
+        => _rateLimit.Register(RateLimitKey,
             new RateLimitRegistration(StarlightCCVars.GuidebookDataRateLimitPeriod,
                 StarlightCCVars.GuidebookDataRateLimitCount,
                 null));
