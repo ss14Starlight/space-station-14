@@ -37,6 +37,7 @@ public sealed partial class GeneSamplerSystem : EntitySystem
         {
             foreach (var gene in entity.Comp.Genes)
                 _genes.InsertGene((args.Target.Value, genesComponent), gene);
+            _genes.UpdateTraits((args.Target.Value, genesComponent));
             ClearGenes(entity);
         }
         args.Handled = true;

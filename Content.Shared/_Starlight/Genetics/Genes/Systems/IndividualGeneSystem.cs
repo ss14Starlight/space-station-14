@@ -68,7 +68,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     /// <param name="mean">The mean of the distribution. Over time, the average of the numbers generated will be the mean.</param>
     /// <param name="stdDev">The standard deviation of the distribution. The higher, the more spread out the values.</param>
     /// <returns></returns>
-    private static double RandomGaussian(System.Random rand, double mean, double stdDev)
+    private static double RandomGaussian(IRobustRandom rand, double mean, double stdDev)
     {
         var u1 = 1.0 - rand.NextDouble();
         var u2 = 1.0 - rand.NextDouble();
@@ -84,7 +84,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     /// <param name="rand">random instance</param>
     /// <param name="alpha">The shape parameter of the gamma distribution.</param>
     /// <returns></returns>
-    public static double RandomGamma(System.Random rand, double alpha)
+    public static double RandomGamma(IRobustRandom rand, double alpha)
     {
         if (alpha < 1.0)
         {
@@ -117,7 +117,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     /// Returns a random selection of traits with repetition.
     /// </summary>
     /// <returns>A random selection of traits with repetition.</returns>
-    public static IEnumerable<ProtoId<GeneticTraitPrototype>> RandomTraits(System.Random rand, Entity<GenesComponent> entity, int count)
+    public static IEnumerable<ProtoId<GeneticTraitPrototype>> RandomTraits(IRobustRandom rand, Entity<GenesComponent> entity, int count)
     {
         IEnumerable<ProtoId<GeneticTraitPrototype>> traits = entity.Comp.AvailableTraits;
         for (var i = 0; i < count; i++)

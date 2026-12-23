@@ -76,7 +76,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         // Remove from container before deletion because prediction skill issue otherwise
         _container.TryRemoveFromContainer(args.Used, true);
-        PredictedQueueDel(args.Used);
+        QueueDel(args.Used);
         args.Handled = true;
     }
 
