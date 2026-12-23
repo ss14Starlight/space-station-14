@@ -402,3 +402,21 @@
   - Pins
   - Pens
   - GroupSpeciesBreathTool
+
+- type: !PartialOnly roleLoadout
+  id: JobRadioHost
+  groups:
+  - GroupTankHarness # for Vox
+  - RadioHostJumpsuit
+  - RadioHostOuterClothing
+  - CommonBackpack
+  - CivilianShoes
+  - Survival
+  - Trinkets
+  - Scarves
+  - Pins
+  - Pens
+  - GroupSpeciesBreathTool
+  - RadioHostGlasses
+  - RadioHostDisks
+  - RadioHostAds

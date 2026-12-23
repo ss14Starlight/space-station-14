@@ -1,0 +1,59 @@
+﻿# Advertising CDs
+- type: loadout
+  id: DiskCaptainTraining
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobCaptain
+        time: 18000
+  storage:
+    back: CDAdvertCaptainTraining
+
+- type: loadout
+  id: DiskBillMovie
+  storage:
+    back: CDAdvertBillMovie
+
+- type: loadout
+  id: DiskCargoniaRecruitment
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: cargo
+        time: 72000
+  storage:
+    back: CDAdvertCargoniaRecruitment
+
+- type: loadout
+  id: DiskChemistAdvert
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: jobChemist
+        time: 18000
+  storage:
+    back: CDAdvertChemistryAdvert
+
+- type: loadout
+  id: DiskDanitosBurritos
+  storage:
+    back: CDAdvertDanitosBurritos
+
+# Vinyl Disks
+- type: loadout
+  id: DiskAirportLounge
+  storage:
+    back: VinylAirportLounge
+
+- type: loadout
+  id: DiskBoogiePart
+  storage:
+    back: VinylBoogiePart
+
+- type: loadout
+  id: DiskBurnTheWorldWaltz
+  storage:
+    back: VinylBurnTheWorldWaltz

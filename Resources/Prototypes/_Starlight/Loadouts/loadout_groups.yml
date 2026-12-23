@@ -1395,3 +1395,27 @@
   loadouts:
   - BartenderBeerSunglasses
   - BartenderBeerEyepatch
+
+- type: loadoutGroup
+  id: RadioHostDisks
+  name: loadout-group-radiohost-disks
+  minLimit: 0
+  maxLimit: 2
+  defaultSelected: 0
+  loadouts:
+  - DiskAirportLounge
+  - DiskBoogiePart
+  - DiskBurnTheWorldWaltz
+
+- type: loadoutGroup
+  id: RadioHostAds
+  name: loadout-group-radiohost-ads
+  minLimit: 0
+  maxLimit: 1
+  defaultSelected: 0
+  loadouts:
+  - DiskCaptainTraining
+  - DiskBillMovie
+  - DiskCargoniaRecruitment
+  - DiskChemistAdvert
+  - DiskDanitosBurritos
