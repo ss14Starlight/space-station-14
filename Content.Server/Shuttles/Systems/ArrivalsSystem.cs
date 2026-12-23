@@ -227,6 +227,7 @@ public sealed partial class ArrivalsSystem : EntitySystem
             // unfortunate levels of spaghetti due to roundstart arrivals ftl behavior
             EntityUid? sourceMap;
             var arrivalsDelay = _cfgManager.GetCVar(CCVars.ArrivalsCooldown);
+            TimeSpan sourceTime; // Starlight
 
             if (component.FirstRun)
             {
@@ -236,12 +237,23 @@ public sealed partial class ArrivalsSystem : EntitySystem
                 component.FirstRun = false;
                 payload.Add(ShuttleTimerMasks.DestMap, Transform(args.TargetCoordinates.EntityId).MapUid);
                 payload.Add(ShuttleTimerMasks.DestTime, ftlTime);
+                sourceTime = ftlTime + TimeSpan.FromSeconds(arrivalsDelay); // Starlight
             }
             else
+            {
                 sourceMap = args.FromMapUid;
+                // Starlight - start
+                var shuttleComponent = Comp<ShuttleComponent>(shuttleUid);
+                var startupTime = ftlComp?.StartupTime ?? _shuttles.DefaultStartupTime;
+                var travelTime = ftlComp?.TravelTime ?? _shuttles.DefaultTravelTime;
+                var (tripTime, minimumTransferDelay) =
+                    GetArrivalsTransferSchedule(shuttleComponent, startupTime, travelTime);
+                sourceTime = minimumTransferDelay + tripTime;
+                // Starlight - end
+            }
 
             payload.Add(ShuttleTimerMasks.SourceMap, sourceMap);
-            payload.Add(ShuttleTimerMasks.SourceTime, ftlTime + TimeSpan.FromSeconds(arrivalsDelay));
+            payload.Add(ShuttleTimerMasks.SourceTime, sourceTime); // Starlight
 
             _deviceNetworkSystem.QueuePacket(shuttleUid, null, payload, netComp.TransmitFrequency);
         }

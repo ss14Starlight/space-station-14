@@ -44,7 +44,21 @@ public sealed partial class ArrivalsSystem
             return;
         }
 
-        var tripTime = TimeSpan.FromSeconds(ftl.StartupTime + ftl.TravelTime);
+        var (tripTime, minimumTransferDelay) =
+            GetArrivalsTransferSchedule(shuttle, ftl.StartupTime, ftl.TravelTime);
+
+        arrivalsShuttle.NextArrivalsTime = currentTime +
+            (returningToArrivals ? TimeSpan.Zero : minimumTransferDelay) +
+            tripTime;
+        arrivalsShuttle.NextTransfer = currentTime + minimumTransferDelay;
+    }
+
+    private (TimeSpan TripTime, TimeSpan MinimumTransferDelay) GetArrivalsTransferSchedule(
+        ShuttleComponent shuttle,
+        float startupTime,
+        float travelTime)
+    {
+        var tripTime = TimeSpan.FromSeconds(startupTime + travelTime);
         var arrivalsCooldown = TimeSpan.FromSeconds(_cfgManager.GetCVar(CCVars.ArrivalsCooldown));
         var ftlCooldown = shuttle.FTLCooldownOverride ??
             TimeSpan.FromSeconds(_cfgManager.GetCVar(CCVars.ArrivalsFTLCooldown));
@@ -52,10 +66,7 @@ public sealed partial class ArrivalsSystem
         if (minimumTransferDelay < arrivalsCooldown)
             minimumTransferDelay = arrivalsCooldown;
 
-        arrivalsShuttle.NextArrivalsTime = currentTime +
-            (returningToArrivals ? TimeSpan.Zero : minimumTransferDelay) +
-            tripTime;
-        arrivalsShuttle.NextTransfer = currentTime + minimumTransferDelay;
+        return (tripTime, minimumTransferDelay);
     }
 
     private EntityUid? GetStationArrivalGrid(EntityUid stationUid)
