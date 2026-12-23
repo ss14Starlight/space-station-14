@@ -1,5 +1,5 @@
 - type: language
-  id: runic-draconic
+  id: RunicDraconic
   icon: LanguageIconRunicDraconic
   chatPrefix: rdc
   speech:
