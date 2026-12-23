@@ -31,6 +31,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         base.Initialize();
 
         UpdatesOutsidePrediction = true;
+        InitializeStartRetry(); // Starlight-edit
 
         Subs.CVar(_cfg, CCVars.MaxMidiEventsPerBatch, OnMaxMidiEventsPerBatchChanged, true);
         Subs.CVar(_cfg, CCVars.MaxMidiEventsPerSecond, OnMaxMidiEventsPerSecondChanged, true);
@@ -281,6 +282,12 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             return false;
 
         // Starlight-start: Input rate limiting
+        if (IsStartBlocked)
+        {
+            _pendingInput = uid;
+            return false;
+        }
+
         if (instrument.NextInputTime > _gameTiming.CurTime)
             return false;
 
@@ -310,6 +317,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!Resolve(uid, ref instrument))
             return false;
 
+        // Starlight-start
+        if (IsStartBlocked)
+            return true;
+        // Starlight-end
+
         SetupRenderer(uid, false, instrument);
 
         if (instrument.Renderer == null || !instrument.Renderer.OpenMidi(data))
@@ -324,6 +336,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     public bool CloseInput(EntityUid uid, bool fromStateChange, InstrumentComponent? instrument = null)
     {
+        // Starlight-start
+        if (!fromStateChange && _pendingInput == uid)
+            _pendingInput = null;
+        // Starlight-end
+
         if (!Resolve(uid, ref instrument))
             return false;
 
@@ -459,6 +476,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         {
             return;
         }
+
+        UpdatePendingInput(); // Starlight-edit
 
         var query = EntityQueryEnumerator<InstrumentComponent>();
         while (query.MoveNext(out var uid, out var instrument))

@@ -122,8 +122,14 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             return;
 
         // Starlight-start
-        if (instrument.Playing || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+        if (instrument.Playing)
             return;
+
+        if (IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+        {
+            RejectStart(uid, instrument, args.SenderSession);
+            return;
+        }
         // Starlight-end
 
         instrument.Playing = true;
@@ -171,16 +177,21 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             return;
 
         // Starlight-start
-        if (msg.Tracks is null || IsRateLimited(args.SenderSession, MidiTracksRateLimitKey))
-            return;
-        // Starlight-end
-
-        if (msg.Tracks.Length > RobustMidiEvent.MaxChannels)
+        if (msg.Tracks is null || msg.Tracks.Length > RobustMidiEvent.MaxChannels) // Starlight-edit
         {
-            Log.Warning($"{args.SenderSession.UserId.ToString()} - Tried to send tracks over the limit! Received: {msg.Tracks.Length}; Limit: {RobustMidiEvent.MaxChannels}");
+            Log.Warning($"{args.SenderSession.UserId.ToString()} - Tried to send tracks over the limit! Received: {msg.Tracks?.Length}; Limit: {RobustMidiEvent.MaxChannels}"); // Starlight-edit
             return;
         }
 
+        // Starlight-start
+        if (IsRateLimited(args.SenderSession, MidiTracksRateLimitKey))
+        {
+            DeferTracks(instrument, args.SenderSession, msg.Tracks);
+            return;
+        }
+
+        instrument.PendingTracks = null;
+        // Starlight-end
 
         foreach (var t in msg.Tracks)
         {
@@ -287,6 +298,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             && !_bui.IsUiOpen(uid, args.UiKey))
         {
             RemComp<ActiveInstrumentComponent>(uid);
+            component.PendingTracks = null; // Starlight-edit
         }
 
         Clean(uid, component);
@@ -375,6 +387,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         instrument.LastSequencerTick = 0;
         instrument.BatchesDropped = 0;
         instrument.LaggedBatches = 0;
+        ClearNotesOff(instrument); // Starlight-edit
         Dirty(uid, instrument);
     }
 
@@ -394,8 +407,14 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         }
 
         // Starlight-start
-        if (msg.MidiEvent is not { Length: > 0 } || IsRateLimited(args.SenderSession, MidiBatchRateLimitKey))
+        if (msg.MidiEvent is not { Length: > 0 })
             return;
+
+        if (IsRateLimited(args.SenderSession, MidiBatchRateLimitKey))
+        {
+            DeferNotesOff(instrument, msg.MidiEvent);
+            return;
+        }
         // Starlight-end
 
         var send = true;
@@ -457,6 +476,12 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         {
             RaiseNetworkEvent(msg);
         }
+        // Starlight-start
+        else
+        {
+            DeferNotesOff(instrument, msg.MidiEvent);
+        }
+        // Starlight-end
     }
 
     public override void Update(float frameTime)
@@ -524,6 +549,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 Clean(uid);
                 _bui.CloseUi(uid, InstrumentUiKey.Key);
             }
+
+            UpdateDeferred(uid, instrument); // Starlight-edit
 
             instrument.Timer += frameTime;
             if (instrument.Timer < 1)
