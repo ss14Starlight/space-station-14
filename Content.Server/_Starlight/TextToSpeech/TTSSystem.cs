@@ -167,6 +167,10 @@ public sealed partial class TTSSystem : EntitySystem
             return;
 
         await Task.Yield();
+
+        if (Deleted(uid))
+            return;
+
         try
         {
             var text = CleanText(args.Message.Tts);
