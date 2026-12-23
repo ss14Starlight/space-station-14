@@ -20,4 +20,9 @@ public sealed partial class NPCFleeComponent : Component
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan EndTime;
+
+    /// <summary>
+    /// Whether ending the flee should resume planning. An explicit HTN command takes precedence.
+    /// </summary>
+    public bool ResumePlanning = true;
 }

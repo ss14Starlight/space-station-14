@@ -5,6 +5,6 @@
     components:
     - !CombineIndex:0 # AdditionalLanguageKnowledge
       speaks:
-      - runic-draconic
+      - RunicDraconic
       understands:
-      - runic-draconic
+      - RunicDraconic

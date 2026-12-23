@@ -63,6 +63,18 @@ public sealed partial class NPCFleeSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Stops fleeing without starting a new plan before an explicit HTN state change.
+    /// </summary>
+    public void CancelForHTNOverride(Entity<NPCFleeComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        ent.Comp.ResumePlanning = false;
+        RemComp<NPCFleeComponent>(ent);
+    }
+
     private bool CanFlee(EntityUid uid)
         => HasComp<ActiveNPCComponent>(uid) &&
             !HasComp<ActorComponent>(uid) &&
@@ -103,7 +115,7 @@ public sealed partial class NPCFleeSystem : EntitySystem
             return;
 
         _steering.Unregister(ent.Owner);
-        if (TryComp<HTNComponent>(ent, out var htn))
+        if (ent.Comp.ResumePlanning && TryComp<HTNComponent>(ent, out var htn))
             _htn.SetHTNEnabled((ent.Owner, htn), true, CanFlee(ent.Owner) ? 0f : htn.PlanCooldown);
     }
 }

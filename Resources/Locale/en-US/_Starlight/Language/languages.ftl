@@ -39,8 +39,8 @@ language-Nekomimetic-description = To the casual observer, this language is an i
 language-Draconic-name = Draconic
 language-Draconic-description = The common language of lizard-people, composed of sibilant hisses and rattles.
 
-language-runic-draconic-name = Runic Draconic
-language-runic-draconic-description = The language of true dragons. Each rune records both a sound and the way the speaker must shape their breath. Mastering the runes takes years of devotion. Only descendants of the dragon folk are said to pronounce them correctly.
+language-RunicDraconic-name = Runic Draconic
+language-RunicDraconic-description = The language of true dragons. Each rune records both a sound and the way the speaker must shape their breath. Mastering the runes takes years of devotion. Only descendants of the dragon folk are said to pronounce them correctly.
 
 language-ScurretSign-name = Scurret Sign
 language-ScurretSign-description = Wawa! The secret Sign making you able to understand your fellows scurret!

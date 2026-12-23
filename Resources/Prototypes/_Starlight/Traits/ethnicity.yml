@@ -96,9 +96,9 @@
             - ActionDrakariRoar
     - !type:LanguageEffect
       languagesSpoken:
-        - runic-draconic
+        - RunicDraconic
       languagesUnderstood:
-        - runic-draconic
+        - RunicDraconic
   requirements:
     - !type:SpeciesRequirement
       species:
