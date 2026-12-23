@@ -12,8 +12,13 @@ public sealed partial class FelionoidPounceActionEvent : WorldTargetActionEvent;
 public sealed partial class FelionoidPounceDoAfterEvent : DoAfterEvent
 {
     public MapCoordinates Destination;
+    public bool InCombatMode;
 
-    public FelionoidPounceDoAfterEvent(MapCoordinates destination) => Destination = destination;
+    public FelionoidPounceDoAfterEvent(MapCoordinates destination, bool inCombatMode)
+    {
+        Destination = destination;
+        InCombatMode = inCombatMode;
+    }
 
     public override DoAfterEvent Clone() => this;
 }

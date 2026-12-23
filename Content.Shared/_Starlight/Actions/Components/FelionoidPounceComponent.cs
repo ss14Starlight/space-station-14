@@ -41,6 +41,8 @@ public sealed partial class FelionoidPounceComponent : Component
 
     [ViewVariables, AutoNetworkedField] public bool Pouncing;
 
+    [ViewVariables, AutoNetworkedField] public bool PounceInCombatMode;
+
     [ViewVariables, AutoNetworkedField] public bool PounceStopThrowPending;
 
     [ViewVariables, AutoNetworkedField] public EntityUid? PouncePendingHitTarget;

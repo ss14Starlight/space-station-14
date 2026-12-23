@@ -98,6 +98,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     {
         _action.RemoveAction(uid, comp.ActionEntity);
         comp.Pouncing = false;
+        comp.PounceInCombatMode = false;
         comp.PounceStopThrowPending = false;
         comp.PouncePendingHitTarget = null;
         comp.PounceEndTime = TimeSpan.Zero;
@@ -123,7 +124,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             EntityManager,
             uid,
             comp.PounceDelay,
-            new FelionoidPounceDoAfterEvent(target),
+            new FelionoidPounceDoAfterEvent(target, _combatMode.IsInCombatMode(uid)),
             uid)
         {
             BreakOnMove = true,
@@ -144,7 +145,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         args.Handled = true;
         if (!args.Cancelled)
-            TryPounce(ent.Owner, ent.Comp, args.Destination);
+            TryPounce(ent.Owner, ent.Comp, args.Destination, args.InCombatMode);
     }
 
     [SubscribeLocalEvent]
@@ -166,24 +167,22 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         Dirty(ent.Owner, comp);
     }
 
-    private void ResolvePounceHit(EntityUid pouncer, FelionoidPounceComponent comp, EntityUid target)
+    private void ResolvePounceHit(
+        EntityUid pouncer,
+        FelionoidPounceComponent comp,
+        EntityUid target,
+        bool inCombatMode)
     {
         if (!Exists(target) || !HasComp<MobStateComponent>(target))
             return;
 
         _chat.TryEmoteWithoutChat(target, "Scream");
-        var inCombatMode = _combatMode.IsInCombatMode(pouncer);
         if (inCombatMode)
             ApplyPounceClawEffects(pouncer, target);
         else if (_hands.TryPickupAnyHand(target, pouncer, animate: false))
             return;
 
-        var shouldKnockdown = !inCombatMode;
-        if (inCombatMode)
-        {
-            var chance = GetWeightBasedPounceChance(target);
-            shouldKnockdown = chance > 0f && _random.Prob(chance);
-        }
+        var shouldKnockdown = _random.Prob(GetWeightBasedPounceChance(target));
 
         // Keep this non-forced so knockdown blockers such as active magboots can cancel it.
         var knockdownDuration = TimeSpan.FromSeconds(comp.KnockdownDuration);
@@ -274,13 +273,18 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     private bool KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
         => _stun.TryKnockdown(uid, TimeSpan.FromSeconds(comp.KnockdownDuration), force: true);
 
-    private void TryPounce(EntityUid uid, FelionoidPounceComponent comp, MapCoordinates targetCoords)
+    private void TryPounce(
+        EntityUid uid,
+        FelionoidPounceComponent comp,
+        MapCoordinates targetCoords,
+        bool inCombatMode)
     {
         if (IsTirednessMaxed(uid)
             || !TryGetPounceDirection(uid, comp, targetCoords, out var direction))
             return;
 
         comp.Pouncing = true;
+        comp.PounceInCombatMode = inCombatMode;
         comp.PounceEndTime = _timing.CurTime + _pounceTimeout;
         Dirty(uid, comp);
         if (!_throwing.TryThrow(
@@ -292,6 +296,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
                 predicted: true))
         {
             comp.Pouncing = false;
+            comp.PounceInCombatMode = false;
             comp.PounceEndTime = TimeSpan.Zero;
             Dirty(uid, comp);
             return;
@@ -336,19 +341,22 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             if (comp.PounceStopThrowPending)
             {
                 var target = comp.PouncePendingHitTarget;
+                var inCombatMode = comp.PounceInCombatMode;
                 comp.PounceStopThrowPending = false;
                 comp.PouncePendingHitTarget = null;
+                comp.PounceInCombatMode = false;
                 Dirty(uid, comp);
                 if (TryComp<ThrownItemComponent>(uid, out var thrown))
                     _thrown.StopThrow(uid, thrown);
                 if (target is { } hitTarget)
-                    ResolvePounceHit(uid, comp, hitTarget);
+                    ResolvePounceHit(uid, comp, hitTarget, inCombatMode);
             }
 
             if (!comp.Pouncing || now < comp.PounceEndTime)
                 continue;
 
             comp.Pouncing = false;
+            comp.PounceInCombatMode = false;
             comp.PounceEndTime = TimeSpan.Zero;
             Dirty(uid, comp);
         }
