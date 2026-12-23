@@ -198,16 +198,16 @@ marking-LagomorphLegGauzeL = Left Leg Gauze
 marking-LagomorphLegGauzeL-leg_gauze_L = Left Leg Gauze
 
 # underwear
-marking-LagomorphBinderTop = Binder
-marking-LagomorphBinderTop-binder_top = Binder
-marking-LagomorphBoxers = Boxers
-marking-LagomorphBoxers-boxer_bottoms = Boxers
-marking-LagomorphBraTop = Bra
-marking-LagomorphBraTop-bra_top = Bra
-marking-LagomorphPanties = Panties
-marking-LagomorphPanties-panty_bottoms = Panties
-marking-LagomorphTankTop = Tank Top
-marking-LagomorphTankTop-tank_top = Tank Top
+marking-UndergarmentTopBinderLagomorph = Binder
+marking-UndergarmentTopBinderLagomorph-binder_top = Binder
+marking-UndergarmentBottomBoxersLagomorph = Boxers
+marking-UndergarmentBottomBoxersLagomorph-boxer_bottoms = Boxers
+marking-UndergarmentTopBraLagomorph = Bra
+marking-UndergarmentTopBraLagomorph-bra_top = Bra
+marking-UndergarmentBottomPantiesLagomorph = Panties
+marking-UndergarmentBottomPantiesLagomorph-panty_bottoms = Panties
+marking-UndergarmentTopTanktopLagomorph = Tank Top
+marking-UndergarmentTopTanktopLagomorph-tank_top = Tank Top
 
 # hair
 marking-LagomorphHairLongBangs = Long Bangs 2

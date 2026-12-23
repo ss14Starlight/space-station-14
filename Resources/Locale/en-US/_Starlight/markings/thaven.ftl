@@ -99,49 +99,49 @@ marking-ThavenLLegScales-scales = Scales (Left)
 
 # UndergarmentBottom
 
-marking-UnderwearBriefsT = Briefs
-marking-UnderwearBriefsT-briefs = Underwear
+marking-UndergarmentBottomBriefsThaven = Briefs
+marking-UndergarmentBottomBriefsThaven-briefs = Underwear
 
-marking-UnderwearDefaultT = Boxers
-marking-UnderwearDefaultT-boxers = Underwear
+marking-UndergarmentBottomBoxersThaven = Boxers
+marking-UndergarmentBottomBoxersThaven-boxers = Underwear
 
-marking-UnderwearLowridersT = Lowriders
-marking-UnderwearLowridersT-lowriders = Underwear
+marking-UndergarmentBottomLowridersThaven = Lowriders
+marking-UndergarmentBottomLowridersThaven-lowriders = Underwear
 
-marking-UnderwearSatinT = Satin
-marking-UnderwearSatinT-satin = Underwear
+marking-UndergarmentBottomSatinThaven = Satin
+marking-UndergarmentBottomSatinThaven-satin = Underwear
 
-marking-UnderwearTangaT = Tanga
-marking-UnderwearTangaT-tanga = Underwear
+marking-UndergarmentBottomTangaThaven = Tanga
+marking-UndergarmentBottomTangaThaven-tanga = Underwear
 
 # UndergarmentTop
 
-marking-UndergarmentTopBinderT = Binder
-marking-UndergarmentTopBinderT-binder = Binder
+marking-UndergarmentTopBinderThaven = Binder
+marking-UndergarmentTopBinderThaven-binder = Binder
 
 marking-UndergarmentTopTanktopT = Tanktop
 marking-UndergarmentTopTanktopT-tanktop = Tanktop
 
-marking-UndershirtBraClassicT = Bra
-marking-UndershirtBraClassicT-classic = Bra
+marking-UndergarmentTopBraClassicThaven = Bra
+marking-UndergarmentTopBraClassicThaven-classic = Bra
 
-marking-UndershirtBraSportsT = Bra (Sports)
-marking-UndershirtBraSportsT-sports = Bra
+marking-UndergarmentTopSportsbraThaven = Bra (Sports)
+marking-UndergarmentTopSportsbraThaven-sports = Bra
 
-marking-UndershirtBraStraplessT = Bra (Strapless)
-marking-UndershirtBraStraplessT-strapless = Bra
+marking-UndergarmentTopBraStraplessThaven = Bra (Strapless)
+marking-UndergarmentTopBraStraplessThaven-strapless = Bra
 
-marking-UndershirtDefaultT = Undershirt
-marking-UndershirtDefaultT-undershirt = Undershirt
+marking-UndergarmentTopUndershirtThaven = Undershirt
+marking-UndergarmentTopUndershirtThaven-undershirt = Undershirt
 
-marking-UndershirtGrossSleevelessT = Tanktop (Gross)
-marking-UndershirtGrossSleevelessT-grosssleeveless = Tanktop
+marking-UndergarmentTopGrossSleevelessThaven = Tanktop (Gross)
+marking-UndergarmentTopGrossSleevelessThaven-grosssleeveless = Tanktop
 
-marking-UndershirtNanotrasenT = Undershirt (NanoTrasen)
-marking-UndershirtNanotrasenT-nanotrasen = Undershirt
+marking-UndergarmentTopNanotrasenThaven = Undershirt (NanoTrasen)
+marking-UndergarmentTopNanotrasenThaven-nanotrasen = Undershirt
 
-marking-UndershirtRolledT = Undershirt (Cropped)
-marking-UndershirtRolledT-rolledundershirt = Undershirt
+marking-UndergarmentTopRolledThaven = Undershirt (Cropped)
+marking-UndergarmentTopRolledThaven-rolledundershirt = Undershirt
 
 # LFoot
 
