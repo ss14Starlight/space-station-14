@@ -11,6 +11,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Eye;
 using Content.Shared.Ghost;
+using Content.Shared.ActionBlocker;
 using Robust.Shared.Spawners;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -26,6 +27,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
@@ -81,11 +83,16 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             Loc.GetString("vespuli-trace-dialog-prompt"),
             (string phrase) =>
             {
-                if (Deleted(performer)
-                    || !_actionBlocker.CanConsciouslyPerformAction(performer)
-                    || !TryComp<ActorComponent>(performer, out var currentActor)
-                    || currentActor.PlayerSession.AttachedEntity != performer
-                    || !TryComp<VespuliTraceActionComponent>(performer, out var component))
+                if (Deleted(performer) || !_actionBlocker.CanConsciouslyPerformAction(performer))
+                    return;
+
+                if (!TryComp<ActorComponent>(performer, out var currentActor))
+                    return;
+
+                if (currentActor.PlayerSession.AttachedEntity != performer)
+                    return;
+
+                if (!TryComp<VespuliTraceActionComponent>(performer, out var component))
                     return;
 
                 phrase = phrase.Trim();
