@@ -46,6 +46,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         base.Initialize();
 
         InitializeCVars();
+        InitializeRateLimits(); // Starlight-edit
 
         SubscribeNetworkEvent<InstrumentMidiEventEvent>(OnMidiEventRx);
         SubscribeNetworkEvent<InstrumentStartMidiEvent>(OnMidiStart);
@@ -117,8 +118,13 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
+
+        // Starlight-start
+        if (instrument.Playing || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+            return;
+        // Starlight-end
 
         instrument.Playing = true;
         Dirty(uid, instrument);
@@ -131,7 +137,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
         Clean(uid, instrument);
@@ -143,6 +149,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
+
+        // Starlight-start
+        if (!IsInstrumentPlayer(args.SenderSession, instrument) || instrument.MinVolume == msg.MinVolume)
+            return;
+        // Starlight-end
 
         instrument.MinVolume = msg.MinVolume;
 
@@ -156,8 +167,13 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument) || !TryComp(uid, out ActiveInstrumentComponent? activeInstrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
+
+        // Starlight-start
+        if (msg.Tracks is null || IsRateLimited(args.SenderSession, MidiTracksRateLimitKey))
+            return;
+        // Starlight-end
 
         if (msg.Tracks.Length > RobustMidiEvent.MaxChannels)
         {
@@ -200,11 +216,16 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
         if (master != null)
         {
+            // Starlight-start
+            if (master == uid || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+                return;
+            // Starlight-end
+
             if (!HasComp<ActiveInstrumentComponent>(master))
                 return;
 
@@ -232,11 +253,22 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
+
+        // Starlight-start
+        if (msg.Channel is < 0 or >= RobustMidiEvent.MaxChannels)
+            return;
+        // Starlight-end
 
         if (msg.Channel == RobustMidiEvent.PercussionChannel && !instrument.AllowPercussion)
             return;
+
+        // Starlight-start
+        if (instrument.FilteredChannels[msg.Channel] == msg.Value
+            || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+            return;
+        // Starlight-end
 
         instrument.FilteredChannels[msg.Channel] = msg.Value;
 
@@ -361,6 +393,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             return;
         }
 
+        // Starlight-start
+        if (msg.MidiEvent is not { Length: > 0 } || IsRateLimited(args.SenderSession, MidiBatchRateLimitKey))
+            return;
+        // Starlight-end
+
         var send = true;
 
         var minTick = uint.MaxValue;
@@ -401,8 +438,13 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             }
         }
 
-        if (++instrument.MidiEventCount > MaxMidiEventsPerSecond
-            || msg.MidiEvent.Length > MaxMidiEventsPerBatch)
+        // Starlight-start
+        instrument.MidiEventCount += msg.MidiEvent.Length;
+        if (instrument.MidiEventCount > MaxMidiEventsPerSecond * MidiEventWindowTolerance)
+            send = false;
+
+        if (msg.MidiEvent.Length > MaxMidiEventsPerBatch)
+        // Starlight-end
         {
             instrument.BatchesDropped++;
 
