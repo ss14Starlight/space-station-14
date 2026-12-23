@@ -320,6 +320,14 @@ public sealed partial class SalvageSystem
                 throw new ArgumentOutOfRangeException();
         }
 
+        // Starlight-start: generation spans several ticks, so the magnet or map may be gone by now.
+        if (TerminatingOrDeleted(magnet.Owner) || TerminatingOrDeleted(salvMap))
+        {
+            QueueDel(salvMap);
+            return;
+        }
+        // Starlight-end
+
         Box2? bounds = null;
 
         if (salvMapXform.ChildCount == 0)

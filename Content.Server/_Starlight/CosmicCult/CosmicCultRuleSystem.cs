@@ -201,7 +201,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
                 return;
             }
         }
-        if (component.Tier3DelayTimer is { } tier3Timer && _timing.CurTime >= tier3Timer)
+        if (component.Tier3DelayTimer is { } tier3Timer && _timing.CurTime >= tier3Timer && Exists(component.MonumentInGame))
         {
             component.Tier3DelayTimer = null;
             component.ExtraRiftTimer = null; // stop spawning more rifts
@@ -394,7 +394,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         while (query.MoveNext(out var ruleUid, out _, out var cultRule, out _))
         {
             SetWinType((ruleUid, cultRule), WinType.CultComplete); //here's no coming back from this. Cult wins this round
-            var monumentMap = Transform(cultRule.MonumentInGame).MapUid;
+            var monumentMap = CompOrNull<TransformComponent>(cultRule.MonumentInGame)?.MapUid;
             QueueDel(cultRule.MonumentInGame); // The monument doesn't need to stick around postround! Into the bin with you.
             QueueDel(cultRule.MonumentSlowZone); // cease exist
 

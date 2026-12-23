@@ -183,6 +183,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
             if (!_stationAiSystem.TryGetCore(args.Actor, out var stationAiCore) ||
                 stationAiCore.Comp?.RemoteEntity == null ||
+                !Exists(stationAiCore.Comp.RemoteEntity) || // Starlight
                 !TryComp<HolopadComponent>(stationAiCore, out var stationAiCoreHolopad))
                 return;
 
@@ -416,7 +417,8 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             return;
 
         if (!_stationAiSystem.TryGetCore(user, out var stationAiCore) ||
-            stationAiCore.Comp?.RemoteEntity == null)
+            stationAiCore.Comp?.RemoteEntity == null ||
+            !Exists(stationAiCore.Comp.RemoteEntity)) // Starlight-edit
             return;
 
         AlternativeVerb verb = new()
@@ -646,7 +648,8 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             return;
 
         if (!_stationAiSystem.TryGetCore(user, out var stationAiCore) ||
-            stationAiCore.Comp?.RemoteEntity == null)
+            stationAiCore.Comp?.RemoteEntity == null ||
+            !Exists(stationAiCore.Comp.RemoteEntity)) // Starlight-edit
             return;
 
         if (!TryComp<TelephoneComponent>(stationAiCore, out var stationAiTelephone))

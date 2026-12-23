@@ -95,7 +95,7 @@ namespace Content.Server.Popups
 
         public override void PopupEntity(string? message, EntityUid uid, PopupType type = PopupType.Small)
         {
-            if (message == null)
+            if (message == null || !Exists(uid)) // Starlight-edit: entity may be deleted
                 return;
 
             var filter = Filter.Empty().AddPlayersByPvs(uid, entityManager: EntityManager, playerMan: _player, cfgMan: _cfg);
@@ -145,7 +145,7 @@ namespace Content.Server.Popups
             if (message == null)
                 return;
 
-            if (recipient != null)
+            if (recipient != null && Exists(recipient.Value)) // Starlight-edit: recipient may be deleted, e.g. the thrower of an item
             {
                 // Don't send to recipient, since they predicted it locally
                 var filter = Filter.PvsExcept(recipient.Value, entityManager: EntityManager);
