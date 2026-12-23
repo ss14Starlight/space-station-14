@@ -39,3 +39,4 @@ marking-LizardGillsPointy-gills_aquaticpointy_fluff = Amphibii Gills Fluff
 marking-LizardGillsPointy-gills_aquaticpointy_solid = Amphibii Gills Branches
 
 marking-GillsWooper = Wooper Gills
+marking-GillsWooper-gills_wooper = Wooper Gills
