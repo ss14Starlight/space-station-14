@@ -1,46 +1,4 @@
 Entries:
-- author: Caws
-  changes:
-  - message: (Silica) Removed an ATM that was like 3 tiles away from another ATM.
-    type: Remove
-  id: 411180
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Added Station Goals console to Bridge.
-    type: Add
-  id: 411181
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Added Breaking News console to Reporter.
-    type: Add
-  id: 411182
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Anchored the two loose scrubbers by Evac (they were unanchored before).
-    type: Fix
-  id: 411183
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) The windoor in Mining is now Mining access (instead of Salvage access).
-    type: Fix
-  id: 411184
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Rinary
-  changes:
-  - message: Changed railroad cards summary, now it showed in their own tab in round summaries so it won't take up 1-2 screens in main page.
-    type: Tweak
-  id: 411185
-  time: '2026-12-06T20:01:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7698
 - author: Rinary
   changes:
   - message: Added handheld engineering radio, added to engineers loadout(you can take them or not) and their lockers.
@@ -2799,4 +2757,46 @@ Entries:
   id: 411579
   time: '2026-12-23T10:42:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7945
+- author: Swonki
+  changes:
+  - message: Xeno Hive Exped.
+    type: Add
+  id: 411580
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Hardsuit.
+    type: Add
+  id: 411581
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Hive related bounties.
+    type: Add
+  id: 411582
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Omelette.
+    type: Add
+  id: 411583
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Hive Xeno's mob.
+    type: Add
+  id: 411584
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: New HTN Operators, conditions, and preconditions.
+    type: Add
+  id: 411585
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
 Order: -1
