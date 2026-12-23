@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Sliced into colorable layers by Centronias (Github); Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/5a73e8f825ff279e82949b9329783a9e3070e2da , edited by Alekshhh and Hanzdegloker. Equipped-EYES-moth modified from equipped-EYES by HTMLSystem. equipped-EYES-resomi modified from equipped-EYES by Huaqas (GitHub). Flipped sprites modified by Nyxilath.",
+    "copyright": "Sliced into colorable layers by Centronias (Github); Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/5a73e8f825ff279e82949b9329783a9e3070e2da , edited by Alekshhh and Hanzdegloker. Equipped-EYES-moth modified from equipped-EYES by HTMLSystem. equipped-EYES-resomi modified from equipped-EYES by Huaqas (GitHub). Flipped sprites modified by Nyxilath. equipped-EYES-dog modified from equipped-EYES by Sparlight (GitHub).",
     "size": {
         "x": 32,
         "y": 32
@@ -9,6 +9,14 @@
     "states": [
         {
             "name": "equipped-EYES-accent-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-accent-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-accent-dog",
             "directions": 4
         },
         {
@@ -44,6 +52,14 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-frame-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-frame-dog",
+            "directions": 4
+        },
+        {
             "name": "equipped-EYES-frame-moth-flipped",
             "directions": 4
         },
@@ -73,6 +89,14 @@
         },
         {
             "name": "equipped-EYES-lens-accent-major-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-lens-accent-major-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-lens-accent-major-dog",
             "directions": 4
         },
         {
@@ -108,6 +132,14 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-lens-accent-minor-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-lens-accent-minor-dog",
+            "directions": 4
+        },
+        {
             "name": "equipped-EYES-lens-accent-minor-moth-flipped",
             "directions": 4
         },
@@ -140,6 +172,14 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-lens-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-lens-dog",
+            "directions": 4
+        },
+        {
             "name": "equipped-EYES-lens-moth-flipped",
             "directions": 4
         },
@@ -169,6 +209,14 @@
         },
         {
             "name": "equipped-EYES-specular-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-specular-dog-flipped",
+            "directions": 4
+        },
+        {
+            "name": "equipped-EYES-specular-dog",
             "directions": 4
         },
         {
