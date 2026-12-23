@@ -84,7 +84,7 @@ public sealed partial class CharacterRecordConsoleSystem : EntitySystem
             {
                 CharacterDisplayName = displayName,
                 StationRecordKey = record.StationRecordsKey,
-                JobIcon = record.JobIcon,
+                JobIcon = record.JobIcon, // Starlight
             };
         }
 
