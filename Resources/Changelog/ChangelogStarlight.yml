@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Added a new shuttle for the main gamemode Xenoborgs, scaling up to 8 Xenoborgs. (Alpha only, since Beta/Epsilon gets SubXenoborg as their main form of Xenoborgs.).
-    type: Add
-  id: 411196
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Added the xenoborg crystal!
     type: Add
   id: 411197
@@ -2799,4 +2792,11 @@ Entries:
   id: 411595
   time: '2026-12-23T23:22:02.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Talirson
+  changes:
+  - message: The Atmosian Helmet now inherits the integrated headlamp from the regular atmos fire helmet.
+    type: Add
+  id: 411596
+  time: '2026-12-23T23:22:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7905
 Order: -1
