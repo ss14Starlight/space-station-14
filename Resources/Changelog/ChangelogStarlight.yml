@@ -1,13 +1,6 @@
 Entries:
 - author: Hartlys
   changes:
-  - message: partial rewrite of Experiment and Saiwan guidebook entries, to reduce potential confusion and further explain Experiment mechanics which were previously somewhat obfuscated.
-    type: Tweak
-  id: 411189
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
   - message: Experiments now walk faster when nude, previously affected by the clothing speed reduction but not the base speed increase.
     type: Fix
   id: 411190
@@ -2799,4 +2792,11 @@ Entries:
   id: 411588
   time: '2026-12-23T20:44:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7952
+- author: cloudzvv
+  changes:
+  - message: updated mindshield description to mention that it starts off disabled.
+    type: Tweak
+  id: 411589
+  time: '2026-12-23T22:49:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7855
 Order: -1
