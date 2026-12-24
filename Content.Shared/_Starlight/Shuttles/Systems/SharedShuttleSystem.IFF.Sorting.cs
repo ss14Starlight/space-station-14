@@ -6,7 +6,6 @@ namespace Content.Shared.Shuttles.Systems;
 
 public abstract partial class SharedShuttleSystem
 {
-    #region Starlight
     public bool MatchesSortTags(IFFComponent? component, IFFSortMode sortMode)
     {
         if (sortMode == IFFSortMode.None)
@@ -19,5 +18,4 @@ public abstract partial class SharedShuttleSystem
             _ => sortMode.HasFlag(IFFSortMode.Other),
         };
     }
-    #endregion
 }

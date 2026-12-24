@@ -6,7 +6,6 @@ namespace Content.Server.Singularity.EntitySystems;
 
 public sealed partial class EmitterSystem
 {
-    #region Starlight
     private readonly HashSet<EntityUid> _pendingEmitterReinitialization = new();
 
     [SubscribeLocalEvent]
@@ -62,5 +61,4 @@ public sealed partial class EmitterSystem
 
         UpdateAppearance(uid, component);
     }
-    #endregion
 }

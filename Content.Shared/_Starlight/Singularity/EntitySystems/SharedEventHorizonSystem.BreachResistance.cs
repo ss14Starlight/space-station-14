@@ -5,7 +5,6 @@ namespace Content.Shared.Singularity.EntitySystems;
 
 public abstract partial class SharedEventHorizonSystem
 {
-    #region Starlight
     private bool CanResistContainmentBreach(EntityUid containmentUid)
     {
         if (TryComp<ContainmentFieldGeneratorComponent>(containmentUid, out var generator))
@@ -20,5 +19,4 @@ public abstract partial class SharedEventHorizonSystem
 
         return false;
     }
-    #endregion
 }

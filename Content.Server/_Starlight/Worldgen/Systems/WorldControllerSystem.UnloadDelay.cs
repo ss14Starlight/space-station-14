@@ -8,8 +8,6 @@ public sealed partial class WorldControllerSystem
 {
     [Dependency] private IConfigurationManager _configurationManager = default!;
 
-    #region Starlight
     private int GetWorldChunkUnloadDelay()
         => _configurationManager.GetCVar(CCVars.WorldChunkUnloadDelay);
-    #endregion
 }

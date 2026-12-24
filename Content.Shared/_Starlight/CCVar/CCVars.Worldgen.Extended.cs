@@ -5,7 +5,6 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
-    #region Starlight
     public static readonly CVarDef<int> WorldgenSeed =
         CVarDef.Create("worldgen.seed", 1337, CVar.SERVERONLY);
 
@@ -14,5 +13,4 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<int> WorldChunkUnloadDelay =
         CVarDef.Create("worldgen.chunk_unload_delay", 3 * 24 * 60 * 60, CVar.SERVERONLY);
-    #endregion
 }

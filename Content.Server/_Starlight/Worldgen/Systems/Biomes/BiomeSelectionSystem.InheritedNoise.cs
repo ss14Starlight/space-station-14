@@ -5,7 +5,6 @@ namespace Content.Server.Worldgen.Systems.Biomes;
 
 public sealed partial class BiomeSelectionSystem
 {
-    #region Starlight
     private BiomePrototype GetBiomePrototype(string biomeId)
     {
         var biome = _proto.Index<BiomePrototype>(biomeId);
@@ -21,5 +20,4 @@ public sealed partial class BiomeSelectionSystem
 
         return biome;
     }
-    #endregion
 }

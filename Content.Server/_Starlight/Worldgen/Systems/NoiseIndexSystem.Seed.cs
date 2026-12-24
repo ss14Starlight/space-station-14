@@ -8,8 +8,6 @@ public sealed partial class NoiseIndexSystem
 {
     [Dependency] private IConfigurationManager _configurationManager = default!;
 
-    #region Starlight
     private int GetWorldgenSeed()
         => _configurationManager.GetCVar(CCVars.WorldgenSeed);
-    #endregion
 }

@@ -9,7 +9,6 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleSystem
 {
-    #region Starlight
     private void OnIFFSetDesignation(Entity<IFFConsoleComponent> ent, ref IFFSetDesignationMessage args)
     {
         if (!Enum.IsDefined(typeof(IFFDesignation), args.Designation))
@@ -33,5 +32,4 @@ public sealed partial class ShuttleSystem
         Dirty(gridUid, iff);
         UpdateIFFInterfaces(gridUid, iff);
     }
-    #endregion
 }

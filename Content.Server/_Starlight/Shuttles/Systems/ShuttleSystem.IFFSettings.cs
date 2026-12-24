@@ -8,7 +8,6 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleSystem
 {
-    #region Starlight
     private void OnIFFSetColor(Entity<IFFConsoleComponent> ent, ref IFFSetColorMessage args)
     {
         if (!ent.Comp.AllowColorChange ||
@@ -43,5 +42,4 @@ public sealed partial class ShuttleSystem
         else
             AddIFFFlag(gridUid, IFFFlags.Hide);
     }
-    #endregion
 }

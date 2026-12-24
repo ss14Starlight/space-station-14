@@ -5,7 +5,6 @@ namespace Content.Server.Singularity.EntitySystems;
 
 public sealed partial class RadiationCollectorSystem
 {
-    #region Starlight
     [SubscribeLocalEvent]
     private void OnComponentInit(EntityUid uid, RadiationCollectorComponent component, ComponentInit args)
     {
@@ -13,5 +12,4 @@ public sealed partial class RadiationCollectorSystem
         UpdateTankAppearance(uid, component, gasTank);
         UpdateMachineAppearance(uid, component);
     }
-    #endregion
 }

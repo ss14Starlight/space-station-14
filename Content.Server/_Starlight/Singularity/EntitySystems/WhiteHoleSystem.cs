@@ -22,7 +22,7 @@ namespace Content.Server._Starlight.Singularity.EntitySystems;
 /// Manages white hole entities that are linked to singularities.
 /// White holes eject everything the singularity consumes at the opposite spatial coordinates.
 /// </summary>
-public sealed partial class WhiteHoleSystem : EntitySystem // Starlight
+public sealed partial class WhiteHoleSystem : EntitySystem
 {
     private const float MindTransitBluntDamage = 100f;
     private const float WhiteHoleRadiationScale = 0.75f;
@@ -77,11 +77,9 @@ public sealed partial class WhiteHoleSystem : EntitySystem // Starlight
                 if (TryComp<AppearanceComponent>(wholeUid, out var appearance))
                     _appearance.SetData(wholeUid, SingularityAppearanceKeys.Singularity, singularity.Level, appearance);
 
-                // Starlight - start
                 SetWhiteHoleRadiationIntensity(
                     wholeUid,
                     singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale);
-                // Starlight - end
 
                 if (TryComp<GravityWellComponent>(wholeUid, out var gravityWell))
                 {
@@ -161,11 +159,9 @@ public sealed partial class WhiteHoleSystem : EntitySystem // Starlight
             if (TryComp<AppearanceComponent>(whiteHole, out var appearance))
                 _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularity.Level, appearance);
 
-            // Starlight - start
             SetWhiteHoleRadiationIntensity(
                 whiteHole,
                 singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale);
-            // Starlight - end
 
             if (TryComp<GravityWellComponent>(whiteHole, out var gravityWell))
             {

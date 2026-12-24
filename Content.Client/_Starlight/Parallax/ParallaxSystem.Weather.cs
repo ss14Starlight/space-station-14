@@ -39,8 +39,6 @@ public sealed partial class ParallaxSystem
         _localWeatherParallaxOverride = null;
     }
 
-    #region Starlight
     private string? GetLocalWeatherParallaxOverride(MapId mapId)
         => _localWeatherParallaxMap == mapId ? _localWeatherParallaxOverride : null;
-    #endregion
 }

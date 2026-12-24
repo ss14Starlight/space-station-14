@@ -8,7 +8,6 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleConsoleSystem
 {
-    #region Starlight
     private void GetBeacons(ref List<ShuttleBeaconObject>? beacons, MapId mapId)
     {
         var query = AllEntityQuery<FTLBeaconComponent>();
@@ -42,5 +41,4 @@ public sealed partial class ShuttleConsoleSystem
                 Loc.GetString("shuttle-console-exclusion")));
         }
     }
-    #endregion
 }

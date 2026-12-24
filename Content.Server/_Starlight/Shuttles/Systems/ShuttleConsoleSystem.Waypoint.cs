@@ -9,7 +9,6 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleConsoleSystem
 {
-    #region Starlight
     private NavInterfaceState WithWaypoint(NavInterfaceState state, EntityUid consoleUid)
     {
         if (TryComp(consoleUid, out ShuttleConsoleComponent? console))
@@ -35,5 +34,4 @@ public sealed partial class ShuttleConsoleSystem
         ent.Comp.Waypoint = args.Coords;
         RefreshShuttleConsoles();
     }
-    #endregion
 }
