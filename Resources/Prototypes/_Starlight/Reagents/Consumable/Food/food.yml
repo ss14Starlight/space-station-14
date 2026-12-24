@@ -269,7 +269,7 @@
     Digestion:
       effects:
       - !type:SatiateHunger
-        factor: 3.0
+        factor: 1.0
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Dwarf ]
