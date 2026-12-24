@@ -1,0 +1,58 @@
+- type: entity
+  id: WeaponSubMachineGunM7SVentilator
+  name: M7S Ventilator
+  parent: [ BaseContrabandTier4, BaseWeaponSubMachineGun, BaseNanoTrasenContraband ]
+  description: A uniquely compact submachine gun, the M7S was designed by Nanotrasen's Small Arms Division to meet the Naval Corps' need for a compact firearm suited to confined environments. Featuring advanced internal weapon components and considerable stopping power, the M7S offers exceptional effectiveness despite its reduced profile. Due to its compact design and reliability, the weapon has seen extensive use among Naval Corps Special Operations personnel.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/NTNC/Weapons/M7S.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Starlight/Admeme/NTNC/Weapons/M7S.rsi
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,1
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunWieldBonus
+    minAngle: 0
+    maxAngle: 0
+    minAngleDivider: 2
+    maxAngleDivider: 2
+    angleIncreaseDivider: 2
+  - type: Gun
+    fireRate: 12.5
+    minAngle: 2
+    maxAngle: 12
+    angleIncrease: 2
+    angleDecay: 10
+    soundGunshot:
+      path: /Audio/_Starlight/Weapons/Guns/Gunshots/bwuh.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: item-slot-component-slot-name-magazine
+        startingItem: MagazineSubMachineGunM7S
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineM7SVentilator
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: item-slot-component-slot-name-chamber
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge5x23mmM443
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance

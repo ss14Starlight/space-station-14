@@ -1,0 +1,13 @@
+- type: !PartialOnly entity
+  id: MiningWindow
+  components:
+  - type: Construction
+    graph: MiningWindow
+    node: miningWindow
+
+- type: !PartialOnly entity
+  id: MiningWindowDiagonal
+  components:
+  - type: Construction
+    graph: MiningWindowDiagonal
+    node: miningWindowDiagonal

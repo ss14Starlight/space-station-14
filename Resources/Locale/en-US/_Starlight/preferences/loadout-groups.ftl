@@ -142,6 +142,9 @@ loadout-group-performer-outerclothing = Performer outer clothing
 
 loadout-group-lawyer-shoes = Lawyer shoes
 
+loadout-group-radiohost-disks = Vinyl Disks
+loadout-group-radiohost-ads = Advertisements
+
 # Engineering
 loadout-group-atmospheric-technician-id = Atmospheric Technician ID
 

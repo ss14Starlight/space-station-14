@@ -1,0 +1,10 @@
+- type: !PartialOnly job
+  id: Librarian
+  special:
+  - !CombineIndex:0 # AddComponentSpecial
+    components:
+    - !CombineIndex:0 # AdditionalLanguageKnowledge
+      speaks:
+      - RunicDraconic
+      understands:
+      - RunicDraconic

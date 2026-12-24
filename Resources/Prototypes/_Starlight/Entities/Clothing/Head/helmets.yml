@@ -341,16 +341,21 @@
 
 # atmosian helmet
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ ClothingHeadLightBase, ClothingHeadLightParamsIntermediate, ClothingHeadBase ]
   id: ClothingHeadHelmetAtmosian
   name: atmosian helmet
   description: An atmos fire helmet bolstered with metal hydrogen.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/atmosian_helmet.rsi
+    layers:
+    - state: icon
   - type: Clothing
     sprite: _Starlight/Clothing/Head/Helmets/atmosian_helmet.rsi
     quickEquip: true
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
   - type: IngestionBlocker
   - type: TemperatureProtection
     heatingCoefficient: 0.3

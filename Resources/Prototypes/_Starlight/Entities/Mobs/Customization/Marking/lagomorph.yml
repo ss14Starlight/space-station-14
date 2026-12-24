@@ -792,7 +792,7 @@
 # Special Markings
 
 - type: marking
-  id: LagomorphBinderTop
+  id: UndergarmentTopBinderLagomorph
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [Lagomorph, NeoLagomorph, Neocyte]
@@ -801,7 +801,7 @@
       state: binder_top
 
 - type: marking
-  id: LagomorphBraTop
+  id: UndergarmentTopBraLagomorph
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [Lagomorph, NeoLagomorph, Neocyte]
@@ -810,7 +810,7 @@
       state: bra_top
 
 - type: marking
-  id: LagomorphTankTop
+  id: UndergarmentTopTanktopLagomorph
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [Lagomorph, NeoLagomorph, Neocyte]
@@ -819,7 +819,7 @@
       state: tank_top
 
 - type: marking
-  id: LagomorphBoxers
+  id: UndergarmentBottomBoxersLagomorph
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [Lagomorph, NeoLagomorph, Neocyte]
@@ -828,7 +828,7 @@
       state: boxer_bottoms
 
 - type: marking
-  id: LagomorphPanties
+  id: UndergarmentBottomPantiesLagomorph
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [Lagomorph, NeoLagomorph, Neocyte]

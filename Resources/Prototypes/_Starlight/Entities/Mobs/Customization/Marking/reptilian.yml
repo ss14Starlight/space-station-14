@@ -3,6 +3,7 @@
   bodyPart: Tail
   markingCategory: Chest
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte] # FH + Starlight
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian.rsi
     state: body_dragonwings
@@ -14,6 +15,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large
@@ -25,6 +27,7 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_snake_tail.rsi
     state: snake_large_wagging
@@ -37,6 +40,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
@@ -48,6 +52,7 @@
   bodyPart: Snout
   markingCategory: Snout
   speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitBlacklist: [Amphibii]
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: eastern_dragon
@@ -64,3 +69,48 @@
   sprites:
   - sprite: _Starlight/Mobs/Customization/reptilian_eastern_dragon_snout.rsi
     state: guilmon
+
+- type: marking
+  id: LizardFrillsLargeFan
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_largefan.rsi
+    state: frills_largefan_base
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_frills_largefan.rsi
+    state: frills_largefan_overlay
+
+- type: marking
+  id: LizardGillsFan
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitRestriction: Amphibii
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticfan.rsi
+    state: gills_aquaticfan_fluff
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticfan.rsi
+    state: gills_aquaticfan_solid
+
+- type: marking
+  id: LizardGillsPointy
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitRestriction: Amphibii
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticpointy.rsi
+    state: gills_aquaticpointy_fluff
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_aquaticpointy.rsi
+    state: gills_aquaticpointy_solid
+
+- type: marking
+  id: GillsWooper
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  speciesRestriction: [Reptilian, NeoReptilian, Neocyte]
+  traitRestriction: Amphibii
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/reptilian/reptilian_gills_wooper.rsi
+    state: gills_wooper

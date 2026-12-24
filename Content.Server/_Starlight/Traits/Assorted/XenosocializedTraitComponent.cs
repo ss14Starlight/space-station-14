@@ -16,5 +16,8 @@ public sealed partial class XenosocializedTraitComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<LanguagePrototype> NeocyteLanguage = "Machine";
+
+    [DataField]
+    public ProtoId<LanguagePrototype> AmphibiiLanguage = "Phibia";
 }
 // Derived from ForeignerTraitComponent.cs

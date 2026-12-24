@@ -98,7 +98,7 @@ public sealed partial class XenobiologyConsoleSystem : EntitySystem
         if (!_entityManager.TryGetComponent<XenobiologyConsoleComponent>(remoteEyeActorComponent.VirtualItem, out var xenobiologyConsoleComponent)) return false;
         xenobiologyConsole =
             new Entity<XenobiologyConsoleComponent>(remoteEyeActorComponent.VirtualItem.Value, xenobiologyConsoleComponent);
-        if (remoteEyeActorComponent.RemoteEntity == null) return false;
+        if (remoteEyeActorComponent.RemoteEntity == null || !Exists(remoteEyeActorComponent.RemoteEntity)) return false;
         remoteEntity = remoteEyeActorComponent.RemoteEntity;
         return true;
     }
