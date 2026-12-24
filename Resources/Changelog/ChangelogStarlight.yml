@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Added the xenoborg extractor which can produce the xenoborg crystal.
-    type: Add
-  id: 411198
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Engineer Xenoborgs now have their own unique modules.
     type: Add
   id: 411199
@@ -2799,4 +2792,11 @@ Entries:
   id: 411597
   time: '2026-12-23T23:52:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7955
+- author: Sparlight
+  changes:
+  - message: Fixed banana cream pie position on dogs to actually show on the face.
+    type: Fix
+  id: 411598
+  time: '2026-12-24T08:51:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7962
 Order: -1
