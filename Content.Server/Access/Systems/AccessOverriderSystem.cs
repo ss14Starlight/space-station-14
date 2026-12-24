@@ -166,7 +166,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
         ProtoId<AccessLevelPrototype>[] missingAccess;
         // Starlight edit End
 
-        if (component.TargetAccessReaderId is { Valid: true } accessReader)
+        if (component.TargetAccessReaderId is { Valid: true } accessReader && Exists(accessReader)) // Starlight-edit: target may be deleted while the UI is open
         {
             targetLabel = Loc.GetString("access-overrider-window-target-label") + " " + Comp<MetaDataComponent>(component.TargetAccessReaderId).EntityName;
             targetLabelColor = Color.White;

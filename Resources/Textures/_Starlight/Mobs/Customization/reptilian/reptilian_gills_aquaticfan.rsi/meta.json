@@ -1,0 +1,21 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "license": "CC-BY-SA-3.0",
+    "copyright": "State based attribution",
+    "states": [
+        {
+            "name": "gills_aquaticfan_fluff",
+            "directions": 4,
+            "copyright": "Made by Kazolotl"
+        },
+        {
+            "name": "gills_aquaticfan_solid",
+            "directions": 4,
+            "copyright": "Made by Kazolotl"
+        }
+    ]
+}

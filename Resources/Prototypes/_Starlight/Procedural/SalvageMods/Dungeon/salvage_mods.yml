@@ -130,3 +130,12 @@
     - Argocyte-Medium
     - Argocyte-Hard
     - Xeno-Easy
+
+- type: salvageDungeonMod
+  id: Hive
+  desc: salvage-dungeon-mod-hive
+  proto: Hive
+  biomes:
+    - Snow
+  difficulties:
+    - Hive
