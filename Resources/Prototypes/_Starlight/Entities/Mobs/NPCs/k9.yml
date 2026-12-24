@@ -51,6 +51,10 @@
           32:
             sprite: _Starlight/Mobs/Pets/k9_displacement.rsi
             state: id
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_k9
   - type: Stripping
   - type: RotationVisuals
     defaultRotation: 90
