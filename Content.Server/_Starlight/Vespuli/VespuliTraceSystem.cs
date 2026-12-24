@@ -1,4 +1,5 @@
 using Content.Server.Administration;
+using Content.Server.Administration.Systems;
 using Content.Server.Actions;
 using Content.Shared.Flash;
 using Content.Shared.StepTrigger.Systems;
@@ -13,6 +14,7 @@ using Content.Shared.Chat;
 using Content.Shared.Eye;
 using Content.Shared.Ghost;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Players.RateLimiting;
 using Robust.Shared.Spawners;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -48,6 +50,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggeredOffEvent>(OnVespuliTraceTriggered);
         SubscribeLocalEvent<VespuliTraceComponent, FlashAttemptEvent>(OnVespuliTraceFlashAttempt);
         SubscribeLocalEvent<VespuliTraceActionEvent>(OnSpawnTrace);
+        SubscribeLocalEvent<EraseEvent>(OnTraceOwnerErased);
     }
 
     private void OnVespuliTraceViewerRemove(EntityUid uid, VespuliTraceActionComponent component, ComponentRemove args) =>
@@ -103,11 +106,15 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 if (_chatManager.MessageCharacterLimit(currentActor.PlayerSession, phrase))
                     return;
 
+                if (_chatManager.HandleRateLimit(currentActor.PlayerSession) != RateLimitStatus.Allowed)
+                    return;
+
                 var xform = Transform(performer);
                 var trace = Spawn(component.TracePrototype, _transform.GetMapCoordinates(performer, xform: xform));
                 var traceComponent = Comp<VespuliTraceComponent>(trace);
                 traceComponent.Phrase = phrase;
                 traceComponent.OwnerUid = performer;
+                traceComponent.OwnerUserId = currentActor.PlayerSession.UserId;
                 traceComponent.OwnerName = Name(performer);
                 ResetDespawnTimer(trace);
             });
@@ -135,7 +142,8 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         if (!TryComp<ActorComponent>(target, out var actor))
             return;
 
-        if (component.OwnerUid is not { } owner
+        if (component.OwnerUserId == null
+            || component.OwnerUid is not { } owner
             || Deleted(owner)
             || IsMuted(owner)
             || component.Phrase.Length > _chatManager.MaxMessageLength)
@@ -155,6 +163,20 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
         // Play trigger sound
         _audio.PlayEntity(component.TriggerSound, target, uid, AudioParams.Default.WithVolume(1f));
+    }
+
+    private void OnTraceOwnerErased(ref EraseEvent args)
+    {
+        var query = EntityQueryEnumerator<VespuliTraceComponent>();
+        while (query.MoveNext(out var uid, out var trace))
+        {
+            if (trace.OwnerUserId != args.PlayerNetUserId)
+                continue;
+
+            trace.OwnerUserId = null;
+            _stepTrigger.SetActive(uid, false);
+            QueueDel(uid);
+        }
     }
 
     private bool IsMuted(EntityUid uid) =>
