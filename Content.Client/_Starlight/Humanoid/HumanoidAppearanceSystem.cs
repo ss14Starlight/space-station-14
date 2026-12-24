@@ -47,10 +47,8 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         UpdateSprite((uid, component, Comp<SpriteComponent>(uid)));
     }
 
-    private void OnDisplacementCacheRemove(EntityUid uid, HumanoidAppearanceComponent component, ComponentRemove args)
-    {
+    private void OnDisplacementCacheRemove(EntityUid uid, HumanoidAppearanceComponent component, ComponentRemove args) =>
         _displacementSpecies.Remove(uid);
-    }
 
     private void OnCvarChanged(bool value)
     {
@@ -61,8 +59,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         }
     }
 
-    // Starlight start
-    public void UpdateSprite(Entity<HumanoidAppearanceComponent, SpriteComponent> entity) // Starlight-edit: Make public so things like tippy can force this
+    public void UpdateSprite(Entity<HumanoidAppearanceComponent, SpriteComponent> entity) // Make public so things like tippy can force this
     {
         if (!_displacementSpecies.TryGetValue(entity.Owner, out var cachedSpecies))
         {
@@ -80,7 +77,6 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                     new Dictionary<HumanoidVisualLayers, DisplacementData>(protoHumanoid.MarkingsDisplacement);
             }
         }
-    // Starlight end
 
         UpdateLayers(entity);
         ApplyMarkingSet(entity);
