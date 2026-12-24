@@ -46,7 +46,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         SubscribeLocalEvent<VespuliTraceActionComponent, GetVisMaskEvent>(OnVespuliTraceGetVisMask);
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggerAttemptEvent>(OnVespuliTraceStepAttempt);
         SubscribeLocalEvent<VespuliTraceComponent, StepTriggeredOffEvent>(OnVespuliTraceTriggered);
-        SubscribeLocalEvent<VespuliTraceComponent, AfterFlashedEvent>(OnVespuliTraceFlashed);
+        SubscribeLocalEvent<VespuliTraceComponent, FlashAttemptEvent>(OnVespuliTraceFlashAttempt);
         SubscribeLocalEvent<VespuliTraceActionEvent>(OnSpawnTrace);
     }
 
@@ -132,23 +132,24 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         if (!HasTraceAction(target) && !canSmellTrace)
             return;
 
+        if (!TryComp<ActorComponent>(target, out var actor))
+            return;
+
         if (component.OwnerUid is not { } owner
             || Deleted(owner)
             || IsMuted(owner)
             || component.Phrase.Length > _chatManager.MaxMessageLength)
             return;
 
-        if (TryComp<ActorComponent>(target, out var actor))
-        {
-            var wrappedMessage = _chat.WrapPublicMessage(uid, FormattedMessage.EscapeText(component.OwnerName), FormattedMessage.EscapeText(component.Phrase));
-            _chatManager.ChatMessageToOne(
-                ChatChannel.Local,
-                component.Phrase,
-                wrappedMessage,
-                uid,
-                false,
-                actor.PlayerSession.Channel);
-        }
+        var wrappedMessage = _chat.WrapPublicMessage(uid, FormattedMessage.EscapeText(component.OwnerName), FormattedMessage.EscapeText(component.Phrase));
+        _chatManager.ChatMessageToOne(
+            ChatChannel.Local,
+            component.Phrase,
+            wrappedMessage,
+            uid,
+            false,
+            actor.PlayerSession.Channel);
+
         _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
 
@@ -170,8 +171,14 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         return false;
     }
 
-    private void OnVespuliTraceFlashed(EntityUid uid, VespuliTraceComponent component, ref AfterFlashedEvent args)
-        => QueueDel(uid);
+    private void OnVespuliTraceFlashAttempt(EntityUid uid, VespuliTraceComponent component, ref FlashAttemptEvent args)
+    {
+        if (args.IsImmunityQuery)
+            return;
+
+        args.Cancelled = true;
+        QueueDel(uid);
+    }
 
     private void ResetDespawnTimer(EntityUid uid, float lifetime = TraceDespawnTime)
         => EnsureComp<TimedDespawnComponent>(uid).Lifetime = lifetime;

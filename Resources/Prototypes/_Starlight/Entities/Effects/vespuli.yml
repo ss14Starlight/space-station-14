@@ -43,4 +43,5 @@
       requiredTriggeredSpeed: -1
     - type: Speech
     - type: VespuliTrace
+    - type: StatusEffectContainer
     - type: Clickable
