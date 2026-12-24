@@ -16,8 +16,8 @@
 - type: entity
   parent: BaseAction
   id: ActionSpawnTrace
-  name: action-name-vespuli-trace
-  description: action-description-vespuli-trace
+  name: Pheromone Trace
+  description: Leave a pheromone message that Vespuli and creatures with a keen sense of smell can decipher.
   components:
   - type: Action
     icon:
