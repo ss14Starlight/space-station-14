@@ -81,8 +81,9 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             return;
 
         var performer = args.Performer;
+        var session = actor.PlayerSession;
         _quickDialog.OpenDialog(
-            actor.PlayerSession,
+            session,
             Loc.GetString("vespuli-trace-dialog-title"),
             Loc.GetString("vespuli-trace-dialog-prompt"),
             (string phrase) =>
@@ -93,7 +94,8 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 if (!TryComp<ActorComponent>(performer, out var currentActor))
                     return;
 
-                if (currentActor.PlayerSession.AttachedEntity != performer)
+                if (currentActor.PlayerSession != session
+                    || currentActor.PlayerSession.AttachedEntity != performer)
                     return;
 
                 if (!TryComp<VespuliTraceActionComponent>(performer, out var component))
@@ -156,7 +158,8 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             wrappedMessage,
             uid,
             false,
-            actor.PlayerSession.Channel);
+            actor.PlayerSession.Channel,
+            author: component.OwnerUserId);
 
         _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
