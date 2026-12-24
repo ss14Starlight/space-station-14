@@ -35,6 +35,8 @@ namespace Content.Server.Chat.Managers
 
         void ChatMessageToAll(ChatChannel channel, string message, string wrappedMessage, EntityUid source, bool hideChat, bool recordReplay, Color? colorOverride = null, string? audioPath = null, float audioVolume = 0, NetUserId? author = null);
 
+        int MaxMessageLength { get; }
+
         bool MessageCharacterLimit(ICommonSession player, string message);
 
         void DeleteMessagesBy(NetUserId uid);

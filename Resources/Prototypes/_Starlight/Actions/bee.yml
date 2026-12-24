@@ -16,8 +16,8 @@
 - type: entity
   parent: BaseAction
   id: ActionSpawnTrace
-  name: Pheromone Trace
-  description: Spread pheromones to scribble messages that only Vespuli can understand.
+  name: action-name-vespuli-trace
+  description: action-description-vespuli-trace
   components:
   - type: Action
     icon:

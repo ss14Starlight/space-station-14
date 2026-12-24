@@ -597,28 +597,32 @@ namespace Content.Server.Kitchen.EntitySystems
             var solidsDict = new Dictionary<string, int>();
             var reagentDict = new Dictionary<string, FixedPoint2>();
             var malfunctioning = false;
+            var isMicrowave = component.DeviceType == CookingDeviceType.Microwave;
 
             // TODO use lists of Reagent quantities instead of reagent prototype ids.
             foreach (var item in component.Storage.ContainedEntities.ToArray())
             {
-                // special behavior when being microwaved ;)
-                var ev = new BeingMicrowavedEvent(uid, user);
-                RaiseLocalEvent(item, ev);
-
-                // TODO MICROWAVE SPARKS & EFFECTS
-                // Various microwaveable entities should probably spawn a spark, play a sound, and generate a pop=up.
-                // This should probably be handled by the microwave system, with fields in BeingMicrowavedEvent.
-
-                if (ev.Handled)
+                if (isMicrowave)
                 {
-                    UpdateUserInterfaceState(uid, component);
-                    return;
+                    // Special behavior when being microwaved.
+                    var ev = new BeingMicrowavedEvent(uid, user);
+                    RaiseLocalEvent(item, ev);
+
+                    // TODO MICROWAVE SPARKS & EFFECTS
+                    // Various microwaveable entities should probably spawn a spark, play a sound, and generate a pop=up.
+                    // This should probably be handled by the microwave system, with fields in BeingMicrowavedEvent.
+
+                    if (ev.Handled)
+                    {
+                        UpdateUserInterfaceState(uid, component);
+                        return;
+                    }
                 }
 
-                if (_tag.HasTag(item, MetalTag))
+                if (isMicrowave && _tag.HasTag(item, MetalTag))
                     malfunctioning = true;
 
-                if (_tag.HasTag(item, PlasticTag))
+                if (isMicrowave && _tag.HasTag(item, PlasticTag))
                 {
                     var junk = Spawn(component.BadRecipeEntityId, Transform(uid).Coordinates);
                     _container.Insert(junk, component.Storage);

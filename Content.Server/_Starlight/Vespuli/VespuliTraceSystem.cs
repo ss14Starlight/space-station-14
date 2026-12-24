@@ -8,6 +8,7 @@ using Content.Shared._Starlight.Vespuli;
 using Content.Shared._Starlight.Scent.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
+using Content.Shared.Administration;
 using Content.Shared.Chat;
 using Content.Shared.Eye;
 using Content.Shared.Ghost;
@@ -96,7 +97,10 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                     return;
 
                 phrase = phrase.Trim();
-                if (phrase.Length == 0)
+                if (phrase.Length == 0 || IsMuted(performer))
+                    return;
+
+                if (_chatManager.MessageCharacterLimit(currentActor.PlayerSession, phrase))
                     return;
 
                 var xform = Transform(performer);
@@ -127,6 +131,13 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller) && smeller.Sniffing;
         if (!HasTraceAction(target) && !canSmellTrace)
             return;
+
+        if (component.OwnerUid is not { } owner
+            || Deleted(owner)
+            || IsMuted(owner)
+            || component.Phrase.Length > _chatManager.MaxMessageLength)
+            return;
+
         if (TryComp<ActorComponent>(target, out var actor))
         {
             var wrappedMessage = _chat.WrapPublicMessage(uid, FormattedMessage.EscapeText(component.OwnerName), FormattedMessage.EscapeText(component.Phrase));
@@ -144,6 +155,9 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         // Play trigger sound
         _audio.PlayEntity(component.TriggerSound, target, uid, AudioParams.Default.WithVolume(1f));
     }
+
+    private bool IsMuted(EntityUid uid) =>
+        TryComp<AdminFrozenComponent>(uid, out var frozen) && frozen.Muted;
 
     private bool HasTraceAction(EntityUid uid)
     {
