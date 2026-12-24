@@ -1,0 +1,15 @@
+- type: !PartialOnly entity
+  id: Singularity
+  components:
+  - type: Singularity
+    radsPerLevel: 4
+  - type: RadiationSource
+    intensity: 6
+    updateInterval: 1.0
+    staggerUpdates: true
+  - type: NavScreenTrackable
+    trackerType: SpawnTracked
+    color: "#FF4A4A"
+    markerSize: 4
+    singularityLevelSizeGrowth: 3.0
+    showLabel: true

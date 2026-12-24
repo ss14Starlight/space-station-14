@@ -22,33 +22,14 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
         SubscribeLocalEvent<BiomeSelectionComponent, WorldChunkAddedEvent>(OnWorldChunkAdded);
     }
 
-    /// <summary>
-    /// Gets the biome prototype from its ID while inheriting parent's noise ranges.
-    /// </summary>
-    /// <param name="biomeId"></param>
-    /// <returns></returns>
-    private BiomePrototype GetBiomePrototype(string biomeId)
-    {
-        var biome = _proto.Index<BiomePrototype>(biomeId);
-
-        if (biome.Parents != null)
-            foreach (var parentBiomeID in biome.Parents)
-            {
-                var parentBiome = GetBiomePrototype(parentBiomeID);
-                foreach (var noiseRange in parentBiome.NoiseRanges)
-                    biome.NoiseRanges[noiseRange.Key] = noiseRange.Value;
-            }
-        return biome;
-    }
-
     private void OnWorldChunkAdded(EntityUid uid, BiomeSelectionComponent component, ref WorldChunkAddedEvent args)
     {
         var coords = args.Coords;
         foreach (var biomeId in component.Biomes)
         {
-            var biome = GetBiomePrototype(biomeId);
+            var biome = GetBiomePrototype(biomeId); // Starlight
 
-            if (!CheckBiomeValidity(uid, biome, coords))
+            if (!CheckBiomeValidity(uid, biome, coords)) // Starlight
                 continue;
 
             biome.Apply(args.Chunk, _ser, EntityManager);
@@ -70,11 +51,11 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
         component.Biomes = sorted; // my hopes and dreams rely on this being pre-sorted by priority.
     }
 
-    private bool CheckBiomeValidity(EntityUid uid, BiomePrototype biome, Vector2i coords)
+    private bool CheckBiomeValidity(EntityUid uid, BiomePrototype biome, Vector2i coords) // Starlight
     {
         foreach (var (noise, ranges) in biome.NoiseRanges)
         {
-            var value = _noiseIdx.Evaluate(uid, noise, coords);
+            var value = _noiseIdx.Evaluate(uid, noise, coords); // Starlight
             var anyValid = false;
             foreach (var range in ranges)
             {

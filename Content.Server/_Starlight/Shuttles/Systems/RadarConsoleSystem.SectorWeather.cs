@@ -1,4 +1,4 @@
-using Content.Server.Sectors.Events;
+using Content.Server._Starlight.Sectors.Events;
 using Content.Server.Shuttles.Components;
 using Content.Shared.Shuttles.Components;
 

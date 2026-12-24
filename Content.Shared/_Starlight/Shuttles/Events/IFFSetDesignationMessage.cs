@@ -1,8 +1,8 @@
+using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Serialization;
 
-// ReSharper disable CheckNamespace
-namespace Content.Shared.Shuttles.Events;
+namespace Content.Shared._Starlight.Shuttles.Events;
 
 [Serializable, NetSerializable]
 public sealed class IFFSetDesignationMessage : BoundUserInterfaceMessage

@@ -36,9 +36,10 @@ namespace Content.Server.Construction
             SubscribeLocalEvent<ConstructionComponent, ComponentInit>(OnConstructionInit);
             SubscribeLocalEvent<ConstructionComponent, ComponentStartup>(OnConstructionStartup);
 
-            SubscribeLocalEvent<ConstructionComponent, MapInitEvent>(OnConstructionMapInit);
         }
 
+        #region Starlight
+        [SubscribeLocalEvent]
         private void OnConstructionMapInit(Entity<ConstructionComponent> ent, ref MapInitEvent args)
         {
             if (!TryComp(ent.Owner, out TransformComponent? _))
@@ -47,6 +48,7 @@ namespace Content.Server.Construction
             if (grid.HasValue)
                 RemComp<OwnedDebrisComponent>(grid.Value);
         }
+        #endregion
 
         private void OnConstructionInit(Entity<ConstructionComponent> ent, ref ComponentInit args)
         {

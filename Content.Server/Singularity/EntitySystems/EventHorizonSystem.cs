@@ -128,6 +128,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
         if (EntityManager.IsQueuedForDeletion(morsel)) // already handled, and we're substepping
             return;
 
+        // Starlight - start
         // If this is a mind entity, redirect to white hole as before
         if (HasComp<MindContainerComponent>(morsel)
             && _whiteHole.TrySendMindEntityToLinkedWhiteHole(hungry, morsel))
@@ -148,9 +149,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
 
         if (!isSinguloFood && !isStructure)
             return;
+        // Starlight - end
 
         // For logging, keep HighRiskItem and ContainmentFieldGeneratorComponent as high impact
-        if (_tagSystem.HasTag(morsel, HighRiskItemTag) || HasComp<ContainmentFieldGeneratorComponent>(morsel))
+        if (_tagSystem.HasTag(morsel, HighRiskItemTag) || HasComp<ContainmentFieldGeneratorComponent>(morsel)) // Starlight
         {
             _adminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(morsel):player} entered the event horizon of {ToPrettyString(hungry)} and was deleted");
         }

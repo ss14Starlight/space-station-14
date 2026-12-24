@@ -1,11 +1,9 @@
 ﻿using System.Linq;
 using Content.Server.Worldgen.Components;
-using Content.Shared.CCVar;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
@@ -20,9 +18,6 @@ public sealed partial class WorldControllerSystem : EntitySystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private ILogManager _logManager = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
-
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-
 
     private const int PlayerLoadRadius = 2;
 
@@ -160,18 +155,20 @@ public sealed partial class WorldControllerSystem : EntitySystem
 
         var loadedEnum = EntityQueryEnumerator<LoadedChunkComponent, WorldChunkComponent>();
         var chunksUnloaded = 0;
-        TimeSpan chunkUnloadDelay = TimeSpan.FromSeconds(_configurationManager.GetCVar(CCVars.WorldChunkUnloadDelay));
+        TimeSpan chunkUnloadDelay = TimeSpan.FromSeconds(GetWorldChunkUnloadDelay()); // Starlight
 
         // Make sure these chunks get unloaded at the end of the tick.
-        while (loadedEnum.MoveNext(out var uid, out var loadedChunkComp, out var chunk))
+        while (loadedEnum.MoveNext(out var uid, out var loadedChunkComp, out var chunk)) // Starlight
         {
             var coords = chunk.Coordinates;
 
+            // Starlight - start
             if (!chunksToLoad[chunk.Map].ContainsKey(coords) && loadedChunkComp.LoadedOn + chunkUnloadDelay < _gameTiming.CurTime)
             {
                 RemCompDeferred<LoadedChunkComponent>(uid);
                 chunksUnloaded++;
             }
+            // Starlight - end
         }
 
         if (chunksUnloaded > 0)
@@ -194,7 +191,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
                 if (ent is not null && !loadedQuery.TryGetComponent(ent.Value, out c))
                 {
                     c = AddComp<LoadedChunkComponent>(ent.Value);
-                    c.LoadedOn = _gameTiming.CurTime;
+                    c.LoadedOn = _gameTiming.CurTime; // Starlight
                     count += 1;
                 }
 

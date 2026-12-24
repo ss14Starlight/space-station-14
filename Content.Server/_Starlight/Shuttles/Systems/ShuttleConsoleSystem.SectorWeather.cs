@@ -1,6 +1,9 @@
-using Content.Server.Sectors.Components;
-using Content.Server.Sectors.Events;
-using Content.Server.Sectors.Systems;
+using Content.Server._Starlight.Sectors.Components;
+using Content.Server._Starlight.Sectors.Events;
+using Content.Server._Starlight.Sectors.Systems;
+using Content.Shared._Starlight.Shuttles.BUIStates;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared._Starlight.Singularity.Components;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Singularity.Components;
@@ -21,7 +24,10 @@ public sealed partial class ShuttleConsoleSystem
         EntityCoordinates? coordinates = null,
         EntityUid? shuttleUid = null)
     {
-        state.SectorWeatherEvents = _sectorWeather.GetHazardWeatherSnapshot();
+        var weatherMapId = coordinates is { } weatherCoordinates
+            ? _transform.ToMapCoordinates(weatherCoordinates).MapId
+            : shuttleUid is { } uid ? Transform(uid).MapID : MapId.Nullspace;
+        state.SectorWeatherEvents = _sectorWeather.GetHazardWeatherSnapshot(weatherMapId);
         state.TrackedEntities = coordinates is { } radarCoordinates
             ? GetTrackedEntities(radarCoordinates)
             : new List<NavTrackedEntityState>();
@@ -60,9 +66,14 @@ public sealed partial class ShuttleConsoleSystem
             if (marker.TrackerType == NavScreenTrackerType.SpawnTracked &&
                 TryComp(uid, out SectorWeatherSpawnedComponent? spawned))
             {
-                var spawnMapCoordinates = new MapCoordinates(spawned.SpawnWorldPosition, radarMapId);
-                var coordinates = _transform.ToCoordinates(_mapSystem.GetMap(radarMapId), spawnMapCoordinates);
-                spawnCoordinates = GetNetCoordinates(coordinates);
+                var spawnMapId = spawned.SpawnMapId == MapId.Nullspace ? xform.MapID : spawned.SpawnMapId;
+                if (spawnMapId == radarMapId)
+                {
+                    var coordinates = _transform.ToCoordinates(
+                        _mapSystem.GetMap(radarMapId),
+                        new MapCoordinates(spawned.SpawnPosition, spawnMapId));
+                    spawnCoordinates = GetNetCoordinates(coordinates);
+                }
             }
 
             tracked.Add(new NavTrackedEntityState(

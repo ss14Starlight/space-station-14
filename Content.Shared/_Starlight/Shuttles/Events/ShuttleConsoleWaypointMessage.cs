@@ -1,8 +1,7 @@
-using System.Numerics;
+using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
-// ReSharper disable CheckNamespace
-namespace Content.Shared.Shuttles.Events;
+namespace Content.Shared._Starlight.Shuttles.Events;
 
 /// <summary>
 /// Sets or clears a shuttle console waypoint.
@@ -10,5 +9,5 @@ namespace Content.Shared.Shuttles.Events;
 [Serializable, NetSerializable]
 public sealed class ShuttleConsoleWaypointMessage : BoundUserInterfaceMessage
 {
-    public Vector2? Coords;
+    public MapCoordinates? Coords;
 }

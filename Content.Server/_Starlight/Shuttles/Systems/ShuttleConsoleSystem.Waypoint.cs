@@ -1,6 +1,8 @@
 using Content.Server.Shuttles.Components;
+using Content.Shared._Starlight.Shuttles.Events;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Events;
+using Robust.Shared.Map;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Shuttles.Systems;
@@ -19,9 +21,11 @@ public sealed partial class ShuttleConsoleSystem
     private void OnWaypointMessage(Entity<ShuttleConsoleComponent> ent, ref ShuttleConsoleWaypointMessage args)
     {
         if (args.Coords is { } coordinates &&
-            (!float.IsFinite(coordinates.X) || !float.IsFinite(coordinates.Y)))
+            (coordinates.MapId == MapId.Nullspace ||
+             !float.IsFinite(coordinates.Position.X) ||
+             !float.IsFinite(coordinates.Position.Y)))
         {
-            _sawmill.Warning($"Rejected non-finite waypoint for shuttle console {ToPrettyString(ent.Owner)}.");
+            _sawmill.Warning($"Rejected invalid waypoint for shuttle console {ToPrettyString(ent.Owner)}.");
             return;
         }
 

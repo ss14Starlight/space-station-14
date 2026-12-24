@@ -1,5 +1,6 @@
-using Content.Shared.Sectors;
-using Content.Shared.Sectors.Prototypes;
+using Content.Shared._Starlight.Sectors;
+using Content.Shared._Starlight.Sectors.Prototypes;
+using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Prototypes;
 

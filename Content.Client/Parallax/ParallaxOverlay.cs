@@ -68,6 +68,7 @@ public sealed partial class ParallaxOverlay : Overlay
         _unlit = _configurationManager.GetCVar(StarlightCCVars.UnlitSpace)
             && !_entManager.HasComponent<MapLightComponent>(_mapSystem.GetMapOrInvalid(args.MapId));
         // Starlight-end
+        // Starlight - start
         var realTime = (float)_timing.RealTime.TotalSeconds;
 
         // Get current parallax name
@@ -108,28 +109,7 @@ public sealed partial class ParallaxOverlay : Overlay
         }
 
         worldHandle.UseShader(null);
-    }
-
-    private void DrawParallaxLayers(in OverlayDrawArgs args, ParallaxLayerPrepared[] layers, Vector2 position, DrawingHandleWorld worldHandle, float realTime, float alpha)
-    {
-        Color? fadeModulate = alpha < 1f ? Color.White.WithAlpha(alpha) : null;
-        foreach (var layer in layers)
-            Render(position, worldHandle, layer, realTime, args, fadeModulate);
-
-        // Starlight - Start
-        var mapUid = _mapSystem.GetMapOrInvalid(args.MapId);
-        if (_statusEffects.TryEffectsWithComp(mapUid, out _parallaxSet))
-        {
-            foreach (var (uid, parallax, status) in _parallaxSet)
-            {
-                var weatherAlpha = _weather.GetWeatherPercent((uid, status)) * alpha;
-                foreach (var layer in GetVisibleParallaxLayers(uid, parallax.Parallax))
-                    Render(position, worldHandle, layer, realTime, args, Color.White.WithAlpha(weatherAlpha));
-            }
-        }
-        // Starlight - End
-
-        worldHandle.UseShader(null);
+        // Starlight - end
     }
 
     // Starlight - Yeah this is his own private function now.

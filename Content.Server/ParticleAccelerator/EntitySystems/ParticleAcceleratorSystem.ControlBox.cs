@@ -23,7 +23,6 @@ public sealed partial class ParticleAcceleratorSystem
 
     private void InitializeControlBoxSystem()
     {
-        SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, ComponentStartup>(OnControlBoxStartup);
         SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, PowerChangedEvent>(OnControlBoxPowerChange);
         SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, ParticleAcceleratorSetEnableMessage>(OnUISetEnableMessage);
         SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, ParticleAcceleratorSetPowerStateMessage>(OnUISetPowerMessage);
@@ -31,6 +30,8 @@ public sealed partial class ParticleAcceleratorSystem
         SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, MultipartMachineAssemblyStateChanged>(OnMachineAssembledChanged);
     }
 
+    #region Starlight
+    [SubscribeLocalEvent]
     private void OnControlBoxStartup(Entity<ParticleAcceleratorControlBoxComponent> ent, ref ComponentStartup args)
     {
         var uid = ent.Owner;
@@ -58,6 +59,7 @@ public sealed partial class ParticleAcceleratorSystem
             UpdateUI(uid, ent.Comp);
         }
     }
+    #endregion
 
     public override void Update(float frameTime)
     {
@@ -301,8 +303,8 @@ public sealed partial class ParticleAcceleratorSystem
             machineComp.IsAssembled,
             comp.Enabled,
             comp.SelectedStrength,
-            (int)draw,
-            (int)receive,
+            (int)draw, // Starlight
+            (int)receive, // Starlight
             _multipartMachine.HasPart(machine, AcceleratorParts.StarboardEmitter),
             _multipartMachine.HasPart(machine, AcceleratorParts.ForeEmitter),
             _multipartMachine.HasPart(machine, AcceleratorParts.PortEmitter),

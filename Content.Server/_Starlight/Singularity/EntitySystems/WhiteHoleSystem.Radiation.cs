@@ -1,7 +1,6 @@
 using Content.Shared.Radiation.Systems;
 
-// ReSharper disable CheckNamespace
-namespace Content.Server.Singularity.EntitySystems;
+namespace Content.Server._Starlight.Singularity.EntitySystems;
 
 public sealed partial class WhiteHoleSystem
 {

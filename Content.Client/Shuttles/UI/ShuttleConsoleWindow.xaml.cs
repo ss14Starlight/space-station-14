@@ -86,7 +86,7 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
         if (mode != ShuttleConsoleMode.Map)
         {
             MapContainer.Visible = false;
-            MapContainer.SetMap(MapId.Nullspace);
+            MapContainer.SetMap(MapId.Nullspace); // Starlight
         }
 
         if (mode != ShuttleConsoleMode.Dock)

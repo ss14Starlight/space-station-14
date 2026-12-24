@@ -1,7 +1,7 @@
 using System.Numerics;
+using Content.Shared._Starlight.Sectors;
 using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared._Starlight.Shuttles.Components;
-using Content.Shared.Sectors;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -45,10 +45,12 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     public bool ShowIFF { get; set; } = true;
     public bool ShowDocks { get; set; } = true;
     public bool RotateWithEntity { get; set; } = true;
+    #region Starlight
     public IFFSortMode SortMode { get; set; } = IFFSortMode.Station | IFFSortMode.Ship | IFFSortMode.Other;
-    partial void SetWaypoint(Vector2? coordinates); // Starlight
+    partial void SetWaypoint(MapCoordinates? coordinates); // Starlight
 
     private const float SortFadeMultiplier = 0.1f;
+    #endregion
 
     /// <summary>
     /// Raised if the user left-clicks on the radar control with the relevant entitycoordinates.
@@ -140,7 +142,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         _lasers = state.Lasers; // Starlight
         _trackedEntities = state.TrackedEntities; // Starlight
         SetWaypoint(state.Waypoint); // Starlight
-        SectorWeatherEvents = state.SectorWeatherEvents;
+        SectorWeatherEvents = state.SectorWeatherEvents; // Starlight
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -368,13 +370,15 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         DrawTrackedEntities(handle, worldToView, xform.MapID); // Starlight
 
-        DrawWaypoint(handle, worldToView, WaypointCoords, ourGridId); // Starlight
+        DrawWaypoint(handle, worldToView, WaypointCoords, ourGridId, xform.MapID); // Starlight
     }
 
+    #region Starlight
     private bool ShouldFade(IFFComponent? iff)
     {
         return !_shuttles.MatchesSortTags(iff, SortMode);
     }
+    #endregion
 
     private void DrawDocks(DrawingHandleScreen handle, EntityUid uid, Matrix3x2 gridToView)
     {

@@ -1,5 +1,7 @@
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared._Starlight.Movement.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
@@ -33,9 +35,11 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     public bool ShowBeacons = true;
     public MapId ViewingMap = MapId.Nullspace;
 
+    #region Starlight
     public IFFSortMode SortMode { get; set; } = IFFSortMode.Station | IFFSortMode.Ship | IFFSortMode.Other;
 
     private const float SortFadeMultiplier = 0.1f;
+    #endregion
 
     private EntityUid? _shuttleEntity;
 
@@ -74,7 +78,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly Dictionary<Color, List<(Vector2 Position, string Text, float Scale)>> _strings = new(); // Starlight
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
 
-    public ShuttleMapControl() : base(256f, 4096f, 4096f)
+    public ShuttleMapControl() : base(256f, 4096f, 4096f) // Starlight
     {
         RobustXamlLoader.Load(this);
         _mapSystem = EntManager.System<SharedMapSystem>();
@@ -87,6 +91,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         _font = new VectorFont(cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSans-Regular.ttf"), 10);
     }
 
+    #region Starlight
     public void SetMap(MapId mapId, bool recentering = false)
     {
         ViewingMap = mapId;
@@ -103,6 +108,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             ActualRadarRange = mapBounds.Radius;
         }
     }
+    #endregion
 
     public void SetShuttle(EntityUid? entity)
     {
@@ -257,12 +263,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         if (InFtl || mapObjects.Count == 0)
         {
-            DrawBacking(handle);
+            DrawBacking(handle); // Starlight
             DrawNoSignal(handle);
             return;
         }
 
-        DrawBacking(handle);
+        DrawBacking(handle); // Starlight
 
         var viewedMapUid = _mapSystem.GetMapOrInvalid(ViewingMap);
         var matty = Matrix3Helpers.CreateInverseTransform(Offset, Angle.Zero);
@@ -276,7 +282,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
 
-        DrawMapDetails(handle, worldToView, viewedMapUid);
+        DrawMapDetails(handle, worldToView, viewedMapUid); // Starlight
 
         // Draw our FTL range + no FTL zones
         // Do it up here because we want this layered below most things.
@@ -375,8 +381,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
             var gridColor = _shuttles.GetIFFColor(grid, self: _shuttleEntity == grid.Owner, component: iffComp);
 
+            // Starlight - start
             if (grid.Owner != _shuttleEntity && ShouldFade(iffComp))
                 gridColor = gridColor.WithAlpha(gridColor.A * SortFadeMultiplier);
+            // Starlight - end
 
             var existingVerts = _verts.GetOrNew(gridColor);
             var existingEdges = _edges.GetOrNew(gridColor);
@@ -389,6 +397,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             gridRelativePos = gridRelativePos with { Y = -gridRelativePos.Y };
             var gridUiPos = ScalePosition(gridRelativePos);
 
+            // Starlight - start
             if (grid.Owner == _shuttleEntity)
             {
                 var mapObject = GetMapObjectDirectional(gridRelativePos, -gridRot, scalePosition: true);
@@ -399,6 +408,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 var mapObject = GetMapObject(gridRelativePos, Angle.Zero, scalePosition: true);
                 AddMapObject(existingEdges, existingVerts, mapObject);
             }
+            // Starlight - end
 
             // Text
             if (iffComp != null && (iffComp.Flags & IFFFlags.HideLabel) != 0x0)
@@ -410,7 +420,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             if (string.IsNullOrEmpty(iffText))
                 continue;
 
-            var designation = iffComp?.Designation ?? IFFDesignation.Other;
+            var designation = iffComp?.Designation ?? IFFDesignation.Other; // Starlight
             var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f; // Starlight
             var existingStrings = _strings.GetOrNew(gridColor);
             existingStrings.Add((gridUiPos, iffText, labelScale)); // Starlight
@@ -503,7 +513,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             }
         }
 
-        DrawWaypoint(handle, worldToView, WaypointCoords, _shuttleEntity); // Starlight
+        DrawWaypoint(handle, worldToView, WaypointCoords, _shuttleEntity, ViewingMap); // Starlight
 
         // Draw the coordinates
         var mapOffset = MidPointVector;
@@ -519,10 +529,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         DrawData(handle, coordsText);
     }
 
+    #region Starlight
     private bool ShouldFade(IFFComponent? iff)
     {
         return !_shuttles.MatchesSortTags(iff, SortMode);
     }
+    #endregion
 
     private void AddMapObject(List<Vector2> edges, List<Vector2> verts, ValueList<Vector2> mapObject)
     {
@@ -599,6 +611,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         return mapObj;
     }
 
+    #region Starlight
     private ValueList<Vector2> GetMapObjectDirectional(Vector2 localPos, Angle angle, float scale = 1f, bool scalePosition = false)
     {
         // Constant size diamonds
@@ -622,6 +635,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         return mapObj;
     }
+    #endregion
 
     private bool TryGetBeacon(IEnumerable<IMapObject> mapObjects, Matrix3x2 mapTransform, Vector2 mousePos, UIBox2i area, out ShuttleBeaconObject foundBeacon, out Vector2 foundLocalPos)
     {
@@ -671,10 +685,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     /// <summary>
     /// Sets the map objects for the next draw.
     /// </summary>
+    #region Starlight
     public void SetMapObjects(List<IMapObject> mapObjects)
     {
         _mapObjects.Clear();
 
         _mapObjects.AddRange(mapObjects);
     }
+    #endregion
 }

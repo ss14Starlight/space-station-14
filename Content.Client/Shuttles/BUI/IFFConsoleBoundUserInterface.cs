@@ -1,4 +1,6 @@
 using Content.Client.Shuttles.UI;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared._Starlight.Shuttles.Events;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components; // Starlight
 using Content.Shared.Shuttles.Events;

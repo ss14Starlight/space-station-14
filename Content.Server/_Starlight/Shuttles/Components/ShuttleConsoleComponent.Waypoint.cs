@@ -1,4 +1,4 @@
-using System.Numerics;
+using Robust.Shared.Map;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Shuttles.Components;
@@ -6,5 +6,5 @@ namespace Content.Server.Shuttles.Components;
 public sealed partial class ShuttleConsoleComponent
 {
     [DataField]
-    public Vector2? Waypoint;
+    public MapCoordinates? Waypoint;
 }

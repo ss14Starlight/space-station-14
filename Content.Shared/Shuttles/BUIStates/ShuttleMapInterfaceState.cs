@@ -1,4 +1,3 @@
-using Content.Shared.Sectors;
 using Content.Shared.Shuttles.Systems;
 using Content.Shared.Shuttles.UI.MapObjects;
 using Content.Shared.Timing;
@@ -26,19 +25,15 @@ public sealed partial class ShuttleMapInterfaceState // Starlight
 
     public List<ShuttleExclusionObject> Exclusions;
 
-    public Dictionary<SpaceSector, string> SectorWeatherEvents;
-
     public ShuttleMapInterfaceState(
         FTLState ftlState,
         StartEndTime ftlTime,
         List<ShuttleBeaconObject> destinations,
-        List<ShuttleExclusionObject> exclusions,
-        Dictionary<SpaceSector, string>? sectorWeatherEvents = null)
+        List<ShuttleExclusionObject> exclusions)
     {
         FTLState = ftlState;
         FTLTime = ftlTime;
         Destinations = destinations;
         Exclusions = exclusions;
-        SectorWeatherEvents = sectorWeatherEvents ?? new Dictionary<SpaceSector, string>();
     }
 }

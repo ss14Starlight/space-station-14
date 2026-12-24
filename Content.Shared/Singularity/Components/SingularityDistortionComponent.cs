@@ -14,7 +14,5 @@ namespace Content.Shared.Singularity.Components
         [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
         public float FalloffPower = MathF.Sqrt(2f);
 
-        [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
-        public bool InvertDistortion = false; // Starlight
     }
 }

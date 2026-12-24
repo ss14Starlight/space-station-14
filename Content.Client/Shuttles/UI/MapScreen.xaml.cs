@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
+using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -10,11 +11,8 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -27,7 +25,6 @@ public sealed partial class MapScreen : BoxContainer
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
-    private readonly SharedAudioSystem _audio;
     private readonly SharedMapSystem _maps;
     private readonly ShuttleSystem _shuttles;
     private readonly SharedTransformSystem _xformSystem;
@@ -53,20 +50,20 @@ public sealed partial class MapScreen : BoxContainer
     public event Action<MapCoordinates, Angle>? RequestFTL;
     public event Action<NetEntity, Angle>? RequestBeaconFTL;
 
-    private readonly List<IMapObject> _mapObjects = new();
+    private readonly List<IMapObject> _mapObjects = new(); // Starlight
     private readonly List<(MapId mapId, IMapObject mapobj)> _pendingMapObjects = new();
 
     /// <summary>
     /// Store the names of map object controls for re-sorting later.
     /// </summary>
-    private Dictionary<Control, IMapObject> _mapObjectControls = new();
+    private Dictionary<Control, IMapObject> _mapObjectControls = new(); // Starlight
 
     private List<Control> _sortChildren = new();
 
     // Starlight - start
     partial void InitializeWaypoint();
-    partial void SetWaypoint(Vector2? coordinates);
-    partial void UpdateWaypointFromState(Vector2? coordinates);
+    partial void SetWaypoint(MapCoordinates? coordinates);
+    partial void UpdateWaypointFromState(MapCoordinates? coordinates);
     partial void UpdateWaypointDisplay();
     // Starlight - end
 
@@ -75,7 +72,6 @@ public sealed partial class MapScreen : BoxContainer
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
-        _audio = _entManager.System<SharedAudioSystem>();
         _maps = _entManager.System<SharedMapSystem>();
         _shuttles = _entManager.System<ShuttleSystem>();
         _xformSystem = _entManager.System<SharedTransformSystem>();
@@ -100,6 +96,7 @@ public sealed partial class MapScreen : BoxContainer
             RequestBeaconFTL?.Invoke(ent, angle);
         };
 
+        // Starlight - start
         FilterStation.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Station);
         FilterShip.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Ship);
         FilterOther.Pressed = MapRadar.SortMode.HasFlag(IFFSortMode.Other);
@@ -119,12 +116,13 @@ public sealed partial class MapScreen : BoxContainer
             SetSortModeFlags();
             FilterMapObjects();
         };
+        // Starlight - end
 
         // Starlight - start
         InitializeWaypoint(); // Starlight
         // Starlight - end
 
-        SearchBar.OnTextChanged += _ => FilterMapObjects();
+        SearchBar.OnTextChanged += _ => FilterMapObjects(); // Starlight
     }
 
     public void UpdateState(ShuttleMapInterfaceState state)
@@ -163,7 +161,7 @@ public sealed partial class MapScreen : BoxContainer
                 // Scroll to the FTL spot
                 if (_entManager.TryGetComponent(_shuttleEntity, out TransformComponent? shuttleXform))
                 {
-                    MapRadar.SetMap(shuttleXform.MapID, recentering: true);
+                    MapRadar.SetMap(shuttleXform.MapID, recentering: true); // Starlight
                 }
 
                 _ftlStyle.BackgroundColor = Color.FromHex("#B02E26");
@@ -177,7 +175,7 @@ public sealed partial class MapScreen : BoxContainer
                 break;
         }
 
-        MapRadar.SectorWeatherEvents = state.SectorWeatherEvents;
+        MapRadar.SectorWeatherEvents = state.SectorWeatherEvents; // Starlight
 
         if (IsPingBlocked())
         {
@@ -186,13 +184,13 @@ public sealed partial class MapScreen : BoxContainer
         }
     }
 
-    private void SetSortModeFlags()
-    {
+    #region Starlight
+    private void SetSortModeFlags() =>
         MapRadar.SortMode =
             (FilterStation.Pressed ? IFFSortMode.Station : 0)
             | (FilterShip.Pressed ? IFFSortMode.Ship : 0)
             | (FilterOther.Pressed ? IFFSortMode.Other : 0);
-    }
+    #endregion
 
     private void SetFTLAllowed(bool value)
     {
@@ -234,7 +232,7 @@ public sealed partial class MapScreen : BoxContainer
         if (_shuttleEntity != null)
         {
             var mapPos = _xformSystem.GetMapCoordinates(_shuttleEntity.Value);
-            MapRadar.SetMap(mapPos.MapId);
+            MapRadar.SetMap(mapPos.MapId); // Starlight
         }
     }
 
@@ -243,7 +241,7 @@ public sealed partial class MapScreen : BoxContainer
     /// </summary>
     public void PingMap()
     {
-        RebuildMapObjects();
+        RebuildMapObjects(); // Starlight: map pings no longer make sound.
         BumpMapDequeue();
 
         _nextPing = _timing.CurTime + _pingCooldown;
@@ -289,6 +287,7 @@ public sealed partial class MapScreen : BoxContainer
             ourMap = shuttleXform.MapID;
         }
 
+        // Starlight - start
         while (mapComps.MoveNext(out var mapUid, out var mapComp, out var mapXform, out var mapMetadata))
         {
             if (_console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
@@ -337,6 +336,7 @@ public sealed partial class MapScreen : BoxContainer
                 _pendingMapObjects.Add((mapComp.MapId, beacon));
             }
         }
+        // Starlight - end
 
         // Need to sort from furthest way to nearest (as we will pop from the end of the list first).
         // Also prioritise those on our map first.
@@ -389,18 +389,21 @@ public sealed partial class MapScreen : BoxContainer
             return;
 
         var coordinates = _shuttles.GetMapCoordinates(mapObject);
-        SetWaypoint(coordinates.Position); // Starlight
+        SetWaypoint(coordinates); // Starlight
     }
 
+    #region Starlight
     public void SetMap(MapId mapId)
     {
         MapRadar.SetMap(mapId);
         MapRadar.Offset = Vector2.Zero;
     }
+    #endregion
 
     /// <summary>
     /// Adds a map object to the specified sector map.
     /// </summary>
+    #region Starlight
     private void AddMapObject(IMapObject mapObj)
     {
         _mapObjects.Add(mapObj);
@@ -465,6 +468,7 @@ public sealed partial class MapScreen : BoxContainer
             HyperspaceDestinations.AddChild(control);
         }
     }
+    #endregion
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
@@ -500,9 +504,9 @@ public sealed partial class MapScreen : BoxContainer
     {
         if (_entManager.TryGetComponent(_shuttleEntity, out TransformComponent? shuttleXform))
         {
-            SetMap(shuttleXform.MapID);
+            SetMap(shuttleXform.MapID); // Starlight
         }
 
-        PingMap();
+        PingMap(); // Starlight
     }
 }

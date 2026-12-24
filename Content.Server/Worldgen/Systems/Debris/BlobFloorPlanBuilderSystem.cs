@@ -27,7 +27,7 @@ public sealed partial class BlobFloorPlanBuilderSystem : BaseWorldSystem
         ComponentStartup args)
     {
         PlaceFloorplanTiles(uid, component, Comp<MapGridComponent>(uid));
-        RemCompDeferred<BlobFloorPlanBuilderComponent>(uid);
+        RemCompDeferred<BlobFloorPlanBuilderComponent>(uid); // Starlight
     }
 
     private void PlaceFloorplanTiles(EntityUid gridUid, BlobFloorPlanBuilderComponent comp, MapGridComponent grid)

@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Shuttles.Components;
 
 // ReSharper disable CheckNamespace

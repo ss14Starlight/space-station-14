@@ -84,6 +84,7 @@ public sealed partial class ContainmentFieldSystem : EntitySystem
 
     private void HandleEventHorizon(EntityUid uid, ContainmentFieldComponent component, ref EventHorizonAttemptConsumeEntityEvent args)
     {
+        // Starlight - start
         if (args.Cancelled)
             return;
 
@@ -101,5 +102,6 @@ public sealed partial class ContainmentFieldSystem : EntitySystem
 
         if (generator.IsConnected && generator.PowerBuffer * 2 >= ContainmentFieldGeneratorComponent.MaxPowerBuffer)
             args.Cancelled = true;
+        // Starlight - end
     }
 }

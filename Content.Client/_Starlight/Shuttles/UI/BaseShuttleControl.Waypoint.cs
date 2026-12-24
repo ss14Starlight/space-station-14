@@ -19,23 +19,27 @@ public partial class BaseShuttleControl
     protected void DrawWaypoint(
         DrawingHandleScreen handle,
         Matrix3x2 worldToView,
-        Vector2? waypointCoords,
-        EntityUid? shuttle)
+        MapCoordinates? waypointCoords,
+        EntityUid? shuttle,
+        MapId viewingMap)
     {
         if (waypointCoords is not { } waypoint ||
-            shuttle is not { } shuttleUid ||
-            !EntManager.TryGetComponent(shuttleUid, out TransformComponent? shuttleXform) ||
-            shuttleXform.MapID == MapId.Nullspace)
+            waypoint.MapId != viewingMap)
         {
             return;
         }
 
-        var (gridPos, gridRot) = _waypointTransform.GetWorldPositionRotation(shuttleXform);
-        gridPos = Maps.GetGridPosition(shuttleUid, gridPos, gridRot);
-        gridPos = Vector2.Transform(gridPos, worldToView);
+        var screenWaypoint = Vector2.Transform(waypoint.Position, worldToView);
+        if (shuttle is { } shuttleUid &&
+            EntManager.TryGetComponent(shuttleUid, out TransformComponent? shuttleXform) &&
+            shuttleXform.MapID == waypoint.MapId)
+        {
+            var (gridPos, gridRot) = _waypointTransform.GetWorldPositionRotation(shuttleXform);
+            gridPos = Maps.GetGridPosition(shuttleUid, gridPos, gridRot);
+            gridPos = Vector2.Transform(gridPos, worldToView);
+            handle.DrawDottedLine(gridPos, screenWaypoint, Color.White, (float)_waypointTiming.RealTime.TotalSeconds * 30f);
+        }
 
-        var screenWaypoint = Vector2.Transform(waypoint, worldToView);
-        handle.DrawDottedLine(gridPos, screenWaypoint, Color.White, (float)_waypointTiming.RealTime.TotalSeconds * 30f);
         handle.DrawCircle(screenWaypoint, 10f, Color.White, false);
     }
 }

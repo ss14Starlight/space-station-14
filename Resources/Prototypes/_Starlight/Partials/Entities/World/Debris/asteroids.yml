@@ -1,0 +1,46 @@
+- type: !PartialOnly entity
+  id: BaseAsteroidDebris
+  components:
+  - type: SimpleFloorPlanPopulator
+    entries:
+      # Replace only this spawn table, preserving the rest of the base debris component.
+      FloorAsteroidSand: !Clear
+      - id: WallRock
+        prob: 0.5
+        orGroup: rock
+      - id: WallRockCoal
+        prob: 0.075
+        orGroup: rock
+      - id: WallRockCoalCrab
+        prob: 0.075
+        orGroup: rock
+      - id: WallRockTin
+        prob: 0.15
+        orGroup: rock
+      - id: WallRockSalt
+        prob: 0.15
+        orGroup: rock
+      - id: WallRockDiamond
+        prob: 0.005
+        orGroup: rock
+      - id: WallRockPlasma
+        prob: 0.05
+        orGroup: rock
+      - id: WallRockUranium
+        prob: 0.02
+        orGroup: rock
+      - id: WallRockArtifactFragment
+        prob: 0.01
+        orGroup: rock
+
+- type: !PartialOnly entity
+  id: AsteroidDebrisSmall
+  name: small asteroid debris
+
+- type: !PartialOnly entity
+  id: AsteroidDebrisMedium
+  name: medium asteroid debris
+
+- type: !PartialOnly entity
+  id: AsteroidDebrisLarge
+  name: large asteroid debris

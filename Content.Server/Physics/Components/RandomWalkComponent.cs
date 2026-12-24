@@ -74,6 +74,7 @@ public sealed partial class RandomWalkComponent : Component
 
     #endregion Update Timing
 
+    #region Starlight
     #region Freeze State
 
     /// <summary>
@@ -91,4 +92,5 @@ public sealed partial class RandomWalkComponent : Component
     public TimeSpan FrozenUntil { get; internal set; } = default!;
 
     #endregion Freeze State
+    #endregion Starlight
 }

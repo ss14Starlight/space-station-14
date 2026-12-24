@@ -31,6 +31,7 @@ using Content.Shared.Medical.CrewMonitoring;
 using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
+using Content.Shared._Starlight.Shuttles.Events;
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -593,14 +594,17 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         List<ShuttleBeaconObject>? beacons = null;
         List<ShuttleExclusionObject>? exclusions = null;
-        GetBeacons(ref beacons);
-        GetExclusions(ref exclusions);
+        // Starlight - start
+        var mapId = Transform(shuttle.Owner).MapID;
+        GetBeacons(ref beacons, mapId);
+        GetExclusions(ref exclusions, mapId);
+        // Starlight - end
 
         return new ShuttleMapInterfaceState(
             ftlState,
             stateDuration,
             beacons ?? new List<ShuttleBeaconObject>(),
             exclusions ?? new List<ShuttleExclusionObject>(),
-            _sectorWeather.GetHazardWeatherSnapshot());
+            _sectorWeather.GetHazardWeatherSnapshot(mapId)); // Starlight
     }
 }

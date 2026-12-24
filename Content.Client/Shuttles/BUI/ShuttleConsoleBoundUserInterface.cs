@@ -6,7 +6,9 @@ using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
 using Content.Shared.Medical.CrewMonitoring;
-using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
+using Content.Shared._Starlight.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared._Starlight.Shuttles.Events; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Player;
 

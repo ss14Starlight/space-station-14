@@ -13,6 +13,7 @@ using Content.Shared.Mind;
 using Content.Shared.Movement.Components;
 using Content.Shared.Players;
 using Content.Shared.Roles.Components;
+using Content.Shared._Starlight.Movement.Components;
 using JetBrains.Annotations;
 using Prometheus;
 using Robust.Shared;

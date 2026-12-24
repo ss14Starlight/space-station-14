@@ -94,26 +94,13 @@
         - GlassLayer
   - type: Sprite
     sprite: Structures/Power/Generation/Singularity/containment_field.rsi
-    layers:
-    - map: [ "base" ]
-      state: field
-    - map: [ "resistanceOverlay" ]
-      state: field
-      shader: ContainmentFieldResistanceWave
-      visible: false
+    state: field
+    noRot: true
   - type: Icon
     sprite: Structures/Power/Generation/Singularity/containment_field.rsi
     state: field
   - type: ContainmentField
-    connectionTimeout: 5
-    throwForce: 10 # Starlight
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.ContainmentFieldVisuals.BreachResistant:
-        resistanceOverlay:
-          True: { visible: true }
-          False: { visible: false }
+    throwForce: 10 # Starlight: Stop yeeting players through walls and into deep-space
   - type: SyncSprite
   - type: GuideHelp
     guides:
