@@ -4,7 +4,7 @@
   - type: Singularity
     radsPerLevel: 4
   - type: RadiationSource
-    intensity: 6
+    intensity: 1.3333334
     updateInterval: 1.0
     staggerUpdates: true
   - type: NavScreenTrackable

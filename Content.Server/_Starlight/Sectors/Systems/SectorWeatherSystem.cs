@@ -149,7 +149,10 @@ public sealed partial class SectorWeatherSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnPersistenceMapInit(Entity<SectorWeatherPersistenceComponent> ent, ref MapInitEvent args)
     {
-        var mapId = Comp<MapComponent>(ent.Owner).MapId;
+        if (!TryComp<MapComponent>(ent.Owner, out var mapComponent) || mapComponent == null)
+            return;
+
+        var mapId = mapComponent.MapId;
         if (mapId == MapId.Nullspace)
             return;
 

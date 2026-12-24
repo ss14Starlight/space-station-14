@@ -210,9 +210,7 @@ public sealed partial class WhiteHoleSystem : EntitySystem
         {
             var hole = Comp<WhiteHoleComponent>(wholeUid);
             var wholePosition = _transformSystem.GetWorldPosition(wholeUid);
-            var direction = wholePosition.Normalized();
-            if (direction == Vector2.Zero)
-                direction = new Vector2(1, 0);
+            var direction = GetEjectDirection(wholePosition);
 
             var velocity = direction * hole.EjectSpeed;
             _physics.SetLinearVelocity(ejected, velocity, body: physics);
@@ -238,9 +236,7 @@ public sealed partial class WhiteHoleSystem : EntitySystem
         {
             var hole = Comp<WhiteHoleComponent>(wholeUid);
             var wholePosition = _transformSystem.GetWorldPosition(wholeUid);
-            var direction = wholePosition.Normalized();
-            if (direction == Vector2.Zero)
-                direction = new Vector2(1, 0);
+            var direction = GetEjectDirection(wholePosition);
 
             _physics.SetLinearVelocity(entity, direction * hole.EjectSpeed, body: physics);
         }
@@ -249,6 +245,15 @@ public sealed partial class WhiteHoleSystem : EntitySystem
         damage.DamageDict["Blunt"] = MindTransitBluntDamage;
         _damageable.TryChangeDamage(entity, damage, ignoreResistances: true);
         return true;
+    }
+
+    private static Vector2 GetEjectDirection(Vector2 position)
+    {
+        var length = position.Length();
+        if (!float.IsFinite(length) || length <= 0f)
+            return Vector2.UnitX;
+
+        return position / length;
     }
 
     private bool TryGetLinkedWhiteHole(EntityUid singularityUid, out EntityUid wholeUid)
