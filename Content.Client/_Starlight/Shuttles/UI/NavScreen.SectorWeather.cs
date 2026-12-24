@@ -16,7 +16,7 @@ public sealed partial class NavScreen
 
     private string ResolveHazardName(string prototypeId)
         => _prototypes.TryIndex<SectorWeatherPrototype>(prototypeId, out var weather) &&
-           !string.IsNullOrWhiteSpace(weather.Name)
+            !string.IsNullOrWhiteSpace(weather.Name)
             ? Loc.GetString(weather.Name)
             : prototypeId;
 }

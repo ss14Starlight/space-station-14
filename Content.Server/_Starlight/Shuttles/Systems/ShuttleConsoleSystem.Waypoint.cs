@@ -22,8 +22,8 @@ public sealed partial class ShuttleConsoleSystem
     {
         if (args.Coords is { } coordinates &&
             (coordinates.MapId == MapId.Nullspace ||
-             !float.IsFinite(coordinates.Position.X) ||
-             !float.IsFinite(coordinates.Position.Y)))
+            !float.IsFinite(coordinates.Position.X) ||
+            !float.IsFinite(coordinates.Position.Y)))
         {
             _sawmill.Warning($"Rejected invalid waypoint for shuttle console {ToPrettyString(ent.Owner)}.");
             return;

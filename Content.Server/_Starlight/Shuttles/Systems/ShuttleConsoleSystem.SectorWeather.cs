@@ -56,8 +56,8 @@ public sealed partial class ShuttleConsoleSystem
                 markerSize += Math.Max(0, singularity.Level - 1) * marker.SingularityLevelSizeGrowth;
             }
             else if (TryComp(uid, out WhiteHoleComponent? whiteHole) &&
-                     whiteHole.LinkedSingularity is { } linkedSingularityUid &&
-                     TryComp(linkedSingularityUid, out SingularityComponent? linkedSingularity))
+                    whiteHole.LinkedSingularity is { } linkedSingularityUid &&
+                    TryComp(linkedSingularityUid, out SingularityComponent? linkedSingularity))
             {
                 markerSize += Math.Max(0, linkedSingularity.Level - 1) * marker.SingularityLevelSizeGrowth;
             }
