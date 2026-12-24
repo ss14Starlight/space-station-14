@@ -652,3 +652,9 @@ WeaponMechIndustrialKineticAccelerator: null
 WeaponMechMelleDrill: null
 WeaponMechMelleDrillDiamond: null
 WeaponMechSpecialBananaMortar: null
+
+# 2026-12-23 - ERT Loadouts, removed the backpacks in exchange for a better system
+ClothingBackpackERTSecurityBallisticRiflemenFilled: ClothingBackpackERTSecurity
+ClothingBackpackERTSecurityLaserVanguardFilled: ClothingBackpackERTSecurity
+ClothingBackpackERTSecurityLaserBreacherFilled: ClothingBackpackERTSecurity
+ClothingBackpackERTSecurityLaserSniperFilled: ClothingBackpackERTSecurity

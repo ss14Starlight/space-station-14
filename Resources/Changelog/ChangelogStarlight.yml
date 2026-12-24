@@ -1,158 +1,4 @@
 Entries:
-- author: Caws
-  changes:
-  - message: (Silica) Added Station Goals console to Bridge.
-    type: Add
-  id: 411176
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Moved Shipyard console to Captain's room.
-    type: Tweak
-  id: 411177
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Fixed the Disposals tagger for the disposal bin by the Chief Engineer office.
-    type: Fix
-  id: 411178
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Fixed a missing air vent in GenPop.
-    type: Fix
-  id: 411179
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Silica) Removed an ATM that was like 3 tiles away from another ATM.
-    type: Remove
-  id: 411180
-  time: '2026-12-06T17:05:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7720
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Added Station Goals console to Bridge.
-    type: Add
-  id: 411181
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Added Breaking News console to Reporter.
-    type: Add
-  id: 411182
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) Anchored the two loose scrubbers by Evac (they were unanchored before).
-    type: Fix
-  id: 411183
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Caws
-  changes:
-  - message: (Serpentcrest) The windoor in Mining is now Mining access (instead of Salvage access).
-    type: Fix
-  id: 411184
-  time: '2026-12-06T17:05:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7716
-- author: Rinary
-  changes:
-  - message: Changed railroad cards summary, now it showed in their own tab in round summaries so it won't take up 1-2 screens in main page.
-    type: Tweak
-  id: 411185
-  time: '2026-12-06T20:01:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7698
-- author: Rinary
-  changes:
-  - message: Added handheld engineering radio, added to engineers loadout(you can take them or not) and their lockers.
-    type: Add
-  id: 411186
-  time: '2026-12-06T20:27:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7657
-- author: STARLIGHT TEAM
-  changes:
-  - message: Fixed vocal cyber tongue allowing you to mimic other humanoid species their vocals again.
-    type: Fix
-  id: 411187
-  time: '2026-12-06T21:12:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7704
-- author: Hartlys
-  changes:
-  - message: Experiments now become thirsty 1.2x faster than base (was 3x).
-    type: Tweak
-  id: 411188
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: partial rewrite of Experiment and Saiwan guidebook entries, to reduce potential confusion and further explain Experiment mechanics which were previously somewhat obfuscated.
-    type: Tweak
-  id: 411189
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Experiments now walk faster when nude, previously affected by the clothing speed reduction but not the base speed increase.
-    type: Fix
-  id: 411190
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorites now walk slower to match their guidebook entry.
-    type: Fix
-  id: 411191
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorite guidebook entry now mentions their reduced sprint speed to match their mechanics.
-    type: Fix
-  id: 411192
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Rinary
-  changes:
-  - message: Added graphics quality presets. Now you can pick preset from Low to Ultra instead of changing each setting by yourself.
-    type: Add
-  id: 411193
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: Rinary
-  changes:
-  - message: Added Auto-graphics quality preset picker, it measures your FPS and decides which Quality Preset better for you.
-    type: Add
-  id: 411194
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Xenoborgs and SubXenoborgs have returned to rotation!
-    type: Add
-  id: 411195
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Added a new shuttle for the main gamemode Xenoborgs, scaling up to 8 Xenoborgs. (Alpha only, since Beta/Epsilon gets SubXenoborg as their main form of Xenoborgs.).
-    type: Add
-  id: 411196
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Added the xenoborg crystal!
-    type: Add
-  id: 411197
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
   - message: Added the xenoborg extractor which can produce the xenoborg crystal.
@@ -2799,4 +2645,158 @@ Entries:
   id: 411575
   time: '2026-12-22T20:30:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7805
+- author: Scarletlightweaver.
+  changes:
+  - message: Added 2 unique things to the Drakari! Roar and language.
+    type: Add
+  id: 411576
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: Scarletlightweaver.
+  changes:
+  - message: Added Drakari trait back.
+    type: Add
+  id: 411577
+  time: '2026-12-23T09:54:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7940
+- author: VBlankFF
+  changes:
+  - message: Artifact segments are more likely to be large. Akashics are possible again.
+    type: Tweak
+  id: 411578
+  time: '2026-12-23T10:20:09.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7944
+- author: Johnny
+  changes:
+  - message: Changed how ERT loadouts work.
+    type: Tweak
+  id: 411579
+  time: '2026-12-23T10:42:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7945
+- author: Swonki
+  changes:
+  - message: Xeno Hive Exped.
+    type: Add
+  id: 411580
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Hardsuit.
+    type: Add
+  id: 411581
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Hive related bounties.
+    type: Add
+  id: 411582
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Xeno Omelette.
+    type: Add
+  id: 411583
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: Hive Xeno's mob.
+    type: Add
+  id: 411584
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Swonki
+  changes:
+  - message: New HTN Operators, conditions, and preconditions.
+    type: Add
+  id: 411585
+  time: '2026-12-23T11:07:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7576
+- author: Talirson
+  changes:
+  - message: After spending a frankly exorbitant amount of money on the most cutting edge R&D that the starlight sector has to offer, the ITG has now managed to add a pair of hinges to the protective lenses of their scrapper glasses; the flash protective lenses can now be flipped up or down depending on need, and it seems to be a particularly popular change among species that can see in the dark.
+    type: Tweak
+  id: 411586
+  time: '2026-12-23T11:07:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7929
+- author: 0warie
+  changes:
+  - message: Welders show their flame again when lit.
+    type: Fix
+  id: 411587
+  time: '2026-12-23T19:29:59.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7946
+- author: Phantomcreator42
+  changes:
+  - message: Radiohosts can now select two signature vinyls and one advertisement in their loadout.
+    type: Add
+  id: 411588
+  time: '2026-12-23T20:44:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7952
+- author: cloudzvv
+  changes:
+  - message: updated mindshield description to mention that it starts off disabled.
+    type: Tweak
+  id: 411589
+  time: '2026-12-23T22:49:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7855
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Fan Gills marking.
+    type: Add
+  id: 411590
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Wooper Gills marking.
+    type: Add
+  id: 411591
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Pointy Gills marking.
+    type: Add
+  id: 411592
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Reptilian large fan frills marking.
+    type: Add
+  id: 411593
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: fixed a bug in the traitRestriction application logic (my bad).
+    type: Fix
+  id: 411594
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: canbeapplied now checks for traitRestriction and traitBlacklist.
+    type: Fix
+  id: 411595
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Talirson
+  changes:
+  - message: The Atmosian Helmet now inherits the integrated headlamp from the regular atmos fire helmet.
+    type: Add
+  id: 411596
+  time: '2026-12-23T23:22:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7905
+- author: Sparlight
+  changes:
+  - message: Fixed modular eyewear seeming to float off of K9 and corgi heads.
+    type: Fix
+  id: 411597
+  time: '2026-12-23T23:52:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7955
 Order: -1

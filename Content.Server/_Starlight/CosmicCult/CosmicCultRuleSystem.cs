@@ -213,6 +213,10 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
                 EnsureComp<CosmicStarMarkComponent>(cultist);
             }
 
+            // Everything below reveals the monument, so there is nothing left to do if it has been deleted.
+            if (!Exists(component.MonumentInGame))
+                return;
+
             var sender = Loc.GetString("cosmiccult-announcement-sender");
             var mapData = _map.GetMap(_transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()));
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-tier3-progress"), sender, false, null, Color.FromHex("#4cabb3"));
@@ -394,7 +398,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         while (query.MoveNext(out var ruleUid, out _, out var cultRule, out _))
         {
             SetWinType((ruleUid, cultRule), WinType.CultComplete); //here's no coming back from this. Cult wins this round
-            var monumentMap = Transform(cultRule.MonumentInGame).MapUid;
+            var monumentMap = CompOrNull<TransformComponent>(cultRule.MonumentInGame)?.MapUid ?? Transform(uid).MapUid; // If the monument is gone, use the map the god spawned on
             QueueDel(cultRule.MonumentInGame); // The monument doesn't need to stick around postround! Into the bin with you.
             QueueDel(cultRule.MonumentSlowZone); // cease exist
 

@@ -21,6 +21,13 @@ public sealed partial class ClientClothingSystem
                 _sprite.LayerMapReserve((ent, sprite), slot.Name);
     }
 
+    /// <summary>
+    /// Whether a clothing state was drawn for this species, and so must not be displaced for it.
+    /// Also matches states with a suffix after the species, like <c>equipped-EYES-lens-dog-flipped</c>.
+    /// </summary>
+    private static bool IsSpeciesState(string state, string speciesId)
+        => state.EndsWith(speciesId) || state.Contains($"-{speciesId}-");
+
     private DisplacementData GetHidingDisplacement(EntityUid equipment, SlotFlags slotFlags, DisplacementData displacement)
     {
         if (displacement.WhenHiding.Count == 0
