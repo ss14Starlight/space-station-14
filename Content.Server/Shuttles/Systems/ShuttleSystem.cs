@@ -190,7 +190,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         if (args.FromMapUid is not { } sourceMapUid || !args.TargetCoordinates.IsValid(EntityManager)) return;
 
         var targetMapUid = _mapSystem.GetMap(_transform.GetMapId(args.TargetCoordinates));
-        CacheSectorTravelRoute(ent.Owner, sourceMapUid, targetMapUid);
+        CacheStarMapTravelRoute(ent.Owner, sourceMapUid, targetMapUid);
         // Starlight - end
     }
 

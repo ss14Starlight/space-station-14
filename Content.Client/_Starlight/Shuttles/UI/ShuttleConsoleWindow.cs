@@ -12,13 +12,13 @@ public sealed partial class ShuttleConsoleWindow
 {
     private ShuttleSurfaceScreen _surfaceScreen = default!;
     private Button _surfaceModeButton = default!;
-    private SectorMapScreen _sectorMapScreen = default!;
-    private Button _sectorMapModeButton = default!;
+    private StarMapScreen _starMapScreen = default!;
+    private Button _starMapModeButton = default!;
 
     public event Action<EntityCoordinates>? RadarClicked;
-    public event Action<NetEntity>? SectorDestinationRequested;
-    public event Action<SectorCoordinate>? SectorCoordinateRequested;
-    public event Action? SectorAbortRequested;
+    public event Action<NetEntity>? StarMapDestinationRequested;
+    public event Action<StarMapCoordinate>? StarMapCoordinateRequested;
+    public event Action? StarMapAbortRequested;
 
     partial void InitializeStarlight()
     {
@@ -37,28 +37,28 @@ public sealed partial class ShuttleConsoleWindow
         _surfaceModeButton.OnPressed += _ => SwitchMode(ShuttleConsoleMode.Surface);
         ModeButtons.AddChild(_surfaceModeButton);
 
-        _sectorMapModeButton = new Button
+        _starMapModeButton = new Button
         {
-            Text = Loc.GetString("shuttle-console-sector-mode"),
+            Text = Loc.GetString("shuttle-console-star-map-mode"),
             ToggleMode = true,
             HorizontalExpand = true,
             VerticalExpand = true,
             Margin = new Thickness(5f),
             Group = NavModeButton.Group,
         };
-        _sectorMapModeButton.OnPressed += _ => SwitchMode(ShuttleConsoleMode.SectorMap);
-        ModeButtons.AddChild(_sectorMapModeButton);
+        _starMapModeButton.OnPressed += _ => SwitchMode(ShuttleConsoleMode.StarMap);
+        ModeButtons.AddChild(_starMapModeButton);
 
-        _sectorMapScreen = new SectorMapScreen
+        _starMapScreen = new StarMapScreen
         {
             HorizontalExpand = true,
             VerticalExpand = true,
             Visible = false,
         };
-        _sectorMapScreen.DestinationRequested += destination => SectorDestinationRequested?.Invoke(destination);
-        _sectorMapScreen.CoordinateRequested += coordinates => SectorCoordinateRequested?.Invoke(coordinates);
-        _sectorMapScreen.AbortRequested += () => SectorAbortRequested?.Invoke();
-        Contents.AddChild(_sectorMapScreen);
+        _starMapScreen.DestinationRequested += destination => StarMapDestinationRequested?.Invoke(destination);
+        _starMapScreen.CoordinateRequested += coordinates => StarMapCoordinateRequested?.Invoke(coordinates);
+        _starMapScreen.AbortRequested += () => StarMapAbortRequested?.Invoke();
+        Contents.AddChild(_starMapScreen);
 
         _surfaceScreen = new ShuttleSurfaceScreen
         {
@@ -81,7 +81,7 @@ public sealed partial class ShuttleConsoleWindow
         NavModeButton.Visible = !cState.SurfaceMode;
         MapModeButton.Visible = !cState.SurfaceMode;
         DockModeButton.Visible = !cState.SurfaceMode;
-        _sectorMapModeButton.Visible = !cState.SurfaceMode;
+        _starMapModeButton.Visible = !cState.SurfaceMode;
         _surfaceModeButton.Visible = cState.SurfaceMode;
 
         if (cState.SurfaceMode)
@@ -93,10 +93,10 @@ public sealed partial class ShuttleConsoleWindow
         else if (_mode == ShuttleConsoleMode.Surface)
         {
             _surfaceModeButton.Pressed = false;
-            if (cState.MapState is { HasSectorPosition: true, IsSectorTravelling: true })
+            if (cState.MapState is { HasStarMapPosition: true, IsStarMapTravelling: true })
             {
-                _sectorMapModeButton.Pressed = true;
-                SwitchMode(ShuttleConsoleMode.SectorMap);
+                _starMapModeButton.Pressed = true;
+                SwitchMode(ShuttleConsoleMode.StarMap);
             }
             else
             {
@@ -106,21 +106,21 @@ public sealed partial class ShuttleConsoleWindow
         }
     }
 
-    partial void ClearSectorMapMode(ShuttleConsoleMode mode)
+    partial void ClearStarMapMode(ShuttleConsoleMode mode)
     {
-        if (mode != ShuttleConsoleMode.SectorMap)
-            _sectorMapScreen.Visible = false;
+        if (mode != ShuttleConsoleMode.StarMap)
+            _starMapScreen.Visible = false;
     }
 
-    partial void SetupSectorMapMode(ShuttleConsoleMode mode)
+    partial void SetupStarMapMode(ShuttleConsoleMode mode)
     {
-        if (mode != ShuttleConsoleMode.SectorMap) return;
-        _sectorMapScreen.Visible = true;
-        _sectorMapScreen.RecenterOnCurrentPosition();
+        if (mode != ShuttleConsoleMode.StarMap) return;
+        _starMapScreen.Visible = true;
+        _starMapScreen.RecenterOnCurrentPosition();
     }
 
-    partial void UpdateSectorMapState(ShuttleMapInterfaceState state)
-        => _sectorMapScreen.UpdateState(state);
+    partial void UpdateStarMapState(ShuttleMapInterfaceState state)
+        => _starMapScreen.UpdateState(state);
 
     private void OnRadarClick(EntityCoordinates coordinates)
         => RadarClicked?.Invoke(coordinates);

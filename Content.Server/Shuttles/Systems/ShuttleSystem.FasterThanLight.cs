@@ -107,7 +107,7 @@ public sealed partial class ShuttleSystem
     {
         QueueDel(ent.Comp.VisualizerEntity);
         ent.Comp.VisualizerEntity = null;
-        _sectorCoordinates.ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner); // Starlight
+        _starMapCoordinates.ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner); // Starlight
     }
 
     private void OnStationPostInit(ref StationPostInitEvent ev)
@@ -308,7 +308,7 @@ public sealed partial class ShuttleSystem
             return false; // Starlight
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= GetSectorTravelTime(shuttleUid, _mapSystem.GetMap(_transform.GetMapId(coordinates))); // Starlight
+        hyperspaceTime ??= GetStarMapTravelTime(shuttleUid, _mapSystem.GetMap(_transform.GetMapId(coordinates))); // Starlight
 
         hyperspace.StartupTime = startupTime.Value;
         hyperspace.TravelTime = hyperspaceTime.Value;
@@ -349,7 +349,7 @@ public sealed partial class ShuttleSystem
             return;
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= GetSectorTravelTime(shuttleUid, Transform(target).MapUid ?? target); // Starlight
+        hyperspaceTime ??= GetStarMapTravelTime(shuttleUid, Transform(target).MapUid ?? target); // Starlight
 
         var config = _dockSystem.GetDockingConfig(shuttleUid, target, priorityTag, excludedPriorityTag, requiredPriorityTag); // Starlight
         hyperspace.StartupTime = startupTime.Value;

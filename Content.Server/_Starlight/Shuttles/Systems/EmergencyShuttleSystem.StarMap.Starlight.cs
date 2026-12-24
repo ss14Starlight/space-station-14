@@ -7,9 +7,9 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class EmergencyShuttleSystem
 {
-    [Dependency] private SectorCoordinateSystem _sectorCoordinates = default!;
+    [Dependency] private StarMapCoordinateSystem _starMapCoordinates = default!;
 
-    private void AssignCentcommSectorCoordinates()
+    private void AssignCentcommStarMapCoordinates()
     {
         var assignedMaps = new HashSet<EntityUid>();
         var query = EntityQueryEnumerator<StationCentcommComponent>();
@@ -19,8 +19,8 @@ public sealed partial class EmergencyShuttleSystem
             if (centcomm.MapEntity is not { } mapUid || !assignedMaps.Add(mapUid))
                 continue;
 
-            _sectorCoordinates.AssignMapAtTravelTime(mapUid, TransitTime, hidden: true);
-            _sectorCoordinates.BindCentralCommandCoordinateDisks(mapUid);
+            _starMapCoordinates.AssignMapAtTravelTime(mapUid, TransitTime, hidden: true);
+            _starMapCoordinates.BindCentralCommandCoordinateDisks(mapUid);
         }
     }
 }

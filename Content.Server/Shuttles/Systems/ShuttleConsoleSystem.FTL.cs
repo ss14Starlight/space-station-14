@@ -167,11 +167,11 @@ public sealed partial class ShuttleConsoleSystem
 
         // Starlight - start
         var destinationMapUid = _mapSystem.GetMap(targetMap);
-        var reserveEmptySectorMap = HasComp<EmptySectorMapComponent>(destinationMapUid);
-        if (reserveEmptySectorMap &&
-            !_sectorCoordinates.TryReserveEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value))
+        var reserveEmptyStarMap = HasComp<EmptyStarMapComponent>(destinationMapUid);
+        if (reserveEmptyStarMap &&
+            !_starMapCoordinates.TryReserveEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value))
         {
-            _sawmill.Error("Sector landing is already reserved.");
+            _sawmill.Error("Star-map landing is already reserved.");
             return;
         }
         // Starlight - end
@@ -185,12 +185,12 @@ public sealed partial class ShuttleConsoleSystem
         // Starlight - start
         if (!_shuttle.FTLToCoordinates(shuttleUid.Value, shuttleComp, adjustedCoordinates, targetAngle))
         {
-            if (reserveEmptySectorMap)
-                _sectorCoordinates.ReleaseEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value);
+            if (reserveEmptyStarMap)
+                _starMapCoordinates.ReleaseEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value);
             return;
         }
 
-        if (_sectorCoordinates.ConsumeCoordinateDiskForDestination(ent.Owner, destinationMapUid))
+        if (_starMapCoordinates.ConsumeCoordinateDiskForDestination(ent.Owner, destinationMapUid))
             RefreshShuttleConsoles(shuttleUid.Value);
         // Starlight - end
     }

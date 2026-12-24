@@ -23,62 +23,62 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleConsoleSystem
 {
-    [Dependency] private Content.Server._Starlight.Shuttles.Systems.SectorCoordinateSystem _sectorCoordinates = default!;
+    [Dependency] private Content.Server._Starlight.Shuttles.Systems.StarMapCoordinateSystem _starMapCoordinates = default!;
     [Dependency] private DockingSystem _dockingSystem = default!;
     [Dependency] private SalvageSystem _salvage = default!;
 
-    private void PopulateSectorMapState(EntityUid consoleUid, EntityUid shuttleUid, ShuttleMapInterfaceState state)
+    private void PopulateStarMapState(EntityUid consoleUid, EntityUid shuttleUid, ShuttleMapInterfaceState state)
     {
-        state.SectorDestinations = _sectorCoordinates.GetVisibleDestinations(consoleUid, shuttleUid);
-        state.SectorRange = _shuttle.GetFTLRange(shuttleUid);
-        state.SectorMinimumTravelTime = _shuttle.DefaultArrivalTime;
+        state.StarMapDestinations = _starMapCoordinates.GetVisibleDestinations(consoleUid, shuttleUid);
+        state.StarMapRange = _shuttle.GetFTLRange(shuttleUid);
+        state.StarMapMinimumTravelTime = _shuttle.DefaultArrivalTime;
 
-        state.IsSectorTravelling = false;
-        state.CanSectorAbort = false;
-        state.SectorTravelTargetName = null;
+        state.IsStarMapTravelling = false;
+        state.CanStarMapAbort = false;
+        state.StarMapTravelTargetName = null;
         if (TryComp(shuttleUid, out FTLComponent? ftl) &&
             ftl.State is FTLState.Starting or FTLState.Travelling or FTLState.Arriving)
         {
-            if (!ftl.HasSectorTravelRoute &&
+            if (!ftl.HasStarMapTravelRoute &&
                 ftl.SourceMapUid is { } sourceMapUid &&
                 ftl.TargetCoordinates.IsValid(EntityManager))
             {
                 var targetMapUid = _mapSystem.GetMap(_transform.GetMapId(ftl.TargetCoordinates));
-                _shuttle.CacheSectorTravelRoute(shuttleUid, sourceMapUid, targetMapUid);
+                _shuttle.CacheStarMapTravelRoute(shuttleUid, sourceMapUid, targetMapUid);
             }
 
-            if (ftl.HasSectorTravelRoute)
+            if (ftl.HasStarMapTravelRoute)
             {
-                state.CurrentSectorPosition = ftl.SectorTravelStart;
-                state.HasSectorPosition = true;
-                state.IsSectorTravelling = true;
-                state.CanSectorAbort =
+                state.CurrentStarMapPosition = ftl.StarMapTravelStart;
+                state.HasStarMapPosition = true;
+                state.IsStarMapTravelling = true;
+                state.CanStarMapAbort =
                     ftl.State is FTLState.Travelling or FTLState.Arriving &&
-                    (!ftl.SectorAbortInProgress ||
+                    (!ftl.StarMapAbortInProgress ||
                         ftl is { State: FTLState.Arriving, FTLExclusionArrivalWarningLogged: true });
-                state.SectorTravelStart = ftl.SectorTravelStart;
-                state.SectorTravelTarget = ftl.SectorTravelTarget;
-                state.SectorTravelTargetName = ftl.SectorTravelTargetName;
-                state.SectorTravelTime = _shuttle.GetSectorTravelTimeWindow(ftl);
+                state.StarMapTravelStart = ftl.StarMapTravelStart;
+                state.StarMapTravelTarget = ftl.StarMapTravelTarget;
+                state.StarMapTravelTargetName = ftl.StarMapTravelTargetName;
+                state.StarMapTravelTime = _shuttle.GetStarMapTravelTimeWindow(ftl);
                 return;
             }
         }
 
         if (Transform(shuttleUid).MapUid is not { } mapUid ||
-            !_sectorCoordinates.TryGetMapCoordinate(mapUid, out var coordinate)) return;
-        state.CurrentSectorPosition = coordinate;
-        state.HasSectorPosition = true;
+            !_starMapCoordinates.TryGetMapCoordinate(mapUid, out var coordinate)) return;
+        state.CurrentStarMapPosition = coordinate;
+        state.HasStarMapPosition = true;
     }
 
-    private void OnSectorMapDestinationMessage(
+    private void OnStarMapDestinationMessage(
         Entity<ShuttleConsoleComponent> ent,
-        ref ShuttleConsoleSectorMapDestinationMessage args)
+        ref ShuttleConsoleStarMapDestinationMessage args)
     {
         var target = GetEntity(args.Destination);
         if (TryComp(target, out MapComponent? map))
         {
             if (map.MapInitialized)
-                StartSectorMapDestinationFTL(ent, target);
+                StartStarMapDestinationFTL(ent, target);
             return;
         }
 
@@ -89,27 +89,27 @@ public sealed partial class ShuttleConsoleSystem
         var shuttleUid = _xformQuery.GetComponent(console).GridUid;
         if (shuttleUid is not { } shuttleGridUid ||
             !TryComp(shuttleGridUid, out ShuttleComponent? shuttle) ||
-            !TryComp(target, out SectorMapDestinationComponent? destination) ||
-            !TryComp(target, out SectorMapLocationComponent? location))
+            !TryComp(target, out StarMapDestinationComponent? destination) ||
+            !TryComp(target, out StarMapLocationComponent? location))
             return;
 
         if (destination.GeneratedMap is { } generatedMap)
         {
-            StartSectorMapDestinationFTL(ent, generatedMap);
+            StartStarMapDestinationFTL(ent, generatedMap);
             return;
         }
 
         if (destination.IsGenerating ||
-            !_sectorCoordinates.IsWithinRange(shuttleGridUid, location.Coordinates) ||
+            !_starMapCoordinates.IsWithinRange(shuttleGridUid, location.Coordinates) ||
             (destination.RequiresCoordinateDisk || location.Hidden) &&
-            !_sectorCoordinates.CanRevealDestination(console, target))
+            !_starMapCoordinates.CanRevealDestination(console, target))
         {
             return;
         }
 
         if (!_shuttle.CanFTL(shuttleGridUid, out var reason))
         {
-            _sawmill.Error($"Sector FTL attempt cancelled: {reason}");
+            _sawmill.Error($"Star-map FTL attempt cancelled: {reason}");
             return;
         }
 
@@ -117,26 +117,26 @@ public sealed partial class ShuttleConsoleSystem
             {
                 if (generatedMap is not { } mapUid)
                 {
-                    _sawmill.Error("Expedition map generation failed before sector FTL could start.");
+                    _sawmill.Error("Expedition map generation failed before star-map FTL could start.");
                     RefreshShuttleConsoles(shuttleGridUid);
                     return;
                 }
 
-                StartSectorMapDestinationFTL(ent, mapUid);
+                StartStarMapDestinationFTL(ent, mapUid);
             }))
         {
         }
     }
 
-    private void StartSectorMapDestinationFTL(
+    private void StartStarMapDestinationFTL(
         Entity<ShuttleConsoleComponent> ent,
         EntityUid targetMap)
     {
         if (!TryComp(targetMap, out MapComponent? map) ||
             !map.MapInitialized ||
             (TryComp(targetMap, out SalvageExpeditionComponent? expedition) &&
-                !expedition.SectorMapGenerationComplete) ||
-            !_sectorCoordinates.TryGetMapCoordinate(targetMap, out _))
+                !expedition.StarMapGenerationComplete) ||
+            !_starMapCoordinates.TryGetMapCoordinate(targetMap, out _))
             return;
 
         var consoleUid = GetDroneConsole(ent.Owner);
@@ -150,20 +150,20 @@ public sealed partial class ShuttleConsoleSystem
 
         if (!_shuttle.CanFTL(shuttleGridUid, out var reason))
         {
-            _sawmill.Error($"Sector FTL attempt cancelled: {reason}");
+            _sawmill.Error($"Star-map FTL attempt cancelled: {reason}");
             return;
         }
 
         if (!_shuttle.CanFTLTo(shuttleGridUid, map.MapId, ent.Owner) ||
-            !_sectorCoordinates.IsWithinRange(shuttleGridUid, targetMap))
+            !_starMapCoordinates.IsWithinRange(shuttleGridUid, targetMap))
         {
-            _sawmill.Error("Sector FTL destination is unavailable or out of range.");
+            _sawmill.Error("Star-map FTL destination is unavailable or out of range.");
             return;
         }
 
-        if (TryComp<SectorMapLocationComponent>(targetMap, out var location) && location.IsStation)
+        if (TryComp<StarMapLocationComponent>(targetMap, out var location) && location.IsStation)
         {
-            if (_sectorCoordinates.GetStationDock(targetMap) is { } stationGrid)
+            if (_starMapCoordinates.GetStationDock(targetMap) is { } stationGrid)
             {
                 if (!_shuttle.TryGetFTLProximityCoordinates(
                         shuttleGridUid,
@@ -180,11 +180,11 @@ public sealed partial class ShuttleConsoleSystem
             }
         }
 
-        if (_sectorCoordinates.IsCentcommMap(targetMap))
+        if (_starMapCoordinates.IsCentcommMap(targetMap))
         {
-            if (_sectorCoordinates.GetStationDock(targetMap) is { } centcommGrid)
+            if (_starMapCoordinates.GetStationDock(targetMap) is { } centcommGrid)
             {
-                StartSectorDockingFTL(ent.Owner, shuttleGridUid, shuttle, centcommGrid, isCentcomm: true);
+                StartStarMapDockingFTL(ent.Owner, shuttleGridUid, shuttle, centcommGrid, isCentcomm: true);
                 return;
             }
 
@@ -192,24 +192,24 @@ public sealed partial class ShuttleConsoleSystem
             return;
         }
 
-        if (_sectorCoordinates.TryGetBeaconCoordinates(targetMap, out var beaconCoordinates))
+        if (_starMapCoordinates.TryGetBeaconCoordinates(targetMap, out var beaconCoordinates))
         {
             ConsoleFTL(ent, beaconCoordinates, Angle.Zero, map.MapId);
             return;
         }
 
-        if (_sectorCoordinates.GetStationDock(targetMap) is { } dockGrid)
+        if (_starMapCoordinates.GetStationDock(targetMap) is { } dockGrid)
         {
-            StartSectorDockingFTL(ent.Owner, shuttleGridUid, shuttle, dockGrid, isCentcomm: false);
+            StartStarMapDockingFTL(ent.Owner, shuttleGridUid, shuttle, dockGrid, isCentcomm: false);
             return;
         }
 
         ConsoleFTL(ent, new EntityCoordinates(targetMap, Vector2.Zero), Angle.Zero, map.MapId);
     }
 
-    private void OnSectorMapPointMessage(
+    private void OnStarMapPointMessage(
         Entity<ShuttleConsoleComponent> ent,
-        ref ShuttleConsoleSectorMapPointMessage args)
+        ref ShuttleConsoleStarMapPointMessage args)
     {
         if (!args.Coordinates.IsFinite)
             return;
@@ -224,24 +224,24 @@ public sealed partial class ShuttleConsoleSystem
 
         if (!_shuttle.CanFTL(shuttleUid.Value, out var reason))
         {
-            _sawmill.Error($"Sector FTL attempt cancelled: {reason}");
+            _sawmill.Error($"Star-map FTL attempt cancelled: {reason}");
             return;
         }
 
-        if (!_sectorCoordinates.IsWithinRange(shuttleUid.Value, args.Coordinates))
+        if (!_starMapCoordinates.IsWithinRange(shuttleUid.Value, args.Coordinates))
         {
-            _sawmill.Error("Sector FTL destination is out of range.");
+            _sawmill.Error("Star-map FTL destination is out of range.");
             return;
         }
 
-        var mapUid = _sectorCoordinates.GetOrCreateEmptySpaceMap(args.Coordinates);
+        var mapUid = _starMapCoordinates.GetOrCreateEmptySpaceMap(args.Coordinates);
         var mapId = Comp<MapComponent>(mapUid).MapId;
         ConsoleFTL(ent, new EntityCoordinates(mapUid, Vector2.Zero), Angle.Zero, mapId);
     }
 
-    private void OnSectorMapAbortMessage(
+    private void OnStarMapAbortMessage(
         Entity<ShuttleConsoleComponent> ent,
-        ref ShuttleConsoleSectorMapAbortMessage args)
+        ref ShuttleConsoleStarMapAbortMessage args)
     {
         var consoleUid = GetDroneConsole(ent.Owner);
         if (consoleUid == null)
@@ -249,18 +249,18 @@ public sealed partial class ShuttleConsoleSystem
 
         var shuttleUid = _xformQuery.GetComponent(consoleUid.Value).GridUid;
         if (!TryComp(shuttleUid, out FTLComponent? ftl) ||
-            !ftl.HasSectorTravelRoute ||
+            !ftl.HasStarMapTravelRoute ||
             (ftl.State != FTLState.Travelling && ftl.State != FTLState.Arriving) ||
-            (ftl.SectorAbortInProgress &&
+            (ftl.StarMapAbortInProgress &&
                 !(ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged)) ||
-            ftl.SectorTravelTargetMapUid is not { } targetMapUid)
+            ftl.StarMapTravelTargetMapUid is not { } targetMapUid)
             return;
 
-        var sourcePosition = ftl.SectorTravelStart;
-        var targetPosition = ftl.SectorTravelTarget;
+        var sourcePosition = ftl.StarMapTravelStart;
+        var targetPosition = ftl.StarMapTravelTarget;
         var progress = ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged
             ? 1f
-            : _shuttle.GetSectorTravelProgress(ftl);
+            : _shuttle.GetStarMapTravelProgress(ftl);
         if (!float.IsFinite(progress))
             progress = 0f;
         var routeDistance = sourcePosition.DistanceTo(targetPosition);
@@ -272,42 +272,42 @@ public sealed partial class ShuttleConsoleSystem
             progress = Math.Clamp(progress, minimumProgress, 1f - minimumProgress);
         }
 
-        var abortPosition = SectorCoordinate.FromVector2(Vector2.Lerp(
+        var abortPosition = StarMapCoordinate.FromVector2(Vector2.Lerp(
             sourcePosition.ToVector2(),
             targetPosition.ToVector2(),
             Math.Clamp(progress, 0f, 1f)));
-        var emptyMapUid = _sectorCoordinates.GetOrCreateEmptySpaceMap(abortPosition);
+        var emptyMapUid = _starMapCoordinates.GetOrCreateEmptySpaceMap(abortPosition);
         var landingCoordinates = new EntityCoordinates(emptyMapUid, Vector2.Zero);
         var previousTargetMapUid = _transform.GetMap(ftl.TargetCoordinates);
 
         if (!IsFTLFree(shuttleUid.Value, landingCoordinates, Angle.Zero, checkRange: false))
         {
-            _sawmill.Error("Sector abort landing is occupied or inside an exclusion zone.");
+            _sawmill.Error("Star-map abort landing is occupied or inside an exclusion zone.");
             return;
         }
 
-        var landingWasReserved = _sectorCoordinates.IsEmptySpaceMapReservedByShuttle(emptyMapUid, shuttleUid.Value);
-        if (!_sectorCoordinates.TryReserveEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value))
+        var landingWasReserved = _starMapCoordinates.IsEmptySpaceMapReservedByShuttle(emptyMapUid, shuttleUid.Value);
+        if (!_starMapCoordinates.TryReserveEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value))
         {
-            _sawmill.Error("Sector abort landing is already reserved.");
+            _sawmill.Error("Star-map abort landing is already reserved.");
             return;
         }
 
         if (!_shuttle.AbortFTLToCoordinates(shuttleUid.Value, landingCoordinates))
         {
             if (!landingWasReserved)
-                _sectorCoordinates.ReleaseEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value);
+                _starMapCoordinates.ReleaseEmptySpaceMapLanding(emptyMapUid, shuttleUid.Value);
             return;
         }
 
         if (previousTargetMapUid is { } oldMapUid && oldMapUid != emptyMapUid)
-            _sectorCoordinates.ReleaseEmptySpaceMapLanding(oldMapUid, shuttleUid.Value);
+            _starMapCoordinates.ReleaseEmptySpaceMapLanding(oldMapUid, shuttleUid.Value);
 
         if (HasComp<SalvageExpeditionComponent>(targetMapUid))
-            _salvage.FailSalvageExpeditionFromSectorAbort(targetMapUid);
+            _salvage.FailSalvageExpeditionFromStarMapAbort(targetMapUid);
     }
 
-    private void StartSectorDockingFTL(
+    private void StartStarMapDockingFTL(
         EntityUid consoleUid,
         EntityUid shuttleUid,
         ShuttleComponent shuttle,
@@ -342,13 +342,13 @@ public sealed partial class ShuttleConsoleSystem
             out approachCoordinates,
             out approachAngle))
         {
-            _sawmill.Error("Unable to find a sector FTL docking approach.");
+            _sawmill.Error("Unable to find a star-map FTL docking approach.");
             return;
         }
 
         if (!IsFTLExclusionFree(approachCoordinates))
         {
-            _sawmill.Error("Sector FTL approach is inside an exclusion zone.");
+            _sawmill.Error("Star-map FTL approach is inside an exclusion zone.");
             return;
         }
 
@@ -370,7 +370,7 @@ public sealed partial class ShuttleConsoleSystem
             return;
 
         ftl.ValidateFTLExclusionOnArrival = true;
-        if (_sectorCoordinates.ConsumeCoordinateDiskForDestination(consoleUid, destinationMapUid))
+        if (_starMapCoordinates.ConsumeCoordinateDiskForDestination(consoleUid, destinationMapUid))
             RefreshShuttleConsoles(shuttleUid);
     }
 }

@@ -12,8 +12,8 @@ namespace Content.Server.Salvage;
 public sealed partial class SalvageSystem
 {
     [SubscribeLocalEvent]
-    private void OnSectorDestinationShutdown(
-        Entity<SectorMapDestinationComponent> ent,
+    private void OnStarMapDestinationShutdown(
+        Entity<StarMapDestinationComponent> ent,
         ref ComponentShutdown args)
     {
         if (ent.Comp.IsGenerating)
@@ -33,9 +33,9 @@ public sealed partial class SalvageSystem
 
     public bool TryGenerateExpeditionDestination(EntityUid destinationUid, Action<EntityUid?> onFinished)
     {
-        if (!TryComp(destinationUid, out SectorMapDestinationComponent? destination) ||
+        if (!TryComp(destinationUid, out StarMapDestinationComponent? destination) ||
             !TryComp(destinationUid, out SalvageExpeditionDestinationComponent? expedition) ||
-            !TryComp(destinationUid, out SectorMapLocationComponent? location) ||
+            !TryComp(destinationUid, out StarMapLocationComponent? location) ||
             destination.IsGenerating ||
             destination.GeneratedMap != null)
             return false;

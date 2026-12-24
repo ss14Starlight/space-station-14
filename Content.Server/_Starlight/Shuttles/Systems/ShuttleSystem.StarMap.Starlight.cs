@@ -11,28 +11,28 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleSystem
 {
-    [Dependency] private SectorCoordinateSystem _sectorCoordinates = default!;
+    [Dependency] private StarMapCoordinateSystem _starMapCoordinates = default!;
 
     private const int FTLExclusionProximityAttempts = 16;
     private static readonly TimeSpan _ftlExclusionArrivalRetryInterval = TimeSpan.FromSeconds(1);
 
-    public bool CacheSectorTravelRoute(EntityUid shuttleUid, EntityUid sourceMapUid, EntityUid targetMapUid)
+    public bool CacheStarMapTravelRoute(EntityUid shuttleUid, EntityUid sourceMapUid, EntityUid targetMapUid)
     {
         if (!TryComp(shuttleUid, out FTLComponent? ftl) ||
-            !_sectorCoordinates.TryGetMapCoordinate(sourceMapUid, out var sourcePosition) ||
-            !_sectorCoordinates.TryGetMapCoordinate(targetMapUid, out var targetPosition))
+            !_starMapCoordinates.TryGetMapCoordinate(sourceMapUid, out var sourcePosition) ||
+            !_starMapCoordinates.TryGetMapCoordinate(targetMapUid, out var targetPosition))
             return false;
 
-        ftl.HasSectorTravelRoute = true;
-        ftl.SectorTravelStart = sourcePosition;
-        ftl.SectorTravelTarget = targetPosition;
-        ftl.SectorTravelTargetMapUid = targetMapUid;
-        ftl.SectorTravelTargetName = _sectorCoordinates.GetDestinationName(targetMapUid);
+        ftl.HasStarMapTravelRoute = true;
+        ftl.StarMapTravelStart = sourcePosition;
+        ftl.StarMapTravelTarget = targetPosition;
+        ftl.StarMapTravelTargetMapUid = targetMapUid;
+        ftl.StarMapTravelTargetName = _starMapCoordinates.GetDestinationName(targetMapUid);
         return true;
     }
 
-    private float GetSectorTravelTime(EntityUid shuttleUid, EntityUid targetMapUid)
-        => _sectorCoordinates.GetTravelTime(shuttleUid, targetMapUid, DefaultTravelTime, DefaultArrivalTime);
+    private float GetStarMapTravelTime(EntityUid shuttleUid, EntityUid targetMapUid)
+        => _starMapCoordinates.GetTravelTime(shuttleUid, targetMapUid, DefaultTravelTime, DefaultArrivalTime);
 
     public bool TryGetFTLProximityCoordinates(
         EntityUid shuttleUid,
@@ -46,7 +46,7 @@ public sealed partial class ShuttleSystem
             out angle,
             zeroVelocity: false);
 
-    public StartEndTime GetSectorTravelTimeWindow(FTLComponent ftl)
+    public StartEndTime GetStarMapTravelTimeWindow(FTLComponent ftl)
     {
         var travelDuration = MathF.Max(DefaultArrivalTime, ftl.TravelTime);
         var travelStart = ftl.State switch
@@ -60,8 +60,8 @@ public sealed partial class ShuttleSystem
         return StartEndTime.FromStartDuration(travelStart, TimeSpan.FromSeconds(travelDuration));
     }
 
-    public float GetSectorTravelProgress(FTLComponent ftl)
-        => GetSectorTravelTimeWindow(ftl).ProgressAt(_gameTiming.CurTime);
+    public float GetStarMapTravelProgress(FTLComponent ftl)
+        => GetStarMapTravelTimeWindow(ftl).ProgressAt(_gameTiming.CurTime);
 
     private bool TryGetFTLProximityOutsideExclusions(
         EntityUid shuttleUid,
@@ -105,9 +105,9 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
-        if (!ftl.HasSectorTravelRoute ||
+        if (!ftl.HasStarMapTravelRoute ||
             (ftl.State != FTLState.Travelling && ftl.State != FTLState.Arriving) ||
-            (ftl.SectorAbortInProgress &&
+            (ftl.StarMapAbortInProgress &&
                 !(ftl.State == FTLState.Arriving && ftl.FTLExclusionArrivalWarningLogged)))
             return false;
 
@@ -122,7 +122,7 @@ public sealed partial class ShuttleSystem
         ftl.RequiredDockPriorityTag = null;
         ftl.ValidateFTLExclusionOnArrival = true;
         ftl.FTLExclusionArrivalWarningLogged = false;
-        ftl.SectorAbortInProgress = true;
+        ftl.StarMapAbortInProgress = true;
         ftl.State = FTLState.Arriving;
         ftl.StateTime = StartEndTime.FromCurTime(_gameTiming, TimeSpan.Zero);
         Dirty(shuttleUid, ftl);

@@ -8,5 +8,5 @@ public sealed partial class FTLComponent
 
     public bool FTLExclusionArrivalWarningLogged;
 
-    public bool SectorAbortInProgress;
+    public bool StarMapAbortInProgress;
 }

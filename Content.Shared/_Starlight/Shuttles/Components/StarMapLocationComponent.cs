@@ -1,9 +1,9 @@
 namespace Content.Shared._Starlight.Shuttles.Components;
 
 [RegisterComponent]
-public sealed partial class SectorMapLocationComponent : Component
+public sealed partial class StarMapLocationComponent : Component
 {
-    public SectorCoordinate Coordinates = SectorCoordinate.Zero;
+    public StarMapCoordinate Coordinates = StarMapCoordinate.Zero;
 
     public bool Hidden = true;
 

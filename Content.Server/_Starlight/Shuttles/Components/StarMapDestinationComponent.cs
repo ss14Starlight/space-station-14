@@ -1,7 +1,7 @@
 namespace Content.Server._Starlight.Shuttles.Components;
 
 [RegisterComponent]
-public sealed partial class SectorMapDestinationComponent : Component
+public sealed partial class StarMapDestinationComponent : Component
 {
     public bool RequiresCoordinateDisk;
     public bool IsGenerating;

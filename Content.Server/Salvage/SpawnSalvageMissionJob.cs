@@ -64,8 +64,8 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
         EntityUid station,
         EntityUid? coordinatesDisk,
         SalvageMissionParams missionParams,
-        SectorCoordinate sectorCoordinate, // Starlight
-        bool sectorLocationHidden, // Starlight
+        StarMapCoordinate starMapCoordinate, // Starlight
+        bool starMapLocationHidden, // Starlight
         bool requireCoordinateDisk, // Starlight
         CancellationToken cancellation = default) : base(maxTime, cancellation)
     {
@@ -81,8 +81,8 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
         CoordinatesDisk = coordinatesDisk;
         _missionParams = missionParams;
         // Starlight - start
-        _sectorCoordinate = sectorCoordinate;
-        _sectorLocationHidden = sectorLocationHidden;
+        _starMapCoordinate = starMapCoordinate;
+        _starMapLocationHidden = starMapLocationHidden;
         _requireCoordinateDisk = requireCoordinateDisk;
         // Starlight - end
         _sawmill = logManager.GetSawmill("salvage_job");
@@ -100,7 +100,7 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
         var grid = _entManager.EnsureComponent<MapGridComponent>(mapUid);
         var random = new RobustRandom();
         random.SetSeed(_missionParams.Seed);
-        _entManager.System<SectorCoordinateSystem>().SetMapCoordinate(mapUid, _sectorCoordinate, _sectorLocationHidden); // Starlight
+        _entManager.System<StarMapCoordinateSystem>().SetMapCoordinate(mapUid, _starMapCoordinate, _starMapLocationHidden); // Starlight
 
         // Starlight - start
         var difficultyId = _missionParams.Difficulty;
@@ -111,7 +111,7 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // Starlight
         expedition.Station = Station;
         expedition.EndTime = _timing.CurTime + mission.Duration;
         expedition.MissionParams = _missionParams;
-        expedition.SectorMapGenerationComplete = false;
+        expedition.StarMapGenerationComplete = false;
         // Starlight - end
 
         var destComp = _entManager.AddComponent<FTLDestinationComponent>(mapUid);

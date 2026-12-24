@@ -3,4 +3,4 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Starlight.Shuttles.Events;
 
 [Serializable, NetSerializable]
-public sealed class ShuttleConsoleSectorMapAbortMessage : BoundUserInterfaceMessage;
+public sealed class ShuttleConsoleStarMapAbortMessage : BoundUserInterfaceMessage;

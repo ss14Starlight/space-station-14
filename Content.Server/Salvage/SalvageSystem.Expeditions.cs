@@ -126,7 +126,7 @@ public sealed partial class SalvageSystem
                 generatedMap = null;
             }
 
-            if (TryComp(pending.Destination, out SectorMapDestinationComponent? destination))
+            if (TryComp(pending.Destination, out StarMapDestinationComponent? destination))
             {
                 destination.IsGenerating = false;
                 destination.GeneratedMap = generatedMap;
@@ -139,7 +139,7 @@ public sealed partial class SalvageSystem
             if (generatedMap is { } readyMap)
             {
                 var expedition = Comp<SalvageExpeditionComponent>(readyMap);
-                expedition.SectorMapGenerationComplete = true;
+                expedition.StarMapGenerationComplete = true;
                 var ftldestination = Comp<FTLDestinationComponent>(readyMap);
                 ftldestination.Enabled = true;
                 Dirty(readyMap, ftldestination);

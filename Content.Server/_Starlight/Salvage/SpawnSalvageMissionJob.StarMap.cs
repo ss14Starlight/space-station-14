@@ -7,7 +7,7 @@ namespace Content.Server.Salvage;
 public sealed partial class SpawnSalvageMissionJob
 {
     public EntityUid? MapUid { get; private set; }
-    private readonly SectorCoordinate _sectorCoordinate;
-    private readonly bool _sectorLocationHidden;
+    private readonly StarMapCoordinate _starMapCoordinate;
+    private readonly bool _starMapLocationHidden;
     private readonly bool _requireCoordinateDisk;
 }

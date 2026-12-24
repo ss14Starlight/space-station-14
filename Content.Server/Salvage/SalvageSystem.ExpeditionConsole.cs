@@ -27,14 +27,14 @@ public sealed partial class SalvageSystem
 
         // Starlight - start
         var cdUid = SpawnAtPosition(CoordinatesDisk, Transform(uid).Coordinates);
-        var sectorCoordinate = EntityManager.System<SectorCoordinateSystem>().GenerateSectorCoordinate(
-            SectorCoordinate.Zero,
+        var starMapCoordinate = EntityManager.System<StarMapCoordinateSystem>().GenerateStarMapCoordinate(
+            StarMapCoordinate.Zero,
             10f + _random.NextFloat() * 30f);
-        var location = EnsureComp<SectorMapLocationComponent>(cdUid);
-        location.Coordinates = sectorCoordinate;
+        var location = EnsureComp<StarMapLocationComponent>(cdUid);
+        location.Coordinates = starMapCoordinate;
         location.Hidden = true;
 
-        var destination = EnsureComp<SectorMapDestinationComponent>(cdUid);
+        var destination = EnsureComp<StarMapDestinationComponent>(cdUid);
         destination.RequiresCoordinateDisk = true;
         destination.Name = GetFTLName(_prototypeManager.Index(PlanetNames), missionparams.Seed);
 

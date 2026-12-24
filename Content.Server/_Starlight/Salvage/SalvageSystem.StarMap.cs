@@ -6,7 +6,7 @@ namespace Content.Server.Salvage;
 
 public sealed partial class SalvageSystem
 {
-    public void FailSalvageExpeditionFromSectorAbort(EntityUid mapUid)
+    public void FailSalvageExpeditionFromStarMapAbort(EntityUid mapUid)
     {
         if (!HasComp<SalvageExpeditionComponent>(mapUid))
             return;

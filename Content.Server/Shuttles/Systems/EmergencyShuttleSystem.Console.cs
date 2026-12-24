@@ -435,7 +435,7 @@ public sealed partial class EmergencyShuttleSystem
         TransitTime = MinimumTransitTime + ((MaximumTransitTime - MinimumTransitTime) * _random.NextFloat());
         // Round to nearest 10
         TransitTime = MathF.Round(TransitTime / 10f) * 10f;
-        AssignCentcommSectorCoordinates(); // Starlight
+        AssignCentcommStarMapCoordinates(); // Starlight
 
         // Starlight Start: Evacuation pod planet landing
         // Clear round-local evacuation planet state so stale map entity IDs are not reused next round.

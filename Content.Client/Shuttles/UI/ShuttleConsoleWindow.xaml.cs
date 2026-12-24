@@ -98,7 +98,7 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
         {
             _surfaceScreen.Visible = false;
         }
-        ClearSectorMapMode(mode);
+        ClearStarMapMode(mode);
         // Starlight - end
     }
 
@@ -137,8 +137,8 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
                 break;
             // Starlight - end
             // Starlight - start
-            case ShuttleConsoleMode.SectorMap:
-                SetupSectorMapMode(mode);
+            case ShuttleConsoleMode.StarMap:
+                SetupStarMapMode(mode);
                 break;
             // Starlight - end
             default:
@@ -162,15 +162,15 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
         Map,
         Dock,
         Surface, // Starlight
-        SectorMap, // Starlight
+        StarMap, // Starlight
     }
 
     #region Starlight
     partial void UpdateSurfaceState(EntityCoordinates? coordinates, ShuttleBoundUserInterfaceState cState);
     // Starlight - start
-    partial void ClearSectorMapMode(ShuttleConsoleMode mode);
-    partial void SetupSectorMapMode(ShuttleConsoleMode mode);
-    partial void UpdateSectorMapState(ShuttleMapInterfaceState state);
+    partial void ClearStarMapMode(ShuttleConsoleMode mode);
+    partial void SetupStarMapMode(ShuttleConsoleMode mode);
+    partial void UpdateStarMapState(ShuttleMapInterfaceState state);
     // Starlight - end
     #endregion Starlight
 
@@ -186,6 +186,6 @@ public sealed partial class ShuttleConsoleWindow : PopOutFancyWindow, // Starlig
         MapContainer.UpdateState(cState.MapState);
         DockContainer.UpdateState(coordinates?.EntityId, cState.DockingPortStates); // Starlight: +dockingPortStates
         UpdateSurfaceState(coordinates, cState); // Starlight
-        UpdateSectorMapState(cState.MapState); // Starlight
+        UpdateStarMapState(cState.MapState); // Starlight
     }
 }

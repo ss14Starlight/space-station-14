@@ -17,7 +17,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Starlight.Shuttles.Systems;
 
-public sealed partial class SectorCoordinateSystem : EntitySystem
+public sealed partial class StarMapCoordinateSystem : EntitySystem
 {
     private const float DefaultGeneratedTravelTime = 60f;
     private static readonly TimeSpan _emptyMapCleanupInterval = TimeSpan.FromSeconds(10);
@@ -37,7 +37,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMapCreated(MapCreatedEvent ev)
     {
-        if (!HasComp<MapComponent>(ev.Uid) || HasComp<SectorMapLocationComponent>(ev.Uid))
+        if (!HasComp<MapComponent>(ev.Uid) || HasComp<StarMapLocationComponent>(ev.Uid))
             return;
 
         AssignMapAtTravelTime(ev.Uid, DefaultGeneratedTravelTime);
@@ -49,7 +49,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         if (_stationMap == ev.Uid)
             _stationMap = null;
 
-        var destinations = AllEntityQuery<SectorMapDestinationComponent>();
+        var destinations = AllEntityQuery<StarMapDestinationComponent>();
         while (destinations.MoveNext(out _, out var destination))
             if (destination.GeneratedMap == ev.Uid)
                 destination.GeneratedMap = null;
@@ -67,7 +67,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnFtlMapStartup(Entity<FTLMapComponent> ent, ref ComponentStartup args)
-        => RemComp<SectorMapLocationComponent>(ent.Owner);
+        => RemComp<StarMapLocationComponent>(ent.Owner);
 
     [SubscribeLocalEvent]
     private void OnCentralCommandCoordinateDiskStartup(
@@ -90,8 +90,8 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
                 xform.MapUid is not { } mapUid)
                 continue;
 
-            var location = EnsureComp<SectorMapLocationComponent>(mapUid);
-            location.Coordinates = SectorCoordinate.Zero;
+            var location = EnsureComp<StarMapLocationComponent>(mapUid);
+            location.Coordinates = StarMapCoordinate.Zero;
             location.Hidden = false;
             location.IsStation = true;
             location.Station = ev.Station.Owner;
@@ -100,42 +100,42 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         }
     }
 
-    public SectorCoordinate GenerateSectorCoordinate(SectorCoordinate origin, float travelTime)
+    public StarMapCoordinate GenerateStarMapCoordinate(StarMapCoordinate origin, float travelTime)
     {
         if (!origin.IsFinite || !float.IsFinite(travelTime) || travelTime < 0f)
-            throw new ArgumentOutOfRangeException(nameof(travelTime), "Sector origin and travel time must be finite and travel time cannot be negative.");
+            throw new ArgumentOutOfRangeException(nameof(travelTime), "Star map origin and travel time must be finite and travel time cannot be negative.");
 
         var direction = _random.NextAngle().ToVec();
-        return new SectorCoordinate(origin.X + direction.X * travelTime, origin.Y + direction.Y * travelTime);
+        return new StarMapCoordinate(origin.X + direction.X * travelTime, origin.Y + direction.Y * travelTime);
     }
 
-    public SectorCoordinate AssignMapAtTravelTime(
+    public StarMapCoordinate AssignMapAtTravelTime(
         EntityUid mapUid,
         float travelTime,
-        SectorCoordinate? origin = null,
+        StarMapCoordinate? origin = null,
         bool hidden = true)
     {
         if (!HasComp<MapComponent>(mapUid))
             throw new ArgumentException($"Entity {ToPrettyString(mapUid)} is not a map.", nameof(mapUid));
 
-        var coordinate = GenerateSectorCoordinate(origin ?? SectorCoordinate.Zero, travelTime);
+        var coordinate = GenerateStarMapCoordinate(origin ?? StarMapCoordinate.Zero, travelTime);
         SetMapCoordinate(mapUid, coordinate, hidden);
         return coordinate;
     }
 
-    public void SetMapCoordinate(EntityUid mapUid, SectorCoordinate coordinate, bool hidden)
+    public void SetMapCoordinate(EntityUid mapUid, StarMapCoordinate coordinate, bool hidden)
     {
         if (!coordinate.IsFinite)
-            throw new ArgumentOutOfRangeException(nameof(coordinate), "Sector coordinates must be finite.");
+            throw new ArgumentOutOfRangeException(nameof(coordinate), "Star map coordinates must be finite.");
 
-        var location = EnsureComp<SectorMapLocationComponent>(mapUid);
+        var location = EnsureComp<StarMapLocationComponent>(mapUid);
         location.Coordinates = coordinate;
         location.Hidden = hidden;
     }
 
-    public bool TryGetMapCoordinate(EntityUid mapUid, out SectorCoordinate coordinate)
+    public bool TryGetMapCoordinate(EntityUid mapUid, out StarMapCoordinate coordinate)
     {
-        if (TryComp<SectorMapLocationComponent>(mapUid, out var location))
+        if (TryComp<StarMapLocationComponent>(mapUid, out var location))
         {
             coordinate = location.Coordinates;
             return true;
@@ -145,7 +145,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         return false;
     }
 
-    public SectorCoordinate EnsureMapCoordinate(EntityUid mapUid)
+    public StarMapCoordinate EnsureMapCoordinate(EntityUid mapUid)
         => TryGetMapCoordinate(mapUid, out var coordinate) ? coordinate : AssignMapAtTravelTime(mapUid, DefaultGeneratedTravelTime);
 
     public void BindCentralCommandCoordinateDisks(EntityUid mapUid)
@@ -199,7 +199,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         return MathF.Max(minimum, source.DistanceTo(target));
     }
 
-    public bool IsWithinRange(EntityUid shuttleUid, SectorCoordinate target)
+    public bool IsWithinRange(EntityUid shuttleUid, StarMapCoordinate target)
     {
         if (!target.IsFinite ||
             Transform(shuttleUid).MapUid is not { } sourceMapUid ||
@@ -212,7 +212,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     public bool IsWithinRange(EntityUid shuttleUid, EntityUid targetMapUid) => TryGetMapCoordinate(targetMapUid, out var target) && IsWithinRange(shuttleUid, target);
 
-    public List<SectorMapDestination> GetVisibleDestinations(EntityUid consoleUid, EntityUid shuttleUid)
+    public List<StarMapDestination> GetVisibleDestinations(EntityUid consoleUid, EntityUid shuttleUid)
     {
         var revealAll = false;
         EntityUid? diskEntityUid = null;
@@ -223,25 +223,25 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
             diskSlot.Item is { Valid: true } disk)
         {
             diskEntityUid = disk;
-            revealAll = HasComp<SectorCoordinateRevealComponent>(disk);
+            revealAll = HasComp<StarMapCoordinateRevealComponent>(disk);
 
             if (TryComp<ShuttleDestinationCoordinatesComponent>(disk, out var coordinates))
                 diskDestination = coordinates.Destination;
         }
 
-        var result = new List<SectorMapDestination>();
-        var query = AllEntityQuery<SectorMapLocationComponent, FTLDestinationComponent, MapComponent, MetaDataComponent>();
+        var result = new List<StarMapDestination>();
+        var query = AllEntityQuery<StarMapLocationComponent, FTLDestinationComponent, MapComponent, MetaDataComponent>();
 
         while (query.MoveNext(out var mapUid, out var location, out _, out var map, out var metadata))
         {
             if (TryComp(mapUid, out SalvageExpeditionComponent? expedition) &&
-                !expedition.SectorMapGenerationComplete)
+                !expedition.StarMapGenerationComplete)
                 continue;
 
             if (!ShouldRevealDestination(location, mapUid, diskDestination, revealAll))
                 continue;
 
-            result.Add(new SectorMapDestination(
+            result.Add(new StarMapDestination(
                 GetNetEntity(mapUid),
                 location.Coordinates,
                 GetDestinationName(location, metadata),
@@ -250,7 +250,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
                 false));
         }
 
-        var destinationQuery = AllEntityQuery<SectorMapLocationComponent, SectorMapDestinationComponent, MetaDataComponent>();
+        var destinationQuery = AllEntityQuery<StarMapLocationComponent, StarMapDestinationComponent, MetaDataComponent>();
         while (destinationQuery.MoveNext(out var destinationUid, out var location, out var destination, out var metadata))
         {
             if (HasComp<MapComponent>(destinationUid) ||
@@ -268,7 +268,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
             if (string.IsNullOrWhiteSpace(name))
                 name = Loc.GetString("shuttle-console-unknown");
 
-            result.Add(new SectorMapDestination(
+            result.Add(new StarMapDestination(
                 GetNetEntity(destinationUid),
                 location.Coordinates,
                 name,
@@ -281,7 +281,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     public string GetDestinationName(EntityUid mapUid)
     {
-        if (TryComp<SectorMapLocationComponent>(mapUid, out var location) && TryComp(mapUid, out MetaDataComponent? metadata))
+        if (TryComp<StarMapLocationComponent>(mapUid, out var location) && TryComp(mapUid, out MetaDataComponent? metadata))
             return GetDestinationName(location, metadata);
 
         return Loc.GetString("shuttle-console-unknown");
@@ -295,17 +295,17 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
             return false;
 
         return disk == destinationUid ||
-            HasComp<SectorCoordinateRevealComponent>(disk) ||
+            HasComp<StarMapCoordinateRevealComponent>(disk) ||
             TryComp<ShuttleDestinationCoordinatesComponent>(disk, out var coordinates) &&
                 coordinates.Destination == destinationUid;
     }
 
     private string GetDestinationName(
-        SectorMapLocationComponent location,
+        StarMapLocationComponent location,
         MetaDataComponent metadata)
     {
         if (location.IsStation)
-            return Loc.GetString("sector-map-station");
+            return Loc.GetString("star-map-station");
 
         return string.IsNullOrWhiteSpace(metadata.EntityName)
             ? Loc.GetString("shuttle-console-unknown")
@@ -326,7 +326,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
     }
 
     public static bool ShouldRevealDestination(
-        SectorMapLocationComponent location,
+        StarMapLocationComponent location,
         EntityUid mapUid,
         EntityUid? diskDestination,
         bool revealAll)
@@ -334,7 +334,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     public EntityUid? GetStationDock(EntityUid mapUid)
     {
-        if (TryComp<SectorMapLocationComponent>(mapUid, out var location) &&
+        if (TryComp<StarMapLocationComponent>(mapUid, out var location) &&
             location is { IsStation: true, Station: { } stationUid } &&
             TryComp<StationDataComponent>(stationUid, out var stationData))
             return _station.GetLargestGrid((stationUid, stationData));
@@ -376,12 +376,12 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
         return false;
     }
 
-    public EntityUid GetOrCreateEmptySpaceMap(SectorCoordinate coordinate)
+    public EntityUid GetOrCreateEmptySpaceMap(StarMapCoordinate coordinate)
     {
         if (!coordinate.IsFinite)
-            throw new ArgumentOutOfRangeException(nameof(coordinate), "Sector coordinates must be finite.");
+            throw new ArgumentOutOfRangeException(nameof(coordinate), "Star map coordinates must be finite.");
 
-        var query = EntityQueryEnumerator<EmptySectorMapComponent, SectorMapLocationComponent>();
+        var query = EntityQueryEnumerator<EmptyStarMapComponent, StarMapLocationComponent>();
 
         while (query.MoveNext(out var existingMapUid, out _, out var location))
             if (location.Coordinates == coordinate)
@@ -389,27 +389,27 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
         var mapUid = _map.CreateMap(out _);
         SetMapCoordinate(mapUid, coordinate, hidden: true);
-        EnsureComp<EmptySectorMapComponent>(mapUid);
+        EnsureComp<EmptyStarMapComponent>(mapUid);
         var destination = EnsureComp<FTLDestinationComponent>(mapUid);
         destination.Enabled = true;
         destination.RequireCoordinateDisk = false;
         destination.BeaconsOnly = false;
         Dirty(mapUid, destination);
-        _metaData.SetEntityName(mapUid, Loc.GetString("sector-map-open-space"));
+        _metaData.SetEntityName(mapUid, Loc.GetString("star-map-open-space"));
         return mapUid;
     }
 
     public bool IsEmptySpaceMapReservedForOther(EntityUid mapUid, EntityUid shuttleUid)
-        => TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+        => TryComp(mapUid, out EmptyStarMapComponent? emptyMap) &&
             emptyMap.ReservedForShuttle is { } reserved && reserved != shuttleUid;
 
     public bool IsEmptySpaceMapReservedByShuttle(EntityUid mapUid, EntityUid shuttleUid)
-        => TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+        => TryComp(mapUid, out EmptyStarMapComponent? emptyMap) &&
             emptyMap.ReservedForShuttle == shuttleUid;
 
     public bool TryReserveEmptySpaceMapLanding(EntityUid mapUid, EntityUid shuttleUid)
     {
-        if (!TryComp(mapUid, out EmptySectorMapComponent? emptyMap) ||
+        if (!TryComp(mapUid, out EmptyStarMapComponent? emptyMap) ||
             IsEmptySpaceMapReservedForOther(mapUid, shuttleUid))
             return false;
 
@@ -419,7 +419,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     public void ReleaseEmptySpaceMapLanding(EntityUid mapUid, EntityUid shuttleUid)
     {
-        if (TryComp(mapUid, out EmptySectorMapComponent? emptyMap) &&
+        if (TryComp(mapUid, out EmptyStarMapComponent? emptyMap) &&
             emptyMap.ReservedForShuttle == shuttleUid)
         {
             emptyMap.ReservedForShuttle = null;
@@ -428,7 +428,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
 
     public void ReleaseEmptySpaceMapLandingReservationForShuttle(EntityUid shuttleUid)
     {
-        var query = AllEntityQuery<EmptySectorMapComponent>();
+        var query = AllEntityQuery<EmptyStarMapComponent>();
         while (query.MoveNext(out var mapUid, out var emptyMap))
             if (emptyMap.ReservedForShuttle == shuttleUid)
                 emptyMap.ReservedForShuttle = null;
@@ -503,7 +503,7 @@ public sealed partial class SectorCoordinateSystem : EntitySystem
             if (xform.MapUid is { } mapUid && entity != mapUid)
                 occupied.Add(mapUid);
 
-        var emptyQuery = EntityQueryEnumerator<EmptySectorMapComponent, MapComponent>();
+        var emptyQuery = EntityQueryEnumerator<EmptyStarMapComponent, MapComponent>();
         while (emptyQuery.MoveNext(out var mapUid, out _, out _))
             if (!occupied.Contains(mapUid))
                 QueueDel(mapUid);

@@ -87,7 +87,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             {
                 // Starlight - start
                 // The survey disk is an override for the destination disks, so we can test
-                if (!HasComp<SectorCoordinateRevealComponent>(disk))
+                if (!HasComp<StarMapCoordinateRevealComponent>(disk))
                 {
                     ShuttleDestinationCoordinatesComponent? diskCoordinates = null;
                     if (!Resolve(disk, ref diskCoordinates))
@@ -247,10 +247,10 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             var targetMapUid = Maps.GetMapOrInvalid(mapCoordinates.MapId);
             if (shuttleXform.MapUid is { } sourceMapUid &&
                 sourceMapUid != targetMapUid &&
-                TryComp<SectorMapLocationComponent>(sourceMapUid, out var sourceSector) &&
-                TryComp<SectorMapLocationComponent>(targetMapUid, out var targetSector))
+                TryComp<StarMapLocationComponent>(sourceMapUid, out var sourceStarMap) &&
+                TryComp<StarMapLocationComponent>(targetMapUid, out var targetStarMap))
             {
-                if (sourceSector.Coordinates.DistanceTo(targetSector.Coordinates) > GetFTLRange(shuttleUid))
+                if (sourceStarMap.Coordinates.DistanceTo(targetStarMap.Coordinates) > GetFTLRange(shuttleUid))
                     return false;
             }
             else if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid))

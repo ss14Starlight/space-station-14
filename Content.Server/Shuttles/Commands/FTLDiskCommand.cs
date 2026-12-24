@@ -107,7 +107,7 @@ public sealed partial class FTLDiskCommand : LocalizedCommands
                     continue;
                 }
 
-                _entManager.System<SectorCoordinateSystem>().EnsureMapCoordinate(dest); // Starlight
+                _entManager.System<StarMapCoordinateSystem>().EnsureMapCoordinate(dest); // Starlight
 
                 // check if our destination works already, if not, make it.
                 if (!_entManager.TryGetComponent<FTLDestinationComponent>(dest, out var ftlDestComp))

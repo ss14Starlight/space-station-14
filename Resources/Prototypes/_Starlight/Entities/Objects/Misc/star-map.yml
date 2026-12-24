@@ -1,10 +1,10 @@
 - type: entity
-  id: SectorMapRevealDisk
+  id: StarMapRevealDisk
   parent: CoordinatesDisk
-  name: sector survey disk
-  description: An experimental survey disk that reveals obscured sector markers and grants temporary access to their destinations.
+  name: star map survey disk
+  description: An experimental survey disk that reveals obscured star map markers and grants temporary access to their destinations.
   components:
-  - type: SectorCoordinateReveal
+  - type: StarMapCoordinateReveal
 
 - type: entity
   id: cCentralCommandDisk

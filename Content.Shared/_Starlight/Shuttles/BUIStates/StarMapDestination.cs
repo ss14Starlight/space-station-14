@@ -3,9 +3,9 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Starlight.Shuttles.BUIStates;
 
 [Serializable, NetSerializable]
-public readonly record struct SectorMapDestination(
+public readonly record struct StarMapDestination(
     NetEntity Destination,
-    SectorCoordinate Coordinates,
+    StarMapCoordinate Coordinates,
     string Name,
     bool Authorized,
     bool IsGenerating);

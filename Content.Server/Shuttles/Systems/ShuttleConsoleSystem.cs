@@ -98,9 +98,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
-            subs.Event<ShuttleConsoleSectorMapDestinationMessage>(OnSectorMapDestinationMessage); // Starlight
-            subs.Event<ShuttleConsoleSectorMapPointMessage>(OnSectorMapPointMessage); // Starlight
-            subs.Event<ShuttleConsoleSectorMapAbortMessage>(OnSectorMapAbortMessage); // Starlight
+            subs.Event<ShuttleConsoleStarMapDestinationMessage>(OnStarMapDestinationMessage); // Starlight
+            subs.Event<ShuttleConsoleStarMapPointMessage>(OnStarMapPointMessage); // Starlight
+            subs.Event<ShuttleConsoleStarMapAbortMessage>(OnStarMapAbortMessage); // Starlight
             subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
@@ -351,7 +351,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             navState = GetNavState(entity.Value); // Starlight: -dockState.Docks
             mapState = GetMapState(shuttleGridUid.Value);
-            PopulateSectorMapState(consoleUid, shuttleGridUid.Value, mapState); // Starlight
+            PopulateStarMapState(consoleUid, shuttleGridUid.Value, mapState); // Starlight
             // Starlight - start
             if (consoleXform?.MapUid is { } mapUid && TryComp<SalvageExpeditionComponent>(mapUid, out _))
             {

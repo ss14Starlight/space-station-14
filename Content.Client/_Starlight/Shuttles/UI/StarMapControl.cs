@@ -17,56 +17,56 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Shuttles.UI;
 
-public sealed partial class SectorMapControl : Control
+public sealed partial class StarMapControl : Control
 {
     private const float InitialPixelsPerSecond = 1.5f;
     private const float MinimumPixelsPerSecond = 0.02f;
     private const float MaximumPixelsPerSecond = 32f;
     private const float DestinationSnapRange = 18f;
-    private const float MinimumSectorRingRadius = 8f;
-    private const float MaximumSectorRingRadius = 4096f;
-    private const float SectorRingMultiplier = 2f;
-    private const int SectorGuideLineCount = 8;
+    private const float MinimumStarMapRingRadius = 8f;
+    private const float MaximumStarMapRingRadius = 4096f;
+    private const float StarMapRingMultiplier = 2f;
+    private const int StarMapGuideLineCount = 8;
     private const int MapGridMinimapMargin = 4;
 
     [Dependency] private IInputManager _inputs = default!;
     [Dependency] private IGameTiming _timing = default!;
     private readonly Font _font;
 
-    private List<SectorMapDestination> _destinations = new();
-    private SectorCoordinate _currentPosition;
-    private SectorCoordinate _viewCenter;
-    private SectorMapDestination? _selectedDestination;
-    private float _sectorRange;
-    private float _minimumSectorTravelTime;
+    private List<StarMapDestination> _destinations = new();
+    private StarMapCoordinate _currentPosition;
+    private StarMapCoordinate _viewCenter;
+    private StarMapDestination? _selectedDestination;
+    private float _starMapRange;
+    private float _minimumStarMapTravelTime;
     private float _pixelsPerSecond = InitialPixelsPerSecond;
     private float _targetPixelsPerSecond = InitialPixelsPerSecond;
     private FTLState _ftlState;
-    private StartEndTime _sectorTravelTime;
-    private SectorCoordinate _sectorTravelStart;
-    private SectorCoordinate _sectorTravelTarget;
+    private StartEndTime _starMapTravelTime;
+    private StarMapCoordinate _starMapTravelStart;
+    private StarMapCoordinate _starMapTravelTarget;
     private string? _calculatingJumpTargetName;
     private float _calculatingBlinkTimer;
     private bool _calculatingBlinkVisible = true;
-    private bool _hasSectorPosition;
+    private bool _hasStarMapPosition;
     private bool _hasCentered;
     private bool _dragging;
 
     public event Action<NetEntity>? DestinationRequested;
-    public event Action<SectorCoordinate>? CoordinateRequested;
+    public event Action<StarMapCoordinate>? CoordinateRequested;
     public event Action? SelectionChanged;
 
-    public SectorCoordinate CurrentPosition => _currentPosition;
+    public StarMapCoordinate CurrentPosition => _currentPosition;
 
-    public bool IsSectorTravelling { get; private set; }
+    public bool IsStarMapTravelling { get; private set; }
 
-    public SectorCoordinate SectorTravelTarget => _sectorTravelTarget;
+    public StarMapCoordinate StarMapTravelTarget => _starMapTravelTarget;
 
-    public string? SectorTravelTargetName { get; private set; }
+    public string? StarMapTravelTargetName { get; private set; }
 
-    public float SectorTravelDuration => (float) _sectorTravelTime.Length.TotalSeconds;
+    public float StarMapTravelDuration => (float) _starMapTravelTime.Length.TotalSeconds;
 
-    public SectorCoordinate? SelectedCoordinates { get; private set; }
+    public StarMapCoordinate? SelectedCoordinates { get; private set; }
 
     public NetEntity? SelectedDestinationId => _selectedDestination?.Destination;
 
@@ -75,24 +75,24 @@ public sealed partial class SectorMapControl : Control
     public bool SelectedDestinationAuthorized => _selectedDestination?.Authorized ?? true;
 
     public float SelectedTravelTime => SelectedCoordinates is { } target
-        ? MathF.Max(_minimumSectorTravelTime, _currentPosition.DistanceTo(target))
+        ? MathF.Max(_minimumStarMapTravelTime, _currentPosition.DistanceTo(target))
         : 0f;
 
     public bool IsAtSelectedLocation => SelectedCoordinates is { } target &&
                                         _currentPosition.DistanceTo(target) <= 0.01f;
 
     public bool IsSelectedInRange => SelectedCoordinates is { } target &&
-        _currentPosition.DistanceTo(target) <= _sectorRange;
+        _currentPosition.DistanceTo(target) <= _starMapRange;
 
     public bool CanJump => _ftlState == FTLState.Available &&
         _calculatingJumpTargetName == null &&
-        _hasSectorPosition &&
+        _hasStarMapPosition &&
         SelectedCoordinates != null &&
         SelectedDestinationAuthorized &&
         !IsAtSelectedLocation &&
         IsSelectedInRange;
 
-    public SectorMapControl()
+    public StarMapControl()
     {
         IoCManager.InjectDependencies(this);
         MouseFilter = MouseFilterMode.Stop;
@@ -107,28 +107,28 @@ public sealed partial class SectorMapControl : Control
 
     public void UpdateState(ShuttleMapInterfaceState state)
     {
-        _destinations = state.SectorDestinations;
+        _destinations = state.StarMapDestinations;
         _ftlState = state.FTLState;
-        _sectorRange = state.SectorRange;
-        _minimumSectorTravelTime = state.SectorMinimumTravelTime;
-        _hasSectorPosition = state.HasSectorPosition;
-        IsSectorTravelling = state.IsSectorTravelling;
-        _sectorTravelStart = state.SectorTravelStart;
-        _sectorTravelTarget = state.SectorTravelTarget;
-        SectorTravelTargetName = state.SectorTravelTargetName;
-        _sectorTravelTime = state.SectorTravelTime;
+        _starMapRange = state.StarMapRange;
+        _minimumStarMapTravelTime = state.StarMapMinimumTravelTime;
+        _hasStarMapPosition = state.HasStarMapPosition;
+        IsStarMapTravelling = state.IsStarMapTravelling;
+        _starMapTravelStart = state.StarMapTravelStart;
+        _starMapTravelTarget = state.StarMapTravelTarget;
+        StarMapTravelTargetName = state.StarMapTravelTargetName;
+        _starMapTravelTime = state.StarMapTravelTime;
 
-        if (!_hasSectorPosition)
+        if (!_hasStarMapPosition)
         {
-            IsSectorTravelling = false;
+            IsStarMapTravelling = false;
             _hasCentered = false;
             ClearSelection();
             return;
         }
 
-        if (!_hasCentered || _currentPosition != state.CurrentSectorPosition)
+        if (!_hasCentered || _currentPosition != state.CurrentStarMapPosition)
         {
-            _currentPosition = state.CurrentSectorPosition;
+            _currentPosition = state.CurrentStarMapPosition;
             _viewCenter = _currentPosition;
             _hasCentered = true;
             ClearSelection();
@@ -168,7 +168,7 @@ public sealed partial class SectorMapControl : Control
 
         if (_ftlState == FTLState.Available &&
             _calculatingJumpTargetName == null &&
-            _hasSectorPosition &&
+            _hasStarMapPosition &&
             args.Function == EngineKeyFunctions.UIClick)
         {
             var position = InverseMapPosition(args.RelativePixelPosition);
@@ -182,7 +182,7 @@ public sealed partial class SectorMapControl : Control
             else
             {
                 _selectedDestination = null;
-                SelectedCoordinates = SectorCoordinate.FromVector2(position);
+                SelectedCoordinates = StarMapCoordinate.FromVector2(position);
             }
 
             SelectionChanged?.Invoke();
@@ -240,7 +240,7 @@ public sealed partial class SectorMapControl : Control
         base.Draw(handle);
         handle.DrawRect(PixelSizeBox, new Color(0.08f, 0.08f, 0.08f));
 
-        if (!_hasSectorPosition)
+        if (!_hasStarMapPosition)
         {
             var noSignal = Loc.GetString("shuttle-console-no-signal");
             var size = handle.GetDimensions(_font, noSignal, 1f);
@@ -251,10 +251,10 @@ public sealed partial class SectorMapControl : Control
         var displayedPosition = GetDisplayedPosition();
         var current = ToScreen(displayedPosition);
 
-        DrawSectorGrid(handle, current, displayedPosition);
+        DrawStarMapGrid(handle, current, displayedPosition);
 
-        if (_sectorRange > 0f)
-            handle.DrawCircle(current, _sectorRange * _pixelsPerSecond, Color.Gold.WithAlpha(0.2f), filled: false);
+        if (_starMapRange > 0f)
+            handle.DrawCircle(current, _starMapRange * _pixelsPerSecond, Color.Gold.WithAlpha(0.2f), filled: false);
 
         foreach (var destination in _destinations)
         {
@@ -262,7 +262,7 @@ public sealed partial class SectorMapControl : Control
             if (!PixelRect.Contains(screen.Floored()))
                 continue;
 
-            var inRange = displayedPosition.DistanceTo(destination.Coordinates) <= _sectorRange;
+            var inRange = displayedPosition.DistanceTo(destination.Coordinates) <= _starMapRange;
             var alreadyHere = displayedPosition.DistanceTo(destination.Coordinates) <= 0.01f;
             var color = alreadyHere
                 ? Color.Gray
@@ -280,14 +280,14 @@ public sealed partial class SectorMapControl : Control
                 color.WithAlpha(0.75f));
         }
 
-        if (IsSectorTravelling)
+        if (IsStarMapTravelling)
         {
-            var target = ToScreen(_sectorTravelTarget);
+            var target = ToScreen(_starMapTravelTarget);
             handle.DrawLine(current, target, Color.Cyan.WithAlpha(0.5f));
             handle.DrawCircle(target, 10f * UIScale, Color.Cyan.WithAlpha(0.5f), filled: false);
-            if (!string.IsNullOrWhiteSpace(SectorTravelTargetName) && PixelRect.Contains(target.Floored()))
+            if (!string.IsNullOrWhiteSpace(StarMapTravelTargetName) && PixelRect.Contains(target.Floored()))
             {
-                var label = $"{SectorTravelTargetName} ({_sectorTravelTarget.X:0}, {_sectorTravelTarget.Y:0})";
+                var label = $"{StarMapTravelTargetName} ({_starMapTravelTarget.X:0}, {_starMapTravelTarget.Y:0})";
                 handle.DrawString(_font, target + new Vector2(8f, 2f) * UIScale, label, Color.Cyan.WithAlpha(0.75f));
             }
         }
@@ -305,7 +305,7 @@ public sealed partial class SectorMapControl : Control
         if (cursor.Window != WindowId.Invalid && PixelRect.Contains(GetLocalPosition(cursor).Floored()))
         {
             var mousePosition = InverseMapPosition(GetLocalPosition(cursor));
-            var distance = displayedPosition.DistanceTo(SectorCoordinate.FromVector2(mousePosition));
+            var distance = displayedPosition.DistanceTo(StarMapCoordinate.FromVector2(mousePosition));
             var text = $"({mousePosition.X:0.0}, {mousePosition.Y:0.0})  {distance:0.0}s";
             var textSize = handle.GetDimensions(_font, text, 1f);
             handle.DrawString(_font, new Vector2(5f, PixelHeight - textSize.Y - 5f), text, Color.Cyan.WithAlpha(0.8f));
@@ -313,7 +313,7 @@ public sealed partial class SectorMapControl : Control
 
         if (_calculatingJumpTargetName is { } targetName && _calculatingBlinkVisible)
         {
-            var text = Loc.GetString("sector-map-calculating-jump", ("target", targetName));
+            var text = Loc.GetString("star-map-calculating-jump", ("target", targetName));
             var textSize = handle.GetDimensions(_font, text, UIScale);
             var position = new Vector2(PixelSize.X - textSize.X - 12f * UIScale, 8f * UIScale);
             handle.DrawString(
@@ -326,22 +326,22 @@ public sealed partial class SectorMapControl : Control
         }
     }
 
-    private SectorCoordinate GetDisplayedPosition()
+    private StarMapCoordinate GetDisplayedPosition()
     {
-        if (!IsSectorTravelling)
+        if (!IsStarMapTravelling)
             return _currentPosition;
 
-        var progress = _sectorTravelTime.ProgressAt(_timing.CurTime);
+        var progress = _starMapTravelTime.ProgressAt(_timing.CurTime);
         if (!float.IsFinite(progress))
-            return _sectorTravelStart;
+            return _starMapTravelStart;
 
-        return SectorCoordinate.FromVector2(Vector2.Lerp(
-            _sectorTravelStart.ToVector2(),
-            _sectorTravelTarget.ToVector2(),
+        return StarMapCoordinate.FromVector2(Vector2.Lerp(
+            _starMapTravelStart.ToVector2(),
+            _starMapTravelTarget.ToVector2(),
             Math.Clamp(progress, 0f, 1f)));
     }
 
-    private void DrawSectorGrid(DrawingHandleScreen handle, Vector2 origin, SectorCoordinate center)
+    private void DrawStarMapGrid(DrawingHandleScreen handle, Vector2 origin, StarMapCoordinate center)
     {
         var nearestPoint = Vector2.Clamp(origin, Vector2.Zero, PixelSize);
         var farthestPoint = new Vector2(
@@ -354,7 +354,7 @@ public sealed partial class SectorMapControl : Control
             return;
 
         var ringColor = Color.ToSrgb(Color.LightGray.WithAlpha(0.01f)).WithAlpha(0.05f);
-        for (var radius = MinimumSectorRingRadius; radius <= MaximumSectorRingRadius; radius *= SectorRingMultiplier)
+        for (var radius = MinimumStarMapRingRadius; radius <= MaximumStarMapRingRadius; radius *= StarMapRingMultiplier)
         {
             if (radius < minRadius || radius > maxRadius)
                 continue;
@@ -362,23 +362,23 @@ public sealed partial class SectorMapControl : Control
             handle.DrawCircle(origin, radius * _pixelsPerSecond, ringColor, filled: false);
             var label = $"{radius:0}s";
             var textSize = handle.GetDimensions(_font, label, UIScale);
-            var position = ToScreen(new SectorCoordinate(center.X, center.Y + radius));
+            var position = ToScreen(new StarMapCoordinate(center.X, center.Y + radius));
             handle.DrawString(_font, position - new Vector2(0f, textSize.Y), label, UIScale, ringColor);
         }
 
         var guideColor = Color.MediumSpringGreen.WithAlpha(0.02f);
         var guideRadius = maxRadius * _pixelsPerSecond;
-        for (var i = 0; i < SectorGuideLineCount; i++)
+        for (var i = 0; i < StarMapGuideLineCount; i++)
         {
-            var angle = MathF.PI / SectorGuideLineCount * i;
+            var angle = MathF.PI / StarMapGuideLineCount * i;
             var extent = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * guideRadius;
             handle.DrawLine(origin - extent, origin + extent, guideColor);
         }
     }
 
-    private SectorMapDestination? FindDestination(Vector2 screenPosition)
+    private StarMapDestination? FindDestination(Vector2 screenPosition)
     {
-        SectorMapDestination? nearest = null;
+        StarMapDestination? nearest = null;
         var nearestDistance = DestinationSnapRange * UIScale;
 
         foreach (var destination in _destinations)
@@ -418,13 +418,13 @@ public sealed partial class SectorMapControl : Control
 
     public void RecenterOnCurrentPosition()
     {
-        if (!_hasSectorPosition)
+        if (!_hasStarMapPosition)
             return;
 
         _viewCenter = _currentPosition;
     }
 
-    private Vector2 ToScreen(SectorCoordinate coordinate)
+    private Vector2 ToScreen(StarMapCoordinate coordinate)
     {
         var midpoint = PixelSize / 2f;
         return midpoint + new Vector2(

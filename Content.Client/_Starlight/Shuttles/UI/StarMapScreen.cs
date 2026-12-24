@@ -12,14 +12,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Shuttles.UI;
 
-public sealed partial class SectorMapScreen : BoxContainer
+public sealed partial class StarMapScreen : BoxContainer
 {
     private const float ControlPanelWidth = 256f;
     private static readonly TimeSpan _minimumJumpRequestLockDuration = TimeSpan.FromSeconds(2);
 
     [Dependency] private IGameTiming _timing = default!;
 
-    private readonly SectorMapControl _map;
+    private readonly StarMapControl _map;
     private readonly Label _ftlStateLabel;
     private readonly ProgressBar _ftlBar;
     private readonly StyleBoxFlat _ftlStyle;
@@ -35,19 +35,19 @@ public sealed partial class SectorMapScreen : BoxContainer
     private TimeSpan _jumpRequestStartedAt;
     private string? _pendingTargetName;
     private NetEntity? _pendingDestination;
-    private SectorCoordinate? _pendingCoordinates;
+    private StarMapCoordinate? _pendingCoordinates;
     private float _pendingTravelTime;
 
     public event Action<NetEntity>? DestinationRequested;
-    public event Action<SectorCoordinate>? CoordinateRequested;
+    public event Action<StarMapCoordinate>? CoordinateRequested;
     public event Action? AbortRequested;
 
-    public SectorMapScreen()
+    public StarMapScreen()
     {
         IoCManager.InjectDependencies(this);
         Orientation = LayoutOrientation.Horizontal;
 
-        _map = new SectorMapControl
+        _map = new StarMapControl
         {
             HorizontalExpand = true,
             VerticalExpand = true,
@@ -131,7 +131,7 @@ public sealed partial class SectorMapScreen : BoxContainer
         {
             HorizontalExpand = true,
             MinSize = new Vector2(256f, 48f),
-            Text = Loc.GetString("sector-map-abort"),
+            Text = Loc.GetString("star-map-abort"),
             TextAlign = Label.AlignMode.Center,
             StyleBoxOverride = new StyleBoxFlat(Color.FromHex("#B02E26")),
             Visible = false,
@@ -172,7 +172,7 @@ public sealed partial class SectorMapScreen : BoxContainer
         var jumpRequestLockElapsed =
             _timing.CurTime - _jumpRequestStartedAt >= _minimumJumpRequestLockDuration;
         var pendingDestinationGenerating = _pendingDestination is { } pendingDestination &&
-            state.SectorDestinations.FindIndex(destination =>
+            state.StarMapDestinations.FindIndex(destination =>
                 destination.Destination == pendingDestination && destination.IsGenerating) >= 0;
         if (_jumpRequestPending &&
             jumpRequestLockElapsed &&
@@ -185,7 +185,7 @@ public sealed partial class SectorMapScreen : BoxContainer
             _pendingTravelTime = 0f;
         }
 
-        var canAbort = state is { HasSectorPosition: true, IsSectorTravelling: true, CanSectorAbort: true };
+        var canAbort = state is { HasStarMapPosition: true, IsStarMapTravelling: true, CanStarMapAbort: true };
         _jumpButton.Visible = !canAbort;
         _abortButton.Visible = canAbort;
         _abortButton.Disabled = !canAbort;
@@ -204,18 +204,18 @@ public sealed partial class SectorMapScreen : BoxContainer
 
     private void UpdateSelection()
     {
-        if (_map.IsSectorTravelling)
+        if (_map.IsStarMapTravelling)
         {
-            var travelTarget = _map.SectorTravelTargetName ?? Loc.GetString("shuttle-console-unknown");
-            var travelCoordinate = _map.SectorTravelTarget;
-            _targetLabel.Text = Loc.GetString("sector-map-target-label", ("target", travelTarget));
+            var travelTarget = _map.StarMapTravelTargetName ?? Loc.GetString("shuttle-console-unknown");
+            var travelCoordinate = _map.StarMapTravelTarget;
+            _targetLabel.Text = Loc.GetString("star-map-target-label", ("target", travelTarget));
             _coordinateLabel.Text = Loc.GetString(
-                "sector-map-coordinate-label",
+                "star-map-coordinate-label",
                 ("x", travelCoordinate.X.ToString("0.0")),
                 ("y", travelCoordinate.Y.ToString("0.0")));
             _travelTimeLabel.Text = Loc.GetString(
-                "sector-map-travel-time",
-                ("seconds", _map.SectorTravelDuration.ToString("0.0")));
+                "star-map-travel-time",
+                ("seconds", _map.StarMapTravelDuration.ToString("0.0")));
             _selectionStatusLabel.Text = string.Empty;
             _jumpButton.Disabled = true;
             return;
@@ -225,16 +225,16 @@ public sealed partial class SectorMapScreen : BoxContainer
         {
             var pendingTarget = _pendingTargetName ??
                                 _map.SelectedDestinationName ??
-                                Loc.GetString("sector-map-open-space");
-            _targetLabel.Text = Loc.GetString("sector-map-target-label", ("target", pendingTarget));
+                                Loc.GetString("star-map-open-space");
+            _targetLabel.Text = Loc.GetString("star-map-target-label", ("target", pendingTarget));
             if (_pendingCoordinates is { } pendingCoordinates)
             {
                 _coordinateLabel.Text = Loc.GetString(
-                    "sector-map-coordinate-label",
+                    "star-map-coordinate-label",
                     ("x", pendingCoordinates.X.ToString("0.0")),
                     ("y", pendingCoordinates.Y.ToString("0.0")));
                 _travelTimeLabel.Text = Loc.GetString(
-                    "sector-map-travel-time",
+                    "star-map-travel-time",
                     ("seconds", _pendingTravelTime.ToString("0.0")));
             }
             else
@@ -260,7 +260,7 @@ public sealed partial class SectorMapScreen : BoxContainer
 
         if (_map.SelectedCoordinates is not { } coordinate)
         {
-            _targetLabel.Text = Loc.GetString("sector-map-target-none");
+            _targetLabel.Text = Loc.GetString("star-map-target-none");
             _coordinateLabel.Text = string.Empty;
             _travelTimeLabel.Text = string.Empty;
             _selectionStatusLabel.Text = string.Empty;
@@ -268,24 +268,24 @@ public sealed partial class SectorMapScreen : BoxContainer
             return;
         }
 
-        var target = _map.SelectedDestinationName ?? Loc.GetString("sector-map-open-space");
-        _targetLabel.Text = Loc.GetString("sector-map-target-label", ("target", target));
+        var target = _map.SelectedDestinationName ?? Loc.GetString("star-map-open-space");
+        _targetLabel.Text = Loc.GetString("star-map-target-label", ("target", target));
         _coordinateLabel.Text = Loc.GetString(
-            "sector-map-coordinate-label",
+            "star-map-coordinate-label",
             ("x", coordinate.X.ToString("0.0")),
             ("y", coordinate.Y.ToString("0.0")));
         _travelTimeLabel.Text = Loc.GetString(
-            "sector-map-travel-time",
+            "star-map-travel-time",
             ("seconds", _map.SelectedTravelTime.ToString("0.0")));
 
         if (_map.IsAtSelectedLocation)
-            _selectionStatusLabel.Text = Loc.GetString("sector-map-already-here");
+            _selectionStatusLabel.Text = Loc.GetString("star-map-already-here");
         else if (!_map.SelectedDestinationAuthorized)
-            _selectionStatusLabel.Text = Loc.GetString("sector-map-authorization-required");
+            _selectionStatusLabel.Text = Loc.GetString("star-map-authorization-required");
         else if (!_map.IsSelectedInRange)
-            _selectionStatusLabel.Text = Loc.GetString("sector-map-out-of-range");
+            _selectionStatusLabel.Text = Loc.GetString("star-map-out-of-range");
         else
-            _selectionStatusLabel.Text = Loc.GetString("sector-map-selection-made");
+            _selectionStatusLabel.Text = Loc.GetString("star-map-selection-made");
 
         _jumpButton.Disabled = !_map.CanJump;
     }
@@ -295,7 +295,7 @@ public sealed partial class SectorMapScreen : BoxContainer
         if (_jumpRequestPending || !_map.CanJump)
             return;
 
-        _pendingTargetName = _map.SelectedDestinationName ?? Loc.GetString("sector-map-open-space");
+        _pendingTargetName = _map.SelectedDestinationName ?? Loc.GetString("star-map-open-space");
         _pendingDestination = _map.SelectedDestinationId;
         _pendingCoordinates = _map.SelectedCoordinates;
         _pendingTravelTime = _map.SelectedTravelTime;
