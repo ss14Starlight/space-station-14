@@ -75,6 +75,7 @@ shuttle-console-map-objects-search = Search
 
 shuttle-console-waypoint = Waypoint
 shuttle-console-waypoint-clear = Clear
+shuttle-console-waypoint-invalid = Enter valid coordinates.
 
 # DOCK
 shuttle-console-docked = Docked objects

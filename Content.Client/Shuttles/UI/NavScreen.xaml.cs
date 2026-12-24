@@ -19,7 +19,6 @@ public sealed partial class NavScreen : BoxContainer
 {
     [Dependency] private IEntityManager _entManager = default!;
     private SharedTransformSystem _xformSystem;
-    private SharedSectorSystem _sectorSystem; // Starlight
     private readonly ShuttleSystem _shuttles; // Starlight
 
     private EntityUid? _consoleEntity; // Entity of controlling console

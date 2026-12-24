@@ -15,7 +15,11 @@ public sealed partial class ShuttleSystem
         SubscribeLocalEvent<IFFConsoleComponent, MapInitEvent>(OnInitIFFConsole);
         SubscribeLocalEvent<GridSplitEvent>(OnGridSplit);
         Subs.BuiEvents<IFFConsoleComponent>(IFFConsoleUiKey.Key, subs =>
-            subs.Event<IFFSetDesignationMessage>(OnIFFSetDesignation)); // Starlight
+        {
+            subs.Event<IFFSetColorMessage>(OnIFFSetColor); // Starlight
+            subs.Event<IFFSetDesignationMessage>(OnIFFSetDesignation); // Starlight
+            subs.Event<IFFShowVesselMessage>(OnIFFShowVessel); // Starlight
+        });
     }
 
     private void OnGridSplit(ref GridSplitEvent ev)
@@ -39,20 +43,23 @@ public sealed partial class ShuttleSystem
 
     private void OnIFFShow(EntityUid uid, IFFConsoleComponent component, IFFShowIFFMessage args)
     {
-        if (!TryComp(uid, out TransformComponent? xform) || xform.GridUid == null)
+        // Starlight - start
+        if ((component.AllowedFlags & IFFFlags.HideLabel) == 0 ||
+            !TryComp(uid, out TransformComponent? xform) ||
+            xform.GridUid is not { } gridUid)
         {
             return;
         }
 
         if (!args.Show)
         {
-            AddAllSupportedIFFFlags(xform, component);
+            AddIFFFlag(gridUid, IFFFlags.HideLabel);
         }
         else
         {
-            RemoveIFFFlag(xform.GridUid.Value, IFFFlags.HideLabel);
-            RemoveIFFFlag(xform.GridUid.Value, IFFFlags.Hide);
+            RemoveIFFFlag(gridUid, IFFFlags.HideLabel);
         }
+        // Starlight - end
     }
 
     private void OnInitIFFConsole(EntityUid uid, IFFConsoleComponent component, MapInitEvent args)

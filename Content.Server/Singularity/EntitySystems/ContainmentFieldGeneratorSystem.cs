@@ -204,15 +204,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         }
     }
 
-    #region Starlight
-    [SubscribeLocalEvent]
-    private void OnReanchorEvent(Entity<ContainmentFieldGeneratorComponent> generator, ref ReAnchorEvent args)
-    {
-        GridCheck(generator);
-        TryEstablishConnections(generator);
-    }
-    #endregion Starlight
-
     private void OnUnanchorAttempt(EntityUid uid, ContainmentFieldGeneratorComponent component,
         UnanchorAttemptEvent args)
     {

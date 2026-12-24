@@ -17,6 +17,8 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
     // Starlight - start
     partial void InitializeIFFDesignation();
     partial void UpdateIFFDesignationState(IFFConsoleBoundUserInterfaceState state);
+    partial void InitializeIFFSettings();
+    partial void UpdateIFFSettingsState(IFFConsoleBoundUserInterfaceState state);
     // Starlight - end
 
     public IFFConsoleWindow()
@@ -27,6 +29,7 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
         ShowIFFOnButton.OnPressed += args => ShowIFFPressed(true);
         ShowIFFOffButton.OnPressed += args => ShowIFFPressed(false);
         InitializeIFFDesignation(); // Starlight
+        InitializeIFFSettings(); // Starlight
     }
 
     private void ShowIFFPressed(bool pressed)
@@ -36,12 +39,12 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
 
     public void UpdateState(IFFConsoleBoundUserInterfaceState state)
     {
-        if ((state.AllowedFlags & IFFFlags.HideLabel) != 0x0 || (state.AllowedFlags & IFFFlags.Hide) != 0x0)
+        if ((state.AllowedFlags & IFFFlags.HideLabel) != 0x0) // Starlight
         {
             ShowIFFOffButton.Disabled = false;
             ShowIFFOnButton.Disabled = false;
 
-            if ((state.Flags & IFFFlags.HideLabel) != 0x0 || (state.Flags & IFFFlags.Hide) != 0x0)
+            if ((state.Flags & IFFFlags.HideLabel) != 0x0) // Starlight
             {
                 ShowIFFOffButton.Pressed = true;
             }
@@ -56,5 +59,6 @@ public sealed partial class IFFConsoleWindow : FancyWindow,
             ShowIFFOnButton.Disabled = true;
         }
         UpdateIFFDesignationState(state); // Starlight
+        UpdateIFFSettingsState(state); // Starlight
     }
 }

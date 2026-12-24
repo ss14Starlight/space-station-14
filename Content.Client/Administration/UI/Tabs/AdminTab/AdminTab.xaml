@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:at="clr-namespace:Content.Client.Administration.UI.Tabs.AdminTab"
+    xmlns:slAdmin="clr-namespace:Content.Client._Starlight.Administration.UI.Tabs.AdminTab"
     xmlns:cdAdmin="clr-namespace:Content.Client._CD.Admin.UI"
     Margin="4"
     MinSize="50 50">
@@ -12,7 +13,8 @@
             <cc:CommandButton Command="aghost" Text="{Loc admin-player-actions-window-admin-ghost}" />
             <cc:CommandButton Command="permissions" Text="{Loc admin-player-actions-window-permissions}" />
             <cc:CommandButton Command="announceui" Text="{Loc admin-player-actions-window-announce}"/>
-            <cc:UICommandButton Command="callshuttle" Text="{Loc admin-player-actions-window-shuttle}" WindowType="{x:Type at:AdminShuttleWindow}"/>
+            <!-- Starlight: Preserve custom shuttle call and recall controls. -->
+            <cc:UICommandButton Command="callshuttle" Text="{Loc admin-player-actions-window-shuttle}" WindowType="{x:Type slAdmin:SLAdminShuttleWindow}"/>
             <cc:UICommandButton Command="sectorweather" Text="{Loc admin-player-actions-window-sector-tools}" WindowType="{x:Type at:AdminSectorWindow}"/>
             <cc:CommandButton Command="adminlogs" Text="{Loc admin-player-actions-window-admin-logs}"/>
             <cc:CommandButton Command="faxui" Text="{Loc admin-player-actions-window-admin-fax}"/>

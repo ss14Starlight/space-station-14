@@ -24,6 +24,8 @@ public sealed class IFFConsoleBoundUserInterface : BoundUserInterface
         _window = this.CreateWindowCenteredLeft<IFFConsoleWindow>();
         _window.ShowIFF += SendIFFMessage;
         _window.SetDesignation += SendDesignationMessage; // Starlight
+        _window.ShowVessel += SendVesselMessage; // Starlight
+        _window.SetColor += SendColorMessage; // Starlight
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -43,6 +45,18 @@ public sealed class IFFConsoleBoundUserInterface : BoundUserInterface
             Show = obj,
         });
     }
+
+    // Starlight - start
+    private void SendVesselMessage(bool show)
+    {
+        SendMessage(new IFFShowVesselMessage { Show = show });
+    }
+
+    private void SendColorMessage(string colorHex)
+    {
+        SendMessage(new IFFSetColorMessage { ColorHex = colorHex });
+    }
+    // Starlight - end
 
     // Starlight - start
     private void SendDesignationMessage(IFFDesignation designation)

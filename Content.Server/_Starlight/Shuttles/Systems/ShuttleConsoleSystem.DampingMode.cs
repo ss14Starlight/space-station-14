@@ -1,3 +1,4 @@
+using Content.Server.Shuttles.Components;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Events;
 

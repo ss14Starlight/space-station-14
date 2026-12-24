@@ -10,8 +10,13 @@ public sealed partial class ShuttleSystem
     #region Starlight
     private void OnIFFSetDesignation(Entity<IFFConsoleComponent> ent, ref IFFSetDesignationMessage args)
     {
+        if (!Enum.IsDefined(typeof(IFFDesignation), args.Designation))
+        {
+            Log.Warning($"Rejected invalid IFF designation {args.Designation} for {ToPrettyString(ent.Owner)}.");
+            return;
+        }
+
         if (!ent.Comp.AllowDesignationChange ||
-            !Enum.IsDefined(typeof(IFFDesignation), args.Designation) ||
             !TryComp(ent.Owner, out TransformComponent? xform) ||
             xform.GridUid is not { } gridUid)
         {

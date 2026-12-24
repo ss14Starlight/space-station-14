@@ -3,7 +3,6 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind.Components;
 using Content.Shared.Physics;
-using Content.Shared.Radiation.Components;
 using Content.Shared.Singularity;
 using Content.Shared.Singularity.Components;
 using Content.Shared.Singularity.Events;
@@ -22,7 +21,7 @@ namespace Content.Server.Singularity.EntitySystems;
 /// Manages white hole entities that are linked to singularities.
 /// White holes eject everything the singularity consumes at the opposite spatial coordinates.
 /// </summary>
-public sealed class WhiteHoleSystem : EntitySystem
+public sealed partial class WhiteHoleSystem : EntitySystem // Starlight
 {
     private const float MindTransitBluntDamage = 100f;
     private const float WhiteHoleRadiationScale = 0.75f;
@@ -79,8 +78,11 @@ public sealed class WhiteHoleSystem : EntitySystem
                 if (TryComp<AppearanceComponent>(wholeUid, out var appearance))
                     _appearance.SetData(wholeUid, SingularityAppearanceKeys.Singularity, singularity.Level, appearance);
 
-                if (TryComp<RadiationSourceComponent>(wholeUid, out var radiationSource))
-                    radiationSource.Intensity = singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale;
+                // Starlight - start
+                SetWhiteHoleRadiationIntensity(
+                    wholeUid,
+                    singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale);
+                // Starlight - end
 
                 if (TryComp<GravityWellComponent>(wholeUid, out var gravityWell))
                 {
@@ -160,8 +162,11 @@ public sealed class WhiteHoleSystem : EntitySystem
             if (TryComp<AppearanceComponent>(whiteHole, out var appearance))
                 _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularity.Level, appearance);
 
-            if (TryComp<RadiationSourceComponent>(whiteHole, out var radiationSource))
-                radiationSource.Intensity = singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale;
+            // Starlight - start
+            SetWhiteHoleRadiationIntensity(
+                whiteHole,
+                singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale);
+            // Starlight - end
 
             if (TryComp<GravityWellComponent>(whiteHole, out var gravityWell))
             {

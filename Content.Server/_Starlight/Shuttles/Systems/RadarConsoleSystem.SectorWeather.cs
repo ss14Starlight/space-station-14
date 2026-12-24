@@ -1,5 +1,6 @@
 using Content.Server.Sectors.Events;
 using Content.Server.Shuttles.Components;
+using Content.Shared.Shuttles.Components;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Shuttles.Systems;

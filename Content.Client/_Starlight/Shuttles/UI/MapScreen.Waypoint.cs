@@ -35,6 +35,7 @@ public sealed partial class MapScreen
         if (MapRadar.WaypointCoords == coordinates)
         {
             _waypointInputEditing = false;
+            WaypointError.Visible = false;
             UpdateWaypointDisplay();
             return;
         }
@@ -43,6 +44,7 @@ public sealed partial class MapScreen
         _waypointInputEditing = false;
         _waypointPendingSync = true;
         _pendingWaypoint = coordinates;
+        WaypointError.Visible = false;
         UpdateWaypointDisplay();
         OnWaypointChanged?.Invoke(coordinates);
     }
@@ -64,6 +66,7 @@ public sealed partial class MapScreen
 
     partial void UpdateWaypointDisplay()
     {
+        WaypointError.Visible = false;
         _updatingWaypointText = true;
         if (MapRadar.WaypointCoords is { } coordinates)
         {
@@ -85,12 +88,24 @@ public sealed partial class MapScreen
     private void UpdateWaypointEdits()
     {
         var current = MapRadar.WaypointCoords ?? Vector2.Zero;
-        var x = float.TryParse(WaypointCoordsX.Text, out var xValue) && float.IsFinite(xValue)
-            ? xValue
-            : current.X;
-        var y = float.TryParse(WaypointCoordsY.Text, out var yValue) && float.IsFinite(yValue)
-            ? yValue
-            : current.Y;
+        if (!TryParseCoordinate(WaypointCoordsX.Text, current.X, out var x) ||
+            !TryParseCoordinate(WaypointCoordsY.Text, current.Y, out var y))
+        {
+            WaypointError.Visible = true;
+            return;
+        }
+
         SetWaypoint(new Vector2(x, y));
+    }
+
+    private static bool TryParseCoordinate(string text, float current, out float value)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            value = current;
+            return true;
+        }
+
+        return float.TryParse(text, out value) && float.IsFinite(value);
     }
 }
