@@ -1,74 +1,4 @@
 Entries:
-- author: Hartlys
-  changes:
-  - message: Experiments now walk faster when nude, previously affected by the clothing speed reduction but not the base speed increase.
-    type: Fix
-  id: 411190
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorites now walk slower to match their guidebook entry.
-    type: Fix
-  id: 411191
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Hartlys
-  changes:
-  - message: Cyclorite guidebook entry now mentions their reduced sprint speed to match their mechanics.
-    type: Fix
-  id: 411192
-  time: '2026-12-06T21:12:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7667
-- author: Rinary
-  changes:
-  - message: Added graphics quality presets. Now you can pick preset from Low to Ultra instead of changing each setting by yourself.
-    type: Add
-  id: 411193
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: Rinary
-  changes:
-  - message: Added Auto-graphics quality preset picker, it measures your FPS and decides which Quality Preset better for you.
-    type: Add
-  id: 411194
-  time: '2026-12-06T21:50:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7701
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Xenoborgs and SubXenoborgs have returned to rotation!
-    type: Add
-  id: 411195
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Added a new shuttle for the main gamemode Xenoborgs, scaling up to 8 Xenoborgs. (Alpha only, since Beta/Epsilon gets SubXenoborg as their main form of Xenoborgs.).
-    type: Add
-  id: 411196
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Added the xenoborg crystal!
-    type: Add
-  id: 411197
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Added the xenoborg extractor which can produce the xenoborg crystal.
-    type: Add
-  id: 411198
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Engineer Xenoborgs now have their own unique modules.
-    type: Add
-  id: 411199
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
   - message: Engi Xenoborg deflector module that creates a strong forcefield that blocks pathways and bullets. By August Sun.
@@ -2799,4 +2729,74 @@ Entries:
   id: 411589
   time: '2026-12-23T22:49:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7855
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Fan Gills marking.
+    type: Add
+  id: 411590
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Wooper Gills marking.
+    type: Add
+  id: 411591
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Amphibii Pointy Gills marking.
+    type: Add
+  id: 411592
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Reptilian large fan frills marking.
+    type: Add
+  id: 411593
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: fixed a bug in the traitRestriction application logic (my bad).
+    type: Fix
+  id: 411594
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: canbeapplied now checks for traitRestriction and traitBlacklist.
+    type: Fix
+  id: 411595
+  time: '2026-12-23T23:22:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7954
+- author: Talirson
+  changes:
+  - message: The Atmosian Helmet now inherits the integrated headlamp from the regular atmos fire helmet.
+    type: Add
+  id: 411596
+  time: '2026-12-23T23:22:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7905
+- author: Sparlight
+  changes:
+  - message: Fixed modular eyewear seeming to float off of K9 and corgi heads.
+    type: Fix
+  id: 411597
+  time: '2026-12-23T23:52:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7955
+- author: Sparlight
+  changes:
+  - message: Fixed banana cream pie position on dogs to actually show on the face.
+    type: Fix
+  id: 411598
+  time: '2026-12-24T08:51:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7962
+- author: Johnny
+  changes:
+  - message: The emergency medical pod has been heavily revamped to be better, including a cloning setup, pre-done chemicals, and better emphasis on actually being a useful medical tool when it is called.
+    type: Tweak
+  id: 411599
+  time: '2026-12-24T09:15:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7950
 Order: -1

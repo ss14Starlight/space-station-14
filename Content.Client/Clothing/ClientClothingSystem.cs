@@ -338,7 +338,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             if (displacementData is not null)
             {
                 //Checking that the state is not tied to the current race. In this case we don't need to use the displacement maps.
-                if (!inventory.ForceDisplacements && layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId)) // Starlight edit | Add !inventory.ForceDisplacements.
+                if (!inventory.ForceDisplacements && layerData.State is not null && inventory.SpeciesId is not null && IsSpeciesState(layerData.State, inventory.SpeciesId)) // Starlight edit | Add !inventory.ForceDisplacements, IsSpeciesState.
                     continue;
 
                 if (_displacement.TryAddDisplacement(displacementData, (equipee, sprite), index, key, out var displacementKey))
