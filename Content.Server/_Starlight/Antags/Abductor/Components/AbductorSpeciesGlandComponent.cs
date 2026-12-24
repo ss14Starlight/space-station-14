@@ -18,8 +18,6 @@ public sealed partial class AbductorSpeciesGlandComponent : Component
 
     public bool OriginalEyeGlowing;
 
-    public string? GlandSpecies;
-
     public bool Transformed;
 
     public SpeechComponent? OriginalSpeech;

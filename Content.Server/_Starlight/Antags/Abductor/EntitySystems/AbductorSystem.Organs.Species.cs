@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
@@ -14,6 +15,7 @@ using Content.Shared.Speech.Components;
 using Content.Shared.Zombies;
 using Content.Shared.Emp;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Part;
 using Content.Shared._Starlight.Medical.Body.Prototypes;
 using Content.Shared._Starlight.Medical.Limbs;
 using Content.Shared._Starlight.Medical.Surgery.Components;
@@ -101,20 +103,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         state.OriginalSkinColor = humanoid.SkinColor;
         state.OriginalEyeColor = humanoid.EyeColor;
         state.OriginalEyeGlowing = humanoid.EyeGlowing;
-        state.GlandSpecies = humanoid.Species;
-    }
-
-    private void RecaptureOriginalAppearance(EntityUid uid, AbductorSpeciesGlandComponent state, HumanoidAppearanceComponent humanoid)
-    {
-        state.OriginalSpecies = humanoid.Species;
-        state.OriginalMarkings = new MarkingSet(humanoid.MarkingSet);
-        state.OriginalSkinColor = humanoid.SkinColor;
-        state.OriginalEyeColor = humanoid.EyeColor;
-        state.OriginalEyeGlowing = humanoid.EyeGlowing;
-        state.OriginalCustomBaseLayers = null;
-        state.OriginalSpeech = null;
-        state.OriginalEmotesCaptured = false;
-        state.GlandSpecies = humanoid.Species;
+        state.OriginalCustomBaseLayers = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>(humanoid.CustomBaseLayers);
+        CaptureOriginalEmotes(uid, state);
     }
 
     private void TryAdvanceSpeciesOrgan(EntityUid uid)
@@ -193,15 +183,11 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (candidates.Count == 0)
             return;
 
-        if (state.GlandSpecies != null && humanoid.Species != state.GlandSpecies)
-            RecaptureOriginalAppearance(uid, state, humanoid);
-
         var newSpecies = _random.Pick(candidates);
         _humanoidAppearance.SetSpecies(uid, newSpecies);
-        state.GlandSpecies = newSpecies;
         _inv.CopyDisplacementsForSpecies(uid, newSpecies);
         RandomizeTransformMarkings(uid, state, newSpecies, humanoid);
-        ApplyTransformVisualLayers(uid, state, newSpecies, humanoid);
+        ApplyTransformVisualLayers(uid, newSpecies, humanoid);
         ApplyTransformEmotes(uid, state, newSpecies);
         ApplyZombieAppearance(uid, humanoid);
         _audioSystem.PlayPvs(_speciesTransformSound, uid);
@@ -220,14 +206,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         state.OverchargeUntil = TimeSpan.Zero;
         state.NextOverchargeChange = TimeSpan.Zero;
 
-        if (state.GlandSpecies != null && humanoid.Species != state.GlandSpecies)
-        {
-            RecaptureOriginalAppearance(uid, state, humanoid);
-            state.Transformed = false;
-            return;
-        }
-
-        state.GlandSpecies = state.OriginalSpecies;
         _humanoidAppearance.SetSpecies(uid, state.OriginalSpecies);
         _inv.CopyDisplacementsForSpecies(uid, state.OriginalSpecies);
 
@@ -241,12 +219,14 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         humanoid.MarkingSet = new MarkingSet(state.OriginalMarkings);
 
+        var liveToggledLimbs = CaptureToggledLimbs(uid);
+
         if (state.OriginalCustomBaseLayers != null)
             humanoid.CustomBaseLayers = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>(state.OriginalCustomBaseLayers);
 
         Dirty(uid, humanoid);
 
-        RefreshLimbVisuals(uid, humanoid);
+        RefreshLimbVisuals(uid, humanoid, liveToggledLimbs);
         RefreshEyeLayer(uid, humanoid, state.OriginalSpecies, preferSpriteset: false);
 
         if (state.OriginalEmotesCaptured)
@@ -256,25 +236,18 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 _prototypeManager.TryIndex<EntityPrototype>(originalSpeciesProto.Prototype, out var mobProto))
                 originalMobProto = mobProto;
 
-            if (state.OriginalSpeech != null)
-                SwapComponent(uid, state.OriginalSpeech);
+            SwapComponent(uid, state.OriginalSpeech);
 
             // Account for the tongue being changed after the snapshot was taken
-            OrganTongueComponent? currentTongue = null;
-            if (_body.TryGetOrgansWithComponent<OrganTongueComponent>(uid, out var tongues) && tongues.Count > 0)
-                currentTongue = tongues[0].Comp1;
+            TryGetActiveTongue(uid, out var currentTongue);
 
             if (TryComp<SpeechComponent>(uid, out var speech))
             {
-                var emotes = speech.AllowedEmotes.ToList();
-                if (originalMobProto != null && ResolveSpeciesTongue(originalMobProto) is { } originalTongue)
-                    emotes = emotes.Except(originalTongue.AllowedEmotes).ToList();
-
                 if (currentTongue != null)
-                    emotes = emotes.Union(currentTongue.AllowedEmotes).ToList();
-
-                speech.AllowedEmotes = emotes.Distinct().ToList();
-                Dirty(uid, speech);
+                {
+                    speech.AllowedEmotes = speech.AllowedEmotes.Union(currentTongue.AllowedEmotes).ToList();
+                    Dirty(uid, speech);
+                }
             }
 
             if (TryComp<VocalComponent>(uid, out var vocal))
@@ -480,54 +453,82 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         return (humanoid.SkinColor, humanoid.EyeColor, randomAppearance.EyeGlowing);
     }
 
-    private void ApplyTransformVisualLayers(EntityUid uid, AbductorSpeciesGlandComponent state, string newSpecies, HumanoidAppearanceComponent humanoid)
+    private void ApplyTransformVisualLayers(EntityUid uid, string newSpecies, HumanoidAppearanceComponent humanoid)
     {
-        state.OriginalCustomBaseLayers ??= new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>(humanoid.CustomBaseLayers);
-
         RefreshEyeLayer(uid, humanoid, newSpecies, preferSpriteset: true);
-        RefreshLimbVisuals(uid, humanoid);
+        RefreshLimbVisuals(uid, humanoid, CaptureToggledLimbs(uid));
     }
 
     // Account for limbs being changed after the snapshot was taken
-    private void RefreshLimbVisuals(EntityUid uid, HumanoidAppearanceComponent humanoid)
+    private void RefreshLimbVisuals(EntityUid uid, HumanoidAppearanceComponent humanoid, ToggledLimbClassification classification)
+    {
+        foreach (var limbLayer in LimbVisualLayers)
+        {
+            if (!classification.ToggledLayers.Contains(limbLayer))
+                humanoid.CustomBaseLayers.Remove(limbLayer);
+        }
+
+        foreach (var (partId, partComp) in classification.PlainParts)
+        {
+            _limbSystem.AddLimbVisual((uid, humanoid), (partId, partComp));
+        }
+
+        foreach (var (partId, partComp, baseComp, toggledComp, isDeployed) in classification.ToggledParts)
+        {
+            _limbSystem.ToggleLimbVisual((uid, humanoid), (partId, baseComp, toggledComp, partComp), isDeployed);
+        }
+    }
+
+    private ToggledLimbClassification CaptureToggledLimbs(EntityUid uid)
     {
         if (!TryComp<BodyComponent>(uid, out var bodyComp))
-            return;
+            return new ToggledLimbClassification([], [], []);
 
         var parts = _body.GetBodyChildren(uid, bodyComp).ToList();
+        return ClassifyToggledParts(parts);
+    }
+
+    private ToggledLimbClassification ClassifyToggledParts(List<(EntityUid, BodyPartComponent)> parts)
+    {
+        var plainParts = new List<(EntityUid, BodyPartComponent)>();
+        var toggledParts = new List<ToggledLimb>();
         var toggledLayers = new HashSet<HumanoidVisualLayers>();
 
         foreach (var (partId, partComp) in parts)
         {
-            if (partComp.ToHumanoidLayers() is { } layer && HasComp<BaseLayerIdToggledComponent>(partId))
-                toggledLayers.Add(layer);
-        }
-
-        var toggledBaseLayers = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>();
-        foreach (var layer in toggledLayers)
-        {
-            if (humanoid.CustomBaseLayers.TryGetValue(layer, out var info))
-                toggledBaseLayers[layer] = info;
-        }
-
-        foreach (var limbLayer in LimbVisualLayers)
-        {
-            if (!toggledLayers.Contains(limbLayer))
-                humanoid.CustomBaseLayers.Remove(limbLayer);
-        }
-
-        foreach (var (partId, partComp) in parts)
-        {
             if (!HasComp<BaseLayerIdToggledComponent>(partId))
-                _limbSystem.AddLimbVisual((uid, humanoid), (partId, partComp));
+            {
+                plainParts.Add((partId, partComp));
+                continue;
+            }
+
+            if (partComp.ToHumanoidLayers() is not { } layer)
+                continue;
+
+            toggledLayers.Add(layer);
+
+            if (TryComp<BaseLayerIdComponent>(partId, out var baseComp)
+                && TryComp<BaseLayerIdToggledComponent>(partId, out var toggledComp))
+            {
+                var isDeployed = TryComp<LimbItemDeployerComponent>(partId, out var deployer) && deployer.Toggled;
+                toggledParts.Add(new ToggledLimb(partId, partComp, baseComp, toggledComp, isDeployed));
+            }
         }
 
-        foreach (var (layer, info) in toggledBaseLayers)
-        {
-            _humanoidAppearance.SetBaseLayerId(uid, layer, info.Id, humanoid: humanoid);
-            _humanoidAppearance.SetBaseLayerColor(uid, layer, info.Color, true, humanoid);
-        }
+        return new ToggledLimbClassification(plainParts, toggledParts, toggledLayers);
     }
+
+    private readonly record struct ToggledLimbClassification(
+        List<(EntityUid, BodyPartComponent)> PlainParts,
+        List<ToggledLimb> ToggledParts,
+        HashSet<HumanoidVisualLayers> ToggledLayers);
+
+    private readonly record struct ToggledLimb(
+        EntityUid PartId,
+        BodyPartComponent PartComp,
+        BaseLayerIdComponent BaseComp,
+        BaseLayerIdToggledComponent ToggledComp,
+        bool IsDeployed);
 
     // Visually preferable to use the new eye sprite (or lack thereof) over the original
     private void RefreshEyeLayer(EntityUid uid, HumanoidAppearanceComponent humanoid, string speciesId, bool preferSpriteset)
@@ -608,13 +609,30 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         }
     }
 
+    private bool TryGetActiveTongue(EntityUid uid, [NotNullWhen(true)] out OrganTongueComponent? tongue)
+    {
+        tongue = null;
+
+        if (!_body.TryGetOrgansWithComponent<OrganTongueComponent>(uid, out var tongues) || tongues.Count == 0)
+            return false;
+
+        tongue = tongues[0].Comp1;
+        return true;
+    }
+
     private void CaptureOriginalEmotes(EntityUid uid, AbductorSpeciesGlandComponent state)
     {
         if (state.OriginalEmotesCaptured)
             return;
 
         if (TryComp<SpeechComponent>(uid, out var originalSpeech))
-            state.OriginalSpeech = _serialization.CreateCopy(originalSpeech, notNullableOverride: true);
+        {
+            var capturedSpeech = _serialization.CreateCopy(originalSpeech, notNullableOverride: true);
+            state.OriginalSpeech = capturedSpeech;
+
+            if (TryGetActiveTongue(uid, out var installedTongue))
+                capturedSpeech.AllowedEmotes = capturedSpeech.AllowedEmotes.Except(installedTongue.AllowedEmotes).ToList();
+        }
 
         state.OriginalEmotesCaptured = true;
     }
