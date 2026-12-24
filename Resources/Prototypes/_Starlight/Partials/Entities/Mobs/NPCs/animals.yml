@@ -123,3 +123,28 @@
   id: MobGiantSpiderAngry
   components:
   - type: PacifismAllowedTarget
+
+- type: !PartialOnly entity
+  id: MobCorgiBaseTemplate
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_corgi
+
+- type: !PartialOnly entity
+  id: MobCorgiPuppy
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_puppy
+
+# Human face, so it gets the human pie.
+- type: !PartialOnly entity
+  id: SparlightMobUristMcCorgi
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_urist
