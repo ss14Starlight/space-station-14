@@ -80,12 +80,83 @@
   category: EthnicityTraits
   cost: 1
   effects:
+    - !type:AddCompsEffect
+      components:
+        - type: DrakariRoar
+          action: ActionDrakariRoar
+          cooldown: 150
+          fleeTargets: DrakariRoarTargets
+          fleeRadius: 6
+          fleeDuration: 5
+          minPitch: 0.95
+          maxPitch: 0.99
+        - type: ColdVulnerability
+          multiplier: 1.1
     - !type:LanguageEffect
       languagesSpoken:
-        - Draconic
+        - RunicDraconic
       languagesUnderstood:
-        - Draconic
+        - RunicDraconic
   requirements:
     - !type:SpeciesRequirement
       species:
         - Reptilian
+
+- type: trait
+  id: Amphibii
+  priority: 0
+  name: trait-ethnicity-reptilian-amphibii-name
+  description: trait-ethnicity-reptilian-amphibii-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken:
+        - Phibia
+      languagesUnderstood:
+        - Phibia
+      removeLanguagesSpoken:
+        - Draconic
+      removeLanguagesUnderstood:
+        - Draconic
+    - !type:AddCompsEffect
+      components:
+        - type: TemperatureSensitive
+          modifiers:
+            coefficients:
+              Cold: 1.25
+          coldTemperatureMultiplier: 1.25
+          coldThresholdShift: 20
+    - !type:AddCompsEffect
+      components:
+        - type: AmphibiiPorous
+    - !type:OverrideCompsEffect
+      components:
+        - type: PassiveDamage # Added in order to compensate for taking damage from floor chemicals.
+          allowedStates:
+          - Alive
+          - Critical
+          damage:
+            types:
+              Heat: -0.06
+              Blunt: -0.05
+              Piercing: -0.07
+              Slash: -0.07
+              Shock: -0.01
+              Poison: -0.01
+    - !type:RemCompsEffect
+      components:
+        - ThickScales
+    - !type:RemCompsEffect
+      components:
+        - FireBreath
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+        - NeoReptilian
+    - !type:TraitsRequirement
+      traits:
+        - ColdSensitive
+        - HeatSensitive
+      inverted: true

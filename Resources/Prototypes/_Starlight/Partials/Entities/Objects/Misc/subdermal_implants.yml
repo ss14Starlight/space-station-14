@@ -56,3 +56,9 @@
 - type: !PartialOnly entity
   id: EmpImplant
   description: This implant creates an electromagnetic pulse (strength 5) when activated. # Far Horizons
+
+- type: !PartialOnly entity
+  id: MacroBombImplanter
+  components:
+  - type: Contraband
+    tier: Tier4

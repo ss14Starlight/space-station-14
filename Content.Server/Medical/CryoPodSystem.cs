@@ -41,7 +41,7 @@ public sealed partial class CryoPodSystem : SharedCryoPodSystem
                 continue;
 
             cryoPod.NextUiUpdateTime += cryoPod.UiUpdateInterval;
-            Dirty(uid, cryoPod);
+            // Dirty(uid, cryoPod); // Starlight-edit: upstream #47394, the UI timer isn't networked anymore
             UpdateUi((uid, cryoPod));
         }
     }

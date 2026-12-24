@@ -11,6 +11,8 @@
   - type: Tag
     tags:
     - GhostOnlyWarp
+  - type: Contraband
+    tier: Tier4
   - type: WarpPoint
     location: powersink
     blacklist:

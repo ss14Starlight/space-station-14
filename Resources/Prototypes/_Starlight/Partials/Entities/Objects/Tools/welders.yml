@@ -1,12 +1,6 @@
 - type: !PartialOnly 'entity'
   id: BaseWelder
   components:
-  - type: ComponentToggler
-    components:
-    - !CombineIndex:0 'malus': !Remove ''
-      type: IgniteOnMeleeHit
-    - !CombineIndex:1 'type': DisarmMalus
-      malus: 0.6
   - type: Tool
     qualities:
     - Welding
