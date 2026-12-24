@@ -178,13 +178,14 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         // AI broadcasting
         if (TryComp<StationAiHeldComponent>(args.Actor, out var stationAiHeld))
         {
-            // Link the AI to the holopad they are broadcasting from
-            LinkHolopadToUser(source, args.Actor);
-
             if (!_stationAiSystem.TryGetCore(args.Actor, out var stationAiCore) ||
                 stationAiCore.Comp?.RemoteEntity == null ||
+                !Exists(stationAiCore.Comp.RemoteEntity) || // Starlight
                 !TryComp<HolopadComponent>(stationAiCore, out var stationAiCoreHolopad))
                 return;
+
+            // Link the AI to the holopad they are broadcasting from
+            LinkHolopadToUser(source, args.Actor); // Starlight-edit: moved below the checks so a failed broadcast doesn't leave a link behind
 
             // Execute the broadcast, but have it originate from the AI core
             ExecuteBroadcast((stationAiCore, stationAiCoreHolopad), args.Actor);
@@ -416,7 +417,8 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             return;
 
         if (!_stationAiSystem.TryGetCore(user, out var stationAiCore) ||
-            stationAiCore.Comp?.RemoteEntity == null)
+            stationAiCore.Comp?.RemoteEntity == null ||
+            !Exists(stationAiCore.Comp.RemoteEntity)) // Starlight-edit
             return;
 
         AlternativeVerb verb = new()
@@ -646,7 +648,8 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             return;
 
         if (!_stationAiSystem.TryGetCore(user, out var stationAiCore) ||
-            stationAiCore.Comp?.RemoteEntity == null)
+            stationAiCore.Comp?.RemoteEntity == null ||
+            !Exists(stationAiCore.Comp.RemoteEntity)) // Starlight-edit
             return;
 
         if (!TryComp<TelephoneComponent>(stationAiCore, out var stationAiTelephone))

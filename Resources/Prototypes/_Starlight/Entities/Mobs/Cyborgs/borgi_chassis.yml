@@ -28,9 +28,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: StartIonStormed
       ionStormAmount: 3
     - type: IonStormTarget
@@ -46,9 +43,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -68,9 +62,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -87,9 +78,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: ContainerFill
       containers:
         borg_brain:
@@ -223,6 +211,11 @@
             32:
               sprite: Mobs/Pets/displacements.rsi
               state: corgi_head_displacement
+        eyes:
+          sizeMaps:
+            32:
+              sprite: _Starlight/Mobs/Pets/corgi_displacement.rsi
+              state: eyes
     - type: LockingWhitelist
       blacklist: #N/A you are the 2nd in command. if the mothership put you in this spot you are TRUSTED
     - type: BorgTransponder
@@ -264,9 +257,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: XenoBorgiPrinted
@@ -338,9 +328,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: [ BaseXenoBorgiLanguages, BaseXenoborgChassisDerelict, BaseXenoborgTransponder, DerelictBorgiChassis ]
@@ -424,6 +411,11 @@
             32:
               sprite: Mobs/Pets/displacements.rsi
               state: corgi_head_displacement
+        eyes:
+          sizeMaps:
+            32:
+              sprite: _Starlight/Mobs/Pets/corgi_displacement.rsi
+              state: eyes
     - type: LockingWhitelist
       blacklist: #N/A you are the 2nd in command. if the mothership put you in this spot you are TRUSTED
     - type: BorgTransponder
@@ -463,9 +455,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
 
 - type: entity
   parent: BaseBorgiChassis
@@ -493,9 +482,6 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHigh
-          blacklist:
-            tags:
-            - MechReactor
     - type: SiliconLawProvider
       laws: itgLawset
     - type: Access

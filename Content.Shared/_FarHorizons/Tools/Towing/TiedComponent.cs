@@ -5,7 +5,7 @@ using Content.Shared.DoAfter;
 
 namespace Content.Shared._FarHorizons.Towing.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Starlight: add NetworkedComponent and AutoGenerateComponentState for prediction
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Starlight
 public sealed partial class TiedComponent : Component
 {
     /// <summary>
@@ -17,7 +17,7 @@ public sealed partial class TiedComponent : Component
     /// <summary>
     /// Attached to entity
     /// </summary>
-    [DataField, AutoNetworkedField] // Starlight: add AutoNetworkedField for prediction
+    [DataField, AutoNetworkedField] // Starlight
     public EntityUid? AttachedTo;
 
     /// <summary>

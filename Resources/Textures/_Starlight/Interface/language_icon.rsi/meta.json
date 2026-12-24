@@ -38,6 +38,11 @@
             "name": "lizard"
         },
         {
+            "license": "CC-BY-SA-3.0",
+            "copyright": "Made by scarlet for Starlight",
+            "name": "runic_draconic"
+        },
+        {
 			"license": "CC-BY-SA-3.0",
 			"copyright": "taken from https://github.com/tgstation/tgstation/blob/master/icons/ui/chat/language.dmi",
             "name": "machine"
@@ -156,6 +161,11 @@
 			"license": "CC-BY-SA-3.0",
 			"copyright": "By DogeyOT",
             "name": "communist"
+        },
+        {
+            "license": "CC-BY-SA-3.0",
+            "copyright": "By Kazolotl for Starlight",
+            "name": "phibia"
         }
     ]
 }

@@ -1,6 +1,5 @@
 using Content.Shared.Actions;
 using Content.Shared.Damage;
-using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -31,9 +30,6 @@ public sealed partial class VehicleRideComponent : Component
 
     [DataField]
     public bool DismountOnKnockdown;
-
-    [DataField]
-    public TimeSpan? UnbuckleDelay;
 
     [DataField]
     public bool RiderSpeedAffectsVehicle;
@@ -68,15 +64,6 @@ public sealed partial class VehicleHullComponent : Component
 public enum VehicleHullVisuals : byte
 {
     Broken,
-}
-
-[Serializable, NetSerializable]
-public sealed partial class VehicleUnbuckleDoAfter : SimpleDoAfterEvent
-{
-    public readonly NetEntity Driver;
-
-    public VehicleUnbuckleDoAfter(NetEntity driver)
-        => Driver = driver;
 }
 
 public sealed partial class HornActionEvent : InstantActionEvent;

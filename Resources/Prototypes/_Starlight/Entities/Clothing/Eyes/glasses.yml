@@ -284,16 +284,15 @@
   parent: [ ClothingEyesModularHudGlasses, BaseSalvageContraband ]
   id: ClothingEyesGlassesSalvageMercenary
   name: scrapper glasses
-  description: Glasses made for salvaging. The proprietary green lens provides innate protection from welding and flashes, while leaving room for additional modules.
+  description: Glasses made for salvaging. The proprietary green lens can be flipped down to provide innate protection from welding and flashes, or kept up for those who prefer a clearer view; while leaving room for additional HUD modules.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
-    - type: FlashImmunity
-    - type: EyeProtection
-    - type: IdentityBlocker
-      coverage: EYES
+      clothingVisuals: # No dog states in this RSI, so don't inherit eyes-dog.
+        eyes:
+        - state: equipped-EYES-frame
     - type: ModularHudVisuals
       innateVisuals:
         specular:
@@ -317,6 +316,17 @@
         - state: inhand-left
         right:
         - state: inhand-right
+    - type: ItemToggle
+      activated: false
+      onUse: true
+    - type: ToggleClothing
+      action: ActionToggleWeldingMask
+    - type: ComponentToggler
+      components:
+      - type: FlashImmunity
+      - type: EyeProtection
+    - type: IdentityBlocker
+      coverage: EYES
 
 # Fashion
 - type: entity

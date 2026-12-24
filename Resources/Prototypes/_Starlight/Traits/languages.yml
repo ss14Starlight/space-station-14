@@ -338,11 +338,16 @@
       languagesUnderstood:
         - Draconic
   requirements:
-    - !type:SpeciesRequirement
-      species:
-        - Reptilian
-        - NeoReptilian
-      inverted: true
+    - !type:AnyRequirement
+      requirements:
+        - !type:SpeciesRequirement
+          species:
+            - Reptilian
+            - NeoReptilian
+          inverted: true
+        - !type:TraitsRequirement
+          traits:
+            - Amphibii
     - !type:TraitsRequirement
       traits:
         - Iterator
@@ -557,4 +562,24 @@
         - NeoAvali
         - NeoResomi
         - Experiment
+      inverted: true
+
+# Rare species, even rarer languages // Should cost: 3
+- type: trait
+  id: Phibia
+  name: trait-language-phibia-name
+  description: trait-language-phibia-desc
+  category: LanguageTraits
+  cost: 3
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken:
+        - Phibia
+      languagesUnderstood:
+        - Phibia
+  requirements:
+    - !type:TraitsRequirement
+      traits:
+        - Iterator
+        - Amphibii
       inverted: true

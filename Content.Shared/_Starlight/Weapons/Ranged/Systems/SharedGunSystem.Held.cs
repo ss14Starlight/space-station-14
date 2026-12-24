@@ -1,5 +1,4 @@
 // ReSharper disable once CheckNamespace
-using Content.Shared.Mech.Components;
 using Content.Shared.Weapons.Ranged.Components;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
@@ -20,19 +19,6 @@ public abstract partial class SharedGunSystem
             if (TryComp(held, out gunComp))
                 yield return (held, gunComp);
         }
-
-        // guns in the mech (you are piloting the mech)
-        if (TryGetMechShooter(entity, out var pilotMech) &&
-            TryComp(pilotMech, out MechComponent? mechFromPilot) &&
-            mechFromPilot.CurrentSelectedEquipment is { } equipFromPilot &&
-            TryComp(equipFromPilot, out gunComp))
-            yield return (equipFromPilot, gunComp);
-
-        // guns in the mech (you are the mech)
-        if (TryComp<MechComponent>(entity, out var mech) &&
-            mech.CurrentSelectedEquipment is { } equip &&
-            TryComp(equip, out gunComp))
-            yield return (equip, gunComp);
 
         // the gun (you are the gun)
         if (TryComp(entity, out gunComp))

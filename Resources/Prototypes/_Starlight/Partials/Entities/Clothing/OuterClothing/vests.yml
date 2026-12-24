@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: ClothingOuterWireVest
+  components:
+  - type: Contraband
+    tier: Tier1

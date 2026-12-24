@@ -1,0 +1,77 @@
+- type: entity
+  parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, IDCardStandard ]
+  id: NTNCMarineMedic
+  name: NanoTrasen navy corps marine medic's ID card
+  components:
+    - type: Sprite
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      layers:
+        - state: gold
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_top
+          color: "#134975"
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_bottom
+          color: "#0d304d"
+        - sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+          offset: -0.09375, 0.0625
+          state: medic
+    - type: Item
+      sprite: Objects/Misc/id_cards.rsi
+      heldPrefix: gold
+    - type: PresetIdCard
+      job: NTNCBlueShieldMedic
+    - type: NanoChatCard
+      listNumber: false
+
+- type: entity
+  parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, IDCardStandard ]
+  id: NTNCMarineSL
+  name: NanoTrasen navy corps marine squad leader's ID card
+  components:
+    - type: Sprite
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      layers:
+        - state: gold
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_top
+          color: "#134975"
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_bottom
+          color: "#0d304d"
+        - sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+          offset: -0.09375, 0.0625
+          state: sargeant
+    - type: Item
+      sprite: Objects/Misc/id_cards.rsi
+      heldPrefix: gold
+    - type: PresetIdCard
+      job: NTNCBlueShieldSL
+    - type: NanoChatCard
+      listNumber: false
+
+- type: entity
+  parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, IDCardStandard ]
+  id: NTNCMarineOfficer
+  name: NanoTrasen navy corps marine officer's ID card
+  components:
+    - type: Sprite
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      layers:
+        - state: gold
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_top
+          color: "#134975"
+        - sprite: Objects/Misc/id_cards.rsi
+          state: stripe_bottom
+          color: "#0d304d"
+        - sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+          offset: -0.09375, 0.0625
+          state: captain
+    - type: Item
+      sprite: Objects/Misc/id_cards.rsi
+      heldPrefix: gold
+    - type: PresetIdCard
+      job: NTNCBlueShieldOfficer
+    - type: NanoChatCard
+      listNumber: false
