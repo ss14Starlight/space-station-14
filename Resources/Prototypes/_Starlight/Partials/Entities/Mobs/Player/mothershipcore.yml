@@ -21,12 +21,6 @@
   - type: BorgChassis
     jobIconOverride: JobIconXenoborgMothership
     jobTitleOverride: chat-radio-mothership
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
   - type: Damageable
     damageContainer: Inorganic
   - type: Vocal

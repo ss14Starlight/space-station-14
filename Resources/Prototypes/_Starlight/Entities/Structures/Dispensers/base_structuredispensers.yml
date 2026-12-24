@@ -3,6 +3,7 @@
   id: ReagentDispenserBasePowerCell
   parent: ReagentDispenserBaseUnpowered
   components:
+  - type: StationAiWhitelist
   - type: ApcPowerReceiver
     needsPower: true
     powerLoad: 5 # Draw power for charging cell
@@ -28,9 +29,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
 
-        blacklist:
-          tags:
-          - MechReactor
 
 
 - type: entity

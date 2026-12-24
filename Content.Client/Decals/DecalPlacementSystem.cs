@@ -7,6 +7,7 @@ using Content.Shared.Decals;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
+using Robust.Client.Placement;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Prototypes;
@@ -86,7 +87,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
                 _placing = false;
                 return true;
             }, true))
-            .Bind(EngineKeyFunctions.EditorCancelPlace, new PointerStateInputCmdHandler(
+            .BindBefore(EngineKeyFunctions.EditorCancelPlace, new PointerStateInputCmdHandler( // Starlight, revert this when wizden makes a proper decal fix patch
             (session, coords, uid) =>
             {
                 if (!_active || _erasing)
@@ -104,7 +105,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
                 _erasing = false;
 
                 return true;
-            }, true)).Register<DecalPlacementSystem>();
+            }, true), typeof(PlacementSystem)).Register<DecalPlacementSystem>(); // Starlight, revert this when wizden makes a proper decal fix patch
 
         SubscribeLocalEvent<FillActionSlotEvent>(OnFillSlot);
         SubscribeLocalEvent<PlaceDecalActionEvent>(OnPlaceDecalAction);

@@ -18,7 +18,7 @@ public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverl
             return;
 
         var lxform = Transform(lights);
-        var txform = Transform(component.Target.Value);
+        if (!TryComp(component.Target.Value, out TransformComponent? txform)) return; // Starlight-edit: target may be deleted before the zap
 
         if (!lxform.Coordinates.TryDistance(EntityManager, txform.Coordinates, out var distance))
             return;

@@ -8,10 +8,8 @@
       state: eyes_night,
     }
   productEntity: CyberEyeNightVision
-  discountDownTo:
-    Telecrystal: 2
   cost:
-    Telecrystal: 4
+    Telecrystal: 2
   categories:
     - UplinkCybernetics
 
@@ -42,10 +40,8 @@
       state: nose_implant_scent,
     }
   productEntity: NoseImplantOlfactory
-  discountDownTo:
-    Telecrystal: 2
   cost:
-    Telecrystal: 4
+    Telecrystal: 2
   categories:
     - UplinkCybernetics
 
@@ -113,11 +109,8 @@
       state: eye_implant_syndicate,
     }
   productEntity: EyeImplantSyndie
-  discountCategory: rareDiscounts
-  discountDownTo:
-    Telecrystal: 2
   cost:
-    Telecrystal: 5
+    Telecrystal: 2
   categories:
     - UplinkCybernetics
 
@@ -144,7 +137,7 @@
     }
   productEntity: NukeOpRobotkit
   cost:
-    Telecrystal: 10
+    Telecrystal: 5
   categories:
     - UplinkCybernetics
 

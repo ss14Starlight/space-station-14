@@ -1,9 +1,5 @@
 using Content.Client.Stylesheets.Palette;
 using Content.Client.UserInterface.Controls;
-using Content.Shared.Mech;
-using Content.Shared.Mech.Components;
-using Content.Shared.Mech.Equipment.Components;
-using Content.Shared._Starlight.Mech.Equipment.EntitySystems;
 using Robust.Client.UserInterface;
 using Robust.Shared.Utility;
 using Content.Shared._Starlight.Weapons.Ranged.Ammo;

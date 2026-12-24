@@ -1,0 +1,19 @@
+light_mode unshaded;
+
+uniform highp vec4 outline_color;
+
+void fragment()
+{
+    highp vec2 pixel = TEXTURE_PIXEL_SIZE;
+    highp float center = texture2D(TEXTURE, UV).a;
+    highp float neighbor = 0.0;
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            neighbor = max(neighbor, texture2D(TEXTURE, UV + vec2(float(x), float(y)) * pixel).a);
+        }
+    }
+
+    // The source is the linked sprite's isolated layers, and the final pass uses premultiplied blending.
+    highp float edge = max(neighbor - center, 0.0) * outline_color.a;
+    COLOR = vec4(outline_color.rgb * edge, edge);
+}

@@ -247,11 +247,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         var facialHair = new Marking(profile.Appearance.FacialHairStyleId,
             new[] { facialHairColor }, profile.Appearance.FacialHairGlowing); //starlight
 
-        if (_markingManager.CanBeApplied(profile.Species, profile.Sex, hair, _prototypeManager))
+        if (_markingManager.CanBeApplied(profile.Species, profile.Sex, hair, _prototypeManager, profile.TraitPreferences)) // params changed by starlight
         {
             markings.AddBack(MarkingCategories.Hair, hair);
         }
-        if (_markingManager.CanBeApplied(profile.Species, profile.Sex, facialHair, _prototypeManager))
+        if (_markingManager.CanBeApplied(profile.Species, profile.Sex, facialHair, _prototypeManager, profile.TraitPreferences)) // params changed by starlight
         {
             markings.AddBack(MarkingCategories.FacialHair, facialHair);
         }

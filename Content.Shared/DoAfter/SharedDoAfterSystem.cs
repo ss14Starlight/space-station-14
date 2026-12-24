@@ -252,17 +252,30 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (args.DistanceTarget != null)
             args.NetDistanceTarget = GetNetEntity(args.DistanceTarget.Value); // Starlight-edit
 
+        // Starlight Start
         if (args.BreakOnMove)
         {
             doAfter.MovementEntity = _mover.GetEffectiveMover(args.User);
-            doAfter.UserPosition = Transform(doAfter.MovementEntity).Coordinates;
-        }
+            if (!TryComp(doAfter.MovementEntity, out TransformComponent? movementXform))
+            {
+                id = null;
+                return false;
+            }
 
-        if (args.Target != null && args.BreakOnMove)
-        {
-            var targetPosition = Transform(args.Target.Value).Coordinates;
-            doAfter.UserPosition.TryDistance(EntityManager, targetPosition, out doAfter.TargetDistance);
+            doAfter.UserPosition = movementXform.Coordinates;
+
+            if (args.Target != null)
+            {
+                if (!TryComp(args.Target.Value, out TransformComponent? targetXform))
+                {
+                    id = null;
+                    return false;
+                }
+
+                doAfter.UserPosition.TryDistance(EntityManager, targetXform.Coordinates, out doAfter.TargetDistance);
+            }
         }
+        // Starlight End
 
         doAfter.NetUserPosition = GetNetCoordinates(doAfter.UserPosition);
         doAfter.NetMovementEntity = GetNetEntity(doAfter.MovementEntity);
