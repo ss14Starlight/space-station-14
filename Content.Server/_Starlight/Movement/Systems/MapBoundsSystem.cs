@@ -12,7 +12,7 @@ public sealed partial class MapBoundsSystem : EntitySystem
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    [SubscribeLocalEvent<DebrisFeaturePlacerControllerComponent, PrePlaceDebrisFeatureEvent>]
+    [SubscribeLocalEvent]
     private void OnPrePlaceDebrisFeature(Entity<DebrisFeaturePlacerControllerComponent> ent, ref PrePlaceDebrisFeatureEvent args)
     {
         var map = _xform.GetMap(args.Coords);
@@ -24,7 +24,7 @@ public sealed partial class MapBoundsSystem : EntitySystem
             args.Handled = true;
     }
 
-    [SubscribeLocalEvent<TransformComponent, MoveEvent>]
+    [SubscribeLocalEvent]
     private void OnMovement(Entity<TransformComponent> ent, ref MoveEvent args)
     {
         var map = _xform.GetMap(args.NewPosition);
