@@ -1,3 +1,6 @@
+using Content.Client._Starlight.Wires;
+using Content.Shared._Starlight.CCVar;
+using Robust.Shared.Configuration;
 using System.Numerics;
 using Content.Client.Examine;
 using Content.Client.Resources;
@@ -540,6 +543,7 @@ namespace Content.Client.Wires.UI
                 };
 
                 Animation? animation = null;
+                var reducedFlashing = IoCManager.Resolve<IConfigurationManager>().GetCVar(StarlightCCVars.ReducedFlashing); // Starlight-edit
 
                 switch (data.State)
                 {
@@ -549,10 +553,10 @@ namespace Content.Client.Wires.UI
                     case StatusLightState.On:
                         break;
                     case StatusLightState.BlinkingFast:
-                        animation = _blinkingFast;
+                        animation = reducedFlashing ? _blinkingSlow : _blinkingFast; // Starlight-edit
                         break;
                     case StatusLightState.BlinkingSlow:
-                        animation = _blinkingSlow;
+                        animation = reducedFlashing ? ReducedFlashingWireAnimations.VerySlowBlink : _blinkingSlow; // Starlight-edit
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();

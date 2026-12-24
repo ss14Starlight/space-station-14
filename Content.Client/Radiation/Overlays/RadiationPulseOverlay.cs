@@ -60,6 +60,7 @@ namespace Content.Client.Radiation.Overlays
                 shd?.SetParameter("renderScale", viewport.RenderScale);
                 shd?.SetParameter("positionInput", tempCoords);
                 shd?.SetParameter("range", instance.Range);
+                shd?.SetParameter("soften", SoftenPulses ? 1f : 0f); // Starlight-edit
                 var life = (_gameTiming.RealTime - instance.Start).TotalSeconds / instance.Duration;
                 shd?.SetParameter("life", (float)life);
 

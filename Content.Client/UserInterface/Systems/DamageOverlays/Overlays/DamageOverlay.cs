@@ -129,7 +129,7 @@ public sealed partial class DamageOverlay : Overlay
             var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
             var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
 
-            var pulse = MathF.Max(0f, MathF.Sin(adjustedTime));
+            var pulse = GetPulse(adjustedTime);
 
             _bruteShader.SetParameter("time", pulse);
             _bruteShader.SetParameter("color", new Vector3(1f, 0f, 0f));
@@ -205,7 +205,7 @@ public sealed partial class DamageOverlay : Overlay
             var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
             var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
 
-            var pulse = MathF.Max(0f, MathF.Sin(time));
+            var pulse = GetPulse(time);
 
             // If in crit then just fix it; also pulse it very occasionally so they can see more.
             _critShader.SetParameter("time", pulse);
