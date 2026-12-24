@@ -6,9 +6,9 @@
   materials:
      Steel: 250
      Glass: 500
-     Plastic: 350
+     Plastic: 450
      Cloth: 300
-     Plasteel: 850
+     Plasteel: 950
 
 - type: latheRecipe
   id: SpearSteelTA
@@ -83,7 +83,8 @@
   completetime: 120
   materials:
     Cloth: 600
-    Plasteel: 950
+    Plasteel: 1150
+    Steel : 1500
 
 - type: latheRecipe
   id: KnuckleDustersTA

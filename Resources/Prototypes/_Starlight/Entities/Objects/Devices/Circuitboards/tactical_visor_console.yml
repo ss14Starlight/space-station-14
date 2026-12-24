@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: TacticalVisorAdministrationCircuitboard
+  name: visor administration console board
+  description: A computer circuit board for a visor administration console.
+  components:
+  - type: ComputerBoard
+    prototype: ComputerTacticalVisorAdministration

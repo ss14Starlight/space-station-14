@@ -1,0 +1,4 @@
+- type: !PartialOnly entity
+  id: ChemMaster
+  components:
+  - type: StationAiWhitelist

@@ -6,6 +6,7 @@ using Content.Shared.Standing;
 using Content.Shared.Storage;
 using Content.Shared.Throwing;
 using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Storage;
 
@@ -13,6 +14,7 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
 {
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -67,6 +69,10 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
     /// </summary>
     private void SpitOutMouth(EntityUid uid, MouthStorageComponent component)
     {
+        // Don't empty the mouth while reading a server update. The server tells us if it really happens.
+        if (_timing.ApplyingState)
+            return;
+
         // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
         if (component.MouthId == null ||
             !TryComp<StorageComponent>(component.MouthId.Value, out var storage) ||

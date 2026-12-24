@@ -296,7 +296,12 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         return new(color.RByte, color.GByte, color.BByte);
     }
 
-    public static HumanoidCharacterAppearance EnsureValid(HumanoidCharacterAppearance appearance, string species, Sex sex)
+// Starlight modified parameters
+    public static HumanoidCharacterAppearance EnsureValid(
+        HumanoidCharacterAppearance appearance,
+        string species,
+        Sex sex,
+        IReadOnlySet<string>? traits = null)
     {
         var hairStyleId = appearance.HairStyleId;
         var facialHairStyleId = appearance.FacialHairStyleId;
@@ -342,6 +347,11 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         {
             markingSet = new MarkingSet(appearance.Markings, speciesProto.MarkingPoints, markingManager, proto);
             markingSet.EnsureValid(markingManager);
+
+// Starlight block
+            if (traits != null)
+                markingSet.EnsureTraitBlacklist(traits, markingManager);
+// End Starlight block
 
             var strategy = proto.Index(speciesProto.SkinColoration).Strategy;
             skinColor = strategy.EnsureVerified(skinColor);

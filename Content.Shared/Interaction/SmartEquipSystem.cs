@@ -152,6 +152,15 @@ public sealed partial class SmartEquipSystem : EntitySystem
         // case 2 (storage item):
         if (TryComp<StorageComponent>(slotItem, out var storage))
         {
+            // Starlight Start - Allows overide to prioritize equiping over drawing from storage
+            if (handItem == null && TryComp<SwitchableQuickDrawComponent>(slotItem, out var quickDraw) && quickDraw.ForceQuickDraw)
+            {
+                _inventory.TryUnequip( uid, equipmentSlot, inventory: inventory, predicted: true, checkDoafter: true);
+
+                _hands.TryPickup(uid, slotItem, handsComp: hands);
+                return;
+            }
+            // Starlight End
             switch (handItem)
             {
                 case null when storage.Container.ContainedEntities.Count == 0:
