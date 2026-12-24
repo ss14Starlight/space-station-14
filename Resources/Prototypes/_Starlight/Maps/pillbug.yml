@@ -12,7 +12,7 @@
           mapNameTemplate: '{0} Pillbug {1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
-            prefixCreator: 'OT'
+            prefixCreator: '-OT'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/_Starlight/Shuttles/Evac/emergency_ming.yml
         - type: StationJobs

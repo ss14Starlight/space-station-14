@@ -4,7 +4,7 @@ meta:
   engineVersion: 299.1.0
   forkId: ""
   forkVersion: ""
-  time: 12/23/2026 17:23:38
+  time: 12/23/2026 17:44:41
   entityCount: 34110
 maps:
 - 1
@@ -4414,10 +4414,15 @@ entities:
             2703: -9,16
             2704: -9,17
             2705: -13,18
-            2717: -24,17
             3730: -18,13
             3779: -35,6
             3782: -35,9
+        - node:
+            zIndex: 1
+            id: halfewhite
+            color: '#DE3A3A96'
+          decals:
+            2717: -24,17
         - node:
             id: halfewhite
             color: '#EFB34196'
