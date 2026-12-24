@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: ComputerTechnologyDiskTerminal
+  parent: BaseComputerAiAccess
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

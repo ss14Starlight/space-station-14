@@ -182,30 +182,6 @@
     - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorMiningWeaponMechIndustrialKineticAccelerator
-  productEntity: WeaponMechIndustrialKineticAccelerator
-  cost:
-    MiningTicket: 400
-  categories:
-  - MiningEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorMiningWeaponMechMelleDrill
-  productEntity: WeaponMechMelleDrill
-  cost:
-    MiningTicket: 400
-  categories:
-  - MiningEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
   id: VendorMiningFloodlight
   productEntity: Floodlight
   cost:

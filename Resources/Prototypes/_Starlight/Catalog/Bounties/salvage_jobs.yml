@@ -216,22 +216,6 @@
           - DragonMeat
 
 - type: cargoBounty
-  id: BountySalvageReactor
-  reward: 50
-  tickets: 900
-  description: bounty-description-salvage-reactor
-  group: SalvageJobTier3
-  sprite:
-    sprite: _Starlight/Objects/Power/mech_reactors.rsi
-    state: cavalier
-  entries:
-    - name: bounty-item-reactor
-      amount: 2
-      whitelist:
-        tags:
-          - MechReactorExpedition
-
-- type: cargoBounty
   id: BountySalvageAKMS
   reward: 50
   tickets: 1100
@@ -247,3 +231,34 @@
         tags:
           - CommieAdvancedWeapon
 
+- type: cargoBounty
+  id: BountySalvageXeno
+  reward: 50
+  tickets: 2000
+  description: bounty-description-salvage-xenos
+  group: SalvageJobTier3
+  sprite:
+    sprite: _Starlight/Mobs/Aliens/Xenos/xenoempress.rsi
+    state: alive
+  entries:
+    - name: bounty-item-xenos
+      amount: 10
+      whitelist:
+        tags:
+          - HiveMember
+
+- type: cargoBounty
+  id: BountySalvageXenoOmelette
+  reward: 50
+  tickets: 2000
+  description: bounty-description-salvage-xeno-omelette
+  group: SalvageJobTier3
+  sprite:
+    sprite: _Starlight/Objects/Consumable/Food/xeno_omelette.rsi
+    state: Xeno_Omelette
+  entries:
+    - name: bounty-item-xeno-omelette
+      amount: 10
+      whitelist:
+        tags:
+          - XenoOmelette

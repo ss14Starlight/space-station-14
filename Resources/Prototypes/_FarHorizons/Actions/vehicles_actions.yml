@@ -67,10 +67,10 @@
     useDelay: 1
     itemIconStyle: NoItem
     icon:
-      sprite: Interface/Actions/actions_mecha.rsi
+      sprite: _Starlight/Interface/Actions/actions_mech.rsi
       state: mech_internals_off
     iconOn:
-      sprite: Interface/Actions/actions_mecha.rsi
+      sprite: _Starlight/Interface/Actions/actions_mech.rsi
       state: mech_internals_on
   - type: InstantAction
     event: !type:VehicleFanToggle

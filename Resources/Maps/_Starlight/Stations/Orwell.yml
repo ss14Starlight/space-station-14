@@ -4,8 +4,8 @@ meta:
   engineVersion: 295.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/02/2026 17:24:36
-  entityCount: 37629
+  time: 12/17/2026 23:31:20
+  entityCount: 37639
 maps:
 - 1
 grids:
@@ -12051,7 +12051,7 @@ entities:
       pos: -57.5,40.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -193261.08
+      secondsUntilStateChange: -194097.48
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12541,7 +12541,7 @@ entities:
       invokeCounter: 1
     - type: Door
       state: Opening
-      secondsUntilStateChange: -330100.34
+      secondsUntilStateChange: -330936.75
     - type: DeviceLinkSource
       linkedPorts:
         279:
@@ -13600,7 +13600,7 @@ entities:
       pos: 44.5,6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -56203.355
+      secondsUntilStateChange: -57039.77
     - type: AccessReader
       accessListsOriginal: []
       access:
@@ -14500,7 +14500,7 @@ entities:
       pos: 18.5,-1.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -219057.45
+      secondsUntilStateChange: -219893.86
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -14511,7 +14511,7 @@ entities:
       pos: 17.5,-1.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -219052.39
+      secondsUntilStateChange: -219888.8
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -37914,12 +37914,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 31.5,-16.5
-  - uid: 1319
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 36.5,-17.5
   - uid: 1320
     components:
     - type: Transform
@@ -37963,12 +37957,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 32.5,-17.5
-  - uid: 1327
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 36.5,-19.5
   - uid: 1328
     components:
     - type: Transform
@@ -37989,12 +37977,6 @@ entities:
       pos: 24.5,-17.5
 - proto: BenchBlueComfyMiddle
   entities:
-  - uid: 1331
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 36.5,-18.5
   - uid: 1332
     components:
     - type: Transform
@@ -39544,6 +39526,12 @@ entities:
     - type: Transform
       parent: 2
       pos: 38.5,3.5
+  - uid: 36810
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 59.5,0.5
 - proto: ButtonFrameExit
   entities:
   - uid: 1573
@@ -101970,7 +101958,7 @@ entities:
       pos: 44.5,9.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -53570.957
+      secondsUntilStateChange: -54407.37
   - uid: 13376
     components:
     - type: Transform
@@ -101978,7 +101966,7 @@ entities:
       pos: 44.5,8.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -53570.555
+      secondsUntilStateChange: -54406.97
 - proto: CurtainsGreenOpen
   entities:
   - uid: 13377
@@ -188017,6 +188005,13 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 0.20341945,-58.34797
+- proto: MilkCrate
+  entities:
+  - uid: 36818
+    components:
+    - type: Transform
+      parent: 32590
+      pos: 7.5,10.5
 - proto: MiniGravityGeneratorCircuitboard
   entities:
   - uid: 138
@@ -206276,6 +206271,19 @@ entities:
       nameSet: True
     - type: Fixtures
       fixtures: {}
+  - uid: 36809
+    components:
+    - type: MetaData
+      name: Button that does nothing
+      desc: How it feels to report security officers to the IAA.
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 59.5,0.5
+    - type: Fixtures
+      fixtures: {}
+    missingComponents:
+    - DeviceLinkSource
 - proto: SignalControlledValve
   entities:
   - uid: 26503
@@ -210037,6 +210045,72 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.5,-27.5
+- proto: SpawnVehicleMotorcycle
+  entities:
+  - uid: 36816
+    components:
+    - type: Transform
+      parent: 32590
+      rot: 3.141592653589793 rad
+      pos: 22.5,-1.5
+- proto: SpawnVehicleScooterElectric
+  entities:
+  - uid: 36813
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -14.5,-31.5
+- proto: SpawnVehicleScooterElectricCommand
+  entities:
+  - uid: 36811
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 66.5,-11.5
+- proto: SpawnVehicleScooterElectricSecurity
+  entities:
+  - uid: 36812
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -17.5,2.5
+- proto: SpawnVehicleWheelchair
+  entities:
+  - uid: 1319
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 36.5,-19.5
+  - uid: 1327
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 36.5,-17.5
+  - uid: 1331
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 36.5,-18.5
+- proto: SpawnVehicleWheelchairBlue
+  entities:
+  - uid: 36814
+    components:
+    - type: Transform
+      parent: 2
+      pos: 40.5,-19.5
+- proto: SpawnVehicleWheelchairRedFolded
+  entities:
+  - uid: 36815
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,6.5
 - proto: Speaker
   entities:
   - uid: 27036
@@ -219068,6 +219142,11 @@ entities:
       pos: 44.638683,57.44429
 - proto: VisitorServiceWorkerSpawner
   entities:
+  - uid: 36817
+    components:
+    - type: Transform
+      parent: 32590
+      pos: 6.5,3.5
   - uid: 37328
     components:
     - type: Transform

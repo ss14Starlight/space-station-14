@@ -380,7 +380,13 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         // Starlight-start
         foreach (var grid in gridData.Values)
-            _aftermath.OnExplosionSpawned(grid.Grid, grid.TileLists, iterationIntensity);
+            _aftermath.OnExplosionSpawned(
+                visualEnt,
+                grid.Grid,
+                grid.TileLists,
+                iterationIntensity,
+                queued.Proto.SmokeAmountMultiplier,
+                queued.Proto.SmokeUntilExplosionFinished);
 
         //For whatever bloody reason, sound system requires ENTITY coordinates.
         var mapEntityCoords = _transformSystem.ToCoordinates(_map.GetMap(pos.MapId), pos);

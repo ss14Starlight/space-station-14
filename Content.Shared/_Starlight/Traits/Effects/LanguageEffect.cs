@@ -1,4 +1,6 @@
 using Content.Shared._Starlight.Language.Systems;
+using Content.Shared.Mind;
+using Content.Shared.Roles.Jobs;
 
 namespace Content.Shared._Starlight.Traits.Effects;
 
@@ -33,16 +35,23 @@ public sealed partial class LanguageEffect : BaseTraitEffect
 
     public override void Apply(TraitEffectContext ctx)
     {
+        var mindSystem = ctx.EntMan.System<SharedMindSystem>();
+        var jobSystem = ctx.EntMan.System<SharedJobSystem>();
+
         if (!ctx.EntMan.EntitySysManager.TryGetEntitySystem(out SharedLanguageSystem? language))
             return;
 
-        if (RemoveLanguagesSpoken is not null)
-            foreach (var lang in RemoveLanguagesSpoken)
-                language.RemoveLanguage(ctx.Player, lang, true, false);
+        // Skip removal for librarians so as to not fuck with their ability
+        // to speak and understand every language.
+        if (!(mindSystem.GetMind(ctx.Player) is { } mind && jobSystem.MindTryGetJob(mind, out var job) && job.ID == "Librarian")){
+            if (RemoveLanguagesSpoken is not null)
+                foreach (var lang in RemoveLanguagesSpoken)
+                    language.RemoveLanguage(ctx.Player, lang, true, false);
 
-        if (RemoveLanguagesUnderstood is not null)
-            foreach (var lang in RemoveLanguagesUnderstood)
-                language.RemoveLanguage(ctx.Player, lang, false, true);
+            if (RemoveLanguagesUnderstood is not null)
+                foreach (var lang in RemoveLanguagesUnderstood)
+                    language.RemoveLanguage(ctx.Player, lang, false, true);
+        }
 
         if (LanguagesSpoken is not null)
             foreach (var lang in LanguagesSpoken)

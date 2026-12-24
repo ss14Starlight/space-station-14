@@ -1,0 +1,19 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Offsets derived from the equipped-EYES-dog sprites by Sparlight (GitHub)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "load": {
+        "srgb": false
+    },
+    "states": [
+        {
+            "name": "eyes",
+            "directions": 4,
+            "copyright": "Offsets derived from the equipped-EYES-dog sprites by Sparlight (GitHub)"
+        }
+    ]
+}

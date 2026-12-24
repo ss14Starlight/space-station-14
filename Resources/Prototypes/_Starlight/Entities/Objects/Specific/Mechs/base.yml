@@ -1,0 +1,160 @@
+- type: entity
+  id: BaseMech
+  abstract: true
+  components:
+  - type: Mech
+  - type: Vehicle
+    transferDamage: false
+    requiresHands: false
+    operatorWhitelist:
+      components:
+      - HumanoidAppearance
+  - type: ContainerVehicle
+    containerId: mech-pilot-slot
+  - type: ContainerVehicleEntry
+    entryDelay: 3
+    exitDelay: 5
+  - type: InputMover
+  - type: MobMover
+    stepSoundMoveDistanceWalking: 2.5
+    stepSoundMoveDistanceRunning: 3.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 2.5
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: GravityAffected
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: DoAfter
+  - type: ActionsContainer
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: false
+  - type: PowerCellDraw
+    drawRate: 0.5
+    enabled: false
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+  - type: ContainerContainer
+    containers:
+      mech-pilot-slot: !type:ContainerSlot
+      mech-equipment: !type:Container
+      cell_slot: !type:ContainerSlot
+      actions: !type:Container { showEnts: false }
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Repairable
+    damageValue: -15
+    doAfterDelay: 2
+    fuelCost: 2
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/_Starlight/Mechs/mechmove03.ogg
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  parent: BaseItem
+  id: BaseMechEquipment
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Mechs/Equipment/mecha_equipment.rsi
+  - type: Item
+    sprite: _Starlight/Objects/Specific/Mechs/Equipment/mecha_equipment.rsi
+    size: Huge
+    inhandVisuals:
+      left:
+      - state: inhand-left-big
+      right:
+      - state: inhand-right-big
+  - type: MechEquipment
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  id: BaseMechPart
+  abstract: true
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: CollisionWake
+  - type: TileFrictionModifier
+    modifier: 0.5
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 100
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  - type: Pullable
+  - type: GuideHelp
+    guides:
+    - Robotics
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: BaseMechWreck
+  abstract: true
+  name: mech wreck
+  description: Remains of a destroyed mech. It can still be cut up for scrap.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Pullable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

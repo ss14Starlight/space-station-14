@@ -42,7 +42,6 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -59,8 +58,6 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         base.Initialize();
 
         SubscribeLocalEvent<EvacShuttleLeftEvent>(OnShuttleEvac); // for no more finale once the evac shuttle leaves
-        SubscribeLocalEvent<MonumentComponent, InteractUsingEvent>(OnInfuseHeldEntropy);
-        SubscribeLocalEvent<MonumentComponent, GetVerbsEvent<AlternativeVerb>>(AddInfuseEntropyVerb);
     }
 
     public override void Update(float frameTime) // This Update() can fit so much functionality in it
@@ -186,7 +183,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
             QueueDel(collider);
         }
 
-        if (ent.Comp.Monument is null)
+        if (ent.Comp.Monument is null || !Exists(ent.Comp.Monument))
             return;
 
         var xform = Transform(ent);
@@ -214,65 +211,8 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
     public void UpdateMonumentProgress(Entity<MonumentComponent> ent, Entity<CosmicCultRuleComponent> cult)
         => ent.Comp.CurrentProgress = ent.Comp.TotalEntropy + (cult.Comp.TotalCult * _config.GetCVar(StarlightCCVars.CosmicCultistEntropyValue));
 
-    private void AddInfuseEntropyVerb(Entity<MonumentComponent> uid, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!args.CanComplexInteract)
-            return;
-        if (TryComp<CosmicCultComponent>(args.User, out var cultComp) && cultComp.EntropyStored > 0)
-        {
-            var who = args.User;
-            AlternativeVerb infuse = new()
-            {
-                Text = Loc.GetString("verb-infuse-entropy"),
-                Message = Loc.GetString("verb-infuse-entropy-description"),
-                Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Starlight/CosmicCult/Icons/objectives.rsi"),"siphon"),
-                Act = () => AddEntropy(uid, (who, cultComp))
-            };
-            args.Verbs.Add(infuse);
-        }
-    }
-
-    private void OnInfuseHeldEntropy(Entity<MonumentComponent> uid, ref InteractUsingEvent args)
-    {
-        if (!HasComp<CosmicEntropyMoteComponent>(args.Used) || !TryComp<CosmicCultComponent>(args.User, out var cultComp) || !uid.Comp.Enabled || args.Handled)
-        {
-            _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-unavailable"), args.User, args.User);
-            return;
-        }
-        args.Handled = AddEntropy(uid, args.Used, (args.User, cultComp));
-    }
-
-    /// <summary>
-    /// Method for adding the Cultist's internal Entropy to The Monument.
-    /// </summary>
-    private bool AddEntropy(Entity<MonumentComponent> monument, Entity<CosmicCultComponent> cultist)
-    {
-        _audio.PlayEntity(_audio.ResolveSound(monument.Comp.InfusionSFX), cultist, monument);
-        _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-inserted", ("count", cultist.Comp.EntropyStored)), cultist, cultist);
-        monument.Comp.TotalEntropy += cultist.Comp.EntropyStored;
-        cultist.Comp.EntropyStored = 0;
-        Dirty(cultist, cultist.Comp);
-        _cosmicRule.UpdateCultData(monument);
-        return true;
-    }
-
-    /// <summary>
-    /// Method for adding itemized Entropy to The Monument.
-    /// </summary>
-    private bool AddEntropy(Entity<MonumentComponent> monument, EntityUid entropy, Entity<CosmicCultComponent> cultist)
-    {
-        var quant = TryComp<StackComponent>(entropy, out var stackComp) ? stackComp.Count : 1;
-        monument.Comp.TotalEntropy += quant;
-        cultist.Comp.EntropyBudget += quant;
-
-        Dirty(cultist, cultist.Comp);
-        _cosmicRule.UpdateCultData(monument);
-
-        _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-inserted", ("count", quant)), cultist, cultist);
-        _audio.PlayEntity(_audio.ResolveSound(monument.Comp.InfusionSFX), cultist, monument);
-        QueueDel(entropy);
-        return true;
-    }
+    protected override void AfterInfuse(Entity<MonumentComponent> monument)
+        => _cosmicRule.UpdateCultData(monument);
 
     public void UpdateMonumentAppearance(Entity<MonumentComponent> ent, bool tierUp) // this is kinda awful, but it works, and i've seen worse. improve it at thine leisure
     {

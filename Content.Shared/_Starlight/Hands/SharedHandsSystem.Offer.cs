@@ -132,11 +132,12 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
         if (popups ?? true)
         {
-            if (handsComp.OfferItem is not null)
+            // Localizing a deleted entity is not safe, so skip the popup if the item is gone.
+            if (handsComp.OfferItem is not null && Exists(handsComp.OfferItem))
             {
                 if (handsComp.ReceivingOffer)
                 {
-                    if (handsComp.OfferTarget is not null)
+                    if (handsComp.OfferTarget is not null && Exists(handsComp.OfferTarget))
                         _popupSystem.PopupEntity(Loc.GetString("unoffer-target", ("item", handsComp.OfferItem), ("user", handsComp.OfferTarget)), handsComp.OfferTarget.Value, uid);
                 }
                 else
@@ -154,10 +155,20 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
     private void OnMove(EntityUid uid, HandsComponent handsComp, MoveEvent args)
     {
-        if (handsComp.OfferTarget is null || TransformSystem.InRange(args.NewPosition, Transform(handsComp.OfferTarget.Value).Coordinates, 2f))
+        if (handsComp.OfferTarget is not { } offerTarget)
             return;
 
-        EndOffer(handsComp.OfferTarget.Value);
+        // The other person can be deleted mid-offer, so never look up their transform unguarded.
+        if (!TryComp(offerTarget, out TransformComponent? targetXform))
+        {
+            EndOffer(uid, handsComp, false);
+            return;
+        }
+
+        if (TransformSystem.InRange(args.NewPosition, targetXform.Coordinates, 2f))
+            return;
+
+        EndOffer(offerTarget);
         EndOffer(uid, handsComp);
     }
 

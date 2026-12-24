@@ -55,6 +55,13 @@
 - type: !PartialOnly entity
   id: MobCorgiSmart
   components:
+  - type: Inventory
+    displacements:
+      eyes: # Fits eyewear that has no dog states of its own
+        sizeMaps:
+          32:
+            sprite: _Starlight/Mobs/Pets/corgi_displacement.rsi
+            state: eyes
   - type: AntagTarget
   - type: CosmicStarMarkOffset
     south: 0.03,-0.1
@@ -116,3 +123,28 @@
   id: MobGiantSpiderAngry
   components:
   - type: PacifismAllowedTarget
+
+- type: !PartialOnly entity
+  id: MobCorgiBaseTemplate
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_corgi
+
+- type: !PartialOnly entity
+  id: MobCorgiPuppy
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_puppy
+
+# Human face, so it gets the human pie.
+- type: !PartialOnly entity
+  id: SparlightMobUristMcCorgi
+  components:
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_urist
