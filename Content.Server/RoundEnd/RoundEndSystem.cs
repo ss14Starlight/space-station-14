@@ -110,8 +110,8 @@ namespace Content.Server.RoundEnd
 
             LastCountdownStart = null;
             ExpectedCountdownEnd = null;
-            SetAutoCallTime();
             _autoCalledBefore = false;
+            SetAutoCallTime();
             RaiseLocalEvent(RoundEndSystemChangedEvent.Default);
 
             StartTimerOnRestart = true; // Starlight
