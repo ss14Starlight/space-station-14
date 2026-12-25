@@ -1,13 +1,6 @@
 Entries:
 - author: OJG
   changes:
-  - message: (Refinery) Updated station radio equipment.
-    type: Tweak
-  id: 411220
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
   - message: (Refinery) Rearranged lights and cameras in the AI core.
     type: Tweak
   id: 411221
@@ -2799,4 +2792,11 @@ Entries:
   id: 411619
   time: '2026-12-25T22:09:35.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: JustMyselfUwU
+  changes:
+  - message: Added the ability to slap people when holding gloves.
+    type: Add
+  id: 411620
+  time: '2026-12-25T22:09:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7918
 Order: -1
