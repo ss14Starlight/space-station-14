@@ -164,8 +164,8 @@ namespace Content.IntegrationTests.Tests
                     {
                         // ExplosionSystem keeps active visuals until it has finished processing the explosion.
                         if (!existingEntities.Contains(uid) &&
-                            (!entityMan.HasComponent<ExplosionVisualsComponent>(uid) ||
-                             entityMan.HasComponent<TimedDespawnComponent>(uid)))
+                            (!entityMan.HasComponent<ExplosionVisualsComponent>(uid)
+                                || entityMan.HasComponent<TimedDespawnComponent>(uid)))
                             entitiesToDelete.Add((uid, metadata));
                     }
 
