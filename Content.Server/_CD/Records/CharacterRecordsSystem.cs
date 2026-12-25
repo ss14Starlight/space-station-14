@@ -1,4 +1,6 @@
 using Content.Server.StationRecords.Systems;
+using Content.Server.Station.Systems;
+using Content.Server._CD.Records.Consoles;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
@@ -22,6 +24,10 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StationRecordsSystem _records = default!;
+
+    #region Starlight
+    [Dependency] private StationSystem _station = default!;
+    #endregion
 
     /// <summary>
     /// Used when no usable species information is available.
@@ -59,8 +65,18 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
             changed = true;
         }
 
-        if (changed)
-            RaiseLocalEvent(station, new CharacterRecordsModifiedEvent());
+        if (!changed)
+            return;
+
+        RaiseLocalEvent(station, new CharacterRecordsModifiedEvent());
+
+        // The station owns the records, but the UI event is handled on each console.
+        var query = EntityQueryEnumerator<CharacterRecordConsoleComponent>();
+        while (query.MoveNext(out var console, out _))
+        {
+            if (console != station && _station.GetOwningStation(console) == station)
+                RaiseLocalEvent(console, new CharacterRecordsModifiedEvent());
+        }
     }
     #endregion
 
