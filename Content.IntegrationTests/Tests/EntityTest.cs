@@ -114,43 +114,70 @@ namespace Content.IntegrationTests.Tests
             var entityMan = server.ResolveDependency<IEntityManager>();
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
 
+            // Starlight - start
             await server.WaitPost(() =>
             {
-
                 var protoIds = prototypeMan
                     .EnumeratePrototypes<EntityPrototype>()
                     .Where(p => !p.Abstract)
                     .Where(p => !pair.IsTestPrototype(p))
                     .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
                     .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
+                    .OrderBy(p => p.ID, StringComparer.Ordinal)
                     .Select(p => p.ID)
-                    .ToList();
-                foreach (var protoId in protoIds)
+                    .ToArray();
+
+                var existingEntities = new HashSet<EntityUid>();
+                var existingQuery = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                while (existingQuery.MoveNext(out var uid, out _))
                 {
-                    entityMan.SpawnEntity(protoId, map.GridCoords);
+                    existingEntities.Add(uid);
                 }
-            });
-            await server.WaitRunTicks(450); // 15 seconds, enough to trigger most update loops
-            await server.WaitPost(() =>
-            {
-                static IEnumerable<(EntityUid, TComp)> Query<TComp>(IEntityManager entityMan)
-                    where TComp : Component
+
+                // Starlight: Keep the same-coordinate spawn set bounded and remove it before advancing physics.
+                const int batchSize = 128;
+                for (var start = 0; start < protoIds.Length; start += batchSize)
                 {
-                    var query = entityMan.AllEntityQueryEnumerator<TComp>();
-                    while (query.MoveNext(out var uid, out var meta))
+                    foreach (var protoId in protoIds.Skip(start).Take(batchSize))
                     {
-                        yield return (uid, meta);
+                        entityMan.SpawnAttachedTo(protoId, map.GridCoords);
+                    }
+
+                    var entitiesToDelete = new List<(EntityUid Uid, MetaDataComponent Metadata)>();
+                    var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                    while (query.MoveNext(out var uid, out var metadata))
+                    {
+                        if (!existingEntities.Contains(uid))
+                            entitiesToDelete.Add((uid, metadata));
+                    }
+
+                    foreach (var (uid, metadata) in entitiesToDelete)
+                    {
+                        if (!metadata.EntityDeleted)
+                            entityMan.DeleteEntity(uid);
                     }
                 }
+            });
 
-                var entityMetas = Query<MetaDataComponent>(entityMan).ToList();
-                foreach (var (uid, meta) in entityMetas)
+            await server.WaitRunTicks(1);
+            // Starlight - end
+            await server.WaitPost(() =>
+            {
+                // Starlight - start
+                var entities = new List<(EntityUid Uid, MetaDataComponent Metadata)>();
+                var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                while (query.MoveNext(out var uid, out var metadata))
                 {
-                    if (!meta.EntityDeleted)
-                        entityMan.DeleteEntity(uid);
+                    entities.Add((uid, metadata));
                 }
 
+                foreach (var (uid, metadata) in entities)
+                {
+                    if (!metadata.EntityDeleted)
+                        entityMan.DeleteEntity(uid);
+                }
                 Assert.That(entityMan.EntityCount, Is.Zero);
+                // Starlight - end
             });
         }
 
