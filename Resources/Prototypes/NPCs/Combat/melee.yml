@@ -115,7 +115,7 @@
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             shutdownState: PlanFinished
-            pathfindInPlanning: false # Starlight
+            pathfindInPlanning: true
             removeKeyOnFinish: false
             brakeMaxVelocity: null # Starlight: Don't try to brake
             targetKey: TargetCoordinates
