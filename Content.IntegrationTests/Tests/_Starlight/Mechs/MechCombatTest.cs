@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Linq;
+using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._Starlight.Mechs;
 using Content.Server.Power.EntitySystems;
@@ -14,7 +15,9 @@ using Content.Shared.MouseRotator;
 using Content.Shared.Movement.Components;
 using Content.Shared.PowerCell;
 using Content.Shared.Vehicle.Systems;
+using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
+using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
 
@@ -92,6 +95,70 @@ public sealed class MechCombatTest : InteractionTest
         await RunTicks(5);
 
         await Server.WaitAssertion(() => Assert.That(Server.System<GunSystem>().TryGetGun(SPlayer, out _), Is.False));
+    }
+
+    [Test]
+    public async Task PilotSightUsesSelectedWeapon()
+    {
+        await SpawnTarget("MechGygaxFilled");
+        var mech = STarget!.Value;
+        await RunTicks(5);
+
+        await Client.WaitAssertion(() =>
+            Assert.That(Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon(), Is.Null));
+
+        await Server.WaitAssertion(() => Assert.That(Server.System<VehicleSystem>().TryEnter(mech, SPlayer), Is.True));
+        await RunTicks(5);
+
+        await Client.WaitAssertion(() =>
+        {
+            var weapon = Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon();
+            Assert.That(CEntMan.HasComponent<GunComponent>(weapon), Is.True);
+        });
+
+        await Server.WaitPost(() =>
+        {
+            var comp = SEntMan.GetComponent<MechComponent>(mech);
+            while (comp.SelectedEquipment != null)
+            {
+                Server.System<MechSystem>().CycleEquipment((mech, comp));
+            }
+        });
+        await RunTicks(5);
+
+        await Client.WaitAssertion(() =>
+            Assert.That(Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon(), Is.EqualTo(ToClient(mech))));
+    }
+
+    [Test]
+    public async Task PunchLungesMechWithoutCopyingItsSprite()
+    {
+        await SpawnTarget("MechGygaxFilled");
+        var mech = STarget!.Value;
+        await RunTicks(5);
+
+        await Server.WaitAssertion(() => Assert.That(Server.System<VehicleSystem>().TryEnter(mech, SPlayer), Is.True));
+        await RunTicks(5);
+
+        await Client.WaitAssertion(() =>
+        {
+            var cMech = ToClient(mech);
+            var melee = CEntMan.GetComponent<MeleeWeaponComponent>(cMech);
+            var before = CEntMan.GetEntities().ToHashSet();
+
+            Client.System<SharedMeleeWeaponSystem>()
+                .DoLunge(CPlayer, cMech, melee.Angle, new Vector2(1f, 0f), melee.WideAnimation);
+
+            var animations = Client.System<AnimationPlayerSystem>();
+            var arc = CEntMan.GetEntities().Single(e => !before.Contains(e));
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(animations.HasRunningAnimation(cMech, "melee-lunge"), Is.True);
+                Assert.That(animations.HasRunningAnimation(CPlayer, "melee-lunge"), Is.False);
+                Assert.That(CEntMan.GetComponent<SpriteComponent>(arc).BaseRSI?.Path,
+                    Is.Not.EqualTo(CEntMan.GetComponent<SpriteComponent>(cMech).BaseRSI?.Path));
+            }
+        });
     }
 
     [Test]

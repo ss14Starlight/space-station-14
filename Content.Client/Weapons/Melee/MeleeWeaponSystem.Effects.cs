@@ -25,16 +25,18 @@ public sealed partial class MeleeWeaponSystem
 
         var lunge = GetLungeAnimation(localPos);
 
+        // Starlight-start
+        var originEntity = GetOriginEntity(user);
+
         // Stop any existing lunges on the user.
-        _animation.Stop(user, MeleeLungeKey);
-        _animation.Play(user, lunge, MeleeLungeKey);
+        _animation.Stop(originEntity, MeleeLungeKey);
+        _animation.Play(originEntity, lunge, MeleeLungeKey);
+        // Starlight-end
 
         if (localPos == Vector2.Zero || animation == null)
             return;
 
         // Starlight Begin - Mech wideswing
-        var originEntity = GetOriginEntity(user);
-
         if (!TryComp(originEntity, out TransformComponent? userXform) || userXform.MapID == MapId.Nullspace)
             return;
         // Starlight End
@@ -60,6 +62,7 @@ public sealed partial class MeleeWeaponSystem
             if (arcComponent.Animation != WeaponArcAnimation.None)
             {
                 if (user != weapon
+                    && originEntity != weapon
                     && TryComp(weapon, out SpriteComponent? weaponSpriteComponent))
                     _sprite.CopySprite((weapon, weaponSpriteComponent), (animationUid, sprite));
 

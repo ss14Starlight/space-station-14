@@ -33,6 +33,18 @@ public sealed partial class MechSystem : SharedMechSystem
     private void OnPilotDetached(Entity<MechPilotComponent> ent, ref LocalPlayerDetachedEvent args)
         => _pendingAlertClears.Add(ent);
 
+    /// <summary>
+    /// Returns what the local player attacks with while piloting a mech.
+    /// </summary>
+    public EntityUid? GetPilotWeapon()
+    {
+        if (!TryComp<MechPilotComponent>(_player.LocalEntity, out var pilot) ||
+            !TryComp<MechComponent>(pilot.Mech, out var mech))
+            return null;
+
+        return GetSelectedEquipment((pilot.Mech, mech)) ?? pilot.Mech;
+    }
+
     private void ClearAlerts(EntityUid uid)
     {
         _alerts.ClearAlert(uid, _chargeAlert);

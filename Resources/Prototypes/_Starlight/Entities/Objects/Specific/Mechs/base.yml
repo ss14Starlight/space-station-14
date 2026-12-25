@@ -20,6 +20,8 @@
   - type: VehicleRide
   - type: MeleeWeapon
     hidden: true
+    animation: WeaponArcFist
+    wideAnimation: WeaponArcFist
     attackRate: 0.75
     damage:
       types:
