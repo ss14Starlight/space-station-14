@@ -21,9 +21,9 @@
           components:
             - type: NPCRecentlyInjected
         - !type:TotalDamagePrecondition
-          damage: 60
+          damage: 120
         - !type:TotalDamagePrecondition
-          damage: 110
+          damage: 140
           invert: true
         - !type:BuckledPrecondition
           isBuckled: false
@@ -103,9 +103,9 @@
           components:
             - type: NPCRecentlyInjected
         - !type:TotalDamagePrecondition
-          damage: 60
+          damage: 80
         - !type:TotalDamagePrecondition
-          damage: 90
+          damage: 120
           invert: true
         - !type:BuckledPrecondition
           isBuckled: false

@@ -42,9 +42,9 @@
           radius: 0.25
         density: 50
         mask:
-        - MobMask
+        - SmallMobMask
         layer:
-        - MobLayer
+        - SmallMobLayer
   - type: Tag
     tags:
       - HiveMember
@@ -64,8 +64,6 @@
       amount: 1
   - type: Damageable
     damageModifierSet: HiveXenoResistances
-  - type: StaticPrice
-    price: 2000
 
 - type: entity
   parent: HiveXeno
@@ -86,11 +84,13 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      130: Dead
+      150: Dead
   - type: HTN
     rootTask:
       task: XenoRootCompound
     blackboard:
+      NavClimb: !type:Bool
+        true
       NavSmash: !type:Bool
         true
       NavInteract: !type:Bool
