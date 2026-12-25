@@ -21,6 +21,9 @@
   id: DarkWizard
 
 - type: Tag
+  id: FireDragon
+
+- type: Tag
   id: Ghost
 
 - type: Tag

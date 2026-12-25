@@ -85,7 +85,8 @@ public sealed partial class SlipperySystem : EntitySystem
 
     private void OnEntityExit(EntityUid uid, SlipperyComponent component, ref EndCollideEvent args)
     {
-        if (HasComp<SpeedModifiedByContactComponent>(args.OtherEntity))
+        // Starlight: Fixture teardown can end contacts after the movement marker has stopped.
+        if (!TerminatingOrDeleted(args.OtherEntity) && HasComp<SpeedModifiedByContactComponent>(args.OtherEntity))
             _speedModifier.AddModifiedEntity(args.OtherEntity);
     }
 
