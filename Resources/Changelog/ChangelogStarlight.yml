@@ -1,74 +1,4 @@
 Entries:
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: The oil gun now ignites on melee hit.
-    type: Tweak
-  id: 411210
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: SubXenoborg can now only show up as a subgamemode in Dynamic, NukeOps, and Zombies.
-    type: Tweak
-  id: 411211
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Removed Wizard Duel from rotation. (And removed Brighteye from the AllAtOnce gamemodes finally...).
-    type: Remove
-  id: 411212
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Specific Xenoborg modules are now mutually exclusive with one-another.
-    type: Fix
-  id: 411213
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: Swonki
-  changes:
-  - message: Salvage lead now requires 10 hours of specialist time.
-    type: Tweak
-  id: 411214
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: Swonki
-  changes:
-  - message: Salvage medic now requires 2.5 hours of chemist time.
-    type: Tweak
-  id: 411215
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: OJG
-  changes:
-  - message: (Refinery) Gunnery sergeant.
-    type: Add
-  id: 411216
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Station goals console.
-    type: Add
-  id: 411217
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) More cell chargers.
-    type: Add
-  id: 411218
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Breaking News Console.
-    type: Add
-  id: 411219
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
 - author: OJG
   changes:
   - message: (Refinery) Updated station radio equipment.
@@ -2799,4 +2729,74 @@ Entries:
   id: 411609
   time: '2026-12-25T21:51:19.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7961
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Abductors can now teleport themselves back to the shuttle while dead; this is prevented if they are currently stunned or cuffed.
+    type: Fix
+  id: 411610
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the "Mark" action on the abductor camera console being non-functional. This action as designed lets an abductor remotely mark another abductor using a gizmo in their pocket, then teleport them. This teleport like a normal gizmo teleport, meaning it is prevented while dead (but not while stunned or cuffed).
+    type: Fix
+  id: 411611
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed agent vest sprite disappearing while equipped if the mode was changed.
+    type: Fix
+  id: 411612
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a new "Observe ally" action to the abductor camera console, allowing abductors to quickly teleport their camera eye to another abductor or another abductor camera eye.
+    type: Add
+  id: 411613
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a line to the gizmo and agent vest description stating whether someone is marked (as well as whom) and if the vest is locked or unlocked. This information is obscured to non-abductors (it's alien technology, who knows what those lights are for?).
+    type: Add
+  id: 411614
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Description tweaks on various abductor abilities to make them more clear.
+    type: Tweak
+  id: 411615
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Beacons in the abductor camera console are now sorted by color (essentially by department) and then alphabetically.
+    type: Tweak
+  id: 411616
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Better clarification in the abductor console what linking the agent vest actually does, as well as what locking does. Locking now plays sounds when locking/unlocking.
+    type: Tweak
+  id: 411617
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Locked agent vests are now dropped when the abductor wearing it is gibbed.
+    type: Tweak
+  id: 411618
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Authentication disruptor and emag interactions for the agent vest. Using an authentication disruptor unlocks a locked vest and severs its connection to the abductor console so it can't be remotely re-locked. Emagging toggles it between combat and stealth modes.
+    type: Tweak
+  id: 411619
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
 Order: -1
