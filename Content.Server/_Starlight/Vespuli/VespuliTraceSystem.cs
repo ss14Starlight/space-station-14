@@ -165,7 +165,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             uid,
             false,
             actor.PlayerSession.Channel,
-            recordReplay: true,
+            recordReplay: false,
             author: component.OwnerUserId);
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low,
@@ -197,13 +197,9 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
     private bool IsMutedByOwner(NetUserId ownerUserId, EntityUid formerBody)
     {
-        if (_playerManager.TryGetSessionById(ownerUserId, out var session))
-        {
-            if (session.AttachedEntity is not { } attached)
-                return false;
-
+        if (_playerManager.TryGetSessionById(ownerUserId, out var session)
+            && session.AttachedEntity is { } attached)
             return IsMuted(attached);
-        }
 
         if (TryComp<ActorComponent>(formerBody, out var actor)
             && actor.PlayerSession.UserId != ownerUserId)
