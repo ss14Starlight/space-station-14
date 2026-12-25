@@ -115,34 +115,43 @@ namespace Content.IntegrationTests.Tests
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
 
             // Starlight - start
+            var protoIds = prototypeMan
+                .EnumeratePrototypes<EntityPrototype>()
+                .Where(p => !p.Abstract)
+                .Where(p => !pair.IsTestPrototype(p))
+                .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
+                .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
+                .OrderBy(p => p.ID, StringComparer.Ordinal)
+                .Select(p => p.ID)
+                .ToArray();
+
+            var existingEntities = new HashSet<EntityUid>();
             await server.WaitPost(() =>
             {
-                var protoIds = prototypeMan
-                    .EnumeratePrototypes<EntityPrototype>()
-                    .Where(p => !p.Abstract)
-                    .Where(p => !pair.IsTestPrototype(p))
-                    .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
-                    .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
-                    .OrderBy(p => p.ID, StringComparer.Ordinal)
-                    .Select(p => p.ID)
-                    .ToArray();
-
-                var existingEntities = new HashSet<EntityUid>();
                 var existingQuery = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
                 while (existingQuery.MoveNext(out var uid, out _))
                 {
                     existingEntities.Add(uid);
                 }
+            });
 
-                // Starlight: Keep the same-coordinate spawn set bounded and remove it before advancing physics.
-                const int batchSize = 128;
-                for (var start = 0; start < protoIds.Length; start += batchSize)
+            // Starlight: Keep the same-coordinate spawn set bounded and advance simulation before deleting each batch.
+            const int batchSize = 128;
+            for (var start = 0; start < protoIds.Length; start += batchSize)
+            {
+                var batch = protoIds.Skip(start).Take(batchSize).ToArray();
+                await server.WaitPost(() =>
                 {
-                    foreach (var protoId in protoIds.Skip(start).Take(batchSize))
+                    foreach (var protoId in batch)
                     {
                         entityMan.SpawnAttachedTo(protoId, map.GridCoords);
                     }
+                });
 
+                await server.WaitRunTicks(1);
+
+                await server.WaitPost(() =>
+                {
                     var entitiesToDelete = new List<(EntityUid Uid, MetaDataComponent Metadata)>();
                     var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
                     while (query.MoveNext(out var uid, out var metadata))
@@ -156,10 +165,8 @@ namespace Content.IntegrationTests.Tests
                         if (!metadata.EntityDeleted)
                             entityMan.DeleteEntity(uid);
                     }
-                }
-            });
-
-            await server.WaitRunTicks(1);
+                });
+            }
             // Starlight - end
             await server.WaitPost(() =>
             {
