@@ -26,7 +26,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentInit>(OnExplosionInit);
-        SubscribeLocalEvent<ExplosionVisualsComponent, EntityTerminatingEvent>(OnCompRemove); // Mono
+        SubscribeLocalEvent<ExplosionVisualsComponent, EntityTerminatingEvent>(OnCompRemove); // Starlight
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentHandleState>(OnExplosionHandleState);
         // _overlayMan.AddOverlay(new ExplosionOverlay(_appearance)); Starlight-edit: fire overlay replaced with ExplosionFireOverlay.
     }
@@ -51,7 +51,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
         component.SpaceTileSize = state.SpaceTileSize;
     }
 
-    private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, EntityTerminatingEvent args) // Mono
+    private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, EntityTerminatingEvent args) // Starlight
     {
         if (TryComp(uid, out ExplosionVisualsTexturesComponent? textures) && !Deleted(textures.LightEntity))
             QueueDel(textures.LightEntity);
