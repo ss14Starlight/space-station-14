@@ -36,7 +36,8 @@ public sealed partial class ClawSystem : EntitySystem
             var canReach = _interactionSystem.InRangeUnobstructed(args.User, args.Target.Value, entity.Comp.ClawInteractionRange, CollisionGroup.None);
             if (!canReach) return;
             if (_whitelist.IsWhitelistFail(entity.Comp.AllowedEntities, args.Target.Value)) return;
-            _containerSystem.Insert(args.Target.Value, entity.Comp.Container);
+            // Only pause what was actually grabbed, or the target would stay frozen in place.
+            if (!_containerSystem.Insert(args.Target.Value, entity.Comp.Container)) return;
             _metaDataSystem.SetEntityPaused(args.Target.Value, true);
         }
         else
@@ -44,9 +45,10 @@ public sealed partial class ClawSystem : EntitySystem
             var canReach = _interactionSystem.InRangeUnobstructed(args.User, args.ClickLocation, entity.Comp.ClawInteractionRange, CollisionGroup.None);
             if (!canReach) return;
             var ent = entity.Comp.Container.ContainedEntities[0];
+            if (!_containerSystem.Remove(ent, entity.Comp.Container, true, false, args.ClickLocation)) return;
             _metaDataSystem.SetEntityPaused(ent, false);
-            _containerSystem.Remove(ent, entity.Comp.Container, true, false,
-                args.ClickLocation);
         }
+
+        args.Handled = true;
     }
 }

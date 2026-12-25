@@ -87,10 +87,13 @@ public sealed partial class ConfirmButton : Button
         }
 
         // Starlight begin - bugfix
-        if (!Disabled || !(_gameTiming.CurTime > _nextCooldown)) return;
-        Disabled = false;
-        _nextCooldown = null;
-        // Starlight-end
+        // Forget the cooldown once it ends, or it would undo the button being disabled for other reasons later on.
+        if (_gameTiming.CurTime > _nextCooldown)
+        {
+            Disabled = false;
+            _nextCooldown = null;
+        }
+        // Starlight end
     }
 
     protected override void DrawModeChanged()

@@ -35,11 +35,8 @@ public sealed partial class GenePoolPanel : Control
                 ("mode", (string)args.Button.GetItemMetadata(args.Id)!)));
         };
 
-        DispenseSamplerButton.OnPressed += _ =>
-        {
-            _window.DispenseSampler();
-            _window.UpdateConsoleStatus(Loc.GetString("genetics-ui-status-sampler-dispensed"));
-        };
+        // Console status is updated in the console's entity system.
+        DispenseSamplerButton.OnPressed += _ => _window.DispenseSampler();
     }
 
     private void UpdatePool()

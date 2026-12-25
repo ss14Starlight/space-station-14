@@ -8,7 +8,7 @@ namespace Content.Shared._Starlight.Genetics.Components;
 /// <summary>
 /// A collection of traits known to the genetics console, along with an ordering players can adjust.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause]
 public sealed partial class GeneticsConsoleComponent : Component
 {
     /// <summary>
@@ -47,6 +47,16 @@ public sealed partial class GeneticsConsoleComponent : Component
     /// The entity prototype to spawn when dispensing a sampler.
     /// </summary>
     [DataField, AutoNetworkedField] public EntProtoId SamplerPrototype;
+
+    /// <summary>
+    /// Minimum time between dispensing samplers or printing genomes.
+    /// </summary>
+    [DataField, AutoNetworkedField] public TimeSpan DispenseCooldown = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// When the console can next dispense a sampler or print a genome.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField, AutoPausedField] public TimeSpan NextDispense;
 
     /// <summary>
     /// Popup for dispensing sampler.

@@ -12,9 +12,10 @@
 
 - type: spawnCollection
   id: MonkeyCubeSpawnCollection
-  items:
-    - id: MonkeyCube
-      amount: 1
+  groups:
+    - items:
+        - id: MonkeyCube
+          amount: 1
   cooldown: 10
 
 - type: geneticTrait
@@ -31,9 +32,10 @@
 
 - type: spawnCollection
   id: SteelSheetRapidCollection
-  items:
-    - id: SheetSteel1
-      amount: 1
+  groups:
+    - items:
+        - id: SheetSteel1
+          amount: 1
   cooldown: 5
 
 - type: geneticTrait
@@ -50,9 +52,10 @@
 
 - type: spawnCollection
   id: SteelSheetNormalCollection
-  items:
-    - id: SheetSteel1
-      amount: 5
+  groups:
+    - items:
+        - id: SheetSteel1
+          amount: 5
   cooldown: 15
 
 - type: geneticTrait
@@ -69,9 +72,10 @@
 
 - type: spawnCollection
   id: SteelSheetSlowCollection
-  items:
-    - id: SheetSteel1
-      amount: 15
+  groups:
+    - items:
+        - id: SheetSteel1
+          amount: 15
   cooldown: 30
 
 - type: geneticTrait
@@ -89,7 +93,33 @@
 
 - type: spawnCollection
   id: GlassSheetNormalCollection
-  items:
-    - id: SheetGlass1
-      amount: 5
+  groups:
+    - items:
+        - id: SheetGlass1
+          amount: 5
+  cooldown: 15
+
+- type: geneticTrait
+  id: SteelOrGlassRandomSpawn
+  name: Steel And Glass Spawn (Random)
+  description: Spawns either 5 sheets of steel or 5 sheets of glass every 15 seconds. Scales with trait strength.
+  threshold: 3
+  classes:
+    - Slime
+  parts:
+    - !type:TraitPeriodicItemSpawnerPart
+      collections:
+        - SteelOrGlassSheetRandomCollection
+
+- type: spawnCollection
+  id: SteelOrGlassSheetRandomCollection
+  groups:
+    - items:
+        - id: SheetSteel1
+          amount: 5
+      weight: 2
+    - items:
+        - id: SheetGlass1
+          amount: 5
+      weight: 1
   cooldown: 15

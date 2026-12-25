@@ -149,6 +149,7 @@ public sealed partial class ActiveSlimeProcessorSystem : EntitySystem
                 {
                     if (!TryComp<GenesComponent>(entity, out var slimeGenesComponent)) continue;
 
+                    // Genetic slimes deliberately give a single extract, ignoring the yield multiplier.
                     var randomOffset =
                         new Vector2(_robustRandom.NextFloat(-0.2F, 0.2F), _robustRandom.NextFloat(-0.2F, 0.2F));
                     var ec = new EntityCoordinates(uid, uid.ToCoordinates().Position + randomOffset);

@@ -143,6 +143,10 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
 
     public void RefreshUI()
     {
+        // Someone else may have deleted the selected gene from the console.
+        if (SelectedGeneButton is { } selected && !Entity.Comp.AllGenes.Contains(selected.Gene))
+            DeselectGene();
+
         SelectedGenomePanel.RefreshUI();
         SelectedTraitPanel.RefreshUI();
         CreationPanel.GenePoolPanel.RefreshUI();

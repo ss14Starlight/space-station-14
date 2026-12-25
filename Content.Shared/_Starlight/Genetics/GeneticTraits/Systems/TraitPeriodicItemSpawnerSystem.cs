@@ -2,7 +2,9 @@ using Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Parts;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Genetics.GeneticTraits.Systems;
@@ -29,6 +31,9 @@ public sealed partial class TraitPeriodicItemSpawnerSystem : EntitySystem
         {
             if (_metaDataSystem.EntityPaused(uid)) continue;
             if (_mobStateSystem.IsIncapacitated(uid)) continue;
+
+            // Shared by all collections due this tick, so that they roll independently of each other.
+            IRobustRandom? random = null;
             foreach (var kv in traitPeriodicItemSpawnerComponent.WhenNextSpawns)
             {
                 var protoid = kv.Key;
@@ -36,18 +41,52 @@ public sealed partial class TraitPeriodicItemSpawnerSystem : EntitySystem
                 if (_gameTiming.CurTime < nextSpawn) continue;
                 var collection = traitPeriodicItemSpawnerComponent.SpawnCollectionInstances[protoid];
 
-                foreach (var item in collection.Items)
-                    for (var i = 0; i < item.Amount; i++)
-                        _entityManager.PredictedSpawnNextToOrDrop(item.Id, uid);
+                random ??= SharedRandomExtensions.PredictedRandom(_gameTiming, GetNetEntity(uid));
+                if (PickGroup(collection.Groups, random) is { } group)
+                    foreach (var item in group.Items)
+                        for (var i = 0; i < item.Amount * collection.Multiplier; i++)
+                            _entityManager.PredictedSpawnNextToOrDrop(item.Id, uid);
 
-                traitPeriodicItemSpawnerComponent.WhenNextSpawns[protoid] += collection.Cooldown;
+                // Timers fall behind while the entity is incapacitated. Drop the missed spawns instead of catching up.
+                var next = nextSpawn + collection.Cooldown;
+                if (next <= _gameTiming.CurTime)
+                    next = _gameTiming.CurTime + collection.Cooldown;
+                traitPeriodicItemSpawnerComponent.WhenNextSpawns[protoid] = next;
+                Dirty(uid, traitPeriodicItemSpawnerComponent);
             }
         }
+    }
+
+    /// <summary>
+    /// Picks a random group, with each group's chance proportional to its weight.
+    /// </summary>
+    /// <returns>The picked group, or null if no group has a positive weight.</returns>
+    private static SCPGroup? PickGroup(List<SCPGroup> groups, IRobustRandom random)
+    {
+        var total = 0f;
+        foreach (var group in groups)
+            total += Math.Max(group.Weight, 0f);
+
+        var roll = random.NextFloat() * total;
+        SCPGroup? picked = null;
+        foreach (var group in groups)
+        {
+            if (group.Weight <= 0f) continue;
+            picked = group;
+            roll -= group.Weight;
+            if (roll < 0f) break;
+        }
+
+        return picked;
     }
 
     private void OnUpdateTraitComponents(Entity<TraitPeriodicItemSpawnerComponent> ent, ref UpdateTraitComponentsEvent args)
     {
         var found = false;
+
+        // The event carries the full set of traits, so rebuild from scratch rather than adding to the previous state.
+        ent.Comp.SpawnCollectionInstances.Clear();
+        ent.Comp.WhenNextSpawns.Clear();
 
         foreach (var kv in args.Traits.Traits)
         {

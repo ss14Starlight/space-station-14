@@ -85,14 +85,18 @@ public sealed partial class GenesSystem : EntitySystem
                 traitsToSend.Traits[trait.Key.Id] += trait.Value;
             else
                 traitsToSend.Traits.Add(trait.Key.Id, trait.Value);
-            foreach (var part in proto.Parts) part.GeneticTraitSetup(EntityManager, entity.Owner);
         }
 
         foreach (var tk in traitsToSend.Traits.Keys.ToList())
         {
             if (!_prototypeManager.TryIndex<GeneticTraitPrototype>(tk, out var proto)) continue;
             if (!entity.Comp.Classes.Intersect(proto.Classes).Any() || proto.Threshold > traitsToSend.Traits[tk])
+            {
                 traitsToSend.Traits.Remove(tk);
+                continue;
+            }
+
+            foreach (var part in proto.Parts) part.GeneticTraitSetup(EntityManager, entity.Owner);
         }
 
         var ev = new UpdateTraitComponentsEvent(traitsToSend);

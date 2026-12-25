@@ -41,6 +41,7 @@
         - SteelSpawnNormal
         - SteelSpawnSlow
         - SteelAndGlassSpawn
+        - SteelOrGlassRandomSpawn
     - type: GeneticSlime
       splitEntity: GeneticSlime
       extractEntity: GeneticSlimeExtract

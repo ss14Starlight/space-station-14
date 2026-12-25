@@ -24,6 +24,7 @@ public sealed partial class ClawpackSystem : EntitySystem
         SubscribeLocalEvent<ClawpackComponent, GetItemActionsEvent>(OnGetActions);
         SubscribeLocalEvent<ClawpackComponent, ClawpackToggleClawEvent>(OnClawpackToggle);
         SubscribeLocalEvent<ClawpackComponent, GotUnequippedEvent>(OnToggleableUnequip);
+        SubscribeLocalEvent<ClawpackComponent, ComponentRemove>(OnRemove);
     }
 
     private void OnMapInit(Entity<ClawpackComponent> entity, ref MapInitEvent args)
@@ -63,16 +64,21 @@ public sealed partial class ClawpackSystem : EntitySystem
 
         if (userHasClaw)
         {
-            RemComp<UnremoveableComponent>(entity.Comp.ItemUid.Value);
-            _hands.TryDropIntoContainer(args.Performer, entity.Comp.ItemUid.Value, entity.Comp.ClawContainer);
+            ReturnClaw(args.Performer, entity.Comp.ItemUid.Value, entity.Comp.ClawContainer);
         }
         else
         {
-            _containerSystem.Remove(entity.Comp.ItemUid.Value, entity.Comp.ClawContainer, force: true);
-            if (!_hands.TryForcePickupAnyHand(args.Performer, entity.Comp.ItemUid.Value)) return;
+            if (entity.Comp.ClawContainer.Contains(entity.Comp.ItemUid.Value))
+                _containerSystem.Remove(entity.Comp.ItemUid.Value, entity.Comp.ClawContainer, force: true);
+            if (!_hands.TryForcePickupAnyHand(args.Performer, entity.Comp.ItemUid.Value))
+            {
+                _containerSystem.Insert(entity.Comp.ItemUid.Value, entity.Comp.ClawContainer);
+                return;
+            }
             EnsureComp<UnremoveableComponent>(entity.Comp.ItemUid.Value);
-            args.Handled = true;
         }
+
+        args.Handled = true;
         Dirty(entity.Owner, entity.Comp);
     }
 
@@ -80,8 +86,26 @@ public sealed partial class ClawpackSystem : EntitySystem
         ref GotUnequippedEvent args)
     {
         if (entity.Comp.ClawContainer == null || entity.Comp.ItemUid == null) return;
-        RemComp<UnremoveableComponent>(entity.Comp.ItemUid.Value);
-        _hands.TryDropIntoContainer(args.EquipTarget, entity.Comp.ItemUid.Value, entity.Comp.ClawContainer);
+        ReturnClaw(args.EquipTarget, entity.Comp.ItemUid.Value, entity.Comp.ClawContainer);
+    }
+
+    /// <summary>
+    /// The claw is part of the pack, so it goes when the pack does, even if someone is holding it.
+    /// </summary>
+    private void OnRemove(Entity<ClawpackComponent> entity, ref ComponentRemove args)
+    {
+        if (entity.Comp.ItemUid is { } claw && !TerminatingOrDeleted(claw))
+            QueueDel(claw);
+    }
+
+    /// <summary>
+    /// Moves the claw from the user's hand back into the pack. Skips the action blocker, since the pack can be stripped
+    /// from someone who is dead, stunned or cuffed.
+    /// </summary>
+    private void ReturnClaw(EntityUid user, EntityUid claw, ContainerSlot container)
+    {
+        RemComp<UnremoveableComponent>(claw);
+        _hands.TryDropIntoContainer(user, claw, container, checkActionBlocker: false);
     }
 }
 

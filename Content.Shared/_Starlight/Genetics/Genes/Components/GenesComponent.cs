@@ -19,12 +19,12 @@ public sealed partial class GenesComponent : Component
     /// The traits that can be pulled from to make a gene.
     /// </summary>
     [ViewVariables, AutoNetworkedField, DataField(required: true)]
-    public HashSet<ProtoId<GeneticTraitPrototype>> AvailableTraits;
+    public HashSet<ProtoId<GeneticTraitPrototype>> AvailableTraits = [];
 
     /// <summary>
     /// The classes of traits this genome can apply to an entity. If a trait has one of the classes in this set, it can
     /// be applied to the entity. See also <see cref="AbstractTraitPrototype"/>.
     /// </summary>
     [ViewVariables, AutoNetworkedField, DataField(required: true)]
-    public HashSet<string> Classes;
+    public HashSet<string> Classes = [];
 }

@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -25,19 +24,25 @@ public sealed partial class TraitPeriodicItemSpawnerComponent : Component
 [DataDefinition, Serializable, NetSerializable]
 public sealed partial class SpawnCollectionInstance
 {
-    public List<SCPEntry> Items;
+    public List<SCPGroup> Groups;
     public TimeSpan Cooldown;
 
-    public SpawnCollectionInstance(List<SCPEntry> items, TimeSpan cooldown)
+    /// <summary>
+    /// Scales the amount of every item in whichever group is picked. Does not affect the group weights.
+    /// </summary>
+    public int Multiplier;
+
+    public SpawnCollectionInstance(List<SCPGroup> groups, TimeSpan cooldown, int multiplier)
     {
-        Items = items;
+        Groups = groups;
         Cooldown = cooldown;
+        Multiplier = multiplier;
     }
 
-    public SpawnCollectionInstance(SpawnCollectionPrototype proto, int multiplier) : this(proto.Items, proto.Cooldown)
-    {
-        for (var i = 0; i < Items.Count; i++) Items[i] = new(Items[i].Id, Items[i].Amount * multiplier);
-    }
+    public SpawnCollectionInstance(SpawnCollectionPrototype proto, int multiplier) : this(proto.Groups, proto.Cooldown, multiplier) { }
 
-    public static SpawnCollectionInstance operator +(SpawnCollectionInstance left, SpawnCollectionInstance right) => new(left.Items.Concat(right.Items).ToList(), left.Cooldown);
+    /// <summary>
+    /// Combines two instances of the same collection. One group is still picked per spawn, with the multipliers added.
+    /// </summary>
+    public static SpawnCollectionInstance operator +(SpawnCollectionInstance left, SpawnCollectionInstance right) => new(left.Groups, left.Cooldown, left.Multiplier + right.Multiplier);
 }

@@ -4,6 +4,7 @@ using Content.Shared._Starlight.Abstract.Extensions;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.Genes.Prototypes;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
+using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
 using Content.Shared.Random.Helpers;
 using Content.Shared._Starlight.Genetics.Components;
@@ -220,9 +221,14 @@ public sealed partial class IndividualGeneSystem : EntitySystem
 
         TraitDict traitDict = new();
 
-        for (var i = 0; i < amt; i++) traitDict.Traits[protoList[i]] = positiveList[i] - negativeList[i];
+        for (var i = 0; i < amt; i++)
+        {
+            // Traits are picked with repetition, so repeats have to add up for the gene to reach its target sum.
+            FixedPoint2 value = positiveList[i] - negativeList[i];
+            traitDict.Traits[protoList[i]] = traitDict.Traits.GetValueOrDefault(protoList[i]) + value;
+        }
 
-        var gene = GenerateGene();
+        var gene = GenerateGene(rand);
         gene.Comp.Traits = traitDict;
         _meta.SetEntityName(gene, gene.Comp.TechnicalName);
         Dirty(gene);
@@ -230,10 +236,26 @@ public sealed partial class IndividualGeneSystem : EntitySystem
         return gene;
     }
 
-    private Entity<IndividualGeneComponent> GenerateGene()
+    /// <param name="rand">
+    /// Must be seeded per entity, not just per tick: several slimes can generate genes in the same tick.
+    /// </param>
+    private Entity<IndividualGeneComponent> GenerateGene(IRobustRandom rand)
     {
-        var rand = _random.GetPredictedRandom(_timing);
+        // Technical names identify genes (see IsIdentical), so never reuse one within a round.
+        string technicalName;
+        do technicalName = GenerateTechnicalName(rand);
+        while (_existingGenes.ContainsKey(technicalName));
 
+        var newGene = PredictedSpawn("Gene");
+        EnsureComp<IndividualGeneComponent>(newGene, out var individualGene);
+        individualGene.TechnicalName = technicalName;
+        individualGene.Sequence = GetDnaSequence(technicalName);
+
+        return (newGene, individualGene);
+    }
+
+    private static string GenerateTechnicalName(IRobustRandom rand)
+    {
         // This is an overly fancy way to generate technical-looking names. But meh.
         string[] uppercaseAlphabet = ["A", "C", "G", "T", "R", "Q", "M", "P"];
         string[] lowercaseAlphabet = ["u", "v", "m", "n", "p", "w", "a", "k"];
@@ -250,12 +272,7 @@ public sealed partial class IndividualGeneSystem : EntitySystem
             technicalName.Append(uppercaseAlphabet[rand.Next(uppercaseAlphabet.Length)]);
         technicalName.Append(rand.Next(1, 9));
 
-        var newGene = PredictedSpawn("Gene");
-        EnsureComp<IndividualGeneComponent>(newGene, out var individualGene);
-        individualGene.TechnicalName = technicalName.ToString();
-        individualGene.Sequence = GetDnaSequence(technicalName.ToString());
-
-        return (newGene, individualGene);
+        return technicalName.ToString();
     }
 
     public string GetDnaSequence(string techName)

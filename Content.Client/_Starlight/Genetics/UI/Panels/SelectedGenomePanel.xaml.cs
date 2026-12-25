@@ -41,7 +41,8 @@ public sealed partial class SelectedGenomePanel : Control
 
             _dialog.OnConfirmed += responses =>
             {
-                var line = responses[Field];
+                var line = responses[Field].Trim();
+                if (line.Length == 0) return;
                 if (line.Length > IndividualGeneComponent.MaxNameLength)
                     line = line[..IndividualGeneComponent.MaxNameLength];
                 var oldName = _selectedGenome?.Comp.Name ?? _selectedGenome!.Value.Comp.TechnicalName;
@@ -57,9 +58,10 @@ public sealed partial class SelectedGenomePanel : Control
 
         DeleteButton.OnPressed += _ =>
         {
+            if (_selectedGenome is not { } genome) return;
             _window.UpdateConsoleStatus(Loc.GetString("genetics-ui-status-delete-gene",
-                ("gene", _window.GetDisplayName(_selectedGenome!.Value))));
-            _window.DeleteGene(_selectedGenome!.Value);
+                ("gene", _window.GetDisplayName(genome))));
+            _window.DeleteGene(genome);
         };
     }
 
