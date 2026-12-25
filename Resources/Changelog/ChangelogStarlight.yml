@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Engi Xenoborg oil gun module that shoots slippery and flammable oil vials. By Samuka.
-    type: Add
-  id: 411202
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Engi Xenoborg nanite gun module that heals friends and poisons foes. By Thug.
     type: Add
   id: 411203
@@ -2799,4 +2792,11 @@ Entries:
   id: 411601
   time: '2026-12-25T05:08:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7964
+- author: STARLIGHT TEAM
+  changes:
+  - message: Added ghost skins for RMC patrons.
+    type: Add
+  id: 411602
+  time: '2026-12-25T16:35:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7974
 Order: -1
