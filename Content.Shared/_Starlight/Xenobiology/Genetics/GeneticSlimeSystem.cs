@@ -1,8 +1,12 @@
 using Content.Shared._Starlight.Genetics.GeneticTraits;
 using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
+using Content.Shared._Starlight.Mood;
+using Content.Shared._Starlight.Nutrition.Events;
 using Content.Shared._Starlight.Weapons.Melee.Events;
 using Content.Shared.Coordinates;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Robust.Shared.Prototypes;
@@ -20,6 +24,8 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypeManager = null!;
     [Dependency] private IRobustRandom _robustRandom = null!;
     [Dependency] private SharedAppearanceSystem _appearance = null!;
+    [Dependency] private MobStateSystem _mobState = null!;
+    [Dependency] private MoodSystem _mood = null!;
 
     /// <summary>
     /// True while <see cref="Split"/> is spawning children. A child's MapInit runs inside the spawn call, before
@@ -73,6 +79,17 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
         foreach (var target in args.HitEntities)
             _hungerSystem.ModifyHunger(entity.Owner, entity.Comp.BiteNutritionGain);
 
+        // Must happen before splitting, so that the children are affected by the last bite.
+        if (args.DealedDamage.AnyPositive())
+        {
+            foreach (var target in args.HitEntities)
+            {
+                if (!HasComp<MobStateComponent>(target) || _mobState.IsDead(target)) continue;
+                var ev = new AteMobEvent(target);
+                RaiseLocalEvent(entity, ref ev);
+            }
+        }
+
         if (!TryComp<HungerComponent>(entity.Owner, out var hungerComponent)) return;
         if (_hungerSystem.GetHungerThreshold(hungerComponent) > HungerThreshold.Okay)
         {
@@ -99,6 +116,7 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
                 _splitting = false;
             }
             _hungerSystem.SetHunger(split, newNutrition);
+            _mood.CopyMood(entity.Owner, split);
             var newGeneticSlimeComponent = EnsureComp<GeneticSlimeComponent>(split);
             newGeneticSlimeComponent.ShouldAddStarters = false; // Just in case an attempt to add the starter genes happens after Split
             var newGenesComponent = EnsureComp<GenesComponent>(split);

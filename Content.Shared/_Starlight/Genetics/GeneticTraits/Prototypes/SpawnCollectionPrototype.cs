@@ -1,3 +1,4 @@
+using Content.Shared.EntityConditions;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -18,6 +19,13 @@ public sealed partial class SpawnCollectionPrototype: IPrototype
 
     [ViewVariables, DataField(required: true)]
     public TimeSpan Cooldown = default!;
+
+    /// <summary>
+    /// Conditions the spawning entity must meet. If any fails when a spawn is due, that spawn is skipped and the
+    /// cooldown starts over.
+    /// </summary>
+    [DataField]
+    public EntityCondition[]? Conditions;
 }
 
 /// <summary>

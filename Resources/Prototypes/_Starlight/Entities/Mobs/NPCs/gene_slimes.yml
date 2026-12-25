@@ -42,6 +42,19 @@
         - SteelSpawnSlow
         - SteelAndGlassSpawn
         - SteelOrGlassRandomSpawn
+        - MoodPeriodicSatisfied
+        - MoodPeriodicAgitated
+        - MoodSatisfiedOnEat
+        - SteelSpawnSatisfied
+    - type: Mood
+      driftPerSecond: 0.1
+      levels:
+        - mood: Agitated
+          min: -100
+        - mood: Calm
+          min: -50
+        - mood: Satisfied
+          min: 50
     - type: GeneticSlime
       splitEntity: GeneticSlime
       extractEntity: GeneticSlimeExtract
@@ -125,3 +138,35 @@
       SteelAndGlassSpawn: 2.1
   technicalName: P3bG
   name: Pebug Gene
+
+- type: sampleGene
+  id: debugGene5
+  traits:
+    traits:
+      MoodPeriodicSatisfied: 1.0
+  technicalName: H3bG
+  name: Hebug Gene
+
+- type: sampleGene
+  id: debugGene6
+  traits:
+    traits:
+      MoodPeriodicAgitated: 1.0
+  technicalName: A3bG
+  name: Aebug Gene
+
+- type: sampleGene
+  id: debugGene7
+  traits:
+    traits:
+      MoodSatisfiedOnEat: 1.0
+  technicalName: E3bG
+  name: Eebug Gene
+
+- type: sampleGene
+  id: debugGene8
+  traits:
+    traits:
+      SteelSpawnSatisfied: 1.0
+  technicalName: S3bG
+  name: Sebug Gene

@@ -1,6 +1,7 @@
 using Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Parts;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
+using Content.Shared.EntityConditions;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
@@ -16,6 +17,7 @@ public sealed partial class TraitPeriodicItemSpawnerSystem : EntitySystem
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private SharedEntityConditionsSystem _conditions = default!;
 
     public override void Initialize()
     {
@@ -41,11 +43,14 @@ public sealed partial class TraitPeriodicItemSpawnerSystem : EntitySystem
                 if (_gameTiming.CurTime < nextSpawn) continue;
                 var collection = traitPeriodicItemSpawnerComponent.SpawnCollectionInstances[protoid];
 
-                random ??= SharedRandomExtensions.PredictedRandom(_gameTiming, GetNetEntity(uid));
-                if (PickGroup(collection.Groups, random) is { } group)
-                    foreach (var item in group.Items)
-                        for (var i = 0; i < item.Amount * collection.Multiplier; i++)
-                            _entityManager.PredictedSpawnNextToOrDrop(item.Id, uid);
+                if (_prototypeManager.TryIndex(protoid, out var proto) && _conditions.TryConditions(uid, proto.Conditions))
+                {
+                    random ??= SharedRandomExtensions.PredictedRandom(_gameTiming, GetNetEntity(uid));
+                    if (PickGroup(collection.Groups, random) is { } group)
+                        foreach (var item in group.Items)
+                            for (var i = 0; i < item.Amount * collection.Multiplier; i++)
+                                _entityManager.PredictedSpawnNextToOrDrop(item.Id, uid);
+                }
 
                 // Timers fall behind while the entity is incapacitated. Drop the missed spawns instead of catching up.
                 var next = nextSpawn + collection.Cooldown;

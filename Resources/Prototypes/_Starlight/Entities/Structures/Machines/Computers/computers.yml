@@ -1175,6 +1175,10 @@
         - debugGene2
         - debugGene3
         - debugGene4
+        - debugGene5
+        - debugGene6
+        - debugGene7
+        - debugGene8
       samplerPrototype: GeneSampler
       samplerDispensePopup: xenobiology-sampler-dispense-popup
       genomePrintPopup: xenobiology-sampler-genome-print-popup

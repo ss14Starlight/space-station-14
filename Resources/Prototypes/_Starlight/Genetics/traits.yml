@@ -123,3 +123,62 @@
           amount: 5
       weight: 1
   cooldown: 15
+
+- type: geneticTrait
+  id: SteelSpawnSatisfied
+  name: Satisfied Steel Spawn
+  description: Spawns 5 sheets of steel every 15 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitPeriodicItemSpawnerPart
+      collections:
+        - SteelSheetSatisfiedCollection
+
+- type: spawnCollection
+  id: SteelSheetSatisfiedCollection
+  groups:
+    - items:
+        - id: SheetSteel1
+          amount: 5
+  cooldown: 15
+  conditions:
+    - !type:MoodCondition
+      moods:
+        - Satisfied
+
+- type: geneticTrait
+  id: MoodPeriodicSatisfied
+  name: Content
+  description: Becomes more satisfied every 10 seconds. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitPeriodicMoodShiftPart
+      amount: 5
+      cooldown: 10
+
+- type: geneticTrait
+  id: MoodPeriodicAgitated
+  name: Irritable
+  description: Becomes more agitated every 10 seconds. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitPeriodicMoodShiftPart
+      amount: -5
+      cooldown: 10
+
+- type: geneticTrait
+  id: MoodSatisfiedOnEat
+  name: Gourmand
+  description: Becomes more satisfied with each bite of a living creature. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitMoodOnEatPart
+      amount: 5

@@ -14,3 +14,5 @@ entity-condition-guidebook-has-components =
                     [true] has
                     *[false] does not have
                } the component {$name}
+
+entity-condition-guidebook-mood = the target is {$moods}
