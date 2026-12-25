@@ -9,13 +9,17 @@ using Content.Shared._Starlight.Vespuli;
 using Content.Shared._Starlight.Scent.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
+using Content.Server.Administration.Logs;
 using Content.Shared.Administration;
 using Content.Shared.Chat;
+using Content.Shared.Database;
 using Content.Shared.Eye;
 using Content.Shared.Ghost;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Players.RateLimiting;
+using Robust.Server.Player;
 using Robust.Shared.Spawners;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -33,6 +37,8 @@ public sealed partial class VespuliTraceSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
     [Dependency] private StepTriggerSystem _stepTrigger = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
@@ -147,7 +153,7 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         if (component.OwnerUserId == null
             || component.OwnerUid is not { } owner
             || Deleted(owner)
-            || IsMuted(owner)
+            || IsMutedByOwner(component.OwnerUserId.Value, owner)
             || component.Phrase.Length > _chatManager.MaxMessageLength)
             return;
 
@@ -159,7 +165,11 @@ public sealed partial class VespuliTraceSystem : EntitySystem
             uid,
             false,
             actor.PlayerSession.Channel,
+            recordReplay: true,
             author: component.OwnerUserId);
+
+        _adminLogger.Add(LogType.Chat, LogImpact.Low,
+            $"Say from {component.OwnerName} (Vespuli trace, user {component.OwnerUserId}): {component.Phrase}.");
 
         _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
@@ -184,6 +194,23 @@ public sealed partial class VespuliTraceSystem : EntitySystem
 
     private bool IsMuted(EntityUid uid) =>
         TryComp<AdminFrozenComponent>(uid, out var frozen) && frozen.Muted;
+
+    private bool IsMutedByOwner(NetUserId ownerUserId, EntityUid formerBody)
+    {
+        if (_playerManager.TryGetSessionById(ownerUserId, out var session))
+        {
+            if (session.AttachedEntity is not { } attached)
+                return false;
+
+            return IsMuted(attached);
+        }
+
+        if (TryComp<ActorComponent>(formerBody, out var actor)
+            && actor.PlayerSession.UserId != ownerUserId)
+            return false;
+
+        return IsMuted(formerBody);
+    }
 
     private bool HasTraceAction(EntityUid uid)
     {
