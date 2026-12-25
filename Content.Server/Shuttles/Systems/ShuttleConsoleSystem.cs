@@ -27,6 +27,7 @@ using Content.Server._Starlight.Shuttles.Systems;
 using Content.Server._Starlight.Shuttles.Components;
 using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared._Starlight.Shuttles.BUIStates;
+using Content.Shared._Starlight.Shuttles.Events;
 using Content.Shared.Medical.CrewMonitoring;
 using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
@@ -68,6 +69,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// consoles show a slightly outdated state initially when opened, rather than just a blank screen.
     /// </summary>
     private static readonly TimeSpan _idleUpdateInterval = TimeSpan.FromSeconds(10);
+
+    // FTL setup raises UndockEvent before the shuttle's FTLComponent is initialized.
+    private bool _refreshAfterUndock;
     #endregion
 
     private EntityQuery<MetaDataComponent> _metaQuery;
@@ -94,6 +98,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
+            subs.Event<ShuttleConsoleStarMapDestinationMessage>(OnStarMapDestinationMessage); // Starlight
+            subs.Event<ShuttleConsoleStarMapPointMessage>(OnStarMapPointMessage); // Starlight
+            subs.Event<ShuttleConsoleStarMapAbortMessage>(OnStarMapAbortMessage); // Starlight
             subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
@@ -135,7 +142,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     private void OnUndock(UndockEvent ev)
     {
-        RefreshShuttleConsoles();
+        // Starlight - start
+        _refreshAfterUndock = true;
+        // Starlight - end
     }
 
     /// <summary>
@@ -342,6 +351,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             navState = GetNavState(entity.Value); // Starlight: -dockState.Docks
             mapState = GetMapState(shuttleGridUid.Value);
+            PopulateStarMapState(consoleUid, shuttleGridUid.Value, mapState); // Starlight
             // Starlight - start
             if (consoleXform?.MapUid is { } mapUid && TryComp<SalvageExpeditionComponent>(mapUid, out _))
             {
@@ -407,6 +417,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         base.Update(frameTime);
 
+        // Starlight - start
+        if (_refreshAfterUndock)
+        {
+            _refreshAfterUndock = false;
+            RefreshShuttleConsoles();
+        }
+        // Starlight - end
+
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();
 
@@ -419,6 +437,11 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
             if (!canUseConsole)
             {
+                // Starlight - start
+                if (ShouldPreservePilotDuringFTLOrDocking(uid, comp))
+                    continue;
+                // Starlight - end
+
                 toRemove.Add((uid, comp));
             }
         }
@@ -571,8 +594,11 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         List<ShuttleBeaconObject>? beacons = null;
         List<ShuttleExclusionObject>? exclusions = null;
-        GetBeacons(ref beacons);
-        GetExclusions(ref exclusions);
+        // Starlight - start
+        var localMap = Transform(shuttle.Owner).MapID;
+        GetBeacons(ref beacons, localMap);
+        GetExclusions(ref exclusions, localMap);
+        // Starlight - end
 
         return new ShuttleMapInterfaceState(
             ftlState,

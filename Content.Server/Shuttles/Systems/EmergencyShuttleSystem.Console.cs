@@ -166,7 +166,9 @@ public sealed partial class EmergencyShuttleSystem
                 if (!Deleted(centcomm.Entity))
                 {
                     _shuttle.FTLToDock(comp.EmergencyShuttle.Value, shuttle,
-                        centcomm.Entity.Value, _consoleAccumulator, TransitTime);
+                        centcomm.Entity.Value, _consoleAccumulator, TransitTime,
+                        priorityTag: DockTag, // Starlight
+                        requiredPriorityTag: DockTag); // Starlight
                     continue;
                 }
 
@@ -433,6 +435,7 @@ public sealed partial class EmergencyShuttleSystem
         TransitTime = MinimumTransitTime + ((MaximumTransitTime - MinimumTransitTime) * _random.NextFloat());
         // Round to nearest 10
         TransitTime = MathF.Round(TransitTime / 10f) * 10f;
+        AssignCentcommStarMapCoordinates(); // Starlight
 
         // Starlight Start: Evacuation pod planet landing
         // Clear round-local evacuation planet state so stale map entity IDs are not reused next round.

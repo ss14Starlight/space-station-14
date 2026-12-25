@@ -32,6 +32,9 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
         _window.DockRequest += OnDockRequest;
         _window.UndockRequest += OnUndockRequest;
+        _window.StarMapDestinationRequested += OnStarMapDestinationRequest; // Starlight
+        _window.StarMapCoordinateRequested += OnStarMapCoordinateRequest; // Starlight
+        _window.StarMapAbortRequested += OnStarMapAbortRequest; // Starlight
     }
 
     private void OnUndockRequest(NetEntity entity)
@@ -77,6 +80,9 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         {
             _window?.RadarClicked -= OnRadarClicked; // Starlight
             _window?.SurfaceReturnRequested -= OnSurfaceReturnRequested; // Starlight
+            _window?.StarMapDestinationRequested -= OnStarMapDestinationRequest; // Starlight
+            _window?.StarMapCoordinateRequested -= OnStarMapCoordinateRequest; // Starlight
+            _window?.StarMapAbortRequested -= OnStarMapAbortRequest; // Starlight
             _window?.DisposePopOut(); // Starlight: close the popout if exists
         }
     }

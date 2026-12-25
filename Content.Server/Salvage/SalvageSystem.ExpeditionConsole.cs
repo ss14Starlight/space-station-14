@@ -1,6 +1,11 @@
+using Content.Server._Starlight.Salvage.Expeditions;
+using Content.Server._Starlight.Shuttles.Components;
+using Content.Server._Starlight.Shuttles.Systems;
 using Content.Shared.Procedural;
 using Content.Shared.Salvage.Expeditions;
 using Content.Shared.Dataset;
+using Content.Shared._Starlight.Shuttles;
+using Content.Shared._Starlight.Shuttles.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Salvage;
@@ -20,15 +25,29 @@ public sealed partial class SalvageSystem
         if (!data.Missions.TryGetValue(args.Index, out var missionparams))
             return;
 
-        var cdUid = Spawn(CoordinatesDisk, Transform(uid).Coordinates);
-        SpawnMission(missionparams, station.Value, cdUid);
+        // Starlight - start
+        var cdUid = SpawnAtPosition(CoordinatesDisk, Transform(uid).Coordinates);
+        var starMapCoordinate = EntityManager.System<StarMapCoordinateSystem>().GenerateStarMapCoordinate(
+            StarMapCoordinate.Zero,
+            10f + _random.NextFloat() * 30f);
+        var location = EnsureComp<StarMapLocationComponent>(cdUid);
+        location.Coordinates = starMapCoordinate;
+        location.Hidden = true;
+
+        var destination = EnsureComp<StarMapDestinationComponent>(cdUid);
+        destination.RequiresCoordinateDisk = true;
+        destination.Name = GetFTLName(_prototypeManager.Index(PlanetNames), missionparams.Seed);
+
+        var expeditionDestination = AddComp<SalvageExpeditionDestinationComponent>(cdUid);
+        expeditionDestination.Station = station.Value;
+        expeditionDestination.MissionParams = missionparams;
 
         data.ActiveMission = args.Index;
-        var mission = GetMission(_prototypeManager.Index<SalvageDifficultyPrototype>(missionparams.Difficulty), missionparams.Seed);
-        data.NextOffer = _timing.CurTime + mission.Duration + TimeSpan.FromSeconds(1);
+        data.Cooldown = false;
 
-        _labelSystem.Label(cdUid, GetFTLName(_prototypeManager.Index(PlanetNames), missionparams.Seed));
+        _labelSystem.Label(cdUid, destination.Name);
         _audio.PlayPvs(component.PrintSound, uid);
+        // Starlight - end
 
         UpdateConsoles((station.Value, data));
     }

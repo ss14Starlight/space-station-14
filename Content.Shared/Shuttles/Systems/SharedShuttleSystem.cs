@@ -12,6 +12,7 @@ using Robust.Shared.Physics.Systems;
 #region Starlight
 using Robust.Shared.Configuration;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared._Starlight.Shuttles.Components;
 #endregion
 
 namespace Content.Shared.Shuttles.Systems;
@@ -84,18 +85,24 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
             if (itemSlot.Item is { Valid: true } disk)
             {
-                ShuttleDestinationCoordinatesComponent? diskCoordinates = null;
-                if (!Resolve(disk, ref diskCoordinates))
+                // Starlight - start
+                // The survey disk is an override for the destination disks, so we can test
+                if (!HasComp<StarMapCoordinateRevealComponent>(disk))
                 {
-                    return false;
-                }
+                    ShuttleDestinationCoordinatesComponent? diskCoordinates = null;
+                    if (!Resolve(disk, ref diskCoordinates))
+                    {
+                        return false;
+                    }
 
-                var diskCoords = diskCoordinates.Destination;
+                    var diskCoords = diskCoordinates.Destination;
 
-                if (diskCoords == null || !TryComp<FTLDestinationComponent>(diskCoords.Value, out var diskDestination) || diskDestination != destination)
-                {
-                    return false;
+                    if (diskCoords == null || !TryComp<FTLDestinationComponent>(diskCoords.Value, out var diskDestination) || diskDestination != destination)
+                    {
+                        return false;
+                    }
                 }
+                // Starlight - end
             }
             else
             {
@@ -206,7 +213,12 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     /// <summary>
     /// Returns true if the spot is free to be FTLd to (not close to any objects and in range).
     /// </summary>
-    public bool FTLFree(EntityUid shuttleUid, EntityCoordinates coordinates, Angle angle, List<ShuttleExclusionObject>? exclusionZones)
+    public bool FTLFree(
+        EntityUid shuttleUid,
+        EntityCoordinates coordinates,
+        Angle angle,
+        List<ShuttleExclusionObject>? exclusionZones,
+        bool checkRange = true) // Starlight
     {
         if (!_physicsQuery.TryGetComponent(shuttleUid, out var shuttlePhysics) ||
             !TryComp(shuttleUid, out TransformComponent? shuttleXform))
@@ -218,8 +230,6 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         _grids.Clear();
         var mapCoordinates = XformSystem.ToMapCoordinates(coordinates);
 
-        var ourPos = Maps.GetGridPosition((shuttleUid, shuttlePhysics, shuttleXform));
-
         // This is the already adjusted position
         var targetPosition = mapCoordinates.Position;
 
@@ -230,27 +240,32 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             return false;
         }
 
-        // Check range even if it's cross-map.
-        if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid)) //starlight modification
+        // Starlight - start
+        if (checkRange)
         {
-            return false;
+            var ourPos = Maps.GetGridPosition((shuttleUid, shuttlePhysics, shuttleXform));
+            var targetMapUid = Maps.GetMapOrInvalid(mapCoordinates.MapId);
+            if (shuttleXform.MapUid is { } sourceMapUid &&
+                sourceMapUid != targetMapUid &&
+                TryComp<StarMapLocationComponent>(sourceMapUid, out var sourceStarMap) &&
+                TryComp<StarMapLocationComponent>(targetMapUid, out var targetStarMap))
+            {
+                if (sourceStarMap.Coordinates.DistanceTo(targetStarMap.Coordinates) > GetFTLRange(shuttleUid))
+                    return false;
+            }
+            else if ((targetPosition - ourPos).Length() > GetFTLRange(shuttleUid))
+            {
+                return false;
+            }
         }
+        // Starlight - end
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.
-        if (exclusionZones != null)
-        {
-            foreach (var exclusion in exclusionZones)
-            {
-                var exclusionCoords = XformSystem.ToMapCoordinates(GetCoordinates(exclusion.Coordinates));
-
-                if (exclusionCoords.MapId != mapCoordinates.MapId)
-                    continue;
-
-                if ((mapCoordinates.Position - exclusionCoords.Position).Length() <= exclusion.Range)
-                    return false;
-            }
-        }
+        // Starlight - start
+        if (!FTLExclusionFree(mapCoordinates, exclusionZones))
+            return false;
+        // Starlight - end
 
         var ourFTLBuffer = GetFTLBufferRange(shuttleUid);
         var circle = new PhysShapeCircle(ourFTLBuffer + FTLBufferRange, targetPosition);

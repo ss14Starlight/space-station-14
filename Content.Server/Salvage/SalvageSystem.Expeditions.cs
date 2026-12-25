@@ -1,8 +1,11 @@
 using System.Linq;
 using System.Threading;
+using Content.Server._Starlight.Salvage.Expeditions;
+using Content.Server._Starlight.Shuttles.Components;
 using Content.Server.Salvage.Expeditions;
 using Content.Shared.Procedural;
 using Content.Shared.CCVar;
+using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Salvage.Expeditions;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.CPUJob.JobQueues;
@@ -21,7 +24,7 @@ public sealed partial class SalvageSystem
     private const int MissionLimit = 6;// 🌟Starlight🌟
 
     private readonly JobQueue _salvageQueue = new();
-    private readonly List<(SpawnSalvageMissionJob Job, CancellationTokenSource CancelToken)> _salvageJobs = new();
+    private readonly List<(SpawnSalvageMissionJob Job, CancellationTokenSource CancelToken, EntityUid Destination, Action<EntityUid?> OnFinished)> _salvageJobs = new(); // Starlight
     private const double SalvageJobTime = 0.002;
 
     private float _cooldown;
@@ -81,23 +84,22 @@ public sealed partial class SalvageSystem
             Dirty(disk, diskComp);
         }
 
-        foreach (var (job, cancelToken) in _salvageJobs.ToArray())
+        // Starlight - start
+        foreach (var pending in _salvageJobs.ToArray())
         {
-            if (job.Station == component.Station)
-            {
-                cancelToken.Cancel();
-                _salvageJobs.Remove((job, cancelToken));
-            }
+            if (pending.Job.Station != component.Station ||
+                !TryComp(pending.Destination, out SalvageExpeditionDestinationComponent? pendingDestination) ||
+                pendingDestination.MissionParams.Index != component.MissionParams.Index)
+                continue;
+
+            pending.CancelToken.Cancel();
         }
+        // Starlight - end
 
         if (Deleted(component.Station))
             return;
 
-        // Finish mission
-        if (TryComp<SalvageExpeditionDataComponent>(component.Station, out var data))
-        {
-            FinishExpedition((component.Station, data), uid);
-        }
+        FinishExpedition(uid); // Starlight
     }
 
     private void UpdateExpeditions()
@@ -105,38 +107,70 @@ public sealed partial class SalvageSystem
         var currentTime = _timing.CurTime;
         _salvageQueue.Process();
 
-        foreach (var (job, cancelToken) in _salvageJobs.ToArray())
+        var refreshShuttleConsoles = false; // Starlight
+        // Starlight - start
+        foreach (var pending in _salvageJobs.ToArray())
         {
-            switch (job.Status)
+            if (pending.Job.Status != JobStatus.Finished)
+                continue;
+
+            _salvageJobs.Remove(pending);
+            pending.CancelToken.Dispose();
+
+            EntityUid? generatedMap = pending.Job.Result == true ? pending.Job.MapUid : null;
+            if (generatedMap == null && pending.Job.MapUid is { } failedMap && Exists(failedMap))
+                QueueDel(failedMap);
+            else if (generatedMap is { } generated && !Exists(pending.Destination))
             {
-                case JobStatus.Finished:
-                    _salvageJobs.Remove((job, cancelToken));
-                    break;
+                QueueDel(generated);
+                generatedMap = null;
             }
+
+            if (TryComp(pending.Destination, out StarMapDestinationComponent? destination))
+            {
+                destination.IsGenerating = false;
+                destination.GeneratedMap = generatedMap;
+            }
+
+            if (generatedMap == null && Exists(pending.Destination))
+                QueueDel(pending.Destination);
+
+            // Starlight - start
+            if (generatedMap is { } readyMap)
+            {
+                var expedition = Comp<SalvageExpeditionComponent>(readyMap);
+                expedition.StarMapGenerationComplete = true;
+                var ftldestination = Comp<FTLDestinationComponent>(readyMap);
+                ftldestination.Enabled = true;
+                Dirty(readyMap, ftldestination);
+            }
+            // Starlight - end
+
+            pending.OnFinished(generatedMap);
+            refreshShuttleConsoles = true;
         }
+        // Starlight - end
+
+        // Starlight - start
+        if (refreshShuttleConsoles)
+            _shuttleConsoles.RefreshShuttleConsoles();
+        // Starlight - end
 
         var query = EntityQueryEnumerator<SalvageExpeditionDataComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
             // Update offers
-            if (comp.NextOffer > currentTime || comp.Claimed)
+            // Starlight - start
+            if (comp.NextOffer > currentTime)
                 continue;
 
+            comp.ActiveMission = 0;
+            // Starlight - end
             comp.Cooldown = false;
             comp.NextOffer += TimeSpan.FromSeconds(_cooldown);
             GenerateMissions(comp);
             UpdateConsoles((uid, comp));
         }
-    }
-
-    private void FinishExpedition(Entity<SalvageExpeditionDataComponent> expedition, EntityUid uid)
-    {
-        var component = expedition.Comp;
-        component.NextOffer = _timing.CurTime + TimeSpan.FromSeconds(_cooldown);
-        Announce(uid, Loc.GetString("salvage-expedition-completed"));
-        component.ActiveMission = 0;
-        component.Cooldown = true;
-        UpdateConsoles(expedition);
     }
 
     private void GenerateMissions(SalvageExpeditionDataComponent component)
@@ -170,26 +204,4 @@ public sealed partial class SalvageSystem
         return new SalvageExpeditionConsoleState(component.NextOffer, component.Claimed, component.Cooldown, component.ActiveMission, missions);
     }
 
-    private void SpawnMission(SalvageMissionParams missionParams, EntityUid station, EntityUid? coordinatesDisk)
-    {
-        var cancelToken = new CancellationTokenSource();
-        var job = new SpawnSalvageMissionJob(
-            SalvageJobTime,
-            EntityManager,
-            _timing,
-            _logManager,
-            _prototypeManager,
-            _anchorable,
-            _biome,
-            _dungeon,
-            _metaData,
-            _mapSystem,
-            station,
-            coordinatesDisk,
-            missionParams,
-            cancelToken.Token);
-
-        _salvageJobs.Add((job, cancelToken));
-        _salvageQueue.EnqueueJob(job);
-    }
 }

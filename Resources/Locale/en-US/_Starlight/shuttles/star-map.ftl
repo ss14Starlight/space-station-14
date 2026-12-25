@@ -1,0 +1,14 @@
+shuttle-console-star-map-mode = STAR MAP
+shuttle-console-local-mode = LOCAL
+star-map-target-none = Select a destination.
+star-map-target-label = Destination: {$target}
+star-map-coordinate-label = Star map coordinates: ({$x}, {$y})
+star-map-travel-time = Estimated travel time: {$seconds}s
+star-map-already-here = Shuttle is already at this location.
+star-map-out-of-range = Destination is outside FTL range.
+star-map-authorization-required = Destination unavailable.
+star-map-selection-made = Destination marked. Confirm FTL.
+star-map-calculating-jump = Calculating jump to {$target}...
+star-map-abort = ABORT
+star-map-station = Station
+star-map-open-space = Open space

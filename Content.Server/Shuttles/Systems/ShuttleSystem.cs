@@ -185,6 +185,13 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     private void OnFTLStarted(Entity<ShuttleComponent> ent, ref FTLStartedEvent args)
     {
         ent.Comp.DampingModifier = 0f;
+
+        // Starlight - start
+        if (args.FromMapUid is not { } sourceMapUid || !args.TargetCoordinates.IsValid(EntityManager)) return;
+
+        var targetMapUid = _mapSystem.GetMap(_transform.GetMapId(args.TargetCoordinates));
+        CacheStarMapTravelRoute(ent.Owner, sourceMapUid, targetMapUid);
+        // Starlight - end
     }
 
     private void OnFTLCompleted(Entity<ShuttleComponent> ent, ref FTLCompletedEvent args)

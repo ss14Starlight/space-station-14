@@ -1,4 +1,5 @@
 using Content.Server.Administration;
+using Content.Server._Starlight.Shuttles.Systems;
 using Content.Shared.Administration;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -105,6 +106,8 @@ public sealed partial class FTLDiskCommand : LocalizedCommands
                     shell.WriteLine(Loc.GetString("cmd-ftldisk-map-paused", ("destination", destinations), ("map", dest)));
                     continue;
                 }
+
+                _entManager.System<StarMapCoordinateSystem>().EnsureMapCoordinate(dest); // Starlight
 
                 // check if our destination works already, if not, make it.
                 if (!_entManager.TryGetComponent<FTLDestinationComponent>(dest, out var ftlDestComp))

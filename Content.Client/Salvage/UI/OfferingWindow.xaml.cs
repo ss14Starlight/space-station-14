@@ -93,7 +93,7 @@ public sealed partial class OfferingWindow : FancyWindow,
             }
         }
 
-        if (Claimed)
+        if (Claimed && !ContinueOfferTimerWhenClaimed) // Starlight
         {
             NextOfferBar.Value = 1f;
             NextOfferText.Text = "00:00";

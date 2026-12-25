@@ -107,6 +107,7 @@ public sealed partial class ShuttleSystem
     {
         QueueDel(ent.Comp.VisualizerEntity);
         ent.Comp.VisualizerEntity = null;
+        _starMapCoordinates.ReleaseEmptySpaceMapLandingReservationForShuttle(ent.Owner); // Starlight
     }
 
     private void OnStationPostInit(ref StationPostInitEvent ev)
@@ -247,6 +248,14 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
+        // Starlight - start
+        if (TryComp(shuttleUid, out ShuttleComponent? shuttle) && !shuttle.Enabled)
+        {
+            reason = Loc.GetString("shuttle-console-disabled");
+            return false;
+        }
+        // Starlight - end
+
         if (TryComp<PhysicsComponent>(shuttleUid, out var shuttlePhysics))
         {
 
@@ -299,7 +308,7 @@ public sealed partial class ShuttleSystem
             return false; // Starlight
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= DefaultTravelTime;
+        hyperspaceTime ??= GetStarMapTravelTime(shuttleUid, _mapSystem.GetMap(_transform.GetMapId(coordinates))); // Starlight
 
         hyperspace.StartupTime = startupTime.Value;
         hyperspace.TravelTime = hyperspaceTime.Value;
@@ -309,6 +318,7 @@ public sealed partial class ShuttleSystem
         hyperspace.TargetCoordinates = coordinates;
         hyperspace.TargetAngle = angle;
         hyperspace.PriorityTag = priorityTag;
+        hyperspace.DockOnArrival = false; // Starlight
 
         _console.RefreshShuttleConsoles(shuttleUid);
 
@@ -329,21 +339,30 @@ public sealed partial class ShuttleSystem
         EntityUid target,
         float? startupTime = null,
         float? hyperspaceTime = null,
-        string? priorityTag = null)
+        string? priorityTag = null, // Starlight
+        string? excludedPriorityTag = null, // Starlight
+        string? requiredPriorityTag = null, // Starlight
+        EntityCoordinates? fallbackCoordinates = null, // Starlight
+        Angle? fallbackAngle = null) // Starlight
     {
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;
 
         startupTime ??= DefaultStartupTime;
-        hyperspaceTime ??= DefaultTravelTime;
+        hyperspaceTime ??= GetStarMapTravelTime(shuttleUid, Transform(target).MapUid ?? target); // Starlight
 
-        var config = _dockSystem.GetDockingConfig(shuttleUid, target, priorityTag);
+        var config = _dockSystem.GetDockingConfig(shuttleUid, target, priorityTag, excludedPriorityTag, requiredPriorityTag); // Starlight
         hyperspace.StartupTime = startupTime.Value;
         hyperspace.TravelTime = hyperspaceTime.Value;
         hyperspace.StateTime = StartEndTime.FromStartDuration(
             _gameTiming.CurTime,
             TimeSpan.FromSeconds(hyperspace.StartupTime));
         hyperspace.PriorityTag = priorityTag;
+        // Starlight - start
+        hyperspace.DockOnArrival = true;
+        hyperspace.ExcludedDockPriorityTag = excludedPriorityTag;
+        hyperspace.RequiredDockPriorityTag = requiredPriorityTag;
+        // Starlight - end
 
         _console.RefreshShuttleConsoles(shuttleUid);
 
@@ -353,6 +372,13 @@ public sealed partial class ShuttleSystem
             hyperspace.TargetCoordinates = config.Coordinates;
             hyperspace.TargetAngle = config.Angle;
         }
+        // Starlight - start
+        else if (fallbackCoordinates is { } safeCoordinates)
+        {
+            hyperspace.TargetCoordinates = safeCoordinates;
+            hyperspace.TargetAngle = fallbackAngle ?? Angle.Zero;
+        }
+        // Starlight - end
         else if (TryGetFTLProximity(shuttleUid, new EntityCoordinates(target, Vector2.Zero), out var coords, out var targAngle))
         {
             hyperspace.TargetCoordinates = coords;
@@ -496,14 +522,13 @@ public sealed partial class ShuttleSystem
     /// <summary>
     ///  Shuttle arrived.
     /// </summary>
-    private void UpdateFTLArriving(Entity<FTLComponent, ShuttleComponent> entity)
+    private bool UpdateFTLArriving(Entity<FTLComponent, ShuttleComponent> entity) // Starlight
     {
         var uid = entity.Owner;
         var xform = _xformQuery.GetComponent(uid);
         var body = _physicsQuery.GetComponent(uid);
         var comp = entity.Comp1;
-        DoTheDinosaur(xform);
-        _dockSystem.SetDockBolts(entity, false);
+        var validateFTLExclusion = comp.ValidateFTLExclusionOnArrival; // Starlight
 
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
         _physics.SetAngularVelocity(uid, 0f, body: body);
@@ -512,10 +537,8 @@ public sealed partial class ShuttleSystem
 
         MapId mapId;
 
-        QueueDel(entity.Comp1.VisualizerEntity);
-        entity.Comp1.VisualizerEntity = null;
-
         // Starlight - start
+        var dockedOnArrival = false;
         if (!IsValidFTLTarget(target))
         {
             Log.Warning($"FTL target coordinates {target} for {ToPrettyString(uid)} are invalid; redirecting to a fallback map.");
@@ -556,12 +579,37 @@ public sealed partial class ShuttleSystem
             if (fallbackMap is { } validFallback)
             {
                 mapId = _transform.GetMapId(validFallback);
-                TryFTLProximity(uid, validFallback);
+                if (!validateFTLExclusion)
+                    TryFTLProximity(uid, validFallback);
+                else if (TryGetFTLProximityOutsideExclusions(
+                            uid,
+                            new EntityCoordinates(validFallback, Vector2.Zero),
+                            out var fallbackCoordinates,
+                            out var fallbackAngle))
+                    _transform.SetCoordinates(uid, xform, fallbackCoordinates, rotation: fallbackAngle);
+                else
+                {
+                    DelayFTLArrivalForExclusion(entity);
+                    return false;
+                }
             }
             else
             {
                 mapId = xform.MapID;
-                TryFTLProximity(uid, _mapSystem.GetMap(mapId));
+                var fallback = _mapSystem.GetMap(mapId);
+                if (!validateFTLExclusion)
+                    TryFTLProximity(uid, fallback);
+                else if (TryGetFTLProximityOutsideExclusions(
+                            uid,
+                            new EntityCoordinates(fallback, Vector2.Zero),
+                            out var fallbackCoordinates,
+                            out var fallbackAngle))
+                    _transform.SetCoordinates(uid, xform, fallbackCoordinates, rotation: fallbackAngle);
+                else
+                {
+                    DelayFTLArrivalForExclusion(entity);
+                    return false;
+                }
             }
             // Starlight edit End
         }
@@ -570,26 +618,74 @@ public sealed partial class ShuttleSystem
         else if (HasComp<MapGridComponent>(target.EntityId) &&
                  !HasComp<MapComponent>(target.EntityId))
         {
-            var config = _dockSystem.GetDockingConfigAt(uid, target.EntityId, target, entity.Comp1.TargetAngle);
+            // Starlight - start
+            var config = _dockSystem.GetDockingConfigAt(
+                uid,
+                target.EntityId,
+                target,
+                entity.Comp1.TargetAngle,
+                fallback: entity.Comp1.DockOnArrival,
+                priorityTag: entity.Comp1.PriorityTag?.ToString(),
+                excludedPriorityTag: entity.Comp1.ExcludedDockPriorityTag,
+                requiredPriorityTag: entity.Comp1.RequiredDockPriorityTag);
+            // Starlight - end
+            // Starlight - start
+            if (validateFTLExclusion &&
+                config is { } selectedConfig &&
+                !_console.IsFTLExclusionFree(selectedConfig.Coordinates))
+            {
+                config = null;
+            }
+            // Starlight - end
+
             var mapCoordinates = _transform.ToMapCoordinates(target);
 
             //starlight
-            if (config == null)
+            if (config == null && entity.Comp1.DockOnArrival)
             {
                 //try to find a dock, ignoring the angle information
-                config = _dockSystem.GetDockingConfig(uid, target.EntityId);
+                // Starlight - start
+                config = _dockSystem.GetDockingConfig(
+                    uid,
+                    target.EntityId,
+                    entity.Comp1.PriorityTag?.ToString(),
+                    entity.Comp1.ExcludedDockPriorityTag,
+                    entity.Comp1.RequiredDockPriorityTag);
+                // Starlight - end
+                // Starlight - start
+                if (validateFTLExclusion &&
+                    config is { } fallbackConfig &&
+                    !_console.IsFTLExclusionFree(fallbackConfig.Coordinates))
+                    config = null;
+                // Starlight - end
             }
             //starlight end
 
             // Couldn't dock somehow so just fallback to regular position FTL.
+            // Starlight - start
             if (config == null)
             {
-                TryFTLProximity(uid, target.EntityId);
+                if (!validateFTLExclusion)
+                    TryFTLProximity(uid, target.EntityId);
+                else if (TryGetFTLProximityOutsideExclusions(
+                            uid,
+                            new EntityCoordinates(target.EntityId, Vector2.Zero),
+                            out var safeCoordinates,
+                            out var safeAngle))
+                    _transform.SetCoordinates(uid, xform, safeCoordinates, rotation: safeAngle);
+                else
+                {
+                    DelayFTLArrivalForExclusion(entity);
+                    return false;
+                }
             }
             else
             {
+                _dockSystem.SetDockBolts(entity, false); // Starlight
                 FTLDock((uid, xform), config);
+                dockedOnArrival = true; // Starlight
             }
+            // Starlight - end
 
             mapId = mapCoordinates.MapId;
         }
@@ -597,9 +693,33 @@ public sealed partial class ShuttleSystem
         else
         {
             // TODO: This should now use tryftlproximity
-            mapId = _transform.GetMapId(target);
-            _transform.SetCoordinates(uid, xform, target, rotation: entity.Comp1.TargetAngle);
+            // Starlight - start
+            if (!validateFTLExclusion || _console.IsFTLExclusionFree(target))
+            {
+                mapId = _transform.GetMapId(target);
+                _transform.SetCoordinates(uid, xform, target, rotation: entity.Comp1.TargetAngle);
+            }
+            else if (TryGetFTLProximityOutsideExclusions(uid, target, out var safeCoordinates, out var safeAngle))
+            {
+                mapId = _transform.GetMapId(safeCoordinates);
+                _transform.SetCoordinates(uid, xform, safeCoordinates, rotation: safeAngle);
+            }
+            else
+            {
+                DelayFTLArrivalForExclusion(entity);
+                return false;
+            }
+            // Starlight - end
         }
+
+        // Starlight - start
+        if (!dockedOnArrival)
+            _dockSystem.SetDockBolts(entity, false);
+
+        DoTheDinosaur(xform);
+        QueueDel(comp.VisualizerEntity);
+        comp.VisualizerEntity = null;
+        // Starlight - end
 
         if (_physicsQuery.TryGetComponent(uid, out body))
         {
@@ -640,6 +760,7 @@ public sealed partial class ShuttleSystem
 
         var ftlEvent = new FTLCompletedEvent(uid, _mapSystem.GetMap(mapId));
         RaiseLocalEvent(uid, ref ftlEvent, true);
+        return true;
     }
 
     private void UpdateFTLCooldown(Entity<FTLComponent, ShuttleComponent> entity)
@@ -748,7 +869,11 @@ public sealed partial class ShuttleSystem
                 // Arrived
                 case FTLState.Arriving:
                     {
-                        UpdateFTLArriving(entity);
+                        // Starlight - start
+                        if (!UpdateFTLArriving(entity))
+                            break;
+                        // Starlight - end
+
                         var shakers = _plr.Sessions.Where(session =>
                             session.AttachedEntity is not null &&
                             Transform(session.AttachedEntity.Value).GridUid == uid);
@@ -955,7 +1080,8 @@ public sealed partial class ShuttleSystem
         EntityCoordinates targetCoordinates,
         out EntityCoordinates coordinates, out Angle angle,
         float minOffset = 0f, float maxOffset = 64f,
-        TransformComponent? xform = null, TransformComponent? targetXform = null)
+        TransformComponent? xform = null, TransformComponent? targetXform = null,
+        bool zeroVelocity = true) // Starlight
     {
         DebugTools.Assert(minOffset < maxOffset);
         coordinates = EntityCoordinates.Invalid;
@@ -1043,7 +1169,8 @@ public sealed partial class ShuttleSystem
         // Now we have a targetAABB. This has already been expanded to account for our fat ass.
         Vector2 spawnPos;
 
-        if (TryComp<PhysicsComponent>(shuttleUid, out var shuttleBody))
+        var hasShuttleBody = TryComp<PhysicsComponent>(shuttleUid, out var shuttleBody); // Starlight
+        if (zeroVelocity && hasShuttleBody) // Starlight
         {
             _physics.SetLinearVelocity(shuttleUid, Vector2.Zero, body: shuttleBody);
             _physics.SetAngularVelocity(shuttleUid, 0f, body: shuttleBody);

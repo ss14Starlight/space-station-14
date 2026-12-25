@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Shuttles.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Shared.Shuttles.Components;
@@ -74,12 +75,18 @@ public sealed partial class ShuttleConsoleSystem
         ConsoleFTL(entity, targetCoordinates, angle, args.Coordinates.MapId);
     }
 
-    private void GetBeacons(ref List<ShuttleBeaconObject>? beacons)
+    private void GetBeacons(ref List<ShuttleBeaconObject>? beacons, MapId? visibleMap = null) // Starlight
     {
         var beaconQuery = AllEntityQuery<FTLBeaconComponent>();
 
         while (beaconQuery.MoveNext(out var destUid, out _))
         {
+            // Starlight - start
+            var destXform = _xformQuery.GetComponent(destUid);
+            if (visibleMap is { } mapId && destXform.MapID != mapId)
+                continue;
+            // Starlight - end
+
             var meta = _metaQuery.GetComponent(destUid);
             var name = meta.EntityName;
 
@@ -87,20 +94,21 @@ public sealed partial class ShuttleConsoleSystem
                 name = Loc.GetString("shuttle-console-unknown");
 
             // Can't travel to same map (yet)
-            var destXform = _xformQuery.GetComponent(destUid);
             beacons ??= new List<ShuttleBeaconObject>();
             beacons.Add(new ShuttleBeaconObject(GetNetEntity(destUid), GetNetCoordinates(destXform.Coordinates), name));
         }
     }
 
-    private void GetExclusions(ref List<ShuttleExclusionObject>? exclusions)
+    private void GetExclusions(ref List<ShuttleExclusionObject>? exclusions, MapId? visibleMap = null) // Starlight
     {
         var query = AllEntityQuery<FTLExclusionComponent, TransformComponent>();
 
         while (query.MoveNext(out var comp, out var xform))
         {
-            if (!comp.Enabled)
+            // Starlight - start
+            if (!comp.Enabled || visibleMap is { } mapId && xform.MapID != mapId)
                 continue;
+            // Starlight - end
 
             exclusions ??= new List<ShuttleExclusionObject>();
             exclusions.Add(new ShuttleExclusionObject(GetNetCoordinates(xform.Coordinates), comp.Range, Loc.GetString("shuttle-console-exclusion")));
@@ -157,12 +165,33 @@ public sealed partial class ShuttleConsoleSystem
         // Client sends the "adjusted" coordinates and we adjust it back to get the actual transform coordinates.
         var adjustedCoordinates = targetCoordinates.Offset(targetAngle.RotateVec(-shuttlePhysics.LocalCenter));
 
+        // Starlight - start
+        var destinationMapUid = _mapSystem.GetMap(targetMap);
+        var reserveEmptyStarMap = HasComp<EmptyStarMapComponent>(destinationMapUid);
+        if (reserveEmptyStarMap &&
+            !_starMapCoordinates.TryReserveEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value))
+        {
+            _sawmill.Error("Star-map landing is already reserved.");
+            return;
+        }
+        // Starlight - end
+
         var tagEv = new FTLTagEvent();
         RaiseLocalEvent(shuttleUid.Value, ref tagEv);
 
         var ev = new ShuttleConsoleFTLTravelStartEvent(ent.Owner);
         RaiseLocalEvent(ref ev);
 
-        _shuttle.FTLToCoordinates(shuttleUid.Value, shuttleComp, adjustedCoordinates, targetAngle);
+        // Starlight - start
+        if (!_shuttle.FTLToCoordinates(shuttleUid.Value, shuttleComp, adjustedCoordinates, targetAngle))
+        {
+            if (reserveEmptyStarMap)
+                _starMapCoordinates.ReleaseEmptySpaceMapLanding(destinationMapUid, shuttleUid.Value);
+            return;
+        }
+
+        if (_starMapCoordinates.ConsumeCoordinateDiskForDestination(ent.Owner, destinationMapUid))
+            RefreshShuttleConsoles(shuttleUid.Value);
+        // Starlight - end
     }
 }

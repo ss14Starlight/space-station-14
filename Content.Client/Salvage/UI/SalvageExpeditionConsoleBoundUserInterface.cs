@@ -36,6 +36,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
         base.Open();
         _window = this.CreateWindowCenteredLeft<OfferingWindow>();
         _window.Title = Loc.GetString("salvage-expedition-window-title");
+        _window.ContinueOfferTimerWhenClaimed = true; // Starlight
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

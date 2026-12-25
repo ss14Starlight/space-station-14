@@ -1,0 +1,15 @@
+- type: entity
+  id: StarMapRevealDisk
+  parent: CoordinatesDisk
+  name: star map survey disk
+  description: An experimental survey disk that reveals obscured star map markers and grants temporary access to their destinations.
+  components:
+  - type: StarMapCoordinateReveal
+
+- type: entity
+  id: cCentralCommandDisk
+  parent: CoordinatesDisk
+  name: Central Command coordinates disk
+  description: A disk containing the coordinates of the current Central Command outpost.
+  components:
+  - type: CentralCommandCoordinateDisk
