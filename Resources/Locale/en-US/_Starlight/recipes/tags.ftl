@@ -25,3 +25,5 @@ construction-recipe-inline-heat-exchanger = inline radiator
 construction-recipe-inline-heat-exchanger-bend = inline radiator bend
 
 construction-graph-tag-mining-hardsuit = a mining hardsuit
+
+construction-graph-tag-honeycomb = honeycomb

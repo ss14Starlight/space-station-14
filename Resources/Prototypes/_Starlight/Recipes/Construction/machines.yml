@@ -6,3 +6,12 @@
   category: construction-category-machines
   placementMode: SnapgridCenter
   canBuildInImpassable: false
+
+- type: construction
+  id: Apiary
+  graph: Apiary
+  startNode: start
+  targetNode: apiary
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter

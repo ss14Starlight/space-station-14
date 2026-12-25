@@ -13,4 +13,5 @@ species-name-thaven = Thaven
 species-name-rodentia = Rodentia
 species-name-experiment = Experiment
 species-name-amphibii = Amphibii
+species-name-vespuli = Vespuli
 species-name-sawian = Sawian

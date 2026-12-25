@@ -386,3 +386,10 @@
     Blunt: 1.2 # Delicate internals
     Slash: 0.9
     Caustic: 0.9
+
+- type: damageModifierSet
+  id: Vespuli
+  coefficients:
+    Cold: 1.2
+    Heat: 0.7
+    Blunt: 1.2

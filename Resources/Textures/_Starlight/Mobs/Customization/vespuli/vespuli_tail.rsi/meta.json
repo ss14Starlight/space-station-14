@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright",
+  "size": {"x": 32, "y": 32},
+  "states": [
+    {
+      "name": "default",
+      "directions": 4,
+      "copyright": "Mintly"
+    },
+    {
+      "name": "bumble",
+      "directions": 4,
+      "copyright": "Mintly"
+    },
+    {
+      "name": "yellowjacket",
+      "directions": 4,
+      "copyright": "Mintly"
+    },
+    {
+      "name": "honeypot",
+      "directions": 4,
+      "copyright": "Mintly"
+    },
+    {
+      "name": "solid",
+      "directions": 4,
+      "copyright": "Mintly"
+    }
+  ]
+}

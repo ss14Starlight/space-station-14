@@ -148,3 +148,25 @@
     sprite:
       sprite: _Starlight/Effects/creampie_dogs.rsi
       state: creampie_urist
+
+- type: !PartialOnly entity
+  id: MobBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon
+
+- type: !PartialOnly entity
+  id: MobAngryBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon

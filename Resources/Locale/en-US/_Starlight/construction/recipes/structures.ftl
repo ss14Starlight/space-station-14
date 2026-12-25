@@ -40,3 +40,6 @@ construction-recipe-diagonal-solid-wall = solid wall (diagonal)
 
 ## Lights
 construction-recipe-floor-light = floor light
+
+## Honeycomb
+construction-honeycomb-wall = honeycomb wall

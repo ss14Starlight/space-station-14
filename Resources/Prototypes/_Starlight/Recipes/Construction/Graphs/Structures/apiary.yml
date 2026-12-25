@@ -1,0 +1,19 @@
+- type: constructionGraph
+  id: Apiary
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: apiary
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 2
+      - tag: Honeycomb
+        icon:
+          sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+          state: honeycomb
+        name: construction-graph-tag-honeycomb
+        doAfter: 1
+  - node: apiary
+    entity: StructureApiary

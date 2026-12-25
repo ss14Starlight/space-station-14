@@ -1,0 +1,34 @@
+- type: entity
+  parent: StatusEffectDamageModifierBase
+  id: StatusEffectBruteProtection
+  name: brute protection
+  components:
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+
+- type: entity
+  parent: StatusEffectDamageModifierBase
+  id: StatusEffectBurnProtection
+  name: burn protection
+  components:
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Heat: 0.5
+        Cold: 0.5
+        Shock: 0.5
+
+- type: entity
+  parent: StatusEffectDamageModifierBase
+  id: StatusEffectToxinProtection
+  name: toxin protection
+  components:
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Poison: 0.5
+        Radiation: 0.5

@@ -1,0 +1,63 @@
+- type: constructionGraph
+  id: HoneyCombWall
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: honeyCombWall
+      steps:
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+          doAfter: 3
+  - node: honeyCombWall
+    entity: HoneyCombWall
+    edges:
+      - to: start
+        completed:
+        - !type:GivePrototype
+          prototype: Honeycomb
+          amount: 4
+        - !type:DeleteEntity {}
+        steps:
+        - tool: Screwing
+          doAfter: 1
+        - tool: Anchoring
+          doAfter: 2
+
+- type: constructionGraph
+  id: HoneycombFloorTile
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: honeycombFloorTile
+      completed:
+      - !type:SetStackCount
+        amount: 4
+      steps:
+        - tag: Honeycomb
+          icon:
+            sprite: _Starlight/Objects/Consumable/Food/honeycomb.rsi
+            state: honeycomb
+          name: construction-graph-tag-honeycomb
+          doAfter: 1
+  - node: honeycombFloorTile
+    entity: FloorTileItemHoneycomb

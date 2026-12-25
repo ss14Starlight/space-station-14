@@ -77,3 +77,6 @@ trait-language-nexusintegrated-desc = You have a Nexus uplink implant despite no
 
 trait-language-phibia-name = Phibia
 trait-language-phibia-desc = You speak Phibia, the language of the Amphibii. While it is a distant relative to the draconic language spoken by most reptilians, time has worn away most if not all signs of their shared ancestry.
+
+trait-language-vespic-name = Vespic
+trait-language-vespic-desc = The language of the Vespuli, consisting of erratic vibrations.

@@ -30,3 +30,7 @@ reagent-desc-xenoegg = A viscous slime, the smell burns your nose.
 
 reagent-name-menthol = menthol
 reagent-desc-menthol = A cool substance derived from mint. They say mixing this with capsaicin will cancel both out.
+
+reagent-name-honey = honey
+reagent-desc-honey = Sticky sweet. Not recommended as a glue substitute.
+reagent-physical-desc-honey = gooey
