@@ -5,6 +5,7 @@ using System.Numerics;
 using System.Text;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared.Explosion.Components;
 using Robust.Shared;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Configuration;
@@ -14,6 +15,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager.Attributes;
+using Robust.Shared.Spawners;
 
 namespace Content.IntegrationTests.Tests
 {
@@ -109,7 +111,6 @@ namespace Content.IntegrationTests.Tests
             var pair = Pair;
             Assert.That(pair.Client.Session, Is.Null);
             var server = pair.Server;
-            var map = await pair.CreateTestMap();
 
             var entityMan = server.ResolveDependency<IEntityManager>();
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
@@ -140,8 +141,13 @@ namespace Content.IntegrationTests.Tests
             for (var start = 0; start < protoIds.Length; start += batchSize)
             {
                 var batch = protoIds.Skip(start).Take(batchSize).ToArray();
+                // Isolate batches because a prototype can invalidate its grid during simulation.
+                var map = await pair.CreateTestMap();
                 await server.WaitPost(() =>
                 {
+                    existingEntities.Add(map.MapUid);
+                    existingEntities.Add(map.Grid.Owner);
+
                     foreach (var protoId in batch)
                     {
                         entityMan.SpawnAttachedTo(protoId, map.GridCoords);
@@ -156,7 +162,10 @@ namespace Content.IntegrationTests.Tests
                     var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
                     while (query.MoveNext(out var uid, out var metadata))
                     {
-                        if (!existingEntities.Contains(uid))
+                        // ExplosionSystem keeps active visuals until it has finished processing the explosion.
+                        if (!existingEntities.Contains(uid) &&
+                            (!entityMan.HasComponent<ExplosionVisualsComponent>(uid) ||
+                             entityMan.HasComponent<TimedDespawnComponent>(uid)))
                             entitiesToDelete.Add((uid, metadata));
                     }
 
