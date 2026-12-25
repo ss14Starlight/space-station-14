@@ -26,3 +26,43 @@
     tags:
       - Recyclable
       - WhitelistChameleon
+
+- type: !PartialOnly entity
+  id: ClothingHandsGlovesBoxingBase
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+
+- type: !PartialOnly entity
+  id: ClothingHandsKnuckleDusters
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+
+- type: !PartialOnly entity
+  id: ClothingHandsGlovesNorthStar
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+
+- type: !PartialOnly entity
+  id: ClothingHandsKnuckleDustersQM
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+
+- type: !PartialOnly entity
+  id: ClothingHandsKnuckleDustersSyndicate
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+
+- type: !PartialOnly entity
+  id: ClothingHandsKnuckleDustersStun
+  components:
+  - type: MeleeWeapon
+    mustBeUnEquippedToUse: false
+    soundHit:
+      collection: Knuckles #Starlight
+      params:
+        variation: 0.125

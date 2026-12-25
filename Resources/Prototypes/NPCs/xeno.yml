@@ -1,6 +1,11 @@
 - type: htnCompound
   id: XenoCompound
   branches:
+#Starlight - Start
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+#Starlight - End
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound

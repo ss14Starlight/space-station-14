@@ -1,137 +1,4 @@
 Entries:
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Engi Xenoborg oil gun module that shoots slippery and flammable oil vials. By Samuka.
-    type: Add
-  id: 411202
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Engi Xenoborg nanite gun module that heals friends and poisons foes. By Thug.
-    type: Add
-  id: 411203
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg fire laser gun module that shoots 3 flaming beams. By August Sun.
-    type: Add
-  id: 411204
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg guided missile launcher module that shoots a tracking rocket. By Samuka.
-    type: Add
-  id: 411205
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg rocket launcher module that shoots destructive rockets. By Beck.
-    type: Add
-  id: 411206
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg radiation module that passively irradiates nearby entities. By August Sun.
-    type: Add
-  id: 411207
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Scout Xenoborg bio knife module that allows you to deal poison damage to entities with specific metabolizers. By Beck.
-    type: Add
-  id: 411208
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: The recipes to make xenoborg chassis and xenoborg modules now uses xenoborg crystals instead of normal materials.
-    type: Tweak
-  id: 411209
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: The oil gun now ignites on melee hit.
-    type: Tweak
-  id: 411210
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: SubXenoborg can now only show up as a subgamemode in Dynamic, NukeOps, and Zombies.
-    type: Tweak
-  id: 411211
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Removed Wizard Duel from rotation. (And removed Brighteye from the AllAtOnce gamemodes finally...).
-    type: Remove
-  id: 411212
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Specific Xenoborg modules are now mutually exclusive with one-another.
-    type: Fix
-  id: 411213
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: Swonki
-  changes:
-  - message: Salvage lead now requires 10 hours of specialist time.
-    type: Tweak
-  id: 411214
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: Swonki
-  changes:
-  - message: Salvage medic now requires 2.5 hours of chemist time.
-    type: Tweak
-  id: 411215
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: OJG
-  changes:
-  - message: (Refinery) Gunnery sergeant.
-    type: Add
-  id: 411216
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Station goals console.
-    type: Add
-  id: 411217
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) More cell chargers.
-    type: Add
-  id: 411218
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Breaking News Console.
-    type: Add
-  id: 411219
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Updated station radio equipment.
-    type: Tweak
-  id: 411220
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
 - author: OJG
   changes:
   - message: (Refinery) Rearranged lights and cameras in the AI core.
@@ -2799,4 +2666,137 @@ Entries:
   id: 411601
   time: '2026-12-25T05:08:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7964
+- author: STARLIGHT TEAM
+  changes:
+  - message: Added ghost skins for RMC patrons.
+    type: Add
+  id: 411602
+  time: '2026-12-25T16:35:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7974
+- author: Swonki
+  changes:
+  - message: NPC's should no longer jiggle in place as frequently when trying to path.
+    type: Fix
+  id: 411603
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: Swonki
+  changes:
+  - message: NPC's can fight back against prop blocking more effectively.
+    type: Fix
+  id: 411604
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: HartLys
+  changes:
+  - message: ATS Hijack objective disabled.
+    type: Remove
+  id: 411605
+  time: '2026-12-25T20:30:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7968
+- author: Swonki
+  changes:
+  - message: Hive exped spawn rates, mob budget, and retreat behaviours.
+    type: Tweak
+  id: 411606
+  time: '2026-12-25T20:30:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7978
+- author: Swonki
+  changes:
+  - message: Carp no longer spawn on abyssal.
+    type: Tweak
+  id: 411607
+  time: '2026-12-25T21:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7931
+- author: Swonki
+  changes:
+  - message: Carp expeds now generate minnows and dragons more frequently.
+    type: Tweak
+  id: 411608
+  time: '2026-12-25T21:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7931
+- author: en2que
+  changes:
+  - message: Hyperzine's healing effect now also works while in softcrit rather than only in crit.
+    type: Tweak
+  id: 411609
+  time: '2026-12-25T21:51:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7961
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Abductors can now teleport themselves back to the shuttle while dead; this is prevented if they are currently stunned or cuffed.
+    type: Fix
+  id: 411610
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the "Mark" action on the abductor camera console being non-functional. This action as designed lets an abductor remotely mark another abductor using a gizmo in their pocket, then teleport them. This teleport like a normal gizmo teleport, meaning it is prevented while dead (but not while stunned or cuffed).
+    type: Fix
+  id: 411611
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed agent vest sprite disappearing while equipped if the mode was changed.
+    type: Fix
+  id: 411612
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a new "Observe ally" action to the abductor camera console, allowing abductors to quickly teleport their camera eye to another abductor or another abductor camera eye.
+    type: Add
+  id: 411613
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a line to the gizmo and agent vest description stating whether someone is marked (as well as whom) and if the vest is locked or unlocked. This information is obscured to non-abductors (it's alien technology, who knows what those lights are for?).
+    type: Add
+  id: 411614
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Description tweaks on various abductor abilities to make them more clear.
+    type: Tweak
+  id: 411615
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Beacons in the abductor camera console are now sorted by color (essentially by department) and then alphabetically.
+    type: Tweak
+  id: 411616
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Better clarification in the abductor console what linking the agent vest actually does, as well as what locking does. Locking now plays sounds when locking/unlocking.
+    type: Tweak
+  id: 411617
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Locked agent vests are now dropped when the abductor wearing it is gibbed.
+    type: Tweak
+  id: 411618
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Authentication disruptor and emag interactions for the agent vest. Using an authentication disruptor unlocks a locked vest and severs its connection to the abductor console so it can't be remotely re-locked. Emagging toggles it between combat and stealth modes.
+    type: Tweak
+  id: 411619
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: JustMyselfUwU
+  changes:
+  - message: Added the ability to slap people when holding gloves.
+    type: Add
+  id: 411620
+  time: '2026-12-25T22:09:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7918
 Order: -1
