@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Engi Xenoborg nanite gun module that heals friends and poisons foes. By Thug.
-    type: Add
-  id: 411203
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg fire laser gun module that shoots 3 flaming beams. By August Sun.
-    type: Add
-  id: 411204
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Heavy Xenoborg guided missile launcher module that shoots a tracking rocket. By Samuka.
     type: Add
   id: 411205
@@ -2799,4 +2785,18 @@ Entries:
   id: 411602
   time: '2026-12-25T16:35:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7974
+- author: Swonki
+  changes:
+  - message: NPC's should no longer jiggle in place as frequently when trying to path.
+    type: Fix
+  id: 411603
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: Swonki
+  changes:
+  - message: NPC's can fight back against prop blocking more effectively.
+    type: Fix
+  id: 411604
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
 Order: -1
