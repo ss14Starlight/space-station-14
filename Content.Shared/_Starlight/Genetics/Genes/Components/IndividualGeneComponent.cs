@@ -42,4 +42,12 @@ public sealed partial class IndividualGeneComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public ProtoId<SampleGenePrototype>? Prototype = null;
+
+    /// <summary>
+    /// If true, the gene is kept even when nothing holds it. Set on genes made with the admin tools, which would
+    /// otherwise get cleaned up before they can be used. Only matters on the server.
+    /// See <see cref="Systems.IndividualGeneSystem.SetPinned"/>.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
+    public bool Pinned;
 }

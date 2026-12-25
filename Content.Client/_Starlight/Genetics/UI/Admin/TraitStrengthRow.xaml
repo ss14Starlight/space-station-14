@@ -1,0 +1,6 @@
+<BoxContainer xmlns="https://spacestation14.io" Orientation="Horizontal" SeparationOverride="4" Margin="0 0 4 0">
+	<Label Name="NameLabel" HorizontalExpand="True" ClipText="True" MouseFilter="Pass"/>
+	<Label Name="ThresholdLabel" StyleClasses="LabelSubText"/>
+	<BoxContainer Name="StrengthContainer" MinWidth="130"/>
+	<Button Name="RemoveButton" Text="{Loc 'genetics-admin-remove'}"/>
+</BoxContainer>

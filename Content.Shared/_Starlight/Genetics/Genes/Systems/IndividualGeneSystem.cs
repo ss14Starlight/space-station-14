@@ -12,6 +12,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Timer = Robust.Shared.Timing.Timer;
 
@@ -77,33 +78,49 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether any genome, gene sampler or genetics console that is not being deleted lists the gene.
-    /// Every system that holds gene references must be checked here.
+    /// Whether the gene is pinned, or listed by any holder. See <see cref="EnumerateHolders"/>.
     /// </summary>
-    private bool IsHeld(EntityUid gene)
+    private bool IsHeld(EntityUid gene) =>
+        TryComp<IndividualGeneComponent>(gene, out var comp) && comp.Pinned
+        || EnumerateHolders().Any(holder => holder.Genes.Contains(gene));
+
+    /// <summary>
+    /// Every genome, gene sampler and genetics console that is not being deleted, along with the genes it lists.
+    /// Paused entities are included, since they still hold their genes.
+    /// Every system that holds gene references must be listed here, or its genes will get cleaned up.
+    /// </summary>
+    public IEnumerable<GeneHolder> EnumerateHolders()
     {
-        var genomes = EntityQueryEnumerator<GenesComponent>();
+        var genomes = AllEntityQuery<GenesComponent>();
         while (genomes.MoveNext(out var uid, out var comp))
         {
-            if (comp.Genes.Contains(gene) && !TerminatingOrDeleted(uid))
-                return true;
+            if (!TerminatingOrDeleted(uid))
+                yield return new GeneHolder(uid, GeneHolderKind.Genome, comp.Genes);
         }
 
-        var samplers = EntityQueryEnumerator<GeneSamplerComponent>();
+        var samplers = AllEntityQuery<GeneSamplerComponent>();
         while (samplers.MoveNext(out var uid, out var comp))
         {
-            if (comp.Genes.Contains(gene) && !TerminatingOrDeleted(uid))
-                return true;
+            if (!TerminatingOrDeleted(uid))
+                yield return new GeneHolder(uid, GeneHolderKind.Sampler, comp.Genes);
         }
 
-        var consoles = EntityQueryEnumerator<GeneticsConsoleComponent>();
+        var consoles = AllEntityQuery<GeneticsConsoleComponent>();
         while (consoles.MoveNext(out var uid, out var comp))
         {
-            if (comp.AllGenes.Contains(gene) && !TerminatingOrDeleted(uid))
-                return true;
+            if (!TerminatingOrDeleted(uid))
+                yield return new GeneHolder(uid, GeneHolderKind.Console, comp.AllGenes);
         }
+    }
 
-        return false;
+    /// <summary>
+    /// Pins a gene, so that it is kept even when nothing holds it, or unpins it, so that it gets cleaned up normally.
+    /// </summary>
+    public void SetPinned(Entity<IndividualGeneComponent> gene, bool pinned)
+    {
+        gene.Comp.Pinned = pinned;
+        if (!pinned)
+            ScheduleCleanup(gene);
     }
 
     /// <summary>
@@ -169,14 +186,26 @@ public sealed partial class IndividualGeneSystem : EntitySystem
             yield return traits.ElementAt(rand.Next(0, traits.Count()));
     }
 
+    /// <inheritdoc cref="GeneFromSample(SampleGenePrototype)"/>
     public Entity<IndividualGeneComponent>? GeneFromSample(ProtoId<SampleGenePrototype> protoId)
     {
         if (!_proto.TryIndex(protoId, out var proto)) return null;
         return GeneFromSample(proto);
     }
 
+    /// <summary>
+    /// Gets the gene for a prototype, creating it if it does not exist. There is only ever one gene per prototype,
+    /// shared by everything that has it, so changes made to it during the round apply to all of them.
+    /// </summary>
     public Entity<IndividualGeneComponent> GeneFromSample(SampleGenePrototype proto)
     {
+        var query = AllEntityQuery<IndividualGeneComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.Prototype == proto.ID && !TerminatingOrDeleted(uid) && !EntityManager.IsQueuedForDeletion(uid))
+                return (uid, comp);
+        }
+
         var newGene = PredictedSpawn("Gene");
         EnsureComp<IndividualGeneComponent>(newGene, out var individualGene);
         individualGene.Traits = proto.Traits;
@@ -194,7 +223,6 @@ public sealed partial class IndividualGeneSystem : EntitySystem
             var sequence = GetDnaSequence(individualGene.TechnicalName);
             individualGene.Sequence = sequence;
         }
-        // _geneSingletons.Add(protoId, (newGene, individualGene));
         Dirty(newGene, individualGene);
         return (newGene, individualGene);
     }
@@ -254,6 +282,58 @@ public sealed partial class IndividualGeneSystem : EntitySystem
         return (newGene, individualGene);
     }
 
+    /// <summary>
+    /// Creates a gene with exactly the given contents, as opposed to a random one or one from a prototype.
+    /// Nothing holds the new gene yet.
+    /// </summary>
+    /// <param name="technicalName">Must not be taken, see <see cref="IsTechnicalNameTaken"/>. Random if null.</param>
+    /// <param name="name">The informal name, if any.</param>
+    /// <param name="sequence">The DNA sequence. Random if null.</param>
+    /// <param name="traits">The traits, which are copied.</param>
+    public Entity<IndividualGeneComponent> CreateGene(string? technicalName, string? name, string? sequence, TraitDict traits)
+    {
+        if (technicalName is null)
+        {
+            do technicalName = GenerateTechnicalName(_random);
+            while (IsTechnicalNameTaken(technicalName));
+        }
+
+        // Reserves the technical name for the rest of the round.
+        if (sequence is not null)
+            _existingGenes.TryAdd(technicalName, sequence);
+
+        var gene = PredictedSpawn("Gene");
+        var comp = EnsureComp<IndividualGeneComponent>(gene);
+        comp.TechnicalName = technicalName;
+        SetContents((gene, comp), name, sequence, traits);
+        return (gene, comp);
+    }
+
+    /// <summary>
+    /// Replaces everything about a gene except its technical name. This does not update the entities that have the gene
+    /// in their genome; use <see cref="GenesSystem.ModifyGene"/> for that.
+    /// </summary>
+    /// <param name="gene">The gene.</param>
+    /// <param name="name">The informal name, if any.</param>
+    /// <param name="sequence">The DNA sequence. If null, the one recorded for the technical name.</param>
+    /// <param name="traits">The traits, which are copied.</param>
+    public void SetContents(Entity<IndividualGeneComponent> gene, string? name, string? sequence, TraitDict traits)
+    {
+        gene.Comp.Name = name;
+        gene.Comp.Sequence = sequence ?? GetDnaSequence(gene.Comp.TechnicalName);
+        // Always a new dictionary: a gene made from a prototype shares the prototype's until now.
+        gene.Comp.Traits = TraitDict.Add(traits);
+        _meta.SetEntityName(gene, name is null ? gene.Comp.TechnicalName : $"{name} ({gene.Comp.TechnicalName})");
+        Dirty(gene);
+    }
+
+    /// <summary>
+    /// Whether a technical name is used by a gene from this round, or reserved by a gene prototype.
+    /// </summary>
+    public bool IsTechnicalNameTaken(string technicalName) =>
+        _existingGenes.ContainsKey(technicalName)
+        || _proto.EnumeratePrototypes<SampleGenePrototype>().Any(proto => proto.TechnicalName == technicalName);
+
     private static string GenerateTechnicalName(IRobustRandom rand)
     {
         // This is an overly fancy way to generate technical-looking names. But meh.
@@ -305,4 +385,17 @@ public sealed partial class IndividualGeneSystem : EntitySystem
     // Technically doesn't check if they're truly identical, just checks if the tech names are since those are generated once.
     public bool IsIdentical(Entity<IndividualGeneComponent> ent1, Entity<IndividualGeneComponent> ent2) =>
         ent1.Comp.TechnicalName == ent2.Comp.TechnicalName;
+}
+
+/// <summary>
+/// Something that lists genes. <paramref name="Genes"/> is the holder's own set, so do not modify it.
+/// </summary>
+public readonly record struct GeneHolder(EntityUid Uid, GeneHolderKind Kind, HashSet<EntityUid> Genes);
+
+[Serializable, NetSerializable]
+public enum GeneHolderKind : byte
+{
+    Genome,
+    Sampler,
+    Console,
 }

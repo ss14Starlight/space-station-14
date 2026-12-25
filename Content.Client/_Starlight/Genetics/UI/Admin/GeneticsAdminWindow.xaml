@@ -1,0 +1,16 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:admin="clr-namespace:Content.Client._Starlight.Genetics.UI.Admin"
+               Title="{Loc 'genetics-admin-title'}"
+               MinSize="900 500" SetSize="1150 700">
+	<BoxContainer Orientation="Vertical">
+		<TabContainer Name="Tabs" VerticalExpand="True">
+			<admin:GeneEditorTab Name="GeneTab"/>
+			<admin:GenomeEditorTab Name="GenomeTab"/>
+		</TabContainer>
+		<BoxContainer Orientation="Horizontal" Margin="4">
+			<Label Name="StatusLabel" HorizontalExpand="True" ClipText="True"/>
+			<Button Name="RefreshButton" Text="{Loc 'genetics-admin-refresh'}"
+			        ToolTip="{Loc 'genetics-admin-refresh-tooltip'}"/>
+		</BoxContainer>
+	</BoxContainer>
+</DefaultWindow>

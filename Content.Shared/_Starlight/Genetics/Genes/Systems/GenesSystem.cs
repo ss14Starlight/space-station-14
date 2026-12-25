@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Starlight.Genetics.Components;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
@@ -72,6 +73,23 @@ public sealed partial class GenesSystem : EntitySystem
     {
         if (!ent.Comp.Genes.Add(gene)) return;
         Dirty(ent);
+    }
+
+    /// <summary>
+    /// Changes a gene, then updates everything that holds it. See <see cref="IndividualGeneSystem.SetContents"/>.
+    /// </summary>
+    public void ModifyGene(Entity<IndividualGeneComponent> gene, string? name, string? sequence, TraitDict traits)
+    {
+        _individualGene.SetContents(gene, name, sequence, traits);
+
+        // Updating traits adds and removes components, so finish looking for holders first.
+        foreach (var holder in _individualGene.EnumerateHolders().Where(h => h.Genes.Contains(gene)).ToList())
+        {
+            if (TryComp<GenesComponent>(holder.Uid, out var genes) && holder.Kind == GeneHolderKind.Genome)
+                UpdateTraits((holder.Uid, genes));
+            else if (TryComp<GeneticsConsoleComponent>(holder.Uid, out var console))
+                Dirty(holder.Uid, console); // refreshes the console's UI if it is open
+        }
     }
 
     public void UpdateTraits(Entity<GenesComponent> entity)

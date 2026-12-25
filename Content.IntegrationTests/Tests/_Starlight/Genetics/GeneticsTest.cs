@@ -41,6 +41,39 @@ public sealed class GeneticsTest : GameTest
     }
 
     /// <summary>
+    /// Starter genes are shared by everything that spawns with them, and get created again if they were deleted.
+    /// </summary>
+    [Test]
+    public async Task StarterGenesAreShared()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var ent = Server.EntMan;
+            var holders = new List<EntityUid>();
+
+            EntityUid StarterGene()
+            {
+                var slime = ent.SpawnAtPosition("GeneticSlime", map.GridCoords);
+                holders.Add(slime);
+                return ent.GetComponent<GenesComponent>(slime).Genes.Single();
+            }
+
+            var gene = StarterGene();
+            Assert.That(StarterGene(), Is.EqualTo(gene));
+
+            var console = ent.SpawnAtPosition("ComputerGenetics", map.GridCoords);
+            Assert.That(ent.GetComponent<GeneticsConsoleComponent>(console).AllGenes, Does.Contain(gene));
+            holders.Add(console);
+
+            foreach (var holder in holders)
+                ent.DeleteEntity(holder);
+            ent.QueueDeleteEntity(gene);
+            Assert.That(StarterGene(), Is.Not.EqualTo(gene));
+        });
+    }
+
+    /// <summary>
     /// Spawns missed while incapacitated are dropped, not made up for all at once.
     /// </summary>
     [Test]
@@ -97,7 +130,7 @@ public sealed class GeneticsTest : GameTest
             var ent = Server.EntMan;
             var console = ent.SpawnEntity("ComputerGenetics", map.GridCoords);
             var comp = ent.GetComponent<GeneticsConsoleComponent>(console);
-            var foreign = ent.System<IndividualGeneSystem>().GeneFromSample("debugGene1")!.Value;
+            var foreign = ent.System<IndividualGeneSystem>().CreateGene(null, "Foreign", null, new TraitDict());
             var own = comp.AllGenes.First();
             var foreignName = foreign.Comp.Name;
 
