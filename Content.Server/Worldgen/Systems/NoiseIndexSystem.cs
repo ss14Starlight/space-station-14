@@ -2,6 +2,7 @@
 using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Prototypes;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.Worldgen.Systems;
 
@@ -11,6 +12,7 @@ namespace Content.Server.Worldgen.Systems;
 public sealed partial class NoiseIndexSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     /// <summary>
     ///     Gets a particular noise channel from the index on the given entity.
@@ -20,12 +22,11 @@ public sealed partial class NoiseIndexSystem : EntitySystem
     /// <returns>An initialized noise generator</returns>
     public NoiseGenerator Get(EntityUid holder, string protoId)
     {
-
         var idx = EnsureComp<NoiseIndexComponent>(holder);
         if (idx.Generators.TryGetValue(protoId, out var generator))
             return generator;
         var proto = _prototype.Index<NoiseChannelPrototype>(protoId);
-        var gen = new NoiseGenerator(proto, GetWorldgenSeed()); // Starlight
+        var gen = new NoiseGenerator(proto, _random.Next());
         idx.Generators[protoId] = gen;
         return gen;
     }

@@ -155,20 +155,17 @@ public sealed partial class WorldControllerSystem : EntitySystem
 
         var loadedEnum = EntityQueryEnumerator<LoadedChunkComponent, WorldChunkComponent>();
         var chunksUnloaded = 0;
-        TimeSpan chunkUnloadDelay = TimeSpan.FromSeconds(GetWorldChunkUnloadDelay()); // Starlight
 
         // Make sure these chunks get unloaded at the end of the tick.
-        while (loadedEnum.MoveNext(out var uid, out var loadedChunkComp, out var chunk)) // Starlight
+        while (loadedEnum.MoveNext(out var uid, out var _, out var chunk))
         {
             var coords = chunk.Coordinates;
 
-            // Starlight - start
-            if (!chunksToLoad[chunk.Map].ContainsKey(coords) && loadedChunkComp.LoadedOn + chunkUnloadDelay < _gameTiming.CurTime)
+            if (!chunksToLoad[chunk.Map].ContainsKey(coords))
             {
                 RemCompDeferred<LoadedChunkComponent>(uid);
                 chunksUnloaded++;
             }
-            // Starlight - end
         }
 
         if (chunksUnloaded > 0)
@@ -191,7 +188,6 @@ public sealed partial class WorldControllerSystem : EntitySystem
                 if (ent is not null && !loadedQuery.TryGetComponent(ent.Value, out c))
                 {
                     c = AddComp<LoadedChunkComponent>(ent.Value);
-                    c.LoadedOn = _gameTiming.CurTime; // Starlight
                     count += 1;
                 }
 
