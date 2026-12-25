@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Engi Xenoborg deflector module that creates a strong forcefield that blocks pathways and bullets. By August Sun.
-    type: Add
-  id: 411200
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Engi Xenoborg zap module that gives defensive shocks to anyone who comes in contact. By Samuka.
-    type: Add
-  id: 411201
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Engi Xenoborg oil gun module that shoots slippery and flammable oil vials. By Samuka.
     type: Add
   id: 411202
@@ -2799,4 +2785,18 @@ Entries:
   id: 411599
   time: '2026-12-24T09:15:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7950
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed rounds after a manual restart sometimes starting a crew shift change vote earlier than they should.
+    type: Fix
+  id: 411600
+  time: '2026-12-25T04:45:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7965
+- author: Johnny
+  changes:
+  - message: They listen, they judge, and they probably make fun of you. (Their base has been reworked).
+    type: Tweak
+  id: 411601
+  time: '2026-12-25T05:08:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7964
 Order: -1
