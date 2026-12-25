@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Heavy Xenoborg rocket launcher module that shoots destructive rockets. By Beck.
-    type: Add
-  id: 411206
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Heavy Xenoborg radiation module that passively irradiates nearby entities. By August Sun.
     type: Add
   id: 411207
@@ -2799,4 +2792,11 @@ Entries:
   id: 411605
   time: '2026-12-25T20:30:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7968
+- author: Swonki
+  changes:
+  - message: Hive exped spawn rates, mob budget, and retreat behaviours.
+    type: Tweak
+  id: 411606
+  time: '2026-12-25T20:30:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7978
 Order: -1
