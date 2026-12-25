@@ -5,7 +5,7 @@ meta:
   forkId: starlight
   forkVersion: 7019e8607f71adbda3bf5ace13810d545f792d4a
   time: 12/25/2026 07:21:55
-  entityCount: 23711
+  entityCount: 23712
 maps:
 - 1
 grids:
@@ -42921,26 +42921,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -19.5,-38.5
-  - uid: 6391
-    components:
-    - type: Transform
-      parent: 2
-      pos: 2.5,140.5
-  - uid: 6392
-    components:
-    - type: Transform
-      parent: 2
-      pos: 3.5,140.5
-  - uid: 6393
-    components:
-    - type: Transform
-      parent: 2
-      pos: 4.5,140.5
-  - uid: 6394
-    components:
-    - type: Transform
-      parent: 2
-      pos: 5.5,140.5
   - uid: 6395
     components:
     - type: Transform
@@ -43221,6 +43201,21 @@ entities:
     - type: Transform
       parent: 2
       pos: 14.5,93.5
+  - uid: 23714
+    components:
+    - type: Transform
+      pos: 1.5,136.5
+      parent: 2
+  - uid: 23715
+    components:
+    - type: Transform
+      pos: 2.5,136.5
+      parent: 2
+  - uid: 23716
+    components:
+    - type: Transform
+      pos: 3.5,136.5
+      parent: 2
 - proto: CableTerminal
   entities:
   - uid: 6451
@@ -129306,6 +129301,17 @@ entities:
     - type: Transform
       parent: 2
       pos: -2.5,159.5
+  - uid: 23712
+    components:
+    - type: Transform
+      pos: -1.5,16.5
+      parent: 2
+  - uid: 23713
+    components:
+    - type: Transform
+      pos: 2.5,16.5
+      parent: 2
+      rot: 4.71238898038469 rad
 - proto: ResearchAndDevelopmentBladeServer
   entities:
   - uid: 1010
