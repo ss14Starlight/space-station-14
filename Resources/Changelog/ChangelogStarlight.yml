@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: Heavy Xenoborg guided missile launcher module that shoots a tracking rocket. By Samuka.
-    type: Add
-  id: 411205
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: Heavy Xenoborg rocket launcher module that shoots destructive rockets. By Beck.
     type: Add
   id: 411206
@@ -2799,4 +2792,11 @@ Entries:
   id: 411604
   time: '2026-12-25T20:30:19.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: HartLys
+  changes:
+  - message: ATS Hijack objective disabled.
+    type: Remove
+  id: 411605
+  time: '2026-12-25T20:30:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7968
 Order: -1
