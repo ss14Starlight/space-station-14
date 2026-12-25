@@ -21,6 +21,20 @@
       effects:
       - !type:ReduceSleepiness
         time: 4.5
+      - !type:EvenHealthChange
+        conditions:
+        - !type:MobStateCondition
+          mobstate: SoftCritical #Like in epi, softcrit should also be healed
+        damage:
+          Burn: -0.5
+          Brute: -0.5
+      - !type:HealthChange
+        conditions:
+        - !type:MobStateCondition
+          mobstate: SoftCritical
+        damage:
+          types:
+            Asphyxiation: -2
 
 - type: !PartialOnly reagent
   id: THC
