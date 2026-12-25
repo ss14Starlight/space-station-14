@@ -9,18 +9,12 @@
     - Communist-Easy
     - Communist-Medium
     - Communist-Hard
-    - Xeno-Easy
-    - Xeno-Medium
-    - Xeno-Hard
     - Carp-Easy
     - Carp-Medium
     - Carp-Hard
     - Argocyte-Easy
     - Argocyte-Medium
-    - Argocyte-Hard
-    - Silicon-Easy
-    - Silicon-Medium
-    - Silicon-Hard
+    - Xeno-Medium
 
 - type: salvageDungeonMod
   id: SovietStronghold
@@ -52,18 +46,10 @@
   biomes:
     #- LowDesert
     - Abyss
-    - Grasslands
   difficulties:
-    - Xeno-Easy
-    - Xeno-Medium
-    - Xeno-Hard
-    - Carp-Easy
-    - Carp-Medium
-    - Carp-Hard
     - Argocyte-Easy
     - Argocyte-Medium
     - Argocyte-Hard
-    - Silicon-Easy
     - Silicon-Medium
     - Silicon-Hard
 
@@ -138,16 +124,12 @@
   proto: Outbreak
   biomes:
     - Grasslands
+    - Abyss
   difficulties:
     - Argocyte-Easy
     - Argocyte-Medium
     - Argocyte-Hard
     - Xeno-Easy
-    - Xeno-Medium
-    - Xeno-Hard
-    - Carp-Easy
-    - Carp-Medium
-    - Carp-Hard
 
 - type: salvageDungeonMod
   id: Hive
