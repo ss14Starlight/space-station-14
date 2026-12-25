@@ -1,8 +1,9 @@
+<!-- Starlight: wider viewer to accommodate job icons. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:records="clr-namespace:Content.Client._CD.Records.UI"
-                      MinSize="650 750"
-                      SetSize="650 750" >
+                      MinSize="700 750"
+                      SetSize="700 750" >
     <BoxContainer Orientation="Vertical">
         <!-- Search bar -->
         <BoxContainer Margin="5 5 5 10" HorizontalExpand="true" VerticalAlignment="Center">
@@ -15,10 +16,12 @@
         </BoxContainer>
         <BoxContainer VerticalExpand="True">
             <!-- Character listing -->
-            <BoxContainer Orientation="Vertical" Margin="5" MinWidth="170" MaxWidth="170">
+            <!-- Starlight: expanded listing to display job icons. -->
+            <BoxContainer Orientation="Vertical" Margin="5" MinWidth="220" MaxWidth="220">
                 <Label Name="CharacterListingStatus" Visible="False" />
                 <ScrollContainer VerticalExpand="True">
-                    <ItemList Name="CharacterListing" />
+                    <!-- Starlight: recorded roles do not imply access permissions. -->
+                    <ItemList Name="CharacterListing" ToolTip="{Loc 'cd-character-records-viewer-recorded-job-tooltip'}" />
                 </ScrollContainer>
             </BoxContainer>
             <!-- Record box -->
@@ -35,8 +38,11 @@
                                 <Label Name="RecordContainerAge" Align="Right" />
                             </BoxContainer>
                             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                                <Label Text="{Loc 'cd-character-records-viewer-record-job'}"/>
+                                <!-- Starlight: distinguish recorded job titles from access permissions. -->
+                                <Label Text="{Loc 'cd-character-records-viewer-recorded-job'}" ToolTip="{Loc 'cd-character-records-viewer-recorded-job-tooltip'}" MouseFilter="Stop" />
                                 <Control HorizontalExpand="True" />
+                                <!-- Starlight: show the job icon beside the role title. -->
+                                <TextureRect Name="RecordContainerJobIcon" TextureScale="2 2" VerticalAlignment="Center" Margin="0 0 5 0" Visible="False" />
                                 <Label Name="RecordContainerJob" Align="Right" />
                             </BoxContainer>
                             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">

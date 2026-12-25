@@ -7,6 +7,9 @@ cd-record-viewer-no-record-selected = Please select record.
 
 cd-character-records-viewer-record-age = Age:
 cd-character-records-viewer-record-job = Job:
+# Starlight: record details are not access permissions.
+cd-character-records-viewer-recorded-job = Recorded job:
+cd-character-records-viewer-recorded-job-tooltip = The recorded job title and icon can be edited independently of access permissions.
 cd-character-records-viewer-record-gender = Gender:
 cd-character-records-viewer-record-species = Species:
 
