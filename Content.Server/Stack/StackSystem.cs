@@ -262,7 +262,7 @@ namespace Content.Server.Stack
             if (Split(stack.AsNullable(), amount, user.Comp.Coordinates) is not { } split)
                 return;
 
-            TryMergeToHands(split, user.Owner, stack.Owner); // Starlight-edit
+            Hands.PickupOrDrop(user.Owner, split); // Starlight-edit
 
             Popup.PopupCursor(Loc.GetString("comp-stack-split"), user.Owner);
         }

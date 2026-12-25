@@ -122,7 +122,7 @@ public abstract partial class SharedStackSystem
     /// to place it in the user's hand normally.
     /// </remarks>
     [PublicAPI]
-    public void TryMergeToHands(Entity<StackComponent?> item, Entity<HandsComponent?> user, EntityUid? ignored = null) // Starlight-edit
+    public void TryMergeToHands(Entity<StackComponent?> item, Entity<HandsComponent?> user)
     {
         if (!Resolve(user.Owner, ref user.Comp, false))
             return;
@@ -136,11 +136,6 @@ public abstract partial class SharedStackSystem
 
         foreach (var held in Hands.EnumerateHeld(user))
         {
-            // Starlight-start
-            if (held == ignored)
-                continue;
-            // Starlight-end
-
             TryMergeStacks(item, held, out _);
 
             if (item.Comp.Count == 0)
