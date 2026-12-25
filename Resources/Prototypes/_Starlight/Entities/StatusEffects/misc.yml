@@ -96,7 +96,7 @@
   components:
   - type: PredatorHuntStatusEffect
   - type: MovementModStatusEffect
-    walkSpeedModifier: 0.95
-    sprintSpeedModifier: 0.95
+    walkSpeedModifier: 0.92
+    sprintSpeedModifier: 0.92
   - type: StatusEffectAlert
     alert: PredatorHunt

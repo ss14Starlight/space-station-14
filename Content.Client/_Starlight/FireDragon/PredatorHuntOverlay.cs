@@ -18,17 +18,20 @@ public sealed class PredatorHuntOverlay : Robust.Client.Graphics.Overlay
         if (Effect is not { } effect)
             return;
 
-        var width = (float) args.ViewportBounds.Width;
-        var height = (float) args.ViewportBounds.Height;
+        var bounds = args.ViewportBounds;
+        var screen = args.ScreenHandle;
+
         // A subtle ember-colored border leaves the center of the screen clear.
         for (var band = 0; band < effect.OverlayBands; band++)
         {
-            var thickness = (effect.OverlayBands - band) * height * effect.OverlayBandThickness;
+            var thickness = (effect.OverlayBands - band) * bounds.Height * effect.OverlayBandThickness;
+            var innerTop = bounds.Top + thickness;
+            var innerBottom = bounds.Bottom - thickness;
             var color = effect.OverlayColor;
-            args.ScreenHandle.DrawRect(new UIBox2(0, 0, width, thickness), color);
-            args.ScreenHandle.DrawRect(new UIBox2(0, height - thickness, width, height), color);
-            args.ScreenHandle.DrawRect(new UIBox2(0, thickness, thickness, height - thickness), color);
-            args.ScreenHandle.DrawRect(new UIBox2(width - thickness, thickness, width, height - thickness), color);
+            screen.DrawRect(new UIBox2(bounds.Left, bounds.Top, bounds.Right, innerTop), color);
+            screen.DrawRect(new UIBox2(bounds.Left, innerBottom, bounds.Right, bounds.Bottom), color);
+            screen.DrawRect(new UIBox2(bounds.Left, innerTop, bounds.Left + thickness, innerBottom), color);
+            screen.DrawRect(new UIBox2(bounds.Right - thickness, innerTop, bounds.Right, innerBottom), color);
         }
     }
 }

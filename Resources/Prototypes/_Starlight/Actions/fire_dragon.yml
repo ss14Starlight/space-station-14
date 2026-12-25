@@ -36,7 +36,7 @@
   parent: BaseAction
   id: ActionFireDragonRoar
   name: Roar
-  description: Mark nearby prey with Predator Hunt, slowing them by 5% for eight seconds.
+  description: Mark nearby prey with Predator Hunt, slowing them by 8% for eight seconds.
   components:
   - type: Action
     icon: { sprite: _Starlight/Interface/Actions/actions_firedragon.rsi, state: roar }

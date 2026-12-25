@@ -54,11 +54,6 @@ public sealed partial class FireDragonAbilitiesComponent : Component
     [DataField] public ProtoId<EmotePrototype> RoarEmote = "FireDragonRoar";
 
     /// <summary>
-    /// Maximum targeting range in meters for Ancient Flame and Firebreath.
-    /// </summary>
-    [DataField] public float AbilityRange = 12f;
-
-    /// <summary>
     /// Ancient Flame projectile speed in meters per second.
     /// </summary>
     [DataField] public float ProjectileSpeed = 7f;

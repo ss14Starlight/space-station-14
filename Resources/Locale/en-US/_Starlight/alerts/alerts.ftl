@@ -16,7 +16,7 @@ alerts-gps-desc = You have an AstroNav cartridge in your PDA, allowing you to vi
 alerts-held-breath-name = [color=lightblue]Held breath[/color]
 alerts-held-breath-desc = You are [color=lightblue]holding your breath[/color]! Click the alert to stop holding your breath, preferably before you suffocate.
 alerts-predator-hunt-name = Predator Hunt
-alerts-predator-hunt-desc = A fire dragon has marked you as prey. Your movement speed is reduced by 5%.
+alerts-predator-hunt-desc = A fire dragon has marked you as prey. Your movement speed is reduced by 8%.
 alerts-souldebt-name = [color=purple]Soul Debt[/color]
 alerts-souldebt-desc = Your soul will be reclaimed upon your death, preventing your revival.
 alerts-surge-name = [color=yellow]Stamina Surge[/color]

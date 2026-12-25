@@ -91,76 +91,51 @@ public sealed partial class FireDragonSystem : SharedFireDragonSystem
     /// <summary>
     /// Launch a fireball with the shooter's allegiance captured before it can collide.
     /// </summary>
-    [SubscribeLocalEvent]
-    private void OnAncientFlame(Entity<FireDragonAbilitiesComponent> ent, ref FireDragonAncientFlameEvent args)
+    protected override bool TryShootAncientFlame(EntityUid uid, Vector2 direction)
     {
-        if (!CanUseServerAbility(ent, args))
-            return;
+        if (!TryComp<FireDragonAbilitiesComponent>(uid, out var abilities))
+            return false;
 
-        var origin = TransformSystem.GetMapCoordinates(ent);
-        var target = TransformSystem.ToMapCoordinates(args.Target);
-        if (target.MapId != origin.MapId
-            || Vector2.Distance(origin.Position, target.Position) > ent.Comp.AbilityRange)
-            return;
-
-        var direction = target.Position - origin.Position;
-        if (direction.LengthSquared() < 0.01f)
-            return;
-
-        var projectile = Spawn(ent.Comp.Projectile, origin);
-        Factions.Up(ent, projectile);
-        _guns.ShootProjectile(projectile, direction, Vector2.Zero, ent, ent, ent.Comp.ProjectileSpeed);
-        FinishServerAbility(ent, args);
+        var projectile = Spawn(abilities.Projectile, TransformSystem.GetMapCoordinates(uid));
+        Factions.Up(uid, projectile);
+        _guns.ShootProjectile(projectile, direction, Vector2.Zero, uid, uid, abilities.ProjectileSpeed);
+        _audio.PlayPvs(abilities.AbilitySound, uid);
+        return true;
     }
 
     /// <summary>
     /// Propagate short-lived fire outwards from the dragon's tile.
     /// </summary>
-    [SubscribeLocalEvent]
-    private void OnTailSlam(Entity<FireDragonAbilitiesComponent> ent, ref FireDragonTailSlamEvent args)
+    protected override bool TryStartTailSlam(EntityUid uid, Entity<MapGridComponent> grid)
     {
-        if (!CanUseServerAbility(ent, args) || !TryStartWave(ent, out var wave))
-            return;
+        if (!TryComp<FireDragonAbilitiesComponent>(uid, out var abilities))
+            return false;
 
+        var wave = StartWave((uid, abilities), grid);
         wave.Rings = true;
         // Two rings cover a maximum 5x5 footprint, excluding the dragon's tile.
-        wave.Length = Math.Clamp(ent.Comp.SlamRadius, 1, 2);
-        wave.Interval = ent.Comp.SlamRingInterval;
-        wave.GroundFireLifetimeOverride = ent.Comp.SlamFireLifetime;
-        FinishServerAbility(ent, args);
+        wave.Length = Math.Clamp(abilities.SlamRadius, 1, 2);
+        wave.Interval = abilities.SlamRingInterval;
+        wave.GroundFireLifetimeOverride = abilities.SlamFireLifetime;
+        return true;
     }
 
     /// <summary>
     /// Fix the breath lane to the grid so it moves and rotates with the dungeon.
     /// </summary>
-    [SubscribeLocalEvent]
-    private void OnFirebreath(Entity<FireDragonAbilitiesComponent> ent, ref FireDragonFirebreathEvent args)
+    protected override bool TryStartFirebreath(EntityUid uid, Entity<MapGridComponent> grid, Vector2 direction)
     {
-        if (!CanUseServerAbility(ent, args))
-            return;
+        if (!TryComp<FireDragonAbilitiesComponent>(uid, out var abilities))
+            return false;
 
-        var origin = TransformSystem.GetMapCoordinates(ent);
-        var target = TransformSystem.ToMapCoordinates(args.Target);
-        if (origin.MapId != target.MapId
-            || Vector2.Distance(origin.Position, target.Position) > ent.Comp.AbilityRange
-            || !Occluder.InRangeUnoccluded(origin, target, 0f, ignoreTouching: true))
-            return;
-
-        var xform = Transform(ent);
-        if (xform.GridUid is not { } gridUid)
-            return;
-
-        var inverseRotation = new Angle(-TransformSystem.GetWorldRotation(gridUid).Theta);
-        var localDirection = inverseRotation.RotateVec(target.Position - origin.Position);
-        if (localDirection.LengthSquared() < 0.01f || !TryStartWave(ent, out var wave))
-            return;
-
-        wave.Forward = Vector2.Normalize(localDirection);
-        wave.BreathOrigin = TransformSystem.ToCoordinates(gridUid, origin).Position;
-        wave.Width = ent.Comp.BreathWidth;
-        wave.Length = ent.Comp.BreathLength;
-        wave.Interval = ent.Comp.BreathRowInterval;
-        FinishServerAbility(ent, args);
+        var inverseRotation = new Angle(-TransformSystem.GetWorldRotation(grid.Owner).Theta);
+        var wave = StartWave((uid, abilities), grid);
+        wave.Forward = Vector2.Normalize(inverseRotation.RotateVec(direction));
+        wave.BreathOrigin = TransformSystem.ToCoordinates(grid.Owner, TransformSystem.GetMapCoordinates(uid)).Position;
+        wave.Width = abilities.BreathWidth;
+        wave.Length = abilities.BreathLength;
+        wave.Interval = abilities.BreathRowInterval;
+        return true;
     }
 
     /// <summary>
@@ -232,10 +207,7 @@ public sealed partial class FireDragonSystem : SharedFireDragonSystem
         if (distance <= ent.Comp.NpcBreathRange)
             return state.FirebreathActionEntity;
 
-        if (distance <= ent.Comp.AbilityRange)
-            return state.AncientFlameActionEntity;
-
-        return null;
+        return distance <= state.AbilityRange ? state.AncientFlameActionEntity : null;
     }
 
     /// <summary>
@@ -254,9 +226,9 @@ public sealed partial class FireDragonSystem : SharedFireDragonSystem
     /// </summary>
     private bool TryNpcDash(Entity<FireDragonAbilitiesComponent> ent, Vector2 direction, float distance)
     {
-        if (distance <= 0f || distance < ent.Comp.NpcDashMinRange || distance > ent.Comp.AbilityRange
+        if (distance <= 0f || distance < ent.Comp.NpcDashMinRange
+            || !TryComp<FireDragonComponent>(ent, out var state) || distance > state.AbilityRange
             || !TryComp<FireDragonDashComponent>(ent, out var dash)
-            || !TryComp<FireDragonComponent>(ent, out var state)
             || Actions.GetAction(state.WingDashActionEntity) is not { } action
             || !action.Comp.Enabled || Actions.IsCooldownActive(action.Comp) || !Blocker.CanMove(ent))
             return false;
@@ -294,40 +266,23 @@ public sealed partial class FireDragonSystem : SharedFireDragonSystem
         return accepted && Actions.IsCooldownActive(action.Comp);
     }
 
-    private bool CanUseServerAbility(Entity<FireDragonAbilitiesComponent> ent, BaseActionEvent args) =>
-        TryComp<FireDragonComponent>(ent, out var state) && CanUse((ent.Owner, state), args);
-
-    /// <summary>
-    /// Projectile and wave attacks only play their sound after the server successfully starts them.
-    /// </summary>
-    private void FinishServerAbility(Entity<FireDragonAbilitiesComponent> ent, BaseActionEvent args)
-    {
-        FinishAbility((ent.Owner, Comp<FireDragonComponent>(ent)), args);
-        _audio.PlayPvs(ent.Comp.AbilitySound, ent);
-    }
-
     /// <summary>
     /// Snapshot the source factions and grid so the wave can outlive its caster.
     /// </summary>
-    private bool TryStartWave(Entity<FireDragonAbilitiesComponent> ent, out DragonFireWaveComponent wave)
+    private DragonFireWaveComponent StartWave(Entity<FireDragonAbilitiesComponent> ent, Entity<MapGridComponent> grid)
     {
-        wave = default!;
-        var xform = Transform(ent);
-        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
-            return false;
-
-        var tile = _map.CoordinatesToTile(gridUid, grid, xform.Coordinates);
-        var uid = SpawnAttachedTo(null, _map.GridTileToLocal(gridUid, grid, tile));
+        var tile = _map.CoordinatesToTile(grid.Owner, grid.Comp, Transform(ent).Coordinates);
+        var uid = SpawnAttachedTo(null, _map.GridTileToLocal(grid.Owner, grid.Comp, tile));
         Factions.Up(ent, uid);
-        wave = AddComp<DragonFireWaveComponent>(uid);
+        var wave = AddComp<DragonFireWaveComponent>(uid);
         wave.Source = ent;
-        wave.Grid = gridUid;
+        wave.Grid = grid.Owner;
         wave.Origin = tile;
         wave.GroundFirePrototype = ent.Comp.GroundFirePrototype;
         wave.BreathStepDistance = ent.Comp.BreathStepDistance;
         wave.Distance = ent.Comp.BreathStepDistance;
         wave.NextStep = Timing.CurTime + ent.Comp.WaveStartDelay;
-
-        return true;
+        _audio.PlayPvs(ent.Comp.AbilitySound, ent);
+        return wave;
     }
 }

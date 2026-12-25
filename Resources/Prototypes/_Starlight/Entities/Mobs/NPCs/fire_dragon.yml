@@ -69,6 +69,9 @@
     baseWalkSpeed: 2.25
     baseSprintSpeed: 4
     baseWeightlessModifier: 1.5
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepThud
   - type: Sprite
     sprite: _Starlight/Mobs/Aliens/Dragons/firedragon.rsi
     noRot: true
@@ -154,6 +157,7 @@
     - FireDragon
     - CannotSuicide
     - DoorBumpOpener
+    - FootstepSound
     - StunImmune
   - type: Puller
     needsHands: false

@@ -5,7 +5,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._Starlight.FireDragon;
 
 /// <summary>
-/// Shared Roar configuration and ability recovery state for a controllable fire dragon.
+/// Action references, targeting and recovery for a controllable fire dragon.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class FireDragonComponent : Component
@@ -41,6 +41,11 @@ public sealed partial class FireDragonComponent : Component
     [DataField, AutoNetworkedField] public EntityUid? FirebreathActionEntity;
 
     /// <summary>
+    /// Maximum targeting range in meters for Ancient Flame and Firebreath.
+    /// </summary>
+    [DataField, AutoNetworkedField] public float AbilityRange = 12f;
+
+    /// <summary>
     /// Status effect prototype applied by Roar.
     /// </summary>
     [DataField, AutoNetworkedField] public EntProtoId HuntEffect = "StatusEffectPredatorHunt";
@@ -53,7 +58,7 @@ public sealed partial class FireDragonComponent : Component
     /// <summary>
     /// Movement speed multiplier applied by Predator Hunt.
     /// </summary>
-    [DataField, AutoNetworkedField] public float RoarSpeedModifier = 0.95f;
+    [DataField, AutoNetworkedField] public float RoarSpeedModifier = 0.92f;
 
     /// <summary>
     /// Duration of the Predator Hunt status effect.

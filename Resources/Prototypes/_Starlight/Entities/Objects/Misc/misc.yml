@@ -56,5 +56,8 @@
   - type: Sprite
     sprite: _Starlight/Objects/Misc/dragon_treasure.rsi
     state: sapphire
+  - type: Item
+    sprite: Objects/Materials/materials.rsi
+    heldPrefix: diamond
   - type: StaticPrice
     price: 10000
