@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
   changes:
-  - message: The recipes to make xenoborg chassis and xenoborg modules now uses xenoborg crystals instead of normal materials.
-    type: Tweak
-  id: 411209
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
   - message: The oil gun now ignites on melee hit.
     type: Tweak
   id: 411210
@@ -2799,4 +2792,11 @@ Entries:
   id: 411608
   time: '2026-12-25T21:05:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7931
+- author: en2que
+  changes:
+  - message: Hyperzine's healing effect now also works while in softcrit rather than only in crit.
+    type: Tweak
+  id: 411609
+  time: '2026-12-25T21:51:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7961
 Order: -1
