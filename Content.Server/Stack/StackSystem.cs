@@ -262,7 +262,10 @@ namespace Content.Server.Stack
             if (Split(stack.AsNullable(), amount, user.Comp.Coordinates) is not { } split)
                 return;
 
-            Hands.PickupOrDrop(user.Owner, split); // Starlight-edit
+            // Starlight-start
+            if (!Hands.TryPickupAnyHand(user.Owner, split))
+                Xform.DropNextTo(split, user);
+            // Starlight-end
 
             Popup.PopupCursor(Loc.GetString("comp-stack-split"), user.Owner);
         }
