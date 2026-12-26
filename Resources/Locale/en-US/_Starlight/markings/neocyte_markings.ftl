@@ -190,3 +190,17 @@ marking-NeoLagomorphVisor = Lagomorph Visor
 marking-NeoLagomorphVisor-visor = Lagomorph Visor
 marking-NeoLagomorphLEDFace = Default Lagomorph LEDs
 marking-NeoLagomorphLEDFace-face = Default Lagomorph LEDs
+
+marking-NeoVoxLEDAllSeeing = "All-Seeing" Vox LEDs
+marking-NeoVoxLEDCross = "Cross" Vox LEDs
+marking-NeoVoxLEDOmniscient = "Omniscient" Vox LEDs
+marking-NeoVoxLEDSmallEyes = "Small Eyes" Vox LEDs
+marking-NeoVoxLEDThirdEye = "Third Eye" Vox LEDs
+marking-NeoVoxLEDVisor = "Visor" Vox LEDs
+
+marking-NeoVoxLEDAllSeeing-face = "All-Seeing" Vox LEDs
+marking-NeoVoxLEDCross-face = "Cross" Vox LEDs
+marking-NeoVoxLEDOmniscient-face = "Omniscient" Vox LEDs
+marking-NeoVoxLEDSmallEyes-face = "Small Eyes" Vox LEDs
+marking-NeoVoxLEDThirdEye-face = "Third Eye" Vox LEDs
+marking-NeoVoxLEDVisor-face = "Visor" Vox LEDs
