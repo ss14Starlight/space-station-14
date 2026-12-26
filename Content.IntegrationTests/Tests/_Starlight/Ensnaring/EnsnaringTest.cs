@@ -12,11 +12,10 @@ public sealed class EnsnaringTest : InteractionTest
     protected override string PlayerPrototype => "MobHuman";
 
     [Test]
-    public async Task DeletingSnareFreesTarget()
-    {
+    public async Task DeletingSnareFreesTarget() =>
         await Server.WaitAssertion(() =>
         {
-            var snare = SEntMan.SpawnEntity("ShadekinDarkNet", SEntMan.GetCoordinates(PlayerCoords));
+            var snare = SEntMan.SpawnAtPosition("ShadekinDarkNet", SEntMan.GetCoordinates(PlayerCoords));
             var ensnaring = SEntMan.GetComponent<EnsnaringComponent>(snare);
             var ensnareable = SEntMan.GetComponent<EnsnareableComponent>(SPlayer);
             var walkSpeed = ensnareable.WalkSpeed;
@@ -32,5 +31,3 @@ public sealed class EnsnaringTest : InteractionTest
                 Assert.That(ensnareable.WalkSpeed, Is.EqualTo(walkSpeed).Within(0.001f));
             }
         });
-    }
-}
