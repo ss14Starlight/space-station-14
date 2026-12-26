@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.Server.Access.Systems;
 using Content.Server._Starlight.Computers.RemoteControl;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server._Starlight.Silicons;
@@ -12,6 +13,9 @@ using Content.Shared._Afterlight.Silicons.Borgs;
 using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Silicons;
 using Content.Shared._Starlight.Silicons.Borgs;
+using Content.Shared.Access;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.CombatMode;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceLinking;
@@ -29,6 +33,8 @@ using Content.Shared.Silicons.Borgs;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
+using Content.Shared.Vehicle.Components;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Wires;
@@ -62,6 +68,11 @@ public sealed class RemoteControlConsoleTest : GameTest
     components:
     -   type: RemoteControlConsole
         remoteControlPower: 51
+-   type: entity
+    id: RemoteControlTestAccessReader
+    components:
+    -   type: AccessReader
+        access: [ [ Command ] ]
 -   type: entity
     id: RemoteControlTestAi
     parent: AiHeld
@@ -111,6 +122,55 @@ public sealed class RemoteControlConsoleTest : GameTest
                     Assert.That(console.RemoteBrain, Is.EqualTo(remote));
                     Assert.That(deviceLink.GetLinks(consoleUid, remote), Is.Empty);
                 });
+            });
+        }
+        finally
+        {
+            if (map is { } mapUid)
+                await Server.WaitPost(() => SEntMan.DeleteEntity(mapUid));
+        }
+    }
+
+    [Test]
+    public async Task RemoteControlledBorgVehicleUsesControllerAccess()
+    {
+        EntityUid? map = null;
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var mapSystem = Server.System<SharedMapSystem>();
+                map = mapSystem.CreateMap(out var mapId);
+                var coordinates = new MapCoordinates(0, 0, mapId);
+                var borg = SEntMan.Spawn("PlayerBorgChassis", coordinates);
+                var accessSystem = Server.System<AccessSystem>();
+                Assert.That(accessSystem.TrySetTags(borg, new[] { new ProtoId<AccessLevelPrototype>("Command") }), Is.True);
+                accessSystem.SetAccessEnabled(borg, true);
+
+                var controller = SEntMan.Spawn(null, coordinates);
+                var consoleUid = SEntMan.Spawn("RemoteControlConsole", coordinates);
+                var console = SEntMan.GetComponent<RemoteControlConsoleComponent>(consoleUid);
+                console.RemoteBrain = borg;
+                SetTestController(consoleUid, console, controller);
+
+                var accessReaderUid = SEntMan.Spawn("RemoteControlTestAccessReader", coordinates);
+                var accessReader = Server.System<AccessReaderSystem>();
+                Assert.That(accessReader.IsAllowed(borg, accessReaderUid), Is.False);
+
+                var bigBox = SEntMan.Spawn("BigBox", coordinates);
+                var vehicleSystem = Server.System<VehicleSystem>();
+                var vehicle = SEntMan.GetComponent<VehicleComponent>(bigBox);
+                Assert.That(vehicleSystem.TrySetOperator((bigBox, vehicle), borg), Is.True);
+
+                Assert.That(accessReader.IsAllowed(bigBox, accessReaderUid), Is.False,
+                    "The BigBox must use the remote controller's access, not the borg's own access.");
+
+                SEntMan.AddComponent<AccessComponent>(controller);
+                Assert.That(accessSystem.TrySetTags(controller, new[] { new ProtoId<AccessLevelPrototype>("Command") }), Is.True);
+                accessSystem.SetAccessEnabled(controller, true);
+                Assert.That(accessReader.IsAllowed(bigBox, accessReaderUid), Is.True,
+                    "The BigBox must allow access granted to the remote controller.");
             });
         }
         finally
