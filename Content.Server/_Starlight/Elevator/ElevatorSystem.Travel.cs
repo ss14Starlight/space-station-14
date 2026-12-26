@@ -116,7 +116,7 @@ public sealed partial class ElevatorSystem
             return null;
 
         var outward = _transform.GetWorldRotation(berth.Owner).RotateVec(new Vector2(0f, -1f));
-        return new EntityCoordinates(map, _transform.GetWorldPosition(berth.Owner) + outward * 2f);
+        return new EntityCoordinates(map, _transform.GetWorldPosition(berth.Owner) + (outward * 2f));
     }
 
     private EntityCoordinates CabinMiddle(EntityUid cabin)
