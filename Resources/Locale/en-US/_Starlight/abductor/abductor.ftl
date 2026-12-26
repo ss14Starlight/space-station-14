@@ -27,3 +27,12 @@ abductor-vest-examine-locked = It is [color=darkgreen]locked[/color].
 abductor-vest-examine-unlocked = It is [color=darkred]unlocked[/color].
 abductor-vest-examine-light-locked = There is a mysterious [color=darkgreen]light[/color] on the vest.
 abductor-vest-examine-light-unlocked = There is a mysterious [color=darkred]light[/color] on the vest.
+
+abductor-overcharge-popup = You feel your heart skip a beat as the gland overcharges!
+
+abductor-mindshock-whisper-1 = Your skull feels like it's splitting!
+abductor-mindshock-whisper-2 = Something whispers in your mind...
+abductor-mindshock-whisper-3 = Your thoughts scatter like static!
+abductor-mindshock-whisper-4 = A ringing fills your ears!
+abductor-mindshock-whisper-5 = Your vision swims with purple light!
+abductor-mindshock-whisper-6 = Every thought feels like someone else's!

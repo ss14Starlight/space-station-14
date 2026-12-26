@@ -1,4 +1,8 @@
+using System.Collections.Generic;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Hands.Components;
+using Content.Shared.Humanoid.Prototypes;
+using Robust.Shared.Prototypes;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Shared.Inventory;
@@ -18,5 +22,21 @@ public abstract partial class InventorySystem
             _interactionSystem.InteractionActivate(actor, item.Value);
 
         return true;
+    }
+
+    public void CopyDisplacementsForSpecies(EntityUid target, string species)
+    {
+        if (!_prototypeManager.TryIndex<SpeciesPrototype>(species, out var speciesProto)
+            || !_prototypeManager.TryIndex<EntityPrototype>(speciesProto.Prototype, out var mobProto)
+            || !mobProto.TryComp<InventoryComponent>(out var source, Factory))
+            return;
+
+        var targetComp = EnsureComp<InventoryComponent>(target);
+        targetComp.SpeciesId = source.SpeciesId;
+        targetComp.Displacements = new Dictionary<string, DisplacementData>(source.Displacements);
+        targetComp.FemaleDisplacements = new Dictionary<string, DisplacementData>(source.FemaleDisplacements);
+        targetComp.MaleDisplacements = new Dictionary<string, DisplacementData>(source.MaleDisplacements);
+        targetComp.ForceDisplacements = source.ForceDisplacements;
+        Dirty(target, targetComp);
     }
 }
