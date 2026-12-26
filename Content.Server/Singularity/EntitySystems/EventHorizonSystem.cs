@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
 using Content.Server.Singularity.Components;
@@ -142,13 +143,6 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
             RaiseLocalEvent(hungry, ref teleported);
             return;
         }
-
-        // Only delete entities with the Structure tag, or entities with SinguloFoodComponent (regardless of tag)
-        var isSinguloFood = HasComp<SinguloFoodComponent>(morsel);
-        var isStructure = _tagSystem.HasTag(morsel, "Structure");
-
-        if (!isSinguloFood && !isStructure)
-            return;
         // Starlight - end
 
         // For logging, keep HighRiskItem and ContainmentFieldGeneratorComponent as high impact
@@ -201,9 +195,13 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
             if (entity == uid)
                 continue;
 
-            // See TODO above
-            if (_physicsQuery.TryComp(entity, out var otherBody) && !_physics.IsHardCollidable((uid, null, body), (entity, null, otherBody)))
+            // Starlight - start
+            // Singularities consume targets in range even when their collision masks do not overlap.
+            if (_physicsQuery.TryComp(entity, out var otherBody) &&
+                !_physics.IsHardCollidable((uid, null, body), (entity, null, otherBody)) &&
+                !HasComp<SingularityComponent>(uid))
                 continue;
+            // Starlight - end
 
             AttemptConsumeEntity(uid, entity, eventHorizon);
         }
@@ -216,15 +214,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public void ConsumeEntitiesInContainer(EntityUid hungry, BaseContainer container, EventHorizonComponent eventHorizon, BaseContainer? outerContainer = null)
     {
-        // Removing the immune entities from the container needs to be deferred until after iteration or the iterator raises an error.
-        List<EntityUid> immune = new();
+        var containedEntities = new List<EntityUid>(container.ContainedEntities); // Starlight: List can be modified if nested...
 
-        foreach (var entity in container.ContainedEntities)
-        {
-            if (entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer))
-                immune.Add(entity); // The first check keeps singularities an admin smited into a locker from consuming themselves.
-                                    // The second check keeps things that have been rendered immune to singularities from being deleted by a singularity eating their container.
-        }
+        var immune = containedEntities
+            .Where(entity => entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer)).ToList();
 
         if (outerContainer == container || immune.Count <= 0)
             return; // The container we are intended to drop immune things to is the same container we are consuming everything in

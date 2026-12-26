@@ -26,12 +26,12 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     /// <summary>
     /// The amount of energy singulos accumulate when they eat a tile.
     /// </summary>
-    public const float BaseTileEnergy = 1f;
+    public const float BaseTileEnergy = 3f; // Starlight
 
     /// <summary>
     /// The amount of energy singulos accumulate when they eat an entity.
     /// </summary>
-    public const float BaseEntityEnergy = 1f;
+    public const float BaseEntityEnergy = 2f; // Starlight: doubled to account for half ejection.
 
     public override void Initialize()
     {
@@ -214,7 +214,7 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
         if (HasComp<SinguloFoodComponent>(args.Entity))
             return;
 
-        AdjustEnergy(uid, BaseEntityEnergy, singularity: comp);
+        AdjustEnergy(uid, GetConsumedEntityEnergy(args.Entity), singularity: comp); // Starlight
     }
 
     /// <summary>

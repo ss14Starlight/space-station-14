@@ -137,15 +137,18 @@ namespace Content.Server.DeviceNetwork.Systems
         /// </summary>
         private void OnNetworkShutdown(EntityUid uid, DeviceNetworkComponent component, ComponentShutdown args)
         {
-            foreach (var list in component.DeviceLists)
+            // Starlight - start
+            // Shutdown callbacks can remove entries from this lists
+            foreach (var list in new List<EntityUid>(component.DeviceLists))
             {
                 _deviceLists.OnDeviceShutdown(list, (uid, component));
             }
 
-            foreach (var list in component.Configurators)
+            foreach (var list in new List<EntityUid>(component.Configurators))
             {
                 _configurator.OnDeviceShutdown(list, (uid, component));
             }
+            // Starlight - end
 
             GetNetwork(component.DeviceNetId).Remove(component);
         }

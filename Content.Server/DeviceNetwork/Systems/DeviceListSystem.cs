@@ -23,10 +23,13 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
 
     private void OnShutdown(EntityUid uid, DeviceListComponent component, ComponentShutdown args)
     {
-        foreach (var conf in component.Configurators)
+        // Starlight - start
+        // Shutdown callbacks can remove entries from this list while working it
+        foreach (var conf in new List<EntityUid>(component.Configurators))
         {
             _configurator.OnDeviceListShutdown(conf, (uid, component));
         }
+        // Starlight - end
 
         var query = GetEntityQuery<DeviceNetworkComponent>();
         foreach (var device in component.Devices)

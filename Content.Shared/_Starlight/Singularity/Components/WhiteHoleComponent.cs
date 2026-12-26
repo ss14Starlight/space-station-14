@@ -4,7 +4,7 @@ namespace Content.Shared._Starlight.Singularity.Components;
 
 /// <summary>
 /// A white hole that is linked to a singularity and ejects everything the singularity consumes.
-/// Spawns at the opposite coordinates and maintains that position.
+/// Its position may mirror its singularity or remain at a local orbit center (player made singus).
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class WhiteHoleComponent : Component
