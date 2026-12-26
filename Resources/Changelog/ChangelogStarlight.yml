@@ -1,13 +1,6 @@
 Entries:
 - author: Teddiousbear
   changes:
-  - message: adjusted loophole logic in NTNC Borg lawset.
-    type: Tweak
-  id: 411248
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
-- author: Teddiousbear
-  changes:
   - message: remove common from NTNC headset.
     type: Tweak
   id: 411249
@@ -2799,4 +2792,11 @@ Entries:
   id: 411647
   time: '2026-12-26T19:41:20.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7802
+- author: Rinary
+  changes:
+  - message: Fixed bug when all cables break on grid split.
+    type: Fix
+  id: 411648
+  time: '2026-12-26T23:28:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7987
 Order: -1
