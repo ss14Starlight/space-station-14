@@ -1,13 +1,6 @@
 Entries:
 - author: Teddiousbear
   changes:
-  - message: adjusted in pocket protection to NTNC rig.
-    type: Tweak
-  id: 411247
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
-- author: Teddiousbear
-  changes:
   - message: adjusted loophole logic in NTNC Borg lawset.
     type: Tweak
   id: 411248
@@ -2799,4 +2792,11 @@ Entries:
   id: 411646
   time: '2026-12-26T19:22:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7811
+- author: Rinary
+  changes:
+  - message: Fixed bug when Round-end crew statistics counted not only crew who actually evacuated.
+    type: Fix
+  id: 411647
+  time: '2026-12-26T19:41:20.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7802
 Order: -1
