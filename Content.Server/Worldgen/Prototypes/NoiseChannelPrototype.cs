@@ -116,6 +116,20 @@ public struct NoiseGenerator
         _noise.SetNoiseType(_config.NoiseType);
         _noise.SetFractalType(_config.FractalType);
         _noise.SetFractalLacunarity(_config.FractalLacunarityByPi * MathF.PI);
+
+        // Starlight - start
+        _noise.SetFrequency(_config.Frequency);
+        _noise.SetFractalOctaves(_config.FractalOctaves);
+        _noise.SetFractalGain(_config.FractalGain);
+        _noise.SetCellularDistanceFunction(_config.CellularDistanceFunction);
+        _noise.SetCellularReturnType(_config.CellularReturnType);
+        _noise.SetCellularJitter(_config.CellularJitter);
+
+        // Domain Warp
+        if (_config.DomainWarpType != null)
+            _noise.SetDomainWarpType(_config.DomainWarpType.Value);
+        _noise.SetDomainWarpAmp(_config.DomainWarpAmp);
+        // Starlight - end
     }
 
     /// <summary>
@@ -129,6 +143,15 @@ public struct NoiseGenerator
 
         if (_config.NoiseCoordinateProcess is not null)
             finCoords = _config.NoiseCoordinateProcess.Process(finCoords);
+        // Starlight - start
+        else if (_config.DomainWarpType is not null)
+        {
+            var x = finCoords.X;
+            var y = finCoords.Y;
+            _noise.DomainWarp(ref x, ref y);
+            finCoords = new Vector2(x, y);
+        }
+        // Starlight - end
 
         var value = _noise.GetNoise(finCoords.X, finCoords.Y);
 

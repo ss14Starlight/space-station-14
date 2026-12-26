@@ -1,0 +1,22 @@
+- type: !PartialOnly worldgenConfig
+  id: Default
+  components:
+  - type: BiomeSelection
+    biomes:
+    - FrozenWasteBiome
+    - ColdstoneBiome
+    - RockBiome
+    - IronrockBiome
+    - RockyWastesBiome
+    - VolcanicRemnantsBiome
+    - GeoactiveBiome
+    - WeirdmetalBiome
+    - BrassmetalBiome
+    - RainbowBiome
+    - VoidBiome
+    - BaseBiome
+
+# Keep the upstream standard biome as a fallback after Starlight's priority-0 biomes.
+- type: !PartialOnly spaceBiome
+  id: AsteroidsStandard
+  priority: -1

@@ -297,3 +297,18 @@
   id: ChemicalFoam
   kind: source
   path: "/Textures/_Starlight/Shaders/chemical_foam.swsl"
+
+- type: shader
+  id: WhiteHoleNegative
+  kind: source
+  path: "/Textures/_Starlight/Shaders/white_hole_negative.swsl"
+
+- type: shader
+  id: ContainmentFieldResistanceWave
+  kind: source
+  path: "/Textures/_Starlight/Shaders/containment_field_resistance_wave.swsl"
+
+- type: shader
+  id: SectorEventTint
+  kind: source
+  path: "/Textures/_Starlight/Shaders/sector_event_tint.swsl"

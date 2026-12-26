@@ -40,6 +40,7 @@ tiles-metal-pruple-floor = purple metal floor
 tiles-metal-red-floor = red metal floor
 tiles-metal-green-floor = green metal floor
 tiles-astro-asteroid-tile = astro-asteroid tile
+tiles-astro-ice-space = astro-ice space
 tiles-astro-dirt-floor = astro-dirt floor
 tiles-3x3-black-floor = 3x3 black tile floor
 tiles-3x3-brown-floor = 3x3 brown tile floor

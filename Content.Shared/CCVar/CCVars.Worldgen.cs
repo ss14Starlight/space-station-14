@@ -15,4 +15,5 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<string> WorldgenConfig =
         CVarDef.Create("worldgen.worldgen_config", "Default", CVar.SERVERONLY);
+
 }

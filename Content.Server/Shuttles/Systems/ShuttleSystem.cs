@@ -128,7 +128,9 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
             Enable(uid, component: physicsComponent, shuttle: component);
         }
 
-        component.DampingModifier = component.BodyModifier;
+        // Starlight - start
+        UpdateDamping(uid, component);
+        // Starlight - end
     }
 
     public void Toggle(EntityUid uid, ShuttleComponent component)
@@ -189,6 +191,8 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
 
     private void OnFTLCompleted(Entity<ShuttleComponent> ent, ref FTLCompletedEvent args)
     {
-        ent.Comp.DampingModifier = ent.Comp.BodyModifier;
+        // Starlight - start
+        UpdateDamping(ent.Owner, ent.Comp);
+        // Starlight - end
     }
 }

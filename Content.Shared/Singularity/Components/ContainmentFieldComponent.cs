@@ -24,4 +24,5 @@ public sealed partial class ContainmentFieldComponent : Component
     /// </summary>
     [DataField]
     public bool DestroyGarbage = true;
+
 }

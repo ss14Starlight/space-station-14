@@ -1,0 +1,110 @@
+- type: spaceBiome
+  priority: 0 # This probably shouldn't get selected.
+  id: BaseBiome
+  noiseRanges:
+    BiomeBaseMask: # | 0.1,1 = Abundant | 0.35,1 = Common | 0.5,1 = Rare | 0.9,1 = Desolate |
+      - 0.35,1
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: IronZone
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 2,4
+
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: Density
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: IronrockDebrisSmall
+        - id: IronrockDebrisMedium
+        - id: IronrockDebrisLarge
+          prob: 0.6
+        - id: IronrockDebrisHuge
+          prob: 0.4
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: ChromiteZone
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 4,6
+
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: Density
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: ChromiteDebrisSmall
+        - id: ChromiteDebrisMedium
+          prob: 0.75
+        - id: ChromiteDebrisLarge
+          prob: 0.4
+        - id: ChromiteDebrisHuge
+          prob: 0.13
+
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: VolcanicZone
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 6,8
+
+    #Temperature:
+      #- 0.7,1
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: Density
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: BasaltDebrisSmall
+        - id: BasaltDebrisMedium
+          prob: 0.6
+        - id: BasaltDebrisLarge
+          prob: 0.3
+        - id: BasaltDebrisHuge
+          prob: 0.1
+
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: AndesiteZone
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 8,10
+
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: Density
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: AndesiteDebrisSmall
+        - id: AndesiteDebrisMedium
+          prob: 0.7
+        - id: AndesiteDebrisLarge
+          prob: 0.5
+        - id: AndesiteDebrisHuge
+          prob: 0.3
+
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver

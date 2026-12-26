@@ -31,6 +31,7 @@ using Content.Shared.Medical.CrewMonitoring;
 using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
+using Content.Shared._Starlight.Shuttles.Events;
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -94,7 +95,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
+            subs.Event<ShuttleConsoleDampingMessage>(OnDampingMessage); // Starlight
             subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
+            subs.Event<ShuttleConsoleWaypointMessage>(OnWaypointMessage); // Starlight
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
 
@@ -342,6 +345,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             navState = GetNavState(entity.Value); // Starlight: -dockState.Docks
             mapState = GetMapState(shuttleGridUid.Value);
+            mapState.Waypoint = component.Waypoint; // Starlight
             // Starlight - start
             if (consoleXform?.MapUid is { } mapUid && TryComp<SalvageExpeditionComponent>(mapUid, out _))
             {
@@ -352,7 +356,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         }
         else
         {
-            navState = new NavInterfaceState(0f, null, null); // Starlight: -dict
+            navState = WithSectorWeather(new NavInterfaceState(0f, null, null)); // Starlight
             mapState = new ShuttleMapInterfaceState(
                 FTLState.Invalid,
                 default,
@@ -520,8 +524,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public NavInterfaceState GetNavState(Entity<RadarConsoleComponent?, TransformComponent?> entity) // Starlight: -docks
     {
+        // Starlight - start
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null);  // Starlight: -docks
+            return WithWaypoint(
+                WithSectorWeather(new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null)),
+                entity.Owner); // Starlight
+        // Starlight - end
 
         return GetNavState(
             entity,
@@ -534,13 +542,28 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         EntityCoordinates coordinates,
         Angle angle)
     {
+        // Starlight - start
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, GetNetCoordinates(coordinates), angle); // Starlight: -docks
+            return WithWaypoint(
+                WithSectorWeather(
+                    new NavInterfaceState(
+                        SharedRadarConsoleSystem.DefaultMaxRange,
+                        GetNetCoordinates(coordinates),
+                        angle),
+                    coordinates,
+                    entity.Comp2?.GridUid),
+                entity.Owner); // Starlight
 
-        return new NavInterfaceState(
-            entity.Comp1.MaxRange,
-            GetNetCoordinates(coordinates),
-            angle); // Starlight: -docks
+        return WithWaypoint(
+            WithSectorWeather(
+                new NavInterfaceState(
+                    entity.Comp1.MaxRange,
+                    GetNetCoordinates(coordinates),
+                    angle),
+                coordinates,
+                entity.Comp2.GridUid),
+            entity.Owner); // Starlight
+        // Starlight - end
     }
 
     public DockingPortStates GetDockingPortStates() => new(GetAllDocks()); // Starlight
@@ -571,13 +594,17 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         List<ShuttleBeaconObject>? beacons = null;
         List<ShuttleExclusionObject>? exclusions = null;
-        GetBeacons(ref beacons);
-        GetExclusions(ref exclusions);
+        // Starlight - start
+        var mapId = Transform(shuttle.Owner).MapID;
+        GetBeacons(ref beacons, mapId);
+        GetExclusions(ref exclusions, mapId);
+        // Starlight - end
 
         return new ShuttleMapInterfaceState(
             ftlState,
             stateDuration,
             beacons ?? new List<ShuttleBeaconObject>(),
-            exclusions ?? new List<ShuttleExclusionObject>());
+            exclusions ?? new List<ShuttleExclusionObject>(),
+            _sectorWeather.GetHazardWeatherSnapshot(mapId)); // Starlight
     }
 }

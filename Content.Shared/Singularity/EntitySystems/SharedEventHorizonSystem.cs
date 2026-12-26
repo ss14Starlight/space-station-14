@@ -233,7 +233,7 @@ public abstract partial class SharedEventHorizonSystem : EntitySystem
         if (HasComp<ContainmentFieldComponent>(otherUid) ||
             HasComp<ContainmentFieldGeneratorComponent>(otherUid))
         {
-            if (comp.CanBreachContainment)
+            if (comp.CanBreachContainment && !CanResistContainmentBreach(otherUid)) // Starlight
                 args.Cancelled = true;
 
             return true;
