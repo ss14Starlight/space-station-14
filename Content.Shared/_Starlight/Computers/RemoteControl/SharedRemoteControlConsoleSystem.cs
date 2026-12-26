@@ -2,10 +2,16 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Organ;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
+using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared._Starlight.Silicons;
+using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared._Starlight.Access;
+using Content.Shared.UserInterface;
+using Content.Shared.Verbs;
 using Robust.Shared.Containers;
+using Robust.Shared.Utility;
 
 // ReSharper disable CheckNamespace
 
@@ -17,6 +23,7 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedStationAiSystem _stationAi = default!;
 
     protected SharedUserInterfaceSystem SharedUi => _ui;
 
@@ -108,8 +115,24 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRemoteUiInteractionActor(ref RemoteControlUiInteractionActorEvent args)
     {
+        var stationAi = HasComp<StationAiHeldComponent>(args.Controller);
+        if (stationAi
+            && (!args.UiKey.Equals(BorgUiKey.Key)
+                || !_stationAi.IsBorgInterfaceMessageAllowed(args.Message)
+                || !_stationAi.CanUseBorgInterface((args.Controller, null), (args.Target, null))))
+            return;
+
+        if (stationAi && _stationAi.IsStationAiInCore((args.Controller, null)))
+        {
+            args.Actor = args.Target;
+            return;
+        }
+
         if (!TryGetControlledEntity(args.Controller, out var remoteEntity)
             || !CanRemoteControlledEntityAct(remoteEntity))
+            return;
+
+        if (stationAi && remoteEntity != args.Target)
             return;
 
         if (!args.IsOpenAttempt
@@ -123,15 +146,108 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
         args.Actor = remoteEntity;
     }
 
-    public bool TryGetRemoteEntity(Entity<RemoteControlConsoleComponent?> entity, out EntityUid remoteEntity)
+    [SubscribeLocalEvent]
+    private void OnGetStationAiVerbs(GetVerbsEvent<AlternativeVerb> args) => AddStationAiRemoteControlVerb(args);
+
+    [SubscribeLocalEvent(after: [typeof(ActivatableUISystem)])]
+    private void OnGetRemoteStationAiBorgInterfaceActivationVerb(GetVerbsEvent<ActivationVerb> args)
     {
-        if (!Resolve(entity, ref entity.Comp))
+        if (_stationAi.IsStationAiInCore((args.User, null))
+            || (args.User == args.Target && _stationAi.IsStationAiShuntedInto((args.Target, null)))
+            || !TryGetStationAiBorgUiActor(args.User, args.Target, out var actor))
+            return;
+
+        _stationAi.AddBorgInterfaceActivationVerb(args, actor);
+    }
+
+    private void AddStationAiRemoteControlVerb(GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!TryGetStationAiForRemoteControlVerb(args.User, out var controller)
+            || !IsRemoteControlTarget(args.Target)
+            || !CanStationAiRemoteControlTarget(controller, args.Target))
+            return;
+
+        var target = args.Target;
+        args.Verbs.Add(new AlternativeVerb
         {
-            remoteEntity = default;
-            return false;
+            Text = Loc.GetString("action-ai-remote-control"),
+            Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/vv.svg.192dpi.png")),
+            Act = () =>
+            {
+                if (!CanStationAiRemoteControlTarget(controller, target))
+                    return;
+
+                var remoteControl = new AIRemoteControlActionEvent
+                {
+                    Target = target,
+                    Performer = controller
+                };
+                RaiseLocalEvent(controller, remoteControl);
+            }
+        });
+    }
+
+    private bool CanStationAiRemoteControlTarget(EntityUid controller, EntityUid target)
+        => _actionBlocker.CanConsciouslyPerformAction(controller)
+            && _interaction.InRangeAndAccessible(controller, target);
+
+    private bool TryGetStationAiBorgUiActor(EntityUid user, EntityUid target, out EntityUid actor)
+    {
+        if (_stationAi.IsStationAiInCore((user, null)))
+        {
+            actor = user;
+            return true;
         }
 
-        return TryGetRemoteEntity(entity.Comp, out remoteEntity);
+        if (TryGetControllerForRemoteEntity(user, out var controller)
+            && _stationAi.IsStationAiInCore((controller, null)))
+        {
+            actor = controller;
+            return true;
+        }
+
+        if (user == target && _stationAi.IsStationAiShuntedInto((target, null)))
+        {
+            actor = user;
+            return true;
+        }
+
+        actor = default;
+        return false;
+    }
+
+    private bool TryGetStationAiForRemoteControlVerb(EntityUid user, out EntityUid controller)
+    {
+        if (_stationAi.IsStationAiInCore((user, null)))
+        {
+            controller = user;
+            return true;
+        }
+
+        if (TryGetControllerForRemoteEntity(user, out controller)
+            && _stationAi.IsStationAiInCore((controller, null)))
+            return true;
+
+        controller = default;
+        return false;
+    }
+
+    private bool IsRemoteControlTarget(EntityUid target)
+    {
+        if (TryComp<RemoteControlInterfaceTargetComponent>(target, out var interfaceTarget))
+        {
+            return interfaceTarget.RemoteBrain is { } brain
+                && HasComp<RemoteControlBrainComponent>(brain);
+        }
+
+        return HasComp<RemoteControlBrainComponent>(target);
+    }
+
+    public bool TryGetRemoteEntity(Entity<RemoteControlConsoleComponent?> entity, out EntityUid remoteEntity)
+    {
+        if (Resolve(entity, ref entity.Comp)) return TryGetRemoteEntity(entity.Comp, out remoteEntity);
+        remoteEntity = default;
+        return false;
     }
 
     private bool TryGetRemoteEntity(RemoteControlConsoleComponent component, out EntityUid remoteEntity)
@@ -152,13 +268,9 @@ public abstract partial class SharedRemoteControlConsoleSystem : EntitySystem
 
     public bool TryGetBody(Entity<RemoteControlConsoleComponent?> entity, out EntityUid body)
     {
-        if (!Resolve(entity, ref entity.Comp))
-        {
-            body = default;
-            return false;
-        }
-
-        return TryGetBody(entity.Comp, out body);
+        if (Resolve(entity, ref entity.Comp)) return TryGetBody(entity.Comp, out body);
+        body = default;
+        return false;
     }
 
     private bool TryGetBody(RemoteControlConsoleComponent component, out EntityUid body)
