@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server._Starfall.Particles.Visuals;
 using Content.Shared._Starlight.Weapons.Melee.Events;
 using Content.Shared.IgnitionSource;
 using Content.Shared.Interaction;
@@ -8,6 +9,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Server.IgnitionSource;
 
 public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
@@ -16,6 +18,7 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private EntityQuery<IgnitionSourceComponent> _ignitionQuery;
     [Dependency] private EntityQuery<TransformComponent> _transformQuery;
+    [Dependency] private SparksOnDamageSystem _damageSparks = default!;
 
     private float _updateAccumulator;
     private const float UpdateInterval = 0.25f;
@@ -94,5 +97,14 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
         else
             _activeSources.Remove(ent.Owner);
     }
-    private readonly record struct IgnitionExposure(float Temperature, EntityUid Source);
+    internal void AddIgnitionExposure(EntityUid grid, Vector2i tile, float temperature, float volume, EntityUid source)
+    {
+        var key = (grid, tile);
+        if (!_tileExposures.TryGetValue(key, out var exposure)
+            || temperature > exposure.Temperature
+            || (temperature == exposure.Temperature && volume > exposure.Volume))
+            _tileExposures[key] = new IgnitionExposure(temperature, volume, source);
+    }
+
+    private readonly record struct IgnitionExposure(float Temperature, float Volume, EntityUid Source);
 }
