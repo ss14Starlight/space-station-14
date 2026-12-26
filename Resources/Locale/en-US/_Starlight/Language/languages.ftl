@@ -39,6 +39,9 @@ language-Nekomimetic-description = To the casual observer, this language is an i
 language-Draconic-name = Draconic
 language-Draconic-description = The common language of lizard-people, composed of sibilant hisses and rattles.
 
+language-RunicDraconic-name = Runic Draconic
+language-RunicDraconic-description = The language of true dragons. Each rune records both a sound and the way the speaker must shape their breath. Mastering the runes takes years of devotion. Only descendants of the dragon folk are said to pronounce them correctly.
+
 language-ScurretSign-name = Scurret Sign
 language-ScurretSign-description = Wawa! The secret Sign making you able to understand your fellows scurret!
 
@@ -168,3 +171,6 @@ language-Penguin-description = Squawk!
 
 language-Spore-name = Spores
 language-Spore-description = Communication over fungal spores.
+
+language-Phibia-name = Phibia
+language-Phibia-description = The language of the amphibii, this tongue is spoken among the fragile descendants of those lizardfolk who took to the rivers and oceans rather than stay purely bound to the land and stars.

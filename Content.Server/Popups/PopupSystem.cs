@@ -95,7 +95,7 @@ namespace Content.Server.Popups
 
         public override void PopupEntity(string? message, EntityUid uid, PopupType type = PopupType.Small)
         {
-            if (message == null)
+            if (message == null || !Exists(uid)) // Starlight-edit: entity may be deleted
                 return;
 
             var filter = Filter.Empty().AddPlayersByPvs(uid, entityManager: EntityManager, playerMan: _player, cfgMan: _cfg);
@@ -144,6 +144,14 @@ namespace Content.Server.Popups
         {
             if (message == null)
                 return;
+
+            // Starlight-start: the recipient may be deleted, e.g. the thrower of an item. Still only show this to players in PVS range.
+            if (recipient != null && !Exists(recipient.Value))
+            {
+                PopupEntity(message, uid, type);
+                return;
+            }
+            // Starlight-end
 
             if (recipient != null)
             {

@@ -63,6 +63,13 @@ public sealed partial class AbductConditionComponent : Component
     public HashSet<NetEntity> AbductedHashs = [];
 }
 
+[RegisterComponent, Access(typeof(SharedAbductorSystem))]
+public sealed partial class AbductorObserveCycleComponent : Component
+{
+    [DataField]
+    public int Index = -1;
+}
+
 #region Events
 
 public sealed partial class SendYourselfEvent : WorldTargetActionEvent
@@ -74,6 +81,11 @@ public sealed partial class GizmoMarkEvent : EntityTargetActionEvent
 
 }
 public sealed partial class AbductorReturnToShipEvent : InstantActionEvent
+{
+
+}
+
+public sealed partial class AbductorObserveAllyEvent : InstantActionEvent
 {
 
 }

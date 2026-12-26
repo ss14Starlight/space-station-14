@@ -1,0 +1,52 @@
+- type: entity
+  parent: [ClothingEyesBase, BaseContrabandTier3, PowerCellSlotSmallItem]
+  id: ClothingEyesTacticalVisor
+  name: Blackstar pattern FV-22-A
+  description: Blackstar sells this red-lensed tactical visor as its standard field model. It reads your ID and tracks your squad. Use a multitool on another FV-22-A wearer to pair, or tap the visor against an administration console to register it.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Eyes/TacticalVisor/v1.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Eyes/TacticalVisor/v1.rsi
+  - type: TacticalVisor
+  - type: UserInterface
+    interfaces:
+      enum.TacticalVisorUiKey.Roles:
+        type: TacticalVisorRolesBoundUserInterface
+  - type: ToggleClothing
+    action: ActionToggleTacticalVisor
+    disableOnUnequip: true
+  - type: ItemToggle
+    onActivate: false
+    onUse: false
+    soundActivate:
+      path: /Audio/Machines/quickbeep.ogg
+      params:
+        volume: -10
+  - type: ComponentToggler
+    components:
+    - type: TacticalVisorDisplay
+  - type: ToggleCellDraw
+  - type: PowerCellDraw
+    enabled: false
+    drawRate: 0.2
+
+- type: entity
+  parent: ClothingEyesTacticalVisor
+  id: ClothingEyesTacticalVisorV2
+  name: Blackstar pattern FV-22-B
+  description: Blackstar builds this blue-lensed tactical visor on commission for other factions. It links only to other FV-22-B visors. Register it at a visor administration console to organize platoons and fireteams.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Eyes/TacticalVisor/v2.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Eyes/TacticalVisor/v2.rsi
+  - type: TacticalVisor
+    phosphorColor: '#77B7FF'
+    usesFireteams: true
+
+- type: entity
+  parent: BaseToggleAction
+  id: ActionToggleTacticalVisor
+  name: Toggle tactical visor
+  description: Switch the visor's onboard computer on or off. The phosphor filter can be adjusted on the worn visor.
