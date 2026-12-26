@@ -1,3 +1,4 @@
+using Content.Client.Weapons.Ranged.Systems;
 using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared._Starlight.Mechs.Systems;
 using Content.Shared.Alert;
@@ -10,6 +11,7 @@ namespace Content.Client._Starlight.Mechs;
 public sealed partial class MechSystem : SharedMechSystem
 {
     [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private GunSystem _gun = default!;
     [Dependency] private IPlayerManager _player = default!;
 
     private static readonly ProtoId<AlertPrototype> _chargeAlert = "MechCharge";
@@ -41,6 +43,9 @@ public sealed partial class MechSystem : SharedMechSystem
         if (!TryComp<MechPilotComponent>(_player.LocalEntity, out var pilot) ||
             !TryComp<MechComponent>(pilot.Mech, out var mech))
             return null;
+
+        if (_gun.TryGetGun(_player.LocalEntity.Value, out var gun))
+            return gun;
 
         return GetSelectedEquipment((pilot.Mech, mech)) ?? pilot.Mech;
     }

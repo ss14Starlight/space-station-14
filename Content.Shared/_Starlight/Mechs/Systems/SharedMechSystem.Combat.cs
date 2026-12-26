@@ -64,6 +64,13 @@ public abstract partial class SharedMechSystem
             args.Cancel();
     }
 
+    [SubscribeLocalEvent]
+    private void OnPilotShotAttempted(Entity<MechPilotComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (!TryComp<MechEquipmentComponent>(args.Used, out var equipment) || equipment.Mech != ent.Comp.Mech)
+            args.Cancel();
+    }
+
     private void RelayToPoweredEquipment<T>(Entity<MechComponent> ent, ref T args) where T : notnull
     {
         foreach (var equipment in ent.Comp.EquipmentContainer.ContainedEntities)

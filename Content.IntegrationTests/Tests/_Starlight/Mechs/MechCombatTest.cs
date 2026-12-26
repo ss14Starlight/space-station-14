@@ -110,11 +110,13 @@ public sealed class MechCombatTest : InteractionTest
         await Server.WaitAssertion(() => Assert.That(Server.System<VehicleSystem>().TryEnter(mech, SPlayer), Is.True));
         await RunTicks(5);
 
-        await Client.WaitAssertion(() =>
-        {
-            var weapon = Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon();
-            Assert.That(CEntMan.HasComponent<GunComponent>(weapon), Is.True);
-        });
+        var first = await AssertSightFollowsSelection();
+        await Server.WaitPost(() =>
+            Server.System<MechSystem>().CycleEquipment((mech, SEntMan.GetComponent<MechComponent>(mech))));
+        await RunTicks(5);
+
+        var second = await AssertSightFollowsSelection();
+        Assert.That(second, Is.Not.EqualTo(first));
 
         await Server.WaitPost(() =>
         {
@@ -128,6 +130,83 @@ public sealed class MechCombatTest : InteractionTest
 
         await Client.WaitAssertion(() =>
             Assert.That(Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon(), Is.EqualTo(ToClient(mech))));
+
+        async Task<EntityUid> AssertSightFollowsSelection()
+        {
+            var selected = SEntMan.GetComponent<MechComponent>(mech).SelectedEquipment;
+            Assert.That(selected, Is.Not.Null);
+
+            await Client.WaitAssertion(() =>
+            {
+                var weapon = Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon();
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(weapon, Is.EqualTo(ToClient(selected!.Value)));
+                    Assert.That(CEntMan.HasComponent<GunComponent>(weapon), Is.True);
+                }
+            });
+
+            return selected!.Value;
+        }
+    }
+
+    [Test]
+    public async Task PilotCanNotFireHeldGun()
+    {
+        await SpawnTarget("MechGygaxFilled");
+        var mech = STarget!.Value;
+        EntityUid held = default;
+        await RunTicks(5);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<MechComponent>(mech);
+            held = SEntMan.SpawnAttachedTo("WeaponPistolMk58", SEntMan.GetComponent<TransformComponent>(SPlayer).Coordinates);
+            Server.System<GunSystem>()
+                .SetBoltClosed(held, SEntMan.GetComponent<ChamberMagazineAmmoProviderComponent>(held), true);
+
+            Assert.That(HandSys.TryPickup(SPlayer, held, checkActionBlocker: false, animate: false), Is.True);
+            Assert.That(Server.System<VehicleSystem>().TryEnter(mech, SPlayer), Is.True);
+
+            while (comp.SelectedEquipment != null)
+            {
+                Server.System<MechSystem>().CycleEquipment((mech, comp));
+            }
+        });
+        await RunTicks(90);
+
+        await Server.WaitAssertion(() =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(HandSys.IsHolding(SPlayer, held), Is.True);
+                Assert.That(Server.System<GunSystem>().TryGetGun(SPlayer, out _), Is.False);
+                Assert.That(ShootHeld(), Is.False);
+            }
+        });
+
+        await Client.WaitAssertion(() =>
+            Assert.That(Client.System<Content.Client._Starlight.Mechs.MechSystem>().GetPilotWeapon(), Is.EqualTo(ToClient(mech))));
+
+        await Server.WaitAssertion(() => Assert.That(Server.System<VehicleSystem>().TryExit(mech), Is.True));
+        await RunTicks(30);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<GunSystem>().TryGetGun(SPlayer, out var gun), Is.True);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(gun.Owner, Is.EqualTo(held));
+                Assert.That(ShootHeld(), Is.True);
+            }
+        });
+
+        bool ShootHeld()
+        {
+            var coords = SEntMan.GetComponent<TransformComponent>(mech).Coordinates.Offset(new Vector2(0f, 3f));
+            return Server.System<GunSystem>()
+                .AttemptShoot(SPlayer, (held, SEntMan.GetComponent<GunComponent>(held)), coords);
+        }
     }
 
     [Test]

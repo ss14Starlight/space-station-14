@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared.Vehicle.Systems;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -235,6 +236,11 @@ public abstract partial class SharedGunSystem : EntitySystem
     public bool TryGetGun(EntityUid entity, out Entity<GunComponent> gun)
     {
         gun = default;
+
+        // Starlight-start
+        if (HasComp<MechPilotComponent>(entity))
+            return TryGetRelayedGun(entity, out gun);
+        // Starlight-end
 
         // 🌟Starlight🌟 — dual-wield: return the alternating gun instead of the active-hand gun
         if (TryComp<DualWieldComponent>(entity, out var dualWieldComp) && dualWieldComp.Active)
