@@ -38,9 +38,7 @@ public sealed partial class RailroadingCrewRetentionTaskSystem : EntitySystem
             if (!TryGetStationStats(subject, out var stats) || stats.Crew == 0)
                 continue;
 
-            var alive = stats.Crew - stats.LostCrew;
-            var ratio = alive > 0 ? (float)stats.EvacuatedCrew / alive : 0f;
-            task.Progress = ratio;
+            task.Progress = (float)stats.EvacuatedCrew / stats.Crew;
             _railroading.InvalidateProgress(subject);
         }
     }

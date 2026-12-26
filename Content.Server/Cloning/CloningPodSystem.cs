@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Cloning.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Systems;
 using Content.Server.Cloning.Components;
@@ -93,6 +94,7 @@ public sealed partial class CloningPodSystem : EntitySystem
         _mindSystem.TransferTo(mindId, entity, ghostCheckOverride: true, mind: mind);
         _mindSystem.UnVisit(mindId, mind);
         ClonesWaitingForMind.Remove(mind);
+        RetargetClonedRecord(entity); // Starlight-edit
     }
 
     private void HandleMindAdded(EntityUid uid, BeingClonedComponent clonedComponent, MindAddedMessage message)
@@ -212,6 +214,7 @@ public sealed partial class CloningPodSystem : EntitySystem
         var cloneMindReturn = AddComp<BeingClonedComponent>(mob.Value);
         cloneMindReturn.Mind = mind;
         cloneMindReturn.Parent = uid;
+        EnsureComp<ClonedBodyComponent>(mob.Value).Original = GetNetEntity(bodyToClone); // Starlight-edit
         _containerSystem.Insert(mob.Value, clonePod.BodyContainer);
         ClonesWaitingForMind.Add(mind, mob.Value);
         _euiManager.OpenEui(new AcceptCloningEui(mindEnt, mind, this), client);
