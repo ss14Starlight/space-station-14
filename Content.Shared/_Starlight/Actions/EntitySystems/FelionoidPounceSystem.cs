@@ -1,43 +1,93 @@
-using System.Linq;
+using System.Numerics;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared._Starlight.Actions.Components;
 using Content.Shared._Starlight.Actions.Events;
-using Content.Shared._Starlight.Medical.Body.Part;
-using Content.Shared.Charges.Systems;
+using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared._Starlight.Tiredness.Components;
+using Content.Shared._Starlight.Tiredness.Systems;
 using Content.Shared.Chat;
+using Content.Shared.CombatMode;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
-using Content.Shared.Body.Systems;
-using Content.Shared.Hands.Components;
+using Content.Shared.Effects;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
-using Robust.Shared.Network;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Map;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Actions.EntitySystems;
 
 public sealed partial class FelionoidPounceSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedActionsSystem _action = default!;
-    [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SharedChatSystem _chat = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private SharedColorFlashEffectSystem _colorFlash = default!;
+    [Dependency] private SharedCombatModeSystem _combatMode = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private MeleeSoundSystem _meleeSound = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedTirednessSystem _tiredness = default!;
     [Dependency] private ThrownItemSystem _thrown = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private INetManager _net = default!;
 
-    private static readonly TimeSpan _pounceChargeDuration = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan _pounceTimeout = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan _pounceAttemptTirednessCost = TimeSpan.FromMinutes(2.5);
+    private static readonly TimeSpan _pounceKnockdownTirednessCost = TimeSpan.FromMinutes(2.5);
+    private static readonly TimeSpan _failedPounceStunDuration = TimeSpan.FromMilliseconds(500);
+    private const float HumanPounceChance = 1f;
+    private const float CycloritePounceChance = 0.5f;
+    private static readonly EntProtoId _humanPrototype = "MobHuman";
+    private static readonly EntProtoId _cycloritePrototype = "MobCyclorite";
+    private float _humanMass;
+    private float _cycloriteMass;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        _humanMass = GetPrototypeFixtureMass(_prototypes.Index(_humanPrototype));
+        _cycloriteMass = GetPrototypeFixtureMass(_prototypes.Index(_cycloritePrototype));
+    }
+
+    private float GetPrototypeFixtureMass(EntityPrototype prototype)
+    {
+        if (!prototype.TryComp<FixturesComponent>(out var fixtures, EntityManager.ComponentFactory))
+            throw new InvalidOperationException($"Entity prototype {prototype.ID} is missing its fixtures component.");
+
+        var mass = 0f;
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (fixture.Density <= 0f)
+                continue;
+
+            mass += FixtureSystem.GetMassData(fixture.Shape, fixture.Density).Mass;
+        }
+
+        return mass;
+    }
 
     [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, FelionoidPounceComponent comp, MapInitEvent ev)
@@ -46,9 +96,13 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     private void OnShutdown(EntityUid uid, FelionoidPounceComponent comp, ComponentShutdown ev)
     {
         _action.RemoveAction(uid, comp.ActionEntity);
-        comp.ChargingTarget = null;
-        comp.PouncingTarget = null;
+        comp.Pouncing = false;
+        comp.PounceInCombatMode = false;
+        comp.PounceStopThrowPending = false;
+        comp.PouncePendingHitTarget = null;
+        comp.PounceEndTime = TimeSpan.Zero;
     }
+
     [SubscribeLocalEvent]
     private void OnPounceAction(FelionoidPounceActionEvent ev)
     {
@@ -57,169 +111,224 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         var uid = ev.Performer;
         if (!TryComp<FelionoidPounceComponent>(uid, out var comp)
-            || comp.ChargingTarget != null
-            || comp.PouncingTarget != null)
+            || comp.Pouncing
+            || IsTirednessMaxed(uid))
             return;
 
-        if (!HasRequiredLimbs(uid))
-        {
-            // This action is predicted client-side, so only show the popup on its first prediction.
-            if (_net.IsClient && _timing.IsFirstTimePredicted)
-                _popup.PopupEntity(Loc.GetString("felionoid-pounce-insufficient-limbs"), uid, uid);
-            return;
-        }
-
-        var target = ev.Target;
-        if (target == uid || !Exists(target) || !HasComp<MobStateComponent>(target))
+        var target = _transform.ToMapCoordinates(ev.Target);
+        if (!TryGetPounceDirection(uid, comp, target, out _))
             return;
 
-        comp.ChargingTarget = target;
         var doAfter = new DoAfterArgs(
             EntityManager,
             uid,
-            _pounceChargeDuration,
-            new FelionoidPounceDoAfterEvent(),
-            uid,
-            target)
+            comp.PounceDelay,
+            new FelionoidPounceDoAfterEvent(target, _combatMode.IsInCombatMode(uid)),
+            uid)
         {
             BreakOnMove = true,
-            DistanceThreshold = 3f
         };
 
         if (!_doAfter.TryStartDoAfter(doAfter))
-        {
-            comp.ChargingTarget = null;
             return;
-        }
-
-        _popup.PopupEntity(
-            Loc.GetString("felionoid-pounce-popup"),
-            target,
-            target,
-            PopupType.MediumCaution);
 
         ev.Handled = true;
+        AddPounceTiredness(uid, _pounceAttemptTirednessCost);
     }
+
     [SubscribeLocalEvent]
-    private void OnPounceDoAfter(
-        Entity<FelionoidPounceComponent> ent,
-        ref FelionoidPounceDoAfterEvent args)
+    private void OnPounceDoAfter(Entity<FelionoidPounceComponent> ent, ref FelionoidPounceDoAfterEvent args)
     {
         if (args.Handled)
             return;
 
         args.Handled = true;
+        if (!args.Cancelled)
+            TryPounce(ent.Owner, ent.Comp, args.Destination, args.InCombatMode);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPounceCollide(Entity<FelionoidPounceComponent> ent, ref StartCollideEvent args)
+    {
         var comp = ent.Comp;
-        var target = comp.ChargingTarget;
-        comp.ChargingTarget = null;
+        var target = args.OtherEntity;
+        if (!comp.Pouncing
+            || target == ent.Owner
+            || !Exists(target)
+            || !HasComp<MobStateComponent>(target))
+            return;
 
-        if (args.Cancelled)
+        comp.Pouncing = false;
+        // Defer impact handling and StopThrow until the physics contact pass completes.
+        comp.PounceStopThrowPending = true;
+        comp.PouncePendingHitTarget = target;
+        comp.PounceEndTime = TimeSpan.Zero;
+        Dirty(ent.Owner, comp);
+    }
+
+    private void ResolvePounceHit(
+        EntityUid pouncer,
+        FelionoidPounceComponent comp,
+        EntityUid target,
+        bool inCombatMode)
+    {
+        if (!Exists(target) || !HasComp<MobStateComponent>(target))
+            return;
+
+        _chat.TryEmoteWithoutChat(target, "Scream");
+        if (inCombatMode)
+            ApplyPounceClawEffects(pouncer, target);
+        else if (_hands.TryPickupAnyHand(target, pouncer, animate: false))
+            return;
+
+        var shouldKnockdown = SharedRandomExtensions.PredictedProb(
+            _timing,
+            GetWeightBasedPounceChance(target),
+            GetNetEntity(pouncer),
+            GetNetEntity(target));
+
+        // Keep this non-forced so knockdown blockers such as active magboots can cancel it.
+        var knockdownDuration = TimeSpan.FromSeconds(comp.KnockdownDuration);
+        if (!shouldKnockdown
+            || !CanKnockdownPouncer(pouncer, knockdownDuration)
+            || !_stun.TryKnockdown(target, knockdownDuration, force: false)
+            || !KnockdownPouncer(pouncer, comp))
         {
-            RefundPounce(comp);
+            StunPounceParticipants(pouncer, target);
             return;
         }
 
-        if (target is not { } pounceTarget
-            || args.Target != pounceTarget
-            || pounceTarget == ent.Owner
-            || !Exists(pounceTarget)
-            || !HasComp<MobStateComponent>(pounceTarget))
+        AddPounceTiredness(pouncer, _pounceKnockdownTirednessCost);
+    }
+
+    private float GetWeightBasedPounceChance(EntityUid target)
+    {
+        var targetMass = TryComp<PhysicsComponent>(target, out var physics)
+            ? physics.FixturesMass
+            : _humanMass;
+        targetMass += GetWornHardsuitMass(target);
+        var massProgress = (targetMass - _humanMass) / (_cycloriteMass - _humanMass);
+        return Math.Clamp(
+            HumanPounceChance - (massProgress * (HumanPounceChance - CycloritePounceChance)),
+            0f,
+            1f);
+    }
+
+    private float GetWornHardsuitMass(EntityUid target)
+    {
+        if (!_inventory.TryGetSlotEntity(target, "outerClothing", out var outerClothing)
+            || outerClothing is not { } outerClothingUid
+            || !TryComp<ItemComponent>(outerClothingUid, out var item)
+            || item.Size != "Ginormous"
+            || !TryComp<PhysicsComponent>(outerClothingUid, out var physics))
+            return 0f;
+
+        return physics.FixturesMass;
+    }
+
+    private void StunPounceParticipants(EntityUid pouncer, EntityUid target)
+    {
+        _stun.TryUpdateStunDuration(pouncer, _failedPounceStunDuration);
+        _stun.TryUpdateStunDuration(target, _failedPounceStunDuration);
+    }
+
+    private bool CanKnockdownPouncer(EntityUid pouncer, TimeSpan duration)
+    {
+        TimeSpan? knockdownTime = duration;
+        var autoStand = true;
+        var drop = true;
+        return _stun.CanKnockdown(pouncer, ref knockdownTime, ref autoStand, ref drop, force: true);
+    }
+
+    private void AddPounceTiredness(EntityUid uid, TimeSpan amount)
+    {
+        if (TryComp<TirednessComponent>(uid, out var tiredness))
+            _tiredness.SetTiredness((uid, tiredness), tiredness.CurrentTiredness + amount);
+    }
+
+    private bool IsTirednessMaxed(EntityUid uid)
+        => TryComp<TirednessComponent>(uid, out var tiredness) && tiredness.CurrentTiredness >= SharedTirednessSystem.MaximumTiredness;
+
+    private void ApplyPounceClawEffects(EntityUid attacker, EntityUid target)
+    {
+        if (!TryComp<MeleeWeaponComponent>(attacker, out var meleeWeapon)
+            || !_actionBlocker.CanAttack(attacker, target, (attacker, meleeWeapon)))
             return;
 
-        var performerCoords = _transform.GetMapCoordinates(ent);
-        var targetCoords = _transform.GetMapCoordinates(pounceTarget);
-        if (performerCoords.MapId != targetCoords.MapId)
+        var damage = new DamageSpecifier();
+        damage.DamageDict.Add("Slash", 8);
+        _damageable.TryChangeDamage(target, damage, out var damageResult, origin: attacker);
+
+        var damageSound = SharedMeleeWeaponSystem.GetHighestDamageSound(damage, _prototypes);
+        _meleeSound.PlayHitSound(target, attacker, damageSound, null, meleeWeapon);
+
+        if (damageResult.GetTotal() <= FixedPoint2.Zero || TerminatingOrDeleted(target))
             return;
 
-        if (!HasRequiredLimbs(ent.Owner))
-        {
-            KnockdownPouncer(ent.Owner, comp);
-            return;
-        }
+        var targetXform = Transform(target);
+        var predictedUser = EntityManager.GetPredictedAudioUser(attacker);
+        var filter = Filter.Pvs(targetXform.Coordinates, entityMan: EntityManager)
+            .RemoveWhereAttachedEntity(o => o == attacker || o == predictedUser);
+        _colorFlash.RaiseEffect(Color.Red, new List<EntityUid> { target }, filter);
+    }
 
-        var direction = targetCoords.Position - performerCoords.Position;
-        if (direction.LengthSquared() <= 0.0001f)
-        {
-            FinishPounce(ent, comp, pounceTarget);
-            return;
-        }
+    private bool KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
+        => _stun.TryKnockdown(uid, TimeSpan.FromSeconds(comp.KnockdownDuration), force: true);
 
-        comp.PouncingTarget = pounceTarget;
+    private void TryPounce(
+        EntityUid uid,
+        FelionoidPounceComponent comp,
+        MapCoordinates targetCoords,
+        bool inCombatMode)
+    {
+        if (!TryGetPounceDirection(uid, comp, targetCoords, out var direction))
+            return;
+
+        comp.Pouncing = true;
+        comp.PounceInCombatMode = inCombatMode;
         comp.PounceEndTime = _timing.CurTime + _pounceTimeout;
+        Dirty(uid, comp);
         if (!_throwing.TryThrow(
-                ent,
+                uid,
                 direction,
                 baseThrowSpeed: comp.JumpSpeed,
                 compensateFriction: true,
                 doSpin: false,
                 predicted: true))
         {
-            RefundPounce(comp);
-        }
-    }
-    [SubscribeLocalEvent]
-    private void OnPounceCollide(EntityUid uid, FelionoidPounceComponent comp, ref StartCollideEvent args)
-    {
-        if (comp.PouncingTarget is not { } target
-            || args.OtherEntity != target
-            || !Exists(target))
+            comp.Pouncing = false;
+            comp.PounceInCombatMode = false;
+            comp.PounceEndTime = TimeSpan.Zero;
+            Dirty(uid, comp);
             return;
+        }
 
-        comp.PouncingTarget = null;
-        comp.PounceEndTime = TimeSpan.Zero;
-
-        FinishPounce(uid, comp, target);
-
-        if (TryComp<ThrownItemComponent>(uid, out var thrown))
-            _thrown.StopThrow(uid, thrown);
+        _chat.TryEmoteWithoutChat(uid, "Meow");
+        _stamina.TakeStaminaDamage(uid, comp.StaminaCost, visual: false);
     }
 
-    private void FinishPounce(EntityUid uid, FelionoidPounceComponent comp, EntityUid target)
+    private bool TryGetPounceDirection(
+        EntityUid uid,
+        FelionoidPounceComponent comp,
+        MapCoordinates targetCoords,
+        out Vector2 direction)
     {
-        if (!HasRequiredLimbs(uid))
+        var performerCoords = _transform.GetMapCoordinates(uid);
+        if (performerCoords.MapId != targetCoords.MapId)
         {
-            KnockdownPouncer(uid, comp);
-            return;
+            direction = default;
+            return false;
         }
 
-        _chat.TryEmoteWithoutChat(target, "Scream");
-
-        if (TryPickupPouncer(target, uid))
-            return;
-
-        KnockdownPouncer(uid, comp);
-        _stun.TryKnockdown(target, TimeSpan.FromSeconds(comp.KnockdownDuration), force: false);
-    }
-
-    private bool HasRequiredLimbs(EntityUid uid)
-        => _hands.CountFreeHands(uid) >= 2
-            && _body.GetBodyChildrenOfType(uid, BodyPartType.Foot).Take(2).Count() == 2;
-
-    private void KnockdownPouncer(EntityUid uid, FelionoidPounceComponent comp)
-        => _stun.TryKnockdown(uid, TimeSpan.FromSeconds(comp.KnockdownDuration), force: true);
-
-    private void RefundPounce(FelionoidPounceComponent comp)
-    {
-        comp.PouncingTarget = null;
-        comp.PounceEndTime = TimeSpan.Zero;
-
-        if (comp.ActionEntity is not { } actionEntity)
-            return;
-
-        _charges.AddCharges((actionEntity, null, null), 1);
-        _action.ClearCooldown(actionEntity);
-    }
-
-    private bool TryPickupPouncer(EntityUid target, EntityUid pouncer)
-    {
-        if (!TryComp<HandsComponent>(target, out _)
-            || !HasComp<ItemComponent>(pouncer))
+        direction = targetCoords.Position - performerCoords.Position;
+        var distanceSquared = direction.LengthSquared();
+        if (distanceSquared <= 0.0001f || comp.JumpDistance <= 0 || comp.JumpSpeed <= 0)
             return false;
 
-        var heldItems = _hands.EnumerateHeld(target).ToArray();
-        if (heldItems.Length > 0) return false;
+        if (distanceSquared > comp.JumpDistance * comp.JumpDistance)
+            direction = Vector2.Normalize(direction) * comp.JumpDistance;
 
-        return _hands.TryPickupAnyHand(target, pouncer, animate: false);
+        return true;
     }
 
     public override void Update(float frameTime)
@@ -228,13 +337,29 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         var now = _timing.CurTime;
         var query = EntityQueryEnumerator<FelionoidPounceComponent>();
-        while (query.MoveNext(out _, out var comp))
+        while (query.MoveNext(out var uid, out var comp))
         {
-            if (comp.PouncingTarget == null || now < comp.PounceEndTime)
+            if (comp.PounceStopThrowPending)
+            {
+                var target = comp.PouncePendingHitTarget;
+                var inCombatMode = comp.PounceInCombatMode;
+                comp.PounceStopThrowPending = false;
+                comp.PouncePendingHitTarget = null;
+                comp.PounceInCombatMode = false;
+                Dirty(uid, comp);
+                if (TryComp<ThrownItemComponent>(uid, out var thrown))
+                    _thrown.StopThrow(uid, thrown);
+                if (target is { } hitTarget)
+                    ResolvePounceHit(uid, comp, hitTarget, inCombatMode);
+            }
+
+            if (!comp.Pouncing || now < comp.PounceEndTime)
                 continue;
 
-            comp.PouncingTarget = null;
+            comp.Pouncing = false;
+            comp.PounceInCombatMode = false;
             comp.PounceEndTime = TimeSpan.Zero;
+            Dirty(uid, comp);
         }
     }
 }
