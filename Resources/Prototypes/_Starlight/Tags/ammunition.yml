@@ -123,10 +123,16 @@
   id: PowerCageOmega
 
 - type: Tag
+  id: RebarAmmo
+
+- type: Tag
   id: ShellShotgunImprovised
 
 - type: Tag
   id: ShellShotgunToz
+
+- type: Tag
+  id: SawBlade
 
 - type: Tag
   id: SpeedLoader48Rifle

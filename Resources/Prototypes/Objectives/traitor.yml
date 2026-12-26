@@ -419,18 +419,19 @@
     limit: 1
 
 # other
-- type: entity
-  parent: BaseTraitorObjective
-  id: HijackTradeStationObjective
-  name: Hijack the Automated Trade Station.
-  description: Your uplink has been authorized one hijack beacon. Deploy it on the Automated Trade Station and defend it whilst it hijacks the trade station.
-  components:
-  - type: Objective
-    difficulty: 3
-    icon:
-      sprite: Objects/Tools/hijack_beacon.rsi
-      state: extraction_point
-  - type: HijackTradeStationCondition
-  - type: ObjectiveLimit
+# - type: entity
+#  parent: BaseTraitorObjective
+#  id: HijackTradeStationObjective
+#  name: Hijack the Automated Trade Station.
+#  description: Your uplink has been authorized one hijack beacon. Deploy it on the Automated Trade Station and defend it whilst it hijacks the trade station.
+#  components:
+#  - type: Objective
+#    difficulty: 3
+#    icon:
+#      sprite: Objects/Tools/hijack_beacon.rsi
+#      state: extraction_point
+#  - type: HijackTradeStationCondition
+#  - type: ObjectiveLimit
     # There is only one trade station so there should never be more than one of these objectives.
-    limit: 1
+#    limit: 1
+    # Temporarily Disabled until it can be redesigned.

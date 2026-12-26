@@ -30,6 +30,9 @@
   id: PowerCellTiny
 
 - type: Tag
+  id: PowerCellHigh
+
+- type: Tag
   id: PrototypeJawsOfLife
 
 - type: Tag

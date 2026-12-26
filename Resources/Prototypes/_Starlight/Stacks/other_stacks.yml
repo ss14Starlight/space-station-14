@@ -53,3 +53,9 @@
   icon: { sprite: _Starlight/Objects/Materials/chitin.rsi, state: chitin }
   spawn: SheetChitin1
   maxCount: 30
+
+- type: stack
+  id: SawBlade
+  name: stack-sawblade
+  spawn: AmmoSawBlade1
+  maxCount: 5

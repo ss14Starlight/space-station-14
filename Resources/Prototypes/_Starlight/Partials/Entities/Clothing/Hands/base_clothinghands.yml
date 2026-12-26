@@ -12,3 +12,13 @@
   - type: Clothing
     equipSound:
       path: /Audio/_Starlight/Items/Equip/glove_equip.ogg
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 0.1
+    soundHit:
+      path: /Audio/Items/snap.ogg
+      params:
+        volume: -1.5
+    mustBeUnEquippedToUse: true

@@ -1,0 +1,32 @@
+- type: constructionGraph
+  id: WeaponSlicerGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: slicer
+      steps:
+      - material: Plasteel
+        amount: 10
+        doAfter: 30
+      - material: Plastic
+        amount: 10
+      - tag: HiltWood
+        icon:
+          sprite: _Starlight/Objects/Misc/wooden_hilt.rsi
+          state: icon
+        name: crafting-menu-name-WH
+      - tag: ModularReceiver
+        icon:
+          sprite: Objects/Misc/modular_receiver.rsi
+          state: icon
+        name: construction-graph-tag-modular-receiver
+      - tag: GasTank
+        icon:
+          sprite: Objects/Tanks/oxygen.rsi
+          state: icon
+        name: construction-graph-oxytank
+      - material: CableMV
+        amount: 10
+  - node: slicer
+    entity: WeaponMakeshiftSlicer

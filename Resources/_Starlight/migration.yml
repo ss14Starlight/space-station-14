@@ -653,6 +653,10 @@ WeaponMechMelleDrill: null
 WeaponMechMelleDrillDiamond: null
 WeaponMechSpecialBananaMortar: null
 
+# 2023-12-20 Better tide weapons part 1
+WeaponRevolverMakeshift: WeaponRevolverForged
+WeaponRevolverImprovised: WeaponRevolverForged
+
 # 2026-12-23 - ERT Loadouts, removed the backpacks in exchange for a better system
 ClothingBackpackERTSecurityBallisticRiflemenFilled: ClothingBackpackERTSecurity
 ClothingBackpackERTSecurityLaserVanguardFilled: ClothingBackpackERTSecurity

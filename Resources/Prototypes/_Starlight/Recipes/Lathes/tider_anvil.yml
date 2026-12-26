@@ -93,6 +93,16 @@
   materials:
     Plasteel: 600
 
+- type: latheRecipe
+  id: SlicerAnvil
+  result: WeaponMakeshiftSlicer
+  completetime: 90
+  materials:
+    Plasteel: 600
+    Steel: 1500
+    Plastic: 600
+    Wood: 200
+
 # ARMOR
 - type: latheRecipe
   id: HelmetForgedTA
@@ -273,6 +283,14 @@
     Glass: 400
     Cloth: 20
     CrushedPhosphorus: 1500
+
+- type: latheRecipe
+  id: SawBladetider
+  result: AmmoSawBlade1
+  completetime: 6
+  materials:
+    Steel: 150
+
 
 # MAKESHIFT MODULES
 - type: latheRecipe

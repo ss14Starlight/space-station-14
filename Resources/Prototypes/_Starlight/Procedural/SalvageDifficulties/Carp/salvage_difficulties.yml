@@ -4,7 +4,7 @@
   id: Carp-Easy
   lootPrototype: "SalvageLootCarpEasy"
   lootBudget: 15
-  mobBudget: 19
+  mobBudget: 30
   modifierBudget: 3
   color: "#9FED5896"
   recommendedPlayers: 1
@@ -14,7 +14,7 @@
   id: Carp-Medium
   lootPrototype: "SalvageLootCarpMedium"
   lootBudget: 30
-  mobBudget: 45
+  mobBudget: 60
   modifierBudget: 3
   color: "#52B4E996"
   recommendedPlayers: 2
@@ -24,7 +24,7 @@
   id: Carp-Hard
   lootPrototype: "SalvageLootCarpHard"
   lootBudget: 60
-  mobBudget: 80
+  mobBudget: 90
   modifierBudget: 3
   color: "#EFB34196"
   recommendedPlayers: 4
