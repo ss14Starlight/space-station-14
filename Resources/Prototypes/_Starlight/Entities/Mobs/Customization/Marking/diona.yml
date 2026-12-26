@@ -70,6 +70,20 @@
   - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
     state: birdnest_head
 
+- type: marking
+  id: DionaLargeMushroomHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: largemushroom_head
+
 # Chest
 
 - type: marking
