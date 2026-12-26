@@ -13,6 +13,7 @@ using Content.Shared.Light;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
@@ -40,20 +41,21 @@ public abstract partial class SharedFlashSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!; // Starlight
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private IRobustRandom _rand = default!;
 
     [Dependency] private EntityQuery<StatusEffectsComponent> _statusEffectsQuery = default!;
     [Dependency] private EntityQuery<DamagedByFlashingComponent> _damagedByFlashingQuery = default!;
+    [Dependency] private EntityQuery<StatusEffectContainerComponent> _statusEffectContainerQuery; // Starlight
 
     private HashSet<EntityUid> _entSet = new();
 
     // The tag to add when a flash has no charges left.
     private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
     // The key string for the status effect.
-    public ProtoId<StatusEffectPrototype> FlashedKey = "Flashed";
+    public EntProtoId FlashedKey = "StatusEffectFlashed"; // Starlight
 
     public override void Initialize()
     {
@@ -232,8 +234,10 @@ public abstract partial class SharedFlashSystem : EntitySystem
         #endregion Starlight
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
-        if (!_statusEffectsSystem.TryAddStatusEffect<FlashedComponent>(target, FlashedKey, flashDuration, true))
+        // Starlight - start
+        if (!_statusEffectsSystem.TryRefreshStatusEffectDuration(target, FlashedKey, flashDuration))
             return;
+        // Starlight - end
 
         if (stunDuration != null)
             _stun.TryUpdateParalyzeDuration(target, stunDuration.Value);
@@ -296,8 +300,12 @@ public abstract partial class SharedFlashSystem : EntitySystem
                 continue;
 
             // Is the entity affected by the flash either through status effects or by taking damage?
-            if (!_statusEffectsQuery.HasComponent(entity) && !_damagedByFlashingQuery.HasComponent(entity))
+            // Starlight - start
+            if (!_statusEffectsQuery.HasComponent(entity)
+                && !_statusEffectContainerQuery.HasComponent(entity)
+                && !_damagedByFlashingQuery.HasComponent(entity))
                 continue;
+            // Starlight - end
 
             // Check for entites in view.
             // Put DamagedByFlashingComponent in the predicate because shadow anomalies block vision.

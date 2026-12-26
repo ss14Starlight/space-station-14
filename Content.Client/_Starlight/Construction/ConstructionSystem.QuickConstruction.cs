@@ -8,7 +8,7 @@ namespace Content.Client.Construction;
 
 public sealed partial class ConstructionSystem
 {
-    [Dependency] private IPlacementManager _quickConstructionPlacementManager = null!;
+    [Dependency] private PlacementSystem _quickConstructionPlacementManager = default!;
 
     public void StartQuickConstructionPlacement(ConstructionPrototype prototype)
     {
@@ -33,7 +33,7 @@ public sealed partial class ConstructionSystem
         if (!_quickConstructionPlacementManager.IsActive || _quickConstructionPlacementManager.Eraser)
             return false;
 
-        if (_quickConstructionPlacementManager is not PlacementManager
+        if (_quickConstructionPlacementManager is not PlacementSystem
             {
                 Hijack: ConstructionPlacementHijack { IsQuickConstruction: true } hijack
             })

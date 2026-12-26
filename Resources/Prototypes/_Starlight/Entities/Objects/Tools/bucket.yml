@@ -5,9 +5,9 @@
   description: A boring old bucket, in a size that fits in a bag.
   components:
   - type: Item
-    size: Large
+    size: Normal
     shape:
-    - 0,0,2,1
+    - 0,0,1,1
   - type: Solution
     solution:
       maxVol: 180

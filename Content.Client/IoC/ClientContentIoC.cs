@@ -36,6 +36,7 @@ using Content.Shared._Starlight;
 using Content.Client._NullLink;
 using Content.Client._Starlight.Achievement;
 using Content.Client._Starlight.Shaders;
+using Content.Client._Starlight.Graphics;
 using Content.Shared._Starlight.DocumentManager;
 
 namespace Content.Client.IoC
@@ -87,10 +88,13 @@ namespace Content.Client.IoC
             collection.Register<INullLinkPlayTimeManager, NullLinkPlayTimeManager>();
             // NullLink end
 
-            collection.Register<IClientAchievementManager, ClientAchievementManager>(); // Starlight
-            collection.Register<IAchievementRewardManager, ClientAchievementManager>(); // Starlight
-            collection.Register<PreWrittenDocumentManager>(); // Starlight
-            collection.Register<IStarlightShaderManager, StarlightShaderManager>(); // Starlight
+            // Starlight-start
+            collection.Register<IClientAchievementManager, ClientAchievementManager>();
+            collection.Register<IAchievementRewardManager, ClientAchievementManager>();
+            collection.Register<PreWrittenDocumentManager>();
+            collection.Register<IStarlightShaderManager, StarlightShaderManager>();
+            collection.Register<GraphicsQualityManager>();
+            // Starlight-end
         }
     }
 }

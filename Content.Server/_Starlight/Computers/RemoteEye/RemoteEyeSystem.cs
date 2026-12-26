@@ -18,10 +18,12 @@ using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Whitelist;
+using Robust.Shared.Maths;
 using Robust.Shared.Player;
 using Content.Shared._Starlight.Computers.RemoteEye.Components;
 using Content.Shared._Starlight.Computers.RemoteEye.Events;
 using Content.Shared._Starlight.Computers.RemoteEye.UI;
+using Content.Shared._Starlight.Devil;
 
 namespace Content.Server._Starlight.Computers.RemoteEye;
 
@@ -72,7 +74,7 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
 
         _eye.SetTarget(actor, null);
         _eye.RefreshVisibilityMask(actor);
-        _eye.SetDrawFov(actor, true);
+        _eye.SetDrawFov(actor, !HasComp<NoFovComponent>(actor));
 
         QueueDel(relay);
         _mover.ResetCamera(actor);
@@ -102,7 +104,11 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
             {
                 Name = stationMetaData.EntityName,
                 StationId = station.Id,
-                Beacons = [.. navMap.Beacons.Values],
+                Beacons = [.. navMap.Beacons.Values
+                    .OrderBy(beacon => Color.ToHsv(beacon.Color).Y != 0)
+                    .ThenBy(beacon => Color.ToHsv(beacon.Color).X)
+                    .ThenByDescending(beacon => Color.ToHsv(beacon.Color).Y)
+                    .ThenBy(beacon => beacon.Text)],
             });
         }
 

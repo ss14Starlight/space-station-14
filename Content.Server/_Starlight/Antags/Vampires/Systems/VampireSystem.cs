@@ -410,7 +410,7 @@ public sealed partial class VampireSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnStartup(EntityUid uid, VampireComponent comp, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, VampireComponent comp, MapInitEvent args)
     {
         EnsureComp<UnholyComponent>(uid);
         EnsureComp<VampireSunlightComponent>(uid);

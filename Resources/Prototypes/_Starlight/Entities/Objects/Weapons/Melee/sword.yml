@@ -144,8 +144,8 @@
       collection: MetalThud
     activatedDamage:
         types:
-            Heat: 8
-            Slash: 10
+            Heat: 12
+            Slash: 8
   - type: MeleeWeapon
     damage:
       types:
@@ -172,11 +172,11 @@
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Melee/tidebreaker.rsi
   - type: MeleeWeapon
-    attackRate: 0.75
+    attackRate: 0.80
     damage:
       types:
         Slash: 20
-        Structural: 10
+        Structural: 22
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Item

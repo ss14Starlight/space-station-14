@@ -3,3 +3,25 @@
   components:
   - type: Contraband
     tier: Tier4
+
+- type: !PartialOnly entity
+  parent: !Clear [ BaseSyndicateContraband, ClothingOuterStorageBase, AllowSuitStorageClothing ] # Had to do this voodoo to remove the security job exception for this armor and it's children. This needed to be fixed anyway since it applied to the CC webvest.
+  id: ClothingOuterVestWeb
+  components:
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,3
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: ArmorSparkEffect
+  - type: Stainable
+    clothingVisuals: !Clear
+      outerClothing:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: armorblood
+    iconVisuals: !Clear
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: armorbloodicon
+  - type: Contraband
+    tier: Tier4

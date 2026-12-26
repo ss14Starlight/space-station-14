@@ -18,6 +18,7 @@ public sealed partial class BlueNoirOverlay : Robust.Client.Graphics.Overlay
     public BlueNoirOverlay()
     {
         IoCManager.InjectDependencies(this);
+        InitializeStarlight();
         _shader = _prototypeManager.Index(Shader).InstanceUnique();
         ZIndex = 9;
     }

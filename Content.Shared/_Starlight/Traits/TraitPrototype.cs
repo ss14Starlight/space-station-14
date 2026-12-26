@@ -70,4 +70,12 @@ public sealed partial class TraitPrototype : IPrototype
     /// </summary>
     [DataField]
     public EntityWhitelist? Blacklist;
+
+    /// <summary>
+    /// Priority for a trait, indicates ordering in which traits are applied.
+    /// Traits with the same # are sorted by other means. Defaults to 1.
+    /// Lower numbers go first.
+    /// </summary>
+    [DataField]
+    public int Priority = 1;
 }

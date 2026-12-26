@@ -242,14 +242,14 @@ public abstract partial class SharedToolSystem
         var curTime = _timing.CurTime;
         while (query.MoveNext(out var uid, out var welder))
         {
-            if (curTime < welder.NextUpdate)
+            // Starlight-start
+            // Disabled welders have nothing to update, so don't dirty them every second. TurnOn sets NextUpdate.
+            if (!welder.Enabled || curTime < welder.NextUpdate)
                 continue;
+            // Starlight-end
 
             welder.NextUpdate = curTime + welder.WelderUpdateTimer; // Starlight, don't consume infinite fuel dude
             Dirty(uid, welder);
-
-            if (!welder.Enabled)
-                continue;
 
             // TODO: Relations
             if (!SolutionContainerSystem.TryGetSolution(uid, welder.FuelSolutionName, out var solutionComp, out var solution))

@@ -5,6 +5,7 @@
   - type: AntagMonsterScaling
     minimumHealthScaling: -0.5
     maximumHealthScaling: 0.75
+  - type: DragonVomit
 
 - type: !PartialOnly entity
   id: MobDragon

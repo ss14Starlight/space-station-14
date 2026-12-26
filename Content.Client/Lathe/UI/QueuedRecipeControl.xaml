@@ -8,7 +8,7 @@
             VerticalAlignment="Center"
             MinSize="32 32"
             />
-        <Label Name="RecipeName" HorizontalExpand="True" />
+        <Label Name="RecipeName" HorizontalExpand="True" ClipText="True" />
         <Button
             Name="MoveUp"
             Margin="0"

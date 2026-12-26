@@ -159,8 +159,6 @@
   - type: Gun
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/l6.ogg
-      params:
-        volume: -5
   # Starlight-end
 
 - type: entity

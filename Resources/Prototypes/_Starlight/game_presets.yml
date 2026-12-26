@@ -156,8 +156,8 @@
     - Nukeops
     - Traitor
     - Revolutionary
-    - WizardDuel
-    #- Xenoborgs
+    - Xenoborgs
+    - SubWizard
     - RampingStationEventScheduler
     - WireCutScheduler
     - SLChangeling
@@ -167,7 +167,6 @@
     - ShitStationEventScheduler
     - Vampire
     - SiliconLiberation
-    - SubBrighteye
     - ThiefGamerule
     - BloodBound
     - CosmicCult
@@ -190,9 +189,8 @@
     - Nukeops
     - Traitor
     - Revolutionary
-    - SubWizard # Well, you did say *Aller* at once.
-    - WizardDuel # Well, you did say *Aller* at once.
-    #- Xenoborgs
+    - SubWizard
+    - Xenoborgs
     - BasicStationEventScheduler
     - BasicStationEventScheduler
     - ShitStationEventScheduler
@@ -209,7 +207,6 @@
     - SLChangeling
     - Vampire
     - SiliconLiberation
-    - SubBrighteye
     - ThiefGamerule
     - LoneOpsSpawn
     - RailroadingTerminator

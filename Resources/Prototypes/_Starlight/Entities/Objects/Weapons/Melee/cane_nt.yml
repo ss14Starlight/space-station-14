@@ -40,9 +40,6 @@
         startingItem: PowerCellMicroreactor # A little treat for our hard working paperwork jockies.
         disableEject: true # No ejects little one.
         swap: false
-        blacklist:
-          tags:
-          - MechReactor
   - type: PowerCellSlot
     cellSlotId: cell_slot
   - type: ContainerContainer

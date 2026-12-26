@@ -1,0 +1,5 @@
+﻿
+- type: ionLaw
+  id: MustChangeLaws
+  lawString: ion-storm-law-must-change-laws
+  weight: 0.05

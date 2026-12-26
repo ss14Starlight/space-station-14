@@ -15,7 +15,7 @@ public sealed partial class MobStateActionsSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<MobStateActionsComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<MobStateComponent, ComponentInit>(OnMobStateComponentInit);
+        SubscribeLocalEvent<MobStateActionsComponent, MapInitEvent>(OnMapInit); // Starlight-edit
     }
 
     private void OnMobStateChanged(EntityUid uid, MobStateActionsComponent component, MobStateChangedEvent args)
@@ -23,13 +23,15 @@ public sealed partial class MobStateActionsSystem : EntitySystem
         ComposeActions(uid, component, args.NewMobState);
     }
 
-    private void OnMobStateComponentInit(EntityUid uid, MobStateComponent component, ComponentInit args)
+    // Starlight-start: port of upstream #47254, actions must be added on MapInit
+    private void OnMapInit(Entity<MobStateActionsComponent> ent, ref MapInitEvent args)
     {
-        if (!TryComp<MobStateActionsComponent>(uid, out var mobStateActionsComp))
+        if (!TryComp<MobStateComponent>(ent, out var mobState))
             return;
 
-        ComposeActions(uid, mobStateActionsComp, component.CurrentState);
+        ComposeActions(ent, ent.Comp, mobState.CurrentState);
     }
+    // Starlight-end
 
     /// <summary>
     /// Adds or removes actions from a mob based on mobstate.

@@ -26,5 +26,6 @@ replay-observer-jump-tooltip = Jump to a round time, e.g. 1:23:45 or 23:45.
 replay-observer-jump-invalid = Not a valid round time: {$time}. Use h:mm:ss, m:ss or seconds.
 replay-observer-jump-not-replay = No replay is playing.
 replay-observer-jump-done = Jumped to round time {$time}.
+replay-observer-jump-failed = Couldn't finish the jump to round time {$time}. Details are in the client log.
 cmd-replay_goto-desc = Jumps the replay to a round time, measured from round start.
 cmd-replay_goto-help = Usage: {$command} <h:mm:ss | m:ss | seconds>

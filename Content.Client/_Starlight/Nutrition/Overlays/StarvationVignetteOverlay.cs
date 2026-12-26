@@ -1,5 +1,7 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Shared._Starlight.Nutrition.Components;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Timing;
@@ -12,6 +14,9 @@ namespace Content.Client._Starlight.Nutrition.Overlays;
 /// </summary>
 public sealed partial class StarvationVignetteOverlay : Robust.Client.Graphics.Overlay
 {
+    [Dependency] private IEntityManager _entityManager = default!;
+    private readonly RemoteControlInterface _remoteControl;
+
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
     private const int ToothCount = 16;
@@ -30,7 +35,17 @@ public sealed partial class StarvationVignetteOverlay : Robust.Client.Graphics.O
 
     private readonly List<DrawVertexUV2DColor> _toothVerts = [];
 
+    public StarvationVignetteOverlay()
+    {
+        IoCManager.InjectDependencies(this);
+        _remoteControl = _entityManager.System<RemoteControlInterface>();
+    }
+
     protected override void FrameUpdate(FrameEventArgs args) => base.FrameUpdate(args);
+
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+        => _remoteControl.TryGetViewportEntity(args, out var viewer)
+            && _entityManager.HasComponent<StarvationComponent>(viewer);
 
     protected override void Draw(in OverlayDrawArgs args)
     {

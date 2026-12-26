@@ -305,6 +305,7 @@
       behaviors:
         - !type:DoActsBehavior
           acts: [ "Destruction" ]
+        - !type:ExplodeBehavior # Starlight: I tried to make this a partial, for some reason whenever I tried it just didnt actually explode for some reason :shrug:
     - trigger:
         !type:DamageTrigger
         damage: 50
@@ -322,3 +323,4 @@
             max: 5
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+      - !type:ExplodeBehavior # Starlight: I tried to make this a partial, for some reason whenever I tried it just didnt actually explode for some reason :shrug:

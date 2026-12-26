@@ -87,4 +87,30 @@ public sealed class ThavenMoodTests : GameTest
 
         Assert.That(moodVarSet, Is.EquivalentTo(datasetSet));
     }
+
+    [Test]
+    public async Task TestRollDoesNotShareStateWithPrototype()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var thavenSystem = entMan.System<ThavenMoodsSystem>();
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
+
+        const string MOODPROTO = "DuplicateTest";
+        var moodProto = protoMan.Index<ThavenMoodPrototype>(MOODPROTO);
+
+        var first = thavenSystem.RollMood(moodProto);
+        var second = thavenSystem.RollMood(moodProto);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(first.ProtoId?.Id, Is.EqualTo(MOODPROTO));
+            Assert.That(first.MoodVars, Is.Not.SameAs(second.MoodVars));
+            Assert.That(first.Conflicts, Is.Not.SameAs(moodProto.Conflicts));
+            Assert.That(first.MoodVars, Has.Count.EqualTo(moodProto.MoodVarDatasets.Count));
+            Assert.That(second.MoodVars, Has.Count.EqualTo(moodProto.MoodVarDatasets.Count));
+        });
+    }
 }

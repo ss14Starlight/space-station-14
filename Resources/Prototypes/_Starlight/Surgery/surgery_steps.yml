@@ -99,6 +99,8 @@
   - type: SurgeryStep
     tools:
     - type: BoneGel
+    reagentId: BoneGel
+    reagentQuantity: 5
   - type: Sprite
     sprite: Objects/Specific/Medical/Surgery/bone_gel.rsi
     state: bone-gel
@@ -111,6 +113,8 @@
   - type: SurgeryStep
     tools:
     - type: BoneGel
+    reagentId: BoneGel
+    reagentQuantity: 5
   - type: Sprite
     sprite: Objects/Specific/Medical/Surgery/bone_gel.rsi
     state: bone-gel
@@ -154,6 +158,8 @@
   - type: SurgeryStep
     tools:
     - type: BoneGel
+    reagentId: BoneGel
+    reagentQuantity: 5
     remove:
     - type: SkinRetracted
     - type: BleedersClamped

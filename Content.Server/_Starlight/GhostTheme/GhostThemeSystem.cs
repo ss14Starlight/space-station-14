@@ -4,11 +4,13 @@ using Content.Shared._Starlight.GhostTheme;
 using Content.Shared.Administration;
 using Content.Shared.Ghost;
 using Content.Shared._Starlight;
+using Content.Shared.Players.PlayTimeTracking;
 using JetBrains.Annotations;
 using Robust.Server.Player;
 using Robust.Shared.Console;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Server._Starlight.GhostTheme;
 
@@ -18,14 +20,10 @@ public sealed partial class GhostThemeSystem : EntitySystem
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private EuiManager _euiManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPlayerRolesManager _playerRoles = default!;
+    [Dependency] private ISharedPlaytimeManager _playtime = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<GhostComponent, PlayerAttachedEvent>(OnPlayerAttached);
-    }
 
     private readonly Dictionary<ICommonSession, GhostThemeEui> _openUis = [];
 
@@ -38,13 +36,23 @@ public sealed partial class GhostThemeSystem : EntitySystem
         if (_openUis.ContainsKey(session))
             CloseEui(session);
 
-        HashSet<string> availableThemes = [];
+        Dictionary<string, ThemeState> states = [];
+
+        var playtimes = _playtime.GetPlayTimes(session);
 
         foreach (var ghostTheme in _prototypeManager.EnumeratePrototypes<GhostThemePrototype>())
-            if (ghostTheme.Requirements.Count == 0 || ghostTheme.Requirements.All(x => x.Handle(session)))
-                availableThemes.Add(ghostTheme.ID);
+        {
+            var state = new ThemeState([], true);
+            foreach (var req in ghostTheme.Requirements)
+            {
+                var res = req.Check(_entityManager, session, _prototypeManager, null, playtimes, out var reason);
+                state.Available &= res;
+                state.Tooltips.Add(reason);
+            }
+            states.Add(ghostTheme.ID, state);
+        }
 
-        var eui = _openUis[session] = new GhostThemeEui(availableThemes);
+        var eui = _openUis[session] = new GhostThemeEui(states);
 
         _euiManager.OpenEui(eui, session);
         eui.StateDirty();
@@ -85,7 +93,11 @@ public sealed partial class GhostThemeSystem : EntitySystem
         if (!_prototypeManager.TryIndex<GhostThemePrototype>(theme, out var proto))
             return;
 
-        if (proto.Requirements.Count != 0 && proto.Requirements.Any(x => !x.Handle(session)))
+        var playtimes = _playtime.GetPlayTimes(session);
+
+        if (proto.Requirements.Count != 0 && proto.Requirements.Any(x => !x.Check(
+            _entityManager, session, _prototypeManager, null, playtimes, out _
+        )))
             return;
 
         themes.SelectedGhostTheme = theme;
@@ -98,14 +110,7 @@ public sealed partial class GhostThemeSystem : EntitySystem
         _appearance.SetData(attached, GhostThemeVisualLayers.Base, theme);
     }
 
-    public void UpdateAllEui()
-    {
-        foreach (var eui in _openUis.Values)
-        {
-            eui.StateDirty();
-        }
-    }
-
+    [SubscribeLocalEvent]
     private void OnPlayerAttached(EntityUid uid, GhostComponent component, PlayerAttachedEvent args)
     {
         var theme = EnsureComp<GhostThemeComponent>(uid);
@@ -116,7 +121,11 @@ public sealed partial class GhostThemeSystem : EntitySystem
                 || !_playerManager.TryGetSessionByEntity(uid, out var session))
                 return;
 
-            if (proto.Requirements.Count != 0 && proto.Requirements.Any(x => !x.Handle(session)))
+            var playtimes = _playtime.GetPlayTimes(session);
+
+            if (proto.Requirements.Count != 0 && proto.Requirements.Any(x => !x.Check(
+                _entityManager, session, _prototypeManager, null, playtimes, out _
+            )))
                 return;
 
             theme.SelectedGhostTheme = playerData.GhostTheme;

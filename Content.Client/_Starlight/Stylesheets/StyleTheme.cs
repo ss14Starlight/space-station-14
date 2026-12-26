@@ -87,6 +87,7 @@ public sealed class StyleTheme
             Element = proto.SurfaceRaised,
             HoveredElement = proto.Element,
             TextDark = proto.Border,
+            BackgroundDark = proto.PanelBackgroundDark ?? proto.Background,
         };
 
         Highlight = new ColorPalette(
@@ -106,6 +107,8 @@ public sealed class StyleTheme
         Positive = proto.RawColors
             ? RawStatusPalette(proto, proto.Positive)
             : StatusPalette(proto, proto.Positive);
+        if (proto.ProgressFill is {} progressFill)
+            Positive = Positive with { ProgressFill = progressFill };
         Negative = proto.RawColors
             ? RawStatusPalette(proto, proto.Negative)
             : StatusPalette(proto, proto.Negative);

@@ -110,11 +110,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot {}
@@ -140,8 +135,8 @@
   - type: IngestionBlocker
   - type: Clothing
     #Copies ClothingHeadHardsuitBase behavior
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg # Starlight-edit
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg # Starlight-edit
     equipDelay: 2
     unequipDelay: 2
   - type: Tag
@@ -178,8 +173,8 @@
   - type: InteractionOutline
   - type: Clothing
     #Apparently the hardsuit helmet equip sound is from a walking mech?
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg # Starlight-edit
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg # Starlight-edit
     quickEquip: false
     slots: [ HEAD ]
   - type: PressureProtection

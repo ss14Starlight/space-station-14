@@ -1,11 +1,16 @@
+using Content.Shared._Starlight.Medical.Damage;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Temperature.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.Traits.Assorted;
 
 public sealed partial class TemperatureSensitiveSystem : EntitySystem
 {
+    private static readonly ProtoId<DamageTypePrototype> ColdDamageType = "Cold";
+
     [SubscribeLocalEvent]
     private void OnStartup(Entity<TemperatureSensitiveComponent> ent, ref ComponentStartup args)
     {
@@ -56,4 +61,15 @@ public sealed partial class TemperatureSensitiveSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnDamageModify(EntityUid uid, TemperatureSensitiveComponent comp, DamageModifyEvent args)
         => args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, comp.Modifiers, args.ArmorPenetration, args.CanHeal);
+
+    // Overcooling bypasses DamageModifyEvent, but still raises DamageAfterModifiersEvent.
+    [SubscribeLocalEvent]
+    private void OnColdDamage(EntityUid uid, ColdVulnerabilityComponent comp, DamageAfterModifiersEvent args)
+    {
+        if (!args.Damage.DamageDict.TryGetValue(ColdDamageType, out var cold) || cold <= 0)
+            return;
+
+        args.Damage = args.Damage.Clone();
+        args.Damage.DamageDict[ColdDamageType] = cold * comp.Multiplier;
+    }
 }

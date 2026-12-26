@@ -1,5 +1,7 @@
 - type: !PartialOnly vendingMachineInventory
   id: YouToolInventory
+  startingInventory:
+    RadioHandheld: 5 # Far Horizons
   emaggedInventory: # Blimpuf
     ClothingHandsGlovesConducting: 1 # Blimpuf
     ClothingBeltUtility: 1 # Blimpuf

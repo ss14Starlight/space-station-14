@@ -41,7 +41,6 @@
         #Starlight Start
         blacklist:
           tags:
-          - MechReactor
           - HighTierCell
   - type: PowerCellSlot
     cellSlotId: cell_slot

@@ -26,6 +26,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Tools.Components;
+using Content.Shared._Starlight.Kitchen;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Kitchen;
@@ -303,6 +304,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         var entry = butcherable.SpawnedEntities[index];
 
         var uid = PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
+        var harvested = new KitchenSpikeMeatHarvestedEvent(uid); // Starlight
+        RaiseLocalEvent(args.Target.Value, ref harvested); // Starlight
         _metaDataSystem.SetEntityName(uid,
             Loc.GetString("comp-kitchen-spike-meat-name",
                 ("name", Name(uid)),

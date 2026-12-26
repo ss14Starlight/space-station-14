@@ -29,6 +29,7 @@
             Quantity: 15
     - type: Tag
       tags:
+        - Cannibalism
         - Cake
 
 
@@ -133,5 +134,6 @@
             Quantity: 1.875
     - type: Tag
       tags:
+        - Cannibalism
         - Cake
         - Slice

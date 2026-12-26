@@ -28,7 +28,7 @@ public sealed partial class ItemBorgModuleComponent : Component
 
     /// <summary>
     /// Whether the provided items have been spawned.
-    /// This happens the first time the module is used.
+    /// This normally happens the first time the module is used. Starlight: See <see cref="SpawnItemsOnInstall"/>.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Spawned;

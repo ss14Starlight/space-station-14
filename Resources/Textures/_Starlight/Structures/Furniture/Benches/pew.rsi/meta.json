@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "pew_0",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "pew_1",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "pew_2",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    },
+    {
+      "name": "pew_3",
+      "directions": 4,
+      "copyright": "Originals taken from tgstation at commit https://github.com/tgstation/tgstation/blob/HEAD/icons/map_icons/objects.dmi, edits by Conflee"
+    }
+  ]
+}

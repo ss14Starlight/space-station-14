@@ -49,7 +49,7 @@ public sealed partial class ConstructionTemplatePlacementHijack : PlacementHijac
     }
 
     /// <inheritdoc />
-    public override void StartHijack(PlacementManager manager)
+    public override void StartHijack(PlacementSystem manager)
     {
         base.StartHijack(manager);
 

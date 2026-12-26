@@ -26,7 +26,7 @@
       staminaModifier: 0.3
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: -7
           pitch: 0.85

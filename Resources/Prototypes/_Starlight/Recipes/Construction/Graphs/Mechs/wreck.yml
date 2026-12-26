@@ -1,0 +1,20 @@
+- type: constructionGraph
+  id: MechWreck
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: scrapped
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 10
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 8
+
+  - node: scrapped

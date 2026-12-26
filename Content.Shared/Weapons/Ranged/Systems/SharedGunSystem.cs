@@ -37,7 +37,6 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared._Starlight.Weapons.DualWield;
-using Content.Shared.Mech.Components;
 using Content.Shared._Starlight.Utility;
 using Content.Shared.Weapons.Hitscan.Events;
 using Content.Shared.Movement.Components;
@@ -113,13 +112,13 @@ public abstract partial class SharedGunSystem : EntitySystem
         InitializeBattery();
         InitializeCartridge();
         InitializeChamberMagazine();
+        InitializeCustomAmmoCounter();
         InitializeMagazine();
         InitializeRevolver();
         InitializeBasicEntity();
         InitializeClothing();
         InitializeContainer();
         InitializeSolution();
-        InitializeMech(); //Starlight
 
         // Interactions
         SubscribeLocalEvent<GunComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerb);
@@ -257,25 +256,6 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun = (held, gunComp);
             return true;
         }
-
-        // Starlight-edit: start
-        if (TryGetMechShooter(entity, out var pilotMech) &&
-            TryComp(pilotMech, out MechComponent? mechFromPilot) &&
-            mechFromPilot.CurrentSelectedEquipment is { } equipFromPilot &&
-            TryComp(equipFromPilot, out gunComp))
-        {
-            gun = (equipFromPilot, gunComp);
-            return true;
-        }
-
-        if (TryComp<MechComponent>(entity, out var mech) &&
-            mech.CurrentSelectedEquipment is { } equip &&
-            TryComp(equip, out gunComp))
-        {
-            gun = (equip, gunComp);
-            return true;
-        }
-        // Starlight-edit: end
 
         // Last resort is check if the entity itself is a gun.
         if (TryComp(entity, out gunComp))
@@ -560,22 +540,15 @@ public abstract partial class SharedGunSystem : EntitySystem
         var projectile = EnsureComp<ProjectileComponent>(uid);
         projectile.Weapon = gunUid;
 
-        // Starlight-edit: start
-        EntityUid? shooter = null;
-        if (TryGetMechShooter(user, out var pilotMech))
-        {
-            shooter = pilotMech;
-        }
-        else
-        {
-            shooter = RideVehicles.GetRideVehicle(user) ?? user ?? gunUid; // Starlight
-        }
-        // Starlight-edit: end
+        var shooter = RideVehicles.GetRideVehicle(user) ?? user ?? gunUid; // Starlight-edit
 
         if (shooter != null)
             Projectiles.SetShooter(uid, projectile, shooter.Value);
 
         TransformSystem.SetWorldRotation(uid, direction.ToWorldAngle() + projectile.Angle);
+
+        var ev = new ProjectileShotEvent();
+        RaiseLocalEvent(uid, ref ev);
     }
 
     protected abstract void Popup(string message, EntityUid? uid, EntityUid? user);
@@ -1007,6 +980,7 @@ public enum AmmoVisuals : byte
     AmmoCount,
     AmmoMax,
     HasAmmo, // used for generic visualizers. c# stuff can just check ammocount != 0
+    IsFull, // used for generic visualizers. c# stuff can just check ammocount == ammomax
     MagLoaded,
     BoltClosed,
 }

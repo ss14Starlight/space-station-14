@@ -292,6 +292,7 @@
   - type: UniversalLanguageSpeaker
   - type: HealthExaminable
     locPrefix: cosmic
+  - type: MakesDragonVomit
 
 - type: entity
   parent: [ MobCosmicColossusBase ]

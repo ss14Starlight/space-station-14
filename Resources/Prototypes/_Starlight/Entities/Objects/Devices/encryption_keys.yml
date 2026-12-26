@@ -16,7 +16,7 @@
 - type: entity
   parent: [ EncryptionKey, BaseNanoTrasenContraband ]
   id: EncryptionKeyNanoTrasen
-  name: nanotrasen encryption key
+  name: NanoTrasen encryption key
   description: An encryption key used by captain's bosses' bosses.
   components:
   - type: EncryptionKey
@@ -31,7 +31,7 @@
 - type: entity
   parent: EncryptionKeyNanoTrasen
   id: EncryptionKeyNanoTrasenUnremovable
-  name: nanotrasen encryption key
+  name: NanoTrasen encryption key
   description: An encryption key used by captain's bosses' bosses.
   suffix: Unremovable
   components:
@@ -135,7 +135,7 @@
 - type: entity
   parent: [ EncryptionKey, BaseNanoTrasenContraband ]
   id: EncryptionKeyNCTrainer
-  name: nanotrasen career trainer encryption key
+  name: NanoTrasen career trainer encryption key
   description: An encryption key used by your well-taught corporate training team.
   components:
   - type: EncryptionKey
@@ -301,7 +301,7 @@
 - type: entity
   parent: [ EncryptionKey, BaseSyndicateContraband ]
   id: EncryptionKeyGorlex
-  name: gorlex encryption key
+  name: Gorlex encryption key
   description: An encryption key used by... wait... Who is the owner of this chip?
   components:
   - type: EncryptionKey

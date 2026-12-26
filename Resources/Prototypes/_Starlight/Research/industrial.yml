@@ -4,7 +4,7 @@
   id: RipleyAPLU
   name: research-technology-ripley-aplu
   icon:
-    sprite: Objects/Specific/Mech/Mechs/Basic/ripley.rsi
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/ripley.rsi
     state: base
   discipline: Industrial
   tier: 1
@@ -17,10 +17,8 @@
   - RipleyRLeg
   - RipleyCentralElectronics
   - RipleyPeripheralsElectronics
-  - MechEquipmentGrabber
+  - MechEquipmentClamp
   - BorgModuleAdvancedLoading
-  technologyPrerequisites:
-  - CritterMechs
   radioChannels:
   - Supply
 
@@ -54,45 +52,6 @@
   - ElectricEngine
 
 # Tier 2
-
-- type: technology
-  id: Ripley2
-  name: research-technology-ripley-mkii
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/ripleymkii.rsi
-    state: base
-  discipline: Industrial
-  tier: 2
-  cost: 7550
-  recipeUnlocks:
-  - RipleyMKIIHarness
-  - RipleyUpgradeKit
-  technologyPrerequisites:
-  - RipleyAPLU
-  radioChannels:
-  - Supply
-
-- type: technology
-  id: Clarke
-  name: research-technology-clarke
-  icon:
-    sprite: _Starlight/Objects/Specific/Mechs/Mechs/clarke.rsi
-    state: base
-  discipline: Industrial
-  tier: 2
-  cost: 11050
-  recipeUnlocks:
-  - ClarkeHarness
-  - ClarkeHead
-  - ClarkeLArm
-  - ClarkeRArm
-  - ClarkeTreads
-  - ClarkeCentralElectronics
-  - ClarkePeripheralsElectronics
-  technologyPrerequisites:
-  - RipleyAPLU
-  radioChannels:
-  - Supply
 
 - type: technology
   id: PointDefenseWeaponry

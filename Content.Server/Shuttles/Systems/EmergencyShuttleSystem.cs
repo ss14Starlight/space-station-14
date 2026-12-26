@@ -373,6 +373,8 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
                 LogImpact.High,
                 $"Emergency shuttle {ToPrettyString(stationUid)} unable to find a valid docking port for {ToPrettyString(stationUid)}");
 
+            TryPlaceEmergencyShuttleFallback(stationUid, stationShuttle.EmergencyShuttle.Value, targetGrid.Value); // Starlight
+
             resultType = ShuttleDockResultType.NoDock;
         }
 

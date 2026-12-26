@@ -181,7 +181,7 @@ public sealed partial class XenoDemocracyRuleSystem : GameRuleSystem<XenoDemocra
     }
 
     [SubscribeLocalEvent]
-    private void OnComponentStartup(EntityUid uid, XenoDemocracyComponent component, ComponentStartup _)
+    private void OnMapInit(EntityUid uid, XenoDemocracyComponent component, MapInitEvent _)
     {
         var ruleQuery = QueryActiveRules();
         var foundRule = false;

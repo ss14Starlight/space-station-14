@@ -102,6 +102,7 @@ public sealed partial class AudioTab : Control
         AddCategorySlider(StarlightCCVars.VoiceVolume, SliderVoice);
         AddCategorySlider(StarlightCCVars.AnnouncementVolume, SliderAnnouncement);
         AddCategorySlider(StarlightCCVars.AdminSoundsVolume, SliderAdminSounds);
+        Control.AddOptionPercentSlider(StarlightCCVars.EarRingVolume, SliderEarRing);
 
         // Starlight end
 

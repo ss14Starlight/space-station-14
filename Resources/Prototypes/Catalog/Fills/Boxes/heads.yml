@@ -11,6 +11,7 @@
         - id: CommsComputerCircuitboard
         - id: StationRecordsComputerCircuitboard
         - id: ShipyardComputerCircuitboard # Starlight
+        - id: StationGoalsComputerCircuitboard # Starlight
 
 - type: entity
   parent: ToteBase

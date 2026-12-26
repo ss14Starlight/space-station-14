@@ -1313,7 +1313,6 @@
     fireRate: 2
     range: 8
     possibleProjectiles:
-      CannonAmmoBananaCream: 1
       BulletDisabler: 1
       BulletAcid: 1
       BulletHivebot: 1

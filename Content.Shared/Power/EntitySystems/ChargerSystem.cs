@@ -25,7 +25,7 @@ public sealed partial class ChargerSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ChargerComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<ChargerComponent, MapInitEvent>(OnStartup); // Starlight-edit
         SubscribeLocalEvent<ChargerComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<ChargerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<ChargerComponent, EntRemovedFromContainerMessage>(OnRemoved);
@@ -38,7 +38,7 @@ public sealed partial class ChargerSystem : EntitySystem
         SubscribeLocalEvent<InsideChargerComponent, BatteryStateChangedEvent>(OnStatusChanged);
     }
 
-    private void OnStartup(Entity<ChargerComponent> ent, ref ComponentStartup args)
+    private void OnStartup(Entity<ChargerComponent> ent, ref MapInitEvent args) // Starlight-edit
     {
         UpdateStatus(ent);
     }
