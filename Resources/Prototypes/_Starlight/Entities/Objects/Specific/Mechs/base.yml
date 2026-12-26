@@ -9,6 +9,7 @@
     operatorWhitelist:
       components:
       - HumanoidAppearance
+      - BorgChassis
   - type: ContainerVehicle
     containerId: mech-pilot-slot
   - type: ContainerVehicleEntry

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared.Alert;
 using Content.Shared._Starlight.Hands;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared._Starlight.Weapons.DualWield;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
@@ -178,16 +179,21 @@ public abstract partial class SharedRemoteControlConsoleSystem
     protected HashSet<EntityUid> GetRemoteActionEntities(EntityUid remoteEntity)
     {
         var result = new HashSet<EntityUid>();
+        var hideBorgModuleActions = HasComp<MechPilotComponent>(remoteEntity);
+
         if (TryComp<ActionsComponent>(remoteEntity, out var actions))
             foreach (var action in _remoteActions.GetActions(remoteEntity, actions))
-                result.Add(action.Owner);
+            {
+                if (!hideBorgModuleActions || !IsBorgModuleSelectionAction(action.Owner))
+                    result.Add(action.Owner);
+            }
 
         if (TryComp<BorgSwitchableTypeComponent>(remoteEntity, out var switchable)
             && switchable.SelectTypeAction is { } selectTypeAction
             && Exists(selectTypeAction))
             result.Add(selectTypeAction);
 
-        if (!TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
+        if (hideBorgModuleActions || !TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
             return result;
 
         foreach (var module in chassis.ModuleContainer.ContainedEntities)
@@ -198,6 +204,9 @@ public abstract partial class SharedRemoteControlConsoleSystem
 
         return result;
     }
+
+    private bool IsBorgModuleSelectionAction(EntityUid action)
+        => TryComp<InstantActionComponent>(action, out var instantAction) && instantAction.Event is BorgModuleActionSelectedEvent;
 
     private void UseRemoteSlot(EntityUid remoteEntity, string slot, InventoryComponent inventory)
     {

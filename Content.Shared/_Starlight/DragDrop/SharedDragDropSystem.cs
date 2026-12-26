@@ -9,6 +9,7 @@ public abstract partial class SharedDragDropSystem
     /// <summary>
     /// Attempts to drag <paramref name="dragged"/> onto <paramref name="target"/> after validating interaction access and range.
     /// </summary>
+    /// <param name="popupRecipient">Optional client entity to receive remote drag-and-drop feedback.</param>
     /// <returns>
     /// <see langword="false"/> if either entity is deleted, the user cannot interact with the target, the dragged
     /// entity cancels its interaction attempt, or either entity is outside unobstructed interaction range.
@@ -20,7 +21,7 @@ public abstract partial class SharedDragDropSystem
     /// returns without raising <see cref="DragDropTargetEvent"/>. Otherwise, it raises <see cref="DragDropTargetEvent"/>
     /// on the target and returns <see langword="true"/> even if no target handler is registered.
     /// </remarks>
-    public bool TryPerformDragDrop(EntityUid user, EntityUid dragged, EntityUid target)
+    public bool TryPerformDragDrop(EntityUid user, EntityUid dragged, EntityUid target, EntityUid? popupRecipient = null)
     {
         if (Deleted(dragged)
             || Deleted(target)
@@ -41,7 +42,10 @@ public abstract partial class SharedDragDropSystem
         if (dragArgs.Handled)
             return true;
 
-        var dropArgs = new DragDropTargetEvent(user, dragged);
+        var dropArgs = new DragDropTargetEvent(user, dragged)
+        {
+            PopupRecipient = popupRecipient,
+        };
         RaiseLocalEvent(target, ref dropArgs);
         return true;
     }

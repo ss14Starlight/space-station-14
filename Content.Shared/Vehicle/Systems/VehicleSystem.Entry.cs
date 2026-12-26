@@ -29,7 +29,7 @@ public sealed partial class VehicleSystem
             return;
 
         args.Handled = true;
-        StartEntryInteraction(ent, args.User, args.Dragged); // Starlight
+        StartEntryInteraction(ent, args.User, args.Dragged, args.PopupRecipient); // Starlight
     }
 
     [SubscribeLocalEvent]
@@ -95,10 +95,10 @@ public sealed partial class VehicleSystem
         args.Handled = true;
     }
 
-    private void StartEntryInteraction(Entity<ContainerVehicleEntryComponent> vehicle, EntityUid user, EntityUid entering) // Starlight
+    private void StartEntryInteraction(Entity<ContainerVehicleEntryComponent> vehicle, EntityUid user, EntityUid entering, EntityUid? popupRecipient = null) // Starlight
     {
         if (!CanEnterViaInteraction(vehicle.Owner, entering, user) || // Starlight
-            !TryValidateEntryOperator(vehicle, entering, user)) // Starlight
+            !TryValidateEntryOperator(vehicle, entering, user, popupRecipient)) // Starlight
             return;
 
         var doAfterEventArgs = new DoAfterArgs(
@@ -115,13 +115,18 @@ public sealed partial class VehicleSystem
         _doAfter.TryStartDoAfter(doAfterEventArgs);
     }
 
-    private bool TryValidateEntryOperator(Entity<ContainerVehicleEntryComponent> vehicle, EntityUid entering, EntityUid user) // Starlight
+    private bool TryValidateEntryOperator(Entity<ContainerVehicleEntryComponent> vehicle, EntityUid entering, EntityUid user, EntityUid? popupRecipient = null) // Starlight
     {
         if (HasOperator(vehicle.Owner) || CanOperate(vehicle.Owner, entering)) // Starlight
             return true;
 
-        _popup.PopupEntity(Loc.GetString(vehicle.Comp.EntryDeniedPopup, ("vehicle", vehicle.Owner)),
-            Identity.Entity(user, EntityManager));
+        // Starlight - start
+        var message = Loc.GetString(vehicle.Comp.EntryDeniedPopup, ("vehicle", vehicle.Owner));
+        if (popupRecipient is { } recipient)
+            _popup.PopupEntity(message, vehicle.Owner, recipient);
+        else
+            _popup.PopupPredicted(message, Identity.Entity(user, EntityManager), user);
+        // Starlight - end
         return false;
     }
 
