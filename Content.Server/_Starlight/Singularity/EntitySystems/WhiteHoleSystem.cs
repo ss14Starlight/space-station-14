@@ -10,6 +10,7 @@ using Content.Shared.Singularity.EntitySystems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -182,6 +183,33 @@ public sealed partial class WhiteHoleSystem : EntitySystem
     private void OnWhiteHoleShutdown(EntityUid uid, WhiteHoleComponent component, ComponentShutdown args)
     {
         // White hole cleanup
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWhiteHoleCollide(EntityUid uid, WhiteHoleComponent component, ref StartCollideEvent args)
+    {
+        if (!HasComp<SingularityComponent>(args.OtherEntity))
+            return;
+
+        DestroyOnContact(args.OtherEntity, uid);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSingularityCollide(EntityUid uid, SingularityComponent component, ref StartCollideEvent args)
+    {
+        if (!HasComp<WhiteHoleComponent>(args.OtherEntity))
+            return;
+
+        DestroyOnContact(uid, args.OtherEntity);
+    }
+
+    private void DestroyOnContact(EntityUid singularity, EntityUid whiteHole)
+    {
+        if (!_entityManager.IsQueuedForDeletion(singularity))
+            QueueDel(singularity);
+
+        if (!_entityManager.IsQueuedForDeletion(whiteHole))
+            QueueDel(whiteHole);
     }
 
     /// <summary>
