@@ -3,9 +3,12 @@
   abstract: true
   components:
   - type: Mech
+    turnSound:
+      path: /Audio/_Starlight/Mechs/Steps/turn_civilian.ogg
   - type: Vehicle
     transferDamage: false
     requiresHands: false
+    canAttack: true
     operatorWhitelist:
       components:
       - HumanoidAppearance
@@ -14,6 +17,17 @@
   - type: ContainerVehicleEntry
     entryDelay: 3
     exitDelay: 5
+  - type: VehicleRide
+  - type: MeleeWeapon
+    hidden: true
+    animation: WeaponArcFist
+    wideAnimation: WeaponArcFist
+    attackRate: 0.75
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      collection: MetalThud
   - type: InputMover
   - type: MobMover
     stepSoundMoveDistanceWalking: 2.5
@@ -68,7 +82,7 @@
     fuelCost: 2
   - type: FootstepModifier
     footstepSoundCollection:
-      path: /Audio/_Starlight/Mechs/mechmove03.ogg
+      path: /Audio/_Starlight/Mechs/Steps/step_civilian.ogg
   - type: GuideHelp
     guides:
     - Robotics
@@ -92,6 +106,23 @@
   - type: GuideHelp
     guides:
     - Robotics
+
+- type: entity
+  parent: BaseMechEquipment
+  id: BaseMechWeapon
+  abstract: true
+  components:
+  - type: MechEquipment
+    mechWhitelist:
+      tags:
+      - MechCombat
+  - type: MechPoweredEquipment
+  - type: Gun
+    fireRate: 1
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+  - type: Appearance
 
 - type: entity
   id: BaseMechPart

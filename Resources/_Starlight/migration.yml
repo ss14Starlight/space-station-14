@@ -649,7 +649,7 @@ WeaponMechCombatTeslaCannon: null
 WeaponMechCombatUltraRifle: null
 WeaponMechCombatXray: null
 WeaponMechIndustrialKineticAccelerator: null
-WeaponMechMelleDrill: null
+WeaponMechMelleDrill: MechEquipmentDrill
 WeaponMechMelleDrillDiamond: null
 WeaponMechSpecialBananaMortar: null
 

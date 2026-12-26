@@ -153,3 +153,60 @@
   - WeaponDecloner
   radioChannels:
   - Security
+
+# Mechs
+
+- type: technology
+  id: Gygax
+  name: research-technology-gygax
+  icon:
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/gygax.rsi
+    state: base
+  discipline: Arsenal
+  tier: 2
+  cost: 11600
+  recipeUnlocks:
+  - GygaxHarness
+  - GygaxHead
+  - GygaxLArm
+  - GygaxRArm
+  - GygaxLLeg
+  - GygaxRLeg
+  - GygaxArmorPlates
+  - GygaxCentralElectronics
+  - GygaxPeripheralsElectronics
+  - GygaxTargetingElectronics
+  - MechWeaponLaser
+  - MechWeaponDisabler
+  - MechWeaponTaser
+  radioChannels:
+  - Security
+
+- type: technology
+  id: Durand
+  name: research-technology-durand
+  icon:
+    sprite: _Starlight/Objects/Specific/Mechs/Chassis/durand.rsi
+    state: base
+  discipline: Arsenal
+  tier: 3
+  cost: 16600
+  recipeUnlocks:
+  - DurandHarness
+  - DurandHead
+  - DurandLArm
+  - DurandRArm
+  - DurandLLeg
+  - DurandRLeg
+  - DurandArmorPlates
+  - DurandCentralElectronics
+  - DurandPeripheralsElectronics
+  - DurandTargetingElectronics
+  - MechWeaponHeavyLaser
+  - MechWeaponScattershot
+  - MechArmorBoosterMelee
+  - MechArmorBoosterRanged
+  technologyPrerequisites:
+  - Gygax
+  radioChannels:
+  - Security

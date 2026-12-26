@@ -34,3 +34,81 @@
   - type: Tag
     tags:
     - RipleyPeripheralsControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: GygaxCentralElectronics
+  name: Gygax central control module
+  description: Electrical control center for Gygax.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  - type: Tag
+    tags:
+    - GygaxCentralControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: GygaxPeripheralsElectronics
+  name: Gygax peripherals control module
+  description: Electrical peripherals control for Gygax.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Tag
+    tags:
+    - GygaxPeripheralsControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: GygaxTargetingElectronics
+  name: Gygax targeting control module
+  description: Weapon targeting control for Gygax.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mcontroller
+  - type: Tag
+    tags:
+    - GygaxTargetingControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: DurandCentralElectronics
+  name: Durand central control module
+  description: Electrical control center for Durand.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  - type: Tag
+    tags:
+    - DurandCentralControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: DurandPeripheralsElectronics
+  name: Durand peripherals control module
+  description: Electrical peripherals control for Durand.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Tag
+    tags:
+    - DurandPeripheralsControlModule
+
+- type: entity
+  parent: BaseMechElectronics
+  id: DurandTargetingElectronics
+  name: Durand targeting control module
+  description: Weapon targeting control for Durand.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mcontroller
+  - type: Tag
+    tags:
+    - DurandTargetingControlModule
