@@ -1,27 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: (Bagel) Added new radio host equipment.
-    type: Add
-  id: 411231
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added janicart, a security scooter, and 2 command scooters for Captain & NT Rep.
-    type: Add
-  id: 411232
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added breaking news console.
-    type: Add
-  id: 411233
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
   - message: (Bagel) Virologist locker.
     type: Add
   id: 411234
@@ -2799,4 +2778,25 @@ Entries:
   id: 411630
   time: '2026-12-26T13:28:43.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7775
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Improved particle performance.
+    type: Tweak
+  id: 411631
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Fixed particles and trails disappearing when their emitter went off-screen.
+    type: Fix
+  id: 411632
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Fixed finite particle emitters failing to expire if they were off-screen.
+    type: Fix
+  id: 411633
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
 Order: -1
