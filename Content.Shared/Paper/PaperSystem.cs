@@ -378,8 +378,11 @@ public sealed partial class PaperSystem : EntitySystem
             StampedName = SanitizeSignature(Name(signer)),
             StampedColor = baseConfig.PenColor!.Value,
             Type = StampType.Signature,
-            Font = baseConfig.FontPath
+            Font = baseConfig.FontPath,
+            Drawing = baseConfig.Drawing // Starlight
         };
+
+        if (TryComp(pen, out SignatureCopierComponent? copier) && copier.Copied is { } copied) info = copied;
 
         // moved the paper signing event here, so that it becomes possible to cancel signing,
         // making the event dual-use.
@@ -388,7 +391,7 @@ public sealed partial class PaperSystem : EntitySystem
             // if this is met, it will be possible to stamp
             // there is no "can stamp" or equivalent method,
             // so this is as pretty as it gets.
-            var eve = new PaperSignedEvent(signer);
+            var eve = new PaperSignedEvent(signer, Pen: pen);
             RaiseLocalEvent(paper, ref eve);
 
             if (eve.Cancelled)
@@ -485,9 +488,9 @@ public sealed partial class PaperSystem : EntitySystem
     private void UpdateUserInterface(Entity<PaperComponent> entity) => _uiSystem.SetUiState(entity.Owner, PaperUiKey.Key, new PaperBoundUserInterfaceState(entity.Comp.Content, entity.Comp.StampedBy, entity.Comp.Mode, entity.Comp.ExtendedMarkup)); // Starlight-edit
 
     # region Starlight
-    
+
     private static readonly Regex RegexSignatureParens = new(@"^(.+?)(?:\s*\(.*\))+$", RegexOptions.Compiled);
-    
+
     /// <summary>
     /// Sanitizes an entity's name into a proper signature by stripping any trailing parenthesized text.
     /// </summary>

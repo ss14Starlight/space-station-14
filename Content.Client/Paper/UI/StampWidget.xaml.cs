@@ -20,7 +20,7 @@ public sealed partial class StampWidget : PanelContainer
     public float Orientation
     {
         get => StampedByLabel.Orientation;
-        set => StampedByLabel.Orientation = value;
+        set => StampedByLabel.Orientation = SignatureDrawing.Orientation = value; // Starlight
     }
 
       public StampDisplayInfo StampInfo {
@@ -40,6 +40,10 @@ public sealed partial class StampWidget : PanelContainer
             {
                 StampedByLabel.FontOverride = null;
             }
+            SignatureDrawing.Drawing = value.Drawing ?? string.Empty;
+            SignatureDrawing.Color = value.StampedColor;
+            SignatureDrawing.Visible = value.Type == StampType.Signature && !string.IsNullOrEmpty(value.Drawing);
+            StampedByLabel.Visible = !SignatureDrawing.Visible;
             //🌟Starlight Edit end🌟
 
             // Umbra: PanelOverride is the border texture, as inferred from ctor. Set null if the stamp is a signature to hide the border.

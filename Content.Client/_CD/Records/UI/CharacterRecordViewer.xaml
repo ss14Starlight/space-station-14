@@ -1,6 +1,8 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:records="clr-namespace:Content.Client._CD.Records.UI"
+                      xmlns:slPaper="clr-namespace:Content.Client._Starlight.Paper.UI"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       MinSize="650 750"
                       SetSize="650 750" >
     <BoxContainer Orientation="Vertical">
@@ -60,6 +62,18 @@
                                 <Label Name="RecordContainerWeight" Align="Right"/>
                             </BoxContainer>
                             <records:RecordLongItemDisplay Name="RecordContainerContactName" Title="{Loc 'humanoid-profile-editor-cd-records-contact-name'}"/>
+                            <!-- Starlight start -->
+                            <BoxContainer Name="RecordContainerSignatureBox" Orientation="Horizontal" HorizontalExpand="True">
+                                <Label Text="{Loc 'cd-character-records-viewer-record-signature'}" VAlign="Top"/>
+                                <Control HorizontalExpand="True" />
+                                <PanelContainer>
+                                    <PanelContainer.PanelOverride>
+                                        <gfx:StyleBoxFlat BackgroundColor="#F2EEE3" />
+                                    </PanelContainer.PanelOverride>
+                                    <slPaper:SignatureDrawingControl Name="RecordContainerSignature" />
+                                </PanelContainer>
+                            </BoxContainer>
+                            <!-- Starlight end -->
                         </BoxContainer>
                         <!-- Employment -->
                         <BoxContainer Name="RecordContainerEmployment" Orientation="Vertical" HorizontalExpand="True" Visible="False" >

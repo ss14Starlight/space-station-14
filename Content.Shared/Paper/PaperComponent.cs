@@ -123,5 +123,5 @@ public sealed partial class PaperComponent : Component
 
 //#region Starlight
 [ByRefEvent]
-public record struct PaperSignedEvent(EntityUid Signer, string? FailReason = null, bool Cancelled = false);
+public record struct PaperSignedEvent(EntityUid Signer, string? FailReason = null, bool Cancelled = false, EntityUid? Pen = null);
 //#endregion Starlight
