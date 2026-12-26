@@ -3,9 +3,12 @@
   desc: salvage-biome-mod-abyss
   biome: Abyss
   difficulties:
+    - Argocyte-Easy
+    - Argocyte-Medium
     - Argocyte-Hard
-    - Carp-Hard
-    - Xeno-Hard
+    - Silicon-Medium
+    - Silicon-Hard
+    - Xeno-Easy
 
 - type: salvageBiomeMod
   id: TrueAbyss

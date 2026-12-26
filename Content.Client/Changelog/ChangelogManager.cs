@@ -42,7 +42,7 @@ namespace Content.Client.Changelog
             NewChangelogEntries = false;
             NewChangelogEntriesChanged?.Invoke();
 
-            using var sw = _resource.UserData.OpenWriteText(new ($"/changelog_last_seen_{_configManager.GetCVar(CCVars.ServerId)}"));
+            using var sw = _resource.UserData.OpenWriteText(GetLastSeenPath(_configManager.GetCVar(CCVars.ServerId))); // Starlight-edit
 
             sw.Write(MaxId.ToString());
         }
@@ -87,8 +87,11 @@ namespace Content.Client.Changelog
 
         private void CheckLastSeenEntry()
         {
-            var path = new ResPath($"/changelog_last_seen_{_configManager.GetCVar(CCVars.ServerId)}");
-            if (_resource.UserData.TryReadAllText(path, out var lastReadIdText))
+            // Starlight-start
+            var serverId = _configManager.GetCVar(CCVars.ServerId);
+            if (_resource.UserData.TryReadAllText(GetLastSeenPath(serverId), out var lastReadIdText)
+                || _resource.UserData.TryReadAllText(GetLegacyLastSeenPath(serverId), out lastReadIdText))
+            // Starlight-end
             {
                 LastReadId = int.Parse(lastReadIdText);
             }

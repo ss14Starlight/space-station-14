@@ -37,8 +37,8 @@ public sealed partial class NodeScannerSystem : EntitySystem
 
             connected.NextUpdate = _timing.CurTime + connected.LinkUpdateInterval;
 
-            var attachedArtifact = connected.AttachedTo;
-            var artifactCoordinates = Transform(attachedArtifact).Coordinates;
+            if (!TryGetLinkedArtifactCoordinates(uid, connected, out var artifactCoordinates)) // Starlight-edit: artifact may be deleted
+                continue; // Starlight-edit
             if (!_transform.InRange(artifactCoordinates, transform.Coordinates, scanner.MaxLinkedRange))
             {
                 //scanner is too far, disconnect

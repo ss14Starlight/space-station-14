@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Starlight.NPC.Systems;
 using Content.Server.Administration;
 using Content.Server.NPC.HTN;
 using Content.Shared.Administration;
@@ -12,6 +13,7 @@ namespace Content.Server._Starlight.NPC.Commands;
 public sealed class NpcCommand : ToolshedCommand
 {
     private HTNSystem? _htn;
+    private NPCFleeSystem? _flee;
 
     [CommandImplementation("sethtn")]
     public EntityUid SetHTN([PipedArgument] EntityUid uid, ProtoId<HTNCompoundPrototype> htnCompound)
@@ -24,10 +26,16 @@ public sealed class NpcCommand : ToolshedCommand
         return uid;
     }
 
+    /// <summary>
+    /// Ends any active flee before applying the administrator's choice of HTN state.
+    /// </summary>
     [CommandImplementation("setenabled")]
     public EntityUid SetEnabled([PipedArgument] EntityUid uid, bool enabled)
     {
-        _htn ??= EntitySystemManager.GetEntitySystem<HTNSystem>();
+        _htn ??= GetSys<HTNSystem>();
+        _flee ??= GetSys<NPCFleeSystem>();
+
+        _flee.CancelForHTNOverride(uid);
         var comp = EnsureComp<HTNComponent>(uid);
         _htn.SetHTNEnabled((uid, comp), enabled);
         return uid;

@@ -70,10 +70,7 @@
     uiWindowPos: 0,3
     strippingWindowPos: 0,0
     displayName: Eyes
-    whitelist:
-      tags:
-      - PetWearable
-      - CorgiWearable
+    # No whitelist: eyewear without dog states is fitted by the eyes displacement map.
   - name: head
     slotTexture: head
     slotFlags: HEAD

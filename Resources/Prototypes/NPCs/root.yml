@@ -72,6 +72,11 @@
     - tasks:
         - !type:HTNCompoundTask
           task: InnateRangedCombatCompound
+#Starlight - Start
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+#Starlight - End
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound
@@ -85,6 +90,11 @@
     - tasks:
         - !type:HTNCompoundTask
           task: RangedCombatCompound
+#Starlight - Start
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+#Starlight - End
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound

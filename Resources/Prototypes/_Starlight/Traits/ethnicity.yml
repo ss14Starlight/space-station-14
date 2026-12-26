@@ -74,6 +74,35 @@
         - NeoElf
 
 - type: trait
+  id: Drakari
+  name: trait-ethnicity-reptilian-drakari-name
+  description: trait-ethnicity-reptilian-drakari-desc
+  category: EthnicityTraits
+  cost: 1
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: DrakariRoar
+          action: ActionDrakariRoar
+          cooldown: 150
+          fleeTargets: DrakariRoarTargets
+          fleeRadius: 6
+          fleeDuration: 5
+          minPitch: 0.95
+          maxPitch: 0.99
+        - type: ColdVulnerability
+          multiplier: 1.1
+    - !type:LanguageEffect
+      languagesSpoken:
+        - RunicDraconic
+      languagesUnderstood:
+        - RunicDraconic
+  requirements:
+    - !type:SpeciesRequirement
+      species:
+        - Reptilian
+
+- type: trait
   id: Amphibii
   priority: 0
   name: trait-ethnicity-reptilian-amphibii-name
@@ -131,4 +160,3 @@
         - ColdSensitive
         - HeatSensitive
       inverted: true
-
