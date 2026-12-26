@@ -1,0 +1,55 @@
+- type: entity
+  parent: [BaseItem, BaseEngineeringContraband ]
+  id: AmmoSawBlade
+  name: saw blades
+  description: A steel rotary blade for heavy duty cutting..... do we even still use those?
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    state: sawblade
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 3
+        restitution: 0.3
+        friction: 0.2
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/star_hit.ogg
+    embedOnThrow: false
+  - type: ThrowingAngle
+    angle: 0
+  - type: Ammo
+    muzzleFlash: null
+  - type: Tag
+    tags:
+    - SawBlade
+  - type: Projectile
+    deleteOnCollide: false
+    onlyCollideWhenShot: true
+    damage:
+      types:
+        Slash: 20
+  - type: Stack
+    stackType: SawBlade
+    count: 5
+
+- type: entity
+  parent: AmmoSawBlade
+  id: AmmoSawBlade1
+  name: saw blade
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1

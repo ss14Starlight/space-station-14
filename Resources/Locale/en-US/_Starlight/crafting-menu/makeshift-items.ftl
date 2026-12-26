@@ -16,12 +16,6 @@ crafting-menu-text-IPB = Better than nothing. Low-quality propellant means it wo
 crafting-menu-name-IPM = improvised pistol magazine
 crafting-menu-text-IPM = A compact 6-round clipazine.
 
-crafting-menu-name-MR = makeshift revolver
-crafting-menu-text-MR = Hastily built revolver that has a good chance of backfiring into your face.
-
-crafting-menu-name-IR = improvised revolver
-crafting-menu-text-IR = An odd double-barrel revolver with no cylinder. The unique construction lowers the chance of a backfire, but does not eliminate it.
-
 crafting-menu-name-FR = forged revolver
 crafting-menu-text-FR = The best Tider Engineering can provide. Has 4 shots and will NOT blow up in your face, but needs welding supplies to make.
 
@@ -222,3 +216,10 @@ construction-graph-tag-holoprojector = any holoprojector
 crafting-menu-name-molo = molotov cocktail
 crafting-menu-text-molo = a timeless classic for any malcontent, anarchy in the palm of your hand.
 construction-graph-tag-drink-bottle = any large glass bottle
+
+crafting-menu-text-slicer = A makeshift saw blade launcher.
+construction-graph-oxytank = any gas tank
+
+crafting-menu-text-crossbow = An ingenious magnetic crossbow design, the weapon of the free man.
+construction-graph-signaltrigger = A signal trigger
+construction-graph-tag-powercellhigh = a high capacity power cell

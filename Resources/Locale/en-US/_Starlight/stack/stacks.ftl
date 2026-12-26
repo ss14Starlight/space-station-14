@@ -157,3 +157,8 @@ stack-chitin = {$amount ->
     [1] glob of chitinous wax
     *[other] globs of chitinous wax
 }
+
+stack-sawblade = {$amount ->
+    [1] saw blade
+    *[other] saw blades
+}
