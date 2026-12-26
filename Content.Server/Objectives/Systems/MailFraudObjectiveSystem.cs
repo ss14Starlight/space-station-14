@@ -7,21 +7,18 @@ namespace Content.Server.Objectives.Systems;
 
 public sealed partial class MailFraudObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly FingerprintReaderSystem _fingerprintReader = default!;
-    [Dependency] private readonly CounterConditionSystem _counterCondition = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private FingerprintReaderSystem _fingerprintReader = default!;
+    [Dependency] private CounterConditionSystem _counterCondition = default!;
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<DeliveryComponent, DeliveryOpenedEvent>(OnDeliveryOpened);
-    }
+    public override void Initialize() => SubscribeLocalEvent<FingerprintReaderComponent, DeliveryOpenedEvent>(OnDeliveryOpened); // Starlight, mail companion already handles this event on DeliveryComponent.
 
-    private void OnDeliveryOpened(Entity<DeliveryComponent> ent, ref DeliveryOpenedEvent args)
+    private void OnDeliveryOpened(Entity<FingerprintReaderComponent> ent, ref DeliveryOpenedEvent args) // Starlight
     {
-        if (!ent.Comp.WasPenalized)
+        if (!TryComp<DeliveryComponent>(ent, out var delivery) || !delivery.WasPenalized) // Starlight
             return; //not fraud
 
-        if (_fingerprintReader.IsAllowed(ent.Owner, args.User, out var _, showPopup: false, checkGloves: false))
+        if (_fingerprintReader.IsAllowed(ent.AsNullable(), args.User, out _, showPopup: false, checkGloves: false)) // Starlight
             return; //cutting open your own letter
 
         if (!_mind.TryGetMind(args.User, out _, out var mind))

@@ -40,13 +40,13 @@ public sealed partial class DisposalInsertOperator : HTNOperator
         if (!blackboard.TryGetValue<EntityUid>(TargetKey, out var target, _entManager) || _entManager.Deleted(target))
             return HTNOperatorStatus.Failed;
 
-        if (!blackboard.TryGetValue<EntityUid>(DisposalTargetKey, out var disposalUnitTarget, _entManager) || _entManager.Deleted(target))
+        if (!blackboard.TryGetValue<EntityUid>(DisposalTargetKey, out var disposalUnitTarget, _entManager) || _entManager.Deleted(disposalUnitTarget)) // Starlight
             return HTNOperatorStatus.Failed;
 
         if (!_entManager.TryGetComponent<DisposalUnitComponent>(disposalUnitTarget, out var disposalComp))
             return HTNOperatorStatus.Failed;
 
-        if (!_disposalSystem.TryInsert(disposalUnitTarget, target, owner, disposalComp))
+        if (!_disposalSystem.TryInsert((disposalUnitTarget, disposalComp), target, owner)) // Starlight
             return HTNOperatorStatus.Failed;
 
         return HTNOperatorStatus.Finished;

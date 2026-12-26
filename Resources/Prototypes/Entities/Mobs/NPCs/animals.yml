@@ -1365,7 +1365,6 @@
     - Stutter
     - Electrocution
     - ForcedSleep
-    - TemporaryBlindness
     - Pacified
     - Flashed
     - Adrenaline
@@ -1396,8 +1395,9 @@
   - type: Speech
     speechVerb: Monkey
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Gorilla
+  - type: Injurable
+    damageContainer: Biological
   - type: InteractionPopup
     successChance: 0
     interactFailureString: petting-failure-generic

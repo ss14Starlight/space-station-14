@@ -56,27 +56,6 @@
       - ReagentId: Iron
         Quantity: 1
 
-# When adding new drinks also add to random spawner located in Resources\Prototypes\Entities\Markers\Spawners\Random\Food_Drinks\drinks_soda.yml
-- type: entity
-  abstract: true
-  parent: DrinkCanBase
-  id: DrinkCanBaseFull
-  suffix: Full # :)
-
-- type: entity
-  parent: SolutionComposite
-  id: SolutionCanComposite
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5
-      reagents: # 5u -> 1/2 steel sheet (10u)
-      - ReagentId: Aluminium # Fun fact: soda can makeup is approx. 75% aluminium and 25% tin/iron.
-        Quantity: 4
-      - ReagentId: Iron
-        Quantity: 1
-
 ## Filled
 
 ### Needed because empty cola is important to construction

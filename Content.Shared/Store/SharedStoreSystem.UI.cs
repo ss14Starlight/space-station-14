@@ -25,13 +25,13 @@ public abstract partial class SharedStoreSystem
         if (!Resolve(storeEnt, ref component))
             return;
 
-        if (remoteAccess != null && !Resolve(remoteAccess.Value, ref remoteComponent) && remoteComponent!.Store != storeEnt)
+        if (remoteAccess != null && (!Resolve(remoteAccess.Value, ref remoteComponent, false) || remoteComponent.Store != storeEnt)) // Starlight
             return;
 
         if (!TryComp<ActorComponent>(user, out var actor))
             return;
 
-        if (!UI.TryToggleUi(remoteAccess != null ? remoteAccess.Value : storeEnt, StoreUiKey.Key, actor.PlayerSession))
+        if (!UI.TryToggleUi(remoteAccess ?? storeEnt, StoreUiKey.Key, actor.PlayerSession))
             return;
 
         UpdateUserInterface(user, storeEnt, component);
@@ -54,7 +54,7 @@ public abstract partial class SharedStoreSystem
     /// <param name="user">The person who if opening the store ui. Listings are filtered based on this.</param>
     /// <param name="store">The store entity itself</param>
     /// <param name="component">The store component being refreshed.</param>
-    public void UpdateUserInterface(EntityUid? user, EntityUid store, StoreComponent? component = null)
+    public virtual void UpdateUserInterface(EntityUid? user, EntityUid store, StoreComponent? component = null) // Starlight
     {
         if (!Resolve(store, ref component))
             return;
@@ -64,6 +64,8 @@ public abstract partial class SharedStoreSystem
         {
             component.LastAvailableListings = GetAvailableListings(component.AccountOwner ?? user.Value, store, component).ToHashSet();
         }
+
+        UpdateRiftListing((store, component)); // Starlight
 
         //dictionary for all currencies, including 0 values for currencies on the whitelist
         Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> allCurrency = new();
@@ -79,9 +81,9 @@ public abstract partial class SharedStoreSystem
         // stores/listings, this needs to use session specific BUI states.
 
         // only tell operatives to lock their uplink if it can be locked
-        var showFooter = HasComp<RingerUplinkComponent>(store);
+        var showFooter = HasComp<RingerUplinkComponent>(store) || RemoteHasRinger(store); // Starlight
 
-        var state = new StoreUpdateState(component.LastAvailableListings, allCurrency, showFooter, component.RefundAllowed);
+        var state = new StoreUpdateState(component.LastAvailableListings, allCurrency, showFooter, component.RefundAllowed, component.Grid); // Starlight
         UpdateRemoteStores(store, state);
         UI.SetUiState(store, StoreUiKey.Key, state);
     }
@@ -96,7 +98,7 @@ public abstract partial class SharedStoreSystem
         var query = EntityQueryEnumerator<RemoteStoreComponent, UserInterfaceComponent>();
         while (query.MoveNext(out var uid, out var remote, out var ui))
         {
-            if (remote.Store != store)
+            if (remote.Store != store || !UI.IsUiOpen((uid, ui), StoreUiKey.Key)) // Starlight
                 continue;
 
             UI.SetUiState((uid, ui), StoreUiKey.Key, state);

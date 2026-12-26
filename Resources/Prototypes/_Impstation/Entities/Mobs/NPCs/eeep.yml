@@ -38,7 +38,6 @@
     allowed:
     - SlowedDown
     - ForcedSleep
-    - TemporaryBlindness
     - Pacified
   - type: InteractionPopup
     successChance: 0.3

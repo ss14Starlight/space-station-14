@@ -78,6 +78,7 @@
   - type: StaticPrice
     price: 50
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: DamageOnLand
     damage:

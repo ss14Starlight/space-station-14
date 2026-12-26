@@ -17,5 +17,6 @@ public abstract partial class SharedRadiationSystem : EntitySystem
             return;
 
         entity.Comp.Intensity = intensity;
+        UpdateSource((entity, entity.Comp)); // Starlight
     }
 }

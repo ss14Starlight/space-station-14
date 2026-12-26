@@ -12,6 +12,7 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.UserInterface;
+using Robust.Shared.Audio; // Starlight
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Content.Server._Starlight.Language;
@@ -34,7 +35,6 @@ public sealed partial class StoreSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private StackSystem _stack = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private RoundStatisticsSystem _roundStatistics = default!; // Starlight
     [Dependency] private RevSupplyRiftSystem _revSupplyRift = default!; // Starlight
     [Dependency] private LanguageSystem _languageSystem = default!; //Starlight
@@ -144,7 +144,7 @@ public sealed partial class StoreSystem
         //apply components
         if (listing.ProductComponents != null)
         {
-            if (_proto.Resolve(listing.ProductComponents, out var productComponentsEntity))
+            if (Proto.Resolve(listing.ProductComponents, out var productComponentsEntity))
                 EntityManager.AddComponents(buyer, productComponentsEntity.Components);
         }
 
@@ -242,7 +242,7 @@ public sealed partial class StoreSystem
 
         //log dat shit.
         // Starlight: Get the resolved name without any placeholders
-        var resolvedName = ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto);
+        var resolvedName = ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, Proto);
 
         // Remove any stock count or "Out of Stock" text for the log
         if (resolvedName.Contains(" ("))
@@ -266,7 +266,7 @@ public sealed partial class StoreSystem
 
         _admin.Add(LogType.StorePurchase,
             logImpact,
-            $"{ToPrettyString(buyer):player} purchased listing \"{ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, Proto)}\" from {ToPrettyString(uid)}{logExtraInfo}.");
+            $"{ToPrettyString(buyer):player} purchased listing \"{resolvedName}\" from {ToPrettyString(uid)}{logExtraInfo}."); // Starlight
 
         listing.PurchaseAmount++; //track how many times something has been purchased
         var soundTarget = msg.SoundSource is { } soundSource ? GetEntity(soundSource) : uid;

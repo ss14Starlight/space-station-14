@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Database;
 using Content.Shared.Eye;
 using Content.Shared.Hands;
@@ -19,7 +20,6 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private UseDelaySystem _delay = default!;
     [Dependency] private INetManager _netMan = default!;
-    [Dependency] private UseDelaySystem _delay = default!; // Starlight
     [Dependency] private SharedRemoteControlConsoleSystem _remoteControl = default!; // Starlight
 
     public const float SubfloorRevealAlpha = 0.8f;
@@ -70,8 +70,8 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem
         if (!userUid.HasValue)
             return;
 
-        // Prevents ping spam
-        if (!_delay.TryResetDelay(scanner, checkDelayed: true))
+        if (!_remoteControl.TryGetControllerForRemoteEntity(userUid.Value, out _) // Starlight
+            && !_delay.TryResetDelay(scanner, checkDelayed: true)) // Prevents ping spam
             return;
 
         scanner.Comp.Mode = Next(scanner.Comp.Mode);
@@ -79,7 +79,7 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem
 
         // Play a slightly different sound when we're back to All mode
         var pitch = scanner.Comp.Mode == TrayScannerMode.All ? 1 : 0.8f;
-        _audio.PlayPredicted(scanner.Comp.SoundSwitchMode, scanner, userUid, AudioParams.Default.WithVolume(1.5f).WithPitchScale(pitch));
+        _audio.PlayPredicted(scanner.Comp.SoundSwitchMode, scanner, EntityManager.GetPredictedAudioUser(userUid), AudioParams.Default.WithVolume(1.5f).WithPitchScale(pitch)); // Starlight
     }
 
     private void OnUserGetVis(Entity<TrayScannerUserComponent> scanner, ref GetVisMaskEvent args)

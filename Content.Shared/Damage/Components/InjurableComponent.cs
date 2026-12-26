@@ -31,8 +31,7 @@ public sealed partial class InjurableComponent : Component
     [DataField]
     public Dictionary<MobState, ProtoId<HealthIconPrototype>> HealthIcons = new()
     {
-        { MobState.Alive, "HealthIconFine" },
-        { MobState.Critical, "HealthIconCritical" },
+        { MobState.Critical, "HealthIconCritical" }, // Starlight, no healthy icon
         { MobState.Dead, "HealthIconDead" },
     };
 

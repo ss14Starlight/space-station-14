@@ -122,10 +122,7 @@ public sealed partial class ChangelingIdentityData
     /// Convert to a string representation. This if for logging & debugging. This is not localized and should not be
     /// shown to players.
     /// </summary>
-    public override string ToString()
-    {
-        return $"{OriginalName} ({OriginalJob ?? "Unknown"}) - {Original}";
-    }
+    public override string ToString() => $"{OriginalName} ({OriginalJob ?? "Unknown"}) - {Original}";
 }
 
 /// <summary>
@@ -133,23 +130,13 @@ public sealed partial class ChangelingIdentityData
 /// It needs to be like this because EntityUid cannot be networked, so we convert it to NetEntity and send it over to the client using this class.
 /// </summary>
 [Serializable, NetSerializable]
+// Starlight, we only use this type for network serialization.
 public sealed partial class ChangelingNetworkedIdentityData
 {
-    [DataField]
     public NetEntity? Identity;
-
-    [DataField]
     public NetEntity? Original;
-
-    [DataField]
     public ProtoId<JobPrototype>? OriginalJob;
-
-    [DataField]
     public string OriginalName = "";
-
-    [DataField]
     public bool Starting;
-
-    [DataField]
     public bool GrantedDna;
 }

@@ -113,5 +113,5 @@
     whitelist:
       components:
       - MobState
-      - HumanoidProfile
+      - HumanoidAppearance # Starlight, no NuBody
     event: !type:ChangelingStingDnaEvent

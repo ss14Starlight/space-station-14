@@ -5,7 +5,7 @@
 #Basic armor vest for inheritance
 - type: entity
   abstract: true
-  parent: [  BaseContrabandTier2, ClothingOuterBaseMedium, AllowSuitStorageClothing  ] # Blimpuf
+  parent: [ ClothingOuterBaseMedium, AllowSuitStorageClothing ]
   id: ClothingOuterArmorBase
   name: armor vest
   description: A standard Type I armored vest that provides decent protection against most types of damage.
@@ -39,7 +39,7 @@
 
 #Standard armor vest, allowed for security only
 - type: entity
-  parent: [ BaseContrabandTier2, BaseSecurityContraband, ClothingOuterArmorBase  ] # Blimpuf
+  parent: [ BaseContrabandTier2, BaseSecurityContraband, ClothingOuterArmorBase ] # Blimpuf
   id: ClothingOuterArmorBasic
   components:
   - type: Tag
@@ -50,7 +50,7 @@
 
 #Alternate / slim basic armor vest, allowed for security and bartenders
 - type: entity
-  parent: [ BaseSecurityBartenderContraband, ClothingOuterArmorBasic ]
+  parent: [ BaseContrabandTier2, BaseBartenderContraband, ClothingOuterArmorBasic ] # Starlight
   id: ClothingOuterArmorBasicSlim
   name: armor vest
   suffix: slim
@@ -126,7 +126,7 @@
 
 #Detective's vest
 - type: entity
-  parent: [ BaseContrabandTier2, ClothingOuterArmorBasic, BaseSecurityContraband ] # Blimpuf
+  parent: ClothingOuterArmorBasic
   id: ClothingOuterVestDetective
   name: detective's vest
   description: A hard-boiled private investigator's armored vest.
@@ -215,7 +215,7 @@
 
 #Elite web vest
 - type: entity
-  parent: [ClothingOuterArmorBase, ClothingOuterStorageBase, BaseSyndicateContraband]
+  parent: ClothingOuterVestWeb
   id: ClothingOuterVestWebElite
   name: elite web vest
   description: A synthetic armor vest. This one has added webbing and heat resistant fibers.

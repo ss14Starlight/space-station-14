@@ -45,6 +45,7 @@
   - type: Pierceable
     level: HardenedMetal
   - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
   - type: VehicleHull
   - type: Repairable

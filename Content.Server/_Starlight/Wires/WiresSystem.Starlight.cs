@@ -1,12 +1,15 @@
 using Content.Shared.Hands.Components;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared.Tag;
 using Content.Shared.Tools.Components;
 using Content.Shared.Wires;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Server.Wires;
 
 public sealed partial class WiresSystem
 {
+    [Dependency] private TagSystem _tags = default!;
     [Dependency] private SharedRemoteControlConsoleSystem _sharedRemoteControl = default!;
 
     #region Starlight
@@ -30,7 +33,7 @@ public sealed partial class WiresSystem
 
         target.Comp.ViewWires = _tags.HasTag(used, target.Comp.ShowWiresTag);
         UpdateUserInterface(target.Owner, target.Comp);
-        _uiSystem.OpenUi(target.Owner, WiresUiKey.Key, remoteUser);
+        UI.OpenUi(target.Owner, WiresUiKey.Key, remoteUser);
         return true;
     }
 

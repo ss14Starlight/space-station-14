@@ -1,4 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using Content.Server.Humanoid;
+using Content.Shared._Starlight.Medical.Surgery.Components;
 using Content.Shared.Administration.Logs;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Cloning;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Database;
@@ -15,12 +21,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
 using Robust.Shared.Utility;
-using Content.Shared._Starlight.Medical.Surgery.Components;
 
 namespace Content.Server.Cloning;
 
@@ -38,11 +39,10 @@ public sealed partial class CloningSystem : SharedCloningSystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedSubdermalImplantSystem _subdermalImplant = default!;
-    [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private NameModifierSystem _nameMod = default!;
     [Dependency] private IdentitySystem _identity = default!;
     [Dependency] private SharedBodySystem _body = default!; // 🌟Starlight🌟
-    [Dependency] private Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; //TODO: This system has to support both the old and new status effect systems, until the old is able to be fully removed.
+    [Dependency] private HumanoidAppearanceSystem _humanoidSystem = default!; // Starlight
 
     public override bool TryCloning(
         EntityUid original,
@@ -69,7 +69,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         }
 
         clone = coords == null ? Spawn(speciesPrototype.Prototype) : Spawn(speciesPrototype.Prototype, coords.Value);
-        _humanoidSystem.CloneAppearance(original, clone.Value);
+        _humanoidSystem.CloneAppearance(original, clone.Value); // Starlight
 
         CloneComponents(original, clone.Value, settings);
 

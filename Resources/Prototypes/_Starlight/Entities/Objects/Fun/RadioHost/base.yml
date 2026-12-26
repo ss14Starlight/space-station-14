@@ -47,8 +47,9 @@
       types:
         Slash: 5
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: FlimsyMetallic
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Tag
     tags:
     - VinylSleeveFit

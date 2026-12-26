@@ -5,8 +5,5 @@ namespace Content.Client.Speech.EntitySystems;
 
 public sealed class SlurredSystem : SharedSlurredSystem
 {
-    protected override string AccentuateInternal(EntityUid uid, SlurredAccentComponent comp, string message)
-    {
-        return message;
-    }
+    protected override string AccentuateInternal(EntityUid uid, SlurredAccentComponent comp, string message) => message;
 }

@@ -179,7 +179,7 @@ public sealed partial class DoorSystem : SharedDoorSystem
 
                 return;
             case DoorState.Closing:
-                if (entity.Comp.ClosingAnimationTime == TimeSpan.Zero)
+                if (entity.Comp.ClosingAnimationTime == TimeSpan.Zero || entity.Comp.CurrentlyCrushing.Count != 0) // Starlight
                     return;
 
                 if (_animationSystem.HasRunningAnimation(entity, DoorComponent.CloseKey))

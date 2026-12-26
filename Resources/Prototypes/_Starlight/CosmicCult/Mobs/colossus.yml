@@ -136,8 +136,9 @@
     - DoorBumpOpener
     - Unimplantable
   - type: Damageable
-    damageContainer: MalignStructure
     damageModifierSet: Malignstone
+  - type: Injurable
+    damageContainer: MalignStructure
   - type: Destructible
     thresholds:
     - trigger:

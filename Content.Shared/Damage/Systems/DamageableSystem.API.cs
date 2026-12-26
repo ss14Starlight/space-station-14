@@ -202,6 +202,16 @@ public sealed partial class DamageableSystem
         if (!ignoreGlobalModifiers)
             damage = ApplyUniversalAllModifiers(damage);
 
+        // Starlight - start
+        var afterModifiers = new DamageAfterModifiersEvent
+        {
+            Damage = damage,
+            Origin = origin
+        };
+        RaiseLocalEvent(ent, afterModifiers);
+        damage = afterModifiers.Damage;
+        // Starlight - end
+
         var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters);
         RaiseLocalEvent(ent, ref evt);
 

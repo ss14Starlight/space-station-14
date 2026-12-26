@@ -46,8 +46,9 @@
     prototype: Xeno
     requiredLegs: 2
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Xeno
+  - type: Injurable
+    damageContainer: Biological
   - type: Vocal
   - type: Bloodstream
     bloodReferenceSolution:

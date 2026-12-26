@@ -32,6 +32,7 @@
     needsHands: false
   - type: Damageable
     damageModifierSet: Inflatable
+  - type: Injurable
     damageContainer: Inorganic
   - type: PlaceableSurface
     placeCentered: true

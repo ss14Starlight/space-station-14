@@ -138,11 +138,14 @@ public sealed partial class RegenerativeSleepSystem : EntitySystem
             && bloodstream.BleedAmount > 0)
             return true;
 
+        if (!TryComp<InjurableComponent>(uid, out var injurable))
+            return false;
+
         var heal = -regenerativeSleep.HealingPerUpdate;
         var positive = _damageable.GetPositiveDamage((uid, damageable));
 
         bool HasHealable(ProtoId<DamageTypePrototype> type) =>
-            _damageable.CanBeDamagedBy((uid, damageable), type)
+            _damageable.CanBeDamagedBy((uid, injurable), type)
             && positive.DamageDict.TryGetValue(type, out var current)
             && current > FixedPoint2.Zero;
 

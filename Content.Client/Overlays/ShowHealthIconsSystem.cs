@@ -63,33 +63,27 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         // Starlight - end
     }
 
-    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(Entity<InjurableComponent> entity)
+    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(
+        Entity<InjurableComponent> entity,
+        HashSet<string> damageContainers) // Starlight
     {
         var injurableComp = entity.Comp;
 
         if (injurableComp.DamageContainer == null ||
-            !DamageContainers.Contains(injurableComp.DamageContainer))
+            !damageContainers.Contains(injurableComp.DamageContainer)) // Starlight
         {
             return Array.Empty<HealthIconPrototype>();
         }
 
         var result = new List<HealthIconPrototype>();
 
-        // Here you could check health status, diseases, mind status, etc. and pick a good icon, or multiple depending on whatever.
-        if (injurableComp?.DamageContainer == "Biological")
+        if (TryComp<MobStateComponent>(entity, out var state)) // Starlight, we support icons for more damage containers
         {
-        */
-            if (TryComp<MobStateComponent>(entity, out var state))
-            {
-                // Since there is no MobState for a rotting mob, we have to deal with this case first.
-                if (HasComp<RottingComponent>(entity) && _prototypeMan.Resolve(injurableComp.RottingIcon, out var rottingIcon))
-                    result.Add(rottingIcon);
-                else if (injurableComp.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.Resolve(value, out var icon))
-                    result.Add(icon);
-            }
-        /* Starlight
+            if (HasComp<RottingComponent>(entity) && _prototypeMan.Resolve(injurableComp.RottingIcon, out var rottingIcon))
+                result.Add(rottingIcon);
+            else if (injurableComp.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.Resolve(value, out var icon))
+                result.Add(icon);
         }
-        */
 
         return result;
     }

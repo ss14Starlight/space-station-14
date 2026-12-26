@@ -5,8 +5,6 @@ using Content.Shared.UserInterface;
 using Robust.Shared.Utility;
 
 #region Starlight
-using Content.Shared.Access.Components;
-using Content.Shared.Access.Systems;
 using Content.Shared._Starlight.Store.Components;
 #endregion Starlight
 
@@ -34,12 +32,6 @@ public sealed partial class StoreSystem : SharedStoreSystem
         InitializeUi();
         InitializeCommand();
         InitializeRefund();
-    }
-    //🌟Starlight🌟
-    private void OnStoreOpenAttempt(Entity<AccessReaderComponent> ent, ref ActivatableUIOpenAttemptEvent args)
-    {
-        if (!_accessReader.IsAllowed(args.User, ent, ent.Comp))
-            args.Cancel();
     }
 
     private void OnMapInit(EntityUid uid, StoreComponent component, MapInitEvent args)

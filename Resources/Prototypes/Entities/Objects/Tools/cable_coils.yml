@@ -12,10 +12,6 @@
   - type: Tag
     tags:
     - CableCoil
-    - type: UserInterface
-      interfaces:
-        enum.StackCustomSplitUiKey.Key:
-          type: StackCustomSplitBoundUserInterface
   - type: Stack
     stackType: Cable
   - type: Sprite

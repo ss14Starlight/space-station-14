@@ -92,6 +92,7 @@
         Slash: 10
         Piercing: 6
   - type: Damageable
+  - type: Injurable
     damageContainer: Shield
   - type: ExaminableDamage
     messages: ShieldMessages

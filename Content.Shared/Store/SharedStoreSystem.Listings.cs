@@ -37,13 +37,8 @@ public abstract partial class SharedStoreSystem
             }
         }
 
-        // Starlight-start
         ent.Comp.FullListingsCatalog = newState;
-
-        // STARLIGHT: Check if a rift has been destroyed and update the listing accordingly
-        // This ensures the rift listing remains unavailable even after reopening the uplink
-        _revSupplyRift.CheckRiftDestroyedAndUpdateListing(ent);
-        // Starlight-end
+        UpdateRiftListing(ent); // Starlight
     }
 
     /// <summary>
@@ -96,7 +91,7 @@ public abstract partial class SharedStoreSystem
     /// <param name="store"></param>
     /// <param name="component">The store the listings are coming from.</param>
     /// <returns>The available listings.</returns>
-    public override IEnumerable<ListingDataWithCostModifiers> GetAvailableListings(EntityUid buyer, EntityUid store, StoreComponent component)
+    public IEnumerable<ListingDataWithCostModifiers> GetAvailableListings(EntityUid buyer, EntityUid store, StoreComponent component)
     {
         return GetAvailableListings(buyer, component.FullListingsCatalog, component.Categories, store);
     }

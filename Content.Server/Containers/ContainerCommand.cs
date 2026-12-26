@@ -6,7 +6,7 @@ using Robust.Shared.Toolshed;
 
 namespace Content.Server.Containers;
 
-[ToolshedCommand, AdminCommand(AdminFlags.Debug)]
+[ToolshedCommand(Name = "containerdebug"), AdminCommand(AdminFlags.Debug)] // Starlight, we already have our own, so we'll just rename this one.
 public sealed class ContainerCommand : ToolshedCommand
 {
     private SharedContainerSystem? _container;
@@ -65,10 +65,7 @@ public sealed class ContainerCommand : ToolshedCommand
     }
 
     [CommandImplementation("insert")]
-    public BaseContainer ContainerInsert([PipedArgument] BaseContainer container, bool doForce, EntityUid ent)
-    {
-        return ContainerInsert(container, doForce, [ent]);
-    }
+    public BaseContainer ContainerInsert([PipedArgument] BaseContainer container, bool doForce, EntityUid ent) => ContainerInsert(container, doForce, [ent]);
 
     [CommandImplementation("list")]
     public IEnumerable<string> ContainerList([PipedArgument] EntityUid ent)

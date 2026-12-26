@@ -223,8 +223,12 @@ public sealed partial class ChangelingSystem : EntitySystem
             return;
 
         var target = args.Target;
-        if (TryComp<ChangelingIdentityComponent>(uid, out var identityStorage))
-            _changelingIdentitySystem.CloneToPausedMap((uid, identityStorage), target);
+        if (TryComp<ChangelingIdentityComponent>(uid, out var identityStorage)
+            && !_changelingIdentitySystem.HasIdentity((uid, identityStorage), target)
+            && _changelingIdentitySystem.HasFreeDisguiseSlot((uid, identityStorage)))
+        {
+            _changelingIdentitySystem.GrantIdentity((uid, identityStorage), target);
+        }
         _popup.PopupEntity(Loc.GetString("changeling-sting", ("target", Identity.Entity(target, EntityManager))), uid, uid);
 
     }
@@ -378,7 +382,7 @@ public sealed partial class ChangelingSystem : EntitySystem
 
         _blindable.AdjustEyeDamage((target, blindable), 2);
         var timeSpan = TimeSpan.FromSeconds(5f);
-        _statusEffect.TryAddStatusEffectDuration(target, "StatusEffectTemporaryBlindness", timeSpan);
+        _statusEffect.TryAddStatusEffectDuration(target, "StatusEffectBlindness", timeSpan);
     }
 
     private void OnStingChem(Entity<ChangelingComponent> ent, ref StingChemEvent ev) => TryReagentSting(ent.Owner, ent.Comp, ev, ev.Chems);
@@ -487,14 +491,14 @@ public sealed partial class ChangelingSystem : EntitySystem
         }
 
         // Remove bolas
-        if (TryComp<EnsnareableComponent>(uid, out var ensnareable))
+        if (TryComp<EnsnareableComponent>(uid, out var ensnareable) && ensnareable.Container != null)
         {
             foreach (var ensnaring in ensnareable.Container.ContainedEntities)
             {
                 if (!TryComp<EnsnaringComponent>(ensnaring, out var ensnaringComponent) || !_tag.HasTag(ensnaring, BolaTag))
                     continue;
 
-                _ensnareable.ForceFree(ensnaring, ensnaringComponent);
+                _ensnareable.ForceFree((ensnaring, ensnaringComponent));
                 QueueDel(ensnaring);
                 break;
             }

@@ -55,15 +55,9 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         SubscribeLocalEvent<EnsnaringComponent, ThrowDoHitEvent>(OnThrowHit);
     }
 
-    protected virtual void OnEnsnareInit(Entity<EnsnareableComponent> ent, ref ComponentInit args)
-    {
-        ent.Comp.Container = Container.EnsureContainer<Container>(ent.Owner, "ensnare");
-    }
+    protected virtual void OnEnsnareInit(Entity<EnsnareableComponent> ent, ref ComponentInit args) => ent.Comp.Container = Container.EnsureContainer<Container>(ent.Owner, "ensnare");
 
-    private void OnHandleState(EntityUid uid, EnsnareableComponent component, ref AfterAutoHandleStateEvent args)
-    {
-        RaiseLocalEvent(uid, new EnsnaredChangedEvent(IsEnsnared(uid)));
-    }
+    private void OnHandleState(EntityUid uid, EnsnareableComponent component, ref AfterAutoHandleStateEvent args) => RaiseLocalEvent(uid, new EnsnaredChangedEvent(IsEnsnared(uid)));
 
     private void OnDoAfter(EntityUid uid, EnsnareableComponent component, DoAfterEvent args)
     {
@@ -87,6 +81,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
 
         Dirty(uid, component);
         ensnaring.Ensnared = null;
+        ensnaring.EnsnaredHandled = false; // Starlight
 
         if (args.User == args.Target)
             Popup.PopupPredicted(Loc.GetString("ensnare-component-try-free-complete", ("ensnare", args.Args.Used)), uid, args.User, PopupType.Medium);
@@ -305,6 +300,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
 
         Dirty(entity.Comp.Ensnared.Value, ensnareable);
         entity.Comp.Ensnared = null;
+        entity.Comp.EnsnaredHandled = false; // Starlight
 
         UpdateAlert(target, ensnareable);
         var ev = new EnsnareRemoveEvent(entity.Comp.WalkSpeed, entity.Comp.SprintSpeed);

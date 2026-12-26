@@ -48,6 +48,9 @@ public sealed partial class DamageableSystem
         if (mixMax.Value >= FixedPoint2.Zero)
             return resolved;
 
+        if (!_injurableQuery.TryGetComponent(ent, out var injurable))
+            return resolved;
+
         var candidateTypes = new HashSet<ProtoId<DamageTypePrototype>>();
         foreach (var groupId in mixMax.Groups)
         {
@@ -68,7 +71,7 @@ public sealed partial class DamageableSystem
         var candidates = new List<(ProtoId<DamageTypePrototype> Type, FixedPoint2 Damage)>();
         foreach (var type in candidateTypes)
         {
-            if (!SupportsType(ent.Comp.DamageContainerID, type))
+            if (!SupportsType(injurable.DamageContainer, type))
                 continue;
 
             var current = ent.Comp.Damage.DamageDict.GetValueOrDefault(type);
@@ -99,12 +102,12 @@ public sealed partial class DamageableSystem
         SetAllDamage(ent, FixedPoint2.Zero);
 
     // Begin Stellar - We need to be able to change DamageContainer to make cultists vulnerable to Holy Damage
-    public void SetDamageContainerID(Entity<DamageableComponent?> ent, ProtoId<DamageContainerPrototype>? damageContainerId)
+    public void SetDamageContainerID(Entity<InjurableComponent?> ent, ProtoId<DamageContainerPrototype>? damageContainerId)
     {
-        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
+        if (!_injurableQuery.Resolve(ent, ref ent.Comp, false))
             return;
 
-        ent.Comp.DamageContainerID = damageContainerId;
+        ent.Comp.DamageContainer = damageContainerId;
         Dirty(ent);
     }
     // End Stellar

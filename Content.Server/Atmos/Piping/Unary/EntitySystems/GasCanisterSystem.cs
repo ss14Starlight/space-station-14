@@ -89,10 +89,9 @@ public sealed partial class GasCanisterSystem : SharedGasCanisterSystem
 
     protected override void DeviceUpdated(Entity<GasCanisterComponent> entity, ref AtmosDeviceUpdateEvent args)
     {
-        _atmos.React(entity.Comp.Air, entity.Comp, uid); // Starlight edit
+        _atmos.React(entity.Comp.Air, entity.Comp, entity.Owner); // Starlight edit
 
-        if (!TryComp<NodeContainerComponent>(entity, out var nodeContainer)
-            || !TryComp<AppearanceComponent>(entity, out var appearance))
+        if (!TryComp<NodeContainerComponent>(entity, out var nodeContainer)) // Starlight
             return;
 
         if (!_nodeContainer.TryGetNode(nodeContainer, entity.Comp.PortName, out PortablePipeNode? portNode))
@@ -121,32 +120,9 @@ public sealed partial class GasCanisterSystem : SharedGasCanisterSystem
             _atmos.ReleaseGasTo(entity.Comp.Air, output, entity.Comp.ReleasePressure);
         }
 
-        // If last pressure is very close to the current pressure, do nothing.
-        if (MathHelper.CloseToPercent(entity.Comp.Air.Pressure, entity.Comp.LastPressure))
-            return;
-
-        DirtyUI(entity, entity.Comp, nodeContainer);
-
-        entity.Comp.LastPressure = entity.Comp.Air.Pressure;
-
-        if (entity.Comp.Air.Pressure < 10)
-        {
-            _appearance.SetData(entity, GasCanisterVisuals.PressureState, 0, appearance);
-        }
-        else if (entity.Comp.Air.Pressure < Atmospherics.OneAtmosphere)
-        {
-            _appearance.SetData(entity, GasCanisterVisuals.PressureState, 1, appearance);
-        }
-        else if (entity.Comp.Air.Pressure < (15 * Atmospherics.OneAtmosphere))
-        {
-            _appearance.SetData(entity, GasCanisterVisuals.PressureState, 2, appearance);
-        }
-        else
-        {
-            _appearance.SetData(entity, GasCanisterVisuals.PressureState, 3, appearance);
-        }
+        if (!MathHelper.CloseToPercent(entity.Comp.Air.Pressure, entity.Comp.LastPressure)) // Starlight
+            RefreshCanister(entity, nodeContainer); // Starlight
     }
-    #endregion
 
     /// <summary>
     /// Mix air from a gas container into a pipe net.

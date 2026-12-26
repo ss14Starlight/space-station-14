@@ -32,6 +32,7 @@
     washAmount: 1
     washInterval: 0.5
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: ToolRefinable
     qualityNeeded: Slicing

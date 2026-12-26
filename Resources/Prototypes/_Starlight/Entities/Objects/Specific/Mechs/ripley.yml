@@ -24,8 +24,9 @@
     maxIntegrity: 200
     movementDrawRate: 3
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: MechRipleyArmor
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:

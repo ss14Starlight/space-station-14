@@ -2,7 +2,6 @@ using System.Numerics;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
-using Content.Shared.Body.Organ;
 using Content.Shared.Cargo;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
@@ -55,30 +54,25 @@ public sealed partial class GasTankSystem : SharedGasTankSystem
             }
         }
 
-        Atmos.React(entity.Comp.Air, entity.Comp);
-
-        if ((entity.Comp.IsConnected || entity.Comp.ReleaseValveOpen) && UI.IsUiOpen(entity.Owner, SharedGasTankUiKey.Key))
-            UpdateUserInterface(entity);
+        _atmosphereSystem.React(entity.Comp.Air, entity.Comp, entity.Owner); // Starlight
+        RefreshTank(entity); // Starlight, refresh predicition even when closed
     }
 
     public override void UpdateUserInterface(Entity<GasTankComponent> ent)
     {
-        var (owner, component) = ent;
-        UI.SetUiState(owner,
-            SharedGasTankUiKey.Key,
-            new GasTankBoundUserInterfaceState
-            {
-                TankPressure = component.Air.Pressure
-            });
+        // Starlight start, breathable organs
+        var state = new GasTankBoundUserInterfaceState { TankPressure = ent.Comp.Air.Pressure };
+        if (UI.HasUi(ent.Owner, SharedGasTankUiKey.Key))
+            UI.SetUiState(ent.Owner, SharedGasTankUiKey.Key, state);
+        if (UI.HasUi(ent.Owner, SharedGasTankUiKey.OrganKey))
+            UI.SetUiState(ent.Owner, SharedGasTankUiKey.OrganKey, state);
+        // Starlight end
     }
 
-    private void OnParentChange(EntityUid uid, GasTankComponent component, ref EntParentChangedMessage args)
-    {
+    private void OnParentChange(EntityUid uid, GasTankComponent component, ref EntParentChangedMessage args) => component.CheckUser = true;
         // When an item is moved from hands -> pockets, the container removal briefly dumps the item on the floor.
         // So this is a shitty fix, where the parent check is just delayed. But this really needs to get fixed
         // properly at some point.
-        component.CheckUser = true;
-    }
 
     /// <summary>
     /// Tries to release gas through the pressure release valve.
@@ -134,12 +128,17 @@ public sealed partial class GasTankSystem : SharedGasTankSystem
         // We resize the volume because lungs breathe in volume rather than being pressure based atm.
         // If we don't do this, they won't consume all of the outputted gas or will consume way too much.
         mixture.Volume = volume;
+        RefreshTank(gasTank); // Starlight
         return mixture;
     }
 
     public GasMixture RemoveAir(Entity<GasTankComponent> gasTank, float amount)
     {
-        return gasTank.Comp.Air.Remove(amount);
+        // Starlight start
+        var removed = gasTank.Comp.Air.Remove(amount);
+        RefreshTank(gasTank);
+        return removed;
+        // Starlight end
     }
 
     protected override void SafetyMeasures(Entity<GasTankComponent> entity)

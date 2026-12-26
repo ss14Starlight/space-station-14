@@ -97,7 +97,7 @@ public sealed partial class EntityHealthBarOverlay : Overlay // Starlight
                 xform.MapID != args.MapId)
                 continue;
 
-            if (injurableComponent.DamageContainer == null || !DamageContainers.Contains(injurableComponent.DamageContainer))
+            if (injurableComponent.DamageContainer == null || !damageContainers.Contains(injurableComponent.DamageContainer)) // Starlight
                 continue;
 
             if (!spriteQuery.TryGetComponent(uid, out var sprite))

@@ -23,8 +23,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/steel_counter.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -67,8 +68,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/wood_counter.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -112,8 +114,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/kitchen_counter.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -156,8 +159,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/retro_counter_sw.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -200,8 +204,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/retro_counter_wo.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -244,8 +249,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/retro_counter_wt.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -288,8 +294,9 @@
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/diner_counter.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

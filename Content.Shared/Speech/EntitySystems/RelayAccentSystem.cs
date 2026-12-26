@@ -18,20 +18,11 @@ public abstract class RelayAccentSystem<T> : EntitySystem where T : Component
     /// <summary>
     /// Applies the accent transformation to the provided message.
     /// </summary>
-    private string Accentuate(EntityUid uid, T comp, string message)
-    {
-        return AccentuateInternal(uid, comp, message);
-    }
+    private string Accentuate(EntityUid uid, T comp, string message) => AccentuateInternal(uid, comp, message);
 
     protected abstract string AccentuateInternal(EntityUid uid, T comp, string message);
 
-    private void OnAccent(Entity<T> ent, ref AccentGetEvent args)
-    {
-        args.Message = Accentuate(args.Entity, ent.Comp, args.Message);
-    }
+    private void OnAccent(Entity<T> ent, ref AccentGetEvent args) => args.Message.Text = Accentuate(args.Entity, ent.Comp, args.Message.Text); // Starlight, keep speech metadata for TTS
 
-    private void OnAccentRelayed(Entity<T> ent, ref StatusEffectRelayedEvent<AccentGetEvent> args)
-    {
-        args.Args.Message = Accentuate(args.Args.Entity, ent.Comp, args.Args.Message);
-    }
+    private void OnAccentRelayed(Entity<T> ent, ref StatusEffectRelayedEvent<AccentGetEvent> args) => args.Args.Message.Text = Accentuate(args.Args.Entity, ent.Comp, args.Args.Message.Text); // Starlight
 }

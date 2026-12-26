@@ -90,7 +90,7 @@
       6:
         glitchDuration: 5.0
         additionalEffects:
-          StatusEffectTemporaryBlindness: 2.0
+          StatusEffectBlindness: 2.0
 
 - type: entity
   id: OrganNeoSlimeSlurpoid

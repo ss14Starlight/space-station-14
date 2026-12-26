@@ -44,8 +44,9 @@
     normalState: Resomi_minor_burning
     alternateState: Resomi_burning
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoResomi
+  - type: Injurable
+    damageContainer: Hybrid
   - type: HumanoidAppearance
     species: NeoResomi
     hideLayersOnEquip:

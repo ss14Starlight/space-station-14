@@ -223991,6 +223991,7 @@ entities:
       price: 0
     - type: Damageable
       damageModifierSet: null
+    - type: Injurable
       damageContainer: null
     - type: Anchorable
       flags: Anchorable, Unanchorable

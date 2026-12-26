@@ -38,6 +38,7 @@
     - type: InteractionOutline
     - type: Damageable
       damageModifierSet: Metallic
+    - type: Injurable
     - type: DamageOnInteract
       damage:
         types:

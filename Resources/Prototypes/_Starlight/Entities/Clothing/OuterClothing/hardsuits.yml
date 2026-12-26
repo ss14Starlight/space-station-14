@@ -535,7 +535,7 @@
       gasTank:
         length: 1.0
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 13 minutes of thrust
       volume: 5
@@ -543,6 +543,9 @@
       moles:
       - 1.025689525 # oxygen
       - 1.025689525 # nitrogen
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
   - type: Jetpack
     moleUsage: 0.00085
   - type: Tag

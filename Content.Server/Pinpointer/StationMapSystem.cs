@@ -18,17 +18,11 @@ public sealed partial class StationMapSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<StationMapComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<StationMapUserComponent, EntParentChangedMessage>(OnUserParentChanged);
 
         SubscribeLocalEvent<NukeopsStationMapComponent, ChooseStationMapEvent>(OnNukeOpsStationMap);
         SubscribeLocalEvent<NukeopsTargetStationSelectedEvent>(OnNukeopsStationSelected);
 
-        Subs.BuiEvents<StationMapComponent>(StationMapUiKey.Key,
-            subs =>
-        {
-            subs.Event<BoundUIOpenedEvent>(OnStationMapOpened);
-            subs.Event<BoundUIClosedEvent>(OnStationMapClosed);
-        });
+        Subs.BuiEvents<StationMapComponent>(StationMapUiKey.Key, subs => subs.Event<BoundUIOpenedEvent>(OnStationMapOpened));  // Starlight, keep open across parent changesd
     }
 
     private void OnMapInit(Entity<StationMapComponent> ent, ref MapInitEvent args)
@@ -55,27 +49,23 @@ public sealed partial class StationMapSystem : EntitySystem
         }
     }
 
-    private void OnStationMapOpened(EntityUid uid, StationMapComponent component, BoundUIOpenedEvent args)
-    {
-        // Starlight - start
-        if (!_cell.TryUseActivatableCharge(uid))
-            return;
-        // Starlight - end
-    }
+    private void OnStationMapOpened(EntityUid uid, StationMapComponent component, BoundUIOpenedEvent args) => _cell.TryUseActivatableCharge(uid); // Starlight
 
     private void OnNukeOpsStationMap(Entity<NukeopsStationMapComponent> entity, ref ChooseStationMapEvent args)
     {
         // If we have this component, we don't want a fallback map!
         args.Handle();
 
-        foreach (var rule in _gameTicker.GetActiveGameRules<NukeopsRuleComponent>())
+        // Starlight start, use the active rule and prefer the designated station.
+        foreach (var rule in _gameTicker.GetActiveGameRules())
         {
-            if (rule.Comp.TargetStation == null)
+            if (!TryComp<NukeopsRuleComponent>(rule, out var nukeops) || nukeops.TargetStation is not { } station)
                 continue;
 
-            args.TargetGrid = _station.GetLargestGrid((rule.Comp.TargetStation.Value, null));
+            args.TargetGrid = GetMainStationGrid(station);
             return;
         }
+        // Starlight end
     }
 
     private void OnNukeopsStationSelected(ref NukeopsTargetStationSelectedEvent args)
@@ -89,7 +79,7 @@ public sealed partial class StationMapSystem : EntitySystem
             if (Transform(uid).MapID != ruleGrids.Map)
                 continue;
 
-            map.TargetGrid = _station.GetLargestGrid((args.TargetStation.Value, null));
+            map.TargetGrid = GetMainStationGrid(args.TargetStation.Value); // Starlight
             Dirty(uid, map);
         }
     }
@@ -109,5 +99,4 @@ public record struct ChooseStationMapEvent
     {
         Handled = true;
     }
-    // Starlight-end
 }

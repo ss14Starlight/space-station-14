@@ -52,8 +52,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_generic
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -95,8 +96,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_wood
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -138,8 +140,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_carpet
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -181,8 +184,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_plastic
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -224,8 +228,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_glass
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -267,8 +272,9 @@
     sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
     state: round_plasma
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

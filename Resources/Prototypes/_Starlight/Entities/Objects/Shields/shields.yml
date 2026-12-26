@@ -41,6 +41,7 @@
       soundHit:
         path: "/Audio/Weapons/smash.ogg"
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ExaminableDamage
       messages: ShieldMessages
@@ -121,6 +122,7 @@
       sprintModifier: 0.5
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -182,6 +184,7 @@
         types:
           Blunt: 12
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -232,6 +235,7 @@
       sprintModifier: 0.9
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -293,6 +297,7 @@
         types:
           Blunt: 10
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -404,6 +409,7 @@
       activeBlockFraction: 0.3
     - type: Appearance
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ExaminableDamage
       messages: EnergyShieldMessages
@@ -606,6 +612,7 @@
           Piercing: 1
       damageEnergyDraw: 4
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ContainerContainer
       containers:
