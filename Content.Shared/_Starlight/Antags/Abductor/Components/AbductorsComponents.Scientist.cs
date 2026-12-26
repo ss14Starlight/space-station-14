@@ -20,7 +20,6 @@ public sealed partial class AbductorVictimComponent : Component
     [DataField("organ"), AutoNetworkedField]
     public AbductorOrganType Organ = AbductorOrganType.None;
 
-    [DataField, AutoNetworkedField]
     public TimeSpan? LastActivation;
 
     public TimeSpan NextOvercharge;

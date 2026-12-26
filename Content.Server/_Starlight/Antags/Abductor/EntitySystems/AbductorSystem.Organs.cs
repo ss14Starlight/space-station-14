@@ -1,4 +1,6 @@
+using System.Linq;
 using System.Numerics;
+using Content.Shared.Body.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -24,6 +26,8 @@ using Content.Shared._Starlight.VentCrawl.Components;
 using Content.Server._Starlight.Antags.Abductor.Components;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared.Body.Systems;
+using Robust.Shared.Containers;
 
 namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
@@ -39,6 +43,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private LightningSystem _lightning = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
 
     private float _delayAccumulator = 0f;
     private readonly Stopwatch _stopwatch = new();
@@ -54,9 +59,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         { AbductorOrganType.Emp, TimeSpan.FromSeconds(60) },
         { AbductorOrganType.Mindshock, TimeSpan.FromSeconds(30) },
     };
-
-    // 3m~ delay so that abductors don't EMP their own ship and so that the species gland doesn't fire immediately
-    private readonly (TimeSpan Min, TimeSpan Max) _initialDelayDuration = (TimeSpan.FromSeconds(150), TimeSpan.FromSeconds(210));
 
     private const float OrganUpdateInterval = 3f;
     private const double OrganUpdateBudgetMs = 0.5;
@@ -108,6 +110,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             if (victim.Organ == AbductorOrganType.Species)
             {
+                if (victim.LastActivation is { } lastActivation && _time.CurTime < lastActivation
+                    && !(TryComp<AbductorSpeciesGlandComponent>(uid, out var state) && state.Transformed))
+                    continue;
+
                 TryAdvanceSpeciesOrgan(uid);
                 continue;
             }
@@ -125,15 +131,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         if (!spiking && _time.CurTime - victim.LastActivation < cooldown)
             return;
-
-        if (victim.Organ == AbductorOrganType.Emp)
-        {
-            if (victim.GlandStartTime == TimeSpan.Zero)
-                victim.GlandStartTime = _time.CurTime + _random.Next(_initialDelayDuration.Min, _initialDelayDuration.Max);
-
-            if (_time.CurTime < victim.GlandStartTime)
-                return;
-        }
 
         victim.LastActivation = _time.CurTime;
         Dirty(uid, victim);
@@ -279,7 +276,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             case AbductorOrganType.Mindshock: // Mindshock gland arcs electricity four times, which chains
                 ent.Comp.MindshockSpikeUntil = _time.CurTime + TimeSpan.FromSeconds(10);
-                ent.Comp.MindshockWhisperAt = TimeSpan.Zero;
+                ent.Comp.MindshockWhisperAt = ent.Comp.MindshockSpikeUntil + _organCooldowns[AbductorOrganType.Mindshock] - TimeSpan.FromSeconds(5);
                 _electrocution.TryDoElectrocution(uid, uid, 5, TimeSpan.FromSeconds(2), true, ignoreInsulation: true);
                 _stun.TryKnockdown(uid, TimeSpan.FromSeconds(10));
                 _lightning.ShootRandomLightnings(uid, MindshockRange, 2, "AbductorMindshockLightning", 2);
@@ -296,45 +293,81 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnAbductorOrganImplanted(Entity<AbductorOrganComponent> ent, ref SurgeryOrganImplantationCompleted args)
     {
-        if (TryComp<AbductorVictimComponent>(args.Body, out var victim))
-        {
-            victim.Organ = ent.Comp.Organ;
-            Dirty(args.Body, victim);
+        // Only glands in the heart slot should activate. They're heart replacements, after all
+        if (!IsInHeartSlot(ent.Owner))
+            return;
 
-            if (ent.Comp.Organ == AbductorOrganType.Species)
-            {
-                var state = EnsureComp<AbductorSpeciesGlandComponent>(args.Body);
-                CaptureOriginalSpeciesAppearance(args.Body, state);
-            }
+        var hadVictim = HasComp<AbductorVictimComponent>(args.Body);
+        var victim = EnsureComp<AbductorVictimComponent>(args.Body);
+
+        if (!hadVictim)
+            victim.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
+
+        victim.Organ = ent.Comp.Organ;
+
+        if (ent.Comp.Organ == AbductorOrganType.Mindshock)
+        {
+            victim.LastActivation ??= _time.CurTime;
+            var firstPulseAt = victim.LastActivation.Value + _organCooldowns[ent.Comp.Organ];
+            victim.MindshockWhisperAt = firstPulseAt > _time.CurTime ? firstPulseAt - TimeSpan.FromSeconds(5) : _time.CurTime;
+        }
+
+        Dirty(args.Body, victim);
+
+        if (ent.Comp.Organ == AbductorOrganType.Species)
+        {
+            var state = EnsureComp<AbductorSpeciesGlandComponent>(args.Body);
+            CaptureOriginalSpeciesAppearance(args.Body, state);
         }
 
         if (ent.Comp.Organ == AbductorOrganType.Vent)
             AddComp<VentCrawlerComponent>(args.Body);
     }
 
+    private bool IsInHeartSlot(EntityUid organ) =>
+        _containers.TryGetContainingContainer((organ, null, null), out var container)
+        && container.ID == SharedBodySystem.GetOrganContainerId("heart");
+
+    private bool HeartSlotContainsGland(EntityUid body)
+    {
+        if (!TryComp<BodyComponent>(body, out var bodyComp))
+            return false;
+
+        foreach (var (partId, _) in _body.GetBodyChildren(body, bodyComp))
+        {
+            if (_containers.TryGetContainer(partId, SharedBodySystem.GetOrganContainerId("heart"), out var container)
+                && container.ContainedEntities.Any(e => HasComp<AbductorOrganComponent>(e)))
+                return true;
+        }
+
+        return false;
+    }
+
     private void OnAbductorOrganExtracted(Entity<AbductorOrganComponent> ent, ref SurgeryOrganExtracted args)
     {
-        if (TryComp<AbductorVictimComponent>(args.Body, out var victim) && victim.Organ == ent.Comp.Organ)
+        if (!TryComp<AbductorVictimComponent>(args.Body, out var victim)
+            || victim.Organ != ent.Comp.Organ
+            || HeartSlotContainsGland(args.Body))
+            return;
+
+        if (ent.Comp.Organ == AbductorOrganType.Species &&
+            TryComp<AbductorSpeciesGlandComponent>(args.Body, out var state))
         {
-            if (ent.Comp.Organ == AbductorOrganType.Species &&
-                TryComp<AbductorSpeciesGlandComponent>(args.Body, out var state))
-            {
-                if (state.Transformed)
-                    RestoreOriginalSpeciesAppearance(args.Body, state);
+            if (state.Transformed)
+                RestoreOriginalSpeciesAppearance(args.Body, state);
 
-                RemComp<AbductorSpeciesGlandComponent>(args.Body);
-            }
-
-            if (ent.Comp.Organ == AbductorOrganType.Health)
-                victim.HealingInvertedUntil = TimeSpan.Zero;
-
-            victim.NextOvercharge = TimeSpan.Zero;
-            victim.GlandStartTime = TimeSpan.Zero;
-            victim.MindshockSpikeUntil = TimeSpan.Zero;
-            victim.MindshockWhisperAt = TimeSpan.Zero;
-            victim.Organ = AbductorOrganType.None;
-            Dirty(args.Body, victim);
+            RemComp<AbductorSpeciesGlandComponent>(args.Body);
         }
+
+        if (ent.Comp.Organ == AbductorOrganType.Health)
+            victim.HealingInvertedUntil = TimeSpan.Zero;
+
+        victim.NextOvercharge = TimeSpan.Zero;
+        victim.GlandStartTime = TimeSpan.Zero;
+        victim.MindshockSpikeUntil = TimeSpan.Zero;
+        victim.MindshockWhisperAt = TimeSpan.Zero;
+        victim.Organ = AbductorOrganType.None;
+        Dirty(args.Body, victim);
 
         if (ent.Comp.Organ == AbductorOrganType.Vent)
             RemComp<VentCrawlerComponent>(args.Body);

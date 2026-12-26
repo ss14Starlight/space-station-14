@@ -117,9 +117,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (!TryComp<AbductorVictimComponent>(uid, out var victim))
             return;
 
-        if (victim.GlandStartTime == TimeSpan.Zero)
-            ScheduleNextSpeciesChange(uid, _initialDelayDuration);
-
         if (_mobState.IsDead(uid) || _time.CurTime < victim.GlandStartTime)
             return;
 
