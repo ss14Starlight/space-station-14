@@ -31,16 +31,8 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
             if (rotator.GoalRotation == null)
                 continue;
 
-            var target = uid;
-
-            if (TryGetMech(uid, out var mech))
-            {
-                target = mech; // Starlight
-                xform = Transform(mech); // Starlight
-            }
-
             if (_rotate.TryRotateTo(
-                    target,
+                    uid,
                     rotator.GoalRotation.Value,
                     frameTime,
                     rotator.AngleTolerance,

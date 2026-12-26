@@ -21,10 +21,10 @@
             Captain: [ 1, 1 ]
             HeadOfPersonnel: [ 1, 1 ]
 
-            Bartender: [ 2, 3 ]
+            Bartender: [ 3, 3 ]
             Botanist: [ 3, 3 ]
             Chef: [ 2, 2 ]
-            ServiceWorker: [ 3, 4 ]
+            ServiceWorker: [ 4, 4 ]
 
             Janitor: [ 4, 4 ]
             Chaplain: [ 2, 2 ]
@@ -35,8 +35,9 @@
 
             Clown: [ 1, 1 ]
             Mime: [ 1, 1 ]
-            Musician: [ 2, 4 ]
-            Performer: [ 3, 4 ]
+            Musician: [ 4, 4 ]
+            Performer: [ 4, 4 ]
+            Boxer: [ 3, 3 ]
 
             #Engineering
             ChiefEngineer: [ 1, 1 ]
@@ -56,7 +57,7 @@
             #Science
             ResearchDirector: [ 1, 1 ]
             Scientist: [ 5, 5 ]
-            ResearchAssistant: [ 3, 4 ]
+            ResearchAssistant: [ 4, 4 ]
             Roboticist: [ 2, 2 ]
 
             #Security
@@ -64,7 +65,7 @@
             GunnerySergeant: [ 1, 1 ]
             Warden: [ 1, 1 ]
             DutyOfficer: [ 1, 2 ]
-            SecurityOfficer: [ 10, 12 ]
+            SecurityOfficer: [ 12, 12 ]
             SecurityCadet: [ 5, 6 ]
             Brigmedic: [ 2, 2 ]
             Detective: [ 2, 2 ]
@@ -73,7 +74,7 @@
             #Supply
             Quartermaster: [ 1, 1 ]
             MiningSpecialist: [ 4, 4 ]
-            CargoTechnician: [ 6, 7 ]
+            CargoTechnician: [ 7, 7 ]
             MailTech: [ 2, 3 ]
 
             #ITG

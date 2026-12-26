@@ -40,3 +40,20 @@
   texturePath: /Textures/Effects/fire.rsi
   fireStates: 3
   temperature: 800
+
+- type: explosion
+  id: NuclearRoundEnd
+  damagePerIntensity:
+    types:
+      Heat: 5
+      Blunt: 5
+      Piercing: 5
+  tileBreakChance: [0, 0.5, 1]
+  tileBreakIntensity: [0, 10, 30]
+  tileBreakRerollReduction: 20
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+  temperature: 800
+  smokeAmountMultiplier: 2
+  smokeUntilExplosionFinished: true

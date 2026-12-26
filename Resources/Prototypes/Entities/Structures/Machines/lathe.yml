@@ -271,7 +271,6 @@
     - ServiceBoards
     - ScienceBoards
     - CameraBoards
-    - MechBoards
     - ShuttleBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
@@ -319,8 +318,6 @@
     dynamicPacks:
     - Robotics
     - BorgModules
-    - MechParts
-    - MechEquipment
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient

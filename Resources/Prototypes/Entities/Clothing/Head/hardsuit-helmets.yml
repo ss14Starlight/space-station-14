@@ -1228,7 +1228,7 @@
     sprite: Clothing/Head/Hardsuits/clown.rsi
   - type: Clothing
     sprite: Clothing/Head/Hardsuits/clown.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg # Starlight-edit
     unequipSound: /Audio/Effects/Emotes/parp1.ogg
 
 #Mime Hardsuit

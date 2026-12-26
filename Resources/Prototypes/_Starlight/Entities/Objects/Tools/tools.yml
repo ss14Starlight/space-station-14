@@ -1159,6 +1159,7 @@
     heldPrefix: radio
   - type: ThiefUndeterminedBackpack
     toolName: cc-radio-name
+    spawnedStoragePrototype: ClothingBackpackERTSecurity
     maxSelectedSets: 1
     possibleSets:
     - ERTLoadoutSecLaserVanguard

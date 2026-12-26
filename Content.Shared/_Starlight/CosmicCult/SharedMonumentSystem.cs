@@ -2,13 +2,20 @@ using Content.Shared._Starlight.CCVar;
 using Content.Shared._Starlight.CosmicCult.Components;
 using Content.Shared._Starlight.CosmicCult.Prototypes;
 using Content.Shared.Actions;
+using Content.Shared.Interaction;
+using Content.Shared.Popups;
+using Content.Shared.Stacks;
 using Content.Shared.UserInterface;
+using Content.Shared.Verbs;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.CosmicCult;
 
@@ -20,8 +27,11 @@ public abstract partial class SharedMonumentSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
@@ -34,6 +44,8 @@ public abstract partial class SharedMonumentSystem : EntitySystem
         SubscribeLocalEvent<MonumentComponent, InfluenceSelectedMessage>(OnInfluenceSelected);
         SubscribeLocalEvent<MonumentOnDespawnComponent, TimedDespawnEvent>(OnTimedDespawn);
         SubscribeLocalEvent<MonumentCollisionComponent, PreventCollideEvent>(OnPreventCollide);
+        SubscribeLocalEvent<MonumentComponent, InteractUsingEvent>(OnInfuseHeldEntropy);
+        SubscribeLocalEvent<MonumentComponent, GetVerbsEvent<AlternativeVerb>>(AddInfuseEntropyVerb);
     }
 
     private float _influenceCostModifier = 1f; // control via cvar cosmiccult.influence_cost_modifier
@@ -73,6 +85,71 @@ public abstract partial class SharedMonumentSystem : EntitySystem
         if (!_cosmicCult.EntitySeesCult(args.OtherEntity)) // Starlight Edit: Removed ``&& !comp.HasCollision``
             args.Cancelled = true;
     }
+
+    private void AddInfuseEntropyVerb(Entity<MonumentComponent> uid, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanComplexInteract)
+            return;
+        if (TryComp<CosmicCultComponent>(args.User, out var cultComp) && cultComp.EntropyStored > 0)
+        {
+            var user = args.User;
+            AlternativeVerb infuse = new()
+            {
+                Text = Loc.GetString("verb-infuse-entropy"),
+                Message = Loc.GetString("verb-infuse-entropy-description"),
+                Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Starlight/CosmicCult/Icons/objectives.rsi"),"siphon"),
+                Act = () => AddEntropy(uid, (user, cultComp))
+            };
+            args.Verbs.Add(infuse);
+        }
+    }
+
+    private void OnInfuseHeldEntropy(Entity<MonumentComponent> uid, ref InteractUsingEvent args)
+    {
+        if (!HasComp<CosmicEntropyMoteComponent>(args.Used) || !TryComp<CosmicCultComponent>(args.User, out var cultComp) || !uid.Comp.Enabled || args.Handled)
+        {
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cosmiccult-entropy-unavailable"), args.User, args.User);
+            return;
+        }
+        args.Handled = AddEntropy(uid, args.Used, (args.User, cultComp));
+    }
+
+    /// <summary>
+    /// Method for adding the Cultist's internal Entropy to The Monument.
+    /// </summary>
+    private bool AddEntropy(Entity<MonumentComponent> monument, Entity<CosmicCultComponent> cultist)
+    {
+        _audio.PlayPredicted(monument.Comp.InfusionSFX, monument, cultist);
+        _popup.PopupPredicted(Loc.GetString("cosmiccult-entropy-inserted", ("count", cultist.Comp.EntropyStored)), null, monument, cultist);
+        monument.Comp.TotalEntropy += cultist.Comp.EntropyStored;
+        cultist.Comp.EntropyStored = 0;
+        Dirty(cultist, cultist.Comp);
+        Dirty(monument, monument.Comp);
+        AfterInfuse(monument);
+        return true;
+    }
+
+    /// <summary>
+    /// Method for adding itemized Entropy to The Monument.
+    /// </summary>
+    private bool AddEntropy(Entity<MonumentComponent> monument, EntityUid entropy, Entity<CosmicCultComponent> cultist)
+    {
+        var quant = TryComp<StackComponent>(entropy, out var stackComp) ? stackComp.Count : 1;
+        monument.Comp.TotalEntropy += quant;
+        cultist.Comp.EntropyBudget += quant;
+
+        Dirty(cultist, cultist.Comp);
+        Dirty(monument, monument.Comp);
+
+        _audio.PlayPredicted(monument.Comp.InfusionSFX, monument, cultist);
+        QueueDel(entropy);
+        _popup.PopupPredicted(Loc.GetString("cosmiccult-entropy-inserted", ("count", quant)), null, monument, cultist);
+        AfterInfuse(monument);
+        return true;
+    }
+
+    protected virtual void AfterInfuse(Entity<MonumentComponent> monument) { }
 
     private void OnUIOpened(Entity<MonumentComponent> ent, ref BoundUIOpenedEvent args)
     {

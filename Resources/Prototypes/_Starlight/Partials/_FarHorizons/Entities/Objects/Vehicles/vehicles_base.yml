@@ -62,7 +62,6 @@
     hornSound: !Remove
     soundHit: !Remove
   - type: VehicleRide
-    unbuckleDelay: 1
     dismountOnStun: true
     dismountOnKnockdown: true
     riderSpeedAffectsVehicle: true

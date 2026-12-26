@@ -36,9 +36,12 @@ public sealed partial class JammerSystem : SharedJammerSystem
     }
     //Starlight end
 
-    private bool ShouldCancel(EntityUid sourceUid, int frequency)
+    internal bool ShouldCancel(Entity<TransformComponent?> endpoint, int frequency) // Starlight, made internal
     {
-        var source = Transform(sourceUid).Coordinates;
+        if (!Resolve(endpoint, ref endpoint.Comp, false)) // Starlight
+            return false; // Starlight
+
+        var source = endpoint.Comp.Coordinates; // Starlight
         var query = EntityQueryEnumerator<ActiveRadioJammerComponent, RadioJammerComponent, TransformComponent>();
 
         while (query.MoveNext(out var uid, out _, out var jam, out var transform))

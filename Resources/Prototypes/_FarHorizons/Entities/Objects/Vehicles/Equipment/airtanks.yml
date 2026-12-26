@@ -7,7 +7,7 @@
     - type: Item
       storedRotation: 0
     - type: Sprite
-      sprite: Objects/Specific/Mech/mecha_equipment.rsi
+      sprite: _Starlight/Objects/Specific/Mechs/Equipment/mecha_equipment.rsi
       state: mecha_air_tank
     - type: ActivatableUI
       key: enum.SharedGasTankUiKey.Key

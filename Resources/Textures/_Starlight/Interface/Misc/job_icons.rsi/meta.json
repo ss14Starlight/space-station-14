@@ -357,6 +357,10 @@
         {
             "name": "SyndicateScurret",
             "copyright": "baltdev"
+        },
+        {
+            "name": "BloodBoundRecruitable",
+            "copyright": "Ermucat (Harmony Blood Brother icon), modified by DuckManZach for Moff Station: https://github.com/moff-station/moff-station-14/pull/2055"
         }
     ]
 }

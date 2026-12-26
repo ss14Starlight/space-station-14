@@ -31,6 +31,8 @@
   - Maintenance
   - External
   - Cryogenics
+  - Detective
+  - Brigmedic
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]

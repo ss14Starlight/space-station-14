@@ -125,8 +125,8 @@
     - state: icon
   - type: Clothing
     sprite: _Starlight/Admeme/ETO/clothing/armour/etoevahelmet.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
     equipDelay: 1
     unequipDelay: 1
   - type: BreathMask
@@ -165,8 +165,8 @@
     sprite: _Starlight/Admeme/ETO/clothing/armour/etoevasuit.rsi
   - type: Clothing
     sprite: _Starlight/Admeme/ETO/clothing/armour/etoevasuit.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
     equipDelay: 1
     unequipDelay: 1
   - type: ExplosionResistance

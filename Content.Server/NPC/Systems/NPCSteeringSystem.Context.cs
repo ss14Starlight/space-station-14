@@ -577,6 +577,8 @@ public sealed partial class NPCSteeringSystem
 
     #endregion
 
+    // Starlight Disabled Start
+/*
     #region Static Avoidance
 
     /// <summary>
@@ -652,6 +654,8 @@ public sealed partial class NPCSteeringSystem
     }
 
     #endregion
+*/
+    //Starlight Disabled End
 
     #region Dynamic Avoidance
 

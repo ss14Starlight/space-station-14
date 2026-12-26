@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), made by JoeHammad",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mag-1",
+      "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), made by JoeHammad"
+    },
+    {
+      "name": "icon",
+      "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), made by JoeHammad"
+    },
+    {
+      "name": "base",
+      "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), made by JoeHammad"
+    }
+  ]
+}

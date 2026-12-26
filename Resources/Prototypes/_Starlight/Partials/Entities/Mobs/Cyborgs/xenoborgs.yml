@@ -13,21 +13,16 @@
     - !CombineIndex:1 state: borg_e
     - !CombineIndex:2 state: borg_l
   - type: BorgChassis
-    maxModules: 8
     hasMindState: borg_e
     noMindState: borg_e_r
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-      borg_module:
-      - !Index:3 'XenoborgModuleRCD'
-      - !Remove 'BorgModuleRCD'
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
   - type: ShowHealthBars
     damageContainers:
     - IPC
@@ -66,12 +61,10 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
 
 - type: !PartialOnly 'entity'
   id: XenoborgScout
@@ -94,61 +87,57 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleSpaceMovement
 
 - type: !PartialOnly entity
   id: XenoborgStealth
   suffix: Empty Chassis
+  components:
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleChameleonProjector
 
 - type: !PartialOnly entity
   id: XenoborgEngiPrinted
   suffix: Modules, MMI
   components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
-  - type: ContainerFill
-    containers:
-      borg_module:
-      - !Index:3 XenoborgModuleRCD
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleAdvancedTool
+      - XenoborgModuleConstruction
 
 - type: !PartialOnly entity
   id: XenoborgHeavyPrinted
   suffix: Modules, MMI
   components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
 
 - type: !PartialOnly entity
   id: XenoborgScoutPrinted
   suffix: Modules, MMI
   components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleSpaceMovement
 
 - type: !PartialOnly entity
   id: XenoborgStealthPrinted
   suffix: Modules, MMI
   components:
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: DefaultBorgModules
+    modules:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+      - XenoborgModuleChameleonProjector

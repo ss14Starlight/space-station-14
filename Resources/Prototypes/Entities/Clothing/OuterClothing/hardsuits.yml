@@ -852,8 +852,8 @@
     sprite: Clothing/OuterClothing/Hardsuits/cybersun.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Hardsuits/cybersun.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg #starlight
-    unequipSound: /Audio/Mecha/mechmove03.ogg #starlight
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg #starlight
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg #starlight
     equipDelay: 3 #starlight
     unequipDelay: 3 #starlight
   - type: PressureProtection
@@ -882,7 +882,7 @@
   - type: HeldSpeedModifier
   - type: FootstepModifier #starlight
     footstepSoundCollection:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg # Starlight-edit
       params:
         volume: -6
         pitch: 0.7

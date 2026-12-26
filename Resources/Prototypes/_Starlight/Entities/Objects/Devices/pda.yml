@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: BasePDA
+  parent: BaseMedicalPDA
   id: RoboticistPDA
   name: roboticist PDA
   description: Covered in dirt and oil. The screen is covered in something sticky.
@@ -201,6 +201,7 @@
       - NewsReaderCartridge
       - WantedListCartridge
       - NanoChatCartridge
+      - LogProbeCartridge
 
 - type: entity
   parent: BasePDA

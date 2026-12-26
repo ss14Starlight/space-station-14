@@ -1,0 +1,34 @@
+- type: entity
+  parent: BaseAction
+  id: ActionMechCycleEquipment
+  name: Cycle equipment
+  description: Select next installed equipment.
+  components:
+  - type: Action
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_mech.rsi
+      state: mech_cycle_equip_off
+    iconOn:
+      sprite: _Starlight/Interface/Actions/actions_mech.rsi
+      state: mech_cycle_equip_on
+    checkCanInteract: false
+    useDelay: 0.5
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:MechCycleEquipmentActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionMechEject
+  name: Eject
+  description: Climb out of mech.
+  components:
+  - type: Action
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_mech.rsi
+      state: mech_eject
+    checkCanInteract: false
+    priority: -1
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:MechEjectActionEvent

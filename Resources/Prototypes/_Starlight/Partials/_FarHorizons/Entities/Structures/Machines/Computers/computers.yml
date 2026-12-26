@@ -1,0 +1,15 @@
+- type: !PartialOnly entity
+  id: NuclearReactorMonitor
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+
+- type: !PartialOnly entity
+  id: GasTurbineMonitor
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

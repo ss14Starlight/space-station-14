@@ -183,7 +183,7 @@ public sealed class HumanoidBodyEditorBackend : IBodyEditorBackend
 
         var onlyWhitelisted = _points.TryGetValue(category, out var points) && points.OnlyWhitelisted;
         var def = _defs.GetValueOrDefault(group.Id.Split('|')[0]);
-        return [.. _markings.MarkingsByCategoryAndSpeciesAndSex(category, _profile.Species, _profile.Sex).Values
+        return [.. _markings.MarkingsByCategoryAndSpeciesAndTraitsAndSex(category, _profile.Species, _profile.Sex, _profile.TraitPreferences).Values
             .Where(m => !onlyWhitelisted || m.SpeciesRestrictions?.Contains(_profile.Species) == true)
             .Where(m => def == null || def.Categories.Length > 1 || def.Layers.Contains(m.BodyPart))
             .OrderBy(m => Loc.GetString($"marking-{m.ID}"))];

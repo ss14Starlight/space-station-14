@@ -1,0 +1,7 @@
+- type: construction
+  id: OreBox
+  graph: OreBox
+  startNode: start
+  targetNode: orebox
+  category: construction-category-storage
+  objectType: Structure

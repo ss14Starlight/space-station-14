@@ -1,0 +1,82 @@
+- type: latheCategory
+  id: Mech
+  name: lathe-category-mechs
+
+- type: latheRecipe
+  abstract: true
+  id: BaseMechPartRecipe
+  categories:
+  - Mech
+  completetime: 10
+
+- type: latheRecipe
+  abstract: true
+  parent: BaseMechPartRecipe
+  id: BaseRipleyLimbRecipe
+  materials:
+    Steel: 1000
+    Glass: 750
+
+- type: latheRecipe
+  abstract: true
+  id: BaseMechEquipmentRecipe
+  categories:
+  - Mech
+  completetime: 10
+
+- type: latheRecipe
+  abstract: true
+  parent: BaseGoldCircuitboardRecipe
+  id: BaseMechBoardRecipe
+  categories:
+  - Mech
+
+# Ripley
+
+- type: latheRecipe
+  parent: BaseMechPartRecipe
+  id: RipleyHarness
+  result: RipleyHarness
+  materials:
+    Steel: 1500
+    Glass: 1200
+
+- type: latheRecipe
+  parent: BaseRipleyLimbRecipe
+  id: RipleyLArm
+  result: RipleyLArm
+
+- type: latheRecipe
+  parent: BaseRipleyLimbRecipe
+  id: RipleyRArm
+  result: RipleyRArm
+
+- type: latheRecipe
+  parent: BaseRipleyLimbRecipe
+  id: RipleyLLeg
+  result: RipleyLLeg
+
+- type: latheRecipe
+  parent: BaseRipleyLimbRecipe
+  id: RipleyRLeg
+  result: RipleyRLeg
+
+- type: latheRecipe
+  parent: BaseMechBoardRecipe
+  id: RipleyCentralElectronics
+  result: RipleyCentralElectronics
+
+- type: latheRecipe
+  parent: BaseMechBoardRecipe
+  id: RipleyPeripheralsElectronics
+  result: RipleyPeripheralsElectronics
+
+# Equipment
+
+- type: latheRecipe
+  parent: BaseMechEquipmentRecipe
+  id: MechEquipmentClamp
+  result: MechEquipmentClamp
+  materials:
+    Steel: 1000
+    Plastic: 300

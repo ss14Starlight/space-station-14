@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Bluespace;
 using Content.Server.Actions;
 using Content.Server.AlertLevel;
 using Content.Server.Audio;
@@ -90,6 +91,15 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
             return;
         if (cult.Comp.CurrentTier > 1 && !_random.Prob(0.5f))
             Spawn(_cosmicEchoVfx, Transform(uid).Coordinates);
+    }
+
+    protected override void AfterPress(Entity<CosmicCultComponent> uid)
+        => MalignEcho(uid);
+
+    protected override void ShuntFromNullSpace(EntityUid target)
+    {
+        var ev = new NullSpaceShuntEvent();
+        RaiseLocalEvent(target, ref ev);
     }
 
     #region Housekeeping

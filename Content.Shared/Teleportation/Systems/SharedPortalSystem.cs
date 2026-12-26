@@ -35,7 +35,6 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedJointSystem _joints = default!;
-    [Dependency] private EntityQuery<PortalBlacklistComponent> _portalBlacklistQuery; // Moffstation - Portal Blacklist
 
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
@@ -98,33 +97,10 @@ public abstract partial class SharedPortalSystem : EntitySystem
         if (Transform(subject).Anchored)
             return;
 
-        // Starlight - OnAttemptPortalEvent - Start
-        var ev = new OnAttemptPortalEvent(subject);
-        RaiseLocalEvent(ent.Owner, ev);
-
-        if (ev.Cancelled)
+        if (ShouldSkipPortalContact(ent, subject) || !CanTraversePortal(ent, subject)) // Starlight
             return;
-        // Starlight - OnAttemptPortalEvent - End
 
-        // Moffstation - Begin
-        if (_portalBlacklistQuery.HasComp(subject))
-            return;
-        // Moffstation - End
-
-        // break pulls before portal enter so we don't break shit
-        if (TryComp<PullableComponent>(subject, out var pullable) && pullable.BeingPulled)
-        {
-            _pulling.TryStopPull(subject, pullable);
-        }
-
-        if (TryComp<PullerComponent>(subject, out var pullerComp)
-            && TryComp<PullableComponent>(pullerComp.Pulling, out var subjectPulling))
-        {
-            _pulling.TryStopPull(pullerComp.Pulling.Value, subjectPulling);
-        }
-
-        // also break grapple joints
-        _joints.RemoveJoint(subject, SharedGrapplingGunSystem.GrapplingJoint);
+        BreakPortalConnections(subject); // Starlight
 
         // if they came from another portal, just return and wait for them to exit the portal
         if (HasComp<PortalTimeoutComponent>(subject))
@@ -252,6 +228,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         LogTeleport(ent, subject, Transform(subject).Coordinates, target);
 
+        TeleportTowPartner(ent, subject, target); // Starlight
         _transform.SetCoordinates(subject, target);
 
         if (!playSound)

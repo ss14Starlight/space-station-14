@@ -54,7 +54,13 @@ namespace Content.Server.GameTicking
 
                     // Make the player actually join the game.
                     // timer time must be > tick length
-                    Timer.Spawn(0, () => _playerManager.JoinGame(args.Session));
+                    // Starlight-start
+                    Timer.Spawn(0, () =>
+                    {
+                        if (session.Status == SessionStatus.Connected)
+                            _playerManager.JoinGame(session);
+                    });
+                    // Starlight-end
 
                     var record = await _db.GetPlayerRecordByUserId(args.Session.UserId);
                     var firstConnection = record != null &&
