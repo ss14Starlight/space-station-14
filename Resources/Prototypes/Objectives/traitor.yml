@@ -438,7 +438,7 @@
 - type: entity
   parent: [BaseTraitorObjective, BaseCounterObjective]
   id: MailFraudObjective
-  description: We're interested in Nanotrasen's correspondence. Letter opener not provided.
+  description: We're interested in NanoTrasen's correspondence. Letter opener not provided.
   components:
   - type: Objective
     difficulty: 0.5

@@ -1,319 +1,4 @@
 Entries:
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Engi Xenoborg nanite gun module that heals friends and poisons foes. By Thug.
-    type: Add
-  id: 411203
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg fire laser gun module that shoots 3 flaming beams. By August Sun.
-    type: Add
-  id: 411204
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg guided missile launcher module that shoots a tracking rocket. By Samuka.
-    type: Add
-  id: 411205
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg rocket launcher module that shoots destructive rockets. By Beck.
-    type: Add
-  id: 411206
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Heavy Xenoborg radiation module that passively irradiates nearby entities. By August Sun.
-    type: Add
-  id: 411207
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Scout Xenoborg bio knife module that allows you to deal poison damage to entities with specific metabolizers. By Beck.
-    type: Add
-  id: 411208
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: The recipes to make xenoborg chassis and xenoborg modules now uses xenoborg crystals instead of normal materials.
-    type: Tweak
-  id: 411209
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: The oil gun now ignites on melee hit.
-    type: Tweak
-  id: 411210
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: SubXenoborg can now only show up as a subgamemode in Dynamic, NukeOps, and Zombies.
-    type: Tweak
-  id: 411211
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Removed Wizard Duel from rotation. (And removed Brighteye from the AllAtOnce gamemodes finally...).
-    type: Remove
-  id: 411212
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: wonderfulnewwworld, Samuka, iaada, ThatGuyUSA, Beck Thompson, August Sun, YoungThugSS14, jckspjf, teapoterror, Johnny
-  changes:
-  - message: Specific Xenoborg modules are now mutually exclusive with one-another.
-    type: Fix
-  id: 411213
-  time: '2026-12-06T22:23:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7681
-- author: Swonki
-  changes:
-  - message: Salvage lead now requires 10 hours of specialist time.
-    type: Tweak
-  id: 411214
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: Swonki
-  changes:
-  - message: Salvage medic now requires 2.5 hours of chemist time.
-    type: Tweak
-  id: 411215
-  time: '2026-12-06T22:51:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7726
-- author: OJG
-  changes:
-  - message: (Refinery) Gunnery sergeant.
-    type: Add
-  id: 411216
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Station goals console.
-    type: Add
-  id: 411217
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) More cell chargers.
-    type: Add
-  id: 411218
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Breaking News Console.
-    type: Add
-  id: 411219
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Updated station radio equipment.
-    type: Tweak
-  id: 411220
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: OJG
-  changes:
-  - message: (Refinery) Rearranged lights and cameras in the AI core.
-    type: Tweak
-  id: 411221
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: Every source of EMP now has power value attached to it.
-    type: Add
-  id: 411222
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP damage that inorganic body parts take (neocyte, IPC, cybernetics) now deal damage proportional to that limb.
-    type: Add
-  id: 411223
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP strength now modifies damage dealt by square root of its value (strength 9 EMP deals 3x the damage of strength 1 EMP).
-    type: Tweak
-  id: 411224
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP effects on humanoids now require specific strength to trigger. Glitching on eyes happen on any level, but blindness only starting from 6. Slowdown on legs will happen at 4, but knockdown only at 8 (3 and 7 for IPC). Items will drop from hand at 5..
-    type: Tweak
-  id: 411225
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP chem reaction has 0.5 strength per 1u of uranium used, rounded up, with hard cap at 10.
-    type: Tweak
-  id: 411226
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP grenades have strength of 10, projectile grenades/ion rifles - 8, Ling scream - 6, EMP implant/ninja suit/zeus fist - 5.
-    type: Tweak
-  id: 411227
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: Add inspect text showing EMP strength to grenades, projectile grenades and ion rifles. Add description text showing EMP strength to ling scream.
-    type: Tweak
-  id: 411228
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) The Psychologist and Gunnery Sergeant have made their way to Bagel Station.
-    type: Add
-  id: 411229
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added Station goals.
-    type: Add
-  id: 411230
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added new radio host equipment.
-    type: Add
-  id: 411231
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added janicart, a security scooter, and 2 command scooters for Captain & NT Rep.
-    type: Add
-  id: 411232
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Added breaking news console.
-    type: Add
-  id: 411233
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Virologist locker.
-    type: Add
-  id: 411234
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: The AI Eye no longer unintentionally casts a glow around it when "light bounce" is enabled in the graphics options.
-    type: Fix
-  id: 411235
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Changed the default light bounce quality from 12 to 8, as these look largely identical but wins back some performance.
-    type: Tweak
-  id: 411236
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Added a warning to the "light bounce" and "coloured bounce light" graphics options to indicate they may have a large impact on framerate.
-    type: Tweak
-  id: 411237
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
-- author: redmushie
-  changes:
-  - message: (Fland) Gas containments now contain the correct gases.
-    type: Fix
-  id: 411238
-  time: '2026-12-07T18:06:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7737
-- author: redmushie
-  changes:
-  - message: (Fland) SM room now comes with no atmosphere on map load.
-    type: Fix
-  id: 411239
-  time: '2026-12-07T18:06:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7737
-- author: Floximo
-  changes:
-  - message: A rare bug, of pipes and power lines not connecting, was finally fixed.
-    type: Fix
-  id: 411240
-  time: '2026-12-07T18:34:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7742
-- author: Darius
-  changes:
-  - message: (Prism) Added station goals computer.
-    type: Add
-  id: 411241
-  time: '2026-12-07T21:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7734
-- author: Darius
-  changes:
-  - message: (Prism) Tweaked bridge computers layout, better grouping related consoles.
-    type: Tweak
-  id: 411242
-  time: '2026-12-07T21:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7734
-- author: hermitsabee
-  changes:
-  - message: Added the syndicate synthesizer, an alternative super synthesizer that can be acquired from the traitor uplink for 2 TC.
-    type: Add
-  id: 411243
-  time: '2026-12-07T21:47:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7723
-- author: GooeySuuey
-  changes:
-  - message: Changed Anomaly Spawn Rate from very high to moderate for KesslerCascade.
-    type: Tweak
-  id: 411244
-  time: '2026-12-08T09:01:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7748
-- author: Rinary
-  changes:
-  - message: Fixed weird artifacts from new foam effects.
-    type: Fix
-  id: 411245
-  time: '2026-12-08T09:01:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7746
-- author: Teddiousbear
-  changes:
-  - message: Numerous new NTNC Ghost Roles.
-    type: Add
-  id: 411246
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
-- author: Teddiousbear
-  changes:
-  - message: adjusted in pocket protection to NTNC rig.
-    type: Tweak
-  id: 411247
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
 - author: Teddiousbear
   changes:
   - message: adjusted loophole logic in NTNC Borg lawset.
@@ -2799,4 +2484,319 @@ Entries:
   id: 411602
   time: '2026-12-25T16:35:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7974
+- author: Swonki
+  changes:
+  - message: NPC's should no longer jiggle in place as frequently when trying to path.
+    type: Fix
+  id: 411603
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: Swonki
+  changes:
+  - message: NPC's can fight back against prop blocking more effectively.
+    type: Fix
+  id: 411604
+  time: '2026-12-25T20:30:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7977
+- author: HartLys
+  changes:
+  - message: ATS Hijack objective disabled.
+    type: Remove
+  id: 411605
+  time: '2026-12-25T20:30:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7968
+- author: Swonki
+  changes:
+  - message: Hive exped spawn rates, mob budget, and retreat behaviours.
+    type: Tweak
+  id: 411606
+  time: '2026-12-25T20:30:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7978
+- author: Swonki
+  changes:
+  - message: Carp no longer spawn on abyssal.
+    type: Tweak
+  id: 411607
+  time: '2026-12-25T21:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7931
+- author: Swonki
+  changes:
+  - message: Carp expeds now generate minnows and dragons more frequently.
+    type: Tweak
+  id: 411608
+  time: '2026-12-25T21:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7931
+- author: en2que
+  changes:
+  - message: Hyperzine's healing effect now also works while in softcrit rather than only in crit.
+    type: Tweak
+  id: 411609
+  time: '2026-12-25T21:51:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7961
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Abductors can now teleport themselves back to the shuttle while dead; this is prevented if they are currently stunned or cuffed.
+    type: Fix
+  id: 411610
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed the "Mark" action on the abductor camera console being non-functional. This action as designed lets an abductor remotely mark another abductor using a gizmo in their pocket, then teleport them. This teleport like a normal gizmo teleport, meaning it is prevented while dead (but not while stunned or cuffed).
+    type: Fix
+  id: 411611
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed agent vest sprite disappearing while equipped if the mode was changed.
+    type: Fix
+  id: 411612
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a new "Observe ally" action to the abductor camera console, allowing abductors to quickly teleport their camera eye to another abductor or another abductor camera eye.
+    type: Add
+  id: 411613
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a line to the gizmo and agent vest description stating whether someone is marked (as well as whom) and if the vest is locked or unlocked. This information is obscured to non-abductors (it's alien technology, who knows what those lights are for?).
+    type: Add
+  id: 411614
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Description tweaks on various abductor abilities to make them more clear.
+    type: Tweak
+  id: 411615
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Beacons in the abductor camera console are now sorted by color (essentially by department) and then alphabetically.
+    type: Tweak
+  id: 411616
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Better clarification in the abductor console what linking the agent vest actually does, as well as what locking does. Locking now plays sounds when locking/unlocking.
+    type: Tweak
+  id: 411617
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Locked agent vests are now dropped when the abductor wearing it is gibbed.
+    type: Tweak
+  id: 411618
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Authentication disruptor and emag interactions for the agent vest. Using an authentication disruptor unlocks a locked vest and severs its connection to the abductor console so it can't be remotely re-locked. Emagging toggles it between combat and stealth modes.
+    type: Tweak
+  id: 411619
+  time: '2026-12-25T22:09:35.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7896
+- author: JustMyselfUwU
+  changes:
+  - message: Added the ability to slap people when holding gloves.
+    type: Add
+  id: 411620
+  time: '2026-12-25T22:09:38.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7918
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Kitchen can no longer throw away stuff, because theres a dinner vend thing in the way now.
+    type: Tweak
+  id: 411621
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Paramedic now has a locker.
+    type: Add
+  id: 411622
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Hops office now has a clothing lathe thing that i forgot the name of.
+    type: Tweak
+  id: 411623
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Hop can no longer call two people at once via holopad.
+    type: Fix
+  id: 411624
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: Johnny
+  changes:
+  - message: The gamma armoury has been reworked to host different items, a different layout, and some signs because yes.
+    type: Tweak
+  id: 411625
+  time: '2026-12-26T06:32:20.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7969
+- author: Romero/Littlemen
+  changes:
+  - message: The science crossbow, a well known and loved crossbow, craftable.
+    type: Add
+  id: 411626
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Romero/Littlemen
+  changes:
+  - message: The slicer, a makeshift weapons using saw blade disks as ammo.
+    type: Add
+  id: 411627
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Romero/Littlemen
+  changes:
+  - message: makeshift and improvised revolver.
+    type: Remove
+  id: 411628
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Scarlet lightweaver, DocMoth.
+  changes:
+  - message: Added a western dragon as a boss to replace the planet dwelling space dragon PART1.
+    type: Add
+  id: 411629
+  time: '2026-12-26T13:28:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7971
+- author: Floximo
+  changes:
+  - message: Remote Control supports now the use of mechs and vehicles.
+    type: Add
+  id: 411630
+  time: '2026-12-26T13:28:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7775
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Improved particle performance.
+    type: Tweak
+  id: 411631
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Fixed particles and trails disappearing when their emitter went off-screen.
+    type: Fix
+  id: 411632
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: wonderfulnewworld, TrixxedHeart
+  changes:
+  - message: Fixed finite particle emitters failing to expire if they were off-screen.
+    type: Fix
+  id: 411633
+  time: '2026-12-26T13:52:26.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise plasma fires.
+    type: Add
+  id: 411634
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise tritium fires.
+    type: Add
+  id: 411635
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise hydrogen fires.
+    type: Add
+  id: 411636
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise reagent fires.
+    type: Add
+  id: 411637
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Added sweet kicks to the ERT area to ride off into the sunset.
+    type: Add
+  id: 411638
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) More materials and stuff for science.
+    type: Add
+  id: 411639
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Ripley for the cargo.
+    type: Add
+  id: 411640
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Explosive mines were kinda crazy, they arent a problem anymore.
+    type: Remove
+  id: 411641
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Moved the turret at the front and added another to the exit hallways.
+    type: Tweak
+  id: 411642
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) The syndies smuggled in an entire two story apartment, yet only got an extra rooms worth of space.
+    type: Tweak
+  id: 411643
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Shitsec can now close the shutters to your cells, rejoice or be put in prison.
+    type: Tweak
+  id: 411644
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Healium has been replaced due to being inefficient and sucky at its job, instead being taken over by the best riot control gas available.
+    type: Tweak
+  id: 411645
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't split stacks in your hands.
+    type: Fix
+  id: 411646
+  time: '2026-12-26T19:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7811
+- author: Rinary
+  changes:
+  - message: Fixed bug when Round-end crew statistics counted not only crew who actually evacuated.
+    type: Fix
+  id: 411647
+  time: '2026-12-26T19:41:20.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7802
 Order: -1

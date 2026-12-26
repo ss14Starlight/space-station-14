@@ -1,0 +1,12 @@
+# SpillBehavior needs the food solution to survive the first tick of ground fire.
+- type: !PartialOnly entity
+  id: Legg
+  components:
+  - type: !Remove SolutionContainerManager
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 6
+      reagents:
+      - ReagentId: Egg
+        Quantity: 6

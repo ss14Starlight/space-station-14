@@ -50,7 +50,7 @@
 - type: !PartialOnly weightedRandom
   id: TraitorObjectiveGroupOther
   weights:
-    MailFraudObjective: !Remove
+    HijackTradeStationObjective: !Remove
 
 - type: !PartialOnly weightedRandom
   id: ThiefObjectiveGroupCollection
