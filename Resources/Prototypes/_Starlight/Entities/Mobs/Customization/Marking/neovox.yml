@@ -1,0 +1,64 @@
+
+
+- type: marking
+  id: NeoVoxLEDFace
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: face
+
+- type: marking
+  id: NeoVoxLEDAllSeeing
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: all-seeing
+
+- type: marking
+  id: NeoVoxLEDCross
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: cross
+
+- type: marking
+  id: NeoVoxLEDOmniscient
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: omniscient
+
+- type: marking
+  id: NeoVoxLEDSmallEyes
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: small-eyes
+
+- type: marking
+  id: NeoVoxLEDThirdEye
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: third-eye
+
+- type: marking
+  id: NeoVoxLEDVisor
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoVox]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Proto-Vox/led_shapes_face.rsi
+    state: visor
