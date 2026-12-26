@@ -2100,6 +2100,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
             playerUid = remoteEntity; // Starlight
         }
 
+        // Starlight - start
+        if (!_net.IsClient &&
+            remoteControlCheck.RemoteEntity is null &&
+            !CheckStorageUiRange(storageUid.Value, controllerUid))
+            return false;
+        // Starlight - end
+
         if (!TryComp(playerUid, out HandsComponent? hands) || hands.Count == 0)
             return false;
 
@@ -2113,6 +2120,32 @@ public abstract partial class SharedStorageSystem : EntitySystem
         storage = new(storageUid.Value, storageComp);
         return true;
     }
+
+    #region Starlight
+    private bool CheckStorageUiRange(EntityUid storage, EntityUid actor)
+    {
+        if (!UI.TryGetInterfaceData(storage, StorageComponent.StorageUiKey.Key, out var data) ||
+            !TryComp(storage, out TransformComponent? storageXform) ||
+            !TryComp(actor, out TransformComponent? actorXform))
+            return false;
+
+        var uiEntity = (storage, storageXform!);
+        var userEntity = (actor, actorXform!);
+
+        if (data.InteractionRange <= 0f)
+            return _interactionSystem.IsAccessible(userEntity, uiEntity);
+
+        var checkRange = new BoundUserInterfaceCheckRangeEvent(
+            uiEntity,
+            StorageComponent.StorageUiKey.Key,
+            data,
+            userEntity);
+        RaiseLocalEvent(storage, ref checkRange, true);
+
+        return checkRange.Result == BoundUserInterfaceRangeResult.Pass ||
+            HasComp<IgnoreUIRangeComponent>(actor);
+    }
+    #endregion Starlight
 
     private bool ValidateInput(EntitySessionEventArgs args,
         NetEntity netStorage,
