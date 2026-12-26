@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: (Bagel) Added Station goals.
-    type: Add
-  id: 411230
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
   - message: (Bagel) Added new radio host equipment.
     type: Add
   id: 411231
@@ -2799,4 +2792,11 @@ Entries:
   id: 411629
   time: '2026-12-26T13:28:40.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7971
+- author: Floximo
+  changes:
+  - message: Remote Control supports now the use of mechs and vehicles.
+    type: Add
+  id: 411630
+  time: '2026-12-26T13:28:43.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7775
 Order: -1
