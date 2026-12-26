@@ -1,60 +1,4 @@
 Entries:
-- author: redmushie
-  changes:
-  - message: (Fland) Gas containments now contain the correct gases.
-    type: Fix
-  id: 411238
-  time: '2026-12-07T18:06:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7737
-- author: redmushie
-  changes:
-  - message: (Fland) SM room now comes with no atmosphere on map load.
-    type: Fix
-  id: 411239
-  time: '2026-12-07T18:06:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7737
-- author: Floximo
-  changes:
-  - message: A rare bug, of pipes and power lines not connecting, was finally fixed.
-    type: Fix
-  id: 411240
-  time: '2026-12-07T18:34:11.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7742
-- author: Darius
-  changes:
-  - message: (Prism) Added station goals computer.
-    type: Add
-  id: 411241
-  time: '2026-12-07T21:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7734
-- author: Darius
-  changes:
-  - message: (Prism) Tweaked bridge computers layout, better grouping related consoles.
-    type: Tweak
-  id: 411242
-  time: '2026-12-07T21:22:24.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7734
-- author: hermitsabee
-  changes:
-  - message: Added the syndicate synthesizer, an alternative super synthesizer that can be acquired from the traitor uplink for 2 TC.
-    type: Add
-  id: 411243
-  time: '2026-12-07T21:47:29.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7723
-- author: GooeySuuey
-  changes:
-  - message: Changed Anomaly Spawn Rate from very high to moderate for KesslerCascade.
-    type: Tweak
-  id: 411244
-  time: '2026-12-08T09:01:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7748
-- author: Rinary
-  changes:
-  - message: Fixed weird artifacts from new foam effects.
-    type: Fix
-  id: 411245
-  time: '2026-12-08T09:01:43.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7746
 - author: Teddiousbear
   changes:
   - message: Numerous new NTNC Ghost Roles.
@@ -2799,4 +2743,60 @@ Entries:
   id: 411637
   time: '2026-12-26T14:13:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Added sweet kicks to the ERT area to ride off into the sunset.
+    type: Add
+  id: 411638
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) More materials and stuff for science.
+    type: Add
+  id: 411639
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Ripley for the cargo.
+    type: Add
+  id: 411640
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Explosive mines were kinda crazy, they arent a problem anymore.
+    type: Remove
+  id: 411641
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Moved the turret at the front and added another to the exit hallways.
+    type: Tweak
+  id: 411642
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) The syndies smuggled in an entire two story apartment, yet only got an extra rooms worth of space.
+    type: Tweak
+  id: 411643
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Shitsec can now close the shutters to your cells, rejoice or be put in prison.
+    type: Tweak
+  id: 411644
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Johnny
+  changes:
+  - message: (CC-SC17) Healium has been replaced due to being inefficient and sucky at its job, instead being taken over by the best riot control gas available.
+    type: Tweak
+  id: 411645
+  time: '2026-12-26T19:00:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7947
 Order: -1
