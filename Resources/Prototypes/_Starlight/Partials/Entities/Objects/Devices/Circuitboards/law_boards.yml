@@ -8,6 +8,7 @@
 
 - type: !PartialOnly entity
   id: NTDefaultCircuitBoard
+  name: law board (NT Standard) # NT Default -> NT Standard
   description: !Remove # Removed for Dynamic Description
 
 - type: !PartialOnly entity
