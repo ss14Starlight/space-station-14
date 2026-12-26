@@ -21,6 +21,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         InitializeActions();
         InitializeGizmo();
         InitializeConsole();
+        InitializeObserve();
         InitializeOrgans();
         InitializeVest();
         InitializeExtractor();

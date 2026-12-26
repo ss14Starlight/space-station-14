@@ -137,6 +137,7 @@
     - ActionExitConsole
     - ActionSendYourself
     - ActionGizmoMark
+    - ActionAbductorObserveAlly
   - type: ActivatableUI
     key: enum.RemoteEyeUIKey.Key
   - type: UserInterface
