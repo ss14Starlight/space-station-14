@@ -122,7 +122,8 @@ public sealed class RemoteControlConsoleTest : GameTest
 
     [TestCase("PlushieRouny")]
     [TestCase("PlushieFlox")]
-    public async Task RemoteControlCanConnectToMobileEntityByChannel(string plushiePrototype)
+    [TestCase("MobSupplyBot")]
+    public async Task RemoteControlCanConnectToMobileEntityByChannel(string prototypeId)
     {
         EntityUid? map = null;
         EntityUid remote = default;
@@ -152,24 +153,24 @@ public sealed class RemoteControlConsoleTest : GameTest
                 var mapSystem = Server.System<SharedMapSystem>();
                 map = mapSystem.CreateMap(out var mapId);
                 var coordinates = new MapCoordinates(0, 0, mapId);
-                remote = SEntMan.SpawnEntity(plushiePrototype, coordinates);
-                secondRemote = SEntMan.SpawnEntity("PlushieRouny", coordinates);
-                var dynamicBrainEntity = SEntMan.SpawnEntity(null, coordinates);
+                remote = SEntMan.Spawn(prototypeId, coordinates);
+                secondRemote = SEntMan.Spawn("PlushieRouny", coordinates);
+                var dynamicBrainEntity = SEntMan.Spawn(null, coordinates);
                 var dynamicBrain = SEntMan.AddComponent<RemoteControlBrainComponent>(dynamicBrainEntity);
                 brainSystem = Server.System<RemoteControlBrainSystem>();
                 var collisionChannel = RemoteControlChannel.ChannelCount - 1;
                 while (brainSystem.TryGetBrain(collisionChannel, out _))
                     collisionChannel--;
 
-                var firstCollisionBrainEntity = SEntMan.SpawnEntity(null, coordinates);
-                var secondCollisionBrainEntity = SEntMan.SpawnEntity(null, coordinates);
+                var firstCollisionBrainEntity = SEntMan.Spawn(null, coordinates);
+                var secondCollisionBrainEntity = SEntMan.Spawn(null, coordinates);
                 var firstCollisionBrain = new RemoteControlBrainComponent { Channel = collisionChannel };
                 var secondCollisionBrain = new RemoteControlBrainComponent { Channel = collisionChannel };
                 SEntMan.AddComponent(firstCollisionBrainEntity, firstCollisionBrain);
                 SEntMan.AddComponent(secondCollisionBrainEntity, secondCollisionBrain);
 
-                consoleUid = SEntMan.SpawnEntity("RemoteControlConsole", coordinates);
-                controller = SEntMan.SpawnEntity("MobHuman", coordinates);
+                consoleUid = SEntMan.Spawn("RemoteControlConsole", coordinates);
+                controller = SEntMan.Spawn("MobHuman", coordinates);
                 console = SEntMan.GetComponent<RemoteControlConsoleComponent>(consoleUid);
                 remoteBrain = SEntMan.GetComponent<RemoteControlBrainComponent>(remote);
                 secondRemoteBrain = SEntMan.GetComponent<RemoteControlBrainComponent>(secondRemote);
