@@ -1,3 +1,10 @@
 - type: listing
   id: UplinkClothingEyesHudSyndicate
   icon: { sprite: Clothing/Eyes/Hud/synd.rsi, state: icon }
+
+- type: !PartialOnly listing
+  id: uplinkRiggedBoxingGloves
+  cost:
+   Telecrystal: 4 # Starlight
+  categories:
+  - UplinkWeaponry
