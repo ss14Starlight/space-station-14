@@ -58,6 +58,9 @@ public sealed class StorageTest : GameTest
         });
     }
 
+    // Starlight-start
+    // StorageFill is fully migrated to EntityTableContainerFill and the component is disabled, so these tests are disabled too.
+    /*
     [Test]
     public async Task TestStorageFillPrototypes()
     {
@@ -242,6 +245,8 @@ public sealed class StorageTest : GameTest
 
         return totalSize + groups.Values.Sum();
     }
+    */
+    // Starlight-end
 
     /// <summary>
     /// Tests that prototypes are not using multiple container fill components at the same time.
@@ -256,14 +261,16 @@ public sealed class StorageTest : GameTest
         {
             foreach (var (proto, fill) in pair.GetPrototypesWithComponent<EntityTableContainerFillComponent>())
             {
-                Assert.That(!proto.HasComponent<StorageFillComponent>(compFact), $"Prototype {proto.ID} has both {nameof(EntityTableContainerFillComponent)} and {nameof(StorageFillComponent)}.");
+                // Assert.That(!proto.HasComponent<StorageFillComponent>(compFact), $"Prototype {proto.ID} has both {nameof(EntityTableContainerFillComponent)} and {nameof(StorageFillComponent)}."); // Starlight-edit
                 Assert.That(!proto.HasComponent<ContainerFillComponent>(compFact), $"Prototype {proto.ID} has both {nameof(EntityTableContainerFillComponent)} and {nameof(ContainerFillComponent)}.");
             }
 
-            foreach (var (proto, fill) in pair.GetPrototypesWithComponent<ContainerFillComponent>())
-            {
-                Assert.That(!proto.HasComponent<StorageFillComponent>(compFact), $"Prototype {proto.ID} has both {nameof(ContainerFillComponent)} and {nameof(StorageFillComponent)}.");
-            }
+            // Starlight-start
+            // foreach (var (proto, fill) in pair.GetPrototypesWithComponent<ContainerFillComponent>())
+            // {
+                // Assert.That(!proto.HasComponent<StorageFillComponent>(compFact), $"Prototype {proto.ID} has both {nameof(ContainerFillComponent)} and {nameof(StorageFillComponent)}.");
+            // }
+            // Starlight-end
         });
     }
 }

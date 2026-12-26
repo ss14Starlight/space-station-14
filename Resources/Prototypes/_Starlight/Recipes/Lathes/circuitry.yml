@@ -195,6 +195,42 @@
     Gold: 1000
     Silver: 500
 
+# Puppetmaster
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: PuppetmasterCircuitBoard
+  description: lawboard-generic-lathe-description
+  result: PuppetmasterCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
+# Author
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: AuthorCircuitBoard
+  description: lawboard-generic-lathe-description
+  result: AuthorCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
+# Lighthouse
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: LighthouseCircuitBoard
+  description: lawboard-generic-lathe-description
+  result: LighthouseCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
 - type: latheRecipe
   parent: [ BaseCheapElectronicsRecipe, BaseCircuitryRecipeCategory ]
   id: WallmountMassScannerElectronics

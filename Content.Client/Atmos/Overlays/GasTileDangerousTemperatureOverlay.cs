@@ -37,6 +37,7 @@ public sealed partial class GasTileDangerousTemperatureOverlay : Overlay
     public GasTileDangerousTemperatureOverlay()
     {
         IoCManager.InjectDependencies(this);
+        InitializeStarlight(); // Starlight
         _mapSys = _entManager.System<SharedMapSystem>();
         _xformSys = _entManager.System<SharedTransformSystem>();
 
@@ -146,6 +147,9 @@ public sealed partial class GasTileDangerousTemperatureOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer) || !_isActiveForViewer(viewer)) // Starlight
+            return false;
+
         if (args.MapId == MapId.Nullspace)
             return false;
 

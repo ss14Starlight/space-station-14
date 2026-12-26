@@ -12,7 +12,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Numerics;
-using static Robust.Client.Placement.PlacementManager;
+using static Robust.Client.Placement.PlacementSystem; // Starlight-edit
 
 namespace Content.Client.Atmos;
 
@@ -44,7 +44,7 @@ public sealed partial class AlignAtmosPipeLayers : SnapgridCenter
     // Carpmosia-end - 5 pipe layers
     private const float AtmosGhostOpacity = 0.5f; // Starlight
 
-    public AlignAtmosPipeLayers(PlacementManager pMan) : base(pMan)
+    public AlignAtmosPipeLayers(PlacementSystem pMan) : base(pMan) // Starlight-edit
     {
         IoCManager.InjectDependencies(this);
 

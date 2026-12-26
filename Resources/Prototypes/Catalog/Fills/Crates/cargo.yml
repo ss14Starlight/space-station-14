@@ -220,7 +220,6 @@
     - id: SoapOmega
       weight: 0.1
     - id: ClothingEyesGlassesMeson
-    - id: MechVim
     - id: Chainsaw
       weight: 0.1
     - id: Crowbar

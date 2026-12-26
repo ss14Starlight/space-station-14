@@ -1,18 +1,19 @@
 using System.Numerics;
 using Content.Shared.Atmos.Components;
 using Content.Shared._Starlight.VentCrawl.Components;
+using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Shared.SubFloor;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 
 namespace Content.Client._Starlight.VentCrawl;
 
 public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
 {
-    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
 
+    private readonly RemoteControlInterface _remoteControl;
     private readonly SpriteSystem _spriteSystem;
     private readonly EntityLookupSystem _lookup;
     private readonly SharedTransformSystem _xformSys = default!;
@@ -31,6 +32,7 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
     public VentCrawPipeOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _remoteControl = _entityManager.System<RemoteControlInterface>();
         _spriteSystem = _entityManager.System<SpriteSystem>();
         _lookup = _entityManager.System<EntityLookupSystem>();
         _xformSys = _entityManager.System<SharedTransformSystem>();
@@ -38,10 +40,10 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        var player = _playerManager.LocalSession?.AttachedEntity;
-        if (player == null) return;
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
+            return;
 
-        if (!_entityManager.TryGetComponent<BeingVentCrawlComponent>(player, out var beingCrawl))
+        if (!_entityManager.TryGetComponent<BeingVentCrawlComponent>(viewer, out var beingCrawl))
             return;
 
         if (!_entityManager.TryGetComponent<VentCrawlHolderComponent>(beingCrawl.Holder, out var holder))
@@ -52,16 +54,23 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
         var worldHandle = args.WorldHandle;
         worldHandle.UseShader(null);
 
-        var eyeRot = _entityManager.GetComponent<EyeComponent>(player.Value).Rotation;
+        if (!_entityManager.TryGetComponent<EyeComponent>(viewer, out var eye))
+            return;
+
+        var eyeRot = eye.Rotation;
 
         var query = _entityManager.EntityQueryEnumerator<
             PipeAppearanceComponent,
             SpriteComponent,
             TransformComponent>();
 
-        while (query.MoveNext(out var uid, out _, out var sprite, out _))
+        while (query.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
-            if (!sprite.Visible)
+            if (xform.MapID != args.MapId)
+                continue;
+
+            var wasVisible = sprite.Visible;
+            if (!wasVisible && !_entityManager.HasComponent<SubFloorHideComponent>(uid))
                 continue;
 
             if (!_entityManager.HasComponent<VentCrawlManifoldComponent>(uid))
@@ -73,37 +82,59 @@ public sealed partial class VentCrawPipeOverlay : Robust.Client.Graphics.Overlay
                     continue;
             }
 
-            var worldPos = _xformSys.GetWorldPosition(uid);
+            var worldPos = _xformSys.GetWorldPosition(xform);
 
             if (!args.WorldBounds.Contains(worldPos))
                 continue;
 
-            var worldRot = _xformSys.GetWorldRotation(uid);
+            var worldRot = _xformSys.GetWorldRotation(xform);
 
             var oldColor = sprite.Color;
-
-            _spriteSystem.SetColor((uid, sprite), _pipeGlowColor);
-
-            foreach (var offset in _glowOffsets)
+            var oldLayerVisibility = new List<bool>();
+            if (!wasVisible)
             {
+                // Subfloor visibility is global; reveal these layers only while drawing this viewport.
+                foreach (var layer in sprite.AllLayers)
+                {
+                    oldLayerVisibility.Add(layer.Visible);
+                    layer.Visible = true;
+                }
+            }
+
+            try
+            {
+                _spriteSystem.SetColor((uid, sprite), _pipeGlowColor);
+
+                foreach (var offset in _glowOffsets)
+                {
+                    _spriteSystem.RenderSprite(
+                        (uid, sprite),
+                        args.WorldHandle,
+                        eyeRot,
+                        worldRot,
+                        worldPos + offset);
+                }
+
+                _spriteSystem.SetColor((uid, sprite), _pipeBaseColor);
+
                 _spriteSystem.RenderSprite(
                     (uid, sprite),
                     args.WorldHandle,
                     eyeRot,
                     worldRot,
-                    worldPos + offset);
+                    worldPos);
             }
+            finally
+            {
+                _spriteSystem.SetColor((uid, sprite), oldColor);
 
-            _spriteSystem.SetColor((uid, sprite), _pipeBaseColor);
-
-            _spriteSystem.RenderSprite(
-                (uid, sprite),
-                args.WorldHandle,
-                eyeRot,
-                worldRot,
-                worldPos);
-
-            _spriteSystem.SetColor((uid, sprite), oldColor);
+                if (!wasVisible)
+                {
+                    var layerIndex = 0;
+                    foreach (var layer in sprite.AllLayers)
+                        layer.Visible = oldLayerVisibility[layerIndex++];
+                }
+            }
         }
     }
 

@@ -30,6 +30,8 @@
     tags: !Clear
     - Condiment
     - Coldsauce
+  - type: BoneGel
+    substituteReagent: Coldsauce
 
 - type: !PartialOnly entity
   id: FoodCondimentBottleEnzyme
@@ -38,6 +40,8 @@
     tags: !Clear
     - Condiment
     - Enzyme
+  - type: BoneGel
+    substituteReagent: Enzyme
 
 - type: !PartialOnly entity
   id: FoodCondimentBottleVinegar
@@ -45,6 +49,8 @@
   - type: Tag
     tags:
     - Condiment
+  - type: BoneGel
+    substituteReagent: Vinegar
 
 - type: !PartialOnly entity
   id: FoodCondimentBottleHotsauce
@@ -53,6 +59,8 @@
     tags: !Clear
     - Condiment
     - Hotsauce
+  - type: BoneGel
+    substituteReagent: Hotsauce
 
 - type: !PartialOnly entity
   id: FoodCondimentBottleKetchup
@@ -61,6 +69,8 @@
     tags: !Clear
     - Condiment
     - Ketchup
+  - type: BoneGel
+    substituteReagent: Ketchup
 
 - type: !PartialOnly entity
   id: FoodCondimentBottleBBQ
@@ -69,3 +79,5 @@
     tags: !Clear
     - Condiment
     - BBQsauce
+  - type: BoneGel
+    substituteReagent: BbqSauce

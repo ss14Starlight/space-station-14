@@ -7,6 +7,7 @@ using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared._DEN.QuickConstruction.Events;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Actions.Components;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws.Components;
 using JetBrains.Annotations;
@@ -102,6 +103,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
             window.SetRemoteEye((IEye) eye.Eye);
             window.SetRemoteEntity(remoteUid);
+            _remoteControl.SetViewedEntity(remoteUid);
         }
         else
         {
@@ -113,6 +115,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
 
             window.SetRemoteEye(null);
             window.SetRemoteEntity(null);
+            _remoteControl.SetViewedEntity(null);
         }
 
         window.SetRemoteAlerts(remoteState.Alerts);
@@ -125,7 +128,11 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         window.SetControlState(controlling, remoteState.Controller != null);
         if (controlling)
         {
-            _remoteControl.SetControlledEntity(_remoteEntity, window.RemoteEye, window.RemoteViewport);
+            _remoteControl.SetControlledEntity(
+                _remoteEntity,
+                window.RemoteEye,
+                window.RemoteViewport,
+                isPilotingShuttle: remoteState.RemoteEntityIsPilotingShuttle);
         }
         else if ((wasControlling && _remoteControl.ControlledEntity == previouslyDisplayedRemote)
                     || (_remoteEntity is { } displayedRemote
@@ -169,7 +176,12 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         RefreshActions();
 
         if (_remoteEntity is { } remoteEntity && _window is { Disposed: false } window)
-            window.RefreshPredictedRemoteHands(remoteEntity);
+        {
+            if (EntMan.HasComponent<MechPilotComponent>(remoteEntity))
+                window.SetHands(Array.Empty<RemoteControlHandState>());
+            else
+                window.RefreshPredictedRemoteHands(remoteEntity);
+        }
     }
 
     private void RefreshActions()
@@ -393,6 +405,7 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
             _window = null;
             _remoteControl.InteractionRequested -= OnRemoteMenuInteraction;
             _remoteControl.ItemConstructionRequested -= OnRemoteItemConstruction;
+            _remoteControl.SetViewedEntity(null);
             _remoteControl.SetStatusWindow(null);
             if (_controlling
                 && _remoteEntity is { } controlledEntity

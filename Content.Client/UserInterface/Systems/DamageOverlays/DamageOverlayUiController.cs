@@ -37,72 +37,88 @@ public sealed partial class DamageOverlayUiController : UIController
 
     private void OnPlayerAttach(LocalPlayerAttachedEvent args)
     {
-        ClearOverlay();
+        // Starlight - start
+        ClearOverlay(args.Entity);
         if (!EntityManager.TryGetComponent<MobStateComponent>(args.Entity, out var mobState))
+        {
+            UpdateOverlayRegistration();
             return;
+        }
         if (mobState.CurrentState != MobState.Dead)
             UpdateOverlays(args.Entity, mobState);
-        _overlayManager.AddOverlay(_overlay);
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
     private void OnPlayerDetached(LocalPlayerDetachedEvent args)
     {
-        _overlayManager.RemoveOverlay(_overlay);
-        ClearOverlay();
+        // Starlight - start
+        _overlay.ClearViewer(args.Entity);
+        UpdateOverlayRegistration();
+        // Starlight - end
     }
 
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
-        if (args.Target != _playerManager.LocalEntity)
+        // Starlight - start
+        if (!IsViewportEntity(args.Target))
             return;
+        // Starlight - end
 
         UpdateOverlays(args.Target, args.Component);
+        UpdateOverlayRegistration(); // Starlight
     }
 
     private void OnThresholdCheck(ref MobThresholdChecked args)
     {
 
-        if (args.Target != _playerManager.LocalEntity)
+        // Starlight - start
+        if (!IsViewportEntity(args.Target))
             return;
+        // Starlight - end
+
         UpdateOverlays(args.Target, args.MobState, args.Damageable, args.Threshold);
+        UpdateOverlayRegistration(); // Starlight
     }
 
-    private void ClearOverlay()
-    {
-        _overlay.DeadLevel = 0f;
-        _overlay.CritLevel = 0f;
-        _overlay.PainLevel = 0f;
-        _overlay.OxygenLevel = 0f;
-    }
+    #region Starlight
+    private void ClearOverlay(EntityUid viewer)
+        => _overlay.ClearViewerState(viewer);
+    #endregion
 
     //TODO: Jezi: adjust oxygen and hp overlays to use appropriate systems once bodysim is implemented
     private void UpdateOverlays(EntityUid entity, MobStateComponent? mobState, DamageableComponent? damageable = null, MobThresholdsComponent? thresholds = null)
     {
+        // Starlight - start
         if (mobState == null && !EntityManager.TryGetComponent(entity, out mobState) ||
             thresholds == null && !EntityManager.TryGetComponent(entity, out thresholds) ||
             damageable == null && !EntityManager.TryGetComponent(entity, out  damageable))
             return;
 
         if (!_mobThresholdSystem.TryGetIncapThreshold(entity, out var foundThreshold, thresholds))
+        {
+            ClearOverlay(entity);
             return; //this entity cannot die or crit!!
+        }
 
         if (!thresholds.ShowOverlays)
         {
-            ClearOverlay();
+            ClearOverlay(entity);
             return; //this entity intentionally has no overlays
         }
 
         var damagePerGroup = _damageable.GetDamagePerGroup((entity, damageable));
         var structuralDamage = _damageable.GetAllDamage((entity, damageable)).DamageDict.GetValueOrDefault("Structural"); // Starlight edit
         var critThreshold = foundThreshold.Value;
-        _overlay.State = mobState.CurrentState;
+        var painLevel = 0f;
+        var oxygenLevel = 0f;
+        var critLevel = 0f;
 
         switch (mobState.CurrentState)
         {
             case MobState.Alive:
             {
-                FixedPoint2 painLevel = 0;
-                _overlay.PainLevel = 0;
+                FixedPoint2 pain = 0;
 
                 if (!_statusEffects.TryEffectsWithComp<PainNumbnessStatusEffectComponent>(entity, out _))
                 {
@@ -110,44 +126,37 @@ public sealed partial class DamageOverlayUiController : UIController
                     {
 
                         damagePerGroup.TryGetValue(painDamageType, out var painDamage);
-                        painLevel += painDamage;
+                        pain += painDamage;
                     }
-                    painLevel += structuralDamage; // Starlight edit
-                    _overlay.PainLevel = FixedPoint2.Min(1f, painLevel / critThreshold).Float();
 
-                    if (_overlay.PainLevel < 0.05f) // Don't show damage overlay if they're near enough to max.
-                    {
-                        _overlay.PainLevel = 0;
-                    }
+                    pain += structuralDamage;
+                    painLevel = FixedPoint2.Min(1f, pain / critThreshold).Float();
+                    if (painLevel < 0.05f)
+                        painLevel = 0f;
                 }
 
-                if (damagePerGroup.TryGetValue("Airloss", out var oxyDamage))
-                {
-                    _overlay.OxygenLevel = FixedPoint2.Min(1f, oxyDamage / critThreshold).Float();
-                }
+                if (damagePerGroup.TryGetValue("Airloss", out var oxygenDamage))
+                    oxygenLevel = FixedPoint2.Min(1f, oxygenDamage / critThreshold).Float();
 
-                _overlay.CritLevel = 0;
-                _overlay.DeadLevel = 0;
                 break;
             }
             case MobState.SoftCritical: // SL Edit
             case MobState.Critical:
             {
                 if (!_mobThresholdSystem.TryGetDeadPercentage(entity,
-                        FixedPoint2.Max(0.0, _damageable.GetTotalDamage((entity, damageable))), out var critLevel))
+                        FixedPoint2.Max(0.0, _damageable.GetTotalDamage((entity, damageable))), out var deadPercentage))
                     return;
-                _overlay.CritLevel = critLevel.Value.Float();
 
-                _overlay.PainLevel = 0;
-                _overlay.DeadLevel = 0;
+                critLevel = deadPercentage.Value.Float();
                 break;
             }
             case MobState.Dead:
             {
-                _overlay.PainLevel = 0;
-                _overlay.CritLevel = 0;
                 break;
             }
         }
+
+        _overlay.SetViewerState(entity, mobState.CurrentState, painLevel, oxygenLevel, critLevel);
+        // Starlight - end
     }
 }

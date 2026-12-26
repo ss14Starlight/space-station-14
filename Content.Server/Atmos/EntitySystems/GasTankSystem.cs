@@ -2,8 +2,9 @@ using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
-using Content.Shared.Body.Organ; // Starlight edit - Breathable organs
+using Content.Shared.Body.Organ;
 using Content.Shared.Cargo;
+using Content.Shared.CCVar;
 using Content.Shared.Throwing;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
@@ -11,13 +12,14 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Configuration;
-using Content.Shared.CCVar;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Atmos.EntitySystems
 {
     [UsedImplicitly]
     public sealed partial class GasTankSystem : SharedGasTankSystem
     {
+        [Dependency] private IGameTiming _timing = default!;
         [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
         [Dependency] private ExplosionSystem _explosions = default!;
         [Dependency] private SharedAudioSystem _audioSys = default!;
@@ -30,6 +32,7 @@ namespace Content.Server.Atmos.EntitySystems
         private float _timer = 0f;
         private const float MinimumSoundValvePressure = 10.0f;
         private float _maxExplosionRange;
+        private static readonly TimeSpan GasDirtyInterval = TimeSpan.FromSeconds(5);
 
         public override void Initialize()
         {
@@ -81,6 +84,8 @@ namespace Content.Server.Atmos.EntitySystems
             // Clear moles in the component
             ent.Comp.TotalMoles = 0;
             DirtyField(ent.Owner, ent.Comp, nameof(GasTankComponent.TotalMoles));
+
+            UpdateTankPressure(ent);
 
             // Play sound on release
             EntityUid soundSource = ent.Owner;
@@ -139,6 +144,15 @@ namespace Content.Server.Atmos.EntitySystems
                 }
 
                 CheckStatus(gasTank);
+
+                #region Starlight
+                // Refresh held-item pressure for both active and closed tanks.
+                if (comp.NextDirtyTime <= _timing.CurTime)
+                {
+                    comp.NextDirtyTime = _timing.CurTime + GasDirtyInterval;
+                    UpdateTankPressure(gasTank);
+                }
+                #endregion
 
                 if ((comp.IsConnected || comp.IsValveOpen) &&
                     (_ui.IsUiOpen(uid, SharedGasTankUiKey.Key) || _ui.IsUiOpen(uid, SharedGasTankUiKey.OrganKey)))
@@ -203,6 +217,8 @@ namespace Content.Server.Atmos.EntitySystems
             ent.Comp.TotalMoles = ent.Comp.Air?.TotalMoles ?? 0;
             DirtyField(ent.Owner, ent.Comp, nameof(GasTankComponent.TotalMoles));
             // 🌟Starlight🌟 end
+
+            UpdateTankPressure(ent); // Starlight, update item status when gas is added.
         }
 
         public void CheckStatus(Entity<GasTankComponent> ent)

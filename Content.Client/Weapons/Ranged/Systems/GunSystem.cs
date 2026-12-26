@@ -31,7 +31,6 @@ using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 using Content.Client.DisplacementMap;
 using Content.Shared._Starlight.Effects;
-using Content.Shared.Mech.Components;
 using Content.Shared._Starlight.Utility;
 using Content.Shared._Starlight.CCVar;
 using Robust.Shared.Timing;
@@ -419,11 +418,6 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
         // Starlight - end
-
-        if (TryGetMechShooter(entity, out var pilotMech))
-        {
-            entity = pilotMech; // Starlight
-        }
 
         if (!TryGetGun(entity, out var gun))
         {

@@ -30,6 +30,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 using PullableComponent = Content.Shared.Movement.Pulling.Components.PullableComponent;
 using PullerComponent = Content.Shared.Movement.Pulling.Components.PullerComponent;
 using Content.Shared._ES.Sparks;
@@ -42,6 +43,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private MeleeWeaponSystem _meleeWeapon = default!;
@@ -116,11 +118,12 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 
     private void UpdateState(float frameTime)
     {
-        var query = EntityQueryEnumerator<ActivatedElectrifiedComponent, ElectrifiedComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var activated, out var electrified, out var transform))
+        var query = EntityQueryEnumerator<ActivatedElectrifiedComponent, TransformComponent>(); // Starlight, Clear sparks if a module loses its Electrified component.
+        while (query.MoveNext(out var uid, out var activated, out var transform)) // Starlight
         {
             activated.TimeLeft -= frameTime;
-            if (activated.TimeLeft <= 0 || !IsPowered(uid, electrified, transform))
+            if (activated.TimeLeft <= 0 || !TryComp<ElectrifiedComponent>(uid, out var electrified) || // Starlight
+                !IsPowered(uid, electrified, transform)) // Starlight
             {
                 _appearance.SetData(uid, ElectrifiedVisuals.ShowSparks, false);
                 RemComp<ActivatedElectrifiedComponent>(uid);
@@ -217,6 +220,9 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         if (!_random.Prob(electrified.Probability))
             return false;
 
+        if (electrified.ShockDelay != null && electrified.NextShock > _timing.CurTime)
+            return false;
+
         EnsureComp<ActivatedElectrifiedComponent>(uid);
         _appearance.SetData(uid, ElectrifiedVisuals.ShowSparks, true);
 
@@ -227,6 +233,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 
         var targets = new List<(EntityUid entity, int depth)>();
         GetChainedElectrocutionTargets(targetUid, targets);
+        var shockedAnyTarget = false; // Starlight, apply cooldown if any target in the chain is shocked
         if (!electrified.RequirePower || electrified.UsesApcPower)
         {
             var lastRet = true;
@@ -241,7 +248,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     true,
                     electrified.SiemensCoefficient
                 );
+                shockedAnyTarget |= lastRet; // Starlight
             }
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
+
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }
@@ -270,7 +281,11 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     TimeSpan.FromSeconds(electrified.ShockTime * MathF.Pow(RecursiveTimeMultiplier, depth) * timeScalar),
                     true,
                     electrified.SiemensCoefficient);
+                shockedAnyTarget |= lastRet; // Starlight
             }
+            if (shockedAnyTarget && electrified.ShockDelay is { } delay) // Starlight
+                electrified.NextShock = _timing.CurTime + delay; // Starlight
+
             RaiseShockDealt(uid, targetUid, lastRet); // Starlight
             return lastRet;
         }

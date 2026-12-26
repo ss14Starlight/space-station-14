@@ -225,6 +225,16 @@
         # Starlight-End
 
 - type: reagent
+  id: XenoEgg
+  name: reagent-name-xenoegg
+  group: Foods
+  desc: reagent-desc-xenoegg
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: xenoEgg
+  color: "#9d42d5"
+  recognizable: true
+
+- type: reagent
   id: Menthol
   group: Foods
   name: reagent-name-menthol

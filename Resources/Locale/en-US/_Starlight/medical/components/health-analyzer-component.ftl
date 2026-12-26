@@ -47,6 +47,7 @@ starlight-health-analyzer-window-time-justnow = Just now
 starlight-health-analyzer-window-time-under-minute = in <1 min
 starlight-health-analyzer-window-time-in-minutes = in ~{ $minutes } mins
 starlight-health-analyzer-window-time-since-minutes = since ~{ $minutes } mins
+starlight-health-analyzer-window-entity-battery-text = Battery
 
 starlight-health-analyzer-window-entity-unrevivable-text = [bold]Defib Ineligible[/bold]
 starlight-health-analyzer-abnormality-open-incisions = [bold]Open incisions[/bold]
@@ -60,3 +61,7 @@ starlight-health-analyzer-abnormality-unconscious = [bold]Unconscious[/bold]
 starlight-health-analyzer-abnormality-catatonic = [bold]Catatonic[/bold]
 starlight-health-analyzer-abnormality-hollow = [bold]Hollow[/bold]
 starlight-health-analyzer-abnormality-extreme-bleeding = Extreme bleeding
+starlight-health-analyzer-abnormality-out-of-power = [bold]Out of power[/bold]
+starlight-health-analyzer-abnormality-no-power-cell = [bold]No power cell[/bold]
+starlight-health-analyzer-abnormality-system-locked = [bold]System locked down[/bold]
+starlight-health-analyzer-abnormality-requires-reboot = [bold]Requires reboot[/bold]

@@ -33,3 +33,6 @@ uplink-fake-stamps-desc = Fool the station with Syndicate replicas of REAL stamp
 
 uplink-joke-stamps-name = Box of Joke Stamps
 uplink-joke-stamps-desc = For if you really, REALLY, want to make fun of someone.
+
+uplink-gorilla-grenade-name = Compressed Gorilla Grenade
+uplink-gorilla-grenade-desc = 3 gorillas compressed into a grenade, and no, they aren't friendly.

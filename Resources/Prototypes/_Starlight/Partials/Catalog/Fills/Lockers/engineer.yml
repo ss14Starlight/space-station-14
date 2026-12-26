@@ -1,0 +1,11 @@
+- type: !PartialOnly entityTable
+  id: FillLockerEngineer
+  table:
+    children:
+    - id: RadioHandheldEngineering
+
+- type: !PartialOnly entityTable
+  id: FillLockerAtmospherics
+  table:
+    children:
+    - id: RadioHandheldEngineering

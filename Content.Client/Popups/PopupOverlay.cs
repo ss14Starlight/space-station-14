@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared.Examine;
+using Content.Shared.Movement.Systems;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -14,7 +15,7 @@ namespace Content.Client.Popups;
 /// <summary>
 /// Draws popup text, either in world or on screen.
 /// </summary>
-public sealed class PopupOverlay : Overlay
+public sealed partial class PopupOverlay : Overlay // Starlight
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
 
@@ -50,6 +51,7 @@ public sealed class PopupOverlay : Overlay
         _popup = popup;
         _controller = controller;
 
+        InitializeStarlight(); // Starlight
         _shader = protoManager.Index(UnshadedShader).Instance();
     }
 
@@ -76,7 +78,19 @@ public sealed class PopupOverlay : Overlay
             return;
 
         var matrix = args.ViewportControl.GetWorldToScreenMatrix();
-        var ourEntity = _playerMgr.LocalEntity;
+        // Starlight - start
+        EntityUid? ourEntity = _remoteControl.TryGetViewportEntity(args, out var viewer)
+            ? viewer
+            : _playerMgr.LocalEntity;
+
+        EntityUid? viewEye = null;
+        if (ourEntity != null)
+        {
+            var relayed = _entManager.System<SharedMoverController>().GetEffectiveMover((ourEntity.Value, null));
+            if (relayed != ourEntity)
+                viewEye = relayed;
+        }
+        // Starlight - end
         var viewPos = new MapCoordinates(args.WorldAABB.Center, args.MapId);
         var ourPos = args.WorldBounds.Center;
         if (ourEntity != null)
@@ -95,9 +109,15 @@ public sealed class PopupOverlay : Overlay
             var distance = (mapPos.Position - ourPos).Length();
 
             // Should handle fade here too wyci.
-            if (!args.WorldBounds.Contains(mapPos.Position) || !_examine.InRangeUnOccluded(viewPos, mapPos, distance,
+            // Starlight start
+            if (!args.WorldBounds.Contains(mapPos.Position))
+                continue;
+
+            var onLookedThroughEye = viewEye != null && popup.AnchorEntity == viewEye;
+            if (!onLookedThroughEye && !_examine.InRangeUnOccluded(viewPos, mapPos, distance,
                     e => e == popup.InitialPos.EntityId || e == ourEntity))
                 continue;
+            // Starlight end
 
             var pos = Vector2.Transform(mapPos.Position, matrix);
             _controller.DrawPopup(popup, worldHandle, pos, scale);

@@ -18,6 +18,14 @@
     key: walls
     mode: NoSprite
   - type: SmoothEdge
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: NpcFactionMember
+    factions: !Clear [Floral]
+  - type: PacifismAllowedTarget
 
 - type: !PartialOnly entity
   id: KudzuFlowerFriendly
@@ -39,6 +47,14 @@
     key: walls
     mode: NoSprite
   - type: SmoothEdge
+  - type: NpcFactionMember
+    factions:
+    - Floral
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: PacifismAllowedTarget
 
 - type: !PartialOnly entity
   id: FleshKudzu
@@ -60,3 +76,18 @@
     key: walls
     mode: NoSprite
   - type: SmoothEdge
+  - type: NpcFactionMember
+    factions: !Clear [SimpleHostile]
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
+  - type: PacifismAllowedTarget
+
+- type: !PartialOnly entity
+  id: ClownKudzu
+  components:
+  - type: NpcFactionMember
+    factions: !Clear [HonkHostile]
+  - type: PacifismAllowedTarget

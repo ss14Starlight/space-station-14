@@ -364,22 +364,22 @@
   - type: AntagMultipleRoleSpawner
     antagRoleToPrototypes:
       MothershipCore: [ MothershipCore ]
-      Xenoborg: [ XenoborgEngi, XenoborgHeavy, XenoborgScout, XenoborgStealth, XenoborgEngi, XenoborgHeavy, XenoborgScout, XenoborgStealth ] # Starlight
+      Xenoborg: [ XenoborgStealth, XenoborgScout, XenoborgHeavy, XenoborgEngi, XenoborgStealth, XenoborgScout, XenoborgHeavy, XenoborgEngi ] # Starlight
     pickAndTake: true
   - type: AntagSelection
     selectionTime: PrePlayerSpawn
-    antags:
-    - !type:FixedAntagCount
-      proto: MothershipCore
-    - !type:LinearAntagCount # Starlight
+    antags: # Starlight start, breaks test if we do this with partials, so we have to do this the hard way
+    - !type:LinearAntagCount
       proto: Xenoborg
-      playerRatio: 20 # Starlight start
-      useTotalPlayerCount: true # Don't count the Core for scaling
+      playerRatio: 20
+      useTotalPlayerCount: true
       range:
         min: 4
-        max: 8 # Starlight end
+        max: 8
+    - !type:FixedAntagCount
+      proto: MothershipCore # Starlight end
   - type: DynamicRuleCost
-    cost: 200
+    cost: 100
 
 - type: entity
   parent: [ BaseXenoborgsRule, BaseRoundstartAntagRule]

@@ -40,7 +40,7 @@ public sealed partial class CosmicCultRuleComponent : Component
     public LocId RoundEndTextAnnouncement = "cosmiccult-elimination-announcement";
 
     /// <summary>
-    /// List of entities non-cultists are turned into at the end of the round.
+    /// List of entities alive non-cultists are turned into at the end of the round.
     /// </summary>
     [DataField]
     public List<EntProtoId> CosmicMobs =
@@ -55,6 +55,12 @@ public sealed partial class CosmicCultRuleComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId CosmicAscended = "MobCosmicAstralAscended";
+
+    /// <summary>
+    /// The entity dead non-cultists are turned into at the end of the round.
+    /// </summary>
+    [DataField]
+    public EntProtoId CosmicGhost = "MobCosmicWisp";
 
     /// <summary>
     /// Time for emergency shuttle arrival.

@@ -42,8 +42,8 @@
 ## NTCC Blueshield
 
 - type: entity
-  name: NT-NC Consortium Blueshield
-  suffix: Basic
+  name: NTNC Marine
+  suffix: NTNC, Marine, Basic
   id: RandomHumanoidNTNCConsortiumBlueshieldSpawnerBasic
   components:
     - type: Sprite
@@ -53,8 +53,8 @@
       settings: NTNCConsortiumBlueshieldBasic
 
 - type: entity
-  name: NT-NC Consortium Blueshield
-  suffix: Hardsuit
+  name: NTNC Marine
+  suffix: NTNC, Marine, EVA
   id: RandomHumanoidNTNCConsortiumBlueshieldSpawnerEVA
   components:
     - type: Sprite
@@ -65,7 +65,7 @@
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldBasic
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -77,17 +77,17 @@
         settings: default
       job: NTNCBlueShield
     - type: Loadout
-      prototypes: [NTNCBasicGear]
-      roleLoadout: [RoleSurvivalStandard]
+      prototypes: [NTNCGearMarine]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirstLeader
         - NamesMilitaryLast
-      nameFormat: name-format-ert
+      nameFormat: name-format-ntnc-marine
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldEVA
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -99,13 +99,13 @@
         settings: default
       job: NTNCBlueShield
     - type: Loadout
-      prototypes: [NTNCHardsuitGear]
-      roleLoadout: [RoleSurvivalStandard]
+      prototypes: [NTNCGearMarineEVA]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirstLeader
         - NamesMilitaryLast
-      nameFormat: name-format-ert
+      nameFormat: name-format-ntnc-marine
 
 # USSP
 - type: entity
@@ -450,6 +450,11 @@
     - type: Tag
       tags:
         - Wizard
+        - CanPilot
+        - FootstepSound
+        - DoorBumpOpener
+        - AnomalyHost
+        - NotLabelable
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirst

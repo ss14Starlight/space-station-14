@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._Starlight.Overlay.Components;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Inventory.Events;
@@ -42,8 +43,11 @@ public sealed partial class ShowImplantedIconsSystem : EquipmentHudSystem<ShowIm
     }
     private void OnGetStatusIconsEvent(EntityUid uid, ImplantedIconComponent component, ref GetStatusIconsEvent args)
     {
-        if (!IsActive || !ShownIconTypes.Contains(component.IconType))
+        // Starlight - start
+        if (!TryGetComponentsForViewer(args.Viewer, out var hudComponents)
+            || !hudComponents.Any(hud => hud.ShownIcons.Contains(component.IconType)))
             return;
+        // Starlight - end
 
         if (_prototype.TryIndex<FactionIconPrototype>(component.Icon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);

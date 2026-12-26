@@ -21,10 +21,10 @@ public sealed partial class MouthStorageSystem : SharedMouthStorageSystem
 
         SubscribeLocalEvent<MouthStorageComponent, AccentGetEvent>(OnAccent);
         SubscribeLocalEvent<MouthStorageComponent, IngestionAttemptEvent>(OnIngestAttempt);
-        SubscribeLocalEvent<MouthStorageComponent, ComponentStartup>(OnMouthStorageStartup);
+        SubscribeLocalEvent<MouthStorageComponent, MapInitEvent>(OnMouthStorageMapInit);
     }
 
-    private void OnMouthStorageStartup(EntityUid uid, MouthStorageComponent component, ComponentStartup args)
+    private void OnMouthStorageMapInit(EntityUid uid, MouthStorageComponent component, MapInitEvent args)
     {
         if (string.IsNullOrWhiteSpace(component.MouthProto))
             return;

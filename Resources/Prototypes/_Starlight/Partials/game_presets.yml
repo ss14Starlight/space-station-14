@@ -22,15 +22,13 @@
   bypassCooldowns: true
   minPlayers: 60
   rules:
-    - WizardDuel
-    - !Remove Xenoborgs
+    - SubWizard
     - SLChangeling
     - SpaceTrafficControlEventScheduler
     - BasicRoundstartVariation # ShitStation
     - ShitStationEventScheduler # ShitStation
     - Vampire
     - SiliconLiberation
-    - SubBrighteye
     - ThiefGamerule # Event Light
     - BloodBound
     - CosmicCult
@@ -43,9 +41,7 @@
   bypassCooldowns: true
   minPlayers: 60
   rules:
-    - SubWizard # Well you did say *Aller* at once.
-    - WizardDuel # Well you did say *Aller* at once.
-    - !Remove Xenoborgs
+    - SubWizard
     - BasicStationEventScheduler # ShitStation
     - ShitStationEventScheduler # ShitStation
     - SpaceTrafficControlEventScheduler
@@ -57,7 +53,6 @@
     - SLChangeling
     - Vampire
     - SiliconLiberation
-    - SubBrighteye
     - ThiefGamerule # Event Light
     - LoneOpsSpawn
     - RailroadingTerminator

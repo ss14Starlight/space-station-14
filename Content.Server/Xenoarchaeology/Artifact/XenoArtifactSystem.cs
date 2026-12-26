@@ -12,12 +12,16 @@ public sealed partial class XenoArtifactSystem : SharedXenoArtifactSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<XenoArtifactComponent, MapInitEvent>(OnArtifactMapInit);
+        // Starlight-edit: MapInit is subscribed in SharedXenoArtifactSystem
         SubscribeLocalEvent<XenoArtifactComponent, PriceCalculationEvent>(OnCalculatePrice);
     }
 
-    private void OnArtifactMapInit(Entity<XenoArtifactComponent> ent, ref MapInitEvent args)
+    // Starlight-start
+    protected override void OnMapInit(Entity<XenoArtifactComponent> ent, ref MapInitEvent args)
     {
+        base.OnMapInit(ent, ref args);
+        // Starlight-end
+
         if (ent.Comp.IsGenerationRequired)
             GenerateArtifactStructure(ent);
     }

@@ -1,7 +1,7 @@
+using System.Linq;
 using Content.Shared.Drowsiness;
 using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -14,7 +14,6 @@ public sealed partial class DrowsinessOverlay : Overlay
 
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IEntitySystemManager _sysMan = default!;
     [Dependency] private IGameTiming _timing = default!;
     private readonly StatusEffectsSystem _statusEffects = default!;
@@ -23,16 +22,14 @@ public sealed partial class DrowsinessOverlay : Overlay
     public override bool RequestScreenTexture => true;
     private readonly ShaderInstance _drowsinessShader;
 
-    public float CurrentPower = 0.0f;
-
     private const float PowerDivisor = 250.0f;
     private const float Intensity = 0.2f; // for adjusting the visual scale
-    private float _visualScale = 0; // between 0 and 1
 
     public DrowsinessOverlay()
     {
         IoCManager.InjectDependencies(this);
         ZIndex = -50; // Starlight
+        InitializeStarlight(); // Starlight
 
         _statusEffects = _sysMan.GetEntitySystem<StatusEffectsSystem>();
 
@@ -41,29 +38,39 @@ public sealed partial class DrowsinessOverlay : Overlay
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
-        var playerEntity = _playerManager.LocalEntity;
+        // Starlight - start
+        var viewers = _remoteControl.GetViewportEntities().ToHashSet();
+        foreach (var viewer in _currentPower.Keys.ToArray())
+        {
+            if (!viewers.Contains(viewer))
+                _currentPower.Remove(viewer);
+        }
 
-        if (playerEntity == null)
-            return;
+        foreach (var viewer in viewers)
+        {
+            if (!_statusEffects.TryGetEffectsEndTimeWithComp<DrowsinessStatusEffectComponent>(viewer, out var endTime))
+            {
+                _currentPower.Remove(viewer);
+                continue;
+            }
 
-        if (!_statusEffects.TryGetEffectsEndTimeWithComp<DrowsinessStatusEffectComponent>(playerEntity, out var endTime))
-            return;
-
-        endTime ??= TimeSpan.MaxValue;
-        var timeLeft = (float)(endTime - _timing.CurTime).Value.TotalSeconds;
-        CurrentPower += 8f * (0.5f * timeLeft - CurrentPower) * args.DeltaSeconds / (timeLeft + 1);
+            endTime ??= TimeSpan.MaxValue;
+            var timeLeft = (float)(endTime - _timing.CurTime).Value.TotalSeconds;
+            var currentPower = _currentPower.GetValueOrDefault(viewer);
+            _currentPower[viewer] = currentPower +
+                                    (8f * ((0.5f * timeLeft) - currentPower) * args.DeltaSeconds / (timeLeft + 1));
+        }
+        // Starlight - end
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
+        // Starlight - start
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer, out _))
             return false;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
-            return false;
-
-        _visualScale = Math.Clamp(CurrentPower / PowerDivisor, 0.0f, 1.0f);
-        return _visualScale > 0;
+        return GetVisualScale(viewer) > 0;
+        // Starlight - end
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -71,9 +78,14 @@ public sealed partial class DrowsinessOverlay : Overlay
         if (ScreenTexture == null)
             return;
 
+        // Starlight - start
+        if (!_remoteControl.TryGetViewportEntity(args, out var viewer))
+            return;
+        // Starlight - end
+
         var handle = args.WorldHandle;
         _drowsinessShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
-        _drowsinessShader.SetParameter("Strength", _visualScale * Intensity);
+        _drowsinessShader.SetParameter("Strength", GetVisualScale(viewer) * Intensity); // Starlight
         handle.UseShader(_drowsinessShader);
         handle.DrawRect(args.WorldBounds, Color.White);
         handle.UseShader(null);

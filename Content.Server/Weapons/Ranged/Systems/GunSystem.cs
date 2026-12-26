@@ -17,7 +17,6 @@ using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-using Content.Shared.Mech.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Random;
 using Content.Shared._Starlight.CCVar;
@@ -178,8 +177,8 @@ public sealed partial class GunSystem : SharedGunSystem
         void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp)
         {
             // Startlight-edit: start
-            var isMountedShooter = TryGetMechShooter(user, out _) || RideVehicles.GetRideVehicle(user) != null; // Starlight
-            const float MechMuzzleOffset = 0.8f;
+            var isMountedShooter = RideVehicles.GetRideVehicle(user) != null; // Starlight
+            const float MountedMuzzleOffset = 0.8f;
 
             EntityCoordinates SpawnFrom(Angle angle)
             {
@@ -194,7 +193,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 }
 
                 var dir = localAngle.ToVec().Normalized();
-                return fromEnt.Offset(dir * MechMuzzleOffset);
+                return fromEnt.Offset(dir * MountedMuzzleOffset);
             }
             // Startlight-edit: end
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))

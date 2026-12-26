@@ -41,8 +41,11 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<BallisticAmmoInteractLoaderComponent, AfterInteractEvent>(OnBallisticAmmoLoad);
     }
 
-    private void OnBallisticRefillerMapInit(Entity<BallisticAmmoSelfRefillerComponent> entity, ref MapInitEvent _)
-        => entity.Comp.NextAutoRefill = Timing.CurTime + entity.Comp.AutoRefillRate;
+    private void OnBallisticRefillerMapInit(Entity<BallisticAmmoSelfRefillerComponent> entity, ref MapInitEvent args)
+    {
+        entity.Comp.NextAutoRefill = Timing.CurTime + entity.Comp.AutoRefillRate;
+        DirtyField(entity.AsNullable(), nameof(BallisticAmmoSelfRefillerComponent.NextAutoRefill));
+    }
 
     private void OnBallisticUse(Entity<BallisticAmmoProviderComponent> ent, ref UseInHandEvent args)
     {
@@ -416,10 +419,15 @@ public abstract partial class SharedGunSystem
 
     private void OnRefillerEmpPulsed(Entity<BallisticAmmoSelfRefillerComponent> entity, ref EmpPulseEvent args)
     {
-        if (!entity.Comp.AffectedByEmp)
+        // Starlight begin
+        var extraPause = entity.Comp.EmpRefillExtraPause;
+        if (!entity.Comp.AffectedByEmp && extraPause <= TimeSpan.Zero)
             return;
 
-        PauseSelfRefill(entity, args.Duration);
+        var pause = entity.Comp.AffectedByEmp ? args.Duration + extraPause : extraPause;
+        PauseSelfRefill(entity, pause);
+        args.Affected = true;
+        // Starlight end
     }
 
     private void OnBallisticAmmoLoad(Entity<BallisticAmmoInteractLoaderComponent> ent, ref AfterInteractEvent args)

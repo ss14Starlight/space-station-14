@@ -4,7 +4,7 @@
     "x": 32,
     "y": 32
   },
-  "copyright": "Darkrell, centcomm by conf",
+  "copyright": "Darkrell, centcomm by conf, nanotrasen by Tjmaxmillion",
   "license": "CC-BY-SA-3.0",
   "states": [
     {
@@ -81,6 +81,30 @@
       "directions": 1,
       "delays": [
         [
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08
+        ]
+      ]
+    },
+    {
+      "name": "nanotrasen",
+      "directions": 1,
+      "delays": [
+        [
+          0.08,
           0.08,
           0.08,
           0.08,

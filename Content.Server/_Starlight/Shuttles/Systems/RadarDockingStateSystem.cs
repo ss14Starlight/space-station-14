@@ -4,6 +4,9 @@ using Content.Server.Shuttles.Systems;
 using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Player;
+
 namespace Content.Server._Starlight.Shuttles.Systems;
 
 public sealed partial class RadarDockingStateSystem : EntitySystem
@@ -11,39 +14,23 @@ public sealed partial class RadarDockingStateSystem : EntitySystem
     [Dependency] private ShuttleConsoleSystem _shuttleConsole = null!;
 
     private DockingPortStates? _cachedDockingPortStates;
-    private readonly Dictionary<EntityUid, long> _lastDockingPortStateVersions = new();
-    private readonly Dictionary<EntityUid, (long Version, long DeliveryId)> _pendingDockingPortStateVersions = new();
+    private readonly Dictionary<EntityUid, Dictionary<EntityUid, long>> _lastSentDockingPortStateVersions = new();
     private long _dockingPortStateVersion = 1;
-    private long _dockingPortStateDeliveryId;
 
     /// <summary>
-    /// Returns the full docking-port snapshot when the console has not acknowledged the current version.
+    /// Returns the full docking-port snapshot when the viewer has not received the current version.
     /// </summary>
-    /// <param name="console">The radar console requesting the snapshot.</param>
-    /// <returns>The snapshot, or <see langword="null"/> if this console acknowledged the current version.</returns>
-    /// <remarks>
-    /// When a snapshot is returned, its version and delivery ID are recorded as pending for this console.
-    /// The version is considered delivered only after a matching client acknowledgment.
-    /// </remarks>
-    public DockingPortStates? GetDockingPortStates(EntityUid console)
+    public DockingPortStates? GetDockingPortStates(EntityUid console, EntityUid viewer)
     {
-        if (_lastDockingPortStateVersions.TryGetValue(console, out var version) &&
-            version == _dockingPortStateVersion)
+        if (!_lastSentDockingPortStateVersions.TryGetValue(console, out var viewers))
+            _lastSentDockingPortStateVersions[console] = viewers = new();
+
+        if (viewers.TryGetValue(viewer, out var version) && version == _dockingPortStateVersion)
             return null;
 
         _cachedDockingPortStates ??= _shuttleConsole.GetDockingPortStates();
-        if (!_pendingDockingPortStateVersions.TryGetValue(console, out var pending) ||
-            pending.Version != _dockingPortStateVersion)
-        {
-            pending = (_dockingPortStateVersion, ++_dockingPortStateDeliveryId);
-            _pendingDockingPortStateVersions[console] = pending;
-        }
-
-        return new DockingPortStates(_cachedDockingPortStates.Docks)
-        {
-            Version = pending.Version,
-            DeliveryId = pending.DeliveryId,
-        };
+        viewers[viewer] = _dockingPortStateVersion;
+        return new DockingPortStates(_cachedDockingPortStates.Docks);
     }
 
     internal void InvalidateDockingPortStates()
@@ -66,24 +53,8 @@ public sealed partial class RadarDockingStateSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnDockingPortStatesAcknowledged(
-        EntityUid uid,
-        RadarConsoleComponent component,
-        ref DockingPortStatesAcknowledgedMessage args)
-    {
-        if (!_pendingDockingPortStateVersions.TryGetValue(uid, out var pending) ||
-            pending.Version != args.Version ||
-            pending.DeliveryId != args.DeliveryId)
-            return;
-
-        _pendingDockingPortStateVersions.Remove(uid);
-        if (args.Version == _dockingPortStateVersion)
-            _lastDockingPortStateVersions[uid] = args.Version;
-    }
-
-    [SubscribeLocalEvent]
     private void OnRadarConsoleShutdown(EntityUid uid, RadarConsoleComponent component, ComponentShutdown args) =>
-        RemoveConsoleState(uid);
+        _lastSentDockingPortStateVersions.Remove(uid);
 
     [SubscribeLocalEvent]
     private void OnRadarConsoleUiOpened(Entity<RadarConsoleComponent> entity, ref BoundUIOpenedEvent args)
@@ -91,12 +62,33 @@ public sealed partial class RadarDockingStateSystem : EntitySystem
         if (args.UiKey is not (RadarConsoleUiKey and RadarConsoleUiKey.Key))
             return;
 
-        RemoveConsoleState(entity.Owner);
+        RemoveViewer(entity.Owner, args.Actor);
     }
 
-    private void RemoveConsoleState(EntityUid console)
+    [SubscribeLocalEvent]
+    private void OnRadarConsoleUiClosed(Entity<RadarConsoleComponent> entity, ref BoundUIClosedEvent args)
     {
-        _lastDockingPortStateVersions.Remove(console);
-        _pendingDockingPortStateVersions.Remove(console);
+        if (args.UiKey is not (RadarConsoleUiKey and RadarConsoleUiKey.Key))
+            return;
+
+        RemoveViewer(entity.Owner, args.Actor);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPlayerDetached(EntityUid uid, UserInterfaceUserComponent component, PlayerDetachedEvent args)
+    {
+        foreach (var (console, keys) in component.OpenInterfaces)
+        {
+            if (keys.Contains(RadarConsoleUiKey.Key))
+                RemoveViewer(console, uid);
+        }
+    }
+
+    private void RemoveViewer(EntityUid console, EntityUid viewer)
+    {
+        if (_lastSentDockingPortStateVersions.TryGetValue(console, out var viewers) &&
+            viewers.Remove(viewer) &&
+            viewers.Count == 0)
+            _lastSentDockingPortStateVersions.Remove(console);
     }
 }

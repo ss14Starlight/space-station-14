@@ -17,7 +17,7 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 public sealed partial class QuickConstructionBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlacementManager _placementMan = default!;
+    private PlacementSystem _placementMan => EntMan.System<PlacementSystem>(); // Starlight-edit
     private SimpleRadialMenu? _menu;
 
     public QuickConstructionBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) =>

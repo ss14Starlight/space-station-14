@@ -1,32 +1,33 @@
 using Content.Shared._Starlight.Sleepiness.Components;
 using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
+using Content.Client._Starlight.Computers.RemoteControl;
+using System.Linq;
 
 namespace Content.Client._Starlight.Sleepiness;
 
 public sealed partial class SleepinessOverlaySystem : EntitySystem
 {
-    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
+    private RemoteControlInterface _remoteControl = default!; // Starlight
     private SleepinessOverlay _overlay = default!;
-    private EntityUid? _lastLocalEntity;
 
     public override void Initialize()
     {
         base.Initialize();
+        _remoteControl = EntityManager.System<RemoteControlInterface>();
+        _remoteControl.RemoteViewportEntityChanged += OnRemoteViewportEntityChanged;
         _overlay = new SleepinessOverlay();
+        UpdateOverlayRegistration();
     }
 
     public override void Shutdown()
     {
-        if (_overlayManager.HasOverlay<SleepinessOverlay>())
-        {
-            _overlay.Reset();
-            _overlayManager.RemoveOverlay(_overlay);
-        }
+        _remoteControl.RemoteViewportEntityChanged -= OnRemoteViewportEntityChanged;
+        _overlay.Reset();
+        _overlayManager.RemoveOverlay(_overlay);
 
         base.Shutdown();
     }
@@ -35,27 +36,21 @@ public sealed partial class SleepinessOverlaySystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var localEntity = _player.LocalEntity;
-        if (localEntity != _lastLocalEntity)
+        UpdateOverlayRegistration();
+    }
+
+    private void OnRemoteViewportEntityChanged(EntityUid? entity)
+        => UpdateOverlayRegistration();
+
+    private void UpdateOverlayRegistration()
+    {
+        if (_remoteControl.GetViewportEntities().Any(viewer => _statusEffects.TryGetEffectsEndTimeWithComp<SleepinessStatusEffectComponent>(viewer, out _)))
         {
-            _lastLocalEntity = localEntity;
-
-            if (_overlayManager.HasOverlay<SleepinessOverlay>())
-            {
-                _overlay.Reset();
-                _overlayManager.RemoveOverlay(_overlay);
-            }
-
-            _overlay = new SleepinessOverlay();
+            _overlayManager.AddOverlay(_overlay);
+            return;
         }
 
-        if (localEntity is not { } player)
-            return;
-
-        if (_statusEffects.TryGetEffectsEndTimeWithComp<SleepinessStatusEffectComponent>(player, out _)
-            && !_overlayManager.HasOverlay<SleepinessOverlay>())
-            _overlayManager.AddOverlay(_overlay);
-        else if (_overlayManager.HasOverlay<SleepinessOverlay>() && _overlay.IsAtRest)
+        if (_overlay.IsAtRest)
             _overlayManager.RemoveOverlay(_overlay);
     }
 }

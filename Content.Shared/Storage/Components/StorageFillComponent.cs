@@ -1,3 +1,9 @@
+// Starlight-start
+// StorageFill is deprecated upstream. Starlight has fully migrated every prototype to
+// EntityTableContainerFill (or ContainerFill), so the component is disabled here.
+// Any prototype that still uses "type: StorageFill" will now fail to load as an unknown component.
+// Use EntityTableContainerFill instead.
+/*
 using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.GameStates;
 
@@ -11,3 +17,5 @@ public sealed partial class StorageFillComponent : Component
 {
     [DataField("contents")] public List<EntitySpawnEntry> Contents = new();
 }
+*/
+// Starlight-end

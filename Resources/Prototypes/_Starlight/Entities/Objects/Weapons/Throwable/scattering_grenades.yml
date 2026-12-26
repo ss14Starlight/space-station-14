@@ -1,0 +1,34 @@
+﻿- type: entity
+  parent: [FragileGrenadeBase, ScatteringGrenadeBase, TimerGrenadeBase]
+  id: ApeGrenade
+  name: compressed ape grenade
+  description: Ape escape? No! Escape ape!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Grenades/gorillanade.rsi
+    layers:
+    - state: icon
+      map: ["enum.TriggerVisualLayers.Base"]
+  - type: GenericVisualizer
+    visuals:
+      enum.Trigger.TriggerVisuals.VisualState:
+        enum.ConstructionVisuals.Layer:
+          Primed: { state: primed }
+          Unprimed: { state: icon }
+  - type: ScatteringGrenade
+    fillPrototype: MobGorilla
+    capacity: 3
+    velocity: 30
+  - type: TimerTrigger
+    beepSound:
+      path: "/Audio/Effects/beep1.ogg"
+      params:
+        volume: 5
+    initialBeepDelay: 0
+    beepInterval: 2
+  - type: EmitSoundOnTrigger
+    keysIn:
+    - timer
+    sound:
+      path: "/Audio/Weapons/Guns/Gunshots/batrifle.ogg"
+    positional: true

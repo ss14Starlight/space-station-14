@@ -41,12 +41,14 @@
   name: religious supplies crate
   description: Contains holy water, a censer and a bible.
   components:
-    - type: StorageFill
-      contents:
-        - id: Bible
-        - id: JugHolywater
-          amount: 2
-        - id: CosmicCenser
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+            - id: Bible
+            - id: JugHolywater
+              amount: 2
+            - id: CosmicCenser
 
 - type: entity
   parent: CrateGenericSteel

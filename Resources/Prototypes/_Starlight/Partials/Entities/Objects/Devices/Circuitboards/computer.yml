@@ -14,3 +14,100 @@
   - type: Tag
     tags:
       - Cloning
+
+- type: !PartialOnly entity
+  id: AlertsComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerAlertDesktop
+
+- type: !PartialOnly entity
+  id: AtmosMonitoringComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerAtmosMonitoringDesktop
+
+- type: !PartialOnly entity
+  id: SurveillanceCameraMonitorCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerSurveillanceCameraMonitorDesktop
+
+- type: !PartialOnly entity
+  id: CargoBountyComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoBountyDesktop
+
+- type: !PartialOnly entity
+  id: CrewMonitoringComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCrewMonitoringDesktop
+
+- type: !PartialOnly entity
+  id: CriminalRecordsComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCriminalRecordsDesktop
+
+- type: !PartialOnly entity
+  id: StationRecordsComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerStationRecordsDesktop
+
+- type: !PartialOnly entity
+  id: ComputerMassMediaCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerMassMediaDesktop
+
+- type: !PartialOnly entity
+  id: PowerComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerPowerMonitoringDesktop
+
+- type: !PartialOnly entity
+  id: SalvageJobBoardComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerSalvageJobBoardDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestEngineeringComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersEngineeringDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestMedicalComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersMedicalDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestScienceComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersScienceDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestSecurityComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersSecurityDesktop
+
+- type: !PartialOnly entity
+  id: CargoRequestServiceComputerCircuitboard
+  components:
+  - type: DesktopComputerBoard
+    prototype: ComputerCargoOrdersServiceDesktop
+# endregion: Desktop Computers

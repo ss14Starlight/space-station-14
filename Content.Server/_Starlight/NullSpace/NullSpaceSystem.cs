@@ -125,7 +125,7 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
         RemComp<PressureImmunityComponent>(uid);
         RemComp<FTLSmashImmuneComponent>(uid);
 
-        if (_cosmicCult.AssociatedGamerule(uid) is not { } cult || cult.Comp.CurrentTier != 3)
+        if (!TerminatingOrDeleted(uid) && (_cosmicCult.AssociatedGamerule(uid) is not { } cult || cult.Comp.CurrentTier != 3))
             EnsureComp<TemperatureImmunityComponent>(uid);
 
         _virtualItem.DeleteInHandsMatching(uid, uid);

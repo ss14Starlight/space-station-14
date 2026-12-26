@@ -12,7 +12,7 @@
                 VerticalAlignment="Center"
                 MinSize="32 32"
                 />
-            <Label Name="RecipeName" HorizontalExpand="True" />
+            <Label Name="RecipeName" HorizontalExpand="True" ClipText="True" />
         </BoxContainer>
     </Button>
 </Control>

@@ -17,11 +17,8 @@
   description: uplink-explosive-collar-desc
   icon: { sprite: /Textures/_Starlight/Clothing/Neck/Misc/explosivecollar.rsi, state: icon }
   productEntity: ClothingNeckExplosiveCollarBox
-  discountCategory: rareDiscounts
-  discountDownTo:
-    Telecrystal: 8
   cost:
-    Telecrystal: 10
+    Telecrystal: 4
   categories:
     - UplinkExplosives
 

@@ -21,15 +21,20 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
+using Content.Shared.Tools;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._Starlight.Vehicle.Equipment;
 
 public sealed partial class VehicleEquipmentSystems : EntitySystem
 {
+    private static readonly ProtoId<ToolQualityPrototype> WrenchQuality = "Anchoring";
+
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private VehicleSystem _vehicles = default!;
     [Dependency] private VehicleIgnitionSystem _ignition = default!;
@@ -46,6 +51,7 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private UnpoweredFlashlightSystem _flashlight = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     [SubscribeLocalEvent(after: [typeof(MovementSpeedModifierSystem)])]
@@ -144,12 +150,14 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
             return;
         }
 
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.Actor, part.InstallTime,
-            new UninstallDoAfter(args.Part, args.Slot), ent.Owner, target: ent.Owner)
+        if (!_hands.TryGetActiveItem(args.Actor, out var wrench) || !_tool.HasQuality(wrench.Value, WrenchQuality.Id))
         {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-        });
+            _popup.PopupEntity(Loc.GetString("vehicle-maintenance-wrench-required"), ent, args.Actor);
+            return;
+        }
+
+        _tool.UseTool(wrench.Value, args.Actor, ent.Owner, part.InstallTime, [WrenchQuality],
+            new UninstallDoAfter(args.Part, args.Slot), out _);
     }
 
     [SubscribeLocalEvent]
@@ -157,6 +165,7 @@ public sealed partial class VehicleEquipmentSystems : EntitySystem
     {
         var ent = new Entity<VehicleModsComponent>(owner, component);
         if (args.Handled || args.Cancelled || IsRunning(ent) || !CanReach(ent, args.User) ||
+            args.Used is not { } wrench || !_hands.IsHolding(args.User, wrench) || !_tool.HasQuality(wrench, WrenchQuality.Id) ||
             !TryGetEntity(args.Part, out var uid) || uid is not { } item || !IsInstalled(ent, args.Slot, item) ||
             !_containers.TryGetContainer(ent.Owner, ent.Comp.ModContainer, out var container) ||
             !_containers.Remove(item, container))

@@ -152,6 +152,7 @@ public sealed partial class MenuButton : ContainerButton
 
     protected override void EnteredTree()
     {
+        base.EnteredTree(); // Starlight-edit
         _inputManager.OnKeyBindingAdded += OnKeyBindingChanged;
         _inputManager.OnKeyBindingRemoved += OnKeyBindingChanged;
         _inputManager.OnInputModeChanged += OnKeyBindingChanged;
@@ -159,6 +160,7 @@ public sealed partial class MenuButton : ContainerButton
 
     protected override void ExitedTree()
     {
+        base.ExitedTree(); // Starlight-edit
         _inputManager.OnKeyBindingAdded -= OnKeyBindingChanged;
         _inputManager.OnKeyBindingRemoved -= OnKeyBindingChanged;
         _inputManager.OnInputModeChanged -= OnKeyBindingChanged;

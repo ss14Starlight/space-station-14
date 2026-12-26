@@ -1,5 +1,5 @@
 ﻿- type: entity
-  parent: BasePDA
+  parent: BaseMedicalPDA
   id: RoboticistPDA
   name: roboticist PDA
   description: Covered in dirt and oil. The screen is covered in something sticky.
@@ -201,6 +201,7 @@
       - NewsReaderCartridge
       - WantedListCartridge
       - NanoChatCartridge
+      - LogProbeCartridge
 
 - type: entity
   parent: BasePDA
@@ -698,7 +699,7 @@
 - type: entity
   parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, BasePDA ] # Blimpuf
   id: NTNCCSPDA
-  name: nt nc naval officer's PDA
+  name: NTNC marine officer PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi

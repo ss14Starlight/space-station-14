@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by PuroSlavKing (github) for SS14. Avali state by DocMoth (Github). Resomi state by Huaqas (GitHub). Dog state created by Swonkus (Github).",
+  "copyright": "Made by PuroSlavKing (github) for SS14. Avali state by DocMoth (Github). Resomi state by Huaqas (GitHub). Dog state created by Swonkus (Github). Vox state created by Hartlys (Github)",
   "size": {
     "x": 32,
     "y": 32
@@ -51,6 +51,14 @@
     },
     {
       "name": "on-equipped-HELMET-dog",
+      "directions": 4
+    },
+    {
+      "name": "off-equipped-HELMET-vox",
+      "directions": 4
+    },
+    {
+      "name": "on-equipped-HELMET-vox",
       "directions": 4
     },
     {

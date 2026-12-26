@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared.Alert;
 using Content.Shared._Starlight.Hands;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared._Starlight.Weapons.DualWield;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
@@ -79,8 +80,15 @@ public abstract partial class SharedRemoteControlConsoleSystem
             && TryHandleRemoteBorgTypeAction(uid, component, remoteEntity, args.Actor))
             return;
 
-        if (_remoteActions.TryPerformAction(remoteEntity, action))
-            UpdateUi(uid, component);
+        if (!_remoteActions.TryPerformAction(remoteEntity, action))
+            return;
+
+        PredictRemoteAction(remoteEntity, action);
+        UpdateUi(uid, component);
+    }
+
+    protected virtual void PredictRemoteAction(EntityUid remoteEntity, EntityUid action)
+    {
     }
 
     protected virtual bool TryHandleRemoteBorgTypeAction(
@@ -105,6 +113,9 @@ public abstract partial class SharedRemoteControlConsoleSystem
         if (_remoteActions.TryPerformAction(remoteEntity, action, target, args.Coordinates))
             UpdateUi(uid, component);
     }
+
+    protected virtual bool ActivateRemoteAlert(EntityUid remoteEntity, EntityUid actor, AlertPrototype alert)
+        => _alerts.ActivateAlert(remoteEntity, actor, alert);
 
     private void OnRemoteInventory(EntityUid uid, RemoteControlConsoleComponent component,
         RemoteControlInventoryMessage args)
@@ -152,7 +163,7 @@ public abstract partial class SharedRemoteControlConsoleSystem
             || !_alerts.TryGet(args.Alert, out var alert))
             return;
 
-        if (_alerts.ActivateAlert(remoteEntity, alert))
+        if (ActivateRemoteAlert(remoteEntity, args.Actor, alert))
             UpdateUi(uid, component);
     }
 
@@ -168,16 +179,21 @@ public abstract partial class SharedRemoteControlConsoleSystem
     protected HashSet<EntityUid> GetRemoteActionEntities(EntityUid remoteEntity)
     {
         var result = new HashSet<EntityUid>();
+        var hideBorgModuleActions = HasComp<MechPilotComponent>(remoteEntity);
+
         if (TryComp<ActionsComponent>(remoteEntity, out var actions))
             foreach (var action in _remoteActions.GetActions(remoteEntity, actions))
-                result.Add(action.Owner);
+            {
+                if (!hideBorgModuleActions || !IsBorgModuleSelectionAction(action.Owner))
+                    result.Add(action.Owner);
+            }
 
         if (TryComp<BorgSwitchableTypeComponent>(remoteEntity, out var switchable)
             && switchable.SelectTypeAction is { } selectTypeAction
             && Exists(selectTypeAction))
             result.Add(selectTypeAction);
 
-        if (!TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
+        if (hideBorgModuleActions || !TryComp<BorgChassisComponent>(remoteEntity, out var chassis))
             return result;
 
         foreach (var module in chassis.ModuleContainer.ContainedEntities)
@@ -188,6 +204,9 @@ public abstract partial class SharedRemoteControlConsoleSystem
 
         return result;
     }
+
+    private bool IsBorgModuleSelectionAction(EntityUid action)
+        => TryComp<InstantActionComponent>(action, out var instantAction) && instantAction.Event is BorgModuleActionSelectedEvent;
 
     private void UseRemoteSlot(EntityUid remoteEntity, string slot, InventoryComponent inventory)
     {

@@ -23,3 +23,20 @@ marking-LizardSnoutEasternDragonUsiki-eastern_dragon_usiki = Whiskers
 
 marking-LizardHeadGuilmon = Lizard Snout (Guilmon)
 marking-LizardHeadGuilmon-guilmon = Guilmon Snout
+
+# Dilo markings
+marking-LizardFrillsLargeFan = Dilo Frills (Large)
+marking-LizardFrillsLargeFan-frills_largefan_base = Dilo Frills Base
+marking-LizardFrillsLargeFan-frills_largefan_overlay = Dilo Frills Overlay
+
+# Axolotl Markings
+marking-LizardGillsFan = Amphibii Gills (Fan)
+marking-LizardGillsFan-gills_aquaticfan_fluff = Amphibii Gills Fluff
+marking-LizardGillsFan-gills_aquaticfan_solid = Amphibii Gills Branches
+
+marking-LizardGillsPointy = Amphibii Gills (Pointy)
+marking-LizardGillsPointy-gills_aquaticpointy_fluff = Amphibii Gills Fluff
+marking-LizardGillsPointy-gills_aquaticpointy_solid = Amphibii Gills Branches
+
+marking-GillsWooper = Wooper Gills
+marking-GillsWooper-gills_wooper = Wooper Gills

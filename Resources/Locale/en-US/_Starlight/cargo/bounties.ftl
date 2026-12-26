@@ -12,8 +12,9 @@ bounty-item-weapons = Makarov/Finka/Mosin
 bounty-item-keg = Bomb Keg
 bounty-item-cloning = Cloning Circuit Board
 bounty-item-dragon = Dragon Meat
-bounty-item-reactor = Expedition Mech Reactors
 bounty-item-akms = AKMS
+bounty-item-xenos = Hive Xeno Corpses
+bounty-item-xeno-omelette = Xeno Omelette
 
 bounty-item-cotton-cake = Cotton cake
 bounty-item-cotton-bread = Cotton bread

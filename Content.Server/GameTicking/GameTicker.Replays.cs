@@ -47,7 +47,6 @@ public sealed partial class GameTicker
             var tempDir = _cfg.GetCVar(CCVars.ReplayAutoRecordTempDir);
             ResPath? moveToPath = null;
 
-            // Set the round end player and text back to null to prevent it from writing the previous round's data.
             _replayRoundPlayerInfo = null;
             _replayRoundText = null;
 
@@ -115,7 +114,16 @@ public sealed partial class GameTicker
             _sawmillReplays.Error($"Error creating replay directory {state.MoveToPath.Value.Directory}: {e}");
         }
 
-        data.Directory.Rename(data.Path, state.MoveToPath.Value);
+        // Starlight-start: a lost replay file should not take the whole server down.
+        try
+        {
+            data.Directory.Rename(data.Path, state.MoveToPath.Value);
+        }
+        catch (Exception e)
+        {
+            _sawmillReplays.Error($"Error moving replay from {data.Path} to {state.MoveToPath}: {e}");
+        }
+        // Starlight-end
     }
 
     private void ReplaysOnRecordingStopped(MappingDataNode metadata)
@@ -126,6 +134,7 @@ public sealed partial class GameTicker
         metadata["gamemode"] = new ValueDataNode(CurrentPreset != null ? Loc.GetString(CurrentPreset.ModeTitle) : string.Empty);
         metadata["roundEndPlayers"] = _serialman.WriteValue(_replayRoundPlayerInfo);
         metadata["roundEndText"] = new ValueDataNode(_replayRoundText);
+        WriteReplayCardsMetadata(metadata); // Starlight-edit
         metadata["server_id"] = new ValueDataNode(_cfg.GetCVar(CCVars.ServerId));
         metadata["server_name"] = new ValueDataNode(_cfg.GetCVar(CCVars.AdminLogsServerName));
         metadata["roundId"] = new ValueDataNode(RoundId.ToString());

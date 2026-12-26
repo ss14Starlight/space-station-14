@@ -394,6 +394,12 @@ public sealed partial class ScentSystem : SharedScentSystem
             forensics.Fingerprints.Clear();
             if (forensics.CanDnaBeCleaned)
                 forensics.DNAs.Clear();
+
+            if (TryComp<FiberComponent>(uid, out var fiber))
+                forensics.Fibers.Add(string.IsNullOrEmpty(fiber.FiberColor) ? Loc.GetString("forensic-fibers", ("material", fiber.FiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", fiber.FiberColor), ("material", fiber.FiberMaterial)));
+
+            if (TryComp<ResidueComponent>(uid, out var residue))
+                forensics.Residues.Add(string.IsNullOrEmpty(residue.ResidueColor) ? Loc.GetString("forensic-residue", ("adjective", residue.ResidueAdjective)) : Loc.GetString("forensic-residue-colored", ("color", residue.ResidueColor), ("adjective", residue.ResidueAdjective)));
         }
 
         _stains.CleanStains(target);

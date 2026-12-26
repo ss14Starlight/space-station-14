@@ -218,3 +218,9 @@ uplink-photo-camera-desc = Capture a precious moment, ruining it right after wit
 
 uplink-suspicious-trenchcoat-name = Suspicious Grey Trenchcoat
 uplink-suspicious-trenchcoat-desc = An armored trenchcoat stolen from the Detective, spray painted gray and free of Security markings.
+
+uplink-evil-synthesizer-name = Syndicate Synthesizer
+uplink-evil-synthesizer-desc = The perfect instrument to soundtrack your dastardly schemes with.
+
+uplink-fulton-briefcase-name = Fulton Briefcase
+uplink-fulton-briefcase-desc = 5 fultons and 1 beacon, only the best agents can use it to its maximum potential.

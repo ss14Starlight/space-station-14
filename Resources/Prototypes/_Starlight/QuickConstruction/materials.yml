@@ -5,6 +5,7 @@
     - PlasticContainers
     - PlasticWindowFixtures
     - PlasticBoxingRails
+    - FluidDucts
 
 - type: quickConstructionCategory
   id: PlasticSeating
@@ -39,6 +40,17 @@
   constructionEntries:
     - RailingBoxing
     - RailingCornerBoxing
+
+- type: quickConstructionCategory
+  id: FluidDucts
+  name: quickconstruction-category-plastic-fluid-ducts
+  icon: { sprite: _Starlight/Structures/Piping/Plumbing/fluid_ducts.rsi, state: storageStraight }
+  constructionEntries:
+    - PlumbingDuctStraight
+    - PlumbingDuctBend
+    - PlumbingDuctTJunction
+    - PlumbingDuctFourway
+    - PlumbingDuctManifold
 
 - type: quickConstructionCategory
   id: Atmospheric
@@ -135,9 +147,10 @@
   icon: { sprite: Structures/Furniture/Tables/counterwood.rsi, state: full }
   constructionEntries:
     - TableCounterWood
+    - OreBox
+    - CrateCoffin
   categoryEntries:
     - WoodSeating
-    - WoodPews
     - WoodShelving
 
 - type: quickConstructionCategory
@@ -149,15 +162,7 @@
     - ChairWoodBench
     - ChairRitual
     - DogBed
-
-- type: quickConstructionCategory
-  id: WoodPews
-  name: quickconstruction-category-wood-pews
-  icon: { sprite: _Starlight/Structures/Furniture/Benches/pew_middle.rsi, state: base }
-  constructionEntries:
-    - PewEndLeft
-    - PewMiddle
-    - PewEndRight
+    - Pew
 
 - type: quickConstructionCategory
   id: WoodShelving

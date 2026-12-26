@@ -21,12 +21,12 @@ public sealed partial class StaminaSurgeSystem : SharedStaminaSurgeSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<StaminaSurgeComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<StaminaSurgeComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<StaminaSurgeComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<StaminaSurgeActionEvent>(OnAction);
     }
 
-    private void OnStartup(EntityUid uid, StaminaSurgeComponent component, ComponentStartup args) =>
+    private void OnMapInit(EntityUid uid, StaminaSurgeComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.ActionEntity, component.Action);
 
     private void OnShutdown(EntityUid uid, StaminaSurgeComponent component, ComponentShutdown args)
