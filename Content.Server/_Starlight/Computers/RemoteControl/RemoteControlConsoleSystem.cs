@@ -41,6 +41,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Components;
@@ -101,8 +102,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
     private readonly Dictionary<EntityUid, (EntityUid Storage, EntityUid Controller, EntityUid Remote)>
         _remoteStorageUiActors = new();
-    private readonly Dictionary<EntityUid, (EntityUid RemoteEntity, bool IsPilotingShuttle)>
-        _remoteShuttlePilotStateSnapshots = new();
+    private readonly Dictionary<EntityUid, (EntityUid RemoteEntity, bool IsPilotingShuttle, bool IsMechPilot)>
+        _remotePilotStateSnapshots = new();
 
     private readonly ConcurrentDictionary<(EntityUid UiEntity, Enum UiKey, EntityUid Actor), byte>
         _remoteUiRangeOverrideActors = new();
@@ -1078,7 +1079,8 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         EntityManager.System<SharedDragDropSystem>().TryPerformDragDrop(
             remoteEntity,
             GetEntity(args.Dragged),
-            GetEntity(args.Target));
+            GetEntity(args.Target),
+            args.Actor);
         RefreshRemoteState(uid, component, remoteEntity);
     }
 
@@ -1827,15 +1829,17 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
             if (console.Controller is not { } controller
                 || !_sharedRemoteControl.TryGetRemoteEntity((consoleUid, console), out var remoteEntity))
             {
-                _remoteShuttlePilotStateSnapshots.Remove(consoleUid);
+                _remotePilotStateSnapshots.Remove(consoleUid);
                 continue;
             }
 
-            // PilotComponent.Console is assigned after startup, so compare its current state each tick.
+            // Pilot state can change after startup, so compare it each tick.
             var isPilotingShuttle = IsRemoteEntityPilotingShuttle(remoteEntity);
-            if (!_remoteShuttlePilotStateSnapshots.TryGetValue(consoleUid, out var previousPilotState)
+            var isMechPilot = HasComp<MechPilotComponent>(remoteEntity);
+            if (!_remotePilotStateSnapshots.TryGetValue(consoleUid, out var previousPilotState)
                 || previousPilotState.RemoteEntity != remoteEntity
-                || previousPilotState.IsPilotingShuttle != isPilotingShuttle)
+                || previousPilotState.IsPilotingShuttle != isPilotingShuttle
+                || previousPilotState.IsMechPilot != isMechPilot)
                 RefreshRemoteState(consoleUid, console, remoteEntity);
 
             if (_actionBlocker.CanConsciouslyPerformAction(controller))
@@ -1873,7 +1877,7 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
     {
         _channelChangeAttempts.Remove(entity.Owner);
         _remoteAlertStateSnapshots.Remove(entity.Owner);
-        _remoteShuttlePilotStateSnapshots.Remove(entity.Owner);
+        _remotePilotStateSnapshots.Remove(entity.Owner);
 
         if (!_sharedRemoteControl.TryGetRemoteEntity((entity.Owner, entity.Comp), out var remoteEntity))
         {
@@ -2228,9 +2232,10 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
         var alerts = UpdateRemoteAlertStateSnapshot(consoleUid, component, remoteEntity);
         var remoteEntityIsPilotingShuttle = IsRemoteEntityPilotingShuttle(remoteEntity);
         if (component.Controller is not null)
-            _remoteShuttlePilotStateSnapshots[consoleUid] = (remoteEntity, remoteEntityIsPilotingShuttle);
+            _remotePilotStateSnapshots[consoleUid] =
+                (remoteEntity, remoteEntityIsPilotingShuttle, HasComp<MechPilotComponent>(remoteEntity));
         else
-            _remoteShuttlePilotStateSnapshots.Remove(consoleUid);
+            _remotePilotStateSnapshots.Remove(consoleUid);
 
         _ui.SetUiState(consoleUid, RemoteControlUIKey.Key,
             new RemoteControlConsoleBuiState
@@ -2345,6 +2350,9 @@ public sealed partial class RemoteControlConsoleSystem : SharedRemoteControlCons
 
     private RemoteControlHandState[] GetRemoteHands(EntityUid remoteEntity)
     {
+        if (HasComp<MechPilotComponent>(remoteEntity))
+            return Array.Empty<RemoteControlHandState>();
+
         if (!TryComp<HandsComponent>(remoteEntity, out var hands))
             return Array.Empty<RemoteControlHandState>();
 
