@@ -255,11 +255,13 @@
     color: "#31F5C0"
 #command EMU suit
 - type: entity
-  parent: ClothingOuterEVASuitBase
+  parent: [ClothingOuterEVASuitBase, BaseCommandContraband, BaseAssistantManagerContraband]
   id: ClothingOuterCommandEMU
   name: command EMU suit
   description: An ultralight space suit with the basic ability to protect the wearer in depressurized environments during emergencies.
   components:
+    - type: Contraband
+      tier: Tier2
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Suits/command_emu.rsi
     - type: Clothing
