@@ -1,19 +1,20 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprites by A1eix. Inhand sprite, Dog sprite, Monkey sprite by Hartlys (Github)",
+  "copyright": "Sprites by A1iex. Inhand sprite, Dog sprite, Monkey sprite by Hartlys (Github)",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
-      "name": "icon"
+      "name": "icon",
+      "copyright": "A1iex"
     },
     {
       "name": "equipped-OUTERCLOTHING",
       "directions": 4,
-      "copyright": "A1eix"
+      "copyright": "A1iex"
     },
     {
       "name": "equipped-OUTERCLOTHING-monkey",
