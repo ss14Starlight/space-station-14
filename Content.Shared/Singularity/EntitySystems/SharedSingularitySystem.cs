@@ -168,7 +168,7 @@ public abstract partial class SharedSingularitySystem : EntitySystem
         if(!Resolve(uid, ref singularity, logMissing: false))
             return;
 
-        _radiation.SetIntensity(uid, singularity.Level * singularity.RadsPerLevel * SingularityRadiationScale); // Starlight
+        _radiation.SetIntensity(uid, singularity.Level * singularity.RadsPerLevel); // Starlight
     }
 
 #endregion Getters/Setters
