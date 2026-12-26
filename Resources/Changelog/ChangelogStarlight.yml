@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: (Bagel) The Psychologist and Gunnery Sergeant have made their way to Bagel Station.
-    type: Add
-  id: 411229
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: wonderfulnewworld
-  changes:
   - message: (Bagel) Added Station goals.
     type: Add
   id: 411230
@@ -2799,4 +2792,11 @@ Entries:
   id: 411628
   time: '2026-12-26T06:32:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Scarlet lightweaver, DocMoth.
+  changes:
+  - message: Added a western dragon as a boss to replace the planet dwelling space dragon PART1.
+    type: Add
+  id: 411629
+  time: '2026-12-26T13:28:40.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7971
 Order: -1
