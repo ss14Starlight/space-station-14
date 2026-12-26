@@ -1,25 +1,4 @@
 Entries:
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP chem reaction has 0.5 strength per 1u of uranium used, rounded up, with hard cap at 10.
-    type: Tweak
-  id: 411226
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP grenades have strength of 10, projectile grenades/ion rifles - 8, Ling scream - 6, EMP implant/ninja suit/zeus fist - 5.
-    type: Tweak
-  id: 411227
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: Add inspect text showing EMP strength to grenades, projectile grenades and ion rifles. Add description text showing EMP strength to ling scream.
-    type: Tweak
-  id: 411228
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
 - author: wonderfulnewworld
   changes:
   - message: (Bagel) The Psychologist and Gunnery Sergeant have made their way to Bagel Station.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411625
   time: '2026-12-26T06:32:20.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7969
+- author: Romero/Littlemen
+  changes:
+  - message: The science crossbow, a well known and loved crossbow, craftable.
+    type: Add
+  id: 411626
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Romero/Littlemen
+  changes:
+  - message: The slicer, a makeshift weapons using saw blade disks as ammo.
+    type: Add
+  id: 411627
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
+- author: Romero/Littlemen
+  changes:
+  - message: makeshift and improvised revolver.
+    type: Remove
+  id: 411628
+  time: '2026-12-26T06:32:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7919
 Order: -1
