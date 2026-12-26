@@ -11,7 +11,6 @@
     - Communist-Hard
     - Carp-Easy
     - Carp-Medium
-    - Carp-Hard
     - Argocyte-Easy
     - Argocyte-Medium
     - Xeno-Medium
@@ -63,7 +62,6 @@
     - Xeno-Medium
     - Xeno-Hard
     - Carp-Medium
-    - Carp-Hard
     - Argocyte-Medium
     - Argocyte-Hard
     - Silicon-Easy
@@ -82,7 +80,6 @@
     - Xeno-Hard
     - Carp-Easy
     - Carp-Medium
-    - Carp-Hard
 
 - type: salvageDungeonMod
   id: SnowyLabs
@@ -96,7 +93,6 @@
     - Xeno-Hard
     - Carp-Easy
     - Carp-Medium
-    - Carp-Hard
     - Argocyte-Easy
     - Argocyte-Medium
     - Argocyte-Hard
@@ -130,6 +126,13 @@
     - Argocyte-Medium
     - Argocyte-Hard
     - Xeno-Easy
+
+- type: salvageDungeonMod
+  id: FireDragon
+  desc: salvage-dungeon-mod-fire-dragon
+  proto: Experiment
+  difficulties:
+    - Carp-Hard
 
 - type: salvageDungeonMod
   id: Hive

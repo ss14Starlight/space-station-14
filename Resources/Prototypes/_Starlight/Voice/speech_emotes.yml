@@ -644,3 +644,17 @@
     components:
     - MobState
   chatMessages: ["chat-emote-msg-deathgaspipc"]
+
+- type: emote
+  id: FireDragonRoar
+  name: chat-emote-name-fire-dragon-roar
+  category: Vocal
+  icon: { sprite: _Starlight/Interface/Actions/actions_firedragon.rsi, state: roar }
+  whitelist:
+    tags:
+    - FireDragon
+  chatMessages: ["chat-emote-msg-fire-dragon-roar"]
+  chatTriggers:
+  - fire roar
+  - fireroar
+  - roared
