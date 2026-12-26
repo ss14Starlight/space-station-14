@@ -14,6 +14,8 @@ using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
+using Content.Shared.Silicons.Borgs;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Systems;
 using Content.Shared.Weapons.Ranged.Systems;
@@ -42,6 +44,7 @@ public abstract partial class SharedMechSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedBorgSystem _borg = default!;
 
     public override void Initialize()
         => InitializeCombat();
@@ -68,6 +71,9 @@ public abstract partial class SharedMechSystem : EntitySystem
     {
         if (args.OldOperator is { } oldPilot)
         {
+            if (TryComp<BorgChassisComponent>(oldPilot, out var oldBorg))
+                _borg.RestoreModuleSelectionAfterMech((oldPilot, oldBorg));
+
             RemCompDeferred<MechPilotComponent>(oldPilot);
             if (Net.IsServer)
                 _actions.RemoveProvidedActions(oldPilot, ent.Owner);
@@ -75,6 +81,12 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         if (args.NewOperator is { } pilot)
         {
+            if (TryComp<BorgChassisComponent>(pilot, out var borg))
+            {
+                _borg.StoreModuleSelectionBeforeMech((pilot, borg));
+                _borg.UnselectModule((pilot, borg));
+            }
+
             _interaction.SetRelay(pilot, ent.Owner, EnsureComp<InteractionRelayComponent>(pilot));
 
             var pilotComp = EnsureComp<MechPilotComponent>(pilot);
