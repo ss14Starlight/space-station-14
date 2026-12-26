@@ -98,6 +98,31 @@
       "directions": 4,
 	  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432, recolored into Healium by wonderfulnewworld (GitHub)",
 	  "license": "CC-BY-SA-3.0"
+    },
+    {
+      "name": "integrity-unshaded-0",
+      "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "name": "integrity-unshaded-1",
+      "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "name": "integrity-unshaded-2",
+      "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "name": "integrity-unshaded-3",
+      "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "name": "integrity-unshaded-4",
+      "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
     }
   ]
 }

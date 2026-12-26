@@ -13,7 +13,7 @@
       sprite: _Starlight/Structures/Storage/canister.rsi # Starlight Edit: Structures/Storage/canister.rsi -> _Starlight/Structures/Storage/canister.rsi
       noRot: true
       layers:
-        - state: grey
+        - state: gray # Starlight
         - state: HoseAttachment  # Starlight: An attachement for refilling quickly
           visible: false
           map: [ "enum.GasCanisterVisuals.HoseAttached" ]
@@ -257,7 +257,6 @@
   description: A canister that can contain any type of gas. This one is supposed to contain air mixture. It can be attached to connector ports using a wrench.
   components:
   - type: Sprite
-    sprite: Structures/Storage/canister.rsi
     layers:
     - state: air # Starlight Edit: grey -> air
     - state: HoseAttachment  # Starlight
