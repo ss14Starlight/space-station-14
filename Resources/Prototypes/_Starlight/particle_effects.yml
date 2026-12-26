@@ -35,7 +35,7 @@
   alphaOverLifetime:
     - time: 0.0
       value: 1.0
-    - time: 2.5
+    - time: 1.0
       value: 0.1
   lifetime: 2.5
   lifetimeVariance: 0.8
@@ -95,7 +95,7 @@
   alphaOverLifetime:
     - time: 0.0
       value: 1.0
-    - time: 2.5
+    - time: 1.0
       value: 0.1
   lifetime: 2.5
   lifetimeVariance: 0.8
