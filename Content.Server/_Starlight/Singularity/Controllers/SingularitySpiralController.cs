@@ -95,7 +95,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
                     physics.BodyType != BodyType.Dynamic ||
                     physics.CollisionLayer == (int) CollisionGroup.GhostImpassable ||
                     (TryComp<MovedByPressureComponent>(entity, out var movedByPressure) &&
-                     !movedByPressure.Enabled))
+                        !movedByPressure.Enabled))
                     continue;
 
                 _singularityAffectedEntities.Add(entity);
@@ -135,10 +135,10 @@ internal sealed partial class SingularitySpiralController : VirtualController
             {
                 spiral.OrbitAnchorEntity = null;
                 var gridAnchor = FindLargestNearbyGridCenter(
-                                     coordinates.MapId,
-                                     coordinates.Position,
-                                     spiral.WhiteHoleOrbitRadius)
-                                 ?? coordinates.Position;
+                    coordinates.MapId,
+                    coordinates.Position,
+                    spiral.WhiteHoleOrbitRadius)
+                    ?? coordinates.Position;
                 SetOrbitAnchor(spiral, coordinates.Position, gridAnchor);
             }
 
@@ -151,7 +151,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
             {
                 var tangent = new Vector2(-spiral.OrbitDirection.Y, spiral.OrbitDirection.X);
                 var fallbackVelocity = -spiral.OrbitDirection * spiral.InwardSpeed
-                                       + tangent * spiral.TangentialSpeed;
+                        + tangent * spiral.TangentialSpeed;
                 _physics.SetLinearVelocity(uid, fallbackVelocity, body: physics);
                 continue;
             }

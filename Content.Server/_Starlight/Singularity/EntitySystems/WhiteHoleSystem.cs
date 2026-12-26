@@ -166,8 +166,8 @@ public sealed partial class WhiteHoleSystem : VirtualController
     {
         var whiteHoleCoordinates = _transformSystem.GetMapCoordinates(whiteHole);
         return whiteHoleCoordinates.MapId == singularityCoordinates.MapId &&
-               Vector2.DistanceSquared(whiteHoleCoordinates.Position, singularityCoordinates.Position) <=
-               SingularityWhiteHoleContactDistanceSquared;
+            Vector2.DistanceSquared(whiteHoleCoordinates.Position, singularityCoordinates.Position) <=
+            SingularityWhiteHoleContactDistanceSquared;
     }
 
     private void EnsureAllSingularityPairs()
