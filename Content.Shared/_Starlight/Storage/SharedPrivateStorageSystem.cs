@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -217,12 +218,18 @@ public abstract partial class SharedPrivateStorageSystem : EntitySystem
     private void OnStorageRangeCheck(Entity<StorageComponent> storage, ref BoundUserInterfaceCheckRangeEvent args)
     {
         if (args.UiKey is not StorageComponent.StorageUiKey.Key ||
+            args.Result == BoundUserInterfaceRangeResult.Pass ||
+            !HasOpenStrippingUi(args.Actor.Owner) ||
             !_implantedStorage.IsPublicStorage(storage.Owner) ||
             !TryGetStrippableOwner(storage.Owner, args.Actor.Owner, args.Data.InteractionRange, out _))
             return;
 
         args.Result = BoundUserInterfaceRangeResult.Pass;
     }
+
+    private bool HasOpenStrippingUi(EntityUid actor)
+        => TryComp<UserInterfaceUserComponent>(actor, out var userInterface)
+            && userInterface.OpenInterfaces.Values.SelectMany(keys => keys).OfType<StrippingUiKey>().Any();
 
     /// <summary>
     /// Code used to open storage with action button over the verb
