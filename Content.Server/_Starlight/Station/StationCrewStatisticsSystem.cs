@@ -4,6 +4,7 @@ using Content.Server.Shuttles.Systems;
 using Content.Shared._Starlight.Station;
 using Content.Shared.Roles;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
 using Content.Shared.Station.Components;
 using Content.Shared.StationRecords;
 using Robust.Shared.Map;
@@ -104,7 +105,7 @@ public sealed partial class StationCrewStatisticsSystem : EntitySystem
             if (_emergency.ShuttlesLeft && HasComp<EmergencyShuttleComponent>(grid))
                 return true;
 
-            if (HasComp<FTLComponent>(grid))
+            if (TryComp<FTLComponent>(grid, out var ftl) && ftl.State == FTLState.Starting)
                 return true;
         }
 
