@@ -217,6 +217,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
     {
         UseDelay.SetLength(entity.Owner, entity.Comp.QuickInsertCooldown, QuickInsertUseDelayID);
         UseDelay.SetLength(entity.Owner, entity.Comp.OpenUiCooldown, OpenUiUseDelayID);
+
+        // Starlight - start
+        if (UI.TryGetInterfaceData(entity.Owner, StorageComponent.StorageUiKey.Key, out var data))
+        {
+            data.ServerRangeCheckIntervalSeconds = 0.25f;
+            UI.SetUi(entity.Owner, StorageComponent.StorageUiKey.Key, data);
+        }
+        // Starlight - end
     }
 
     private void OnStorageGetState(EntityUid uid, StorageComponent component, ref ComponentGetState args)
@@ -408,7 +416,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         var targetUI = EnsureComp<UserInterfaceComponent>(target);
 
-        UI.SetUi((target, targetUI), StorageComponent.StorageUiKey.Key, new InterfaceData("StorageBoundUserInterface"));
+        UI.SetUi((target, targetUI), StorageComponent.StorageUiKey.Key, // Starlight
+            new InterfaceData("StorageBoundUserInterface") { ServerRangeCheckIntervalSeconds = 0.25f }); // Starlight
     }
 
     /// <summary>
@@ -2090,6 +2099,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
             playerUid = remoteEntity; // Starlight
         }
+
+        // Starlight - start
+        if (!_net.IsClient &&
+            remoteControlCheck.RemoteEntity is null &&
+            !CheckStorageUiRange(storageUid.Value, controllerUid))
+            return false;
+        // Starlight - end
 
         if (!TryComp(playerUid, out HandsComponent? hands) || hands.Count == 0)
             return false;
