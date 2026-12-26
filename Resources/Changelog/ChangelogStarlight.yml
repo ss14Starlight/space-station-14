@@ -1,32 +1,4 @@
 Entries:
-- author: OJG
-  changes:
-  - message: (Refinery) Rearranged lights and cameras in the AI core.
-    type: Tweak
-  id: 411221
-  time: '2026-12-07T00:37:52.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7732
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: Every source of EMP now has power value attached to it.
-    type: Add
-  id: 411222
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP damage that inorganic body parts take (neocyte, IPC, cybernetics) now deal damage proportional to that limb.
-    type: Add
-  id: 411223
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
-  - message: EMP strength now modifies damage dealt by square root of its value (strength 9 EMP deals 3x the damage of strength 1 EMP).
-    type: Tweak
-  id: 411224
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
 - author: wonderfulnewworld, princess_gurchi
   changes:
   - message: EMP effects on humanoids now require specific strength to trigger. Glitching on eyes happen on any level, but blindness only starting from 6. Slowdown on legs will happen at 4, but knockdown only at 8 (3 and 7 for IPC). Items will drop from hand at 5..
@@ -2799,4 +2771,32 @@ Entries:
   id: 411620
   time: '2026-12-25T22:09:38.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7918
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Kitchen can no longer throw away stuff, because theres a dinner vend thing in the way now.
+    type: Tweak
+  id: 411621
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Paramedic now has a locker.
+    type: Add
+  id: 411622
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Hops office now has a clothing lathe thing that i forgot the name of.
+    type: Tweak
+  id: 411623
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: STARLIGHT TEAM
+  changes:
+  - message: (Reach) Hop can no longer call two people at once via holopad.
+    type: Fix
+  id: 411624
+  time: '2026-12-26T06:12:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7970
 Order: -1
