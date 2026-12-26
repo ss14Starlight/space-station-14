@@ -31,3 +31,4 @@ public sealed class EnsnaringTest : InteractionTest
                 Assert.That(ensnareable.WalkSpeed, Is.EqualTo(walkSpeed).Within(0.001f));
             }
         });
+    }
