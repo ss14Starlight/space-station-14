@@ -1,13 +1,6 @@
 Entries:
 - author: Teddiousbear
   changes:
-  - message: Numerous new NTNC Ghost Roles.
-    type: Add
-  id: 411246
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
-- author: Teddiousbear
-  changes:
   - message: adjusted in pocket protection to NTNC rig.
     type: Tweak
   id: 411247
@@ -2799,4 +2792,11 @@ Entries:
   id: 411645
   time: '2026-12-26T19:00:18.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7947
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't split stacks in your hands.
+    type: Fix
+  id: 411646
+  time: '2026-12-26T19:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7811
 Order: -1
