@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld, princess_gurchi
   changes:
-  - message: EMP effects on humanoids now require specific strength to trigger. Glitching on eyes happen on any level, but blindness only starting from 6. Slowdown on legs will happen at 4, but knockdown only at 8 (3 and 7 for IPC). Items will drop from hand at 5..
-    type: Tweak
-  id: 411225
-  time: '2026-12-07T10:47:27.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7682
-- author: wonderfulnewworld, princess_gurchi
-  changes:
   - message: EMP chem reaction has 0.5 strength per 1u of uranium used, rounded up, with hard cap at 10.
     type: Tweak
   id: 411226
@@ -2799,4 +2792,11 @@ Entries:
   id: 411624
   time: '2026-12-26T06:12:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7970
+- author: Johnny
+  changes:
+  - message: The gamma armoury has been reworked to host different items, a different layout, and some signs because yes.
+    type: Tweak
+  id: 411625
+  time: '2026-12-26T06:32:20.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7969
 Order: -1
