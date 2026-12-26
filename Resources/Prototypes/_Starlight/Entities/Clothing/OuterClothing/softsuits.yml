@@ -253,3 +253,25 @@
     radius: 2
     energy: 6
     color: "#31F5C0"
+
+#command EMU suit
+- type: entity
+  parent: ClothingOuterEVASuitBase
+  id: ClothingOuterCommandEMU
+  name: command EMU suit
+  description: An ultralight space suit with the basic ability to protect the wearer in depressurized environments during emergencies.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/OuterClothing/Suits/command_emu.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/OuterClothing/Suits/command_emu.rsi
+    - type: ClothingSpeedModifier
+      walkModifier: 0.95
+      sprintModifier: 0.95
+    - type: Tag
+      tags:
+        - SuitEVA
+        - MonkeyWearable
+        - CorgiWearable
+        - WhitelistChameleon
+
