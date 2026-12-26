@@ -1,32 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) Virologist locker.
-    type: Add
-  id: 411234
-  time: '2026-12-07T10:47:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7730
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: The AI Eye no longer unintentionally casts a glow around it when "light bounce" is enabled in the graphics options.
-    type: Fix
-  id: 411235
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Changed the default light bounce quality from 12 to 8, as these look largely identical but wins back some performance.
-    type: Tweak
-  id: 411236
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Added a warning to the "light bounce" and "coloured bounce light" graphics options to indicate they may have a large impact on framerate.
-    type: Tweak
-  id: 411237
-  time: '2026-12-07T16:08:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7733
 - author: redmushie
   changes:
   - message: (Fland) Gas containments now contain the correct gases.
@@ -2799,4 +2771,32 @@ Entries:
   id: 411633
   time: '2026-12-26T13:52:26.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7736
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise plasma fires.
+    type: Add
+  id: 411634
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise tritium fires.
+    type: Add
+  id: 411635
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise hydrogen fires.
+    type: Add
+  id: 411636
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
+- author: Talirson
+  changes:
+  - message: Ability for pluoxium to oxidise reagent fires.
+    type: Add
+  id: 411637
+  time: '2026-12-26T14:13:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/6867
 Order: -1
