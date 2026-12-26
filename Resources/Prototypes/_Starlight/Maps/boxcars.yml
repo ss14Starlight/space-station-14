@@ -64,7 +64,7 @@
             #ITG
             SalvageLead: [1, 1]
             SalvageSpecialist: [3, 3]
-            SalvageMedic: [ 1, 1 ]
+            SalvageMedic: [1, 1]
             #civilian
             AssistantManager: [1, 1]
             Assistant: [-1, -1]
