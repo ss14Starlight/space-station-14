@@ -24,4 +24,20 @@ public abstract partial class SharedGunSystem
         if (TryComp(entity, out gunComp))
             yield return (entity, gunComp);
     }
+
+    /// <summary>
+    /// Ends unfinished bursts of all guns held by the given entity, so they do not resume later.
+    /// </summary>
+    public void CancelBursts(EntityUid entity)
+    {
+        foreach (var gun in EnumerateGuns(entity))
+        {
+            if (!gun.Comp.BurstActivated)
+                continue;
+
+            SetBurst(gun, false, 0);
+            gun.Comp.ShootCoordinates = null;
+            gun.Comp.Target = null;
+        }
+    }
 }

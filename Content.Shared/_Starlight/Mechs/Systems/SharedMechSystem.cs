@@ -16,6 +16,7 @@ using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Systems;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
@@ -36,6 +37,7 @@ public abstract partial class SharedMechSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGunSystem _guns = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -78,6 +80,8 @@ public abstract partial class SharedMechSystem : EntitySystem
             var pilotComp = EnsureComp<MechPilotComponent>(pilot);
             pilotComp.Mech = ent.Owner;
             Dirty(pilot, pilotComp);
+
+            _guns.CancelBursts(pilot);
 
             if (Net.IsServer)
             {
