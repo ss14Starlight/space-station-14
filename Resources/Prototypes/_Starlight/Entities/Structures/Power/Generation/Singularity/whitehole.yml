@@ -27,7 +27,7 @@
     baseRadialAcceleration: -10
     maxRange: 4
   - type: RadiationSource
-    slope: 0.85
+    slope: 0.6 # Three times the singularity's 0.2 slope.
     intensity: 1
     updateInterval: 1.0
     staggerUpdates: true

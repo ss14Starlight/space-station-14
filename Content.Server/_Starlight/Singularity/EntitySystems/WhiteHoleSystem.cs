@@ -35,7 +35,7 @@ namespace Content.Server._Starlight.Singularity.EntitySystems;
 public sealed partial class WhiteHoleSystem : VirtualController
 {
     private const float MindTransitBluntDamage = 100f;
-    private const float WhiteHoleRadiationScale = 0.75f;
+    private const float WhiteHoleRadiationScale = 3f;
     private const float EntityEjectionChance = 0.5f;
     private static readonly TimeSpan EntityEjectionInterval = TimeSpan.FromMilliseconds(125);
     private const float SingularityWhiteHoleContactDistance = 1.5f;

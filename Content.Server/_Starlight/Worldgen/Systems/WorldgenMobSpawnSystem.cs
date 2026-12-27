@@ -96,9 +96,9 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
                 coordinates = new EntityCoordinates(uid, Vector2.Zero).Offset(offset);
             }
             while (attempt <= 5
-                   && _physics.TryCollideRect(
-                       Box2.FromDimensions(coordinates.X, coordinates.Y, 1, 1),
-                       _transform.ToMapCoordinates(coordinates).MapId));
+                && _physics.TryCollideRect(
+                    Box2.FromDimensions(coordinates.X, coordinates.Y, 1, 1),
+                    _transform.ToMapCoordinates(coordinates).MapId));
 
             _chunkOwnedEntities.GenerateEntity(spawnProto, coordinates);
         }
