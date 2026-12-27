@@ -14,6 +14,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
+using Robust.Shared.Containers;
 
 namespace Content.Server._Starlight.Traits;
 
@@ -29,6 +30,7 @@ public sealed partial class TraitSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
 
     private int _maxTraitCount;
     private int _maxTraitPoints;
@@ -269,6 +271,32 @@ public sealed partial class TraitSystem : EntitySystem
         {
             if(_body.CanInsertOrgan(part.Id, effect.Slot) && _body.InsertOrgan(part.Id, item, effect.Slot))
                 return;
+        }
+    }
+
+    /// <summary>
+    /// Handles ReplaceOrganEffect since it also requires server-side systems.
+    /// </summary>
+    private void ApplyReplaceOrganEffect(EntityUid player, SpawnItemAsImplantEffect effect, TransformComponent transform){
+        if (!TryComp<BodyComponent>(player, out var body))
+        {
+            Log.Warning("Cannot spawn trait organ: player has no body component");
+            return;
+        }
+
+        var coords = transform.Coordinates;
+        var organ = SpawnAttachedTo(effect.NewOrgan, coords);
+
+        foreach(var part in _body.GetBodyChildren(player))
+        {
+            if (!_body.CanInsertOrgan(part.Id, effect.Slot))
+            continue;
+
+            var containerId = SharedBodySystem.GetOrganContainerId(effect.Slot);
+
+            if(_body.RemoveOrgan(Slot,containerId) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
+                return;
+            }
         }
     }
 }
