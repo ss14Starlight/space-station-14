@@ -331,7 +331,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
             return;
         }
 
-        if (IsNonAliveTakeover(role.Owner) || IsBorgOccupied(role.Owner))
+        if (IsNonAliveTakeover(role.Owner) || IsBorgOccupied(role.Owner) || TryHoldBrainRole(role.Owner))
             return;
         // Starlight-end
 

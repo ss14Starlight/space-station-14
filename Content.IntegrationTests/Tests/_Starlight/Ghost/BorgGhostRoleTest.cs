@@ -12,6 +12,7 @@ using Content.Server.Silicons.Borgs;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Ghost;
 using Content.Shared.Ghost.Roles.Raffles;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -220,7 +221,7 @@ public sealed class BorgGhostRoleTest : GameTest
     }
 
     /// <summary>
-    /// Claiming the brain must fail even if its role is already listed when a brainless, occupied chassis receives it.
+    /// A brain that is already listed is taken off the list when a brainless, occupied chassis receives it.
     /// </summary>
     [Test]
     public async Task ListedBrainInstalledInOccupiedChassisCannotBeTaken()
@@ -236,11 +237,12 @@ public sealed class BorgGhostRoleTest : GameTest
             _entMan.AddComponent<GhostRoleComponent>(brain);
             Assert.That(IsOffered(brain));
 
+            var identifier = _entMan.GetComponent<GhostRoleComponent>(brain).Identifier;
             PutPlayerIn(players[0], chassis);
             Assert.That(_containers.Insert(brain, slot));
 
-            Assert.That(Take(players[2], brain), Is.False);
             Assert.That(IsOffered(brain), Is.False);
+            Assert.That(_ghostRoles.Takeover(players[2], identifier), Is.False);
             Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
         });
     }
@@ -476,6 +478,85 @@ public sealed class BorgGhostRoleTest : GameTest
     }
 
     /// <summary>
+    /// Breaking a borg that nobody plays takes its role and raffle off the list until it is repaired.
+    /// </summary>
+    [TestCase(MobState.Critical)]
+    [TestCase(MobState.Dead)]
+    public async Task BreakingOfferedBorgClosesRole(MobState state)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg("StationBorgiChassis");
+        var mobState = _entMan.System<MobStateSystem>();
+        uint identifier = 0;
+
+        await Step(() =>
+        {
+            var role = _entMan.GetComponent<GhostRoleComponent>(brain);
+            role.RaffleConfig = new GhostRoleRaffleConfig(new GhostRoleRaffleSettings
+            {
+                InitialDuration = 30,
+                JoinExtendsDurationBy = 0,
+                MaxDuration = 30,
+            });
+            identifier = role.Identifier;
+            _ghostRoles.Request(players[0], identifier);
+            Assert.That(_entMan.HasComponent<GhostRoleRaffleComponent>(brain), "The raffle should have started.");
+
+            mobState.ChangeMobState(chassis, state);
+            Assert.That(IsOffered(brain), Is.False, "A broken borg was offered as a ghost role.");
+            Assert.That(_ghostRoles.Takeover(players[0], identifier), Is.False);
+        });
+        await Step(() =>
+        {
+            Assert.That(_entMan.HasComponent<GhostRoleRaffleComponent>(brain), Is.False);
+
+            mobState.ChangeMobState(chassis, MobState.Alive);
+            Assert.That(IsOffered(brain), "Repairing the borg should offer it again.");
+            Assert.That(Take(players[0], brain));
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
+        });
+    }
+
+    /// <summary>
+    /// Installing a switched on brain in a broken borg takes it off the list, and taking it out puts it back.
+    /// </summary>
+    [Test]
+    public async Task BrainInstalledInBrokenBorgIsNotOffered()
+    {
+        var (_, chassis, brain) = await SetupFilledBorg("StationBorgiChassis");
+        var slot = _entMan.GetComponent<BorgChassisComponent>(chassis).BrainContainer;
+
+        await Step(() =>
+        {
+            Assert.That(_containers.Remove(brain, slot));
+            _entMan.System<MobStateSystem>().ChangeMobState(chassis, MobState.Dead);
+            Assert.That(IsOffered(brain));
+
+            Assert.That(_containers.Insert(brain, slot));
+            Assert.That(IsOffered(brain), Is.False);
+
+            Assert.That(_containers.Remove(brain, slot));
+            Assert.That(IsOffered(brain));
+        });
+    }
+
+    /// <summary>
+    /// Breaking and repairing a borg whose brain was never switched on doesn't switch it on.
+    /// </summary>
+    [Test]
+    public async Task RepairingBorgKeepsBrainOff()
+    {
+        var (_, chassis, brain) = await SetupFilledBorg("PlayerBorgBattery");
+        var mobState = _entMan.System<MobStateSystem>();
+
+        await Step(() =>
+        {
+            mobState.ChangeMobState(chassis, MobState.Dead);
+            mobState.ChangeMobState(chassis, MobState.Alive);
+            Assert.That(IsOffered(brain), Is.False);
+        });
+    }
+
+    /// <summary>
     /// A station AI that shunts into a borg and back leaves the brain's ghost role as it found it.
     /// </summary>
     [TestCase("StationBorgiChassis", true)]
@@ -558,6 +639,41 @@ public sealed class BorgGhostRoleTest : GameTest
             Assert.That(players[0].AttachedEntity, Is.EqualTo(current), "The former player was moved.");
             Assert.That(IsOffered(brain), Is.False);
             Assert.That(eui.IsShutDown, "The stale window should close.");
+        });
+    }
+
+    /// <summary>
+    /// A brain in a borg's hand is also inside the borg, but a player who joins it must not replace the borg's own.
+    /// </summary>
+    [TestCase("PositronicBrainSearching")]
+    [TestCase("MMI")]
+    public async Task JoiningHeldBrainKeepsHolder(string heldProto)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg("StationBorgiChassis");
+        EntityUid held = default;
+
+        await Step(() =>
+        {
+            Assert.That(Take(players[0], brain));
+            held = _entMan.SpawnAtPosition(heldProto, Pair.TestMap!.GridCoords);
+            Assert.That(_entMan.System<SharedHandsSystem>().TryPickupAnyHand(chassis, held, checkActionBlocker: false));
+            Assert.That(_containers.TryGetContainingContainer(held, out var container));
+            Assert.That(container!.Owner, Is.EqualTo(chassis));
+        });
+        await Step(() =>
+        {
+            if (IsOffered(held))
+                Assert.That(Take(players[1], held));
+            else
+            {
+                // An MMI has no role yet, its player is asked for consent instead.
+                var mind = PutPlayerIn(players[1], held);
+                var eui = OpenConsentWindow(players[1], held, mind);
+                eui.HandleMessage(new AcceptBorgingChoiceMessage(AcceptBorgingUiButton.Accept));
+            }
+
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis), "The borg holding the brain lost its player.");
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(held));
         });
     }
 

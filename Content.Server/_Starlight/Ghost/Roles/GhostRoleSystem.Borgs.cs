@@ -26,7 +26,8 @@ public sealed partial class GhostRoleSystem
         SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnBorgMindAdded);
         // SharedBorgSystem and StationAiSystem already use the more fitting components for this event.
         SubscribeLocalEvent<MetaDataComponent, MindRemovedMessage>(OnBorgMindRemoved);
-        SubscribeLocalEvent<AbandonedBorgComponent, MobStateChangedEvent>(OnAbandonedBorgStateChanged);
+        SubscribeLocalEvent<MetaDataComponent, MobStateChangedEvent>(OnBorgStateChanged);
+        SubscribeLocalEvent<BorgBrainComponent, EntGotInsertedIntoContainerMessage>(OnBorgBrainInserted);
         SubscribeLocalEvent<AbandonedBorgComponent, EntRemovedFromContainerMessage>(OnAbandonedBorgBrainRemoved);
     }
 
@@ -69,8 +70,7 @@ public sealed partial class GhostRoleSystem
         if (HasComp<GhostRoleComponent>(ent) && HasComp<GhostTakeoverAvailableComponent>(ent))
             return;
 
-        // Nobody wants to join a wreck.
-        if (TryComp<MobStateComponent>(ent, out var mobState) && mobState.CurrentState != MobState.Alive)
+        if (IsBorgBroken(ent))
         {
             EnsureComp<AbandonedBorgComponent>(ent);
             return;
@@ -79,14 +79,32 @@ public sealed partial class GhostRoleSystem
         ReopenBrainRole(brain.Value);
     }
 
-    private void OnAbandonedBorgStateChanged(Entity<AbandonedBorgComponent> ent, ref MobStateChangedEvent args)
+    /// <summary>
+    /// Nobody wants to join a wreck, so the brain's role is put on hold while its borg is broken.
+    /// </summary>
+    private void OnBorgStateChanged(Entity<MetaDataComponent> ent, ref MobStateChangedEvent args)
     {
-        if (args.NewMobState != MobState.Alive)
+        if (!HasComp<BorgChassisComponent>(ent) || !TryGetOtherBorgHalf(ent, out var brain))
             return;
 
-        RemComp<AbandonedBorgComponent>(ent);
-        if (TryGetOtherBorgHalf(ent, out var brain))
+        if (args.NewMobState != MobState.Alive)
+            HoldBrainRole(ent, brain.Value);
+        else if (RemComp<AbandonedBorgComponent>(ent))
             ReopenBrainRole(brain.Value);
+    }
+
+    /// <summary>
+    /// A brain that is already offered can be installed in a borg that nobody should be able to join.
+    /// </summary>
+    private void OnBorgBrainInserted(Entity<BorgBrainComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (!TryGetOtherBorgHalf(ent, out var chassis))
+            return;
+
+        if (IsBorgBroken(chassis.Value))
+            HoldBrainRole(chassis.Value, ent);
+        else if (IsBorgOccupied(ent) && TryComp<GhostRoleComponent>(ent, out var ghostRole))
+            UnregisterGhostRole((ent, ghostRole));
     }
 
     private void OnAbandonedBorgBrainRemoved(Entity<AbandonedBorgComponent> ent, ref EntRemovedFromContainerMessage args)
@@ -100,6 +118,20 @@ public sealed partial class GhostRoleSystem
     }
 
     /// <summary>
+    /// Takes the brain's untaken ghost role off the list until its chassis is repaired or the brain is taken out.
+    /// </summary>
+    private void HoldBrainRole(EntityUid chassis, EntityUid brain)
+    {
+        if (!TryComp<GhostRoleComponent>(brain, out var ghostRole)
+            || ghostRole.Taken
+            || !HasComp<GhostTakeoverAvailableComponent>(brain))
+            return;
+
+        UnregisterGhostRole((brain, ghostRole));
+        EnsureComp<AbandonedBorgComponent>(chassis);
+    }
+
+    /// <summary>
     /// Reopens the ghost role that a borg brain already has, or switches a positronic brain back on.
     /// Does nothing to other brains, since those belong to a specific player.
     /// </summary>
@@ -107,7 +139,7 @@ public sealed partial class GhostRoleSystem
     {
         if (TryComp<GhostRoleComponent>(brain, out var ghostRole) && HasComp<GhostTakeoverAvailableComponent>(brain))
         {
-            if (!ghostRole.ReregisterOnGhost)
+            if (ghostRole.Taken && !ghostRole.ReregisterOnGhost)
                 return;
 
             ghostRole.Taken = false;
@@ -129,6 +161,21 @@ public sealed partial class GhostRoleSystem
 
         return _mindSystem.TryGetMind(uid, out _, out _)
             || TryGetOtherBorgHalf(uid, out var other) && _mindSystem.TryGetMind(other.Value, out _, out _);
+    }
+
+    private bool IsBorgBroken(EntityUid chassis)
+        => TryComp<MobStateComponent>(chassis, out var mobState) && mobState.CurrentState != MobState.Alive;
+
+    /// <summary>
+    /// Whether the entity is the brain of a broken borg. If so, its role is put on hold instead of being listed.
+    /// </summary>
+    private bool TryHoldBrainRole(EntityUid uid)
+    {
+        if (!HasComp<BorgBrainComponent>(uid) || !TryGetOtherBorgHalf(uid, out var chassis) || !IsBorgBroken(chassis.Value))
+            return false;
+
+        EnsureComp<AbandonedBorgComponent>(chassis.Value);
+        return true;
     }
 
     /// <summary>
