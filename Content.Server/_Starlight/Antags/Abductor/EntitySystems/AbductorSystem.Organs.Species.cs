@@ -139,7 +139,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             return false;
 
         args.Affected = true;
-        args.Disabled = true;
 
         if (args.Duration > TimeSpan.FromSeconds(10))
             args.Duration = TimeSpan.FromSeconds(10);

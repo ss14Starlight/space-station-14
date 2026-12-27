@@ -52,7 +52,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnExtractDoAfter(Entity<AbductorExtractorComponent> ent, ref AbductorExtractDoAfterEvent args)
     {
-        if (args.Target == null
+        if (args.Cancelled
+            || args.Target == null
             || !_body.TryGetOrgansWithComponent<OrganHeartComponent>(args.Target.Value, out var hearts))
             return;
 

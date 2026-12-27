@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Content.Shared.DisplacementMap;
 using Content.Shared.Hands.Components;
+using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
 
@@ -38,5 +39,12 @@ public abstract partial class InventorySystem
         targetComp.MaleDisplacements = new Dictionary<string, DisplacementData>(source.MaleDisplacements);
         targetComp.ForceDisplacements = source.ForceDisplacements;
         Dirty(target, targetComp);
+
+        if (mobProto.TryComp<HumanoidAppearanceComponent>(out var sourceHumanoid, Factory)
+            && TryComp<HumanoidAppearanceComponent>(target, out var targetHumanoid))
+        {
+            targetHumanoid.MarkingsDisplacement = new Dictionary<HumanoidVisualLayers, DisplacementData>(sourceHumanoid.MarkingsDisplacement);
+            Dirty(target, targetHumanoid);
+        }
     }
 }
