@@ -74,27 +74,6 @@
     - WhitelistChameleon
     - CorgiWearable
 
-#NTREP Hardsuit
-- type: entity
-  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ClothingHeadLightParamsIntermediate ]
-  id: ClothingHeadHelmetHardsuitNtrep
-  categories: [ HideSpawnMenu ]
-  name: NanoTrasen representative's hardsuit helmet
-  components:
-  - type: Sprite
-    sprite: _Starlight/Clothing/Head/Hardsuits/ntrep.rsi
-  - type: Clothing
-    sprite: _Starlight/Clothing/Head/Hardsuits/ntrep.rsi
-  - type: PointLight
-    color: "#adeeff"
-  - type: PressureProtection
-    highPressureMultiplier: 0.45
-    lowPressureMultiplier: 10000
-  - type: Tag
-    tags:
-    - WhitelistChameleon
-    - CorgiWearable
-
 #Clown Battlesuit
 - type: entity
   parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ClothingHeadLightParamsIntermediate ]

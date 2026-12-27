@@ -25,6 +25,7 @@
         - id: PrinterDocFlatpack
         - id: FaxMachineFlatpack
         - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - id: BriefcaseSecure
         - !type:NestedSelector
           tableId: CorporateDocumentTable
@@ -66,6 +67,7 @@
         - id: PrinterDocFlatpack
         - id: FaxMachineFlatpack
         - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - !type:NestedSelector
           tableId: SecureDocumentTable
 
@@ -100,6 +102,7 @@
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard
         - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - id: BriefcaseBrown # Empty
         - id: BoxTapeRecorder # Starlight
         - !type:NestedSelector
@@ -121,6 +124,7 @@
         - id: BoxFolderNanoTrasenClipboard
         - id: BoxFolderBlue
         - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - id: BriefcaseBrown # Empty
 
 - type: entity

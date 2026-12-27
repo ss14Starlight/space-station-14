@@ -48,3 +48,4 @@
   table:
     children:
       - id: ClothingOuterCommandEMU
+      - id: ClothingHeadHelmetEVA
