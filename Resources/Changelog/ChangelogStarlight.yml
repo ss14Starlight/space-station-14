@@ -1,13 +1,6 @@
 Entries:
 - author: Hartlys
   changes:
-  - message: Centered fountain pen sprites to fit within the bounding box of an inventory slot.
-    type: Fix
-  id: 411271
-  time: '2026-12-10T06:36:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7780
-- author: Hartlys
-  changes:
   - message: BSO hardsuit sprites for Reptilians.
     type: Add
   id: 411272
@@ -2799,4 +2792,11 @@ Entries:
   id: 411670
   time: '2026-12-27T21:00:29.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7990
+- author: Xale
+  changes:
+  - message: Supermatter crystal tooltip now has a guidebook link.
+    type: Fix
+  id: 411671
+  time: '2026-12-27T21:39:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7995
 Order: -1
