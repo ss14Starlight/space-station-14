@@ -5,17 +5,14 @@ using Content.Shared.Clothing;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
-using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Lock;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Systems;
-using Content.Shared.Popups;
 using Content.Shared.Repairable;
 using Content.Shared.Tools;
 using Content.Shared.Stunnable;
@@ -39,9 +36,6 @@ public sealed partial class VehicleRideSystem : EntitySystem
     [Dependency] private VehicleSystem _vehicles = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private LockSystem _lock = default!;
@@ -124,36 +118,6 @@ public sealed partial class VehicleRideSystem : EntitySystem
             _lock.Unlock(ent, args.Performer, locked);
         else
             _lock.Lock(ent, args.Performer, locked);
-        args.Handled = true;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnUnstrapAttempt(Entity<VehicleRideComponent> ent, ref UnstrapAttemptEvent args)
-    {
-        if (args.Cancelled || !args.Popup || args.User is not { } user ||
-            ent.Comp.UnbuckleDelay is not { } delay ||
-            _vehicles.GetOperatorOrNull(ent.Owner) is not { } driver || user == driver ||
-            args.Buckle.Owner != driver || _mobState.IsIncapacitated(driver))
-            return;
-
-        args.Cancelled = true;
-        if (_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay,
-                new VehicleUnbuckleDoAfter(GetNetEntity(driver)), ent.Owner, target: ent.Owner)
-            { BreakOnMove = true, BreakOnDamage = true }))
-        {
-            _popup.PopupClient(Loc.GetString("vehicle-steal-vehicle-attempt"), ent, driver);
-        }
-    }
-
-    [SubscribeLocalEvent]
-    private void OnDriverRemoved(EntityUid owner, VehicleRideComponent component, VehicleUnbuckleDoAfter args)
-    {
-        var ent = new Entity<VehicleRideComponent>(owner, component);
-        if (args.Cancelled || args.Handled || !_interaction.InRangeUnobstructed(args.User, ent.Owner) ||
-            _vehicles.GetOperatorOrNull(ent.Owner) is not { } driver || GetNetEntity(driver) != args.Driver)
-            return;
-
-        _buckle.Unbuckle(driver, args.User);
         args.Handled = true;
     }
 

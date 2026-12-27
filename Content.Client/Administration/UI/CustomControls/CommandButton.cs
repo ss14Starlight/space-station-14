@@ -18,6 +18,7 @@ public class CommandButton : Button, IDocumentTag
 
     protected override void EnteredTree()
     {
+        base.EnteredTree(); // Starlight-edit
         if (!CanPress())
         {
             Visible = false;

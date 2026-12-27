@@ -4,6 +4,7 @@ using Content.Server.Antag;
 using Content.Server.Mind.Filters;
 using Content.Server.Objectives.Systems;
 using Content.Server.Objectives.Components;
+using Content.Server._Starlight.Objectives.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives;
@@ -23,6 +24,7 @@ public sealed partial class AntagRandomObjectivesSystem
     [Dependency] private IPrototypeManager _slPrototypes = default!;
     [Dependency] private TargetObjectiveSystem _slTarget = default!;
     [Dependency] private TargetSystem _target = default!;
+    [Dependency] private CommonObjectivesSystem _commonObjectives = default!;
 
     private static readonly EntProtoId _sLDieObjective = "DieObjective";
 
@@ -414,7 +416,8 @@ public sealed partial class AntagRandomObjectivesSystem
         var query = EntityQueryEnumerator<MindComponent>();
         while (query.MoveNext(out var uid, out var mind))
         {
-            var prototypes = mind.Objectives.Where(Exists).Select(objective => Prototype(objective)?.ID)
+            var prototypes = mind.Objectives.Where(objective => Exists(objective) && !_commonObjectives.IsMirrored(uid, objective))
+                .Select(objective => Prototype(objective)?.ID)
                 .OfType<string>().ToHashSet();
             counts.ByMind[uid] = prototypes;
             foreach (var prototype in prototypes)
@@ -442,7 +445,8 @@ public sealed partial class AntagRandomObjectivesSystem
         {
             var uid = GetEntity(keys[i]);
             if (!Exists(uid) || !WithinObjectiveLimit(uid, counts) ||
-                !_objectives.CanBeAssigned(uid, mindId, mind) || mind.Objectives.Any(other => !AreObjectivesCompatible(uid, other)))
+                !_objectives.CanBeAssigned(uid, mindId, mind) || mind.Objectives.Any(other => !AreObjectivesCompatible(uid, other)) ||
+                IsBlockedOfferTarget(uid, (mindId, mind)))
                 unavailable.Add(keys[i]);
 
             if (config?.DeferredTargets.Contains(keys[i]) == true &&
@@ -471,6 +475,9 @@ public sealed partial class AntagRandomObjectivesSystem
         offers.UnavailableObjectives = unavailable;
         offers.TargetPools = targetPools;
     }
+
+    private bool IsBlockedOfferTarget(EntityUid objective, Entity<MindComponent> mind) => TryComp<TargetObjectiveComponent>(objective, out var target) && target.Target is { } targetMind &&
+            ((targetMind == mind.Owner && HasComp<PickRandomPersonComponent>(objective)) || _commonObjectives.SharesObjectivesWith((mind.Owner, mind.Comp), targetMind));
 
     private void CacheOfferCompatibility(PotentialObjectivesComponent offers, ObjectivePickerConfigurationComponent? config)
     {

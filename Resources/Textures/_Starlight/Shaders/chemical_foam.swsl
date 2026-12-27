@@ -126,29 +126,27 @@ void fragment()
     highp vec2 below = vec2(0.0, 3.0 / 32.0);
     highp float shadow = step(0.42, thickness(f - below, local + below, time)) * (1.0 - body) * 0.3;
 
-    if (body + shadow < 0.002)
+    COLOR = vec4(0.0);
+    if (body + shadow >= 0.002)
     {
-        COLOR = vec4(0.0);
-        return;
+        highp vec4 here = sampleField(f);
+        highp vec3 tint = zFromSrgb(vec4(here.rgb / max(here.a, 0.004), 1.0)).rgb;
+        highp vec3 foam = mix(tint, vec3(1.0), 0.65);
+
+        highp float wall = 1.0 - smoothstep(0.0, 0.1, big.y - big.x);
+        highp float smallWall = 1.0 - smoothstep(0.0, 0.09, small.y - small.x);
+
+        // A glint on the upper left of each large bubble.
+        highp float glint = 1.0 - step(0.13, length(-big.zw - vec2(-0.2, 0.2)));
+        highp float twinkle = 0.6 + 0.4 * sin(time * 1.7 + hash(floor(local * 3.2 + big.zw)) * 6.2831);
+
+        highp vec3 color = foam * (0.62 + 0.38 * dome);
+        color *= 1.0 - 0.32 * wall - 0.12 * smallWall * (1.0 - wall);
+        color *= 1.0 - 0.3 * outline;
+        color = mix(color, vec3(1.0), glint * twinkle * 0.7);
+
+        highp float alpha = body * 0.95;
+        highp float total = alpha + shadow * (1.0 - alpha);
+        COLOR = vec4(color * alpha / max(total, 0.001), total);
     }
-
-    highp vec4 here = sampleField(f);
-    highp vec3 tint = zFromSrgb(vec4(here.rgb / max(here.a, 0.004), 1.0)).rgb;
-    highp vec3 foam = mix(tint, vec3(1.0), 0.65);
-
-    highp float wall = 1.0 - smoothstep(0.0, 0.1, big.y - big.x);
-    highp float smallWall = 1.0 - smoothstep(0.0, 0.09, small.y - small.x);
-
-    // A glint on the upper left of each large bubble.
-    highp float glint = 1.0 - step(0.13, length(-big.zw - vec2(-0.2, 0.2)));
-    highp float twinkle = 0.6 + 0.4 * sin(time * 1.7 + hash(floor(local * 3.2 + big.zw)) * 6.2831);
-
-    highp vec3 color = foam * (0.62 + 0.38 * dome);
-    color *= 1.0 - 0.32 * wall - 0.12 * smallWall * (1.0 - wall);
-    color *= 1.0 - 0.3 * outline;
-    color = mix(color, vec3(1.0), glint * twinkle * 0.7);
-
-    highp float alpha = body * 0.95;
-    highp float total = alpha + shadow * (1.0 - alpha);
-    COLOR = vec4(color * alpha / max(total, 0.001), total);
 }

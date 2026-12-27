@@ -111,6 +111,7 @@
       state: "l_leg"
     - type: MovementBodyPart
       sprintSpeed : 3.825
+      walkSpeed: 2.125
       maxDensity: 155
 
 - type: entity
@@ -126,6 +127,7 @@
       state: "r_leg"
     - type: MovementBodyPart
       sprintSpeed : 3.825
+      walkSpeed: 2.125
       maxDensity: 155
 
 - type: entity

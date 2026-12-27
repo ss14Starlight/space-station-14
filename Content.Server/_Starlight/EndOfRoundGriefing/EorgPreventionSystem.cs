@@ -10,7 +10,6 @@ using Content.Shared._Starlight.EndOfRoundGriefing.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.GameTicking;
-using Content.Shared.Mech.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Movement.Components;
@@ -196,10 +195,6 @@ public sealed partial class EorgPreventionSystem : SharedEorgPreventionSystem
 
         var mobMoverQuery = EntityQueryEnumerator<MobMoverComponent>();
         while (mobMoverQuery.MoveNext(out var uid, out _))
-            SpreadPeaceQueueing(uid, ref candidates);
-
-        var mechQuery = EntityQueryEnumerator<MechComponent>();
-        while (mechQuery.MoveNext(out var uid, out _))
             SpreadPeaceQueueing(uid, ref candidates);
 
         return candidates;

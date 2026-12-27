@@ -37,16 +37,6 @@
     - Zombieteors
 
 - type: !PartialOnly entity
-  id: Xenoborgs
-  components:
-  - type: DynamicRuleCooldown
-    cooldown: 1
-    rules:
-    - SubXenoborgs
-    presets:
-    - Xenoborgs
-
-- type: !PartialOnly entity
   id: BaseTraitorRule
   components:
   - type: AntagRandomObjectives
@@ -64,6 +54,18 @@
     - groups: ChangelingObjectiveGroupCombat
     maxDifficulty: 0
     maxOptions: 4
+
+- type: !PartialOnly entity
+  id: Xenoborgs
+  components:
+  - type: LoadMapRule
+    gridPath: /Maps/_Starlight/Shuttles/mothership_big.yml
+  - type: DynamicRuleCooldown
+    cooldown: 1
+    rules:
+    - SubXenoborgs
+    presets:
+    - Xenoborgs
 
 - type: !PartialOnly entity
   id: SubGamemodesRule

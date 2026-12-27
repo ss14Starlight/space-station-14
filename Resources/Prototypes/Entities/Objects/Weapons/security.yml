@@ -40,9 +40,6 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
         #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
   - type: PowerCellSlot
     cellSlotId: cell_slot
   - type: ContainerContainer

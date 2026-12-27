@@ -43,6 +43,7 @@
 - type: !PartialOnly entity
   id: GasPressurePump
   components:
+    - type: StationAiWhitelist
     - type: VentCrawlTube
     - type: VentCrawlTransit
     - type: DeviceNetwork
@@ -70,12 +71,14 @@
 - type: !PartialOnly entity
   id: GasVolumePump
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
 
 - type: !PartialOnly entity
   id: GasPressureRegulator
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
 

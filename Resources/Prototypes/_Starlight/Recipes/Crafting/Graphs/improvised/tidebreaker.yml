@@ -22,7 +22,7 @@
           state: yellow
         name: crafting-menu-name-CYELO
       - material: Plasteel
-        amount: 15
+        amount: 20
         doAfter: 25
       - material: Cloth
         amount: 8

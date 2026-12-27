@@ -11,6 +11,7 @@
   - type: DeviceNetwork
     transmitFrequencyId: Xenoborg
   - type: WarpPoint
+    location: Mothership Core
     blacklist:
       tags:
       - GhostOnlyWarp
@@ -20,10 +21,9 @@
   - type: BorgChassis
     jobIconOverride: JobIconXenoborgMothership
     jobTitleOverride: chat-radio-mothership
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Vocal
+    sounds:
+      Unsexed: UnisexSiliconXenoborg
   - type: ChatRepeatIgnoreSender

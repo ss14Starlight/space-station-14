@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Starlight.Voting.UI;
 using Content.Client.Gameplay;
-using Content.Client.Stylesheets;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Ghost;
@@ -41,7 +41,10 @@ namespace Content.Client.Voting.UI
             { StandardVoteType.Restart, new CreateVoteOption("ui-vote-type-restart", new(), false, null) },
             { StandardVoteType.Preset, new CreateVoteOption("ui-vote-type-gamemode", new(), false, null) },
             { StandardVoteType.Map, new CreateVoteOption("ui-vote-type-map", new(), false, null) },
-            { StandardVoteType.Votekick, new CreateVoteOption("ui-vote-type-votekick", new(), true, 0) }
+            // Starlight-start
+            { StandardVoteType.Votekick, new CreateVoteOption("ui-vote-type-votekick", new(), true, 0) },
+            { StandardVoteType.ExtendLobby, new CreateVoteOption("ui-vote-type-extend-lobby", new(), false, null) }
+            // Starlight-end
         };
 
         public Dictionary<string, string> VotekickReasons = new Dictionary<string, string>()
@@ -285,9 +288,7 @@ namespace Content.Client.Voting.UI
         public override string Command => "votemenu";
 
         public override void Execute(IConsoleShell shell, string argStr, string[] args)
-        {
-            new VoteCallMenu().OpenCentered();
-        }
+            => new VoteCallWindow().OpenCentered(); // Starlight-edit
     }
 
     public record struct CreateVoteOption

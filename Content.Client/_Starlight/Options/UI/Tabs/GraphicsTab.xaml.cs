@@ -1,5 +1,9 @@
 using Content.Client._Starlight.Light;
 using Content.Shared._Starlight.CCVar;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Localization;
+using Robust.Shared.Maths;
 
 // ReSharper disable CheckNamespace
 namespace Content.Client.Options.UI.Tabs;
@@ -24,6 +28,9 @@ public sealed partial class GraphicsTab
         Control.AddOptionCheckBox(StarlightCCVars.GlobalIlluminationStarlight, GlobalIlluminationStarlightCheckBox);
         Control.AddOptionCheckBox(StarlightCCVars.GlobalIlluminationSurfaceColor, GlobalIlluminationSurfaceColorCheckBox);
         gi.ImmediateValueChanged += _ => UpdateLightingSettingsVisibility();
+
+        AddPerformanceWarningMarker(GlobalIlluminationCheckBox);
+        _surfaceColorRow = AddPerformanceWarningMarker(GlobalIlluminationSurfaceColorCheckBox);
 
         var nightVision = Control.AddOptionCheckBox(StarlightCCVars.NightVision, NightVisionCheckBox);
         var vignette = Control.AddOptionCheckBox(StarlightCCVars.Vignette, VignetteCheckBox);
@@ -66,12 +73,42 @@ public sealed partial class GraphicsTab
         gloss.ImmediateValueChanged += _ => UpdateLightingSettingsVisibility();
     }
 
+    private BoxContainer? _surfaceColorRow;
+
+    private BoxContainer? AddPerformanceWarningMarker(CheckBox checkBox)
+    {
+        var rowParent = checkBox.Parent;
+        if (rowParent == null)
+            return null;
+
+        var warning = new Label
+        {
+            Text = "(!)",
+            FontColorOverride = Color.Red,
+            VerticalAlignment = VAlignment.Center,
+            MouseFilter = Robust.Client.UserInterface.Control.MouseFilterMode.Stop,
+            ToolTip = Loc.GetString("ui-options-perf-warning"),
+        };
+        var row = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            SeparationOverride = 4,
+        };
+        var index = checkBox.GetPositionInParent();
+        rowParent.RemoveChild(checkBox);
+        row.AddChild(checkBox);
+        row.AddChild(warning);
+        rowParent.AddChild(row);
+        row.SetPositionInParent(index);
+        return row;
+    }
+
     private void UpdateLightingSettingsVisibility()
     {
         ColorGradingStrengthSlider.Visible = ColorGradingCheckBox.Pressed;
         GlobalIlluminationRaysSlider.Visible = GlobalIlluminationCheckBox.Pressed;
         GlobalIlluminationStarlightCheckBox.Visible = GlobalIlluminationCheckBox.Pressed;
-        GlobalIlluminationSurfaceColorCheckBox.Visible = GlobalIlluminationCheckBox.Pressed;
+        _surfaceColorRow?.Visible = GlobalIlluminationCheckBox.Pressed;
         NightVisionStrengthSlider.Visible = NightVisionCheckBox.Pressed;
         VignetteStrengthSlider.Visible = VignetteCheckBox.Pressed;
         BloomSettings.Visible = BloomCheckBox.Pressed;

@@ -23,15 +23,17 @@
     stock: 3
   - !type:BuyerAccessCondition
 
-#- type: listing
-#  id: VendorMiningGClothingMaskGasExplorer # Moved to salvage only
-#  productEntity: ClothingMaskGasExplorer
-#  cost:
-#    MiningTicket: 100
-#  categories:
-#  - MiningEquipment
-#  conditions:
-#  - !type:BuyerAccessCondition
+- type: listing
+  id: VendorMiningClothingOuterHardsuitLuxury
+  productEntity: ClothingOuterHardsuitLuxury
+  cost:
+    MiningTicket: 600
+  categories:
+  - MiningEquipment
+  conditions:
+  - !type:BuyerAccessCondition
+  - !type:ListingLimitedStockCondition
+    stock: 3
 
 - type: listing
   id: VendorMiningClothingOuterHardsuitAdvancedMining
@@ -178,41 +180,6 @@
     - !type:ListingLimitedStockCondition
       stock: 5
     - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorMiningWeaponMechIndustrialKineticAccelerator
-  productEntity: WeaponMechIndustrialKineticAccelerator
-  cost:
-    MiningTicket: 400
-  categories:
-  - MiningEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorMiningWeaponMechMelleDrill
-  productEntity: WeaponMechMelleDrill
-  cost:
-    MiningTicket: 400
-  categories:
-  - MiningEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-#- type: listing
-#  id: VendorMiningWeaponMechMelleDrillDiamond # Mining and R&D work together, no magic tickets.
-#  productEntity: WeaponMechMelleDrillDiamond
-#  cost:
-#    MiningTicket: 800
-#  categories:
-#  - MiningEquipment
-#  conditions:
-#  - !type:ListingLimitedStockCondition
-#    stock: 1
-#  - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorMiningFloodlight

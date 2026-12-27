@@ -1,0 +1,25 @@
+- type: entity
+  id: Cartridge5x23mmM443FMJ
+  name: cartridge (5x23mm M443 caseless FMJ)
+  parent: [ BaseContrabandTier4, BaseCartridge, BaseNanoTrasenContraband ]
+  description: A compact 5x23mm M443 caseless full metal jacket cartridge engineered for the M7S Ventilator. Its solid propellant block leaves no spent casing behind and delivers reliable armor penetration in close quarters.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - Cartridge5x23mmM443
+  - type: CartridgeAmmo
+    proto: Bullet5x23mmM443FMJTrace
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#B68F0E"
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: StaticPrice
+    price: 15

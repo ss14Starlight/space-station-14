@@ -1,7 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.NPC.Prototypes;
-using Content.Shared.Objectives.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.StatusIcon;
@@ -12,7 +11,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Starlight.Antags.BloodBound.Components;
 
 /// <summary>
-/// A member of a blood oath. Unpaired members selected by the game rule may recruit one partner.
+/// A member of a blood oath. A member with recruitment rights may swear in one partner.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class BloodBoundComponent : Component
@@ -24,9 +23,9 @@ public sealed partial class BloodBoundComponent : Component
     public ProtoId<FactionIconPrototype> BloodBoundIcon = "BloodBoundFaction";
 
     /// <summary>
-    /// Grants recruitment actions until a partner is bound. Recruited members do not receive them.
+    /// Grants the Convert action and recruitment icons until a partner is bound.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool CanRecruit;
 
     [DataField]
@@ -34,12 +33,6 @@ public sealed partial class BloodBoundComponent : Component
 
     [DataField]
     public EntityUid? ConvertActionEntity;
-
-    [DataField]
-    public EntProtoId<EntityTargetActionComponent> CheckConvertAction = "ActionBloodBoundCheckConvert";
-
-    [DataField]
-    public EntityUid? CheckConvertActionEntity;
 
     /// <summary>
     /// Required antag preference for recruitment unless the target has the Blood Bound trait.
@@ -53,12 +46,6 @@ public sealed partial class BloodBoundComponent : Component
 
     [DataField]
     public TimeSpan? ConvertStunTime = TimeSpan.FromSeconds(3);
-
-    [DataField]
-    public EntProtoId<ObjectiveComponent> AssistObjective = "BloodBoundAssistObjective";
-
-    [DataField(required: true)]
-    public EntProtoId<ObjectiveComponent> EscapeObjective;
 
     [DataField]
     public LocId BriefingText = "blood-bound-role-greeting";
@@ -75,9 +62,14 @@ public sealed partial class BloodBoundComponent : Component
     [DataField]
     public EntProtoId<MindRoleComponent> BloodBoundMindRole = "MindRoleBloodBound";
 
+    // Remove a temporary body's Blood Bound status when the mind leaves it.
+    public bool RemoveOnMindTransfer;
+
+    // Track which faction changes to undo on removal.
+    public bool AddedBloodBoundFaction;
+    public bool RemovedCrewFaction;
+
     public override bool SessionSpecific => true;
 }
 
 public sealed partial class BloodBoundConvertActionEvent : EntityTargetActionEvent;
-
-public sealed partial class BloodBoundCheckConvertActionEvent : EntityTargetActionEvent;

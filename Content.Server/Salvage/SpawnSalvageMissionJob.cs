@@ -23,6 +23,7 @@ using Content.Shared.Salvage.Expeditions.Modifiers;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Collections;
 using Robust.Shared.CPUJob.JobQueues;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -31,7 +32,8 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Salvage;
 
-public sealed class SpawnSalvageMissionJob : Job<bool>
+// Starlight: Boss and reinforcement handling is defined in a separate partial.
+public sealed partial class SpawnSalvageMissionJob : Job<bool>
 {
     private readonly IEntityManager _entManager;
     private readonly IGameTiming _timing;
@@ -81,10 +83,12 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 #endif
     }
 
-    protected override async Task<bool> Process()
+    /// <summary>
+    /// Populate the map owned by the job and enable travel only after all required spawns succeed.
+    /// </summary>
+    private async Task<bool> GenerateMission(EntityUid mapUid, MapId mapId, SalvageExpeditionComponent expedition) // Starlight
     {
         _sawmill.Debug("salvage", $"Spawning salvage mission with seed {_missionParams.Seed}");
-        var mapUid = _map.CreateMap(out var mapId, runMapInit: false);
         MetaDataComponent? metadata = null;
         var grid = _entManager.EnsureComponent<MapGridComponent>(mapUid);
         var random = new RobustRandom();
@@ -92,14 +96,14 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         var destComp = _entManager.AddComponent<FTLDestinationComponent>(mapUid);
         destComp.BeaconsOnly = true;
         destComp.RequireCoordinateDisk = true;
-        destComp.Enabled = true;
+        destComp.Enabled = false; // Starlight: No travel to a partially populated map.
         _metaData.SetEntityName(
             mapUid,
             _entManager.System<SharedSalvageSystem>().GetFTLName(_prototypeManager.Index(SalvageSystem.PlanetNames), _missionParams.Seed));
         _entManager.AddComponent<FTLBeaconComponent>(mapUid);
 
         // Saving the mission mapUid to a CD is made optional, in case one is somehow made in a process without a CD entity
-        if (CoordinatesDisk.HasValue)
+        if (CoordinatesDisk.HasValue && !_entManager.Deleted(CoordinatesDisk.Value)) // Starlight
         {
             var cd = _entManager.EnsureComponent<ShuttleDestinationCoordinatesComponent>(CoordinatesDisk.Value);
             cd.Destination = mapUid;
@@ -149,11 +153,8 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         _map.InitializeMap(mapId);
         _map.SetPaused(mapUid, true);
 
-        // Setup expedition
-        var expedition = _entManager.AddComponent<SalvageExpeditionComponent>(mapUid);
-        expedition.Station = Station;
+        // Starlight: Process already associated the map with its claim.
         expedition.EndTime = _timing.CurTime + mission.Duration;
-        expedition.MissionParams = _missionParams;
 
         // Starlight - start
         const float MinDungeonOffset = 28f;
@@ -172,21 +173,19 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         var dungeons = await WaitAsyncTask(_dungeon.GenerateDungeonAsync(dungeonConfig, mapUid, grid, (Vector2i)dungeonOffset,
             _missionParams.Seed));
 
-        var dungeon = dungeons.First();
-
-        // Aborty
-        if (dungeon.Rooms.Count == 0)
+        // Starlight-start
+        if (dungeons.FirstOrDefault() is not { Rooms.Count: > 0 } dungeon)
         {
+            _sawmill.Warning($"No dungeon rooms for salvage mission with seed {_missionParams.Seed}.");
             return false;
         }
 
-        // Starlight - start
         expedition.DungeonLocation = dungeonOffset;
         foreach (var generatedDungeon in dungeons)
         {
             expedition.LandingBlockedTiles.UnionWith(generatedDungeon.AllTiles);
         }
-        // Starlight - end
+        // Starlight-end
 
         var budgetEntries = new List<IBudgetEntry>();
 
@@ -225,6 +224,11 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
         var randomSystem = _entManager.System<RandomSystem>();
 
+        // Starlight-start
+        if (!await TrySpawnMegafauna((mapUid, grid), faction, dungeon, random))
+            return false;
+        // Starlight-end
+
         foreach (var entry in faction.MobGroups)
         {
             budgetEntries.Add(entry);
@@ -247,6 +251,9 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                 _sawmill.Error($"Failed to spawn mobs for {entry.Proto}: {e}");
             }
         }
+
+        // Starlight: Faction reinforcements supplement the normal mob budget.
+        await SpawnFactionReinforcements((mapUid, grid), faction, dungeon, random);
 
         var allLoot = _prototypeManager.Index<SalvageLootPrototype>(difficultyProto.LootPrototypeId);
         var lootBudget = difficultyProto.LootBudget;
@@ -280,10 +287,20 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             }
         }
 
+        // Starlight-start
+        if (CoordinatesDisk is { } disk && (_entManager.Deleted(disk) || _entManager.IsQueuedForDeletion(disk)))
+            return false;
+
+        destComp.Enabled = true;
+        _entManager.Dirty(mapUid, destComp);
+        // Starlight-end
         return true;
     }
 
-    private async Task SpawnRandomEntry(Entity<MapGridComponent> grid, IBudgetEntry entry, Dungeon dungeon, IRobustRandom random)
+    /// <summary>
+    /// Return false if no room can fit the entry. Only required spawns reject the mission on failure.
+    /// </summary>
+    private async Task<bool> SpawnRandomEntry(Entity<MapGridComponent> grid, IBudgetEntry entry, Dungeon dungeon, IRobustRandom random) // Starlight
     {
         await SuspendIfOutOfTime();
 
@@ -301,6 +318,11 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             {
                 var tile = availableTiles.RemoveSwap(random.Next(availableTiles.Count));
 
+                // Starlight-start: Dungeon room tiles may have lost their floor during generation.
+                if (_map.GetTileRef(grid, grid.Comp, tile).Tile.IsEmpty)
+                    continue;
+                // Starlight-end
+
                 if (!_anchorable.TileFree(grid, tile, (int)CollisionGroup.MachineLayer,
                         (int)CollisionGroup.MachineLayer))
                 {
@@ -310,11 +332,11 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                 var uid = _entManager.SpawnAtPosition(entry.Proto, _map.GridTileToLocal(grid, grid, tile));
                 _entManager.RemoveComponent<GhostRoleComponent>(uid);
                 _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
-                return;
+                return true; // Starlight
             }
         }
 
-        // oh noooooooooooo
+        return false; // Starlight
     }
 
     private async Task SpawnDungeonLoot(SalvageLootPrototype loot, EntityUid gridUid)

@@ -741,3 +741,37 @@
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Neck/Cloaks/magistrate_ceremonial.rsi
+
+- type: entity
+  parent: [ClothingNeckBase, BaseNanoTrasenContraband]
+  id: ClothingNeckCloakNtrExecutive
+  name: nt representative's executive cloak
+  description: A black cloak with a fur mantle, a thin gold chain across the chest and the NanoTrasen logo in gold across the back. Fitting for the person the company sent to watch everyone else work.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_executive.rsi
+    - type: Tag
+      tags:
+        - ClothMade
+        - Recyclable
+        - WhitelistChameleon
+        - CorgiWearable
+
+- type: entity
+  parent: [ClothingNeckBase, BaseNanoTrasenContraband]
+  id: ClothingNeckCloakNtrOperations
+  name: nt representative's operations cloak
+  description: A black cloak with silver trim, a silver rope across the chest and the NanoTrasen logo in white across the back, cut in the style of Central Command's special operations officers. For when the company wants to make a point.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_operations.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Neck/Cloaks/ntr_operations.rsi
+    - type: Tag
+      tags:
+        - ClothMade
+        - Recyclable
+        - WhitelistChameleon
+        - CorgiWearable

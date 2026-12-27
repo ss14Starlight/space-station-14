@@ -614,17 +614,3 @@
   - !type:BuyBeforeCondition
     whitelist:
       - RevSupplyRiftListing
-
-- type: listing
-  id: RevolutionaryWarMechListing
-  productEntity: MechPobedaFilled
-  cost:
-    Conversion: 70
-  categories:
-  - RevUplinkWar
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyBeforeCondition
-    whitelist:
-      - RevSupplyRiftListing

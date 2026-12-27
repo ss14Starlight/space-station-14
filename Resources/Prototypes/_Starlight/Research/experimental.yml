@@ -41,6 +41,10 @@
     - NutimovCircuitBoard
     - JermovCircuitBoard
     - JanimovCircuitBoard
+    - AuthorCircuitBoard
+    - LighthouseCircuitBoard
+    - DreamerCircuitBoard
+    - NihilistCircuitBoard
   radioChannels:
     - Binary
 

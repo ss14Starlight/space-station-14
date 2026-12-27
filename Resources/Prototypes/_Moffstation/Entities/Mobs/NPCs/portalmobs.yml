@@ -467,7 +467,7 @@
     damageModifierSet: MoffNarSieJuggernaut
   - type: FootstepModifier
     footstepSoundCollection:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
       params:
         volume: -6
 

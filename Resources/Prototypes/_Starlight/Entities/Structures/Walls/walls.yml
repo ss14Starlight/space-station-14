@@ -226,7 +226,7 @@
         damage: 450
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: girder
+        node: reinforcedDiagonalGirder
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam

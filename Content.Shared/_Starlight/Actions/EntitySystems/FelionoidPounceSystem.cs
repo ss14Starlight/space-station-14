@@ -72,7 +72,9 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
     }
-
+    [SubscribeLocalEvent]
+    private void OnMapInit(EntityUid uid, FelionoidPounceComponent comp, MapInitEvent ev)
+        => _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
     [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, FelionoidPounceComponent comp, ComponentShutdown ev)
     {

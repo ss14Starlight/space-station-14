@@ -17,7 +17,7 @@ using Robust.Shared.Prototypes;
 using Content.Server._Starlight.Language;
 using Content.Server.Actions;
 using Content.Shared._Starlight.Language;
-using Content.Shared._FarHorizons.Silicons.IPC.Components;
+using Content.Shared._Starlight.Silicons.IPC.Components;
 using Content.Shared.Mobs;
 using Content.Shared._Starlight.NullSpace.Components;
 
@@ -26,15 +26,12 @@ namespace Content.Server._Starlight.CosmicCult.Abilities;
 public sealed partial class CosmicFragmentationSystem : EntitySystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
-    [Dependency] private CosmicCultSystem _cult = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private LanguageSystem _languageSystem = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private ActionsSystem _actionsSystem = default!;
@@ -51,7 +48,6 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
         SubscribeLocalEvent<IPCBrainHolderComponent, MalignFragmentationEvent>(OnFragmentIPC);
         SubscribeLocalEvent<SiliconLawUpdaterComponent, MalignFragmentationEvent>(OnFragmentAi);
 
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicFragmentation>(OnCosmicFragmentation);
         SubscribeLocalEvent<CosmicCultComponent, EventCosmicFragmentationDoAfter>(OnCosmicFragmentationDoAfter);
     }
 
@@ -66,35 +62,6 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
         comp.CosmicImpositionDuration = CosmicCultComponent.DefaultCosmicImpositionDuration;
         comp.CosmicBlankDuration = CosmicCultComponent.DefaultCosmicBlankDuration;
         comp.CosmicBlankDelay = CosmicCultComponent.DefaultCosmicBlankDelay;
-    }
-
-    private void OnCosmicFragmentation(Entity<CosmicCultComponent> ent, ref EventCosmicFragmentation args)
-    {
-        if (args.Handled || !ent.Comp.CosmicEmpowered || HasComp<ActiveNPCComponent>(args.Target) || _mobStateSystem.IsDead(args.Target))
-        {
-            _popup.PopupEntity(Loc.GetString("cosmicability-generic-fail"), ent, ent);
-            return;
-        }
-
-        foreach (var entity in _lookup.GetEntitiesIntersecting(Transform(ent).Coordinates))
-            if (HasComp<NullSpaceBlockerComponent>(entity))
-            {
-                _popup.PopupEntity(Loc.GetString("cosmicability-generic-fail"), ent, ent);
-                return;
-            }
-
-        var doargs = new DoAfterArgs(EntityManager, ent, ent.Comp.CosmicSiphonDelay, new EventCosmicFragmentationDoAfter(), ent, args.Target)
-        {
-            DistanceThreshold = 2f,
-            Hidden = false,
-            BreakOnHandChange = true,
-            BreakOnDamage = true,
-            BreakOnMove = true,
-            BreakOnDropItem = true,
-        };
-        args.Handled = true;
-        _doAfter.TryStartDoAfter(doargs);
-        _cult.MalignEcho(ent);
     }
 
     private void OnCosmicFragmentationDoAfter(Entity<CosmicCultComponent> ent, ref EventCosmicFragmentationDoAfter args)
@@ -121,6 +88,7 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
 
         RestoreFragmentationCharge(ent);
         UnEmpower(ent);
+        Dirty(ent, ent.Comp);
         _actions.RemoveAction(ent.Owner, ent.Comp.CosmicFragmentationActionEntity);
         ent.Comp.ActionEntities.Remove(ent.Comp.CosmicFragmentationActionEntity);
         ent.Comp.CosmicFragmentationActionEntity = null;

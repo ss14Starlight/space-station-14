@@ -46,7 +46,10 @@ public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
             ids.Add(random);
         }
 
-        _nameModifier.RefreshNameModifiers(ent.Owner);
+        // Starlight-start
+        if (!TerminatingOrDeleted(ent.Owner))
+            _nameModifier.RefreshNameModifiers(ent.Owner);
+        // Starlight-end
     }
 
     /// <summary>

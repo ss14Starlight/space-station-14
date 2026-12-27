@@ -58,12 +58,14 @@
   name: Syndicate Assault Cyborg bundle
   description: Radio in a syndicate assault cyborg, equipped with a modified L6, a double esword and basic hacking tools. Comes bundled with a few Syndicate IDs for you and your buddies, just to make sure you're on the Cyborg's good side.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgAssault
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgAssault
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -71,12 +73,14 @@
   name: Syndicate Medical Cyborg bundle
   description: A medical borg, with syndicate variants of items where applicable. Comes with basic weapons. Comes bundled with a few Syndicate IDs for you and your buddies, just to make sure you're on the Cyborg's good side.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgMedical
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgMedical
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -84,12 +88,14 @@
   name: Syndicate Saboteur Cyborg bundle
   description: A saboteur cyborg, complete with syndicate advanced tools, standard hacking equipment and basic weapons. Comes bundled with a few Syndicate IDs for you and your buddies, just to make sure you're on the Cyborg's good side.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgSaboteur
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgSaboteur
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -97,12 +103,14 @@
   name: Syndicate Stealth Cyborg bundle
   description: A stealth cyborg. Whilst it is incapable of fighting, it has the ability to disguise, go invisible and move through vents. Comes bundled with a few Syndicate IDs for you and your buddies, just to make sure you're on the Cyborg's good side.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgStealth
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgStealth
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ReinforcementRadio

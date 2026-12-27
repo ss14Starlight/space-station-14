@@ -176,8 +176,6 @@
           prob: 0.25
         - proto: WeaponTetherGun
           cost: 15
-        - proto: MechVim
-          cost: 10
         - proto: Intellicard
           cost: 20
           prob: 0.25

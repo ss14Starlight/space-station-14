@@ -117,7 +117,7 @@
         0: null
         100:
           sound: !type:SoundPathSpecifier
-            path: /Audio/_FarHorizons/Effects/Alerts/healthpanel-alert.ogg
+            path: /Audio/_Starlight/Effects/Alerts/healthpanel-alert.ogg
             params:
               loop: true
               maxDistance: 6

@@ -5,3 +5,11 @@
 - type: !PartialOnly antag
   id: Xenoborg
   previewEntity: XenoborgEngi
+
+- type: !PartialOnly antagSpecifier
+  id: MothershipCore
+  allowNonHumans: true
+
+- type: !PartialOnly antagSpecifier
+  id: BaseXenoborg
+  allowNonHumans: true

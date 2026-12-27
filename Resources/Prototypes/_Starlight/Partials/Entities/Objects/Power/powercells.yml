@@ -12,6 +12,11 @@
 - type: !PartialOnly entity
   id: PowerCellHigh
   description: A rechargeable power cell. This premium brand stores up to 50% more energy than the competition.
+  components:
+  - type: Tag
+    tags:
+    - PowerCell
+    - PowerCellHigh
 
 - type: !PartialOnly entity
   id: !type:CreateVariants

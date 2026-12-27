@@ -1917,7 +1917,7 @@
 # UndergarmentBottom
 
 - type: marking
-  id: UnderwearBriefsT
+  id: UndergarmentBottomBriefsThaven
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -1931,7 +1931,7 @@
     state: briefs
 
 - type: marking
-  id: UnderwearDefaultT
+  id: UndergarmentBottomBoxersThaven
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -1945,7 +1945,7 @@
     state: boxers
 
 - type: marking
-  id: UnderwearLowridersT
+  id: UndergarmentBottomLowridersThaven
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -1959,7 +1959,7 @@
     state: lowriders
 
 - type: marking
-  id: UnderwearSatinT
+  id: UndergarmentBottomSatinThaven
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -1973,7 +1973,7 @@
     state: satin
 
 - type: marking
-  id: UnderwearTangaT
+  id: UndergarmentBottomTangaThaven
   bodyPart: UndergarmentBottom
   markingCategory: UndergarmentBottom
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -1989,7 +1989,7 @@
 # UndergarmentTop
 
 - type: marking
-  id: UndergarmentTopBinderT
+  id: UndergarmentTopBinderThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2002,7 +2002,7 @@
     state: binder
 
 - type: marking
-  id: UndershirtBraClassicT
+  id: UndergarmentTopBraClassicThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2016,7 +2016,7 @@
     state: classic
 
 - type: marking
-  id: UndershirtBraSportsT
+  id: UndergarmentTopSportsbraThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2030,7 +2030,7 @@
     state: sports
 
 - type: marking
-  id: UndershirtBraStraplessT
+  id: UndergarmentTopBraStraplessThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2044,7 +2044,7 @@
     state: strapless
 
 - type: marking
-  id: UndershirtDefaultT
+  id: UndergarmentTopUndershirtThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2058,7 +2058,7 @@
     state: undershirt
 
 - type: marking
-  id: UndershirtGrossSleevelessT
+  id: UndergarmentTopGrossSleevelessThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2072,7 +2072,7 @@
     state: grosssleeveless
 
 - type: marking
-  id: UndershirtNanotrasenT
+  id: UndergarmentTopNanotrasenThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight
@@ -2086,7 +2086,7 @@
     state: nanotrasen
 
 - type: marking
-  id: UndershirtRolledT
+  id: UndergarmentTopRolledThaven
   bodyPart: UndergarmentTop
   markingCategory: UndergarmentTop
   speciesRestriction: [ Thaven, NeoThaven , Neocyte] # FH + Starlight

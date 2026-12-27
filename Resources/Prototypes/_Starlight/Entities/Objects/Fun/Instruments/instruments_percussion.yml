@@ -24,6 +24,34 @@
     sprite: Objects/Fun/Instruments/h_synthesizer.rsi
 
 - type: entity
+  parent: BaseHandheldInstrument
+  id: EvilSuperSynthesizerInstrument
+  name: syndicate synthesizer
+  description: For playing boss music when you pull out your energy sword.
+  components:
+  - type: Instrument
+    allowPercussion: true
+    allowProgramChange: true
+    respectMidiLimits: true
+  - type: Sprite
+    sprite: Objects/Fun/Instruments/evil_h_synthesizer.rsi
+    state: evil-supersynth
+  - type: ActivatableUI
+    inHandsOnly: false
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - neck
+    sprite: Objects/Fun/Instruments/evil_h_synthesizer.rsi
+  - type: Item
+    heldPrefix: evil-super
+    size: Normal
+    sprite: Objects/Fun/Instruments/evil_h_synthesizer.rsi
+  - type: Contraband
+    tier: Tier1
+    contrabandType: Syndicate
+
+- type: entity
   parent: SuperSynthesizerInstrument
   id: SuperSynthesizerInstrumentAdmeme
   name: super synthesizer

@@ -141,9 +141,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium
@@ -151,6 +148,7 @@
       range: 0.5
       energyConsumption: 50000
       disableDuration: 60
+      strength: 5 # Far Horizons
     - type: ItemToggle
       predictable: false
       soundActivate:
@@ -235,9 +233,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium

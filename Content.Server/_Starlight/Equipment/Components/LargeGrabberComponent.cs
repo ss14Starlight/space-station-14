@@ -9,7 +9,6 @@ namespace Content.Server._Starlight.Equipment.Components;
 /// <summary>
 /// A piece of equipment that grabs entities and stores them
 /// inside of a container so large objects can be moved.
-/// Functions analogous to MechGrabber, without a UI element.
 /// </summary>
 [RegisterComponent]
 public sealed partial class LargeGrabberComponent : Component
@@ -27,7 +26,7 @@ public sealed partial class LargeGrabberComponent : Component
     public float GrabDelay = 2.5f;
 
     /// <summary>
-    /// The offset from the mech when an item is dropped.
+    /// The offset from the user when an item is dropped.
     /// This is here for things like lockers and vendors
     /// </summary>
     [DataField]
@@ -40,10 +39,10 @@ public sealed partial class LargeGrabberComponent : Component
     public int MaxContents = 10;
 
     /// <summary>
-    /// The sound played when a mech is grabbing something
+    /// The sound played when grabbing something
     /// </summary>
     [DataField]
-    public SoundSpecifier GrabSound = new SoundPathSpecifier("/Audio/Mecha/sound_mecha_hydraulic.ogg");
+    public SoundSpecifier GrabSound = new SoundPathSpecifier("/Audio/_Starlight/Mechs/sound_mecha_hydraulic.ogg");
 
     /// <summary>
     /// Blacklists (prevents) entities listed from being grabbed.
@@ -55,7 +54,6 @@ public sealed partial class LargeGrabberComponent : Component
         [
             "WallMount",
             "Anomaly",
-            "Mech",
             "MobState",
         ],
     };

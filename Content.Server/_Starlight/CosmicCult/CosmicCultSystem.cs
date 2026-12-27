@@ -1,3 +1,4 @@
+using Content.Server._Starlight.Bluespace;
 using Content.Server.Actions;
 using Content.Server.AlertLevel;
 using Content.Server.Audio;
@@ -62,8 +63,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
         SubscribeLocalEvent<CosmicCultVoterEligibilityEvent>(OnCheckEligibility);
 
-        SubscribeLocalEvent<CosmicCultComponent, ComponentInit>(OnStartCultist);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentInit>(OnStartCultLead);
+        SubscribeLocalEvent<CosmicCultComponent, MapInitEvent>(OnStartCultist);
+        SubscribeLocalEvent<CosmicCultLeadComponent, MapInitEvent>(OnStartCultLead);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentShutdown>(OnEndCultLead);
         SubscribeLocalEvent<CosmicCultComponent, GetVisMaskEvent>(OnGetVisMask);
 
@@ -92,6 +93,15 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
             Spawn(_cosmicEchoVfx, Transform(uid).Coordinates);
     }
 
+    protected override void AfterPress(Entity<CosmicCultComponent> uid)
+        => MalignEcho(uid);
+
+    protected override void ShuntFromNullSpace(EntityUid target)
+    {
+        var ev = new NullSpaceShuntEvent();
+        RaiseLocalEvent(target, ref ev);
+    }
+
     #region Housekeeping
 
     // Rogue Ascendants use this too, which are generalized MidRoundAntags, so we keep the map around. If you're porting cosmic cult, and do not want rogue ascendants, feel free to move this into selective usage akin to NukeOps base.
@@ -115,7 +125,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the starting powers to the cultist.
     /// </summary>
-    private void OnStartCultist(Entity<CosmicCultComponent> uid, ref ComponentInit args)
+    private void OnStartCultist(Entity<CosmicCultComponent> uid, ref MapInitEvent args)
     {
         foreach (var actionId in uid.Comp.CosmicCultActions)
         {
@@ -129,7 +139,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the Monument summon action to the cult lead.
     /// </summary>
-    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentInit args)
+    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref MapInitEvent args)
         => _actions.AddAction(uid.Owner, ref uid.Comp.CosmicMonumentPlaceActionEntity, uid.Comp.CosmicMonumentPlaceAction, uid);
 
     private void OnEndCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentShutdown args)

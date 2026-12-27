@@ -22,9 +22,9 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Robust.Shared.Serialization.Manager; // Starlight
-using Content.Shared._Starlight.Language.Components; // Starlight
-using System.Linq; // Starlight
+using Robust.Shared.Serialization.Manager;
+using Content.Shared._Starlight.Language.Components;
+using System.Linq;
 
 namespace Content.Server.Polymorph.Systems;
 
@@ -54,7 +54,7 @@ public sealed partial class PolymorphSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PolymorphableComponent, ComponentStartup>(OnComponentStartup);
+        SubscribeLocalEvent<PolymorphableComponent, MapInitEvent>(OnComponentStartup); // Starlight-edit
         SubscribeLocalEvent<PolymorphedEntityComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<PolymorphableComponent, PolymorphActionEvent>(OnPolymorphActionEvent); // Starlight-edit
@@ -94,7 +94,7 @@ public sealed partial class PolymorphSystem : EntitySystem
         }
     }
 
-    private void OnComponentStartup(Entity<PolymorphableComponent> ent, ref ComponentStartup args)
+    private void OnComponentStartup(Entity<PolymorphableComponent> ent, ref MapInitEvent args) // Starlight-edit
     {
         if (ent.Comp.InnatePolymorphs != null)
         {

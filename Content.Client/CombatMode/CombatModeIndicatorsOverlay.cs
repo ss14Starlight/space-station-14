@@ -14,6 +14,7 @@ using SixLabors.ImageSharp.PixelFormats;
 using Robust.Shared.Graphics.RSI;
 using Content.Client.Weapons.Ranged.Systems;
 using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Client._Starlight.Mechs;
 using Content.Client._Starlight.Weapons.Ranged;
 
 namespace Content.Client.CombatMode;
@@ -34,6 +35,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
 
     #region Starlight
     private readonly RemoteControlInterface _remoteControl;
+    private readonly MechSystem _mech;
     private readonly IClyde _clyde = default!;
     private readonly SightPrototype? _gunSight;
     private readonly SightPrototype? _gunBoltSight;
@@ -67,6 +69,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         _combat = combatSys;
         _hands = hands;
         _remoteControl = entMan.System<RemoteControlInterface>(); // Starlight
+        _mech = entMan.System<MechSystem>(); // Starlight
         // Starlight-start: replace Texture to Proto
         _gunSight = gunSight;
         _meleeSight = meleeSight;
@@ -94,7 +97,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         if (mousePosMap.MapId != args.MapId)
             return;
 
-        var handEntity = _remoteControl.ControlledEntity ?? _hands.GetActiveHandEntity(); // Starlight
+        var handEntity = _remoteControl.ControlledEntity ?? _mech.GetPilotWeapon() ?? _hands.GetActiveHandEntity(); // Starlight
         var isHandGunItem = _entMan.TryGetComponent<GunComponent>(handEntity, out var gun); // Starlight-edit
         var isGunBolted = true;
         if (_entMan.TryGetComponent(handEntity, out ChamberMagazineAmmoProviderComponent? chamber))

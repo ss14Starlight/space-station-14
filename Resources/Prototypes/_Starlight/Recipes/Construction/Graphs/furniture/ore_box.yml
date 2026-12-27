@@ -1,0 +1,14 @@
+- type: constructionGraph
+  id: OreBox
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: orebox
+          steps:
+            - material: WoodPlank
+              amount: 10
+              doAfter: 5
+
+    - node: orebox
+      entity: OreBox

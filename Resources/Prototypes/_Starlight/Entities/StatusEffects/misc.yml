@@ -88,3 +88,15 @@
   name: flashed
   components:
   - type: Flashed
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectPredatorHunt
+  name: Predator Hunt
+  components:
+  - type: PredatorHuntStatusEffect
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.92
+    sprintSpeedModifier: 0.92
+  - type: StatusEffectAlert
+    alert: PredatorHunt
