@@ -101,8 +101,6 @@
         - id: BookSpaceLaw
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard
-        - id: ClothingOuterCommandEMU
-        - id: ClothingHeadHelmetEVA
         - id: BriefcaseBrown # Empty
         - id: BoxTapeRecorder # Starlight
         - !type:NestedSelector
