@@ -10,9 +10,7 @@
     - Sawing
   - type: Wieldable
     wieldSound: !type:SoundPathSpecifier
-      path: /Audio/Weapons/chainsawwield.ogg
-      params:
-        volume: -3
+      path: /Audio/Weapons/chainsaw_pull.ogg
   - type: Sprite
     sprite: Objects/Weapons/Melee/chainsaw.rsi
     state: icon
@@ -27,9 +25,9 @@
         Blunt: 2
         Structural: 4
     soundHit:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
-        volume: -3
+        volume: -2
   - type: IncreaseDamageOnWield
     damage:
       types:

@@ -2,26 +2,32 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Whitelist;
-using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Utility
 {
-    [TestFixture]
     [TestOf(typeof(EntityWhitelist))]
     public sealed class EntityWhitelistTest : GameTest
     {
         private const string InvalidComponent = "Sprite";
         private const string ValidComponent = "Physics";
 
+        private const string WhitelistProtoId = "WhitelistDummy";
+        private const string ValidComponentProtoId = "ValidComponentDummy";
+        private const string WhitelistTestValidTagProtoId = "WhitelistTestValidTagDummy";
+        private const string InvalidComponentProtoId = "InvalidComponentDummy";
+        private const string WhitelistTestInvalidTagProtoId = "WhitelistTestInvalidTagDummy";
+
         [TestPrototypes] // Starlight, I didn't want to have to modify this entire section, but editor config will yell at me if I don't.
         private const string Prototypes = $"""
         -   type: Tag
             id: WhitelistTestValidTag
+
         -   type: Tag
             id: WhitelistTestInvalidTag
 
         -   type: entity
-            id: WhitelistDummy
+            id: {WhitelistProtoId}
             components:
             -   type: ItemSlots
                 slots:
@@ -37,24 +43,26 @@ namespace Content.IntegrationTests.Tests.Utility
                                 - Slicing
 
         -   type: entity
-            id: InvalidComponentDummy
+            id: {InvalidComponentProtoId}
             components:
             -   type: {InvalidComponent}
 
+
         -   type: entity
-            id: WhitelistTestInvalidTagDummy
+            id: {WhitelistTestInvalidTagProtoId}
             components:
             -   type: Tag
                 tags:
                     - WhitelistTestInvalidTag
 
         -   type: entity
-            id: ValidComponentDummy
+            id: {ValidComponentProtoId}
             components:
             -   type: {ValidComponent}
 
+
         -   type: entity
-            id: WhitelistTestValidTagDummy
+            id: {WhitelistTestValidTagProtoId}
             components:
             -   type: Tag
                 tags:
@@ -97,13 +105,19 @@ namespace Content.IntegrationTests.Tests.Utility
 
             await server.WaitAssertion(() =>
             {
-                var validComponent = sEntities.SpawnEntity("ValidComponentDummy", mapCoordinates);
-                var WhitelistTestValidTag = sEntities.SpawnEntity("WhitelistTestValidTagDummy", mapCoordinates);
+                var prototypeManager = server.ResolveDependency<IPrototypeManager>();
+
+                var validComponentProto = prototypeManager.Index(ValidComponentProtoId);
+                var whitelistTestValidTagProto = prototypeManager.Index(WhitelistTestValidTagProtoId);
+                var invalidComponentProto = prototypeManager.Index(InvalidComponentProtoId);
+                var whitelistTestInvalidTagProto = prototypeManager.Index(WhitelistTestInvalidTagProtoId);
+
+                var validComponentUid = sEntities.SpawnEntity(ValidComponentProtoId, mapCoordinates);
+                var whitelistTestValidTagUid = sEntities.SpawnEntity(WhitelistTestValidTagProtoId, mapCoordinates);
                 var validToolQuality = sEntities.SpawnEntity("WhitelistTestValidToolQualityDummy", mapCoordinates); // Starlight
                 var allToolQualities = sEntities.SpawnEntity("WhitelistTestAllToolQualitiesDummy", mapCoordinates); // Starlight
-
-                var invalidComponent = sEntities.SpawnEntity("InvalidComponentDummy", mapCoordinates);
-                var WhitelistTestInvalidTag = sEntities.SpawnEntity("WhitelistTestInvalidTagDummy", mapCoordinates);
+                var invalidComponentUid = sEntities.SpawnEntity(InvalidComponentProtoId, mapCoordinates);
+                var whitelistTestInvalidTagUid = sEntities.SpawnEntity(WhitelistTestInvalidTagProtoId, mapCoordinates);
                 var invalidToolQuality = sEntities.SpawnEntity("WhitelistTestInvalidToolQualityDummy", mapCoordinates); // Starlight
 
                 // Test instantiated on its own
@@ -116,12 +130,22 @@ namespace Content.IntegrationTests.Tests.Utility
 
                 Assert.Multiple(() =>
                 {
-                    Assert.That(sys.IsValid(whitelistInst, validComponent), Is.True);
-                    Assert.That(sys.IsValid(whitelistInst, WhitelistTestValidTag), Is.True);
+                    Assert.That(sys.IsValid(whitelistInst, validComponentUid), Is.True);
+                    Assert.That(sys.IsValid(whitelistInst, validComponentProto), Is.True);
+                    Assert.That(sys.IsValid(whitelistInst, ValidComponentProtoId), Is.True);
+
+                    Assert.That(sys.IsValid(whitelistInst, whitelistTestValidTagUid), Is.True);
+                    Assert.That(sys.IsValid(whitelistInst, whitelistTestValidTagProto), Is.True);
+                    Assert.That(sys.IsValid(whitelistInst, WhitelistTestValidTagProtoId), Is.True);
                     Assert.That(sys.IsValid(whitelistInst, validToolQuality), Is.True); // Starlight
 
-                    Assert.That(sys.IsValid(whitelistInst, invalidComponent), Is.False);
-                    Assert.That(sys.IsValid(whitelistInst, WhitelistTestInvalidTag), Is.False);
+                    Assert.That(sys.IsValid(whitelistInst, invalidComponentUid), Is.False);
+                    Assert.That(sys.IsValid(whitelistInst, invalidComponentProto), Is.False);
+                    Assert.That(sys.IsValid(whitelistInst, InvalidComponentProtoId), Is.False);
+
+                    Assert.That(sys.IsValid(whitelistInst, whitelistTestInvalidTagUid), Is.False);
+                    Assert.That(sys.IsValid(whitelistInst, whitelistTestInvalidTagProto), Is.False);
+                    Assert.That(sys.IsValid(whitelistInst, WhitelistTestInvalidTagProtoId), Is.False);
                     #region Starlight
                     Assert.That(sys.IsValid(whitelistInst, invalidToolQuality), Is.False);
                 });
@@ -140,7 +164,7 @@ namespace Content.IntegrationTests.Tests.Utility
                 });
 
                 // Test from serialized
-                var dummy = sEntities.SpawnEntity("WhitelistDummy", mapCoordinates);
+                var dummy = sEntities.SpawnEntity(WhitelistProtoId, mapCoordinates);
                 var whitelistSer = sEntities.GetComponent<ItemSlotsComponent>(dummy).Slots.Values.First().Whitelist;
                 Assert.That(whitelistSer, Is.Not.Null);
 
@@ -153,12 +177,22 @@ namespace Content.IntegrationTests.Tests.Utility
 
                 Assert.Multiple(() =>
                 {
-                    Assert.That(sys.IsValid(whitelistSer, validComponent), Is.True);
-                    Assert.That(sys.IsValid(whitelistSer, WhitelistTestValidTag), Is.True);
+                    Assert.That(sys.IsValid(whitelistSer, validComponentUid), Is.True);
+                    Assert.That(sys.IsValid(whitelistSer, validComponentProto), Is.True);
+                    Assert.That(sys.IsValid(whitelistSer, ValidComponentProtoId), Is.True);
+
+                    Assert.That(sys.IsValid(whitelistSer, whitelistTestValidTagUid), Is.True);
+                    Assert.That(sys.IsValid(whitelistSer, whitelistTestValidTagProto), Is.True);
+                    Assert.That(sys.IsValid(whitelistSer, WhitelistTestValidTagProtoId), Is.True);
                     Assert.That(sys.IsValid(whitelistSer, validToolQuality), Is.True); // Starlight
 
-                    Assert.That(sys.IsValid(whitelistSer, invalidComponent), Is.False);
-                    Assert.That(sys.IsValid(whitelistSer, WhitelistTestInvalidTag), Is.False);
+                    Assert.That(sys.IsValid(whitelistSer, invalidComponentUid), Is.False);
+                    Assert.That(sys.IsValid(whitelistSer, invalidComponentProto), Is.False);
+                    Assert.That(sys.IsValid(whitelistSer, InvalidComponentProtoId), Is.False);
+
+                    Assert.That(sys.IsValid(whitelistSer, whitelistTestInvalidTagUid), Is.False);
+                    Assert.That(sys.IsValid(whitelistSer, whitelistTestInvalidTagProto), Is.False);
+                    Assert.That(sys.IsValid(whitelistSer, WhitelistTestInvalidTagProtoId), Is.False);
                     Assert.That(sys.IsValid(whitelistSer, invalidToolQuality), Is.False); // Starlight
                 });
             });
