@@ -1,11 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: APC refresh their icons now correctly, even if not directly watched.
-    type: Fix
-  id: 411274
-  time: '2026-12-10T07:10:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7715
 - author: Hot Mic
   changes:
   - message: All Laundry Machines from Commands' Locker.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411673
   time: '2026-12-27T22:05:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7998
+- author: Howdyth
+  changes:
+  - message: Added 8 New Diona Markings!
+    type: Add
+  id: 411674
+  time: '2026-12-27T22:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7980
 Order: -1
