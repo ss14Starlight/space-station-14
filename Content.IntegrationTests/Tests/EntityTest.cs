@@ -339,6 +339,7 @@ namespace Content.IntegrationTests.Tests
             {
                 "MoffDemonWraithJaunt", // Leaves a detached jaunt visual that intentionally outlives the entity.
                 "JugCTFBomb", // Instantly mixes into an explosion.
+                "Singularity", // Its paired white hole annihilates it at the test map origin. // Starlight
             };
             #endregion
 
