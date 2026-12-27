@@ -1,15 +1,15 @@
-# break barricade (non-anchored objects).
+# break barricade.
 - type: utilityQuery
   id: NearbyBarricades
   query:
     - !type:ComponentQuery
       components:
-        - type: Pullable
         - type: Damageable
         - type: Destructible
     - !type:ComponentFilter
       components:
         - type: MobState
+        - type: Item
       retainWithComp: false
     - !type:RemoveAnchoredFilter
   considerations:
@@ -31,7 +31,7 @@
         - !type:KeyExistsPrecondition
           key: Target
         - !type:SteeringStuckPrecondition
-          maxSpeed: 1
+          maxSpeed: 2
         - !type:BuckledPrecondition
           isBuckled: false
         - !type:PulledPrecondition
