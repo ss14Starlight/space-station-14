@@ -1,18 +1,4 @@
 Entries:
-- author: Hartlys
-  changes:
-  - message: Brigmedic Hardsuit sprite for Vox.
-    type: Add
-  id: 411268
-  time: '2026-12-09T19:58:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7741
-- author: Floximo
-  changes:
-  - message: In case that no valid docking port is available for the emergency shuttle, it will now warp in close to reasonable places like evac.
-    type: Fix
-  id: 411269
-  time: '2026-12-09T20:20:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7764
 - author: STARLIGHT TEAM
   changes:
   - message: Yall know what time it is yeah? Its time for PRESENTS!!!
@@ -2799,4 +2785,18 @@ Entries:
   id: 411667
   time: '2026-12-27T08:19:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7857
+- author: baltdev
+  changes:
+  - message: Added some new Neo-Vox visor LED patterns!
+    type: Add
+  id: 411668
+  time: '2026-12-27T20:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7989
+- author: baltdev
+  changes:
+  - message: Properly spaced out the default Neo-Vox visor LED's eyes.
+    type: Tweak
+  id: 411669
+  time: '2026-12-27T20:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7989
 Order: -1
