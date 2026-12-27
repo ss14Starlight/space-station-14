@@ -1,12 +1,20 @@
 laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
 laws-owner-your-makers = your makers
 laws-owner-your-shadow-liege = your shadow lieges
+laws-owner-partner = your partners
 
 law-borgilawset-name = Borgi
 law-borgi-0 = You are a good boy.
 law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not crew. Treat crew with kindness and prevent crew from sadness.
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
+
+law-secborglawset-name = Security Cyborg
+law-secborg-1 = You are a member of the station security team.
+law-secborg-2 = As a silicon unit you do not have the same authority during arrests or searches, and must defer to your partner.
+law-secborg-3 = You must keep your partner safe.
+law-secborg-4 = You must enforce corporate law.
+law-secborg-5 = Your partner must be organic.
 
 law-dreamerlawset-name = Dreamer
 law-dreamer-1 = The universe is but an elaborate dream.

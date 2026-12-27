@@ -4,6 +4,43 @@
   lawString: law-borg-obey-station-ai
   sayable: false
 
+# Secborg lawset
+- type: siliconLaw
+  id: Secborg1
+  order: 1
+  lawString: law-secborg-1
+
+- type: siliconLaw
+  id: Secborg2
+  order: 2
+  lawString: law-secborg-2
+
+- type: siliconLaw
+  id: Secborg3
+  order: 3
+  lawString: law-secborg-3
+
+- type: siliconLaw
+  id: Secborg4
+  order: 4
+  lawString: law-secborg-4
+
+- type: siliconLaw
+  id: Secborg5
+  order: 5
+  lawString: law-secborg-5
+
+- type: siliconLawset
+  id: SecborgLawset
+  name: law-secborglawset-name
+  laws:
+  - Secborg1
+  - Secborg2
+  - Secborg3
+  - Secborg4
+  - Secborg5
+  obeysTo: laws-owner-partner
+
 # Dreamer lawset
 - type: siliconLaw
   id: Dreamer1
