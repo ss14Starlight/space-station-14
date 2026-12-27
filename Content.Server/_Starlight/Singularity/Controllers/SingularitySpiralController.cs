@@ -30,7 +30,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
     private readonly HashSet<EntityUid> _nearbyEntities = new();
 
     [SubscribeLocalEvent]
-    private void OnSpiralStartup(EntityUid uid, SingularitySpiralComponent component, ComponentStartup args)
+    private void OnSpiralMapInit(EntityUid uid, SingularitySpiralComponent component, ref MapInitEvent args)
     {
         RemComp<RandomWalkComponent>(uid);
         var coordinates = _transform.GetMapCoordinates(uid);
