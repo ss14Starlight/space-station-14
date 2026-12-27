@@ -1,0 +1,134 @@
+- type: entity
+  parent: Airlock
+  id: AirlockElevatorBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Doors/Airlocks/Standard/mining_cargo_3x1.rsi
+    snapCardinals: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.49,-0.49,1.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Door
+    changeAirtight: false
+    occludes: false
+  - type: Airtight
+    airBlocked: false
+  - type: Occluder
+    enabled: false
+  - type: Docking
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+    - AutoClose
+    - DoorBolt
+    - ElevatorCall
+  - type: Paintable
+    group: null
+  - type: Destructible
+    thresholds: []
+  - type: RCDDeconstructable
+    deconstructable: false
+  - type: WiresPanelSecurity
+    wiresAccessible: false
+    securityLevel: maxSecurity
+  - type: Lock
+    locked: true
+    unlockOnClick: false
+    showLockVerbs: false
+    showExamine: false
+    breakOnAccessBreaker: false
+  - type: LockedWiresPanel
+  - type: Tag
+    tags:
+    - Airlock
+    - AccessBreakerImmune
+    - Inedible
+
+- type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevator
+  name: elevator door
+  description: Shaft doors. They open onto the lift, when the lift is here.
+  components:
+  - type: Sprite
+    rotation: 3.141592653589793 rad
+  - type: NavMapBeacon
+    color: "#D4A017"
+  - type: Elevator
+    cabin: /Maps/_Starlight/Elevator/lift_cabin.yml
+    outpost: /Maps/_Starlight/Elevator/mining_outpost.yml
+    biome: Lava
+    dungeons:
+    - Mineshaft
+    - LavaBrig
+
+- type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevatorCabin
+  name: elevator door
+  description: The lift's own doors. They travel with the cabin.
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: ElevatorBerth
+
+- type: entity
+  parent: AirlockElevatorBase
+  id: AirlockElevatorOutpost
+  name: elevator door
+  description: Shaft doors at the bottom of the mineshaft.
+  components:
+  - type: Sprite
+    rotation: 3.141592653589793 rad
+  - type: NavMapBeacon
+    color: "#D4A017"
+  - type: ElevatorBerth
+
+- type: entity
+  parent: BaseStructure
+  id: ElevatorConsole
+  name: elevator console
+  description: Sends the elevator to the other floor, and calls it back when it is away. The screen shows where it is going.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Machines/elevator_console.rsi
+    layers:
+    - state: elevator-console
+    - state: idle
+      shader: unshaded
+      map: [ "enum.ElevatorConsoleLayers.Screen" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ElevatorConsoleVisuals.State:
+        enum.ElevatorConsoleLayers.Screen:
+          Idle: { state: idle }
+          Up: { state: up }
+          Down: { state: down }
+  - type: InteractionOutline
+  - type: UseDelay
+    delay: 0.5
+  - type: SignalSwitch
+    onPort: Pressed
+    offPort: Pressed
+    statusPort: Pressed
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+  - type: WirelessNetworkConnection
+    range: 200
+  - type: DeviceLinkSource
+    ports:
+    - Pressed
+  - type: Destructible
+    thresholds: []
