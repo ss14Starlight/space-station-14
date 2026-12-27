@@ -38,7 +38,7 @@
   considerations:
     - !type:TargetBlockingCon
       range: .5
-      minDot: 0
+      minDot: .5
       curve: !type:BoolCurve
     - !type:TargetAccessibleCon
       curve: !type:BoolCurve
