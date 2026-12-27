@@ -51,6 +51,8 @@ public sealed class StorageRangeCheckTest : InteractionTest
 
         await Server.WaitAssertion(() =>
         {
+            Assert.That(SUiSys.IsUiOpen(backpack, StorageComponent.StorageUiKey.Key, SPlayer), Is.True,
+                "The UI must still be open after the action is processed.");
             Assert.That(sys.TryGetContainingContainer((serverPda, null), out var container), Is.True);
             Assert.That(container!.Owner, Is.EqualTo(backpack));
         });
