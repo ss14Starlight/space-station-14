@@ -39,6 +39,16 @@ public sealed partial class FelionoidPounceComponent : Component
     /// </summary>
     [DataField] public float StaminaCost = 20f;
 
+    /// <summary>
+    /// The target physics weight at which the base pounce chance applies.
+    /// </summary>
+    [DataField] public float BaseChanceTargetWeight = 70f;
+
+    /// <summary>
+    /// The target physics weight at which the pounce chance is halved.
+    /// </summary>
+    [DataField] public float HalfChanceTargetWeight = 115f;
+
     [ViewVariables, AutoNetworkedField] public bool Pouncing;
 
     [ViewVariables, AutoNetworkedField] public bool PounceInCombatMode;

@@ -4,6 +4,7 @@ using Content.Shared.Actions;
 using Content.Shared._Starlight.Actions.Components;
 using Content.Shared._Starlight.Actions.Events;
 using Content.Shared._Starlight.Computers.RemoteControl;
+using Content.Shared._Starlight.Humanoid;
 using Content.Shared._Starlight.Tiredness.Components;
 using Content.Shared._Starlight.Tiredness.Systems;
 using Content.Shared.Chat;
@@ -22,10 +23,8 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Map;
-using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
-using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -57,41 +56,23 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     private static readonly TimeSpan _pounceAttemptTirednessCost = TimeSpan.FromMinutes(2.5);
     private static readonly TimeSpan _pounceKnockdownTirednessCost = TimeSpan.FromMinutes(2.5);
     private static readonly TimeSpan _failedPounceStunDuration = TimeSpan.FromMilliseconds(500);
-    private const float HumanPounceChance = 1f;
-    private const float CycloritePounceChance = 0.5f;
-    private static readonly EntProtoId _humanPrototype = "MobHuman";
-    private static readonly EntProtoId _cycloritePrototype = "MobCyclorite";
-    private float _humanMass;
-    private float _cycloriteMass;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _humanMass = GetPrototypeFixtureMass(_prototypes.Index(_humanPrototype));
-        _cycloriteMass = GetPrototypeFixtureMass(_prototypes.Index(_cycloritePrototype));
-    }
-
-    private float GetPrototypeFixtureMass(EntityPrototype prototype)
-    {
-        if (!prototype.TryComp<FixturesComponent>(out var fixtures, EntityManager.ComponentFactory))
-            throw new InvalidOperationException($"Entity prototype {prototype.ID} is missing its fixtures component.");
-
-        var mass = 0f;
-        foreach (var fixture in fixtures.Fixtures.Values)
-        {
-            if (fixture.Density <= 0f)
-                continue;
-
-            mass += FixtureSystem.GetMassData(fixture.Shape, fixture.Density).Mass;
-        }
-
-        return mass;
-    }
+    private const float BasePounceChance = 1f;
+    private const float HalfPounceChance = 0.5f;
 
     [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, FelionoidPounceComponent comp, ComponentStartup ev)
-        => _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
+    {
+        if (float.IsNaN(comp.BaseChanceTargetWeight)
+            || float.IsInfinity(comp.BaseChanceTargetWeight)
+            || comp.BaseChanceTargetWeight < 0f
+            || float.IsNaN(comp.HalfChanceTargetWeight)
+            || float.IsInfinity(comp.HalfChanceTargetWeight)
+            || comp.HalfChanceTargetWeight <= comp.BaseChanceTargetWeight)
+            throw new InvalidOperationException("Felionoid pounce target weights must be finite and non-negative, with halfChanceTargetWeight greater than baseChanceTargetWeight.");
+
+        _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
+    }
+
     [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, FelionoidPounceComponent comp, ComponentShutdown ev)
     {
@@ -183,7 +164,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
 
         var shouldKnockdown = SharedRandomExtensions.PredictedProb(
             _timing,
-            GetWeightBasedPounceChance(target),
+            GetWeightBasedPounceChance(target, comp),
             GetNetEntity(pouncer),
             GetNetEntity(target));
 
@@ -201,15 +182,17 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         AddPounceTiredness(pouncer, _pounceKnockdownTirednessCost);
     }
 
-    private float GetWeightBasedPounceChance(EntityUid target)
+    private float GetWeightBasedPounceChance(EntityUid target, FelionoidPounceComponent comp)
     {
         var targetMass = TryComp<PhysicsComponent>(target, out var physics)
             ? physics.FixturesMass
-            : _humanMass;
+            : comp.BaseChanceTargetWeight;
         targetMass += GetWornHardsuitMass(target);
-        var massProgress = (targetMass - _humanMass) / (_cycloriteMass - _humanMass);
+        targetMass += GetWornNeocyteFrameMass(target);
+        var massProgress = (targetMass - comp.BaseChanceTargetWeight)
+            / (comp.HalfChanceTargetWeight - comp.BaseChanceTargetWeight);
         return Math.Clamp(
-            HumanPounceChance - (massProgress * (HumanPounceChance - CycloritePounceChance)),
+            BasePounceChance - (massProgress * (BasePounceChance - HalfPounceChance)),
             0f,
             1f);
     }
@@ -221,6 +204,17 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             || !TryComp<ItemComponent>(outerClothingUid, out var item)
             || item.Size != "Ginormous"
             || !TryComp<PhysicsComponent>(outerClothingUid, out var physics))
+            return 0f;
+
+        return physics.FixturesMass;
+    }
+
+    private float GetWornNeocyteFrameMass(EntityUid target)
+    {
+        if (!TryComp<NeocyteComponent>(target, out var neocyte)
+            || !_inventory.TryGetSlotEntity(target, neocyte.FrameSlot, out var frame)
+            || frame is not { } frameUid
+            || !TryComp<PhysicsComponent>(frameUid, out var physics))
             return 0f;
 
         return physics.FixturesMass;

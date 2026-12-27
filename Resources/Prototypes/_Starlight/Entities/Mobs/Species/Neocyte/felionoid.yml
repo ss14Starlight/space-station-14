@@ -26,6 +26,8 @@
     requiredLegs: 2
   - type: OwOAccent
   - type: FelionoidPounce
+    baseChanceTargetWeight: 70
+    halfChanceTargetWeight: 115
   - type: Tiredness
     sleepRecoveryMultiplier: 15
     severeTirednessMovementSpeedModifier: 0.95
