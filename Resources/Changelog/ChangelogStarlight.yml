@@ -1,11 +1,4 @@
 Entries:
-- author: Teddiousbear
-  changes:
-  - message: remove common from NTNC headset.
-    type: Tweak
-  id: 411249
-  time: '2026-12-08T09:25:18.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7709
 - author: MyAccountIgnitesOften
   changes:
   - message: Added crafting recipes for the straight, bend, t-junction, fourway and manifold fluid ducts.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411648
   time: '2026-12-26T23:28:39.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7987
+- author: Rinary
+  changes:
+  - message: Fixed bug when light after explosion remains.
+    type: Fix
+  id: 411649
+  time: '2026-12-27T00:03:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7988
 Order: -1
