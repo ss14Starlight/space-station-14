@@ -182,7 +182,7 @@
     - Alive
     - Dead
   - type: AntagMonsterScaling
-    minimumHealthScaling: -0.25
+    minimumHealthScaling: -0.15
     maximumHealthScaling: 0.5
   - type: ToolRefinable
     refineTime: 16
