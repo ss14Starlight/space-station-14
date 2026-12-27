@@ -1,11 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: Yall know what time it is yeah? Its time for PRESENTS!!!
-    type: Add
-  id: 411270
-  time: '2026-12-10T02:34:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7776
 - author: Hartlys
   changes:
   - message: Centered fountain pen sprites to fit within the bounding box of an inventory slot.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411669
   time: '2026-12-27T20:36:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7989
+- author: Lookbehindyou
+  changes:
+  - message: give CBURN incendiary ammo, incen grenades, burn pens.
+    type: Add
+  id: 411670
+  time: '2026-12-27T21:00:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7990
 Order: -1
