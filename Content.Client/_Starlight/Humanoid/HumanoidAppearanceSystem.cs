@@ -61,11 +61,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
     public void UpdateSprite(Entity<HumanoidAppearanceComponent, SpriteComponent> entity) // Make public so things like tippy can force this
     {
-        if (!_displacementSpecies.TryGetValue(entity.Owner, out var cachedSpecies))
-        {
-            _displacementSpecies[entity.Owner] = entity.Comp1.Species;
-        }
-        else if (cachedSpecies != entity.Comp1.Species)
+        if (!_displacementSpecies.TryGetValue(entity.Owner, out var cachedSpecies) || cachedSpecies != entity.Comp1.Species)
         {
             _displacementSpecies[entity.Owner] = entity.Comp1.Species;
 
