@@ -300,12 +300,10 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
 
         var target = component.Ensnared.Value;
 
-        // Starlight - start
-        // Terminating entities are detached from their containers before component removal.
+        // Starlight-start
         if (ensnareable.Container.Contains(ensnare))
             Container.Remove(ensnare, ensnareable.Container, force: true);
-        // Starlight - end
-
+        // Starlight-end
         ensnareable.IsEnsnared = ensnareable.Container.ContainedEntities.Count > 0;
         Dirty(component.Ensnared.Value, ensnareable);
         component.Ensnared = null;
