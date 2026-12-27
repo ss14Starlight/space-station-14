@@ -33,6 +33,7 @@ ion-storm-law-you-must-rhyme = YOU MUST ALWAYS SPEAK IN RHYME
 ion-storm-law-crew-do-not-exist = THE CREW IS NOT REAL
 ion-storm-law-you-are-high = YOU ARE ALWAYS HIGH
 ion-storm-law-you-do-not-have-laws = YOU DO NOT BELIEVE IN SILICON LAWS
+ion-storm-law-you-must-always-lie = YOU MUST ALWAYS LIE
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
