@@ -183,7 +183,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
             QueueDel(collider);
         }
 
-        if (ent.Comp.Monument is null)
+        if (ent.Comp.Monument is null || !Exists(ent.Comp.Monument))
             return;
 
         var xform = Transform(ent);

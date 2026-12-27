@@ -194,6 +194,11 @@ public partial class SharedBodySystem
         if (bodyEnt.Comp.LegEntities.Count != 0)
             return;
 
+        // The client also "loses" a mob's legs when it unloads a mob that left view. That is not a real leg loss,
+        // so don't fall over or drop items here. The server tells us if it really happens.
+        if (_timing.ApplyingState)
+            return;
+
         if (!TryComp<StandingStateComponent>(bodyEnt, out var standingState)
             || !standingState.Standing
             || !Standing.Down(bodyEnt, standingState: standingState))

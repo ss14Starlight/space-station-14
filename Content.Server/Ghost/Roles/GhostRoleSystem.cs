@@ -329,6 +329,9 @@ public sealed partial class GhostRoleSystem : EntitySystem
             Log.Error($"Attempt to register terminating/deleted ghost role: {ToPrettyString(role)}");
             return;
         }
+
+        if (IsNonAliveTakeover(role.Owner))
+            return;
         // Starlight-end
 
         if (_ghostRoles.ContainsValue(role))
@@ -358,6 +361,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Starlight - End
 
         _ghostRoles[role.Comp.Identifier = GetNextRoleIdentifier()] = role;
+        RecordOfferOnce(role); // Starlight-edit
         UpdateAllEui();
     }
 
@@ -818,7 +822,6 @@ public sealed partial class GhostRoleSystem : EntitySystem
     private void OnRoleStartup(Entity<GhostRoleComponent> ent, ref ComponentStartup args)
     {
         RegisterGhostRole(ent);
-        _roundStatistics.RecordGhostRoleOffered(ent); // Starlight
     }
 
     private void OnRoleShutdown(Entity<GhostRoleComponent> role, ref ComponentShutdown args)

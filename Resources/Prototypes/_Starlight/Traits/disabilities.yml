@@ -259,6 +259,7 @@
       - Damageable
   conflicts:
     - ColdSensitive
+    - Amphibii
 
 - type: trait
   id: ColdSensitive
@@ -280,3 +281,4 @@
       - Damageable
   conflicts:
     - HeatSensitive
+    - Amphibii

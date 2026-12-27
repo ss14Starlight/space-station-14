@@ -317,7 +317,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
         if (!core.Remote)
             SwitchRemoteEntityMode((coreUid, core), true);
 
-        if (!TryComp<StationAiCoreComponent>(coreUid, out core) || core.RemoteEntity is not { Valid: true } remoteEye)
+        if (!TryComp<StationAiCoreComponent>(coreUid, out core) || core.RemoteEntity is not { Valid: true } remoteEye || !Exists(remoteEye)) // Starlight-edit
             return Fail();
 
         if (!_xforms.IsValid(coordinates))
@@ -368,7 +368,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
         if (!core.Remote)
             SwitchRemoteEntityMode((coreEntity.Owner, core), true);
 
-        if (!TryComp<StationAiCoreComponent>(coreEntity.Owner, out core) || core.RemoteEntity is not { Valid: true } remoteEye)
+        if (!TryComp<StationAiCoreComponent>(coreEntity.Owner, out core) || core.RemoteEntity is not { Valid: true } remoteEye || !Exists(remoteEye)) // Starlight-edit
             return Fail();
 
         var remoteXform = Transform(remoteEye);
@@ -755,7 +755,8 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
             if (stationAiCore.Comp?.RemoteEntity == null || stationAiCore.Comp.Remote)
                 continue;
 
-            var xform = Transform(stationAiCore.Comp.RemoteEntity.Value);
+            if (!TryComp(stationAiCore.Comp.RemoteEntity.Value, out TransformComponent? xform)) // Starlight-edit: the eye can be deleted before the core
+                continue;
 
             var range = (xform.MapID != sourceXform.MapID)
                 ? -1

@@ -114,7 +114,16 @@ public sealed partial class GameTicker
             _sawmillReplays.Error($"Error creating replay directory {state.MoveToPath.Value.Directory}: {e}");
         }
 
-        data.Directory.Rename(data.Path, state.MoveToPath.Value);
+        // Starlight-start: a lost replay file should not take the whole server down.
+        try
+        {
+            data.Directory.Rename(data.Path, state.MoveToPath.Value);
+        }
+        catch (Exception e)
+        {
+            _sawmillReplays.Error($"Error moving replay from {data.Path} to {state.MoveToPath}: {e}");
+        }
+        // Starlight-end
     }
 
     private void ReplaysOnRecordingStopped(MappingDataNode metadata)

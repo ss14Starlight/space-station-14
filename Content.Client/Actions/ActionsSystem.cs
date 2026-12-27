@@ -167,8 +167,11 @@ namespace Content.Client.Actions
             if (_playerManager.LocalEntity is not { } user)
                 return Enumerable.Empty<Entity<ActionComponent>>();
 
-            // Starlight - Filter disallowed vocal emote actions from the quick menu.
-            return GetActions(user).Where(action => ShouldShowEmoteAction(user, action));
+            // Starlight - start
+            // Filter disallowed vocal emotes and Borg module actions while piloting a mech.
+            return GetActions(user).Where(action =>
+                ShouldShowEmoteAction(user, action) && ShouldShowBorgModuleAction(user, action));
+            // Starlight - end
         }
 
         #region Starlight
@@ -415,18 +418,21 @@ namespace Content.Client.Actions
             if (args.Handled)
                 return;
 
+            var (uid, comp) = ent;
+            if (comp.Event is not {} ev)
+            {
+                // Starlight change start
+                var hasWorldTarget = HasComp<WorldTargetActionComponent>(ent);
+                DebugTools.Assert(hasWorldTarget, $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
+                args.Handled = !hasWorldTarget;
+                // Starlight change end
+                return;
+            }
+
             args.Handled = true;
 
             if (args.Input.EntityUid is not { Valid: true } entity)
                 return;
-
-            // let world target component handle it
-            var (uid, comp) = ent;
-            if (comp.Event is not {} ev)
-            {
-                DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
-                return;
-            }
 
             var action = args.Action;
             var user = args.User;

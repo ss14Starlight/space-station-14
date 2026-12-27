@@ -39,7 +39,7 @@
       time: 1h
   setPreference: false
   startingGear: NTNCHardsuitGearMedic
-  icon: JobIconNTNCBlueShield
+  icon: JobIconNTNCBlueShieldMedic
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
   bypassEorPacification: true
@@ -96,7 +96,7 @@
       time: 1h
   setPreference: false
   startingGear: NTNCGearSL
-  icon: JobIconNTNCBlueShield
+  icon: JobIconNTNCBlueShieldSL
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
   bypassEorPacification: true
@@ -131,7 +131,7 @@
       proto: ExtRolesReq
   setPreference: false
   startingGear: NTNCGearOfficer
-  icon: JobIconNTNCBlueShield
+  icon: JobIconNTNCBlueShieldOfficer
   rules: job-rules-corporate-aligned
   supervisors: job-supervisors-centcom
   bypassEorPacification: true
