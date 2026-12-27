@@ -66,6 +66,11 @@ public sealed partial class CableSystem : EntitySystem
         if (args.Anchored)
             return; // huh? it wasn't anchored?
 
+        // Starlight-start
+        if (args.Reanchoring)
+            return;
+        // Starlight-end
+
         // anchor state can change as a result of deletion (detach to null).
         // We don't want to spawn an entity when deleted.
         if (TerminatingOrDeleted(uid))

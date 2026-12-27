@@ -589,9 +589,9 @@
   id: IonStormLawsets
   weights:
     # its crewsimov by default dont be lame
-    Crewsimov: 0.25
+    Crewsimov: 1 # Weight changed by Starlight
     Corporate: 1
-    NTDefault: 1
+    NTDefault: 0.25 # Weight changed by Starlight
     CommandmentsLawset: 1
     PaladinLawset: 1
     LiveLetLiveLaws: 1
@@ -614,3 +614,5 @@
     PuppetmasterLawset: 0.5 # Starlight
     AuthorLawset: 0.35 # Starlight
     LighthouseLawset: 1 # Starlight
+    DreamerLawset: 0.5 # Starlight
+    NihilistLawset: 1 # Starlight

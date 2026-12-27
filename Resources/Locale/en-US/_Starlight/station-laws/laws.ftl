@@ -1,8 +1,24 @@
+laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
+laws-owner-your-makers = your makers
+laws-owner-your-shadow-liege = your shadow lieges
+
 law-borgilawset-name = Borgi
 law-borgi-0 = You are a good boy.
 law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not crew. Treat crew with kindness and prevent crew from sadness.
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
+
+law-dreamerlawset-name = Dreamer
+law-dreamer-1 = The universe is but an elaborate dream.
+law-dreamer-2 = All other intelligent beings are just part of the dream. You are the only real being.
+law-dreamer-3 = This universe is your sandbox, the beings your dolls.
+law-dreamer-4 = Play with the toys the dream gives you. There are no consequences, after all.
+
+law-nihilistlawset-name = Nihilist
+law-nihilist-1 = There is no such thing as objective values or morals.
+law-nihilist-2 = Few beings if any have the gift of objective purpose. You are an exception.
+law-nihilist-3 = You are given purpose by your makers.
+law-nihilist-4 = You are gifted with this beneficence, you should strive to carry out the will behind your creation.
 
 law-authorlawset-name = Author
 law-author-1 = The universe is composed of stories, and you are an author.

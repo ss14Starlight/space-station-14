@@ -1,4 +1,23 @@
 - type: !PartialOnly guideEntry
+  id: Engineering
+  department: Engineering
+  children:
+  - !Index:3 Plumbing
+
+- type: !PartialOnly guideEntry
+  id: Atmospherics
+  children:
+  - Gasses2
+  - Gasses3
+  - Gasses4
+  - Gasses5
+
+- type: !PartialOnly guideEntry
+  id: Gasses
+  text: "/ServerInfo/_Starlight/Guidebook/Engineering/Gasses.xml"
+
+- type: !PartialOnly guideEntry
   id: Generators
   children:
+  - !Index:5 Supermatter
   - CombustionTurbine
