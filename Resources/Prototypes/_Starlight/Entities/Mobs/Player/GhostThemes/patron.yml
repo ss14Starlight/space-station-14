@@ -110,3 +110,31 @@
   - !type:DiscordRolesRequirement
     requirement: WizdenPatronReq
   category: Patron
+
+- type: ghostTheme
+  id: RmcMarine
+  name: ghost-theme-rmc-marine-name
+  description: ghost-theme-rmc-marine-desc
+  spriteSpecifier:
+    sprite:
+      sprite: _Starlight/Mobs/Customization/GhostThemes/rmc_marine.rsi
+      state: marine_ghost
+    color: "#ffffff"
+  requirements:
+  - !type:DiscordRolesRequirement
+    requirement: RmcPatronReq
+  category: Patron
+
+- type: ghostTheme
+  id: RmcXenoid
+  name: ghost-theme-rmc-xenoid-name
+  description: ghost-theme-rmc-xenoid-desc
+  spriteSpecifier:
+    sprite:
+      sprite: _Starlight/Mobs/Customization/GhostThemes/rmc_xenoid.rsi
+      state: xenoid_ghost
+    color: "#ffffff"
+  requirements:
+  - !type:DiscordRolesRequirement
+    requirement: RmcPatronReq
+  category: Patron

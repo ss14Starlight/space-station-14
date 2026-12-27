@@ -22,4 +22,10 @@ public sealed partial class AbductorVestComponent : Component
 {
     [DataField, AutoNetworkedField]
     public AbductorArmorModeType CurrentState = AbductorArmorModeType.Stealth;
+
+    [DataField, AutoNetworkedField]
+    public bool Locked;
+
+    [DataField, AutoNetworkedField]
+    public bool Linked;
 }

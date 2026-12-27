@@ -74,16 +74,20 @@ public sealed partial class SalvageSystem
 
         // First wipe any disks referencing us
         var disks = AllEntityQuery<ShuttleDestinationCoordinatesComponent>();
-        while (disks.MoveNext(out var disk, out var diskComp)
-               && diskComp.Destination == uid)
+        // Starlight-start: Other expeditions' disks must not stop cleanup of this map's disks.
+        while (disks.MoveNext(out var disk, out var diskComp))
         {
+            if (diskComp.Destination != uid)
+                continue;
+
             diskComp.Destination = null;
             Dirty(disk, diskComp);
         }
+        // Starlight-end
 
         foreach (var (job, cancelToken) in _salvageJobs.ToArray())
         {
-            if (job.Station == component.Station)
+            if (job.Station == component.Station && job.MissionIndex == component.MissionParams?.Index) // Starlight
             {
                 cancelToken.Cancel();
                 _salvageJobs.Remove((job, cancelToken));
@@ -92,6 +96,11 @@ public sealed partial class SalvageSystem
 
         if (Deleted(component.Station))
             return;
+
+        // Starlight-start: A rejected mission releases its claim without a completion cooldown or announcement.
+        if (TryRejectFailedExpedition(component))
+            return;
+        // Starlight-end
 
         // Finish mission
         if (TryComp<SalvageExpeditionDataComponent>(component.Station, out var data))

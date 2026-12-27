@@ -6,3 +6,43 @@
     Piercing: 0.9
     Heat: 0.9
     Shock: 1.2
+
+- type: damageModifierSet
+  id: MechGygaxArmor
+  coefficients:
+    Blunt: 0.8
+    Slash: 0.75
+    Piercing: 0.7
+    Heat: 0.8
+    Shock: 1.2
+    Structural: 0.8
+  flatReductions:
+    Blunt: 3
+    Heat: 3
+
+- type: damageModifierSet
+  id: MechDurandArmor
+  coefficients:
+    Blunt: 0.5
+    Slash: 0.6
+    Piercing: 0.6
+    Heat: 0.7
+    Shock: 1.3
+    Structural: 0.8
+  flatReductions:
+    Blunt: 8
+    Heat: 5
+
+# Armor boosters
+- type: damageModifierSet
+  id: MechArmorBoosterMelee
+  coefficients:
+    Blunt: 0.75
+    Slash: 0.75
+    Structural: 0.8
+
+- type: damageModifierSet
+  id: MechArmorBoosterRanged
+  coefficients:
+    Piercing: 0.75
+    Heat: 0.8

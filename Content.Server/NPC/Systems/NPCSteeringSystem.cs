@@ -398,11 +398,15 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             return;
         }
 
+        // Starlight Disabled Start
+/*
         // Avoid static objects like walls
         CollisionAvoidance(uid, offsetRot, worldPos, agentRadius, layer, mask, xform, danger);
         DebugTools.Assert(!float.IsNaN(danger[0]));
 
         Separation(uid, offsetRot, worldPos, agentRadius, layer, mask, body, xform, danger);
+*/
+        // Starlight Disabled End
 
         // Blend last and current tick
         Blend(steering, frameTime, interest, danger);

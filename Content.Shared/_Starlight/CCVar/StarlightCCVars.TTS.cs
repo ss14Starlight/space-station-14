@@ -13,6 +13,18 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("tts.connection_string", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     /// <summary>
+    /// Number of voice previews a player may request per <see cref="TTSPreviewRateLimitPeriod"/>.
+    /// </summary>
+    public static readonly CVarDef<int> TTSPreviewRateLimitCount =
+        CVarDef.Create("tts.preview_rate_limit_count", 5, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Period, in seconds, over which voice preview requests are counted.
+    /// </summary>
+    public static readonly CVarDef<float> TTSPreviewRateLimitPeriod =
+        CVarDef.Create("tts.preview_rate_limit_period", 10f, CVar.SERVERONLY);
+
+    /// <summary>
     /// Option to disable TTS events for client
     /// </summary>
     public static readonly CVarDef<bool> TTSClientEnabled =

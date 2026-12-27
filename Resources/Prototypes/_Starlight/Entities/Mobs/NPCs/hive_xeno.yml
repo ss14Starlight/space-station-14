@@ -42,9 +42,9 @@
           radius: 0.25
         density: 50
         mask:
-        - SmallMobMask
+        - MobMask
         layer:
-        - SmallMobLayer
+        - MobLayer
   - type: Tag
     tags:
       - HiveMember
@@ -84,13 +84,11 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      150: Dead
+      130: Dead
   - type: HTN
     rootTask:
       task: XenoRootCompound
     blackboard:
-      NavClimb: !type:Bool
-        true
       NavSmash: !type:Bool
         true
       NavInteract: !type:Bool

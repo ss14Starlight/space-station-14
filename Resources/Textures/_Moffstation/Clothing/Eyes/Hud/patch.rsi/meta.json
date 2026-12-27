@@ -12,6 +12,16 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-accent-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-accent-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
+        },
+        {
             "name": "equipped-EYES-accent-moth-flipped",
             "directions": 4
         },
@@ -42,6 +52,16 @@
         {
             "name": "equipped-EYES-frame-flipped",
             "directions": 4
+        },
+        {
+            "name": "equipped-EYES-frame-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-frame-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
         },
         {
             "name": "equipped-EYES-frame-moth-flipped",
@@ -76,6 +96,16 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-lens-accent-major-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-lens-accent-major-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
+        },
+        {
             "name": "equipped-EYES-lens-accent-major-moth-flipped",
             "directions": 4
         },
@@ -106,6 +136,16 @@
         {
             "name": "equipped-EYES-lens-accent-minor-flipped",
             "directions": 4
+        },
+        {
+            "name": "equipped-EYES-lens-accent-minor-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-lens-accent-minor-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
         },
         {
             "name": "equipped-EYES-lens-accent-minor-moth-flipped",
@@ -140,6 +180,16 @@
             "directions": 4
         },
         {
+            "name": "equipped-EYES-lens-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-lens-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
+        },
+        {
             "name": "equipped-EYES-lens-moth-flipped",
             "directions": 4
         },
@@ -170,6 +220,16 @@
         {
             "name": "equipped-EYES-specular-flipped",
             "directions": 4
+        },
+        {
+            "name": "equipped-EYES-specular-dog-flipped",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub), flipped by Nyxilath"
+        },
+        {
+            "name": "equipped-EYES-specular-dog",
+            "directions": 4,
+            "copyright": "Modified from equipped-EYES by Sparlight (GitHub)"
         },
         {
             "name": "equipped-EYES-specular-moth-flipped",
