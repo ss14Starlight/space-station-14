@@ -16,6 +16,25 @@
   components:
   - type: Clothing
     clothingVisuals: !Clear {}
+  - type: ModularHudVisuals
+    speciesWithDifferentClothing:
+    - dog # K9s, smart corgis, and other dogs
+
+# The frame of these HUDs is a static clothing layer, so it ignores speciesWithDifferentClothing.
+# Without an explicit entry, dogs get dog-shaped lenses in a human-shaped frame.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - ClothingEyesModularHudGlasses
+    - ClothingEyesModularHudGoggles
+    - ClothingEyesModularHudVisor
+  components:
+  - type: Clothing
+    clothingVisuals:
+      eyes: # Setting clothingVisuals replaces the inherited ones, so the default has to be repeated.
+      - state: equipped-EYES-frame
+      eyes-dog:
+      - state: equipped-EYES-frame-dog
 
 - type: !PartialOnly entity
   id: AbstractModularHudMedicalIcons
