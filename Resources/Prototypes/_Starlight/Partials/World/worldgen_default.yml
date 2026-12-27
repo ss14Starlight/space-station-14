@@ -3,6 +3,11 @@
   components:
   - type: BiomeSelection
     biomes:
+    - GalaxyFrozenCrystalBiome
+    - GalaxyIronrockBiome
+    - GalaxyRockyWastesBiome
+    - GalaxyVolcanicBiome
+    - GalaxyWeirdmetalBiome
     - FrozenWasteBiome
     - ColdstoneBiome
     - RockBiome

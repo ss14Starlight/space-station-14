@@ -15,3 +15,21 @@
   inputMultiplier: 1
   fractalType: None
   cellularReturnType: Distance2Sub
+
+- type: noiseChannel
+  id: GalaxyBiomeBase
+  noiseType: Cellular
+  frequency: 0.1
+  remapTo0Through1: true
+  inputMultiplier: 1
+  outputMultiplier: 10
+  fractalType: None
+
+- type: noiseChannel
+  id: GalaxyBiomeBaseMask
+  noiseType: Cellular
+  frequency: 0.1
+  remapTo0Through1: true
+  inputMultiplier: 1
+  fractalType: None
+  cellularReturnType: Distance2Sub

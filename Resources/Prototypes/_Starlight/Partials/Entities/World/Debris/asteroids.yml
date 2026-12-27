@@ -32,15 +32,54 @@
       - id: WallRockArtifactFragment
         prob: 0.01
         orGroup: rock
+  - type: IFF
+    color: "#b5855b"
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 60
+      moles:
+        CarbonDioxide: 152
+        Nitrogen: 48
+    variableMixture:
+      Oxygen:
+        moles: 155
+        prob: 0.5
+      Nitrogen:
+        moles: 160
+        prob: 0.5
+      CarbonDioxide:
+        moles: 100
+        prob: 0.5
 
 - type: !PartialOnly entity
   id: AsteroidDebrisSmall
   name: small asteroid debris
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 7
+    floorPlacements: 30
 
 - type: !PartialOnly entity
   id: AsteroidDebrisMedium
   name: medium asteroid debris
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 15
+    floorPlacements: 70
 
 - type: !PartialOnly entity
   id: AsteroidDebrisLarge
   name: large asteroid debris
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 30
+    floorPlacements: 120
+
+- type: !PartialOnly entity
+  id: AsteroidDebrisLarger
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 60
+    floorPlacements: 240

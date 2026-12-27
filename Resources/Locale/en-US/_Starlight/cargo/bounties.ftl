@@ -15,6 +15,7 @@ bounty-item-dragon = Dragon Meat
 bounty-item-akms = AKMS
 bounty-item-xenos = Hive Xeno Corpses
 bounty-item-xeno-omelette = Xeno Omelette
+bounty-item-xenomeat = Xeno meat
 
 bounty-item-cotton-cake = Cotton cake
 bounty-item-cotton-bread = Cotton bread
@@ -27,3 +28,4 @@ bounty-description-cotton-cake = Our moth friend's birthday is tomorrow, but we 
 bounty-description-coupe-glass = Tomorrow's cocktail reception is about to be ruined because the host didn't acquire enough glasses for all the guests. Help us make up the shortfall.
 bounty-description-salad = Our chief medical officer just informed us that some crew aren't eating a varied diet. We figure a few salads would fix the problem.
 bounty-description-sausage-bun = Some assistants are having an eating competition but need cheap food. Some sausages on a bun would do the trick, doesn't matter where they came from.
+bounty-description-xeno = A few reports claim xeno meat is edible. Send us a sample for testing.

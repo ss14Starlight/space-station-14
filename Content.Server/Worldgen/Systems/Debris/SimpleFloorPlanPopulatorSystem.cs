@@ -1,4 +1,5 @@
 ﻿using Content.Server.Worldgen.Components.Debris;
+using Content.Shared.Mind.Components;
 using Content.Shared.Maps;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -42,9 +43,17 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
                 if (proto is null)
                     continue;
 
-                Spawn(proto, coords);
+                // Starlight - start
+                var spawned = SpawnAtPosition(proto, coords);
+                if (HasComp<MindContainerComponent>(spawned))
+                    _chunkOwnedEntitySystem.BeginTrackingEntity(spawned);
+                // Starlight - end
             }
         }
+
+        // Starlight - start
+        RaiseLocalEvent(uid, new WorldgenDebrisPopulatedEvent());
+        // Starlight - end
     }
 }
 

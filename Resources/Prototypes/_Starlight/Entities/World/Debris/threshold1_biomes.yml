@@ -13,6 +13,7 @@
       - 0,1
     #Temperature:
      # - 0.25,0.75
+  debrisEntityTable: BluespaceMobCreaturesTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -50,6 +51,7 @@
   noiseRanges:
     BiomeBase:
       - 1,2
+  debrisEntityTable: BluespaceMobCreaturesTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -83,6 +85,7 @@
   noiseRanges:
     BiomeBase:
       - 2,3
+  debrisEntityTable: BaseSpaceMobTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -120,6 +123,7 @@
   noiseRanges:
     BiomeBase:
       - 3,4
+  debrisEntityTable: DarkSpaceMobTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -153,6 +157,7 @@
   noiseRanges:
     BiomeBase:
       - 4,5
+  debrisEntityTable: BaseSpaceMobTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -179,6 +184,7 @@
   noiseRanges:
     BiomeBase:
       - 5,6
+  debrisEntityTable: CarpMobCreaturesTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -204,6 +210,7 @@
   noiseRanges:
     BiomeBase:
       - 6,7
+  debrisEntityTable: CarpMobCreaturesTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -237,6 +244,7 @@
   noiseRanges:
     BiomeBase:
       - 7,8
+  debrisEntityTable: XenoMobTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -262,6 +270,7 @@
   noiseRanges:
     BiomeBase:
       - 8,9
+  debrisEntityTable: BluespaceMobCreaturesTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
@@ -289,6 +298,7 @@
   noiseRanges:
     BiomeBase:
       - 9,10
+  debrisEntityTable: BaseSpaceMobTable
   chunkComponents:
     - type: DebrisFeaturePlacerController
       densityNoiseChannel: Density
