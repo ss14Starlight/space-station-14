@@ -35,6 +35,7 @@ public sealed class BorgGhostRoleTest : GameTest
     private const string BorgProtoId = "BorgChassisGeneric";
     private const string BrainProtoId = "MMI";
     private const string OneTimeBorgProtoId = "TestOneTimeGhostRoleBorg";
+    private const string BrainlessBorgProtoId = "TestBrainlessGhostRoleBorg"; // Like a xenoroach.
 
     [TestPrototypes]
     private const string Prototypes = $"""
@@ -46,6 +47,15 @@ public sealed class BorgGhostRoleTest : GameTest
             -
                 type: GhostRole
                 reregister: false
+            -
+                type: GhostTakeoverAvailable
+    -
+        type: entity
+        parent: BorgChassisGeneric
+        id: {BrainlessBorgProtoId}
+        components:
+            -
+                type: GhostRole
             -
                 type: GhostTakeoverAvailable
     """;
@@ -630,6 +640,39 @@ public sealed class BorgGhostRoleTest : GameTest
 
             Assert.That(players[0].AttachedEntity, Is.EqualTo(other));
             Assert.That(IsOffered(offered), "The first borg was left for good.");
+        });
+    }
+
+    /// <summary>
+    /// A loose brain that never came out of the body is unrelated to it, even if the body has no brain of its own.
+    /// </summary>
+    [TestCase(BrainlessBorgProtoId, "PositronicBrain")]
+    [TestCase("MMI", "OrganHumanBrain")]
+    public async Task MovingToUnrelatedBrainOffersBody(string bodyProto, string brainProto)
+    {
+        var (players, _, _) = await SetupBorg(BorgProtoId);
+        EntityUid body = default;
+
+        await Step(() =>
+        {
+            body = _entMan.SpawnAtPosition(bodyProto, Pair.TestMap!.GridCoords);
+            if (!IsOffered(body))
+            {
+                _entMan.AddComponent<GhostTakeoverAvailableComponent>(body);
+                _entMan.AddComponent<GhostRoleComponent>(body);
+            }
+
+            Assert.That(Take(players[0], body));
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(body));
+        });
+        await Step(() =>
+        {
+            var loose = _entMan.SpawnAtPosition(brainProto, Pair.TestMap!.GridCoords);
+            Assert.That(_minds.TryGetMind(body, out var mindId, out var mind));
+            _minds.TransferTo(mindId, loose, mind: mind);
+
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(loose));
+            Assert.That(IsOffered(body), "The player left for an unrelated brain.");
         });
     }
 

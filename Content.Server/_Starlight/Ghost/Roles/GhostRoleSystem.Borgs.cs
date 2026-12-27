@@ -7,6 +7,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Ghost.Roles;
@@ -21,6 +22,11 @@ public sealed partial class GhostRoleSystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ToggleableGhostRoleSystem _toggleableGhostRole = default!;
 
+    /// <summary>
+    /// The last brain that left a body, which body that was, and when.
+    /// </summary>
+    private (EntityUid Brain, EntityUid? Body, GameTick Tick) _lastBrainOut;
+
     private void InitializeBorgs()
     {
         SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnBorgMindAdded);
@@ -28,6 +34,8 @@ public sealed partial class GhostRoleSystem
         SubscribeLocalEvent<MetaDataComponent, MindRemovedMessage>(OnBorgMindRemoved);
         SubscribeLocalEvent<MetaDataComponent, MobStateChangedEvent>(OnBorgStateChanged);
         SubscribeLocalEvent<BorgBrainComponent, EntGotInsertedIntoContainerMessage>(OnBorgBrainInserted);
+        SubscribeLocalEvent<BorgBrainComponent, EntParentChangedMessage>(OnBrainParentChanged);
+        SubscribeLocalEvent<BrainComponent, EntParentChangedMessage>(OnBrainParentChanged);
         SubscribeLocalEvent<AbandonedBorgComponent, EntRemovedFromContainerMessage>(OnAbandonedBorgBrainRemoved);
     }
 
@@ -168,6 +176,13 @@ public sealed partial class GhostRoleSystem
     }
 
     /// <summary>
+    /// A mind follows its brain out of a body right after the brain is moved. The body no longer knows the brain by then,
+    /// so remember where it came from.
+    /// </summary>
+    private void OnBrainParentChanged<T>(Entity<T> ent, ref EntParentChangedMessage args) where T : IComponent
+        => _lastBrainOut = (ent, args.OldParent, _timing.CurTick);
+
+    /// <summary>
     /// Whether a mind is only moving between a chassis and its own brain, or between an MMI and its own organic brain.
     /// </summary>
     private bool IsMindMovingWithinBorg(EntityUid from, EntityUid? to)
@@ -180,11 +195,9 @@ public sealed partial class GhostRoleSystem
             || (TryComp<MMIComponent>(target, out var targetMmi) && targetMmi.BrainSlot.Item == from))
             return true;
 
-        // The brain was just taken out, so its slot is already empty and it isn't installed anywhere else.
-        if (TryComp<BorgChassisComponent>(from, out var chassis))
-            return chassis.BrainEntity == null && HasComp<BorgBrainComponent>(target) && !TryGetOtherBorgHalf(target, out _);
-
-        return TryComp<MMIComponent>(from, out var mmi) && mmi.BrainSlot.Item == null && HasComp<BrainComponent>(target);
+        // The brain was just taken out.
+        return _lastBrainOut == (target, from, _timing.CurTick)
+            && (HasComp<BorgChassisComponent>(from) || HasComp<MMIComponent>(from));
     }
 
     /// <summary>
