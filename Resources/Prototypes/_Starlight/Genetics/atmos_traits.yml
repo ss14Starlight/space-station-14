@@ -1,0 +1,794 @@
+# Traits that react to the atmosphere around the slime. All of them use TraitAtmosReactionPart.
+# "Enjoys" traits affect mood, "Needs" traits affect health. All rates are per second, for a trait strength of 1.
+#
+# Gases are measured in moles per tile. For reference, a tile of standard air has about 22 mol of oxygen and 82 mol of
+# nitrogen. The rarer the gas, the less of it is demanded.
+#
+# The pressure ranges cover everything and do not overlap, so two different pressure traits always conflict.
+
+# Enjoys gas
+
+- type: geneticTrait
+  id: AtmosEnjoysOxygen
+  name: Enjoys Oxygen
+  description: Becomes more satisfied around at least 15 mol of oxygen, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Oxygen
+      min: 15
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysNitrogen
+  name: Enjoys Nitrogen
+  description: Becomes more satisfied around at least 60 mol of nitrogen, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Nitrogen
+      min: 60
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysCarbonDioxide
+  name: Enjoys CO2
+  description: Becomes more satisfied around at least 15 mol of carbon dioxide, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: CarbonDioxide
+      min: 15
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysWaterVapor
+  name: Enjoys Water Vapor
+  description: Becomes more satisfied around at least 10 mol of water vapor, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: WaterVapor
+      min: 10
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysPlasma
+  name: Enjoys Plasma
+  description: Becomes more satisfied around at least 5 mol of plasma, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Plasma
+      min: 5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysNitrousOxide
+  name: Enjoys N2O
+  description: Becomes more satisfied around at least 5 mol of nitrous oxide, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: NitrousOxide
+      min: 5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysAmmonia
+  name: Enjoys Ammonia
+  description: Becomes more satisfied around at least 5 mol of ammonia, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Ammonia
+      min: 5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHydrogen
+  name: Enjoys Hydrogen
+  description: Becomes more satisfied around at least 5 mol of hydrogen, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Hydrogen
+      min: 5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHelium
+  name: Enjoys Helium
+  description: Becomes more satisfied around at least 5 mol of helium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Helium
+      min: 5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysPluoxium
+  name: Enjoys Pluoxium
+  description: Becomes more satisfied around at least 3 mol of pluoxium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Pluoxium
+      min: 3
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysTritium
+  name: Enjoys Tritium
+  description: Becomes more satisfied around at least 2.5 mol of tritium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Tritium
+      min: 2.5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysBZ
+  name: Enjoys BZ
+  description: Becomes more satisfied around at least 2.5 mol of BZ, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: BZ
+      min: 2.5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysUlnitranium
+  name: Enjoys Ulnitranium
+  description: Becomes more satisfied around at least 2 mol of ulnitranium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Ulnitranium
+      min: 2
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysZXA
+  name: Enjoys ZXA
+  description: Becomes more satisfied around at least 2 mol of ZXA, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: ZXA
+      min: 2
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysFrezon
+  name: Enjoys Frezon
+  description: Becomes more satisfied around at least 1 mol of frezon, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Frezon
+      min: 1
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysProtoNitrate
+  name: Enjoys Proto-Nitrate
+  description: Becomes more satisfied around at least 1 mol of proto-nitrate, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: ProtoNitrate
+      min: 1
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHealium
+  name: Enjoys Healium
+  description: Becomes more satisfied around at least 1 mol of healium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Healium
+      min: 1
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysNitrium
+  name: Enjoys Nitrium
+  description: Becomes more satisfied around at least 1 mol of nitrium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Nitrium
+      min: 1
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHalon
+  name: Enjoys Halon
+  description: Becomes more satisfied around at least 1 mol of halon, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Halon
+      min: 1
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHyperNoblium
+  name: Enjoys Hyper-Noblium
+  description: Becomes more satisfied around at least 0.5 mol of hyper-noblium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: HyperNoblium
+      min: 0.5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysZauker
+  name: Enjoys Zauker
+  description: Becomes more satisfied around at least 0.5 mol of zauker, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Zauker
+      min: 0.5
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysAntiNoblium
+  name: Enjoys Anti-Noblium
+  description: Becomes more satisfied around at least 0.25 mol of anti-noblium, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: AntiNoblium
+      min: 0.25
+      mood: 0.5
+
+# Enjoys pressure
+
+- type: geneticTrait
+  id: AtmosEnjoysVeryLowPressure
+  name: Enjoys Very Low Pressure
+  description: Becomes more satisfied at pressures below 20 kPa, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      max: 20
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysLowPressure
+  name: Enjoys Low Pressure
+  description: Becomes more satisfied at pressures from 20 to 80 kPa, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 20
+      max: 80
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysNormalPressure
+  name: Enjoys Normal Pressure
+  description: Becomes more satisfied at pressures from 80 to 120 kPa, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 80
+      max: 120
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysHighPressure
+  name: Enjoys High Pressure
+  description: Becomes more satisfied at pressures from 120 to 1000 kPa, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 120
+      max: 1000
+      mood: 0.5
+
+- type: geneticTrait
+  id: AtmosEnjoysVeryHighPressure
+  name: Enjoys Very High Pressure
+  description: Becomes more satisfied at pressures of at least 1000 kPa, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 1000
+      mood: 0.5
+
+# Needs gas
+
+- type: geneticTrait
+  id: AtmosNeedsOxygen
+  name: Needs Oxygen
+  description: Slowly heals around at least 15 mol of oxygen, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Oxygen
+      min: 15
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsNitrogen
+  name: Needs Nitrogen
+  description: Slowly heals around at least 60 mol of nitrogen, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Nitrogen
+      min: 60
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsCarbonDioxide
+  name: Needs CO2
+  description: Slowly heals around at least 15 mol of carbon dioxide, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: CarbonDioxide
+      min: 15
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsWaterVapor
+  name: Needs Water Vapor
+  description: Slowly heals around at least 10 mol of water vapor, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: WaterVapor
+      min: 10
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsPlasma
+  name: Needs Plasma
+  description: Slowly heals around at least 5 mol of plasma, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Plasma
+      min: 5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsNitrousOxide
+  name: Needs N2O
+  description: Slowly heals around at least 5 mol of nitrous oxide, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: NitrousOxide
+      min: 5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsAmmonia
+  name: Needs Ammonia
+  description: Slowly heals around at least 5 mol of ammonia, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Ammonia
+      min: 5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHydrogen
+  name: Needs Hydrogen
+  description: Slowly heals around at least 5 mol of hydrogen, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Hydrogen
+      min: 5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHelium
+  name: Needs Helium
+  description: Slowly heals around at least 5 mol of helium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Helium
+      min: 5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsPluoxium
+  name: Needs Pluoxium
+  description: Slowly heals around at least 3 mol of pluoxium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Pluoxium
+      min: 3
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsTritium
+  name: Needs Tritium
+  description: Slowly heals around at least 2.5 mol of tritium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Tritium
+      min: 2.5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsBZ
+  name: Needs BZ
+  description: Slowly heals around at least 2.5 mol of BZ, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: BZ
+      min: 2.5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsUlnitranium
+  name: Needs Ulnitranium
+  description: Slowly heals around at least 2 mol of ulnitranium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Ulnitranium
+      min: 2
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsZXA
+  name: Needs ZXA
+  description: Slowly heals around at least 2 mol of ZXA, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: ZXA
+      min: 2
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsFrezon
+  name: Needs Frezon
+  description: Slowly heals around at least 1 mol of frezon, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Frezon
+      min: 1
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsProtoNitrate
+  name: Needs Proto-Nitrate
+  description: Slowly heals around at least 1 mol of proto-nitrate, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: ProtoNitrate
+      min: 1
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHealium
+  name: Needs Healium
+  description: Slowly heals around at least 1 mol of healium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Healium
+      min: 1
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsNitrium
+  name: Needs Nitrium
+  description: Slowly heals around at least 1 mol of nitrium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Nitrium
+      min: 1
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHalon
+  name: Needs Halon
+  description: Slowly heals around at least 1 mol of halon, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Halon
+      min: 1
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHyperNoblium
+  name: Needs Hyper-Noblium
+  description: Slowly heals around at least 0.5 mol of hyper-noblium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: HyperNoblium
+      min: 0.5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsZauker
+  name: Needs Zauker
+  description: Slowly heals around at least 0.5 mol of zauker, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: Zauker
+      min: 0.5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsAntiNoblium
+  name: Needs Anti-Noblium
+  description: Slowly heals around at least 0.25 mol of anti-noblium, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      gas: AntiNoblium
+      min: 0.25
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
+
+# Needs pressure
+
+- type: geneticTrait
+  id: AtmosNeedsVeryLowPressure
+  name: Needs Very Low Pressure
+  description: Slowly heals at pressures below 20 kPa, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      max: 20
+      healing: 0.2
+      damage:
+        types:
+          Blunt: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsLowPressure
+  name: Needs Low Pressure
+  description: Slowly heals at pressures from 20 to 80 kPa, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 20
+      max: 80
+      healing: 0.2
+      damage:
+        types:
+          Blunt: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsNormalPressure
+  name: Needs Normal Pressure
+  description: Slowly heals at pressures from 80 to 120 kPa, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 80
+      max: 120
+      healing: 0.2
+      damage:
+        types:
+          Blunt: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsHighPressure
+  name: Needs High Pressure
+  description: Slowly heals at pressures from 120 to 1000 kPa, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 120
+      max: 1000
+      healing: 0.2
+      damage:
+        types:
+          Blunt: 0.2
+
+- type: geneticTrait
+  id: AtmosNeedsVeryHighPressure
+  name: Needs Very High Pressure
+  description: Slowly heals at pressures of at least 1000 kPa, but slowly gets hurt otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      min: 1000
+      healing: 0.2
+      damage:
+        types:
+          Blunt: 0.2

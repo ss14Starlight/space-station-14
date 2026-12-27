@@ -2,8 +2,6 @@
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._Starlight.NPC.Components;
-using Content.Server.Atmos.Components;
-using Content.Server.Body.Components;
 using Content.Server.Gravity;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
@@ -66,10 +64,8 @@ public sealed class AgitatedSlimeTest : GameTest
             // There is no player nearby to keep its AI awake.
             ent.EnsureComponent<NPCProximitySleepExemptComponent>(_slime);
 
-            // The test map has no air.
+            // The test map has no air, so it is freezing.
             ent.RemoveComponent<TemperatureDamageComponent>(_slime);
-            ent.RemoveComponent<BarotraumaComponent>(_slime);
-            ent.RemoveComponent<RespiratorComponent>(_slime);
 
             // Hungry enough that biting a mob does not make it split.
             ent.System<HungerSystem>().SetHunger(_slime, 10f);

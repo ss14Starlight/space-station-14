@@ -1,9 +1,6 @@
 - type: entity
   id: GeneticSlime
-  parent:
-    - MobRespirator
-    - MobAtmosStandard
-    - SimpleSpaceMobBase
+  parent: SimpleSpaceMobBase # Does not need air or pressure by itself. That is up to its traits.
   name: Genetic Slime
   description: A thing of unlimited potential, much like uranium. And like uranium, it will give you cancer.
   components:
@@ -46,6 +43,60 @@
         - MoodPeriodicAgitated
         - MoodSatisfiedOnEat
         - SteelSpawnSatisfied
+        - AtmosEnjoysOxygen
+        - AtmosEnjoysNitrogen
+        - AtmosEnjoysCarbonDioxide
+        - AtmosEnjoysWaterVapor
+        - AtmosEnjoysPlasma
+        - AtmosEnjoysNitrousOxide
+        - AtmosEnjoysAmmonia
+        - AtmosEnjoysHydrogen
+        - AtmosEnjoysHelium
+        - AtmosEnjoysPluoxium
+        - AtmosEnjoysTritium
+        - AtmosEnjoysBZ
+        - AtmosEnjoysUlnitranium
+        - AtmosEnjoysZXA
+        - AtmosEnjoysFrezon
+        - AtmosEnjoysProtoNitrate
+        - AtmosEnjoysHealium
+        - AtmosEnjoysNitrium
+        - AtmosEnjoysHalon
+        - AtmosEnjoysHyperNoblium
+        - AtmosEnjoysZauker
+        - AtmosEnjoysAntiNoblium
+        - AtmosEnjoysVeryLowPressure
+        - AtmosEnjoysLowPressure
+        - AtmosEnjoysNormalPressure
+        - AtmosEnjoysHighPressure
+        - AtmosEnjoysVeryHighPressure
+        - AtmosNeedsOxygen
+        - AtmosNeedsNitrogen
+        - AtmosNeedsCarbonDioxide
+        - AtmosNeedsWaterVapor
+        - AtmosNeedsPlasma
+        - AtmosNeedsNitrousOxide
+        - AtmosNeedsAmmonia
+        - AtmosNeedsHydrogen
+        - AtmosNeedsHelium
+        - AtmosNeedsPluoxium
+        - AtmosNeedsTritium
+        - AtmosNeedsBZ
+        - AtmosNeedsUlnitranium
+        - AtmosNeedsZXA
+        - AtmosNeedsFrezon
+        - AtmosNeedsProtoNitrate
+        - AtmosNeedsHealium
+        - AtmosNeedsNitrium
+        - AtmosNeedsHalon
+        - AtmosNeedsHyperNoblium
+        - AtmosNeedsZauker
+        - AtmosNeedsAntiNoblium
+        - AtmosNeedsVeryLowPressure
+        - AtmosNeedsLowPressure
+        - AtmosNeedsNormalPressure
+        - AtmosNeedsHighPressure
+        - AtmosNeedsVeryHighPressure
     - type: Mood
       driftPerSecond: 0.1
       levels:
@@ -81,6 +132,14 @@
     - type: Damageable
       damageContainer: Biological
       damageModifierSet: XenoSlime
+    - type: ThermalRegulator # Same as MobAtmosStandard. Space mobs keep themselves much warmer, but slimes hate the cold.
+      metabolismHeat: 800
+      radiatedHeat: 100
+      implicitHeatRegulation: 250
+      sweatHeatRegulation: 500
+      shiveringHeatRegulation: 500
+      normalBodyTemperature: 310.15
+      thermalRegulationTemperatureThreshold: 2
     - type: TemperatureDamage
       heatDamageThreshold: 325
       coldDamageThreshold: 260
@@ -96,6 +155,9 @@
   traits:
     traits:
       MonkeyCubeSpawn: 1.0
+      AtmosNeedsNormalPressure: 1.0
+      AtmosNeedsOxygen: 1.0
+      AtmosNeedsNitrogen: 1.0
   technicalName: SLmE1
   name: Base Slime Gene
 
