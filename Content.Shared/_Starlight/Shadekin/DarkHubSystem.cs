@@ -76,13 +76,14 @@ public sealed partial class DarkHubSystem : EntitySystem
         {
             Act = () =>
             {
-                PredictedSpawnAtPosition(ent.Comp.ShadekinShadow, Transform(brighteye.Portal.Value).Coordinates);
-
-                if (_netMan.IsServer)
+                // The portal may already be gone, in which case we only need to clear the reference to it.
+                if (TryComp(brighteye.Portal, out TransformComponent? portalXform))
                 {
+                    PredictedSpawnAtPosition(ent.Comp.ShadekinShadow, portalXform.Coordinates);
                     QueueDel(brighteye.Portal);
-                    _portal.OnPortalShutdown((user, brighteye));
                 }
+
+                _portal.OnPortalShutdown((user, brighteye));
             },
             Text = Loc.GetString("shadekin-portal-destroy"),
         });

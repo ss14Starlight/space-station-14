@@ -1,9 +1,6 @@
 using Content.Server.Objectives.Components;
-using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
-using Content.Shared.Mind.Filters;
 using Content.Shared._Starlight.Railroading.Events;
-using Content.Shared._Starlight.Railroading.Components;
 using Content.Shared.Objectives.Systems;
 
 namespace Content.Server.Objectives.Systems;
@@ -26,41 +23,6 @@ public sealed partial class PickObjectiveTargetSystem : EntitySystem
         SubscribeLocalEvent<PickRandomPersonComponent, MapInitEvent>(OnMapInit); // SL add
         SubscribeLocalEvent<PickRandomPersonComponent, RailroadingAssignedEvent>(OnRailroadingAssigned); // SL
     }
-
-    // SL start
-    private void OnMapInit(Entity<PickRandomPersonComponent> ent, ref MapInitEvent args)
-    {
-        // inject new filter blacklisting NoObjectiveTargetComponent
-        var filter = new BodyMindFilter { Whitelist = { Components = ["NoObjectiveTarget"] }, Inverted = true };
-        ent.Comp.Filters.Add(filter);
-    }
-
-    private void OnRailroadingAssigned(Entity<PickRandomPersonComponent> ent, ref RailroadingAssignedEvent args)
-    {
-        if (!HasComp<RailroadableComponent>(args.Subject))
-            return;
-
-        // invalid objective prototype
-        if (!TryComp<TargetObjectiveComponent>(ent, out var target))
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        // target already assigned
-        if (target.Target != null)
-            return;
-
-        // couldn't find a target :(
-        if (_target.PickFromPool(ent.Comp.Pool, ent.Comp.Filters, args.Subject) is not { } picked)
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        _objective.SetTarget(ent, picked, target);
-    }
-    // SL end
 
     private void OnSpecificPersonAssigned(Entity<PickSpecificPersonComponent> ent, ref ObjectiveAssignedEvent args)
     {

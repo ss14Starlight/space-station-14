@@ -1,0 +1,7 @@
+- type: alert
+  id: PredatorHunt
+  icons:
+  - sprite: _Starlight/Interface/Misc/status_icons.rsi
+    state: evil_dragon
+  name: alerts-predator-hunt-name
+  description: alerts-predator-hunt-desc

@@ -1,3 +1,26 @@
+# Moth and Reptilian are re-inserted below to keep the custom order (Resomi before Reptilian).
+- type: !PartialOnly guideEntry
+  id: Species
+  children:
+  - !Remove Moth
+  - !Remove Reptilian
+  - !Index:0 Elf
+  - !Index:2 Avali
+  - !Index:3 Cyclorite
+  - !Index:5 Doll
+  - !Index:7 Felionoid
+  - !Index:9 Lagomorph # Afterlight
+  - !Index:11 Moth
+  - !Index:12 Resomi
+  - !Index:13 Reptilian
+  - !Index:14 Rodentia
+  - !Index:15 Sawians
+  - !Index:16 Shadekin
+  - !Index:17 Thaven
+  - Xeno
+  - Neocyte
+  - IPC # Far Horizons
+
 - type: !PartialOnly guideEntry
   id: Reptilian
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Reptilian.xml"

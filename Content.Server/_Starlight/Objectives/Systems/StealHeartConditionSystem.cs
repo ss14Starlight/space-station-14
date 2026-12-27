@@ -18,6 +18,7 @@ public sealed partial class StealHeartConditionSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private CommonObjectivesSystem _commonObjectives = default!;
 
     private static readonly ProtoId<TagPrototype> _heartTag = "Heart";
 
@@ -76,11 +77,30 @@ public sealed partial class StealHeartConditionSystem : EntitySystem
 
     private void OnProgress(Entity<StealHeartConditionComponent> ent, ref ObjectiveGetProgressEvent args)
     {
-        args.Progress = 0;
-        if (args.Mind.OwnedEntity is not { } owner)
+        if (HoldsHeart(ent.Comp, args.Mind.OwnedEntity))
+        {
+            args.Progress = 1;
             return;
+        }
 
-        foreach (var heart in ent.Comp.Hearts)
+        foreach (var partner in _commonObjectives.GetOtherHolders((args.MindId, args.Mind), ent))
+        {
+            if (!HoldsHeart(ent.Comp, partner.Comp.OwnedEntity))
+                continue;
+
+            args.Progress = 1;
+            return;
+        }
+
+        args.Progress = 0;
+    }
+
+    private bool HoldsHeart(StealHeartConditionComponent condition, EntityUid? owner)
+    {
+        if (owner == null)
+            return false;
+
+        foreach (var heart in condition.Hearts)
         {
             if (!Exists(heart) || !_tags.HasTag(heart, _heartTag))
                 continue;
@@ -97,10 +117,9 @@ public sealed partial class StealHeartConditionSystem : EntitySystem
             }
 
             if (uid == owner)
-            {
-                args.Progress = 1;
-                return;
-            }
+                return true;
         }
+
+        return false;
     }
 }

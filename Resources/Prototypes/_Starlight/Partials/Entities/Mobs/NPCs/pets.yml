@@ -10,3 +10,18 @@
   id: MobMonkeyPunpun
   components:
   - type: AntagTarget
+
+# Upstream points these at corgi_eyes_displacement, which doesn't exist in the RSI.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - MobCorgiIan
+    - MobCorgiLisa
+  components:
+  - type: Inventory
+    displacements:
+      eyes:
+        sizeMaps:
+          32:
+            sprite: _Starlight/Mobs/Pets/corgi_displacement.rsi
+            state: eyes

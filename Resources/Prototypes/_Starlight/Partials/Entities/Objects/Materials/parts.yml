@@ -4,3 +4,9 @@
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/_Starlight/Items/Handling/iron_rod_pick_up.ogg
+  - type: Tag
+    tags:
+    - RebarAmmo
+  - type: CartridgeAmmo
+    deleteOnSpawn: true
+    proto: ProjectileHeatedRebar

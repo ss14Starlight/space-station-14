@@ -47,6 +47,8 @@ ghost-theme-sheet-name = Sheet
 ghost-theme-cat-name = Cat
 ghost-theme-jil-name = Jil
 ghost-theme-retro-name = Retro
+ghost-theme-rmc-marine-name = RMC Marine
+ghost-theme-rmc-xenoid-name = RMC Xenonid
 
 # Desc
 ghost-theme-king-desc = The Majestic King.
@@ -96,3 +98,5 @@ ghost-theme-sheet-desc = Cute sheet.
 ghost-theme-cat-desc = A cute little cat.
 ghost-theme-jil-desc = A cute ghost of a thief from the dark.
 ghost-theme-retro-desc = Watch out for Pac-Dude!
+ghost-theme-rmc-marine-desc = Still on duty.
+ghost-theme-rmc-xenoid-desc = For the Hive!

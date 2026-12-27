@@ -1,4 +1,13 @@
 - type: latheRecipe
+  id: RadioHandheld
+  result: RadioHandheld
+  completetime: 2
+  materials:
+    Steel: 300
+    Glass: 250
+    Plastic: 50
+
+- type: latheRecipe
   id: TowingRope
   result: TowingRope
   completetime: 2

@@ -1,0 +1,42 @@
+- type: entity
+  id: MagazineSubMachineGunM7S
+  name: M7S magazine (5x23mm M443 caseless FMJ)
+  parent: [ BaseContrabandTier4, BaseItem, BaseNanoTrasenContraband ]
+  description: A compact 60-round magazine built specifically for the M7S Ventilator submachine gun. Holds 5x23mm M443 caseless FMJ ammunition.
+  components:
+  - type: Tag
+    tags:
+    - MagazineM7SVentilator
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - Cartridge5x23mmM443
+    proto: Cartridge5x23mmM443FMJ
+    capacity: 60
+  - type: Item
+    size: Small
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _Starlight/Admeme/NTNC/Weapons/M7S_magazine.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: MagazineSubMachineGunM7SEmpty
+  parent: MagazineSubMachineGunM7S
+  suffix: Empty
+  description: An empty 60-round magazine for the M7S Ventilator submachine gun. Accepts 5x23mm M443 caseless FMJ rounds.
+  components:
+  - type: BallisticAmmoProvider
+    proto: null

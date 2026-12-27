@@ -272,8 +272,10 @@ public sealed partial class ParticleAcceleratorSystem
             machineComp.IsAssembled,
             comp.Enabled,
             comp.SelectedStrength,
-            (int)draw,
+            // Starlight-start: the constructor takes receive before draw
             (int)receive,
+            (int)draw,
+            // Starlight-end
             _multipartMachine.HasPart(machine, AcceleratorParts.StarboardEmitter),
             _multipartMachine.HasPart(machine, AcceleratorParts.ForeEmitter),
             _multipartMachine.HasPart(machine, AcceleratorParts.PortEmitter),

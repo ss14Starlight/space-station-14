@@ -134,6 +134,10 @@ public sealed partial class PredictedHandsSystem : EntitySystem
 
     private void OnDropHandItems(Entity<HandsComponent> entity, ref DropHandItemsEvent args)
     {
+        // Don't drop items while reading a server update. The server tells us if they are really dropped.
+        if (_timing.ApplyingState)
+            return;
+
         foreach (var hand in entity.Comp.Hands.Keys)
         {
             if (!_hands.TryGetHeldItem(entity.AsNullable(), hand, out var heldEntity))

@@ -317,6 +317,22 @@
       stock: 1
 
 - type: listing
+  id: Phibia
+  name: language-Phibia-name
+  description: language-Phibia-description
+  productLanguage: Phibia
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: phibia
+  cost:
+    SiliconMemory: 5
+  categories:
+    - Languages
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 1
+
+- type: listing
   id: CygniStandard
   name: language-CygniStandard-name
   description: language-CygniStandard-description

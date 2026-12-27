@@ -91,23 +91,38 @@
       cost: 3
     - proto: MobCarpMagic
       cost: 5
-      prob: 0.2
+      prob: 0.3
     - proto: MobShark
       cost: 10
-      prob: 0.1
+      prob: 0.5
     - proto: MobCarpRainbow # carp version of rouny...
       cost: 3
-      prob: 0.05
-    - proto: MobDragonDungeon
-      cost: 20
-      prob: 0.02
+      prob: 0.75
   difficulties:
     - Carp-Easy
     - Carp-Medium
+  configs:
+    DefenseStructure: CarpStatue
+
+- type: salvageFaction
+  id: CarpsDragon
+  desc: salvage-faction-carps
+  megafauna: MobFireDragon
+  entries:
+    - proto: MobCarpDungeon
+      cost: 7
+    - proto: MobCarpRainbow
+      cost: 14
+      prob: 0.05
+  extraMobs:
+    - id: MobCarpDungeon
+      amount: 7
+    - id: MobShark
+      amount: 2
+  difficulties:
     - Carp-Hard
   configs:
     DefenseStructure: CarpStatue
-    Megafauna: MobDragonDungeon
 
 # Silicon
 
@@ -177,3 +192,20 @@
 # Abandoned
 
 # Hive
+
+- type: salvageFaction
+  id: Hive
+  desc: salvage-faction-hive
+  entries:
+    - proto: MobXenoHunter
+      cost: 2
+      prob: 0.95
+    - proto: MobXenoStunner
+      cost: 1
+      prob: 0.5
+    - proto: MobXenoEmpress
+      cost: 100
+  difficulties:
+    - Hive
+  configs:
+    Megafauna: MobXenoEmpress

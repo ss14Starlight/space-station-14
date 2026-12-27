@@ -29,5 +29,6 @@
             Quantity: 5
     - type: Tag
       tags:
+      - Cannibalism
       - Meat
       - Trash

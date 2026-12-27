@@ -1,0 +1,37 @@
+- type: constructionGraph
+  id: WeaponSciCrossbowGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: crossbow
+      steps:
+      - material: Steel
+        amount: 30
+        doAfter: 20
+      - material: Plastic
+        amount: 10
+      - tag: HiltWood
+        icon:
+          sprite: _Starlight/Objects/Misc/wooden_hilt.rsi
+          state: icon
+        name: crafting-menu-name-WH
+      - tag: ModularReceiver
+        icon:
+          sprite: Objects/Misc/modular_receiver.rsi
+          state: icon
+        name: construction-graph-tag-modular-receiver
+      - tag: SignalTrigger
+        icon:
+          sprite: Objects/Devices/signaltrigger.rsi
+          state: signaltrigger
+        name: construction-graph-signaltrigger
+      - tag: PowerCellHigh
+        icon:
+          sprite: Objects/Power/power_cells.rsi
+          state: high
+        name: construction-graph-tag-powercellhigh
+      - material: CableHV
+        amount: 20
+  - node: crossbow
+    entity: WeaponScienceCrossbow

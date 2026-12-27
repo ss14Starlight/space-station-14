@@ -1,0 +1,57 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon",
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "base",
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "bolt-open",
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "mag-0",
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "wielded-inhand-left",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "wielded-inhand-right",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "equipped-BACKPACK",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        },
+        {
+            "name": "equipped-SUITSTORAGE",
+            "directions": 4,
+            "copyright": "Taken from Goob-Station (https://github.com/Goob-Station/Goob-Station), created by JoeHammad, resprite by RedTerror"
+        }
+    ]
+}

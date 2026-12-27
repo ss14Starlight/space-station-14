@@ -182,7 +182,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
 
     private void OnAnchorChanged(Entity<PuddleComponent> entity, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored && !args.Detaching)
+        if (!args.Anchored && !args.Detaching && !args.Reanchoring) // Starlight-edit
             PredictedQueueDel(entity.Owner);
     }
 

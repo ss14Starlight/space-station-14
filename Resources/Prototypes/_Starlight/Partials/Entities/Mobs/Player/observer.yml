@@ -16,19 +16,3 @@
   - type: ActionGrant
     actions:
     - ActionToggleOwnGhostSprite
-
-# proto for player ghosts specifically
-- type: !PartialOnly entity
-  id: MobObserver
-  components:
-  - type: ComplexInteraction
-  - type: RadarConsole
-    followEntity: true
-  - type: UserInterface
-    interfaces:
-        enum.RadarConsoleUiKey.Key:
-          type: RadarConsoleBoundUserInterface
-  - type: IntrinsicUI
-    uis:
-      enum.RadarConsoleUiKey.Key:
-        toggleAction: ActionObserverShowRadar
