@@ -69,12 +69,12 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             || float.IsInfinity(comp.HalfChanceTargetWeight)
             || comp.HalfChanceTargetWeight <= comp.BaseChanceTargetWeight)
             throw new InvalidOperationException("Felionoid pounce target weights must be finite and non-negative, with halfChanceTargetWeight greater than baseChanceTargetWeight.");
-
-        _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
     }
+
     [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, FelionoidPounceComponent comp, MapInitEvent ev)
         => _action.AddAction(uid, ref comp.ActionEntity, comp.Action);
+
     [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, FelionoidPounceComponent comp, ComponentShutdown ev)
     {
