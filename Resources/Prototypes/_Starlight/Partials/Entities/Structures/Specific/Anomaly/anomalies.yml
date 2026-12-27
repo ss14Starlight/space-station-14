@@ -13,7 +13,7 @@
     minPulseLength: 30
   - type: BreakLightAnomaly
   - type: BrighteyeEnergyAnomaly
-    brighteyeSpawn: true
+    brighteyeSpawn: false # TODO: Make this true on part 2!
   - type: EntitySpawnAnomaly
     entries: !Clear
     - settings:
