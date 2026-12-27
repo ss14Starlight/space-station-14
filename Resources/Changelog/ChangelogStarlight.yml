@@ -1,11 +1,4 @@
 Entries:
-- author: redmushie
-  changes:
-  - message: (Space Mall) Route distro, waste and HV to every docking port.
-    type: Add
-  id: 411258
-  time: '2026-12-08T21:02:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7756
 - author: Hartlys
   changes:
   - message: Moved NTR pen sprite to fit within inventory slot bounding box.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411657
   time: '2026-12-27T00:28:30.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Hartlys
+  changes:
+  - message: Neck slot for intelligent monkeys, Stir Stir no longer has to freeze to death on Lobster.
+    type: Add
+  id: 411658
+  time: '2026-12-27T00:28:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7985
 Order: -1
