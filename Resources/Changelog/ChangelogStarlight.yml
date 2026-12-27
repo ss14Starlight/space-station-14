@@ -1,11 +1,4 @@
 Entries:
-- author: Hartlys
-  changes:
-  - message: BSO hardsuit sprites for Reptilians.
-    type: Add
-  id: 411272
-  time: '2026-12-10T06:36:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7779
 - author: Floximo
   changes:
   - message: APC behave now much smarter in low power situations.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411671
   time: '2026-12-27T21:39:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7995
+- author: Sparlight
+  changes:
+  - message: Fixed being unable to wash dogs' faces from cream pie residue.
+    type: Fix
+  id: 411672
+  time: '2026-12-27T22:05:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7999
 Order: -1
