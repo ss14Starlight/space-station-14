@@ -21,11 +21,18 @@ public sealed class AcceptBorgingEui(EntityUid brain, EntityUid mindId, MindComp
         ||choice.Button != AcceptBorgingUiButton.Accept)
         {
             Close();
-            _borgingSystem.OpenGhostRole(_brain, _mindId, _mind);
+
+            // The player may have left the borg while the window was open.
+            if (_borgingSystem.CanRefuseBorging(_brain, _mind))
+                _borgingSystem.OpenGhostRole(_brain, _mindId, _mind);
+
             return;
         }
 
-        _borgingSystem.TransferMindToChassis(_brain, _mindId, _mind);
+        // Transferring a mind that has since left the brain would kick out whoever is in the chassis now.
+        if (_borgingSystem.CanAcceptBorging(_brain, _mind))
+            _borgingSystem.TransferMindToChassis(_brain, _mindId, _mind);
+
         Close();
     }
 }

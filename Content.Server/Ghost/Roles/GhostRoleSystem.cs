@@ -101,6 +101,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         SubscribeLocalEvent<GhostRoleMobSpawnerComponent, GetVerbsEvent<Verb>>(OnVerb);
         SubscribeLocalEvent<GhostRoleMobSpawnerComponent, GhostRoleRadioMessage>(OnGhostRoleRadioMessage);
         _playerManager.PlayerStatusChanged += PlayerStatusChanged;
+        InitializeBorgs(); // Starlight
     }
 
     private void OnMobStateChanged(Entity<GhostTakeoverAvailableComponent> component, ref MobStateChangedEvent args)
@@ -330,7 +331,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
             return;
         }
 
-        if (IsNonAliveTakeover(role.Owner))
+        if (IsNonAliveTakeover(role.Owner) || IsBorgOccupied(role.Owner))
             return;
         // Starlight-end
 
@@ -778,6 +779,10 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Starlight-start: Don't re-register if deleting
         if (TerminatingOrDeleted(uid))
             return;
+
+        // The player is only moving between a borg and its brain, they have not left.
+        if (IsMindMovingWithinBorg(uid, args.TransferEntity))
+            return;
         // Starlight-end
 
         ghostRole.Taken = false;
@@ -897,6 +902,16 @@ public sealed partial class GhostRoleSystem : EntitySystem
             args.TookRole = false;
             return;
         }
+
+        // Starlight-start: Taking the brain of an occupied borg would kick its player out of the chassis.
+        if (IsBorgOccupied(uid))
+        {
+            Log.Warning($"{args.Player} tried to take the ghost role of {ToPrettyString(uid)}, but a player already occupies that borg");
+            UnregisterGhostRole((uid, ghostRole));
+            args.TookRole = false;
+            return;
+        }
+        // Starlight-end
 
         ghostRole.Taken = true;
 

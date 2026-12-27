@@ -46,7 +46,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 - type: entity
   parent: BaseStationBorgiChassis
@@ -65,7 +65,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 - type: entity
   parent: SmartSubwooferBorgiChassis
@@ -81,7 +81,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 # Syndicate Borgi
 
