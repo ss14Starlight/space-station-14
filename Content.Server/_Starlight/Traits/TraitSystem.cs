@@ -277,7 +277,7 @@ public sealed partial class TraitSystem : EntitySystem
     /// <summary>
     /// Handles ReplaceOrganEffect since it also requires server-side systems.
     /// </summary>
-    private void ApplyReplaceOrganEffect(EntityUid player, SpawnItemAsImplantEffect effect, TransformComponent transform){
+    private void ApplyReplaceOrganEffect(EntityUid player, ReplaceOrganEffect effect, TransformComponent transform){
         if (!TryComp<BodyComponent>(player, out var body))
         {
             Log.Warning("Cannot spawn trait organ: player has no body component");
@@ -296,7 +296,7 @@ public sealed partial class TraitSystem : EntitySystem
                 continue;
             }
 
-            if(_body.RemoveOrgan(Slot,containerId) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
+            if(_body.RemoveOrgan(effect.Slot,containerId) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
                 return;
             }
         }
