@@ -68,10 +68,10 @@
       damage:
         types:
           Cellular: 10
-          Structural: 5
+          Structural: 20 # Walls and windows ignore the first 5-10
     - type: HTN
       rootTask:
-        task: SimpleHostileCompound
+        task: GeneticSlimeCompound
     - type: NpcFactionMember
       factions:
         - SimpleHostile

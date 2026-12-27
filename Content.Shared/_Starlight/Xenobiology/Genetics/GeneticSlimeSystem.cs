@@ -74,10 +74,12 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
 
     private void OnAfterMeleeHit(Entity<GeneticSlimeComponent> entity, ref AfterMeleeHitEvent args)
     {
-        // Yes this means slimes can get nutrition from eating walls
-        // And that sounds hilarious so I'm keeping it
+        // Only mobs are food. Slimes attack structures because they are agitated, not to feed.
         foreach (var target in args.HitEntities)
-            _hungerSystem.ModifyHunger(entity.Owner, entity.Comp.BiteNutritionGain);
+        {
+            if (HasComp<MobStateComponent>(target))
+                _hungerSystem.ModifyHunger(entity.Owner, entity.Comp.BiteNutritionGain);
+        }
 
         // Must happen before splitting, so that the children are affected by the last bite.
         if (args.DealedDamage.AnyPositive())

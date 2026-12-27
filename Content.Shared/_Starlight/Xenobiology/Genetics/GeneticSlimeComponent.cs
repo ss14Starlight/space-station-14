@@ -17,7 +17,7 @@ public sealed partial class GeneticSlimeComponent : Component
     public int SplitAmount = 4;
 
     /// <summary>
-    /// The amount of nutrition gained after biting a target.
+    /// The amount of nutrition gained after biting a mob. Biting anything else gives none.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField]
