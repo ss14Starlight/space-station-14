@@ -121,8 +121,6 @@
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard
         - id: BoxFolderBlue
-        - id: ClothingOuterCommandEMU
-        - id: ClothingHeadHelmetEVA
         - id: BriefcaseBrown # Empty
 
 - type: entity
