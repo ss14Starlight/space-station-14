@@ -1,0 +1,10 @@
+- type: language
+  id: RunicDraconic
+  icon: LanguageIconRunicDraconic
+  chatPrefix: rdc
+  speech:
+    color: "#ff785e"
+    fontId: Draconic
+    obfuscationFont: true
+  obfuscation:
+    !type:RandomObfuscation

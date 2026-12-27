@@ -5,6 +5,7 @@ using System.Numerics;
 using System.Text;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared.Explosion.Components;
 using Robust.Shared;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Configuration;
@@ -14,6 +15,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager.Attributes;
+using Robust.Shared.Spawners;
 
 namespace Content.IntegrationTests.Tests
 {
@@ -109,48 +111,89 @@ namespace Content.IntegrationTests.Tests
             var pair = Pair;
             Assert.That(pair.Client.Session, Is.Null);
             var server = pair.Server;
-            var map = await pair.CreateTestMap();
 
             var entityMan = server.ResolveDependency<IEntityManager>();
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
 
+            // Starlight - start
+            var protoIds = prototypeMan
+                .EnumeratePrototypes<EntityPrototype>()
+                .Where(p => !p.Abstract)
+                .Where(p => !pair.IsTestPrototype(p))
+                .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
+                .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
+                .OrderBy(p => p.ID, StringComparer.Ordinal)
+                .Select(p => p.ID)
+                .ToArray();
+
+            var existingEntities = new HashSet<EntityUid>();
             await server.WaitPost(() =>
             {
-
-                var protoIds = prototypeMan
-                    .EnumeratePrototypes<EntityPrototype>()
-                    .Where(p => !p.Abstract)
-                    .Where(p => !pair.IsTestPrototype(p))
-                    .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
-                    .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
-                    .Select(p => p.ID)
-                    .ToList();
-                foreach (var protoId in protoIds)
+                var existingQuery = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                while (existingQuery.MoveNext(out var uid, out _))
                 {
-                    entityMan.SpawnEntity(protoId, map.GridCoords);
+                    existingEntities.Add(uid);
                 }
             });
-            await server.WaitRunTicks(450); // 15 seconds, enough to trigger most update loops
+
+            // Starlight: Keep the same-coordinate spawn set bounded and advance simulation before deleting each batch.
+            const int batchSize = 128;
+            for (var start = 0; start < protoIds.Length; start += batchSize)
+            {
+                var batch = protoIds.Skip(start).Take(batchSize).ToArray();
+                // Isolate batches because a prototype can invalidate its grid during simulation.
+                var map = await pair.CreateTestMap();
+                await server.WaitPost(() =>
+                {
+                    existingEntities.Add(map.MapUid);
+                    existingEntities.Add(map.Grid.Owner);
+
+                    foreach (var protoId in batch)
+                    {
+                        entityMan.SpawnAttachedTo(protoId, map.GridCoords);
+                    }
+                });
+
+                await server.WaitRunTicks(1);
+
+                await server.WaitPost(() =>
+                {
+                    var entitiesToDelete = new List<(EntityUid Uid, MetaDataComponent Metadata)>();
+                    var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                    while (query.MoveNext(out var uid, out var metadata))
+                    {
+                        // ExplosionSystem keeps active visuals until it has finished processing the explosion.
+                        if (!existingEntities.Contains(uid) &&
+                            (!entityMan.HasComponent<ExplosionVisualsComponent>(uid)
+                                || entityMan.HasComponent<TimedDespawnComponent>(uid)))
+                            entitiesToDelete.Add((uid, metadata));
+                    }
+
+                    foreach (var (uid, metadata) in entitiesToDelete)
+                    {
+                        if (!metadata.EntityDeleted)
+                            entityMan.DeleteEntity(uid);
+                    }
+                });
+            }
+            // Starlight - end
             await server.WaitPost(() =>
             {
-                static IEnumerable<(EntityUid, TComp)> Query<TComp>(IEntityManager entityMan)
-                    where TComp : Component
+                // Starlight - start
+                var entities = new List<(EntityUid Uid, MetaDataComponent Metadata)>();
+                var query = entityMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                while (query.MoveNext(out var uid, out var metadata))
                 {
-                    var query = entityMan.AllEntityQueryEnumerator<TComp>();
-                    while (query.MoveNext(out var uid, out var meta))
-                    {
-                        yield return (uid, meta);
-                    }
+                    entities.Add((uid, metadata));
                 }
 
-                var entityMetas = Query<MetaDataComponent>(entityMan).ToList();
-                foreach (var (uid, meta) in entityMetas)
+                foreach (var (uid, metadata) in entities)
                 {
-                    if (!meta.EntityDeleted)
+                    if (!metadata.EntityDeleted)
                         entityMan.DeleteEntity(uid);
                 }
-
                 Assert.That(entityMan.EntityCount, Is.Zero);
+                // Starlight - end
             });
         }
 

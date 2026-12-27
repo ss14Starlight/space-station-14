@@ -64,6 +64,24 @@
     Piercing: 1
 
 - type: damageModifierSet
+  id: FireDragonResistances
+  coefficients:
+    Asphyxiation: 0.5
+    Bloodloss: 0
+    Blunt: 0.5
+    Cellular: 0.5
+    Caustic: 0.5
+    Cold: 0.5
+    Heat: 0.1
+    Piercing: 0.4
+    Poison: 0.5
+    Radiation: 0.5
+    Shock: 0.5
+    Slash: 0.65
+    Structural: 0.5
+    Holy: 0.5
+
+- type: damageModifierSet
   id: DragonCarpResistances
   coefficients:
     Piercing: 0.65
@@ -369,6 +387,15 @@
     Blunt: 0.9
     Slash: 0.9
     Cold: 1.3
+
+- type: damageModifierSet
+  id: HiveXenoResistances
+  coefficients:
+    Slash: 0.7
+    Blunt: 0.7
+    Heat: 1.5
+    Caustic: 0
+    Shock: 1.3
 
 - type: damageModifierSet
   id: IPC

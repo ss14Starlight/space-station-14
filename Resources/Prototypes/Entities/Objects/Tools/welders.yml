@@ -20,9 +20,9 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true:
+          True:
             visible: true
-          false:
+          False:
             visible: false
   - type: Item
     size: Small

@@ -1,0 +1,30 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNTNCBlueShieldOfficer
+  icon:
+    sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+    state: captain
+  jobName: job-name-ntncblueshield-officer
+  tags:
+    - JobIconCentComm
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNTNCBlueShieldSL
+  icon:
+    sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+    state: sargeant
+  jobName: job-name-ntncblueshield-sl
+  tags:
+    - JobIconCentComm
+
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNTNCBlueShieldMedic
+  icon:
+    sprite: /Textures/_Starlight/Admeme/NTNC/Icons/ntnc.rsi
+    state: medic
+  jobName: job-name-ntncblueshield-medic
+  tags:
+    - JobIconCentComm

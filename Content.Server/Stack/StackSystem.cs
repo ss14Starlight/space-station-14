@@ -262,7 +262,10 @@ namespace Content.Server.Stack
             if (Split(stack.AsNullable(), amount, user.Comp.Coordinates) is not { } split)
                 return;
 
-            TryMergeToHands(split, user.Owner); // Starlight: To hand, for repeatability of verbs.
+            // Starlight-start
+            if (!Hands.TryPickupAnyHand(user.Owner, split))
+                Xform.DropNextTo(split, user);
+            // Starlight-end
 
             Popup.PopupCursor(Loc.GetString("comp-stack-split"), user.Owner);
         }

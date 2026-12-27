@@ -43,6 +43,13 @@
   rolesLoc: roles-req-patron-roles
 
 - type: roleRequirementPrototype
+  id: RmcPatronReq
+  roles:
+  - 1256125529317183528
+  discord: roles-req-discord-rmc
+  rolesLoc: roles-req-patron-roles
+
+- type: roleRequirementPrototype
   id: CarpGamesReq
   roles:
   - 1447273163204464862 # Carp Game Winner

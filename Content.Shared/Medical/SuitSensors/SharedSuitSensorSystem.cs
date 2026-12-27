@@ -75,9 +75,16 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
         if (!sensor.Comp.StationId.HasValue && Transform(sensor.Owner).GridUid == null)
             return false;
 
-        sensor.Comp.StationId = _stationSystem.GetOwningStation(sensor.Owner);
-        Dirty(sensor);
-        return sensor.Comp.StationId.HasValue;
+        // Starlight-start: upstream #47315, this runs on every sensor update, so only dirty if the station changed.
+        var station = _stationSystem.GetOwningStation(sensor.Owner);
+        if (sensor.Comp.StationId != station)
+        {
+            sensor.Comp.StationId = station;
+            Dirty(sensor);
+        }
+
+        return station.HasValue;
+        // Starlight-end
     }
 
     private void OnMapInit(Entity<SuitSensorComponent> ent, ref MapInitEvent args)
