@@ -34,6 +34,7 @@ public sealed partial class GhostRoleSystem
         SubscribeLocalEvent<MetaDataComponent, MindRemovedMessage>(OnBorgMindRemoved);
         SubscribeLocalEvent<MetaDataComponent, MobStateChangedEvent>(OnBorgStateChanged);
         SubscribeLocalEvent<BorgBrainComponent, EntGotInsertedIntoContainerMessage>(OnBorgBrainInserted);
+        SubscribeLocalEvent<BrainComponent, EntGotInsertedIntoContainerMessage>(OnOrganicBrainInserted);
         SubscribeLocalEvent<BorgBrainComponent, EntParentChangedMessage>(OnBrainParentChanged);
         SubscribeLocalEvent<BrainComponent, EntParentChangedMessage>(OnBrainParentChanged);
         SubscribeLocalEvent<AbandonedBorgComponent, EntRemovedFromContainerMessage>(OnAbandonedBorgBrainRemoved);
@@ -102,6 +103,21 @@ public sealed partial class GhostRoleSystem
             HoldBrainRole(chassis.Value, ent);
         else if (IsBorgOccupied(ent) && TryComp<GhostRoleComponent>(ent, out var ghostRole))
             UnregisterGhostRole((ent, ghostRole));
+    }
+
+    /// <summary>
+    /// An MMI's own ghost role stays closed when its player leaves along with the organic brain, since an empty MMI is
+    /// of no use to anyone. Offer it again once it gets a brain without a player.
+    /// </summary>
+    private void OnOrganicBrainInserted(Entity<BrainComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        var mmi = args.Container.Owner;
+
+        // If the brain had a player, they have already been moved to the MMI.
+        if (TryComp<MMIComponent>(mmi, out var mmiComp)
+            && args.Container.ID == mmiComp.BrainSlotId
+            && !IsBorgOccupied(mmi))
+            ReopenBrainRole(mmi);
     }
 
     private void OnAbandonedBorgBrainRemoved(Entity<AbandonedBorgComponent> ent, ref EntRemovedFromContainerMessage args)

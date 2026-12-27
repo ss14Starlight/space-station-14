@@ -706,6 +706,37 @@ public sealed class BorgGhostRoleTest : GameTest
     }
 
     /// <summary>
+    /// An MMI that lost its player along with the old brain is offered again once it gets a brain without a player.
+    /// </summary>
+    [Test]
+    public async Task RefilledMmiIsOfferedAgain()
+    {
+        var (players, _, _) = await SetupBorg(BorgProtoId);
+
+        await Step(() =>
+        {
+            var mmi = _entMan.SpawnAtPosition(BrainProtoId, Pair.TestMap!.GridCoords);
+            var oldOrgan = _entMan.SpawnAtPosition("OrganHumanBrain", Pair.TestMap!.GridCoords);
+            var newOrgan = _entMan.SpawnAtPosition("OrganHumanBrain", Pair.TestMap!.GridCoords);
+            var slot = _entMan.GetComponent<MMIComponent>(mmi).BrainSlot.ContainerSlot!;
+            Assert.That(_containers.Insert(oldOrgan, slot));
+
+            var mind = PutPlayerIn(players[0], mmi);
+            _borgs.OpenGhostRole(mmi, mind.Owner, mind.Comp);
+            Assert.That(Take(players[1], mmi));
+
+            Assert.That(_containers.Remove(oldOrgan, slot));
+            Assert.That(IsOffered(mmi), Is.False);
+
+            Assert.That(_containers.Insert(newOrgan, slot));
+            Assert.That(IsOffered(mmi), "The new brain has no player.");
+            Assert.That(Take(players[0], mmi));
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(mmi));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(oldOrgan));
+        });
+    }
+
+    /// <summary>
     /// Borgs whose own ghost role is meant to be taken only once, such as derelicts, stay that way.
     /// </summary>
     [Test]
