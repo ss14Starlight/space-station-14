@@ -300,7 +300,7 @@ public sealed partial class TraitSystem : EntitySystem
                     return;
                 }
             }else{
-                continue;
+                continue; // Not really necessary but being explicit with this helped my brain not break.
             }
         }
     }
