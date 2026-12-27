@@ -295,9 +295,12 @@ public sealed partial class TraitSystem : EntitySystem
             if ((!_containers.TryGetContainer(part.Id, containerId, out var container)) || (!_body.CanInsertOrgan(part.Id, effect.Slot))){
                 continue;
             }
-
-            if(_body.RemoveOrgan(effect.Slot,containerId) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
-                return;
+            if(container.ContainedEntities.Count > 0){
+                if(_body.RemoveOrgan(container.ContainedEntities[0]) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
+                    return;
+                }
+            }else{
+                continue;
             }
         }
     }
