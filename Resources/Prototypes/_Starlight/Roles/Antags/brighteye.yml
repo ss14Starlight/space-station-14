@@ -8,8 +8,10 @@
   roleLoadout: [ AntagBrighteye ]
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 172800 # 48h
-  - !type:SpeciesRequirement
+    time: 48h
+  - !type:RoleTimeRequirement
+    role: SpecieShadekin
+    time: 6h
     species:
     - Shadekin
   - !type:TraitsRequirement

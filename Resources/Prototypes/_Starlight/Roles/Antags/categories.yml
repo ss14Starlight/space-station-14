@@ -24,7 +24,6 @@
   accentColor: "#753c2f"
   keepIndividualColors: true
   antags:
-  - Brighteye
   - SpaceNinja
   - Thief
 
@@ -72,6 +71,7 @@
   - Devil
   - Vampire
   - BloodBound
+  - Brighteye
 
 - type: antagCategory
   id: Other

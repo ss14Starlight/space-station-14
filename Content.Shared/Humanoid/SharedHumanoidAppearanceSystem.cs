@@ -293,14 +293,16 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
     public void SetSpecies(EntityUid uid, string species, bool sync = true, HumanoidAppearanceComponent? humanoid = null)
     {
         if (!Resolve(uid, ref humanoid) || !_proto.TryIndex<SpeciesPrototype>(species, out var prototype))
-        {
             return;
-        }
 
         humanoid.Species = species;
         humanoid.MarkingSet.EnsureSpecies(species, humanoid.SkinColor, _markingManager);
         var oldMarkings = humanoid.MarkingSet.GetForwardEnumerator().ToList();
         humanoid.MarkingSet = new(oldMarkings, prototype.MarkingPoints, _markingManager, _proto);
+
+        // Starlight - Refresh PlayTimes.
+        var ev = new HumanoidSpeciesChangedEvent(uid);
+        RaiseLocalEvent(ref ev);
 
         if (sync)
             Dirty(uid, humanoid);
@@ -729,4 +731,8 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 #region Starlight
 [ByRefEvent]
 public record struct MarkingsUpdateEvent();
+
+[ByRefEvent]
+public record struct HumanoidSpeciesChangedEvent(EntityUid Entity);
+
 #endregion

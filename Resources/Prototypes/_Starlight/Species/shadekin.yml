@@ -17,6 +17,7 @@
   youngAge: 100
   oldAge: 200
   customName: true
+  playTimeTracker: SpecieShadekin
 
 - type: speciesBaseSprites
   id: MobShadekinSprites
