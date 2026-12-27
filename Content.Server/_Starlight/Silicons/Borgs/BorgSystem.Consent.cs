@@ -22,6 +22,6 @@ public sealed partial class BorgSystem
             return false;
 
         return owned == brain
-            || TryComp<BorgChassisComponent>(owned, out var chassis) && chassis.BrainEntity == brain;
+            || (TryComp<BorgChassisComponent>(owned, out var chassis) && chassis.BrainEntity == brain);
     }
 }

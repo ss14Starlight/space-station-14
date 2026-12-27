@@ -17,6 +17,7 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.StationAi;
 using Robust.Server.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Player;
@@ -36,15 +37,18 @@ public sealed class BorgGhostRoleTest : GameTest
     private const string OneTimeBorgProtoId = "TestOneTimeGhostRoleBorg";
 
     [TestPrototypes]
-    private const string Prototypes = $@"
-- type: entity
-  parent: PlayerBorgBattery
-  id: {OneTimeBorgProtoId}
-  components:
-  - type: GhostRole
-    reregister: false
-  - type: GhostTakeoverAvailable
-";
+    private const string Prototypes = $"""
+    -
+        type: entity
+        parent: PlayerBorgBattery
+        id: {OneTimeBorgProtoId}
+        components:
+            -
+                type: GhostRole
+                reregister: false
+            -
+                type: GhostTakeoverAvailable
+    """;
 
     public override PoolSettings PoolSettings => new()
     {
@@ -557,25 +561,104 @@ public sealed class BorgGhostRoleTest : GameTest
     }
 
     /// <summary>
-    /// A station AI that shunts into a borg and back leaves the brain's ghost role as it found it.
+    /// A station AI that shunts into a borg only borrows it, so the borg's role is back once the AI returns to its core.
     /// </summary>
-    [TestCase("StationBorgiChassis", true)]
-    [TestCase("PlayerBorgBattery", false)]
-    public async Task StationAiVisitKeepsBrainRole(string proto, bool offered)
+    [Test]
+    public async Task StationAiShuntOnlyBorrowsBorg()
     {
-        var (players, chassis, brain) = await SetupFilledBorg(proto);
+        var (players, chassis, brain) = await SetupBorg(BorgProtoId);
+        EntityUid ai = default;
 
         await Step(() =>
         {
-            Assert.That(IsOffered(brain), Is.EqualTo(offered));
+            var slot = _entMan.GetComponent<BorgChassisComponent>(chassis).BrainContainer;
+            Assert.That(_containers.Remove(brain, slot));
+            brain = _entMan.SpawnAtPosition("AiInterfaceCube", Pair.TestMap!.GridCoords);
+            Assert.That(_containers.Insert(brain, slot));
 
-            var ai = _entMan.SpawnAtPosition("StationAiBrain", Pair.TestMap!.GridCoords);
-            var mind = PutPlayerIn(players[0], ai);
-            _minds.TransferTo(mind.Owner, chassis, mind: mind.Comp);
+            _entMan.AddComponent<GhostTakeoverAvailableComponent>(chassis);
+            _entMan.AddComponent<GhostRoleComponent>(chassis);
+            Assert.That(IsOffered(chassis));
+
+            var core = _entMan.SpawnAtPosition("PlayerStationAi", Pair.TestMap!.GridCoords);
+            ai = _entMan.SpawnAtPosition("StationAiBrainConstructed", Pair.TestMap!.GridCoords);
+            Assert.That(_containers.TryGetContainer(core, StationAiCoreComponent.Container, out var coreContainer));
+            Assert.That(_containers.Insert(ai, coreContainer!));
+            PutPlayerIn(players[0], ai);
+        });
+        await Step(() =>
+        {
+            _entMan.EventBus.RaiseLocalEvent(ai, new AIShuntActionEvent { Target = chassis, Performer = ai, IgnoreCameraView = true });
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
+            Assert.That(IsOffered(chassis), Is.False);
+        });
+        await Step(() =>
+        {
+            _entMan.EventBus.RaiseLocalEvent(chassis, new AIUnShuntActionEvent { Performer = chassis });
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(ai));
+            Assert.That(IsOffered(chassis), "The AI only borrowed the borg.");
             Assert.That(IsOffered(brain), Is.False);
+        });
+    }
 
-            _minds.TransferTo(mind.Owner, ai, mind: mind.Comp);
-            Assert.That(IsOffered(brain), Is.EqualTo(offered));
+    /// <summary>
+    /// A player who moves to an unrelated borg has left the first one, even though both are borgs.
+    /// </summary>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task MovingToAnotherBorgOffersFirstBorg(bool chassisRole)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg("StationBorgiChassis");
+        var offered = chassisRole ? chassis : brain;
+
+        await Step(() =>
+        {
+            if (chassisRole)
+            {
+                _entMan.AddComponent<GhostTakeoverAvailableComponent>(chassis);
+                _entMan.AddComponent<GhostRoleComponent>(chassis);
+            }
+
+            Assert.That(Take(players[0], offered));
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
+        });
+        await Step(() =>
+        {
+            var other = _entMan.SpawnAtPosition("PlayerBorgBattery", Pair.TestMap!.GridCoords);
+            Assert.That(_minds.TryGetMind(chassis, out var mindId, out var mind));
+            _minds.TransferTo(mindId, other, mind: mind);
+
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(other));
+            Assert.That(IsOffered(offered), "The first borg was left for good.");
+        });
+    }
+
+    /// <summary>
+    /// Taking the organic brain out of an MMI takes its player along, so the empty MMI must not be offered.
+    /// </summary>
+    [Test]
+    public async Task EmptiedMmiIsNotOffered()
+    {
+        var (players, _, _) = await SetupBorg(BorgProtoId);
+
+        await Step(() =>
+        {
+            var mmi = _entMan.SpawnAtPosition(BrainProtoId, Pair.TestMap!.GridCoords);
+            var organ = _entMan.SpawnAtPosition("OrganHumanBrain", Pair.TestMap!.GridCoords);
+            var slot = _entMan.GetComponent<MMIComponent>(mmi).BrainSlot.ContainerSlot!;
+            Assert.That(_containers.Insert(organ, slot));
+
+            var mind = PutPlayerIn(players[0], mmi);
+            _borgs.OpenGhostRole(mmi, mind.Owner, mind.Comp);
+            Assert.That(Take(players[1], mmi));
+
+            Assert.That(_containers.Remove(organ, slot));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(organ));
+            Assert.That(IsOffered(mmi), Is.False);
+
+            Assert.That(_containers.Insert(organ, slot));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(mmi));
+            Assert.That(IsOffered(mmi), Is.False);
         });
     }
 
@@ -587,10 +670,7 @@ public sealed class BorgGhostRoleTest : GameTest
     {
         var (players, chassis, brain) = await SetupFilledBorg(OneTimeBorgProtoId);
 
-        await Step(() =>
-        {
-            Assert.That(Take(players[0], chassis));
-        });
+        await Step(() => Assert.That(Take(players[0], chassis)));
         await Step(() =>
         {
             Ghost(players[0]);

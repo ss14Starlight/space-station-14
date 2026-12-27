@@ -51,20 +51,9 @@ public sealed partial class GhostRoleSystem
     {
         if (!HasComp<BorgChassisComponent>(ent)
             || TerminatingOrDeleted(ent)
+            || IsMindMovingWithinBorg(ent, args.TransferEntity)
             || !TryGetOtherBorgHalf(ent, out var brain))
             return;
-
-        // The brain is still installed, so this is a station AI going back to its core.
-        // Only resume a role that its visit interrupted, don't switch on a brain that was off.
-        if (IsMindMovingWithinBorg(ent, args.TransferEntity))
-        {
-            if (TryComp<GhostRoleComponent>(brain, out var interrupted)
-                && !interrupted.Taken
-                && HasComp<GhostTakeoverAvailableComponent>(brain))
-                RegisterGhostRole((brain.Value, interrupted));
-
-            return;
-        }
 
         // A role on the chassis decides for itself whether to reopen.
         if (HasComp<GhostRoleComponent>(ent) && HasComp<GhostTakeoverAvailableComponent>(ent))
@@ -160,7 +149,7 @@ public sealed partial class GhostRoleSystem
             return false;
 
         return _mindSystem.TryGetMind(uid, out _, out _)
-            || TryGetOtherBorgHalf(uid, out var other) && _mindSystem.TryGetMind(other.Value, out _, out _);
+            || (TryGetOtherBorgHalf(uid, out var other) && _mindSystem.TryGetMind(other.Value, out _, out _));
     }
 
     private bool IsBorgBroken(EntityUid chassis)
@@ -179,13 +168,24 @@ public sealed partial class GhostRoleSystem
     }
 
     /// <summary>
-    /// Whether a mind is only moving between a chassis, a borg brain or the organic brain inside an MMI.
+    /// Whether a mind is only moving between a chassis and its own brain, or between an MMI and its own organic brain.
     /// </summary>
     private bool IsMindMovingWithinBorg(EntityUid from, EntityUid? to)
-        => to is { } target && IsBorgMindHolder(from) && IsBorgMindHolder(target);
+    {
+        if (to is not { } target)
+            return false;
 
-    private bool IsBorgMindHolder(EntityUid uid)
-        => HasComp<BorgChassisComponent>(uid) || HasComp<BorgBrainComponent>(uid) || HasComp<BrainComponent>(uid);
+        // The brain was just installed.
+        if ((TryGetOtherBorgHalf(from, out var other) && other == target)
+            || (TryComp<MMIComponent>(target, out var targetMmi) && targetMmi.BrainSlot.Item == from))
+            return true;
+
+        // The brain was just taken out, so its slot is already empty and it isn't installed anywhere else.
+        if (TryComp<BorgChassisComponent>(from, out var chassis))
+            return chassis.BrainEntity == null && HasComp<BorgBrainComponent>(target) && !TryGetOtherBorgHalf(target, out _);
+
+        return TryComp<MMIComponent>(from, out var mmi) && mmi.BrainSlot.Item == null && HasComp<BrainComponent>(target);
+    }
 
     /// <summary>
     /// Gets the brain installed in a chassis, or the chassis that a brain is installed in.
