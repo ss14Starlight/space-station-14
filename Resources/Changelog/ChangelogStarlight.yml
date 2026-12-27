@@ -1,32 +1,4 @@
 Entries:
-- author: Floximo
-  changes:
-  - message: Secure Terminal Escape pod unlock delay changed from 90 to 60 seconds.
-    type: Tweak
-  id: 411264
-  time: '2026-12-09T06:55:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7767
-- author: Floximo
-  changes:
-  - message: Secure Terminal Escape pod unlock now announces that it will take a minute until the escape pods are ready for launch.
-    type: Fix
-  id: 411265
-  time: '2026-12-09T06:55:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7767
-- author: Medtronic
-  changes:
-  - message: Combat Shotgun shell storage is no longer painted on.
-    type: Add
-  id: 411266
-  time: '2026-12-09T07:38:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7625
-- author: Medtronic
-  changes:
-  - message: Combat Shotgun sprite now reflects shell count.
-    type: Tweak
-  id: 411267
-  time: '2026-12-09T07:38:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7625
 - author: Hartlys
   changes:
   - message: Brigmedic Hardsuit sprite for Vox.
@@ -2799,4 +2771,32 @@ Entries:
   id: 411663
   time: '2026-12-27T00:28:37.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7922
+- author: Rinary
+  changes:
+  - message: Readded gygax and durand.
+    type: Add
+  id: 411664
+  time: '2026-12-27T06:29:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7912
+- author: Rinary
+  changes:
+  - message: Readded weapons and combat support for mechs on new mechs system with some old weapons like firedart, scattershot.
+    type: Add
+  id: 411665
+  time: '2026-12-27T06:29:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7912
+- author: Rinary
+  changes:
+  - message: Readded mining drill for mechs, however it's work was changed, now it works just like drill from ss13 tg, i.e. breaks all stones in 3x3 radius + breaks rocks when you're colliding with them while drill selected.
+    type: Add
+  id: 411666
+  time: '2026-12-27T06:29:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7912
+- author: Cloudzvv
+  changes:
+  - message: Changed rigged gloves cost to 1 TC and changed stamina damage factor from 2 to 3.5.
+    type: Tweak
+  id: 411667
+  time: '2026-12-27T08:19:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7857
 Order: -1

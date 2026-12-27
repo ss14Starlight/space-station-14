@@ -1,0 +1,16 @@
+- type: !PartialOnly guideEntry
+  id: DefaultRuleset
+  color: "#D69949" # Advanced cargolight
+  priority: 2
+
+- type: !PartialOnly guideEntry
+  id: CoreRuleset
+  color: "#D69949" # Advanced cargolight
+
+- type: !PartialOnly guideEntry
+  id: StandardRuleset
+  color: "#D69949" # Advanced cargolight
+
+- type: !PartialOnly guideEntry
+  id: MRPRuleset
+  color: "#D69949" # Advanced cargolight
