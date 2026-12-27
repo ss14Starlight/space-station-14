@@ -63,7 +63,7 @@ public sealed partial class HellportalSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAnchorChange(Entity<HellportalComponent> entity, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored)
+        if (!args.Anchored && !args.Reanchoring) // Starlight-edit
         {
             QueueDel(entity);
         }

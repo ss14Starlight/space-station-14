@@ -29,6 +29,8 @@
         - id: AuthorCircuitBoard
         - id: PuppetmasterCircuitBoard
         - id: LighthouseCircuitBoard
+        - id: DreamerCircuitBoard
+        - id: NihilistCircuitBoard
 
 - type: entity
   id: CrateStarterXenobiology

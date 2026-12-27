@@ -18,6 +18,7 @@
   - RipleyCentralElectronics
   - RipleyPeripheralsElectronics
   - MechEquipmentClamp
+  - MechEquipmentDrill
   - BorgModuleAdvancedLoading
   radioChannels:
   - Supply

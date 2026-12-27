@@ -337,6 +337,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         {
             weaponUid = gloves.Value;
             melee = glovesMelee;
+            if (!melee.MustBeUnEquippedToUse) // Starlight edit - Check if worn gloves can be used as weapon, or only for slaps
             return true;
         }
 

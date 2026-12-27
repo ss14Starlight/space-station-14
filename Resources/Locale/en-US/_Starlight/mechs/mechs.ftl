@@ -30,3 +30,14 @@ mech-clamp-popup-cannot-grab = Clamp can't grab { THE($target) }.
 mech-clamp-popup-full = The cargo hold is full.
 mech-clamp-popup-squeeze = { CAPITALIZE(THE($mech)) } squeezes { THE($target) } with its clamp!
 mech-clamp-examine-cargo = Cargo hold: [color=yellow]{ $count }/{ $max }[/color].
+
+mech-examine-armor = Armor (damage taken): front [color=yellow]{ $front }%[/color], sides [color=yellow]{ $side }%[/color], back [color=yellow]{ $back }%[/color].
+
+construction-graph-tag-gygax-central-control-module = Gygax central control module
+construction-graph-tag-gygax-peripherals-control-module = Gygax peripherals control module
+construction-graph-tag-gygax-targeting-control-module = Gygax targeting control module
+construction-graph-tag-gygax-armor-plates = Gygax armor plates
+construction-graph-tag-durand-central-control-module = Durand central control module
+construction-graph-tag-durand-peripherals-control-module = Durand peripherals control module
+construction-graph-tag-durand-targeting-control-module = Durand targeting control module
+construction-graph-tag-durand-armor-plates = Durand armor plates
