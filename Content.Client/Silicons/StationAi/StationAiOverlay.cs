@@ -56,13 +56,9 @@ public sealed partial class StationAiOverlay : Overlay
         ZIndex = (int)Content.Shared.DrawDepth.DrawDepth.CyberspaceOverlays; // Starlight: above all normal DrawDepths (max=13), below CyberspaceObjects (100)
         _cyberspaceRenderer = new CyberspaceNavMapRenderer(_proto); // Starlight
         _cfg.OnValueChanged(CCVars.DisableAiStatic, OnAiStaticChanged, invokeImmediately: true);
-
     }
 
-    private void OnAiStaticChanged(bool toggle)
-    {
-        _activeShader = toggle ? CameraStaticAccessibleShader : CameraStaticShader;
-    }
+    private void OnAiStaticChanged(bool toggle) => _activeShader = toggle ? CameraStaticAccessibleShader : CameraStaticShader;
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -187,6 +183,14 @@ public sealed partial class StationAiOverlay : Overlay
             worldHandle.RenderInRenderTarget(res.StaticTexture!,
             () =>
             {
+                // Starlight start
+                if (navMap != null)
+                {
+                    _cyberspaceRenderer.Draw(worldHandle, matty);
+                    return;
+                }
+                // Starlight end
+
                 worldHandle.SetTransform(invMatrix);
                 var shader = _proto.Index(_activeShader).Instance();
                 worldHandle.UseShader(shader);
@@ -225,6 +229,7 @@ public sealed partial class StationAiOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
+        _cfg.UnsubValueChanged(CCVars.DisableAiStatic, OnAiStaticChanged); // Starlight
         _resources.Dispose();
 
         base.DisposeBehavior();

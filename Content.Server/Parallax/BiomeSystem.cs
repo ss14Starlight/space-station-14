@@ -51,7 +51,6 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     [Dependency] private EntityQuery<BiomeComponent> _biomeQuery = default!;
     [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
 
     private readonly HashSet<EntityUid> _handledEntities = new();
     private const float DefaultLoadRange = 16f;
@@ -335,7 +334,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         // Get chunks in range
         foreach (var pSession in Filter.GetAllPlayers(_playerManager))
         {
-            if (_xformQuery.TryGetComponent(pSession.AttachedEntity, out var xform) &&
+            if (TryComp<TransformComponent>(pSession.AttachedEntity, out var xform) && // Starlight
                 _handledEntities.Add(pSession.AttachedEntity.Value) &&
                  _biomeQuery.TryGetComponent(xform.MapUid, out var biome) &&
                 biome.Enabled &&
@@ -354,7 +353,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             foreach (var viewer in pSession.ViewSubscriptions)
             {
                 if (!_handledEntities.Add(viewer) ||
-                    !_xformQuery.TryGetComponent(viewer, out xform) ||
+                    !TryComp(viewer, out xform) || // Starlight
                     !_biomeQuery.TryGetComponent(xform.MapUid, out biome) ||
                     !biome.Enabled ||
                     !CanLoad(viewer))
@@ -820,7 +819,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                 var ent = Spawn(entPrototype, _mapSystem.GridTileToLocal(gridUid, grid, indices));
 
                 // At least for now unless we do lookups or smth, only work with anchoring.
-                if (_xformQuery.TryGetComponent(ent, out var xform) && !xform.Anchored)
+                if (TryComp(ent, out TransformComponent? xform) && !xform.Anchored) // Starlight
                 {
                     _transform.AnchorEntity((ent, xform), (gridUid, grid), indices);
                 }

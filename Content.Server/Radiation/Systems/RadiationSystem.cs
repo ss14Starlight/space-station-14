@@ -19,7 +19,7 @@ public sealed partial class RadiationSystem : SharedRadiationSystem
     [Dependency] private EntityQuery<RadiationReceiverComponent> _receiverQuery = default!;
     [Dependency] private EntityQuery<RadiationBlockingContainerComponent> _blockerQuery = default;
     [Dependency] private EntityQuery<RadiationGridResistanceComponent> _resistanceQuery = default;
-    [Dependency] private EntityQuery<MapGridComponent> _gridQuery; // Starlight
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!; // Starlight
 
     private float _accumulator;
 

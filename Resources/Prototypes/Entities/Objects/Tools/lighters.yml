@@ -4,13 +4,6 @@
   id: BaseLighter
   name: basic lighter
   components:
-  - type: SurgeryTool
-  - type: Cautery
-    successRate: 0.1
-    startSound:
-      path: /Audio/_Starlight/Medical/Surgery/cautery1.ogg
-    endSound:
-      path: /Audio/_Starlight/Medical/Surgery/cautery2.ogg
   - type: IgnitionSource
     ignited: false
   - type: ItemToggle
@@ -104,19 +97,12 @@
         shader: unshaded
   - type: Item
     sprite: Objects/Tools/Lighters/lighters.rsi
-  - type: Tag
-    tags:
-      - Lighters # SL
-  # Starlight-start: Vending Machines Prices
-  - type: ItemPrice
-    priceCategory: cigaretes
-  # Starlight-end
 
 - type: entity
   parent: Lighter
   id: CheapLighter
   name: cheap lighter
-  description: "A dangerously inexpensive plastic lighter. Don't burn your thumb!"
+  description: A dangerously inexpensive plastic lighter. Don't burn your thumb!
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/lighters.rsi
@@ -182,7 +168,7 @@
 
 - type: entity
   abstract: true
-  parent: [SolutionToolWelderMini, BaseLighter] # Starlight
+  parent: [SolutionToolWelderMini, BaseLighter]
   id: BaseBrandedLighter
   components:
   - type: ItemToggle
@@ -293,8 +279,8 @@
 - type: entity
   parent: [BaseBrandedLighter, BaseSyndicateContraband]
   id: SyndicateFlippo
-  name: blood-red flippo # Starlight-edit
-  description: "A 'Valid' choice in lighters. Contains no copper. Causes nasty burns if mishandled."
+  name: Blood-red flippo
+  description: A 'Valid' choice in lighters. Contains no copper.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/syndielighter.rsi
@@ -304,7 +290,7 @@
     color: green
 
 - type: entity
-  parent: [BaseBrandedLighter, BaseSyndicateContraband, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseSyndicateContraband]
   id: CybersunFlippo
   name: CyberSun Flippo
   description: A sleek black and magenta flippo lighter, bearing the logo and iconography of CyberSun Industries.
@@ -317,10 +303,10 @@
     color: magenta
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseSyndicateContraband]
   id: InterdyneFlippo
-  name: Interdyne flippo # Starlight-edit
-  description: "A deep blue flippo lighter, decorated with the logo of Interdyne Pharmaceuticals' 'Gene Clean' clinics. Become the master of your own cigarette."
+  name: Interdyne Flippo
+  description: A deep blue flippo lighter, decorated with the logo of Interdyne Pharmaceuticals' 'Gene Clean' clinics. Become the master of your own cigarette.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/interdyne.rsi
@@ -334,7 +320,7 @@
     color: cyan
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter]
   id: NanotrasenFlippo
   name: Nanotrasen Flippo
   description: A navy blue luxury flippo, generally handed out to loyal heads of staff instead of a pay raise. Fueled with liquid plasma.
@@ -378,13 +364,13 @@
   - type: Tool
     useSound:
       collection: Welder
-    qualities: [ Welding ]
+    qualities: Welding
   - type: Lock
   - type: AccessReader
     access: [["CentralCommand"]]
 
 - type: entity
-  parent: [BaseBrandedLighter, BaseMajorContraband, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseMajorContraband]
   id: SpiderclanFlippo
   name: Spider-Clan lighter
   description: A high tech jet lighter, engineered to function even in deep space. Runs on a tiny microfusion cell.
@@ -400,7 +386,7 @@
     color: green
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseSyndicateContraband]
   id: WaffleCoFlippo
   name: Waffle Co. flippo
   description: A robust mass produced lighter. The Waffle Co. logo turns the spark wheel when pushed up, minimising risk of lighter burns for even the most inept user.
@@ -413,7 +399,7 @@
     color: brown
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter]
   id: HonkCoFlippo
   name: Honk Co. flippo
   description: A gag lighter hidden inside of a banana peel. Produced by Honk Co.
@@ -445,7 +431,6 @@
     tags:
     - DonkPocket
     - Meat
-    - Lighters #SL
   - type: SolutionManager
     solutions:
     - SolutionFoodDonkpocketWarm

@@ -9,7 +9,7 @@ using Content.Client.UserInterface.Systems.Hands.Controls;
 using Content.Client.Verbs.UI;
 using Content.Shared.CCVar;
 using Content.Shared.Clothing.Components;
-using Content.Shared.Contraband;
+using Content.Shared._Blimpuf.Contraband;
 using Content.Shared.Cuffs;
 using Content.Shared.Ensnaring;
 using Content.Shared.Ensnaring.Components;
@@ -244,8 +244,10 @@ namespace Content.Client.Inventory
             button.Pressed += SlotPressed;
 
             var heldEntity = _hands.GetHeldItem(ent.AsNullable(), handId);
+            var originalItem = heldEntity; // Starlight, keep the real item for admin overlays.
             if (EntMan.TryGetComponent<VirtualItemComponent>(heldEntity, out var virt))
             {
+                originalItem = virt.BlockingEntity; // Starlight
                 button.Blocked = true;
                 if (_cuffable.TryGetAllCuffs(Owner, out var cuffs) && cuffs.Contains(virt.BlockingEntity))
                     button.BlockedRect.MouseFilter = MouseFilterMode.Ignore;
@@ -266,7 +268,7 @@ namespace Content.Client.Inventory
 
             _strippingMenu!.HandsContainer.AddChild(button);
 
-            UpdateEntityIcon(button, heldEntity);
+            UpdateEntityIcon(button, heldEntity, originalItem); // Starlight
 
             LayoutContainer.SetPosition(button, new Vector2i(_handCount, 0) * (SlotControl.DefaultButtonSize + ButtonSeparation));
             _handCount++;
@@ -332,7 +334,7 @@ namespace Content.Client.Inventory
 
             _strippingMenu!.InventoryContainer.AddChild(button);
 
-            UpdateEntityIcon(button, entity);
+            UpdateEntityIcon(button, entity, container.ContainedEntity); // Starlight
 
             LayoutContainer.SetPosition(button, slotDef.StrippingWindowPos * (SlotControl.DefaultButtonSize + ButtonSeparation));
             if (slotDef.StrippingWindowPos.X > _inventoryDimensions.X)
@@ -341,7 +343,7 @@ namespace Content.Client.Inventory
                 _inventoryDimensions = new Vector2i(_inventoryDimensions.X, slotDef.StrippingWindowPos.Y);
         }
 
-        private void UpdateEntityIcon(SlotControl button, EntityUid? entity)
+        private void UpdateEntityIcon(SlotControl button, EntityUid? entity, EntityUid? originalItem = null) // Starlight
         {
             // Hovering, highlighting & storage are features of general hands & inv GUIs. This UI just re-uses these because I'm lazy.
             button.ClearHover();
@@ -363,12 +365,16 @@ namespace Content.Client.Inventory
 
             button.SetEntity(viewEnt);
 
-            if (_admin.IsAdmin() && _isAdminView && EntMan.HasComponent<ChameleonClothingComponent>(entity))
+            if (!_admin.IsAdmin() || !_isAdminView) // Starlight, needed for moffstation's hidden items to display correctly in admin view.
+                return; // Starlight
+
+            var item = originalItem ?? entity.Value; // Starlight
+            if (EntMan.HasComponent<ChameleonClothingComponent>(item))
             {
                 button.AddAdminOverlay(_chameleonClothingTexturePath, _chameleonColor);
             }
 
-            if (_admin.IsAdmin() && _isAdminView && _contraband.IsContraband(entity.Value, Owner, out var contraProtoId))
+            if (_contraband.IsContraband(item, Owner, out var contraProtoId)) // Starlight
             {
                 button.AddAdminOverlay(_contrabandTexturePath, _proto.Index(contraProtoId).Color);
             }

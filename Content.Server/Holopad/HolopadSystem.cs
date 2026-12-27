@@ -502,6 +502,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
     public void UpdateAllUIStates()
     {
+        List<HolopadUiContact>? contacts = null; // Starlight, share one snapshot across all open menus.
         var querySources = AllEntityQuery<HolopadComponent, TelephoneComponent, UserInterfaceComponent>();
         while (querySources.MoveNext(out var uid, out var holopad, out var telephone, out var ui))
         {
@@ -510,7 +511,8 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             if (!_userInterfaceSystem.IsUiOpen((uid, ui), uiKey))
                 continue;
 
-            UpdateUIState((uid, holopad), telephone);
+            contacts ??= BuildHolopadUiContacts(); // Starlight
+            UpdateHolopadUIState((uid, holopad), telephone, Transform(uid), contacts); // Starlight
         }
     }
 

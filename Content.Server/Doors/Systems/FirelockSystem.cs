@@ -53,7 +53,6 @@ namespace Content.Server.Doors.Systems
 
             _accumulatedTicks = 0;
 
-
             var query = EntityQueryEnumerator<FirelockComponent, DoorComponent>();
             while (query.MoveNext(out var uid, out var firelock, out var door))
             {
@@ -135,9 +134,10 @@ namespace Content.Server.Doors.Systems
         }
 
         public (bool Pressure, bool Fire) CheckPressureAndFire(
-        EntityUid uid,
-        FirelockComponent firelock,
-        AirtightComponent airtight)
+            EntityUid uid,
+            FirelockComponent firelock,
+            AirtightComponent airtight,
+            bool checkEvenIfOpen = false) // Starlight, Funky open-door pressure check
         {
             if (!checkEvenIfOpen && !airtight.AirBlocked) // Funky change
                 return (false, false);

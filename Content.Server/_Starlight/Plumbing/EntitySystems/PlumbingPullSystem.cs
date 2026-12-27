@@ -27,13 +27,7 @@ public sealed partial class PlumbingPullSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionSystem = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
-    private EntityQuery<PlumbingOutletComponent> _outletQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _outletQuery = GetEntityQuery<PlumbingOutletComponent>();
-    }
+    [Dependency] private EntityQuery<PlumbingOutletComponent> _outletQuery = default!;
 
     /// <summary>
     ///     Pulls all allowed reagents from outlets on a plumbing network into a destination solution.

@@ -16,9 +16,6 @@ public sealed partial class RadiationSystem
     [Dependency] private IParallelManager _parallel = default!;
     [Dependency] private IGameTiming _gameTiming = default!; // Funkystation: Funky atmos - /tg/ gases
 
-    [Dependency] private EntityQuery<RadiationReceiverComponent> _receiverQuery = default!;
-
-    private EntityQuery<TransformComponent> _xformQuery; // Funkystation: Funky atmos - /tg/ gases
     private readonly B2DynamicTree<EntityUid> _sourceTree = new();
     private readonly Dictionary<EntityUid, SourceData> _sourceDataMap = new();
     private readonly List<EntityUid> _activeReceivers = new();
@@ -27,9 +24,6 @@ public sealed partial class RadiationSystem
 
     private void InitializeStarlight()
     {
-        _gridQuery = GetEntityQuery<MapGridComponent>(); //FunkyStation
-        _xformQuery = GetEntityQuery<TransformComponent>(); // Funkystation: Funky atmos - /tg/ gases
-
         SubscribeLocalEvent<RadiationSourceComponent, ComponentStartup>(OnSourceStartup);
         SubscribeLocalEvent<RadiationSourceComponent, ComponentShutdown>(OnSourceShutdown);
         SubscribeLocalEvent<RadiationSourceComponent, MoveEvent>(OnSourceMove);

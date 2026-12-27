@@ -255,11 +255,6 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
             callerInfo.DeviceId = label.CurrentLabel;
         }
 
-        // Starlight begin - sanitize tags
-        callerInfo.Item1 = callerInfo.Item1?.Replace("[", @"\[");
-        callerInfo.Item2 = callerInfo.Item2?.Replace("]", @"\]");
-        // Starlight end
-
         receiver.Comp.LastCallerId = callerInfo; // This will be networked when the state changes
         receiver.Comp.LinkedTelephones.Add(source);
         receiver.Comp.Muted = options?.MuteReceiver == true;
@@ -542,12 +537,16 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     {
         var name = FormattedMessage.EscapeText(Identity.Name(messageSource, EntityManager));
 
-        foreach (var receiver in source.Comp.LinkedTelephones)
+        foreach (var receiverUid in source.Comp.LinkedTelephones)
         {
+            if (!TryComp<TelephoneComponent>(receiverUid, out var telephone))
+                continue;
+
+            var receiver = new Entity<TelephoneComponent>(receiverUid, telephone);
             if (!IsTelephonePowered(receiver) || !IsSourceConnectedToReceiver(source, receiver))
                 continue;
 
-            var speaker = receiver.Comp.Speaker != null ? receiver.Comp.Speaker.Value.Owner : receiver.Owner;
+            var speaker = telephone.Speaker ?? receiverUid;
 
             var wrappedMessage = Loc.GetString("chat-manager-entity-looc-wrap-message",
                 ("entityName", name),

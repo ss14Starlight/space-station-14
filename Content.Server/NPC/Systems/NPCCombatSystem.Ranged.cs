@@ -18,7 +18,6 @@ public sealed partial class NPCCombatSystem
     [Dependency] private EntityQuery<NPCSteeringComponent> _steeringQuery = default!;
     [Dependency] private EntityQuery<RechargeBasicEntityAmmoComponent> _rechargeQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
 
     // TODO: Don't predict for hitscan
     private const float ShootSpeed = 20f;
@@ -77,7 +76,7 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
-            if (!_xformQuery.TryGetComponent(comp.Target, out var targetXform) ||
+            if (!TryComp(comp.Target, out TransformComponent? targetXform) || // Starlight
                 !_physicsQuery.TryGetComponent(comp.Target, out var targetBody))
             {
                 comp.Status = CombatStatus.TargetUnreachable;

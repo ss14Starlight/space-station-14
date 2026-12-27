@@ -394,10 +394,9 @@ public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<Revolutiona
         if (!_mind.TryGetMind(ev.Target, out var mindId, out var mind) && !alwaysConvertible)
             return;
 
-        if (!HasComp<HumanoidProfileComponent>(ev.Target) &&
-            !alwaysConvertible ||
-            !_mobState.IsAlive(ev.Target) ||
-            !HasComp<RevolutionaryConverterComponent>(ev.Used))
+        if (IsAlreadyRevolutionary(ev.Target) || // Starlight, eligible targets are defined by the head revolutionary's lists
+            !_whitelistSystem.CheckBoth(ev.Target, comp.Blacklist, alwaysConvertible ? null : comp.Whitelist) || // Starlight
+            !_mobState.IsAlive(ev.Target))
         {
             return;
         }

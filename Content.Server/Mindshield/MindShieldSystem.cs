@@ -118,10 +118,5 @@ public sealed partial class MindShieldSystem : EntitySystem
     {
         args.Cancelled = true;
     }
-
-    private void OnAttemptConvert(Entity<MindShieldComponent> ent, ref AttemptConvertRevolutionaryEvent args)
-    {
-        args.Cancelled = true;
-    }
 }
 

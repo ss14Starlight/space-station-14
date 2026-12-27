@@ -8,6 +8,7 @@ using Content.Shared.Dragon;
 using Content.Shared.Gibbing;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
@@ -288,21 +289,20 @@ public sealed partial class DragonSystem : EntitySystem
             if (_mind.TryGetMind(dragonUid, out _, out var mind))
             {
                 foreach (var objId in mind.Objectives)
-            {
-                if (_objQuery.TryGetComponent(objId, out var obj))
                 {
-                    _carpRifts.ResetRifts(objId, obj);
-                    break;
+                    if (_carpRiftsConditionQuery.TryGetComponent(objId, out var obj))
+                    {
+                        _carpRifts.ResetRifts(objId, obj);
+                        break;
+                    }
                 }
             }
+
+            // We can't predict the rift being destroyed anyway so no point adding weakened to shared.
+            comp.WeakenedAccumulator = comp.WeakenedDuration;
+            _movement.RefreshMovementSpeedModifiers(dragonUid);
+            _popup.PopupEntity(Loc.GetString("carp-rift-destroyed"), dragonUid, dragonUid);
         }
         // Starlight edit End
-        // We can't predict the rift being destroyed anyway so no point adding weakened to shared.
-        comp.WeakenedAccumulator = comp.WeakenedDuration;
-        // Starlight edit Start
-        _movement.RefreshMovementSpeedModifiers(dragonUid);
-        _popup.PopupEntity(Loc.GetString("carp-rift-destroyed"), dragonUid, dragonUid);
-        // Starlight edit End
-        }
     }
 }

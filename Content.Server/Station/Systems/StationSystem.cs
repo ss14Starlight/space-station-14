@@ -206,7 +206,7 @@ public sealed partial class StationSystem : SharedStationSystem
             foreach (var midroundStation in midroundStations)
             {
                 // don't take uninitialized grids into account.
-                if (_xformQuery.TryGetComponent(midroundStation.Uid, out var xform))
+                if (TryComp(midroundStation.Uid, out TransformComponent? xform)) // Starlight
                 {
                     var mapSystem = _entitySystemManager.GetEntitySystem<MapSystem>();
                     if (!mapSystem.IsInitialized(xform.MapID)) continue;

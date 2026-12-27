@@ -276,7 +276,7 @@ public sealed partial class RevenantSystem
 
             //randomly opens some lockers and such.
             if (_entityStorageQuery.TryGetComponent(ent, out var entstorecomp))
-                _entityStorage.OpenStorage(ent, entstorecomp);
+                _entityStorage.OpenStorage((ent, entstorecomp)); // Starlight
 
             //chucks shit
             if (_itemQuery.HasComponent(ent) &&

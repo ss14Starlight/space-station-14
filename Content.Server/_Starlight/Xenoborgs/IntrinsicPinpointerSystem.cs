@@ -13,16 +13,8 @@ public sealed partial class IntrinsicPinpointerSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    private EntityQuery<TransformComponent> _xformQuery;
-
     private float _updateAccumulator;
     private const float UpdateInterval = 0.25f;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _xformQuery = GetEntityQuery<TransformComponent>();
-    }
 
     public override void Update(float frameTime)
     {
@@ -61,7 +53,7 @@ public sealed partial class IntrinsicPinpointerSystem : EntitySystem
             return;
         }
 
-        if (!_xformQuery.TryGetComponent(target.Value, out var targetXform))
+        if (!TryComp(target.Value, out TransformComponent? targetXform))
             return;
 
         var targetPos   = _transform.GetWorldPosition(targetXform);
@@ -88,7 +80,7 @@ public sealed partial class IntrinsicPinpointerSystem : EntitySystem
         {
             if (otherUid == uid)
                 continue;
-            if (!_xformQuery.TryGetComponent(otherUid, out var otherXform))
+            if (!TryComp(otherUid, out TransformComponent? otherXform))
                 continue;
 
             var dist = (_transform.GetWorldPosition(otherXform) - selfPos).LengthSquared();

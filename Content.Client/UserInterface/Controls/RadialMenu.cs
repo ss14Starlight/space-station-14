@@ -246,14 +246,14 @@ public abstract class RadialMenuButtonBase : BaseButton
     /// <inheritdoc />
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
-        if (args.Function.IsClickOrAltClick())
+        if (args.Function.IsClickOrAltClick() || (AllowRightClick && args.Function == EngineKeyFunctions.UIRightClick)) // Starlight
             base.KeyBindUp(args);
     }
 
     /// <inheritdoc />
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
-        if (args.Function.IsClickOrAltClick())
+        if (args.Function.IsClickOrAltClick() || (AllowRightClick && args.Function == EngineKeyFunctions.UIRightClick)) // Starlight
             base.KeyBindDown(args);
     }
 }

@@ -1,5 +1,6 @@
 using Content.Shared.Item;
 using Content.Shared.Tag;
+using Content.Shared.Tools.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Whitelist;
@@ -9,10 +10,7 @@ public sealed partial class EntityWhitelistSystem
     /// <summary>
     /// Checks whether a given EntProtoId satisfies a whitelist.
     /// </summary>
-    public bool IsValid(EntityWhitelist list, [ForbidLiteral] EntProtoId protoId)
-    {
-        return IsValid(list, _proto.Index(protoId));
-    }
+    public bool IsValid(EntityWhitelist list, [ForbidLiteral] EntProtoId protoId) => IsValid(list, _proto.Index(protoId));
 
     /// <summary>
     /// Checks whether a given EntityPrototype satisfies a whitelist.
@@ -35,11 +33,25 @@ public sealed partial class EntityWhitelistSystem
             }
         }
 
-        if (list.Sizes != null && prototype.TryGetComponent(_itemComponentName, out ItemComponent? itemComp))
+        if (list.Sizes != null && prototype.TryComp<ItemComponent>(out var itemComp, Factory)) // Starlight
         {
             if (list.Sizes.Contains(itemComp.Size))
                 return true;
         }
+
+        // Starlight start
+        if (list.ToolQualities is { } qualities)
+        {
+            prototype.TryComp<ToolComponent>(out var tool, Factory);
+            if (list.RequireAll)
+            {
+                if (tool == null || !qualities.IsSubsetOf(tool.Qualities))
+                    return false;
+            }
+            else if (tool != null && qualities.Overlaps(tool.Qualities))
+                return true;
+        }
+        // Starlight end
 
         if (list.Tags != null && prototype.TryGetComponent(_tagComponentName, out TagComponent? tagComp))
         {

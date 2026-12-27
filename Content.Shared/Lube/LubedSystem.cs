@@ -33,6 +33,9 @@ public sealed partial class LubedSystem : EntitySystem
 
     private void OnHandPickUp(Entity<LubedComponent> ent, ref BeforeGettingEquippedHandEvent args)
     {
+        if (args.Cancelled || ent.Comp.SlipsLeft <= 0) // Starlight
+            return;
+
         var user = args.User;
 
         // Throwing is not predicted yet, so we don't want to predict setting the coordinates either, or it will look weird.

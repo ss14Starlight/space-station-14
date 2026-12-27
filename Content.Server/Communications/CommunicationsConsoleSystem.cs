@@ -284,7 +284,7 @@ namespace Content.Server.Communications
             }
 
             // Starlight BEGIN
-            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
+            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob, forLogging: false);
             RaiseLocalEvent(tryGetIdentityShortInfoEvent);
             var author = tryGetIdentityShortInfoEvent.Title;
             // Starlight END

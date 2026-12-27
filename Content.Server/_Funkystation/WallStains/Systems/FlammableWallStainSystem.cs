@@ -167,7 +167,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
             }
 
             if (!_stainQuery.TryComp(uid, out var currentStain)
-                || !_xformQuery.TryComp(uid, out var currentXform))
+                || !TryComp(uid, out TransformComponent? currentXform))
             {
                 Extinguish((uid, currentFireComp));
                 continue;
