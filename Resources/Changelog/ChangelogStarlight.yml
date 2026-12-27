@@ -1,60 +1,4 @@
 Entries:
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Added crafting recipes for the straight, bend, t-junction, fourway and manifold fluid ducts.
-    type: Add
-  id: 411250
-  time: '2026-12-08T19:58:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7731
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Added uncrafting recipes for the straight, bend, t-junction, fourway and manifold fluid ducts.
-    type: Add
-  id: 411251
-  time: '2026-12-08T19:58:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7731
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Ducts now cost/give back one plastic when crafted/uncrafted.
-    type: Add
-  id: 411252
-  time: '2026-12-08T19:58:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7731
-- author: Rinary
-  changes:
-  - message: Added vote menu button to lobby.
-    type: Add
-  id: 411253
-  time: '2026-12-08T20:24:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7727
-- author: Rinary
-  changes:
-  - message: Added extend lobby time vote type, now players can call it to vote for extending lobby time! Only 2 per one lobby.
-    type: Add
-  id: 411254
-  time: '2026-12-08T20:24:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7727
-- author: Rinary
-  changes:
-  - message: Reworked vote menu.
-    type: Tweak
-  id: 411255
-  time: '2026-12-08T20:24:59.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7727
-- author: Rinary
-  changes:
-  - message: Added new target icon, shown on humanoids for you if you have some objectives that target it, such as kill, teach a lesson or impersonate.
-    type: Add
-  id: 411256
-  time: '2026-12-08T20:25:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7755
-- author: redmushie
-  changes:
-  - message: (Space Mall) Change Distro/Waste layers to match docking port standard.
-    type: Tweak
-  id: 411257
-  time: '2026-12-08T21:02:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7756
 - author: redmushie
   changes:
   - message: (Space Mall) Route distro, waste and HV to every docking port.
@@ -2799,4 +2743,60 @@ Entries:
   id: 411649
   time: '2026-12-27T00:03:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7988
+- author: Phantomcreator42
+  changes:
+  - message: Added Dreamer Lawset.
+    type: Add
+  id: 411650
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: Added Nihilist Lawset.
+    type: Add
+  id: 411651
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: several new tailored ion laws have been added to ion storm outcomes.
+    type: Add
+  id: 411652
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: Both new lawsets are now present in the round start lawboard crate.
+    type: Tweak
+  id: 411653
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: pre-existing YOU MUST CHANGE YOUR LAWS ion law weight bumped up slightly.
+    type: Tweak
+  id: 411654
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: Both new lawsets have been added to ion storm lawset selection.
+    type: Tweak
+  id: 411655
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: crewsimov and ntdefault ion storm lawset selection weights have been swapped as NTdefault is the default lawset for starlight, not crewsimov.
+    type: Tweak
+  id: 411656
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
+- author: Phantomcreator42
+  changes:
+  - message: puppetmaster emag law behaviour improved.
+    type: Tweak
+  id: 411657
+  time: '2026-12-27T00:28:30.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7884
 Order: -1
