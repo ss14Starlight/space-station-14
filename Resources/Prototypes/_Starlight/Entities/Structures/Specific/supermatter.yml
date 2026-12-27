@@ -51,6 +51,10 @@
     damageContainer: StructuralInorganic
  # - type: LightningTarget  Tesla needs to interact too.
  #   priority: 1
+  - type: GuideHelp
+    guides:
+    - Supermatter
+    - Power
 
 
 - type: entity
@@ -111,6 +115,9 @@
       explosionType: Radioactive
       totalIntensity: 10
       tileBreakScale: 0.00001
+    - type: GuideHelp
+      guides:
+      - SupermatterDelamination
 
 - type: entity
   id: Cascad2

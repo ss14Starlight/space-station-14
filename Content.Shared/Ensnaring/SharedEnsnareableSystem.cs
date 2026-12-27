@@ -296,7 +296,10 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
 
         var target = entity.Comp.Ensnared.Value;
 
-        Container.Remove(entity.Owner, ensnareable.Container, force: true);
+        // Starlight-start
+        if (ensnareable.Container.Contains(ensnare))
+            Container.Remove(entity.Owner, ensnareable.Container, force: true);
+        // Starlight-end
 
         Dirty(entity.Comp.Ensnared.Value, ensnareable);
         entity.Comp.Ensnared = null;

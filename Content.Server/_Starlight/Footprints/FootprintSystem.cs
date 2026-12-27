@@ -74,7 +74,7 @@ public sealed partial class FootprintSystem : EntitySystem
 
     private void OnFootprintAnchorChanged(Entity<FootprintComponent> entity, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored && !args.Detaching)
+        if (!args.Anchored && !args.Detaching && !args.Reanchoring)
             QueueDel(entity.Owner);
     }
 
