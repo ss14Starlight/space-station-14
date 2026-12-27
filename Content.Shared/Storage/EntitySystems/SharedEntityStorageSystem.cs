@@ -302,11 +302,11 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
                 break;
         }
 
-        if (LifeStage(target) >= EntityLifeStage.MapInitialized) // stop mappers from serializing air in locker
-            TakeGas(target, target.Comp);
-
-        ModifyComponents(target, target.Comp);
-        _audio.PlayLocal(target.Comp.CloseSound, target, user);
+        if (LifeStage(uid) >= EntityLifeStage.MapInitialized) // stop mappers from serializing air in locker
+            TakeGas(uid, component);
+        ModifyComponents(uid, component);
+        if (_net.IsClient && _timing.IsFirstTimePredicted)
+            _audio.PlayPvs(component.CloseSound, uid);
 
         var afterev = new StorageAfterCloseEvent(user);
         RaiseLocalEvent(target, ref afterev);

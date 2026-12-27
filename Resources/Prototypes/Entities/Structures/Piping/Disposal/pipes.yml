@@ -196,8 +196,6 @@
   - type: Construction
     graph: DisposalPipe
     node: pipe
-    containers:
-    - DisposalTransit
 
 - type: entity
   id: DisposalTrunk
