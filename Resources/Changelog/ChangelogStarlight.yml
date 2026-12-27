@@ -1,11 +1,4 @@
 Entries:
-- author: Medtronic
-  changes:
-  - message: Combat Shotgun sprite now reflects shell count.
-    type: Tweak
-  id: 411267
-  time: '2026-12-09T07:38:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7625
 - author: Hartlys
   changes:
   - message: Brigmedic Hardsuit sprite for Vox.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411666
   time: '2026-12-27T06:29:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7912
+- author: Cloudzvv
+  changes:
+  - message: Changed rigged gloves cost to 1 TC and changed stamina damage factor from 2 to 3.5.
+    type: Tweak
+  id: 411667
+  time: '2026-12-27T08:19:34.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7857
 Order: -1
