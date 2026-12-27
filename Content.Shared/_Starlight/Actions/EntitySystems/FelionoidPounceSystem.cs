@@ -53,23 +53,25 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
 
     private static readonly TimeSpan _pounceTimeout = TimeSpan.FromSeconds(2);
-    private static readonly TimeSpan _pounceAttemptTirednessCost = TimeSpan.FromMinutes(2.5);
-    private static readonly TimeSpan _pounceKnockdownTirednessCost = TimeSpan.FromMinutes(2.5);
-    private static readonly TimeSpan _failedPounceStunDuration = TimeSpan.FromMilliseconds(500);
     private const float BasePounceChance = 1f;
     private const float HalfPounceChance = 0.5f;
 
     [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, FelionoidPounceComponent comp, ComponentStartup ev)
     {
-        if (float.IsNaN(comp.BaseChanceTargetWeight)
-            || float.IsInfinity(comp.BaseChanceTargetWeight)
-            || comp.BaseChanceTargetWeight < 0f
-            || float.IsNaN(comp.HalfChanceTargetWeight)
-            || float.IsInfinity(comp.HalfChanceTargetWeight)
+        if (!IsFiniteNonNegative(comp.BaseChanceTargetWeight)
+            || !IsFiniteNonNegative(comp.HalfChanceTargetWeight)
             || comp.HalfChanceTargetWeight <= comp.BaseChanceTargetWeight)
             throw new InvalidOperationException("Felionoid pounce target weights must be finite and non-negative, with halfChanceTargetWeight greater than baseChanceTargetWeight.");
+
+        if (!IsFiniteNonNegative(comp.PounceAttemptTirednessCost)
+            || !IsFiniteNonNegative(comp.PounceKnockdownTirednessCost)
+            || !IsFiniteNonNegative(comp.FailedPounceStunDuration))
+            throw new InvalidOperationException("Felionoid pounce tiredness costs and failed-pounce stun duration must be finite and non-negative.");
     }
+
+    private static bool IsFiniteNonNegative(float value)
+        => !float.IsNaN(value) && !float.IsInfinity(value) && value >= 0f;
 
     [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, FelionoidPounceComponent comp, MapInitEvent ev)
@@ -116,7 +118,7 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             return;
 
         ev.Handled = true;
-        AddPounceTiredness(uid, _pounceAttemptTirednessCost);
+        AddPounceTiredness(uid, TimeSpan.FromMinutes(comp.PounceAttemptTirednessCost));
     }
 
     [SubscribeLocalEvent]
@@ -177,11 +179,11 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
             || !_stun.TryKnockdown(target, knockdownDuration, force: false)
             || !KnockdownPouncer(pouncer, comp))
         {
-            StunPounceParticipants(pouncer, target);
+            StunPounceParticipants(pouncer, target, comp);
             return;
         }
 
-        AddPounceTiredness(pouncer, _pounceKnockdownTirednessCost);
+        AddPounceTiredness(pouncer, TimeSpan.FromMinutes(comp.PounceKnockdownTirednessCost));
     }
 
     private float GetWeightBasedPounceChance(EntityUid target, FelionoidPounceComponent comp)
@@ -222,10 +224,11 @@ public sealed partial class FelionoidPounceSystem : EntitySystem
         return physics.FixturesMass;
     }
 
-    private void StunPounceParticipants(EntityUid pouncer, EntityUid target)
+    private void StunPounceParticipants(EntityUid pouncer, EntityUid target, FelionoidPounceComponent comp)
     {
-        _stun.TryUpdateStunDuration(pouncer, _failedPounceStunDuration);
-        _stun.TryUpdateStunDuration(target, _failedPounceStunDuration);
+        var duration = TimeSpan.FromSeconds(comp.FailedPounceStunDuration);
+        _stun.TryUpdateStunDuration(pouncer, duration);
+        _stun.TryUpdateStunDuration(target, duration);
     }
 
     private bool CanKnockdownPouncer(EntityUid pouncer, TimeSpan duration)

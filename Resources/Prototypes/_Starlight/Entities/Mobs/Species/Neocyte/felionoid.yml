@@ -28,6 +28,9 @@
   - type: FelionoidPounce
     baseChanceTargetWeight: 70
     halfChanceTargetWeight: 115
+    pounceAttemptTirednessCost: 1.5
+    pounceKnockdownTirednessCost: 2
+    failedPounceStunDuration: 0.5
   - type: Tiredness
     sleepRecoveryMultiplier: 15
     severeTirednessMovementSpeedModifier: 0.95

@@ -40,6 +40,21 @@ public sealed partial class FelionoidPounceComponent : Component
     [DataField] public float StaminaCost = 20f;
 
     /// <summary>
+    /// The tiredness added when starting a pounce, in minutes.
+    /// </summary>
+    [DataField] public float PounceAttemptTirednessCost = 1.5f;
+
+    /// <summary>
+    /// The tiredness added after a successful knockdown, in minutes.
+    /// </summary>
+    [DataField] public float PounceKnockdownTirednessCost = 2f;
+
+    /// <summary>
+    /// How long both participants are stunned after a failed takedown, in seconds.
+    /// </summary>
+    [DataField] public float FailedPounceStunDuration = 0.5f;
+
+    /// <summary>
     /// The target physics weight at which the base pounce chance applies.
     /// </summary>
     [DataField] public float BaseChanceTargetWeight = 70f;
