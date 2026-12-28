@@ -24,7 +24,7 @@
       map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
       shader: unshaded
       visible: false
-    - state: mask-grey
+    - state: mask-gray # Starlight
       map: [ "enum.MaxPressureVisualLayers.Base" ]
       visible: false
   - type: Appearance
@@ -136,7 +136,7 @@
         volume: 1
   - type: GasPortable
   - type: MaxPressureVisuals
-    integrityMask: mask-grey
+    integrityMask: mask-gray # Starlight
   - type: GasCanister
     maxIntegrity: 15 # 5 times stronger than a gas tank
     integrity: 15
@@ -209,11 +209,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-yellow
+      - state: mask-storage # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-yellow
+      integrityMask: mask-storage # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -257,11 +257,11 @@
       map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
       shader: unshaded
       visible: false
-    - state: mask-grey
+    - state: mask-air # Starlight
       map: [ "enum.MaxPressureVisualLayers.Base" ]
       visible: false
   - type: MaxPressureVisuals
-    integrityMask: mask-grey
+    integrityMask: mask-air # Starlight
   - type: GasCanister
     air:
       volume: 1500
@@ -306,11 +306,11 @@
       map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
       shader: unshaded
       visible: false
-    - state: mask-blue
+    - state: mask-oxygen # Starlight
       map: [ "enum.MaxPressureVisualLayers.Base" ]
       visible: false
   - type: MaxPressureVisuals
-    integrityMask: mask-blue
+    integrityMask: mask-oxygen # Starlight
   - type: GasCanister
     air:
       volume: 1500
@@ -348,6 +348,18 @@
       - state: HoseAttachment  # Starlight
         visible: false
         map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-l_oxygen
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-l_oxygen
   # Starlight End
   - type: GasCanister
     air:
@@ -377,11 +389,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-red
+      - state: mask-nitrogen # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-red
+      integrityMask: mask-nitrogen # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -419,6 +431,18 @@
       - state: HoseAttachment  # Starlight
         visible: false
         map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-l_nitrogen
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-l_nitrogen
   # Starlight End
   - type: GasCanister
     air:
@@ -448,11 +472,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-black
+      - state: mask-carbon # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-black
+      integrityMask: mask-carbon # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -513,11 +537,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-orange
+      - state: mask-plasma # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-orange
+      integrityMask: mask-plasma # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -563,11 +587,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-green
+      - state: mask-tritium # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-green
+      integrityMask: mask-tritium # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -661,11 +685,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-greenys
+      - state: mask-ammonia # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-greenys
+      integrityMask: mask-ammonia # Starlight
     - type: GasCanister
       air:
         volume: 1500
@@ -711,11 +735,11 @@
         map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
         shader: unshaded
         visible: false
-      - state: mask-redws
+      - state: mask-nitrous_oxide # Starlight
         map: [ "enum.MaxPressureVisualLayers.Base" ]
         visible: false
     - type: MaxPressureVisuals
-      integrityMask: mask-redws
+      integrityMask: mask-nitrous_oxide # Starlight
     - type: GasCanister
       air:
         volume: 1500

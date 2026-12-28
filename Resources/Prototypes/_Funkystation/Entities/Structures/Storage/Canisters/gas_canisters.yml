@@ -7,6 +7,23 @@
   - type: Sprite
     layers:
     - state: bz # Starlight Edit: purple -> bz
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-bz
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-bz
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -43,6 +60,23 @@
   - type: Sprite
     layers:
     - state: healium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-healium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-healium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -79,6 +113,23 @@
   - type: Sprite
     layers:
     - state: nitrium # Starlight Edit: brown -> nitrium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-nitrium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-nitrium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -115,6 +166,23 @@
   - type: Sprite
     layers:
     - state: pluoxium # Starlight Edit: darkblue -> pluoxium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-pluoxium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-pluoxium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -151,6 +219,23 @@
   - type: Sprite
     layers:
     - state: hydrogen # Starlight Edit: white -> hydrogen
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-hydrogen
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-hydrogen
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -187,6 +272,23 @@
   - type: Sprite
     layers:
     - state: hyper_noblium # Starlight Edit: nob -> hyper_noblium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-hyper_noblium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-hyper_noblium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -223,6 +325,23 @@
   - type: Sprite
     layers:
     - state: proto_nitrate
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-proto_nitrate
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-proto_nitrate
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -259,6 +378,23 @@
   - type: Sprite
     layers:
     - state: zauker
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-zauker
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-zauker
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -295,6 +431,23 @@
   - type: Sprite
     layers:
     - state: halon
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-halon
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-halon
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -332,6 +485,23 @@
 
     layers:
     - state: helium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-helium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-helium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume
@@ -368,6 +538,23 @@
   - type: Sprite
     layers:
     - state: anti_noblium # Starlight Edit: antinob -> anti_noblium
+    # Starlight Start: Canister visual layers
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-anti_noblium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+    # Starlight End
+  - type: MaxPressureVisuals # Starlight
+    integrityMask: mask-anti_noblium
   - type: GasCanister
     gasMixture:
     # Starlight-start: Canister volume

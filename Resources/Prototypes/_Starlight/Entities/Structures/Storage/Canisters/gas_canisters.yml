@@ -6,6 +6,21 @@
   - type: Sprite
     layers:
     - state: ulnitranium
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-ulnitranium
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-ulnitranium
   - type: GasCanister
     gasMixture:
       volume: 1500
@@ -40,6 +55,21 @@
   - type: Sprite
     layers:
     - state: zxa
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-zxa
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-zxa
   - type: GasCanister
     gasMixture:
       volume: 1500
@@ -295,6 +325,21 @@
     sprite: _Starlight/Structures/Storage/canister.rsi
     layers:
     - state: rainbow
+    - state: HoseAttachment
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-rainbow
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-rainbow
   - type: GasCanister
     gasMixture:
       volume: 1500
