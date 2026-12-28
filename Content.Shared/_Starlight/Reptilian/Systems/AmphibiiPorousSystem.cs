@@ -155,7 +155,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
     private void OnEndCollide(Entity<AmphibiiPorousComponent> ent, ref EndCollideEvent args)
     {
-        if (ent.Comp.PuddleEntity != args.OtherEntity)
+        if (ent.Comp.PuddleEntity != args.OtherEntity && ent.Comp.SpraySolutionEntity != args.OtherEntity)
             return;
 
         var exists = Exists(args.OtherEntity);
@@ -163,19 +163,35 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         if (!_physicsQuery.TryComp(ent, out var body))
             return;
 
-        foreach (var entContact in _physics.GetContactingEntities(ent, body))
-        {
-            if (exists && entContact == args.OtherEntity)
-                continue;
+        if(ent.Comp.PuddleEntity == exists){
+            foreach (var entContact in _physics.GetContactingEntities(ent, body))
+            {
+                if (exists && entContact == args.OtherEntity)
+                    continue;
 
-            if (!_puddleQuery.HasComponent(entContact))
-                continue;
+                if (_puddleQuery.HasComponent(entContact)){
+                    ent.Comp.PuddleEntity = entContact;
+                    return; // New puddle found, no need to continue.
+                }else{
+                    continue;
+                }
+            }
+            ent.Comp.PuddleEntity = null;
+        }else if(ent.Comp.SpraySolutionEntity == exists){
+            foreach (var entContact in _physics.GetContactingEntities(ent, body))
+            {
+                if (exists && entContact == args.OtherEntity)
+                    continue;
 
-            ent.Comp.PuddleEntity = entContact;
-            return; // New puddle found, no need to continue.
+                if (HasComp<PorousAbsorbableVaporComponent>(args.OtherEntity)){
+                    ent.Comp.SpraySolutionEntity = entContact;
+                    return; // New Vapor found, no need to continue.
+                }else{
+                    continue;
+                }
+                ent.Comp.SpraySolutionEntity = null;
+            }
         }
-
-        ent.Comp.PuddleEntity = null;
         Dirty(ent);
     }
 
@@ -208,7 +224,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
         var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
-        var transferSolution = _solutionContainer.SplitSolution(vaporEntity.Comp.Solution!.Value, transferAmount);
+        var transferSolution = _solutionContainer.SplitSolution(vaporEntity.Comp.Solution!.Value, transferAmount * 2); // twice as fast for vapor sprays cause greater surface area.
 
         _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
 
