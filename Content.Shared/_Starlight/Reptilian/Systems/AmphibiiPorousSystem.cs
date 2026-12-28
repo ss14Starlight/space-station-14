@@ -96,17 +96,12 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             if ((porous.PuddleEntity == null && porous.SpraySolutionEntity == null )|| curTime < porous.NextUpdate)
                 continue;
 
-            // check if it's valid
-            if(!TryComp<SolutionComponent>(porous.SpraySolutionEntity, out var vaporSolution) && !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp)){
-                continue;
-            }
-
             porous.NextUpdate += porous.TransferFrequency;
             Dirty(uid, porous);
-            if(porous.SpraySolutionEntity != null){
+            if(porous.SpraySolutionEntity != null && !TryComp<SolutionComponent>(porous.SpraySolutionEntity, out var vaporSolution)){
                 VaporReact((uid, porous, bloodstream), (porous.SpraySolutionEntity.Value, vaporSolution!));
             }
-            if(porous.PuddleEntity != null){
+            if(porous.PuddleEntity != null && !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp)){
                 PuddleReact((uid, porous, bloodstream), (porous.PuddleEntity.Value, puddleComp!));
             }
         }
@@ -136,7 +131,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             return;
         }
 
-        ReactWithEntity(ent, vaporEntity, solution);
+        ReactWithEntity(ent, vaporEntity, vaporEntity.Comp.Solution);
     }
 
     /// <summary>
@@ -188,7 +183,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
                 if (exists && entContact == args.OtherEntity)
                     continue;
 
-                if (HasComp<PorousAbsorbableVaporComponent>(args.OtherEntity)){
+                if (HasComp<PorousAbsorbableVaporComponent>(entContact)){
                     ent.Comp.SpraySolutionEntity = entContact;
                     return; // New Vapor found, no need to continue.
                 }else{
