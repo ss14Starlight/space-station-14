@@ -92,13 +92,19 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         var curTime = _timing.CurTime;
         while (query.MoveNext(out var uid, out var porous, out var bloodstream))
         {
-            if ((porous.PuddleEntity == null && porous.SpraySolutionEntity == null )|| curTime < porous.NextUpdate || !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp))
+            // check if there are uids
+            if ((porous.PuddleEntity == null && porous.SpraySolutionEntity == null )|| curTime < porous.NextUpdate)
                 continue;
+
+            // check if it's valid
+            if(!TryComp<SolutionComponent>(porous.SpraySolutionEntity, out var vaporSolution) && !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp)){
+                continue;
+            }
 
             porous.NextUpdate += porous.TransferFrequency;
             Dirty(uid, porous);
             if(porous.SpraySolutionEntity != null){
-
+                VaporReact((uid, porous, bloodstream), (porous.SpraySolutionEntity.Value, vaporSolution!))
             }
             if(porous.PuddleEntity != null){
                 PuddleReact((uid, porous, bloodstream), (porous.PuddleEntity.Value, puddleComp!));
@@ -125,7 +131,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     /// </summary>
     private void VaporReact(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<SolutionComponent> vaporEntity)
     {
-        if (!_solutionContainer.ResolveSolution(SpraySolutionEntity.Owner, ref SpraySolutionEntity.Comp.Solution, out var solution) ||
+        if (!_solutionContainer.ResolveSolution(vaporEntity.Owner, ref vaporEntity.Comp.Solution, out var solution) ||
             solution.Contents.Count == 0)
         {
             return;
@@ -224,7 +230,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
         var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
-        var transferSolution = _solutionContainer.SplitSolution(vaporEntity.Comp.Solution!.Value, transferAmount * 2); // twice as fast for vapor sprays cause greater surface area.
+        var transferSolution = _solutionContainer.SplitSolution(vaporEntity, transferAmount * 2); // twice as fast for vapor sprays cause greater surface area.
 
         _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
 
