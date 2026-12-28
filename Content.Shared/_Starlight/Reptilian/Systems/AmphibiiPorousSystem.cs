@@ -82,7 +82,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     // Diona rootablesystem code starts getting recycled around here-ish
 
     /// <summary>
-    /// Update cycle for amphibii porous skin absorption from puddles. This is similar to the RootableSystem's absorption logic, but tailored for amphibii.
+    /// Update cycle for amphibii porous skin absorption from puddles and sprayed vapors. This is similar to the RootableSystem's absorption logic, but tailored for amphibii.
     /// </summary>
     public override void Update(float frameTime)
     {
@@ -118,6 +118,20 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         }
 
         ReactWithEntity(ent, puddleEntity, solution);
+    }
+
+    /// <summary>
+    /// Determines if the vapor is set up properly and if so, moves on to reacting.
+    /// </summary>
+    private void VaporReact(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<SolutionComponent> vaporEntity)
+    {
+        if (!_solutionContainer.ResolveSolution(SpraySolutionEntity.Owner, ref SpraySolutionEntity.Comp.Solution, out var solution) ||
+            solution.Contents.Count == 0)
+        {
+            return;
+        }
+
+        ReactWithEntity(ent, vaporEntity, solution);
     }
 
     /// <summary>
@@ -179,5 +193,24 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         // Log solution addition by puddle.
         if (_blood.TryAddToBloodstream((ent, ent.Comp2), transferSolution))
             _logger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(ent):target} absorbed puddle {SharedSolutionContainerSystem.ToPrettyString(transferSolution)}");
+    }
+
+    /// <summary>
+    /// Attempt to transfer an amount of the solution to the ent's bloodstream.
+    /// </summary>
+    private void ReactWithEntity(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<SolutionComponent> vaporEntity, Solution solution)
+    {
+        if (!_solutionContainer.ResolveSolution(ent.Owner, ent.Comp2.BloodSolutionName, ref ent.Comp2.BloodSolution, out var bloodSolution) || bloodSolution.AvailableVolume <= 0)
+            return;
+
+        var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
+        var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
+        var transferSolution = _solutionContainer.SplitSolution(vaporEntity.Comp.Solution!.Value, transferAmount);
+
+        _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
+
+        // Log solution addition by puddle.
+        if (_blood.TryAddToBloodstream((ent, ent.Comp2), transferSolution))
+            _logger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(ent):target} absorbed vapor {SharedSolutionContainerSystem.ToPrettyString(transferSolution)}");
     }
 }
