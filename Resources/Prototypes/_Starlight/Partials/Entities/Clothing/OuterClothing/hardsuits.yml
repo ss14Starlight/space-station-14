@@ -1,4 +1,11 @@
 - type: !PartialOnly entity
+  id: ClothingOuterHardsuitBase
+  components:
+  - type: Clothing
+    equipDelay: 2
+    unequipDelay: 2
+
+- type: !PartialOnly entity
   id: ClothingOuterHardsuitSyndie
   components:
   - type: Contraband
