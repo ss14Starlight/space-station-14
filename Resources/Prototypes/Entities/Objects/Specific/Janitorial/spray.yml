@@ -188,6 +188,7 @@
         - ItemMask
   - type: Appearance
   - type: VaporVisuals
+  - type: PorousAbsorbableVaporComponent # Starlight
 
 - type: entity
   parent: Vapor
