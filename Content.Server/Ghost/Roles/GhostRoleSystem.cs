@@ -926,6 +926,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (ghostRole.MakeSentient)
             _mindSystem.MakeSentient(uid, ghostRole.AllowMovement, ghostRole.AllowSpeech);
 
+        RenameBorgForNewPlayer(uid, args.Player.UserId); // Starlight
         GhostRoleInternalCreateMindAndTransfer(args.Player, uid, uid, ghostRole);
         UnregisterGhostRole((uid, ghostRole));
 

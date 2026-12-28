@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Starlight.Silicons;
 using Content.Server.EUI;
@@ -8,6 +9,7 @@ using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Ghost.Roles.Raffles;
 using Content.Server.Mind;
+using Content.Server.RandomMetadata;
 using Content.Server.Silicons.Borgs;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Ghost;
@@ -16,10 +18,12 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Server.Containers;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Player;
 
 namespace Content.IntegrationTests.Tests._Starlight.Ghost;
@@ -36,6 +40,7 @@ public sealed class BorgGhostRoleTest : GameTest
     private const string BrainProtoId = "MMI";
     private const string OneTimeBorgProtoId = "TestOneTimeGhostRoleBorg";
     private const string BrainlessBorgProtoId = "TestBrainlessGhostRoleBorg"; // Like a xenoroach.
+    private const string OtherNamesBorgProtoId = "TestOtherNamesBorg";
 
     [TestPrototypes]
     private const string Prototypes = $"""
@@ -58,6 +63,15 @@ public sealed class BorgGhostRoleTest : GameTest
                 type: GhostRole
             -
                 type: GhostTakeoverAvailable
+    -
+        type: entity
+        parent: PlayerBorgBattery
+        id: {OtherNamesBorgProtoId}
+        components:
+            -
+                type: RandomMetadata
+                nameSegments:
+                    - NamesSyndiBorgi
     """;
 
     public override PoolSettings PoolSettings => new()
@@ -415,6 +429,155 @@ public sealed class BorgGhostRoleTest : GameTest
                 Assert.That(joiner.AttachedEntity, Is.EqualTo(chassis));
             });
         }
+    }
+
+    private void SetName(EntityUid uid, string name)
+        => _entMan.System<MetaDataSystem>().SetEntityName(uid, name);
+
+    private string GetName(EntityUid uid)
+        => _entMan.System<NameModifierSystem>().GetBaseName(uid);
+
+    /// <summary>
+    /// Every kind of borg brings its own name lists, so ask the borg itself which ones apply.
+    /// </summary>
+    private void AssertNameFitsBorg(EntityUid chassis)
+    {
+        var name = GetName(chassis);
+        foreach (var segment in _entMan.GetComponent<RandomMetadataComponent>(chassis).NameSegments!)
+        {
+            var names = Pair.Server.ProtoMan.Index(segment).Values;
+            Assert.That(names.Any(id => name.Contains(Loc.GetString(id))), $"{name} should have come from {segment}.");
+        }
+    }
+
+    /// <summary>
+    /// A new player must not go by the name of whoever left the borg. The old name stays until someone new joins.
+    /// </summary>
+    [TestCase("PlayerBorgBattery")]
+    [TestCase("StationBorgiChassis")]
+    [TestCase(OtherNamesBorgProtoId)]
+    public async Task NewPlayerDoesNotInheritBorgName(string proto)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg(proto);
+
+        await Step(() =>
+        {
+            SetName(chassis, "Custom Name");
+            SetName(brain, "Custom Name");
+            PutPlayerIn(players[0], chassis);
+        });
+        await Step(() =>
+        {
+            Ghost(players[0]);
+            Assert.That(GetName(chassis), Is.EqualTo("Custom Name"));
+        });
+        await Step(() =>
+        {
+            Assert.That(Take(players[1], brain));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(chassis));
+
+            var name = GetName(chassis);
+            Assert.That(name, Is.Not.EqualTo("Custom Name"));
+            Assert.That(GetName(brain), Is.EqualTo(name));
+            Assert.That(_minds.TryGetMind(chassis, out _, out var mind));
+            Assert.That(mind!.CharacterName, Does.StartWith(name));
+
+            AssertNameFitsBorg(chassis);
+        });
+    }
+
+    /// <summary>
+    /// The name is kept if its owner comes back, or if someone picked a new one for the empty borg.
+    /// </summary>
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task BorgNameIsKeptForOwnerOrIfRenamed(bool ownerReturns)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg("PlayerBorgBattery");
+
+        await Step(() =>
+        {
+            SetName(chassis, "Custom Name");
+            SetName(brain, "Custom Name");
+            PutPlayerIn(players[0], chassis);
+        });
+        await Step(() => Ghost(players[0]));
+        await Step(() =>
+        {
+            if (!ownerReturns)
+            {
+                SetName(chassis, "Robotics Name");
+                SetName(brain, "Robotics Name");
+            }
+
+            Assert.That(Take(players[ownerReturns ? 0 : 1], brain));
+            Assert.That(GetName(chassis), Is.EqualTo(ownerReturns ? "Custom Name" : "Robotics Name"));
+        });
+    }
+
+    /// <summary>
+    /// Taking a borg apart, before or after its player ghosts, does not let its name slip through to a new player.
+    /// </summary>
+    [Test]
+    public async Task NewPlayerDoesNotInheritNameThroughParts([Values] bool newBrain, [Values] bool ghostFirst)
+    {
+        var (players, chassis, brain) = await SetupFilledBorg(OtherNamesBorgProtoId);
+        var slot = _entMan.GetComponent<BorgChassisComponent>(chassis).BrainContainer;
+
+        await Step(() =>
+        {
+            SetName(chassis, "Custom Name");
+            SetName(brain, "Custom Name");
+            PutPlayerIn(players[0], chassis);
+        });
+        await Step(() =>
+        {
+            if (ghostFirst)
+                Ghost(players[0]);
+
+            Assert.That(_containers.Remove(brain, slot));
+        });
+        await Step(() =>
+        {
+            if (!ghostFirst)
+                Ghost(players[0]);
+        });
+        await Step(() =>
+        {
+            if (newBrain)
+                brain = _entMan.SpawnAtPosition("PositronicBrain", Pair.TestMap!.GridCoords);
+
+            if (!IsOffered(brain))
+                _entMan.System<ToggleableGhostRoleSystem>().StartSearching(brain);
+
+            Assert.That(Take(players[1], brain));
+            Assert.That(GetName(brain), Is.EqualTo(_entMan.GetComponent<MetaDataComponent>(brain).EntityPrototype!.Name));
+        });
+        await Step(() =>
+        {
+            Assert.That(_containers.Insert(brain, slot));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(chassis));
+            Assert.That(GetName(chassis), Is.Not.EqualTo("Custom Name"));
+            Assert.That(GetName(brain), Is.EqualTo(GetName(chassis)));
+            AssertNameFitsBorg(chassis);
+        });
+    }
+
+    /// <summary>
+    /// Refusing to be borged is not playing the borg, so the name that robotics gave it stays.
+    /// </summary>
+    [Test]
+    public async Task RefusingBorgingKeepsBorgName()
+    {
+        var (players, chassis, brain) = await SetupBorg(BorgProtoId);
+
+        await Step(() =>
+        {
+            SetName(chassis, "Robotics Name");
+            SetName(brain, "Robotics Name");
+            DenyThenTakeRole(players[0], players[1], chassis, brain);
+            Assert.That(GetName(chassis), Is.EqualTo("Robotics Name"));
+        });
     }
 
     [Test]

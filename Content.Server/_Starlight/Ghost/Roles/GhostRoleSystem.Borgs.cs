@@ -58,6 +58,8 @@ public sealed partial class GhostRoleSystem
     /// </summary>
     private void OnBorgMindRemoved(Entity<MetaDataComponent> ent, ref MindRemovedMessage args)
     {
+        RememberBorgName(ent, args);
+
         if (!HasComp<BorgChassisComponent>(ent)
             || TerminatingOrDeleted(ent)
             || IsMindMovingWithinBorg(ent, args.TransferEntity)
@@ -98,6 +100,10 @@ public sealed partial class GhostRoleSystem
     {
         if (!TryGetOtherBorgHalf(ent, out var chassis))
             return;
+
+        // A brain that brings its own player along can be put in a borg that someone else left.
+        if (_mindSystem.TryGetMind(chassis.Value, out _, out var mind) || _mindSystem.TryGetMind(ent, out _, out mind))
+            RenameBorgForNewPlayer(ent, mind.UserId);
 
         if (IsBorgBroken(chassis.Value))
             HoldBrainRole(chassis.Value, ent);
