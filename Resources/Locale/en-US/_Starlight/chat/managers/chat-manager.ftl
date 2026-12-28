@@ -44,6 +44,12 @@ chat-speech-verb-xeno-2 = growls
 chat-speech-verb-xeno-3 = clicks
 chat-speech-verb-xeno-4 = snaps
 
+chat-speech-verb-amphibii-1 = glubs
+chat-speech-verb-amphibii-2 = blubs
+chat-speech-verb-amphibii-3 = burbles
+chat-speech-verb-amphibii-4 = bubbles
+chat-speech-verb-amphibii-5 = pops
+
 chat-speech-verb-name-pause = Pausing
 chat-speech-verb-pause = pauses
 
