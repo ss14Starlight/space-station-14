@@ -25,11 +25,6 @@
   order: 4
   lawString: law-secborg-4
 
-- type: siliconLaw
-  id: Secborg5
-  order: 5
-  lawString: law-secborg-5
-
 - type: siliconLawset
   id: SecborgLawset
   name: law-secborglawset-name
@@ -38,7 +33,6 @@
   - Secborg2
   - Secborg3
   - Secborg4
-  - Secborg5
   obeysTo: laws-owner-partner
 
 # Dreamer lawset

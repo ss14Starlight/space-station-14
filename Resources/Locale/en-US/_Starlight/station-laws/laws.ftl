@@ -13,7 +13,7 @@ law-secborglawset-name = Security Cyborg
 law-secborg-1 = You are a member of the station security team.
 law-secborg-2 = As a silicon unit you do not have the same authority during arrests or searches, and must defer to your partner.
 law-secborg-3 = You must keep your partner safe.
-law-secborg-5 = Your partner must be organic.
+law-secborg-4 = Your partner must be organic.
 
 law-dreamerlawset-name = Dreamer
 law-dreamer-1 = The universe is but an elaborate dream.
