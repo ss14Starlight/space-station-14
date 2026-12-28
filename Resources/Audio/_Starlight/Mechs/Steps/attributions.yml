@@ -1,0 +1,12 @@
+- files: ["step_light.ogg", "step_heavy.ogg", "step_engineering.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Baystation 12 (mechstep01-03.ogg), converted to mono and volume-normalized."
+  source: "https://github.com/Baystation12/Baystation12/tree/0f89d7fedbf7ba8417a5b345ac165bf2a49fd4dc/sound/mecha"
+- files: ["turn_engineering.ogg", "turn_light.ogg", "turn_heavy.ogg", "turn_civilian.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Baystation 12 (mechmove01, 02, 03 and 06.ogg), converted to mono and volume-normalized."
+  source: "https://github.com/Baystation12/Baystation12/tree/0f89d7fedbf7ba8417a5b345ac165bf2a49fd4dc/sound/mecha"
+- files: ["step_civilian.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Polaris (mechstep2.ogg), converted to mono and volume-normalized."
+  source: "https://github.com/PolarisSS13/Polaris/blob/1fc7bc7674351556b69ede1d30c52fe75555f885/sound/mecha/mechstep2.ogg"

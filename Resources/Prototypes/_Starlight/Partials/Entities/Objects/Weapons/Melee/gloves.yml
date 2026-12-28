@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: ClothingHandsGlovesBoxingRiggedBase
+  components:
+  - type: MeleeWeapon
+    damage:
+    bluntStaminaDamageFactor: 3.5

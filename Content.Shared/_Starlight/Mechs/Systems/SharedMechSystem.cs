@@ -14,8 +14,11 @@ using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
+using Content.Shared.Silicons.Borgs;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Systems;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
@@ -36,10 +39,15 @@ public abstract partial class SharedMechSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGunSystem _guns = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedBorgSystem _borg = default!;
+
+    public override void Initialize()
+        => InitializeCombat();
 
     [SubscribeLocalEvent]
     private void OnInit(Entity<MechComponent> ent, ref ComponentInit args)
@@ -63,6 +71,9 @@ public abstract partial class SharedMechSystem : EntitySystem
     {
         if (args.OldOperator is { } oldPilot)
         {
+            if (TryComp<BorgChassisComponent>(oldPilot, out var oldBorg))
+                _borg.RestoreModuleSelectionAfterMech((oldPilot, oldBorg));
+
             RemCompDeferred<MechPilotComponent>(oldPilot);
             if (Net.IsServer)
                 _actions.RemoveProvidedActions(oldPilot, ent.Owner);
@@ -70,11 +81,19 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         if (args.NewOperator is { } pilot)
         {
+            if (TryComp<BorgChassisComponent>(pilot, out var borg))
+            {
+                _borg.StoreModuleSelectionBeforeMech((pilot, borg));
+                _borg.UnselectModule((pilot, borg));
+            }
+
             _interaction.SetRelay(pilot, ent.Owner, EnsureComp<InteractionRelayComponent>(pilot));
 
             var pilotComp = EnsureComp<MechPilotComponent>(pilot);
             pilotComp.Mech = ent.Owner;
             Dirty(pilot, pilotComp);
+
+            _guns.CancelBursts(pilot);
 
             if (Net.IsServer)
             {
@@ -167,7 +186,10 @@ public abstract partial class SharedMechSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnPowerCellChanged(Entity<MechComponent> ent, ref PowerCellChangedEvent args)
-        => UpdatePowered(ent);
+    {
+        UpdatePowered(ent);
+        RelayToPoweredEquipment(ent, ref args);
+    }
 
     [SubscribeLocalEvent]
     private void OnExamined(Entity<MechComponent> ent, ref ExaminedEvent args)
