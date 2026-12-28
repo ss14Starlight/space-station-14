@@ -1,18 +1,4 @@
 Entries:
-- author: Hot Mic
-  changes:
-  - message: Replace Station Goals Flatpack with Station Console circuitboard in Captain's Locker.
-    type: Tweak
-  id: 411277
-  time: '2026-12-11T09:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7793
-- author: STARLIGHT TEAM
-  changes:
-  - message: MK-I Solstice.
-    type: Add
-  id: 411278
-  time: '2026-12-11T10:13:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7786
 - author: Phantomcreator42
   changes:
   - message: Added Puppetmaster lawset.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411676
   time: '2026-12-28T20:24:39.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8007
+- author: SirLutz
+  changes:
+  - message: Antagscaling for Dragon has been changed, maximum health reduction lowered from 50% to 25%.
+    type: Tweak
+  id: 411677
+  time: '2026-12-28T20:47:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8001
+- author: SirLutz
+  changes:
+  - message: Antagscaling for Colossus has been changed, maximum health reduction lowered from 25% to 15%.
+    type: Tweak
+  id: 411678
+  time: '2026-12-28T20:47:13.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8001
 Order: -1
