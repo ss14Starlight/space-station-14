@@ -1,0 +1,25 @@
+- type: !PartialOnly entity
+  id: FireAxe
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Melee/fireaxe.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Melee/fireaxe.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
+
+- type: !PartialOnly entity
+  id: FireAxeFlaming
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Melee/fireaxeflaming.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Melee/fireaxeflaming.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
