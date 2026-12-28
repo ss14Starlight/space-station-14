@@ -4,7 +4,7 @@
   description: Ready or Unready your tail for combat
   components:
     - type: Action
-      useDelay: 1
+      useDelay: 4.5
       icon:
         sprite: _Starlight/Interface/Actions/actions_xeno.rsi
         state: toggle_tail
@@ -57,6 +57,8 @@
       raiseOnUser: true
       sound:
         path: /Audio/Weapons/Xeno/alien_spitacid.ogg
+        params:
+          volume: -5
       icon:
         sprite: _Starlight/Interface/Actions/actions_xeno.rsi
         state: xeno_spit
@@ -90,6 +92,8 @@
         distance: 15
         sound:
           path: /Audio/_RMC/Voice/Xeno/alien_pounce.ogg
+          params:
+            volume: -5
     - type: EorgPreventAction
 
 - type: entity
