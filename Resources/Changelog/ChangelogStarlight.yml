@@ -1,11 +1,4 @@
 Entries:
-- author: RenMeow1
-  changes:
-  - message: Xenoborg positions on camera-console maps now update once per second instead of every tick.
-    type: Tweak
-  id: 411370
-  time: '2026-12-17T15:15:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7795
 - author: Cloudzvv
   changes:
   - message: added suspicious grey trenchcoat to clothes mate when emagged.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411769
   time: '2026-12-28T22:11:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7758
+- author: Johnny
+  changes:
+  - message: Energy turrets are now unlocked by default.
+    type: Tweak
+  id: 411770
+  time: '2026-12-28T22:42:08.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8005
 Order: -1
