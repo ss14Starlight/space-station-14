@@ -563,7 +563,7 @@ public sealed partial class ShuttleSystem
         // Starlight - end
         // Docking FTL
         else if (_mapGridQuery.HasComp(target.EntityId) &&
-                 !_mapQuery.HasComp(target.EntityId))
+                !_mapQuery.HasComp(target.EntityId))
         {
             var config = _dockSystem.GetDockingConfigAt(uid, target.EntityId, target, entity.Comp1.TargetAngle);
             var mapCoordinates = _transform.ToMapCoordinates(target);

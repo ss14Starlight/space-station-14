@@ -254,7 +254,7 @@ public sealed partial class ExplosionSystem
                 if (value == 0) // Starlight, hmm, maybe don't divide by 0
                     continue;
 
-                if (!_damageableSystem.CanBeDamagedBy((uid, injurable), type))
+                if (!_damageableSystem.SupportsTypeForEntity(injurable, type)) // Starlight
                     continue;
 
                 var modifier = mod;

@@ -705,6 +705,6 @@ static file class RadialMenuButtonsHelpers
     public static bool IsClickOrAltClick(this BoundKeyFunction function)
     {
         return function == EngineKeyFunctions.UIClick
-               || function == ContentKeyFunctions.AltActivateItemInWorld;
+                || function == ContentKeyFunctions.AltActivateItemInWorld;
     }
 }

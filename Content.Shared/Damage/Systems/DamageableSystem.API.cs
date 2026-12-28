@@ -10,8 +10,10 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
 {
-    /// <returns>If the damage container can take the given damage type</returns>
-    private bool SupportsType(ProtoId<DamageContainerPrototype>? container, ProtoId<DamageTypePrototype> type)
+    /// <summary>
+    /// Checks the damage types declared by a container.
+    /// </summary>
+    public bool SupportsType(ProtoId<DamageContainerPrototype>? container, ProtoId<DamageTypePrototype> type) // Starlight, expose the static container check.
     {
         if (container is null)
             return true;
@@ -42,7 +44,7 @@ public sealed partial class DamageableSystem
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
             return;
 
-        damage = ResolveStoredDamage(damage); // Starlight
+        damage = ResolveStoredDamage(ent.Owner, damage); // Starlight
 
         foreach (var type in ent.Comp.Damage.DamageDict.Keys)
         {
@@ -194,7 +196,7 @@ public sealed partial class DamageableSystem
             Origin = origin
         };
         RaiseLocalEvent(ent, afterModifiers);
-        damage = afterModifiers.Damage;
+        damage = FilterExcludedDamageTypes(ent.Owner, afterModifiers.Damage);
         // Starlight - end
 
         var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters);
@@ -511,6 +513,6 @@ public sealed partial class DamageableSystem
         if (!_injurableQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
-        return SupportsType(ent.Comp.DamageContainer, type);
+        return SupportsTypeForEntity(ent.Comp, type); // Starlight
     }
 }

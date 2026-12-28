@@ -13,21 +13,21 @@ public sealed class EntityStorageTests : GameTest
     [TestPrototypes]
     private const string Prototypes = @"
 - type: entity
-  id: EntityStorageTest
-  name: box
-  components:
-  - type: EntityStorage
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 10
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ Destruction ]
+    id: EntityStorageTest
+    name: box
+    components:
+    - type: EntityStorage
+    - type: Damageable
+    - type: Injurable
+        damageContainer: Inorganic
+    - type: Destructible
+        thresholds:
+        - trigger:
+                !type:DamageTrigger
+                damage: 10
+            behaviors:
+            - !type:DoActsBehavior
+                acts: [ Destruction ]
 ";
 
     [Test]

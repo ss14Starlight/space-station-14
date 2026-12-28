@@ -23,81 +23,81 @@ public sealed class DeltaPressureTest : AtmosTest
     [TestPrototypes]
     private const string Prototypes = @"
 - type: entity
-  parent: BaseStructure
-  id: DeltaPressureSolidTest
-  placement:
-    mode: SnapgridCenter
-    snap:
-    - Wall
-  components:
-  - type: Physics
-    bodyType: Static
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: ""-0.5,-0.5,0.5,0.5""
-        mask:
-        - FullTileMask
-        layer:
-        - WallLayer
-        density: 1000
-  - type: Airtight
-  - type: DeltaPressure
-    minPressure: 15000
-    minPressureDelta: 10000
-    scalingType: Threshold
-    baseDamage:
-      types:
-        Structural: 1000
-  - type: Damageable
-  - type: Injurable
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 300
-      behaviors:
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          Girder:
-            min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts: [ ""Destruction"" ]
+    parent: BaseStructure
+    id: DeltaPressureSolidTest
+    placement:
+        mode: SnapgridCenter
+        snap:
+        - Wall
+    components:
+    - type: Physics
+        bodyType: Static
+    - type: Fixtures
+        fixtures:
+            fix1:
+                shape:
+                    !type:PhysShapeAabb
+                    bounds: ""-0.5,-0.5,0.5,0.5""
+                mask:
+                - FullTileMask
+                layer:
+                - WallLayer
+                density: 1000
+    - type: Airtight
+    - type: DeltaPressure
+        minPressure: 15000
+        minPressureDelta: 10000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
+    - type: Damageable
+    - type: Injurable
+    - type: Destructible
+        thresholds:
+        - trigger:
+                !type:DamageTrigger
+                damage: 300
+            behaviors:
+            - !type:SpawnEntitiesBehavior
+                spawn:
+                    Girder:
+                        min: 1
+                        max: 1
+            - !type:DoActsBehavior
+                acts: [ ""Destruction"" ]
 
 - type: entity
-  parent: DeltaPressureSolidTest
-  id: DeltaPressureSolidTestNoAutoJoin
-  components:
-  - type: DeltaPressure
-    autoJoinProcessingList: false
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestNoAutoJoin
+    components:
+    - type: DeltaPressure
+        autoJoinProcessingList: false
 
 - type: entity
-  parent: DeltaPressureSolidTest
-  id: DeltaPressureSolidTestAbsolute
-  components:
-  - type: DeltaPressure
-    minPressure: 10000
-    minPressureDelta: 15000
-    scalingType: Threshold
-    baseDamage:
-      types:
-        Structural: 1000
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestAbsolute
+    components:
+    - type: DeltaPressure
+        minPressure: 10000
+        minPressureDelta: 15000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
 
 - type: entity
-  parent: DeltaPressureSolidTest
-  id: DeltaPressureSolidTestDeltaOnly
-  components:
-  - type: DeltaPressure
-    minPressure: 100000
-    minPressureDelta: 10000
-    scalingType: Threshold
-    baseDamage:
-      types:
-        Structural: 1000
- ";
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestDeltaOnly
+    components:
+    - type: DeltaPressure
+        minPressure: 100000
+        minPressureDelta: 10000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
+";
 
     #endregion
 

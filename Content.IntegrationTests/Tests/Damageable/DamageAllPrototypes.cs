@@ -36,10 +36,11 @@ public sealed class DamageAllPrototypesTest : GameTest
             return;
 
         var canBeDamaged = false;
+        SEntMan.TryGetComponent<InjurableComponent>(entity, out var injurable); // Starlight
 
         foreach (var type in SProtoMan.EnumeratePrototypes<DamageTypePrototype>())
         {
-            if (!_damageableSystem.CanBeDamagedBy(entity, type))
+            if (injurable == null || !_damageableSystem.SupportsTypeForEntity(injurable, type)) // Starlight
                 continue;
 
             canBeDamaged = true;

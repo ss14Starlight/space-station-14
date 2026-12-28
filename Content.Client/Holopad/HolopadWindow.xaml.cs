@@ -245,7 +245,7 @@ public sealed partial class HolopadWindow : FancyWindow
                     continue;
 
                 var passesFilter = string.IsNullOrEmpty(SearchLineEdit.Text) ||
-                                   contactButton.Text?.Contains(SearchLineEdit.Text, StringComparison.CurrentCultureIgnoreCase) == true;
+                                    contactButton.Text?.Contains(SearchLineEdit.Text, StringComparison.CurrentCultureIgnoreCase) == true;
 
                 contactButton.Visible = passesFilter;
             }

@@ -166,7 +166,7 @@ public sealed partial class RadiationSystem
     /// <param name="timeoutSeconds">How long this request remains active if not refreshed (default 5s)</param>
     public void RequestTileRadiationSampling(EntityCoordinates coordinates, float timeoutSeconds = 5f)
     {
-        var gridUid = coordinates.GetGridUid(EntityManager);
+        var gridUid = _transform.GetGrid(coordinates);
         if (gridUid == null || !_gridQuery.TryGetComponent(gridUid.Value, out var gridComp))
             return;
 

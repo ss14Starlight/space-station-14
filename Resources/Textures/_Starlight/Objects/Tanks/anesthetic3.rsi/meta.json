@@ -100,6 +100,11 @@
 	  "license": "CC-BY-SA-3.0"
     },
     {
+      "name": "mask",
+      "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432, recolored into ZXA by wonderfulnewworld (GitHub). Mask alpha pattern by Princess-Cheeseballs (Github).",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
       "name": "integrity-unshaded-0",
       "copyright": "Integrity stages by Princess-Cheeseballs (Github).",
       "license": "CC-BY-SA-3.0"

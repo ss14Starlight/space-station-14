@@ -90,6 +90,8 @@
       damageModifierSet: NeoKin
     - type: Injurable
       damageContainer: Hybrid
+      excludedDamageTypes:
+        - Asphyxiation
     - type: Deathgasp
       damageType: Bloodloss
     - type: Reactive

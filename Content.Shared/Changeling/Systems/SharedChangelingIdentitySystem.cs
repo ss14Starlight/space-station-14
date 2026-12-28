@@ -111,7 +111,7 @@ public abstract partial class SharedChangelingIdentitySystem : EntitySystem
     {
         // The last stored identity is being deleted, we can clean up the map.
         if (_net.IsServer && PausedMapId != null && Count<ChangelingStoredIdentityComponent>() <= 1)
-            _map.QueueDeleteMap(PausedMapId.Value);
+            QueueDeleteIdentityMap(); // Starlight
     }
 
     /// <summary>
@@ -173,13 +173,18 @@ public abstract partial class SharedChangelingIdentitySystem : EntitySystem
         if (_net.IsClient)
             return null;
 
-        EnsurePausedMap();
+        var createdMap = EnsurePausedMap(); // Starlight
         if (PausedMapId == null)
             return null;
 
         var mapCoords = new MapCoordinates(0, 0, PausedMapId.Value);
         if (!_cloningSystem.TryCloning(target, mapCoords, settings, out var clone))
+        {
+            if (createdMap) // Starlight, non-humanoid and otherwise invalid clones can leave the newly created storage map empty
+                QueueDeleteIdentityMap(); // Starlight
+
             return null;
+        }
 
         var storedIdentity = EnsureComp<ChangelingStoredIdentityComponent>(clone.Value);
         storedIdentity.OriginalEntity = target; // TODO: network this once we have a relations system so that this does not cause PVS errors.
@@ -255,7 +260,7 @@ public abstract partial class SharedChangelingIdentitySystem : EntitySystem
             dropped.Identity = null;
         }
 
-        PredictedQueueDel(identity);
+        QueueDel(identity);
 
         if (toDrop.Count > 0)
         {
@@ -333,15 +338,16 @@ public abstract partial class SharedChangelingIdentitySystem : EntitySystem
     /// <summary>
     /// Create a paused map for storing devoured identities as a clone of the player.
     /// </summary>
-    private void EnsurePausedMap()
+    private bool EnsurePausedMap() // Starlight, return bool
     {
         if (_map.MapExists(PausedMapId))
-            return;
+            return false;
 
         var mapUid = _map.CreateMap(out var newMapId);
         _metaSystem.SetEntityName(mapUid, Loc.GetString("changeling-paused-map-name"));
         PausedMapId = newMapId;
         _map.SetPaused(mapUid, true);
+        return true; // Starlight
     }
 
     /// <summary>

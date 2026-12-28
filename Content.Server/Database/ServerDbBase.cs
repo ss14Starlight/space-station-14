@@ -1530,10 +1530,10 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 {
                     await using var db = await GetDb();
                     return (await (from note in db.DbContext.AdminNotes
-                                   where note.PlayerUserId == player &&
-                                         !note.Deleted &&
-                                         (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
-                                   select note)
+                                    where note.PlayerUserId == player &&
+                                        !note.Deleted &&
+                                        (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
+                                    select note)
                         .Include(note => note.Round)
                         .ThenInclude(r => r!.Server)
                         .Include(note => note.CreatedBy)

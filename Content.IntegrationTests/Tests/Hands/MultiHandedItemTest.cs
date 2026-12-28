@@ -29,116 +29,116 @@ public abstract class BaseMultiHandedItemTest : InteractionTest
     [TestPrototypes]
     private const string TestPrototypes = @$"
 - type: entity
-  id: {Dummy1}
-  name: Urist McOneHand
-  components:
-  - type: DoAfter
-  - type: Hands
-    hands:
-      hand_right:
-        location: Right
-    sortedHands:
-    - hand_right
-  - type: ComplexInteraction
-  - type: MindContainer
-  - type: Puller
+    id: {Dummy1}
+    name: Urist McOneHand
+    components:
+    - type: DoAfter
+    - type: Hands
+        hands:
+            hand_right:
+                location: Right
+        sortedHands:
+        - hand_right
+    - type: ComplexInteraction
+    - type: MindContainer
+    - type: Puller
 
 - type: entity
-  parent: {Dummy1}
-  id: {Dummy2}
-  name: Urist McTwoHands
-  components:
-  - type: Hands
-    hands:
-      hand_right:
-        location: Right
-      hand_left:
-        location: Left
-    sortedHands:
-    - hand_right
-    - hand_left
+    parent: {Dummy1}
+    id: {Dummy2}
+    name: Urist McTwoHands
+    components:
+    - type: Hands
+        hands:
+            hand_right:
+                location: Right
+            hand_left:
+                location: Left
+        sortedHands:
+        - hand_right
+        - hand_left
 
 - type: entity
-  parent: {Dummy1}
-  id: {Dummy3}
-  name: Urist McThreeHands
-  components:
-  - type: Hands
-    hands:
-      hand_right:
-        location: Right
-      hand_middle:
-        location: Middle
-      hand_left:
-        location: Left
-    sortedHands:
-    - hand_right
-    - hand_middle
-    - hand_left
+    parent: {Dummy1}
+    id: {Dummy3}
+    name: Urist McThreeHands
+    components:
+    - type: Hands
+        hands:
+            hand_right:
+                location: Right
+            hand_middle:
+                location: Middle
+            hand_left:
+                location: Left
+        sortedHands:
+        - hand_right
+        - hand_middle
+        - hand_left
 
 - type: entity
-  parent: {Dummy1}
-  id: {Dummy4}
-  name: Urist McFourHands
-  components:
-  - type: Hands
-    hands:
-      hand_right1:
-        location: Right
-      hand_right2:
-        location: Right
-      hand_left1:
-        location: Left
-      hand_left2:
-        location: Left
-    sortedHands:
-    - hand_right1
-    - hand_right2
-    - hand_left1
-    - hand_left2
+    parent: {Dummy1}
+    id: {Dummy4}
+    name: Urist McFourHands
+    components:
+    - type: Hands
+        hands:
+            hand_right1:
+                location: Right
+            hand_right2:
+                location: Right
+            hand_left1:
+                location: Left
+            hand_left2:
+                location: Left
+        sortedHands:
+        - hand_right1
+        - hand_right2
+        - hand_left1
+        - hand_left2
 
 - type: entity
-  parent: BaseItem
-  id: {Crowbar1}
-  components:
-  - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
-    state: icon
+    parent: BaseItem
+    id: {Crowbar1}
+    components:
+    - type: Sprite
+        sprite: Objects/Tools/crowbar.rsi
+        state: icon
 
 - type: entity
-  parent: {Crowbar1}
-  id: {Crowbar2}
-  components:
-  - type: MultiHandedItem
-    handsNeeded: 2
+    parent: {Crowbar1}
+    id: {Crowbar2}
+    components:
+    - type: MultiHandedItem
+        handsNeeded: 2
 
 - type: entity
-  parent: {Crowbar1}
-  id: {Crowbar3}
-  components:
-  - type: MultiHandedItem
-    handsNeeded: 3
+    parent: {Crowbar1}
+    id: {Crowbar3}
+    components:
+    - type: MultiHandedItem
+        handsNeeded: 3
 
 - type: entity
-  parent: {Crowbar1}
-  id: {CrowbarWield1}
-  components:
-  - type: Wieldable
-    freeHandsRequired: 0
+    parent: {Crowbar1}
+    id: {CrowbarWield1}
+    components:
+    - type: Wieldable
+        freeHandsRequired: 0
 
 - type: entity
-  parent: {Crowbar1}
-  id: {CrowbarWield2}
-  components:
-  - type: Wieldable
-    freeHandsRequired: 1
+    parent: {Crowbar1}
+    id: {CrowbarWield2}
+    components:
+    - type: Wieldable
+        freeHandsRequired: 1
 
 - type: entity
-  parent: {Crowbar1}
-  id: {CrowbarWield3}
-  components:
-  - type: Wieldable
-    freeHandsRequired: 2
+    parent: {Crowbar1}
+    id: {CrowbarWield3}
+    components:
+    - type: Wieldable
+        freeHandsRequired: 2
 ";
 
     [SetUp]

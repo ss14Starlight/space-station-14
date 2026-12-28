@@ -56,7 +56,9 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     {
         base.Initialize();
         SubscribeLocalEvent<DestructibleComponent, MapInitEvent>(OnMapInit);
+#pragma warning disable CS0618 // Starlight, thresholds require post-application event, including direct damage changes.
         SubscribeLocalEvent<DestructibleComponent, DamageChangedEvent>(OnDamageChanged);
+#pragma warning restore CS0618
     }
 
     /// <summary>
@@ -72,6 +74,7 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     /// <summary>
     /// Check if any thresholds were reached. if they were, execute them.
     /// </summary>
+#pragma warning disable CS0618 // Starlight, DamageDealtEvent does not report the final stored damage.
     private void OnDamageChanged(Entity<DestructibleComponent> entity, ref DamageChangedEvent args)
     {
         var (uid, comp) = entity;
@@ -128,6 +131,8 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
                 return;
         }
     }
+
+#pragma warning restore CS0618
 
     /// <summary>
     /// Check if the given threshold should trigger.

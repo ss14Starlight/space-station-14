@@ -95,7 +95,7 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
         // i have no idea for a better fix. i hate this.
         foreach (var type in _prototypes.EnumeratePrototypes<DamageTypePrototype>())
         {
-            if (_damageable.CanBeDamagedBy((target.Value, injurable), type.ID))
+            if (_damageable.SupportsTypeForEntity(injurable, type.ID))
                 damageSpec.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
         }
         IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damagePerType = damageSpec.DamageDict;

@@ -15,7 +15,6 @@ public sealed class ContainerCommand : ToolshedCommand
     public IEnumerable<EntityUid> ContainerQuery([PipedArgument] IEnumerable<EntityUid> storageEnts, string id) =>
         storageEnts.SelectMany(x => ContainerQueryBase(x, id));
 
-
     public IEnumerable<EntityUid> ContainerQueryBase(EntityUid ent, string id)
     {
         _container ??= GetSys<SharedContainerSystem>();
@@ -33,7 +32,6 @@ public sealed class ContainerCommand : ToolshedCommand
     [CommandImplementation("id")]
     public IEnumerable<string> ContainerId([PipedArgument] IEnumerable<BaseContainer> containers) =>
         containers.Select(x => x.ID);
-
 
     public BaseContainer? ContainerGetBase(EntityUid ent, string id)
     {

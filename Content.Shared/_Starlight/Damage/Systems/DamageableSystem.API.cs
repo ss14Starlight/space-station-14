@@ -29,19 +29,35 @@ public sealed partial class DamageableSystem
     /// Resolves data-only damage instructions into the concrete damage types stored by a damageable component.
     /// Mix-max healing is not meaningful for stored absolute damage, so it is discarded here.
     /// </summary>
-    private DamageSpecifier ResolveStoredDamage(DamageSpecifier damage)
+    private DamageSpecifier ResolveStoredDamage(EntityUid uid, DamageSpecifier damage)
     {
         if (damage.DamageGroupDict.Count != 0)
             damage = damage.ResolveGroups(_prototypeManager);
 
-        if (damage.MixMax == null)
+        if (damage.MixMax != null)
+            damage = new DamageSpecifier(damage) { MixMax = null };
+
+        return FilterExcludedDamageTypes(uid, damage);
+    }
+
+    /// <summary>
+    /// Checks the damage types allowed by the entity's injury configuration.
+    /// </summary>
+    public bool SupportsTypeForEntity(InjurableComponent injurable, ProtoId<DamageTypePrototype> type)
+        => injurable.ExcludedDamageTypes?.Contains(type) != true && SupportsType(injurable.DamageContainer, type);
+
+    private DamageSpecifier FilterExcludedDamageTypes(EntityUid uid, DamageSpecifier damage)
+    {
+        if (!_injurableQuery.TryGetComponent(uid, out var injurable)
+            || injurable.ExcludedDamageTypes is not { } excludedTypes
+            || !excludedTypes.Overlaps(damage.DamageDict.Keys))
             return damage;
 
-        damage = new DamageSpecifier(damage)
-        {
-            MixMax = null,
-        };
-        return damage;
+        var filtered = new DamageSpecifier(damage);
+        foreach (var type in excludedTypes)
+            filtered.DamageDict.Remove(type);
+
+        return filtered;
     }
 
     /// <summary>
@@ -87,7 +103,7 @@ public sealed partial class DamageableSystem
         var candidates = new List<(ProtoId<DamageTypePrototype> Type, FixedPoint2 Damage)>();
         foreach (var type in candidateTypes)
         {
-            if (!SupportsType(injurable.DamageContainer, type))
+            if (!SupportsTypeForEntity(injurable, type))
                 continue;
 
             var current = ent.Comp.Damage.DamageDict.GetValueOrDefault(type);

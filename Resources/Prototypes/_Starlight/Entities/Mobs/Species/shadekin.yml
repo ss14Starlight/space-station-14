@@ -51,6 +51,8 @@
     damageModifierSet: Shadekin
   - type: Injurable
     damageContainer: Biological
+    excludedDamageTypes:
+      - Asphyxiation
   - type: Deathgasp
     damageType: Bloodloss
   - type: Reactive
