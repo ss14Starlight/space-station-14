@@ -256,7 +256,7 @@
 
 #command EMU suit
 - type: entity
-  parent: [ClothingOuterEVASuitBase, BaseCommandContraband, BaseNanoTrasenContraband, BaseAssistantManagerContraband]
+  parent: [ClothingOuterEVASuitBase, BaseCommandContraband, BaseAssistantManagerContraband]
   id: ClothingOuterCommandEMU
   name: command EMU suit
   description: An ultralight space suit with the basic ability to protect the wearer in depressurized environments during emergencies.
