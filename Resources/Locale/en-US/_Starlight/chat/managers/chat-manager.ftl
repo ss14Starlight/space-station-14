@@ -49,6 +49,7 @@ chat-speech-verb-amphibii-2 = blubs
 chat-speech-verb-amphibii-3 = burbles
 chat-speech-verb-amphibii-4 = bubbles
 chat-speech-verb-amphibii-5 = pops
+chat-speech-verb-amphibii-6 = gurgles
 
 chat-speech-verb-name-pause = Pausing
 chat-speech-verb-pause = pauses
