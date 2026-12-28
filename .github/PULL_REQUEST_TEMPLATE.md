@@ -4,9 +4,6 @@
 ## Why we need to add this
 <!-- What is the reason for adding these changes? Please post links to Discussions as well as Bug Reports here. Please describe how this will change the game balance. -->
 
-## Test plan
-<!-- Describe how you tested the pull request, and how someone reviewing this PR can test it themselves. -->
-
 ## Media (Video/Screenshots)
 <!--
 If your PR contains in-game changes you must provide screenshots/videos of the changes.
@@ -17,7 +14,6 @@ If your PR contains in-game changes you must provide screenshots/videos of the c
 
 - [ ] I do not require assistance to complete the PR.
 - [ ] Before posting/requesting review of a PR, I have verified that the changes work.
-- [ ] I have tested this pull request and written instructions on how to test it.
 - [ ] I have added screenshots/videos of the changes, or this PR does not change in-game mechanics.
 - [ ] I affirm that my changes are licensed under the [MIT License](https://github.com/ss14Starlight/space-station-14/blob/Starlight/LICENSE.TXT) and grant permission for use in this repository under its conditions.
 - [ ] I affirm that this PR is not primarily AI generated. Any AI use was to assist or debug.

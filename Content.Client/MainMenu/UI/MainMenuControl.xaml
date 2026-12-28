@@ -18,7 +18,7 @@
                      Stretch="KeepCentered" />
         <PanelContainer StyleClasses="BackgroundPanel">
             <BoxContainer Orientation="Vertical"
-                          HorizontalAlignment="Center"
+                          HorizontalAlignment="Stretch"
                           VerticalAlignment="Center"
                           HorizontalExpand="True"
                           VerticalExpand="True"
