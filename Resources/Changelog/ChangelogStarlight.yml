@@ -1,27 +1,6 @@
 Entries:
 - author: STARLIGHT TEAM
   changes:
-  - message: (XM-14 "Mistress) Lil cleanbots!
-    type: Add
-  id: 411372
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Carbon atmosphere.
-    type: Add
-  id: 411373
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Removed a few gyroscopes.
-    type: Remove
-  id: 411374
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
   - message: (XM-14 "Mistress) Hyper SMES has been swapped for advanced SMES.
     type: Tweak
   id: 411375
@@ -2799,4 +2778,25 @@ Entries:
   id: 411771
   time: '2026-12-28T23:04:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7994
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Adjusted the volume of various xen'kara/xeno sounds to bring them more in line with other species.
+    type: Tweak
+  id: 411772
+  time: '2026-12-28T23:29:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8008
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Added a cooldown to the tail extend/retract ability to prevent sound spam.
+    type: Tweak
+  id: 411773
+  time: '2026-12-28T23:29:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8008
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Fixed hand emotes not making sounds on xen'kara/xenos (clap, single clap, salute, snap).
+    type: Fix
+  id: 411774
+  time: '2026-12-28T23:29:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8008
 Order: -1
