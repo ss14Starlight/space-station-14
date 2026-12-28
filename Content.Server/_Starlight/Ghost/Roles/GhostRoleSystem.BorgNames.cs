@@ -28,18 +28,22 @@ public sealed partial class GhostRoleSystem
             return;
 
         var installed = TryGetOtherBorgHalf(uid, out var other);
+        var isChassis = HasComp<BorgChassisComponent>(uid);
 
-        if (HasComp<BorgChassisComponent>(uid))
-        {
-            // An AI borrowing the borg keeps its own name. If the brain was just taken out, the mind is on its way there.
-            if (HasComp<RemoteControlBrainComponent>(other) || HasComp<RemoteControlBrainComponent>(args.TransferEntity))
-                return;
-        }
         // A mind in an installed brain never got to play the borg, and a brain without its own name has none to protect.
-        else if (!HasComp<BorgBrainComponent>(uid)
-            || installed
-            || IsMindMovingWithinBorg(uid, args.TransferEntity)
-            || _nameModifier.GetBaseName(uid) == Prototype(uid)?.Name)
+        if (!isChassis
+            && (!HasComp<BorgBrainComponent>(uid)
+                || installed
+                || IsMindMovingWithinBorg(uid, args.TransferEntity)
+                || _nameModifier.GetBaseName(uid) == Prototype(uid)?.Name))
+            return;
+
+        // If the chassis just lost its brain, the mind is on its way there.
+        var brain = isChassis ? other ?? args.TransferEntity : uid;
+
+        // An AI borrowing the borg keeps its own name, and a player who didn't agree to be borged never made it theirs.
+        if (HasComp<RemoteControlBrainComponent>(brain)
+            || (TryComp<BorgBrainComponent>(brain, out var brainComp) && brainComp.UnconfirmedMind == args.Mind.Owner))
             return;
 
         SetFormerPlayer(uid, args.Mind.Comp.UserId);

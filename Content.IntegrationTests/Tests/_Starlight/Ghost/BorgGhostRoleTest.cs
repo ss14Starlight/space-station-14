@@ -564,10 +564,11 @@ public sealed class BorgGhostRoleTest : GameTest
     }
 
     /// <summary>
-    /// Refusing to be borged is not playing the borg, so the name that robotics gave it stays.
+    /// Refusing to be borged is not playing the borg, so the name that robotics gave it stays. That includes a player
+    /// who only got into the chassis because the brain was reinstalled before they answered.
     /// </summary>
     [Test]
-    public async Task RefusingBorgingKeepsBorgName()
+    public async Task RefusingBorgingKeepsBorgName([Values] bool reinstallBrain)
     {
         var (players, chassis, brain) = await SetupBorg(BorgProtoId);
 
@@ -575,8 +576,45 @@ public sealed class BorgGhostRoleTest : GameTest
         {
             SetName(chassis, "Robotics Name");
             SetName(brain, "Robotics Name");
-            DenyThenTakeRole(players[0], players[1], chassis, brain);
+
+            var mind = PutPlayerIn(players[0], brain);
+            var eui = OpenConsentWindow(players[0], brain, mind);
+
+            if (reinstallBrain)
+                ReinstallBrain(chassis, brain);
+
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(reinstallBrain ? chassis : brain));
+
+            eui.HandleMessage(new AcceptBorgingChoiceMessage(AcceptBorgingUiButton.Deny));
+            Assert.That(Take(players[1], brain));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(chassis));
             Assert.That(GetName(chassis), Is.EqualTo("Robotics Name"));
+        });
+    }
+
+    /// <summary>
+    /// Accepting makes it the player's borg, even if they were already in the chassis by then.
+    /// </summary>
+    [Test]
+    public async Task AcceptingBorgingInChassisClaimsBorgName()
+    {
+        var (players, chassis, brain) = await SetupFilledBorg("PlayerBorgBattery");
+
+        await Step(() =>
+        {
+            SetName(chassis, "Custom Name");
+            SetName(brain, "Custom Name");
+
+            var mind = PutPlayerIn(players[0], chassis);
+            var eui = OpenConsentWindow(players[0], brain, mind);
+            eui.HandleMessage(new AcceptBorgingChoiceMessage(AcceptBorgingUiButton.Accept));
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
+        });
+        await Step(() => Ghost(players[0]));
+        await Step(() =>
+        {
+            Assert.That(Take(players[1], brain));
+            Assert.That(GetName(chassis), Is.Not.EqualTo("Custom Name"));
         });
     }
 
@@ -1006,6 +1044,29 @@ public sealed class BorgGhostRoleTest : GameTest
 
             eui.HandleMessage(new AcceptBorgingChoiceMessage(AcceptBorgingUiButton.Accept));
             Assert.That(players[0].AttachedEntity, Is.EqualTo(chassis));
+        });
+    }
+
+    /// <summary>
+    /// An admin may have put someone else in the chassis while the player in the brain was still deciding.
+    /// </summary>
+    [Test]
+    public async Task AcceptingBorgingKeepsChassisPlayer()
+    {
+        var (players, chassis, brain) = await SetupBorg();
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            var mind = PutPlayerIn(players[0], brain);
+            var eui = OpenConsentWindow(players[0], brain, mind);
+
+            PutPlayerIn(players[1], chassis);
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(chassis));
+
+            eui.HandleMessage(new AcceptBorgingChoiceMessage(AcceptBorgingUiButton.Accept));
+            Assert.That(players[1].AttachedEntity, Is.EqualTo(chassis), "The borg's player was kicked out.");
+            Assert.That(players[0].AttachedEntity, Is.EqualTo(brain));
+            Assert.That(eui.IsShutDown);
         });
     }
 
