@@ -22,6 +22,10 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
+using Content.Shared.Inventory;
+using Content.Shared.Standing;
+using Content.Shared.Tag;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.Reptilian.Systems;
 
@@ -43,6 +47,10 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
     [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+
+    // Stuff used for checking whether skin would realistically be exposed to a solution
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
