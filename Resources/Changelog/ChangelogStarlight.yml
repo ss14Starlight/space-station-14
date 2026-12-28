@@ -1,60 +1,4 @@
 Entries:
-- author: Hartlys
-  changes:
-  - message: Brigmedic Hardsuit sprite for Vox.
-    type: Add
-  id: 411268
-  time: '2026-12-09T19:58:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7741
-- author: Floximo
-  changes:
-  - message: In case that no valid docking port is available for the emergency shuttle, it will now warp in close to reasonable places like evac.
-    type: Fix
-  id: 411269
-  time: '2026-12-09T20:20:57.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7764
-- author: STARLIGHT TEAM
-  changes:
-  - message: Yall know what time it is yeah? Its time for PRESENTS!!!
-    type: Add
-  id: 411270
-  time: '2026-12-10T02:34:37.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7776
-- author: Hartlys
-  changes:
-  - message: Centered fountain pen sprites to fit within the bounding box of an inventory slot.
-    type: Fix
-  id: 411271
-  time: '2026-12-10T06:36:12.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7780
-- author: Hartlys
-  changes:
-  - message: BSO hardsuit sprites for Reptilians.
-    type: Add
-  id: 411272
-  time: '2026-12-10T06:36:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7779
-- author: Floximo
-  changes:
-  - message: APC behave now much smarter in low power situations.
-    type: Add
-  id: 411273
-  time: '2026-12-10T07:10:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7715
-- author: Floximo
-  changes:
-  - message: APC refresh their icons now correctly, even if not directly watched.
-    type: Fix
-  id: 411274
-  time: '2026-12-10T07:10:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7715
-- author: Hot Mic
-  changes:
-  - message: All Laundry Machines from Commands' Locker.
-    type: Remove
-  id: 411275
-  time: '2026-12-11T09:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7793
 - author: Hot Mic
   changes:
   - message: All Techlathes from Commands' Locker.
@@ -2799,4 +2743,60 @@ Entries:
   id: 411667
   time: '2026-12-27T08:19:34.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7857
+- author: baltdev
+  changes:
+  - message: Added some new Neo-Vox visor LED patterns!
+    type: Add
+  id: 411668
+  time: '2026-12-27T20:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7989
+- author: baltdev
+  changes:
+  - message: Properly spaced out the default Neo-Vox visor LED's eyes.
+    type: Tweak
+  id: 411669
+  time: '2026-12-27T20:36:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7989
+- author: Lookbehindyou
+  changes:
+  - message: give CBURN incendiary ammo, incen grenades, burn pens.
+    type: Add
+  id: 411670
+  time: '2026-12-27T21:00:29.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7990
+- author: Xale
+  changes:
+  - message: Supermatter crystal tooltip now has a guidebook link.
+    type: Fix
+  id: 411671
+  time: '2026-12-27T21:39:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7995
+- author: Sparlight
+  changes:
+  - message: Fixed being unable to wash dogs' faces from cream pie residue.
+    type: Fix
+  id: 411672
+  time: '2026-12-27T22:05:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7999
+- author: Phantomcreator42 & Kazolotl
+  changes:
+  - message: Fixed sprite layer misalignment for gills_aquaticpointy.rsi file.
+    type: Fix
+  id: 411673
+  time: '2026-12-27T22:05:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7998
+- author: Howdyth
+  changes:
+  - message: Added 8 New Diona Markings!
+    type: Add
+  id: 411674
+  time: '2026-12-27T22:05:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7980
+- author: Hartlys
+  changes:
+  - message: EMU softsuit for command and NT staff who lack a hardsuit.
+    type: Add
+  id: 411675
+  time: '2026-12-28T07:00:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7984
 Order: -1

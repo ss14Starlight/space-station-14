@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "By balt-dev, based on original by Killer Tamashi (Discord)",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "face", "directions": 4 },
+    { "name": "all-seeing", "directions": 4 },
+    { "name": "omniscient", "directions": 4 },
+    { "name": "small-eyes", "directions": 4 },
+    { "name": "third-eye", "directions": 4 },
+    { "name": "visor", "directions": 4 },
+    { "name": "cross", "directions": 4 }
+  ]
+}
