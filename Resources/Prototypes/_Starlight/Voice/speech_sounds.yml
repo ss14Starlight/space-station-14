@@ -111,13 +111,7 @@
   id: UnisexXeno
   saySound:
     path: /Audio/_RMC/Voice/Xeno/alien_talk1.ogg
-    params:
-      volume: -5
   askSound:
     path: /Audio/_RMC/Voice/Xeno/alien_talk2.ogg
-    params:
-      volume: -5
   exclaimSound:
     path: /Audio/_RMC/Voice/Xeno/alien_talk3.ogg
-    params:
-      volume: -5
