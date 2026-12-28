@@ -34,7 +34,7 @@ namespace Content.IntegrationTests.Tests.GameRules
             EntityUid ruleEntity = EntityUid.Invalid; // Starlight
             await server.WaitPost(() =>
             {
-                sGameTicker.StartGameRule(MaxTimeRestartGameRule, out var ruleEntity);
+                sGameTicker.StartGameRule(MaxTimeRestartGameRule, out ruleEntity); // Starlight
                 Assert.That(entityManager.TryGetComponent<MaxTimeRestartRuleComponent>(ruleEntity, out maxTime));
             });
 
