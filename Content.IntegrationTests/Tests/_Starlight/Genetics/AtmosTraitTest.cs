@@ -42,6 +42,9 @@ public sealed class AtmosTraitTest : GameTest
         return new MapCoordinates(0f, 0f, mapId);
     }
 
+    /// <summary>
+    /// Spawns a slime with only the given traits, without those it would normally start with.
+    /// </summary>
     private EntityUid SpawnSlime(MapCoordinates coords, params (string Trait, float Strength)[] traits)
     {
         var ent = Server.EntMan;
@@ -51,7 +54,7 @@ public sealed class AtmosTraitTest : GameTest
         foreach (var (trait, strength) in traits)
             dict.Traits[trait] = FixedPoint2.New(strength);
 
-        ent.System<GenesSystem>().InsertGene((slime, comp), ent.System<IndividualGeneSystem>().CreateGene(null, null, null, dict));
+        ent.System<GenesSystem>().SetGenes((slime, comp), [ent.System<IndividualGeneSystem>().CreateGene(null, null, null, dict)]);
         ent.System<GenesSystem>().UpdateTraits((slime, comp));
         if (ent.TryGetComponent(slime, out TraitAtmosReactionComponent? reaction))
             reaction.NextUpdate = TimeSpan.Zero;

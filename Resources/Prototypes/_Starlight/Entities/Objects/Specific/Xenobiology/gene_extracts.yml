@@ -8,10 +8,13 @@
       sprite: _Starlight/Objects/Specific/Xenobiology/slime_extract.rsi
       layers:
         - state: extract
-    - type: SolutionContainerManager
-      solutions:
-        container:
-          maxVol: 150
+          map: [ "enum.GenomeColorLayers.Body" ]
+    - type: Appearance
+    - type: GenomeColor
+    - type: Solution
+      id: container
+      solution:
+        maxVol: 30 # Half of a beaker
     - type: Item
       size: Tiny
     - type: MixableSolution
@@ -20,11 +23,26 @@
       solution: container
     - type: InjectableSolution
       solution: container
+    - type: RefillableSolution
+      solution: container
+    - type: DrainableSolution
+      solution: container
+    - type: ExaminableSolution
+      solution: container
+      exactVolume: true
+    - type: FitsInDispenser
+      solution: container
+    - type: SolutionTransfer
+      canChangeTransferAmount: true
+      maxTransferAmount: 30
+    - type: UserInterface
+      interfaces:
+        enum.TransferAmountUiKey.Key:
+          type: TransferAmountBoundUserInterface
     - type: SolutionItemStatus
       solution: container
     - type: Genes
       classes:
         - SlimeExtract
-      availableTraits:
-        - MonkeyCubeSpawn
+      availableTraits: []
     - type: GeneticExtract

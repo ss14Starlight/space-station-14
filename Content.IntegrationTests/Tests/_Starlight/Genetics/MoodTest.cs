@@ -24,11 +24,6 @@ namespace Content.IntegrationTests.Tests._Starlight.Genetics;
 [TestFixture]
 public sealed class MoodTest : GameTest
 {
-    private const string SatisfiedGene = "debugGene5";
-    private const string AgitatedGene = "debugGene6";
-    private const string EatGene = "debugGene7";
-    private const string SteelGene = "debugGene8";
-
     /// <summary>
     /// Slimes drift slightly between ticks, so values are only compared approximately.
     /// </summary>
@@ -148,10 +143,10 @@ public sealed class MoodTest : GameTest
 
         await Server.WaitPost(() =>
         {
-            satisfied = SpawnSlime(map.GridCoords, SatisfiedGene);
-            agitated = SpawnSlime(map.GridCoords, AgitatedGene);
-            both = SpawnSlime(map.GridCoords, SatisfiedGene, AgitatedGene);
-            dead = SpawnSlime(map.GridCoords, SatisfiedGene);
+            satisfied = SpawnSlime(map.GridCoords, TestGenes.Satisfied);
+            agitated = SpawnSlime(map.GridCoords, TestGenes.Agitated);
+            both = SpawnSlime(map.GridCoords, TestGenes.Satisfied, TestGenes.Agitated);
+            dead = SpawnSlime(map.GridCoords, TestGenes.Satisfied);
             ent.System<MobStateSystem>().ChangeMobState(dead, MobState.Dead);
             foreach (var slime in new[] { satisfied, agitated, both, dead })
                 MakeShiftsDue(slime);
@@ -177,7 +172,7 @@ public sealed class MoodTest : GameTest
         {
             var ent = Server.EntMan;
             var mood = ent.System<MoodSystem>();
-            var slime = SpawnSlime(map.GridCoords, EatGene);
+            var slime = SpawnSlime(map.GridCoords, TestGenes.Eat);
             var plain = SpawnSlime(map.GridCoords);
             var monkey = ent.SpawnAtPosition("MobMonkey", map.GridCoords);
             var wall = ent.SpawnAtPosition("WallSolid", map.GridCoords);
@@ -210,7 +205,7 @@ public sealed class MoodTest : GameTest
         {
             var ent = Server.EntMan;
             var mood = ent.System<MoodSystem>();
-            var slime = SpawnSlime(map.GridCoords, EatGene);
+            var slime = SpawnSlime(map.GridCoords, TestGenes.Eat);
             var monkey = ent.SpawnAtPosition("MobMonkey", map.GridCoords);
             mood.SetValue(slime, 60f);
             ent.System<HungerSystem>().SetHunger(slime, 160f);
@@ -262,7 +257,7 @@ public sealed class MoodTest : GameTest
 
         await Server.WaitPost(() =>
         {
-            slime = SpawnSlime(map.GridCoords, SteelGene);
+            slime = SpawnSlime(map.GridCoords, TestGenes.SatisfiedSteel);
             spawner = ent.GetComponent<TraitPeriodicItemSpawnerComponent>(slime);
             MakeSpawnsDue();
         });
@@ -294,7 +289,7 @@ public sealed class MoodTest : GameTest
         {
             var ent = Server.EntMan;
             var genes = ent.System<GenesSystem>();
-            var slime = SpawnSlime(map.GridCoords, SatisfiedGene, EatGene);
+            var slime = SpawnSlime(map.GridCoords, TestGenes.Satisfied, TestGenes.Eat);
             Assert.That(ent.HasComponent<TraitPeriodicMoodShiftComponent>(slime));
             Assert.That(ent.HasComponent<TraitMoodOnEatComponent>(slime));
 

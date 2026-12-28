@@ -1,4 +1,3 @@
-using Content.Shared._Starlight.Genetics.GeneticTraits;
 using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
 using Content.Shared._Starlight.Mood;
@@ -23,7 +22,6 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
     [Dependency] private HungerSystem _hungerSystem = null!;
     [Dependency] private IPrototypeManager _prototypeManager = null!;
     [Dependency] private IRobustRandom _robustRandom = null!;
-    [Dependency] private SharedAppearanceSystem _appearance = null!;
     [Dependency] private MobStateSystem _mobState = null!;
     [Dependency] private MoodSystem _mood = null!;
 
@@ -38,7 +36,6 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<GeneticSlimeComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<GeneticSlimeComponent, AfterMeleeHitEvent>(OnAfterMeleeHit);
-        SubscribeLocalEvent<GeneticSlimeComponent, UpdateTraitComponentsEvent>(OnUpdateTraits);
     }
 
     private void OnMapInit(Entity<GeneticSlimeComponent> entity, ref MapInitEvent args)
@@ -52,24 +49,6 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
             _genesSystem.InsertGene((entity, genesComponent), gene.Value);
         }
         _genesSystem.UpdateTraits((entity, genesComponent));
-    }
-
-    /// <summary>
-    /// Recolors the slime whenever its genome's traits are recomputed, whatever changed the genome.
-    /// </summary>
-    private void OnUpdateTraits(Entity<GeneticSlimeComponent> entity, ref UpdateTraitComponentsEvent args)
-    {
-        if (TryComp<GenesComponent>(entity, out var genes))
-            UpdateColor((entity, genes));
-    }
-
-    /// <summary>
-    /// Sets the slime's body color in its appearance data from its genome. The client visualizer applies it.
-    /// </summary>
-    public void UpdateColor(Entity<GenesComponent> entity)
-    {
-        var color = _genesSystem.GetGenomeColor(entity);
-        _appearance.SetData(entity.Owner, GeneticSlimeVisuals.Color, color);
     }
 
     private void OnAfterMeleeHit(Entity<GeneticSlimeComponent> entity, ref AfterMeleeHitEvent args)

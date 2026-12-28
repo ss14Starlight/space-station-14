@@ -29,8 +29,8 @@ namespace Content.IntegrationTests.Tests._Starlight.Genetics;
 [TestFixture]
 public sealed class GeneticsAdminTest : GameTest
 {
-    private const string Trait = "SteelSpawnRapid";
-    private static readonly ProtoId<SampleGenePrototype> Sample = "debugGene1";
+    private const string Trait = TestGenes.SteelTrait;
+    private const string Sample = TestGenes.Steel;
 
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
@@ -70,7 +70,7 @@ public sealed class GeneticsAdminTest : GameTest
             genes.UpdateTraits((slime, comp));
             Assert.That(ent.HasComponent<TraitPeriodicItemSpawnerComponent>(slime));
 
-            var original = Server.ProtoMan.Index(Sample).Traits.Traits[Trait];
+            var original = Server.ProtoMan.Index<SampleGenePrototype>(Sample).Traits.Traits[Trait];
             var net = ent.GetNetEntity(gene);
 
             eui.HandleMessage(new GeneticsAdminSaveGeneMessage(net, null, "Weak", null, Traits(0.5f)));
@@ -87,7 +87,7 @@ public sealed class GeneticsAdminTest : GameTest
             eui.HandleMessage(new GeneticsAdminSaveGeneMessage(net, null, "Bad", "XYZ", Traits(1f)));
             Assert.That(gene.Comp.Name, Is.EqualTo("Strong"));
 
-            Assert.That(Server.ProtoMan.Index(Sample).Traits.Traits[Trait], Is.EqualTo(original));
+            Assert.That(Server.ProtoMan.Index<SampleGenePrototype>(Sample).Traits.Traits[Trait], Is.EqualTo(original));
         });
     }
 
@@ -104,7 +104,7 @@ public sealed class GeneticsAdminTest : GameTest
             var ent = Server.EntMan;
             eui.HandleMessage(new GeneticsAdminSaveGeneMessage(null, "TEST1", null, "ACTG", Traits(2f)));
             eui.HandleMessage(new GeneticsAdminSaveGeneMessage(null, "TEST1", null, null, Traits(2f)));
-            eui.HandleMessage(new GeneticsAdminSaveGeneMessage(null, "B3bG2", null, null, Traits(2f))); // used by the sample gene
+            eui.HandleMessage(new GeneticsAdminSaveGeneMessage(null, TestGenes.SteelTechnicalName, null, null, Traits(2f))); // used by the sample gene
 
             var created = ent.AllEntities<IndividualGeneComponent>().Where(g => g.Comp.Pinned).ToList();
             Assert.That(created, Has.Count.EqualTo(1));
@@ -143,7 +143,7 @@ public sealed class GeneticsAdminTest : GameTest
 
         var tab = await GetTab<GenomeEditorTab>();
         await Click(tab, "genetics-admin-remove"); // the only gene in the genome
-        await Click(tab, "genetics-admin-add", "B3bG2");
+        await Click(tab, "genetics-admin-add", TestGenes.SteelTechnicalName);
 
         var genes = ent.GetComponent<GenesComponent>(slime).Genes;
         Assert.That(genes, Does.Not.Contain(added));

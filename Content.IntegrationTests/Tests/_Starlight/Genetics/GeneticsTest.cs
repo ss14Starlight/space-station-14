@@ -90,7 +90,7 @@ public sealed class GeneticsTest : GameTest
         {
             var genes = ent.System<GenesSystem>();
             slime = ent.SpawnEntity("GeneticSlime", map.GridCoords);
-            var gene = ent.System<IndividualGeneSystem>().GeneFromSample("debugGene1");
+            var gene = ent.System<IndividualGeneSystem>().GeneFromSample(TestGenes.Steel);
             Assert.That(gene, Is.Not.Null);
             var comp = ent.GetComponent<GenesComponent>(slime);
             genes.InsertGene((slime, comp), gene!.Value);
