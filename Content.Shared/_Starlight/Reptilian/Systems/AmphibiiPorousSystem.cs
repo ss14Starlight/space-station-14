@@ -104,7 +104,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
             porous.NextUpdate += porous.TransferFrequency;
             Dirty(uid, porous);
             if(porous.SpraySolutionEntity != null){
-                VaporReact((uid, porous, bloodstream), (porous.SpraySolutionEntity.Value, vaporSolution!))
+                VaporReact((uid, porous, bloodstream), (porous.SpraySolutionEntity.Value, vaporSolution!));
             }
             if(porous.PuddleEntity != null){
                 PuddleReact((uid, porous, bloodstream), (porous.PuddleEntity.Value, puddleComp!));
@@ -131,8 +131,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     /// </summary>
     private void VaporReact(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<SolutionComponent> vaporEntity)
     {
-        if (!_solutionContainer.ResolveSolution(vaporEntity.Owner, ref vaporEntity.Comp.Solution, out var solution) ||
-            solution.Contents.Count == 0)
+        if (vaporEntity.Comp.Solution.Contents.Count == 0)
         {
             return;
         }
@@ -169,7 +168,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         if (!_physicsQuery.TryComp(ent, out var body))
             return;
 
-        if(ent.Comp.PuddleEntity == exists){
+        if(ent.Comp.PuddleEntity == args.OtherEntity){
             foreach (var entContact in _physics.GetContactingEntities(ent, body))
             {
                 if (exists && entContact == args.OtherEntity)
@@ -183,7 +182,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
                 }
             }
             ent.Comp.PuddleEntity = null;
-        }else if(ent.Comp.SpraySolutionEntity == exists){
+        }else if(ent.Comp.SpraySolutionEntity == args.OtherEntity){
             foreach (var entContact in _physics.GetContactingEntities(ent, body))
             {
                 if (exists && entContact == args.OtherEntity)
