@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: All Laundry Machines from Commands' Locker.
-    type: Remove
-  id: 411275
-  time: '2026-12-11T09:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7793
-- author: Hot Mic
-  changes:
   - message: All Techlathes from Commands' Locker.
     type: Remove
   id: 411276
@@ -2799,4 +2792,11 @@ Entries:
   id: 411674
   time: '2026-12-27T22:05:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7980
+- author: Hartlys
+  changes:
+  - message: EMU softsuit for command and NT staff who lack a hardsuit.
+    type: Add
+  id: 411675
+  time: '2026-12-28T07:00:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7984
 Order: -1
