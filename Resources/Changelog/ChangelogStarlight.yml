@@ -1,13 +1,6 @@
 Entries:
 - author: RenMeow1
   changes:
-  - message: Fixed heavy server lag during Xenoborgs rounds caused by moving xenoborgs constantly re-sending the station's camera map to every player.
-    type: Fix
-  id: 411369
-  time: '2026-12-17T15:15:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7795
-- author: RenMeow1
-  changes:
   - message: Xenoborg positions on camera-console maps now update once per second instead of every tick.
     type: Tweak
   id: 411370
@@ -2799,4 +2792,11 @@ Entries:
   id: 411768
   time: '2026-12-28T21:41:09.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8004
+- author: Floximo
+  changes:
+  - message: Felinoid pounce is now, by request, a combat ability, details are in the felinoid guide.
+    type: Add
+  id: 411769
+  time: '2026-12-28T22:11:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7758
 Order: -1
