@@ -251,6 +251,9 @@ public sealed partial class ExplosionSystem
             var damageThresholds = new SortedDictionary<FixedPoint2, FixedPoint2>();
             foreach (var (type, value) in explosionType.DamagePerIntensity.DamageDict)
             {
+                if (value == 0) // Starlight
+                    continue;
+
                 if (!_damageableSystem.CanBeDamagedBy((uid, injurable), type))
                     continue;
 
@@ -272,9 +275,13 @@ public sealed partial class ExplosionSystem
                         if (flat > 0)
                         {
                             // If the flat modifier is reducing damage, we cache the extra damage per intensity for later!
+                            var extraDamage = value * Math.Max(0, modifier); // Starlight
+                            if (extraDamage == 0) // Starlight
+                                continue;
+
                             var intensity = flat / value;
                             var damage = damageThresholds.GetValueOrDefault(intensity);
-                            damageThresholds[intensity] = value * Math.Max(0, modifier) + damage;
+                            damageThresholds[intensity] = extraDamage + damage; // Starlight
                             continue;
                         }
                     }
