@@ -141,12 +141,16 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     {
         if (_puddleQuery.HasComp(args.OtherEntity)){
             ent.Comp.PuddleEntity = args.OtherEntity;
-
-            if (ent.Comp.NextUpdate < _timing.CurTime) // To prevent constantly moving to new puddles resetting the timer.
-                ent.Comp.NextUpdate = _timing.CurTime;
-
-            Dirty(ent);
+        }else if (HasComp<PorousAbsorbableVaporComponent>(args.OtherEntity)){
+            ent.Comp.SpraySolutionEntity = args.OtherEntity;
+        }else{
+            return;
         }
+        
+        if (ent.Comp.NextUpdate < _timing.CurTime) // To prevent constantly moving to new puddles resetting the timer.
+        ent.Comp.NextUpdate = _timing.CurTime;
+
+        Dirty(ent);
     }
 
     private void OnEndCollide(Entity<AmphibiiPorousComponent> ent, ref EndCollideEvent args)
