@@ -1,0 +1,7 @@
+- type: !PartialOnly guideEntry
+  id: Cargo
+  department: Cargo
+
+- type: !PartialOnly guideEntry
+  id: Salvage
+  department: ITG

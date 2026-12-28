@@ -111,7 +111,6 @@
       - Stutter
       - Electrocution
       - ForcedSleep
-      - TemporaryBlindness
       - Pacified
       - Drowsiness
     - type: ToolRefinable
@@ -189,7 +188,6 @@
       - Stutter
       - Electrocution
       - ForcedSleep
-      - TemporaryBlindness
       - Pacified
       - Drowsiness
 

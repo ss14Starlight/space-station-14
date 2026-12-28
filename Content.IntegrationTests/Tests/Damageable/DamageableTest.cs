@@ -97,6 +97,7 @@ namespace Content.IntegrationTests.Tests.Damageable
             name: {TestDamageableEntityId}
             components:
             -   type: Damageable
+            -   type: Injurable
                 damageContainer: testDamageContainer
 
         -   type: entity
@@ -104,16 +105,18 @@ namespace Content.IntegrationTests.Tests.Damageable
             name: {TestGroupedDamageEntityId}
             components:
             -   type: Damageable
-                damageContainer: testDamageContainer
-                damage:
+                damage: # Starlight, initial damage is stored on Damageable
                     groups:
                         {TestGroup3}: 14
+            -   type: Injurable
+                damageContainer: testDamageContainer
 
         -   type: entity
             id: {TestMixMaxDamageEntityId}
             name: {TestMixMaxDamageEntityId}
             components:
             -   type: Damageable
+            -   type: Injurable
                 damageContainer: testDamageContainer
             -   type: PassiveDamage
                 damage:
@@ -129,11 +132,12 @@ namespace Content.IntegrationTests.Tests.Damageable
             name: {TestNullGroupDamageEntityId}
             components:
             -   type: Damageable
-                damageContainer: testDamageContainer
-                damage:
+                damage: # Starlight, initial damage is stored on Damageable
                     groups: null
                     types:
                         {TestDamage2a}: 1
+            -   type: Injurable
+                damageContainer: testDamageContainer
         """;
 
         #region Starlight

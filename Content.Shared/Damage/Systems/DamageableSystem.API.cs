@@ -10,8 +10,10 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
 {
-    /// <returns>If the damage container can take the given damage type</returns>
-    private bool SupportsType(ProtoId<DamageContainerPrototype>? container, ProtoId<DamageTypePrototype> type)
+    /// <summary>
+    /// Checks the damage types declared by a container.
+    /// </summary>
+    public bool SupportsType(ProtoId<DamageContainerPrototype>? container, ProtoId<DamageTypePrototype> type) // Starlight, expose the static container check.
     {
         if (container is null)
             return true;
@@ -19,11 +21,19 @@ public sealed partial class DamageableSystem
         return _supportedTypesByContainer[container.Value].Contains(type);
     }
 
+    public DamageModifierSet? GetDamageModifierSet(Entity<DamageableComponent?> entity)
+    {
+        if (!_damageableQuery.Resolve(entity, ref entity.Comp, false)) // Starlight
+            return null;
+
+        var modifiers = entity.Comp.DamageModifierSetId is { } proto && _prototypeManager.Resolve(proto, out var resolved) // Starlight
+            ? resolved // Starlight
+            : null; // Starlight
+        return ApplyAdditiveModifiers(entity.Comp, modifiers); // Starlight
+    }
+
     /// <summary>
     ///     Directly sets the damage in a damageable component.
-    ///     This method keeps the damage types supported by the DamageContainerPrototype in the component.
-    ///     If a type is given in <paramref name="damage"/>, but not supported then it will not be set.
-    ///     If a type is supported but not given in <paramref name="damage"/> then it will be set to 0.
     /// </summary>
     /// <remarks>
     ///     Useful for some unfriendly folk. Also ensures that cached values are updated and that a damage changed
@@ -34,7 +44,7 @@ public sealed partial class DamageableSystem
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
             return;
 
-        damage = ResolveStoredDamage(damage); // Starlight
+        damage = ResolveStoredDamage(ent.Owner, damage); // Starlight
 
         foreach (var type in ent.Comp.Damage.DamageDict.Keys)
         {
@@ -44,8 +54,7 @@ public sealed partial class DamageableSystem
 
         foreach (var (type, amount) in damage.DamageDict)
         {
-            if (SupportsType(ent.Comp.DamageContainerID, type))
-                ent.Comp.Damage.DamageDict[type] = amount;
+            ent.Comp.Damage.DamageDict[type] = amount;
         }
 
         OnEntityDamageChanged((ent, ent.Comp));
@@ -111,7 +120,7 @@ public sealed partial class DamageableSystem
     ///     stored damage data. Division of group damage into types is managed by <see cref="DamageSpecifier"/>.
     /// </remarks>
     /// <returns>
-    ///     The actual amount of damage taken, as a DamageSpecifier.
+    ///     The actual amount of damage dealt, as a DamageSpecifier.
     /// </returns>
     public DamageSpecifier ChangeDamage(
         Entity<DamageableComponent?> ent,
@@ -143,34 +152,8 @@ public sealed partial class DamageableSystem
         // Apply resistances
         if (!ignoreResistances)
         {
-            //Starlight Start
-            var computedModifiers = new DamageModifierSet();
-            if (
-                ent.Comp.DamageModifierSetId != null &&
-                _prototypeManager.Resolve(ent.Comp.DamageModifierSetId, out var modifierSet)
-            )
-            {
-                foreach (var coefficient in modifierSet.Coefficients)
-                    computedModifiers.Coefficients.Add(coefficient.Key, modifierSet.Coefficients[coefficient.Key]);
-
-                foreach (var modifier in modifierSet.FlatReductions)
-                    computedModifiers.FlatReductions.Add(modifier.Key, modifierSet.FlatReductions[modifier.Key]);
-            }
-
-            foreach(var additiveCoefficient in ent.Comp.AdditiveCoefficients)
-                if(computedModifiers.Coefficients.ContainsKey(additiveCoefficient.Key.ModifierKey))
-                    computedModifiers.Coefficients[additiveCoefficient.Key.ModifierKey] += additiveCoefficient.Value;
-                else
-                    computedModifiers.Coefficients.Add( additiveCoefficient.Key.ModifierKey, 1.0f + additiveCoefficient.Value);
-
-            foreach(var additiveModifier in ent.Comp.AdditiveModifiers)
-                if(computedModifiers.FlatReductions.ContainsKey(additiveModifier.Key.ModifierKey))
-                    computedModifiers.FlatReductions[additiveModifier.Key.ModifierKey] += additiveModifier.Value;
-                else
-                    computedModifiers.FlatReductions.Add( additiveModifier.Key.ModifierKey, 0.0f + additiveModifier.Value);
-
-            damage = DamageSpecifier.ApplyModifierSet(damage, computedModifiers, armorPenetration, canHeal);
-            //Starlight End
+            if (GetDamageModifierSet(ent) is { } modifiers) // Starlight, include additive modifiers and armor penetration.
+                damage = DamageSpecifier.ApplyModifierSet(damage, modifiers, armorPenetration, canHeal); // Starlight
 
             // TODO DAMAGE
             // byref struct event.
@@ -213,30 +196,13 @@ public sealed partial class DamageableSystem
             Origin = origin
         };
         RaiseLocalEvent(ent, afterModifiers);
-        damage = afterModifiers.Damage;
+        damage = FilterExcludedDamageTypes(ent.Owner, afterModifiers.Damage);
         // Starlight - end
 
-        damageDone.DamageDict.EnsureCapacity(damage.DamageDict.Count);
+        var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters);
+        RaiseLocalEvent(ent, ref evt);
 
-        var dict = ent.Comp.Damage.DamageDict;
-        foreach (var (type, value) in damage.DamageDict)
-        {
-            if (!SupportsType(ent.Comp.DamageContainerID, type))
-                continue;
-
-            var oldValue = dict.GetValueOrDefault(type);
-            var newValue = FixedPoint2.Max(FixedPoint2.Zero, oldValue + value);
-            if (newValue == oldValue)
-                continue;
-
-            dict[type] = newValue;
-            damageDone.DamageDict[type] = newValue - oldValue;
-        }
-
-        if (!damageDone.Empty)
-            OnEntityDamageChanged((ent, ent.Comp), damageDone, interruptsDoAfters, origin);
-
-        return damageDone;
+        return damage;
     }
 
     /// <summary>
@@ -541,12 +507,12 @@ public sealed partial class DamageableSystem
     /// <summary>
     /// Returns whether the entity can be damaged by the given type of damage
     /// </summary>
-//  [Obsolete("Do not rely on the ability to determine a numerically quantifiable amount of damage")] Starlight-edit: Removed since it's lie and there's no alternative ways
-    public bool CanBeDamagedBy(Entity<DamageableComponent?> ent, ProtoId<DamageTypePrototype> type)
+    [Obsolete("Do not rely on the ability to determine if an entity will be able to be damaged by something")]
+    public bool CanBeDamagedBy(Entity<InjurableComponent?> ent, ProtoId<DamageTypePrototype> type)
     {
-        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
+        if (!_injurableQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
-        return SupportsType(ent.Comp.DamageContainerID, type);
+        return SupportsTypeForEntity(ent.Comp, type); // Starlight
     }
 }

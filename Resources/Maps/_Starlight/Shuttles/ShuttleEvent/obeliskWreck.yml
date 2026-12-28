@@ -7326,121 +7326,101 @@ entities:
   - uid: 1071
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,4.5
       parent: 1
   - uid: 1072
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -0.5,-3.5
       parent: 1
   - uid: 1073
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -0.5,4.5
       parent: 1
   - uid: 1074
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,5.5
       parent: 1
   - uid: 1075
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-3.5
       parent: 1
   - uid: 1076
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-4.5
       parent: 1
   - uid: 1077
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -0.5,5.5
       parent: 1
   - uid: 1078
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,5.5
       parent: 1
   - uid: 1079
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,4.5
       parent: 1
   - uid: 1080
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 18.5,-10.5
       parent: 1
   - uid: 1081
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 17.5,-10.5
       parent: 1
   - uid: 1082
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 17.5,-12.5
       parent: 1
   - uid: 1083
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 16.5,-9.5
       parent: 1
   - uid: 1084
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 16.5,-8.5
       parent: 1
   - uid: 1085
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 16.5,-7.5
       parent: 1
   - uid: 1086
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 16.5,-6.5
       parent: 1
   - uid: 1087
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -18.5,20.5
       parent: 1
   - uid: 1088
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -18.5,19.5
       parent: 1
   - uid: 1089
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -18.5,17.5
       parent: 1
   - uid: 1090
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -18.5,16.5
       parent: 1
   - uid: 1091
@@ -7451,7 +7431,6 @@ entities:
   - uid: 1092
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 19.5,13.5
       parent: 1
 - proto: GrilleBroken

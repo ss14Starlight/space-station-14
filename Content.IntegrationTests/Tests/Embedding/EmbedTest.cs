@@ -1,7 +1,6 @@
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Projectiles;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests.Embedding;
 
@@ -19,8 +18,8 @@ public sealed class EmbedTest : InteractionTest
 
     /// <summary>
     /// Embeds an entity with a <see cref="EmbeddableProjectileComponent"/> into a target,
-    /// then disconnects the client. Intended to reveal any clientside issues that might
-    /// occur due to reparenting during cleanup.
+    /// then flushes the client entities as happens when disconnecting. Intended to reveal
+    /// any clientside issues that might occur due to reparenting during cleanup.
     /// </summary>
     [Test]
     public async Task TestDisconnectWhileEmbedded()
@@ -37,7 +36,7 @@ public sealed class EmbedTest : InteractionTest
             $"Projectile already embedded into {SEntMan.ToPrettyString(embedComp.EmbeddedIntoUid)}");
 
         // Have the player throw the embeddable at the target
-        await ThrowItem();
+        Assert.That(await ThrowItem(), Is.True, "Failed to throw the projectile."); // Starlight
 
         // Wait a moment for the item to hit and embed
         await RunSeconds(0.5f);
@@ -46,8 +45,7 @@ public sealed class EmbedTest : InteractionTest
         Assert.That(embedComp.EmbeddedIntoUid, Is.EqualTo(ToServer(Target)),
             "Projectile not embedded into target");
 
-        // Disconnect the client
-        var cNetMgr = Client.ResolveDependency<IClientNetManager>();
+        // Starlight, exercise disconnect cleanup by flushing the client entities.
         await Client.WaitPost(Client.EntMan.FlushEntities);
         await Pair.RunTicksSync(1);
     }
@@ -71,7 +69,7 @@ public sealed class EmbedTest : InteractionTest
             $"Projectile already embedded into {SEntMan.ToPrettyString(embedComp.EmbeddedIntoUid)}");
 
         // Have the player throw the embeddable at the target
-        await ThrowItem();
+        Assert.That(await ThrowItem(), Is.True, "Failed to throw the projectile."); // Starlight
 
         // Wait a moment for the item to hit and embed
         await RunSeconds(0.5f);
@@ -111,11 +109,11 @@ public sealed class EmbedTest : InteractionTest
             $"Projectile already embedded into {SEntMan.ToPrettyString(embedComp.EmbeddedIntoUid)}.");
 
         // Have the player throw the embeddable at the target
-        await ThrowItem();
+        Assert.That(await ThrowItem(), Is.True, "Failed to throw the projectile."); // Starlight
 
         // Give the player a second embeddable to throw
         var projectile2 = await PlaceInHands(EmbeddableProtoId);
-        Assert.That(TryComp<EmbeddableProjectileComponent>(projectile1, out var embedComp2),
+        Assert.That(TryComp<EmbeddableProjectileComponent>(projectile2, out var embedComp2), // Starlight
             $"{EmbeddableProtoId} does not have EmbeddableProjectileComponent.");
 
         // Wait a moment for the projectile to hit and embed
@@ -132,10 +130,10 @@ public sealed class EmbedTest : InteractionTest
             "Target has unexpected EmbeddedObjects count.");
 
         // Wait for the cooldown between throws
-        await RunSeconds(Hands!.ThrowCooldown.Seconds);
+        await RunSeconds((float)Hands!.ThrowCooldown.TotalSeconds); // Starlight
 
         // Throw the second projectile
-        await ThrowItem();
+        Assert.That(await ThrowItem(), Is.True, "Failed to throw the projectile."); // Starlight
 
         // Wait a moment for the second projectile to hit and embed
         await RunSeconds(0.5f);
@@ -143,15 +141,16 @@ public sealed class EmbedTest : InteractionTest
         Assert.That(embedComp2.EmbeddedIntoUid, Is.EqualTo(ToServer(Target)),
             "Second projectile not embedded into target");
         AssertComp<EmbeddedContainerComponent>();
-        Assert.That(containerComp.EmbeddedObjects, Does.Contain(ToServer(projectile1)),
+        Assert.That(containerComp.EmbeddedObjects, Does.Contain(ToServer(projectile2)), // Starlight
             "Target is not tracking the second projectile as embedded.");
         Assert.That(containerComp.EmbeddedObjects, Has.Count.EqualTo(2),
             "Target EmbeddedObjects count did not increase with second projectile.");
 
+        var firstProjectileUid = ToServer(projectile1); // Starlight
         // Delete the first projectile
-        await Delete(projectile1);
+        await Delete(firstProjectileUid);
 
-        Assert.That(containerComp.EmbeddedObjects, Does.Not.Contain(ToServer(projectile1)),
+        Assert.That(containerComp.EmbeddedObjects, Does.Not.Contain(firstProjectileUid),
             "Target did not stop tracking first projectile after it was deleted.");
         Assert.That(containerComp.EmbeddedObjects, Does.Not.Contain(EntityUid.Invalid),
             "Target EmbeddedObjects contains an invalid entity.");
@@ -162,6 +161,8 @@ public sealed class EmbedTest : InteractionTest
         }
         Assert.That(containerComp.EmbeddedObjects, Has.Count.EqualTo(1),
             "Target EmbeddedObjects count did not decrease after deleting first projectile.");
+        Assert.That(containerComp.EmbeddedObjects, Does.Contain(ToServer(projectile2)), // Starlight
+            "Target stopped tracking the remaining projectile.");
 
         // Delete the second projectile
         await Delete(projectile2);

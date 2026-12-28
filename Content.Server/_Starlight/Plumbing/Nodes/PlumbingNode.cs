@@ -55,7 +55,7 @@ public partial class PlumbingNode : PipeNode
 
         var manifoldSystem = entMan.System<PlumbingManifoldSystem>();
         var selectedDuctByMachineSide = manifoldSystem.SelectedDuctByMachineSide;
-        if (manifoldSystem.TryGetBridgedNodes(Owner, nodeName, nodeQuery, out var bridgedNodes))
+        if (manifoldSystem.TryGetBridgedNodes(Owner, nodeName, out var bridgedNodes))
         {
             foreach (var siblingNode in bridgedNodes)
             {

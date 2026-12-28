@@ -18,18 +18,16 @@ public sealed partial class GasCanisterHoseSystem : SharedGasCanisterHoseSystem
 
     protected override void RefillTank(Entity<GasCanisterComponent> canister, EntityUid tankUid, EntityUid user)
     {
-        if (!TryComp<GasTankComponent>(tankUid, out var tank) || tank.IsValveOpen)
+        if (!TryComp<GasTankComponent>(tankUid, out var tank) || tank.ReleaseValveOpen)
             return;
 
         var previousMoles = tank.Air.TotalMoles;
         _atmosphere.ReleaseGasTo(canister.Comp.Air, tank.Air, canister.Comp.ReleasePressure);
-        if(tank.Air.TotalMoles <= previousMoles)
+        if (tank.Air.TotalMoles <= previousMoles)
             return;
 
-        _gasCanister.RefreshCanister(canister.Owner, canister.Comp);
-        tank.TotalMoles = tank.Air.TotalMoles;
-        _gasTank.CheckStatus((tankUid, tank));
-        _gasTank.UpdateUserInterface((tankUid, tank));
+        _gasCanister.RefreshCanister(canister);
+        _gasTank.RefreshTank((tankUid, tank));
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/refill.ogg"), canister.Owner);
     }
 }

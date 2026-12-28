@@ -27,7 +27,6 @@
   - type: StatusEffects
     allowed:
     - Electrocution
-    - TemporaryBlindness
     - Pacified
     - Flashed
     - Adrenaline
@@ -35,6 +34,7 @@
     price: 150
   - type: FloatingVisuals
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: Stamina
   - type: StunVisuals
@@ -304,6 +304,7 @@
         Slash: 5
         Piercing: 5
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: MarkingOrgan
     storeMarkings: true

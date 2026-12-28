@@ -19,6 +19,10 @@ public sealed partial class WorldControllerSystem : EntitySystem
     [Dependency] private ILogManager _logManager = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
+    [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!; // Starlight
+    [Dependency] private EntityQuery<LoadedChunkComponent> _loadedQuery = default!; // Starlight
+    [Dependency] private EntityQuery<WorldControllerComponent> _controllerQuery = default!; // Starlight
+
     private const int PlayerLoadRadius = 2;
 
     private ISawmill _sawmill = default!;
@@ -123,14 +127,13 @@ public sealed partial class WorldControllerSystem : EntitySystem
         }
 
         var mindEnum = EntityQueryEnumerator<MindContainerComponent, TransformComponent>();
-        var ghostQuery = GetEntityQuery<GhostComponent>();
 
         // Mindful entities get special privilege as they're always a player and we don't want the illusion being broken around them.
         while (mindEnum.MoveNext(out var uid, out var mind, out var xform))
         {
             if (!mind.HasMind)
                 continue;
-            if (ghostQuery.HasComponent(uid))
+            if (_ghostQuery.HasComponent(uid)) // Starlight
                 continue;
             var mapOrNull = xform.MapUid;
             if (mapOrNull is null)
@@ -176,16 +179,14 @@ public sealed partial class WorldControllerSystem : EntitySystem
 
         var startTime = _gameTiming.RealTime;
         var count = 0;
-        var loadedQuery = GetEntityQuery<LoadedChunkComponent>();
-        var controllerQuery = GetEntityQuery<WorldControllerComponent>();
         foreach (var (map, chunks) in chunksToLoad)
         {
-            var controller = controllerQuery.GetComponent(map);
+            var controller = _controllerQuery.GetComponent(map); // Starlight
             foreach (var (chunk, loaders) in chunks)
             {
                 var ent = GetOrCreateChunk(chunk, map, controller); // Ensure everything loads.
                 LoadedChunkComponent? c = null;
-                if (ent is not null && !loadedQuery.TryGetComponent(ent.Value, out c))
+                if (ent is not null && !_loadedQuery.TryGetComponent(ent.Value, out c)) // Starlight
                 {
                     c = AddComp<LoadedChunkComponent>(ent.Value);
                     count += 1;

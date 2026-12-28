@@ -71,7 +71,8 @@ public abstract partial class SharedJumpSystem : EntitySystem
 
     private void OnShutdown(EntityUid uid, JumpComponent component, ComponentShutdown args)
     {
-        if (Deleted(uid) || component.ActionEntity is null)
+        // When the owner is terminating, its action container handles cleanup.
+        if (TerminatingOrDeleted(uid) || component.ActionEntity is null)
             return;
 
         if (component.IsEquipment)

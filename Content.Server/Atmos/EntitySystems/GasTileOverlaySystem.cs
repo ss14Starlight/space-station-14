@@ -1,4 +1,3 @@
-using Content.Server.Atmos.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
@@ -32,6 +31,9 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
     [Robust.Shared.IoC.Dependency] private AtmosphereSystem _atmosphereSystem = default!;
     [Robust.Shared.IoC.Dependency] private ChunkingSystem _chunkingSys = default!;
 
+    [Robust.Shared.IoC.Dependency] private EntityQuery<MapGridComponent> _mapGridQuery = default!;
+    [Robust.Shared.IoC.Dependency] private EntityQuery<GasTileOverlayComponent> _gasTileOverlayQuery = default!;
+
     /// <summary>
     /// Per-tick cache of sessions.
     /// </summary>
@@ -55,29 +57,24 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
     /// </summary>
     private float _updateInterval;
 
-    private int _thresholds;
-    private EntityQuery<MapGridComponent> _gridQuery;
-    private EntityQuery<GasTileOverlayComponent> _query;
+        private int _thresholds;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _query = GetEntityQuery<GasTileOverlayComponent>();
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-
-        _updateJob = new UpdatePlayerJob()
+        public override void Initialize()
         {
-            EntManager = EntityManager,
-            System = this,
-            ChunkIndexPool = _chunkIndexPool,
-            Sessions = _sessions,
-            ChunkingSys = _chunkingSys,
-            MapManager = _mapManager,
-            ChunkViewerPool = _chunkViewerPool,
-            LastSentChunks = _lastSentChunks,
-            GridQuery = _gridQuery,
-        };
+            base.Initialize();
+
+            _updateJob = new UpdatePlayerJob()
+            {
+                EntManager = EntityManager,
+                System = this,
+                ChunkIndexPool = _chunkIndexPool,
+                Sessions = _sessions,
+                ChunkingSys = _chunkingSys,
+                MapManager = _mapManager,
+                ChunkViewerPool = _chunkViewerPool,
+                LastSentChunks = _lastSentChunks,
+                GridQuery = _mapGridQuery,
+            };
 
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
@@ -130,12 +127,12 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
     private void UpdateTickRate(float value) => _updateInterval = value > 0.0f ? 1 / value : float.MaxValue;
     private void UpdateThresholds(int value) => _thresholds = value;
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Invalidate(Entity<GasTileOverlayComponent?> grid, Vector2i index)
-    {
-        if (_query.Resolve(grid.Owner, ref grid.Comp))
-            grid.Comp.InvalidTiles.Add(index);
-    }
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Invalidate(Entity<GasTileOverlayComponent?> grid, Vector2i index)
+        {
+            if (_gasTileOverlayQuery.Resolve(grid.Owner, ref grid.Comp))
+                grid.Comp.InvalidTiles.Add(index);
+        }
 
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs e)
     {

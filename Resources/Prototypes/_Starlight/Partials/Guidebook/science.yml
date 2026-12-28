@@ -1,4 +1,10 @@
 - type: !PartialOnly guideEntry
   id: Science
+  department: Science
   children:
   - BluespaceArtillery
+
+- type: !PartialOnly guideEntry
+  id: Cyborgs
+  department: Silicon
+  text: "/ServerInfo/_Starlight/Guidebook/Science/Cyborgs.xml"

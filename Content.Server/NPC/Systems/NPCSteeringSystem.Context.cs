@@ -612,7 +612,7 @@ public sealed partial class NPCSteeringSystem
                 continue;
             }
 
-            var xformB = _xformQuery.GetComponent(ent);
+            var xformB = Transform(ent); // Starlight
 
             if (!_physics.TryGetNearest(uid, ent,
                     out var pointA, out var pointB, out var distance,
@@ -696,7 +696,7 @@ public sealed partial class NPCSteeringSystem
                 continue;
             }
 
-            var xformB = _xformQuery.GetComponent(ent);
+            var xformB = Transform(ent); // Starlight
 
             if (!_physics.TryGetNearest(uid, ent, out var pointA, out var pointB, out var distance, xform, xformB))
             {

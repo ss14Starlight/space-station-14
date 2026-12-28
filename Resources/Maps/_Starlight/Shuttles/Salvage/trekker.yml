@@ -1966,91 +1966,76 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 4.71238898038469 rad
       pos: 1.5,-4.5
   - uid: 249
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,1.5
   - uid: 250
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 8.5,3.5
   - uid: 251
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 9.5,0.5
   - uid: 252
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 9.5,2.5
   - uid: 253
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 7.5,3.5
   - uid: 254
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,0.5
   - uid: 255
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 9.5,1.5
   - uid: 256
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,2.5
   - uid: 257
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 1.5,-0.5
   - uid: 258
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: 1.5,8.5
   - uid: 259
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 0.5,5.5
   - uid: 260
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,-5.5
   - uid: 261
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: 8.5,-4.5
   - uid: 262
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 7.5,-5.5
 - proto: GrilleDiagonal
   entities:

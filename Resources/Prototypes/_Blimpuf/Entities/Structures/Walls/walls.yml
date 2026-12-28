@@ -19,15 +19,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 400
-          behaviors:
-            - !type:DoActsBehavior
-              acts: ["Destruction"]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
-        - trigger:
-            !type:DamageTrigger
             damage: 200
           behaviors:
             - !type:PlaySoundBehavior
@@ -59,15 +50,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 400
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
-        - trigger:
-            !type:DamageTrigger
             damage: 200
           behaviors:
             - !type:ChangeConstructionNodeBehavior
@@ -97,19 +79,11 @@
     graph: Girder
     node: reinforcedWall
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
     - trigger:
         !type:DamageTrigger
         damage: 400
@@ -166,19 +140,11 @@
       sprite: _Blimpuf/Structures/Walls/reinforced_brass_diagonal.rsi
       state: state0
     - type: Damageable
-      damageContainer: StructuralInorganic
       damageModifierSet: StructuralMetallicStrong
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 600
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
         - trigger:
             !type:DamageTrigger
             damage: 300

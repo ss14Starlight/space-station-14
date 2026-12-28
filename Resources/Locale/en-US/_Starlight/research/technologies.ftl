@@ -64,3 +64,5 @@ research-technology-vehicle-security-parts = Security Vehicle Parts
 
 # Mechs
 research-technology-ripley-aplu = Ripley APLU
+research-technology-gygax = Gygax
+research-technology-durand = Durand
