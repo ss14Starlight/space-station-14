@@ -26,6 +26,12 @@ public sealed partial class AmphibiiPorousComponent : Component
     public EntityUid? PuddleEntity;
 
     /// <summary>
+    /// Sprays solutions currently affecting this entity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? SpraySolutionEntity;
+
+    /// <summary>
     /// The time at which the next absorption metabolism will occur.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
