@@ -116,10 +116,14 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
     }
 
     /// <summary>
-    /// Determines if the puddle is set up properly and if so, moves on to reacting.
+    /// Determines if the puddle is set up properly and if so, moves on to reacting. Additionally checks if the amphibii is wearing shoes and standing.
     /// </summary>
     private void PuddleReact(Entity<AmphibiiPorousComponent, BloodstreamComponent> ent, Entity<PuddleComponent> puddleEntity)
     {
+        if(_standing.IsDown(ent.Owner) && _inventory.TryGetSlotEntity(uid, "shoes", out var irrelevant)){
+            return;
+        }
+
         if (!_solutionContainer.ResolveSolution(puddleEntity.Owner, puddleEntity.Comp.SolutionName, ref puddleEntity.Comp.Solution, out var solution) ||
             solution.Contents.Count == 0)
         {
@@ -234,7 +238,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
         var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
-        var transferSolution = _solutionContainer.SplitSolution(vaporEntity, transferAmount * 2); // twice as fast for vapor sprays cause greater surface area.
+        var transferSolution = _solutionContainer.SplitSolution(vaporEntity, transferAmount * porous.SprayAbsorptionMultiplier); // Faster for absorbing sprays in order to give spray bottles time to really soak in. Also makes foams devastating if I get around to those.
 
         _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
 
