@@ -183,6 +183,7 @@
         mask:
         - FullTileMask
         - Opaque
+        - MobLayer # Starlight
         layer:
         - ItemMask
   - type: Appearance
