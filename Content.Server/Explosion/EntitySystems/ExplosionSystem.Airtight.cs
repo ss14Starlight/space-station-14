@@ -251,7 +251,7 @@ public sealed partial class ExplosionSystem
             var damageThresholds = new SortedDictionary<FixedPoint2, FixedPoint2>();
             foreach (var (type, value) in explosionType.DamagePerIntensity.DamageDict)
             {
-                if (value == 0) // Starlight
+                if (value == 0) // Starlight, hmm, maybe don't divide by 0
                     continue;
 
                 if (!_damageableSystem.CanBeDamagedBy((uid, injurable), type))
@@ -276,7 +276,7 @@ public sealed partial class ExplosionSystem
                         {
                             // If the flat modifier is reducing damage, we cache the extra damage per intensity for later!
                             var extraDamage = value * Math.Max(0, modifier); // Starlight
-                            if (extraDamage == 0) // Starlight
+                            if (extraDamage == 0) // Starlight, hmm, maybe don't divide by 0
                                 continue;
 
                             var intensity = flat / value;
