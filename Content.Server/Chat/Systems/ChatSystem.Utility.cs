@@ -1,8 +1,14 @@
 using System.Linq;
 using System.Text;
 using Content.Server.Speech.Prototypes;
+using Content.Shared._Starlight.Chat;
+using Content.Shared._Starlight.Humanoid.IgnoreHumanoids;
+using Content.Shared._Starlight.Language;
+using Content.Shared._Starlight.Speech;
 using Content.Shared.Chat;
 using Content.Shared.Ghost;
+using Content.Shared.Humanoid;
+using Content.Shared.Popups;
 using Content.Shared.Players;
 using Robust.Shared.Console;
 using Robust.Shared.Network;
@@ -25,10 +31,7 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     If hideChat should be set as far as replays are concerned.
     /// </summary>
-    private bool MessageRangeHideChatForReplay(ChatTransmitRange range)
-    {
-        return range == ChatTransmitRange.HideChat;
-    }
+    private bool MessageRangeHideChatForReplay(ChatTransmitRange range) => range == ChatTransmitRange.HideChat;
 
     /// <summary>
     ///     Checks if a target as returned from GetRecipients should receive the message.
@@ -64,18 +67,50 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
-    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null)
+    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, string obfuscated, string obfuscatedWrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null, LanguagePrototype? languageOverride = null) // Starlight
     {
+        // Starlight - Start
+        var ignoreLanguage = channel.IsExemptFromLanguages();
+        var language = languageOverride ?? _language.GetLanguage(source);
+        if (!ignoreLanguage && language.Speech.RequireHands && !_actionBlocker.CanInteract(source, null))
+        {
+            _popups.PopupEntity(Loc.GetString("chat-manager-language-requires-hands"), source, PopupType.Medium);
+            return;
+        }
+        // Starlight - End
         foreach (var (session, data) in GetRecipients(source, VoiceRange))
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
-            _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
+            // Starlight - start
+            if (session.AttachedEntity is not { Valid: true } playerEntity)
+                continue;
+            if (channel == ChatChannel.Local &&
+                HasComp<IgnoreHumanoidsComponent>(playerEntity) &&
+                HasComp<HumanoidAppearanceComponent>(source))
+                continue;
+
+            // If the channel does not support languages, or the entity can understand the message, send the original message, otherwise send the obfuscated version
+            var displayWrappedMessage = wrappedMessage;
+            var displayObfuscatedMessage = obfuscatedWrappedMessage;
+
+            if (HasComp<IgnoreHumanoidsComponent>(playerEntity) && HasComp<HumanoidAppearanceComponent>(source))
+            {
+                var unknownName = Loc.GetString("ignore-humanoids-unknown-name");
+                displayWrappedMessage = WrapAnonymizedMessage(channel, source, message, unknownName, language, wrappedMessage, false);
+                displayObfuscatedMessage = WrapAnonymizedMessage(channel, source, obfuscated, unknownName, language, obfuscatedWrappedMessage, true);
+            }
+
+            if (ignoreLanguage || _language.CanUnderstand(playerEntity, language.ID))
+                _chatManager.ChatMessageToOne(channel, message, displayWrappedMessage, data.RemoteSource ?? source, entHideChat, session.Channel, author: author);
+            else
+                _chatManager.ChatMessageToOne(channel, obfuscated, displayObfuscatedMessage, data.RemoteSource ?? source, entHideChat, session.Channel, author: author);
+            // Starlight - end
         }
 
-        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
+        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range), repeatCheckSender: !HasComp<ChatRepeatIgnoreSenderComponent>(source))); // Starlight, chat stacking
     }
 
     /// <summary>
@@ -105,9 +140,9 @@ public sealed partial class ChatSystem
     }
 
     // ReSharper disable once InconsistentNaming
-    private string SanitizeInGameICMessage(EntityUid source, string message, out string? emoteStr, bool capitalize = true, bool punctuate = false, bool capitalizeTheWordI = true)
+    private string SanitizeInGameICMessage(EntityUid source, string message, out string? emoteStr, bool capitalize = true, bool punctuate = false, bool capitalizeTheWordI = true, bool noDisallowedCharacters = true) // Starlight
     {
-        var newMessage = SanitizeMessageReplaceWords(message.Trim());
+        var newMessage = SanitizeMessageReplaceWords(message.Trim()).Text; // Starlight
 
         GetRadioKeycodePrefix(source, newMessage, out newMessage, out var prefix);
 
@@ -120,6 +155,8 @@ public sealed partial class ChatSystem
             newMessage = SanitizeMessageCapitalizeTheWordI(newMessage, "i");
         if (punctuate)
             newMessage = SanitizeMessagePeriod(newMessage);
+        if (noDisallowedCharacters) // Starlight
+            newMessage = SanitizeMessageOfEvilCharacters(newMessage); // Starlight
 
         return prefix + newMessage;
     }
@@ -132,12 +169,15 @@ public sealed partial class ChatSystem
         return newMessage;
     }
 
-    public string TransformSpeech(EntityUid sender, string message)
+    public SpeechMessage TransformSpeech(EntityUid sender, SpeechMessage message, LanguagePrototype language) // Starlight
     {
+        if (!language.Speech.RequireSpeech) // Starlight
+            return message; // Do not apply speech accents if there's no speech involved.
+
         var ev = new TransformSpeechEvent(sender, message);
         RaiseLocalEvent(sender, ev, true);
 
-        return ev.Message;
+        return ev.Message;// Starlight
     }
 
     public bool CheckIgnoreSpeechBlocker(EntityUid sender, bool ignoreBlocker)
@@ -172,13 +212,11 @@ public sealed partial class ChatSystem
 
     public static readonly ProtoId<ReplacementAccentPrototype> ChatSanitize_Accent = "chatsanitize";
 
-    public string SanitizeMessageReplaceWords(string message)
+    public SpeechMessage SanitizeMessageReplaceWords(SpeechMessage message) //Starlight
     {
-        if (string.IsNullOrEmpty(message)) return message;
+        if (string.IsNullOrEmpty(message.Text)) return message;
 
-        var msg = message;
-
-        msg = _wordreplacement.ApplyReplacements(msg, ChatSanitize_Accent);
+        var msg = _wordreplacement.ApplyReplacements(message, ChatSanitize_Accent); //Starlight
 
         return msg;
     }
@@ -186,7 +224,7 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Returns list of players and ranges for all players withing some range. Also returns observers with a range of -1.
     /// </summary>
-    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange)
+    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange, bool isWhisper = false) // Starlight-edit
     {
         // TODO proper speech occlusion
 
@@ -208,8 +246,22 @@ public sealed partial class ChatSystem
 
             var observer = _ghostHearingQuery.HasComponent(playerEntity);
 
+            //Starlight begin | Check what's larger, the passed voice range or, if it exists, the voice range on ChatListenerRangeComponent
+            var distanceToCheck = voiceGetRange;
+            if(TryComp<ChatListenerRangeComponent>(playerEntity, out var rangeComp))
+                if (rangeComp.AllowExtendListenRange)
+                {
+                    distanceToCheck = isWhisper switch
+                    {
+                        true when rangeComp.WhisperMuffledRange > distanceToCheck => rangeComp.WhisperMuffledRange,
+                        false when rangeComp.VoiceRange > distanceToCheck => rangeComp.VoiceRange,
+                        _ => distanceToCheck
+                    };
+                }
+            //Starlight end
+
             // even if they are a ghost hearer, in some situations we still need the range
-            if (sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance) && distance < voiceGetRange)
+            if (sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance) && distance < distanceToCheck) // Starlight-edit
             {
                 recipients.Add(player, new ICChatRecipientData(distance, observer));
                 continue;
@@ -219,15 +271,15 @@ public sealed partial class ChatSystem
                 recipients.Add(player, new ICChatRecipientData(-1, true));
         }
 
-        RaiseLocalEvent(new ExpandICChatRecipientsEvent(source, voiceGetRange, recipients));
+        RaiseLocalEvent(new ExpandICChatRecipientsEvent(source, voiceGetRange, recipients, isWhisper)); // Starlight
         return recipients;
     }
 
-    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null)
+    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, EntityUid? RemoteListener = null, EntityUid? RemoteSource = null) // Starlight
     {
     }
 
-    private string ObfuscateMessageReadability(string message, float chance)
+    public string ObfuscateMessageReadability(string message, float chance = DefaultObfuscationFactor) // Starlight
     {
         var modifiedMessage = new StringBuilder(message);
 

@@ -324,7 +324,7 @@
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.4
+    damageCoefficient: 0.5 # Starlight
   - type: Pierceable
     level: Metal
   - type: Armor

@@ -7,7 +7,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-vampire
+    issuer: Vampire
   - type: RoleRequirement
     roles:
     - VampireRole
@@ -199,7 +199,7 @@
   description: You are enthralled. Follow your master's commands.
   components:
   - type: Objective
-    issuer: objective-issuer-vampire
+    issuer: Vampire
     difficulty: 0
     unique: false
     icon:

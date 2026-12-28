@@ -52,12 +52,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
-    - trigger:
-        !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:DoActsBehavior
@@ -80,12 +74,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
-    - trigger:
-        !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:DoActsBehavior
@@ -106,12 +94,6 @@
     state: bless_this_spess
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
     - trigger:
         !type:DamageTrigger
         damage: 10

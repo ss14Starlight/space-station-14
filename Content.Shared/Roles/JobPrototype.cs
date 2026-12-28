@@ -1,4 +1,4 @@
-﻿using Content.Shared.Access;
+using Content.Shared.Access;
 using Content.Shared.Guidebook;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.StatusIcon;
@@ -31,9 +31,6 @@ public sealed partial class JobPrototype : IPrototype
     [DataField]
     public string Name = string.Empty;
 
-    [DataField("hidden")] // 🌟Starlight🌟
-    public bool Hidden { get; private set; } = false;
-
     [ViewVariables(VVAccess.ReadOnly)]
     public string LocalizedName => Loc.GetString(Name);
 
@@ -64,13 +61,6 @@ public sealed partial class JobPrototype : IPrototype
     [DataField]
     public bool RequireAdminNotify;
 
-    /// <summary> // Starlight begin
-    ///     When set in job yaml - the player will receive a message about their specific job rules.
-    /// </summary>
-    [DataField("rules")]
-    public LocId? JobRules { get; private set; }
-    // Starlight end
-
     /// <summary>
     /// Should this job appear in preferences menu?
     /// </summary>
@@ -89,12 +79,6 @@ public sealed partial class JobPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool? OverrideConsoleVisibility;
-
-    /// <summary>
-    ///     STARLIGHT: Whether to bypass EOR pacification.
-    /// </summary>
-    [DataField]
-    public bool BypassEorPacification { get; private set; }
 
     /// <summary>
     /// The "weight" or importance of this job. If this number is large, the job system will assign this job

@@ -147,15 +147,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
-    - trigger:
-        !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:PlaySoundBehavior

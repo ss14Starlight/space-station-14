@@ -19,15 +19,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 400
-          behaviors:
-            - !type:DoActsBehavior
-              acts: ["Destruction"]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
-        - trigger:
-            !type:DamageTrigger
             damage: 200
           behaviors:
             - !type:PlaySoundBehavior
@@ -57,15 +48,6 @@
       chance: 0.4
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 400
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
         - trigger:
             !type:DamageTrigger
             damage: 200
@@ -102,15 +84,6 @@
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
     - trigger:
         !type:DamageTrigger
         damage: 400
@@ -172,15 +145,6 @@
       damageContainer: StructuralInorganic
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 600
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalSlam
         - trigger:
             !type:DamageTrigger
             damage: 300

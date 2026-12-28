@@ -1525,17 +1525,15 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 ban.Unban?.UnbanTime);
         }
 
-        public async Task<List<IAdminRemarksRecord>> GetAllAdminRemarks(Guid player)
-        {
-            return await ParallelCollect<IAdminRemarksRecord>(
+        public async Task<List<IAdminRemarksRecord>> GetAllAdminRemarks(Guid player) => await ParallelCollect<IAdminRemarksRecord>(
                 async () =>
                 {
                     await using var db = await GetDb();
                     return (await (from note in db.DbContext.AdminNotes
-                            where note.PlayerUserId == player &&
-                                  !note.Deleted &&
-                                  (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
-                            select note)
+                                   where note.PlayerUserId == player &&
+                                         !note.Deleted &&
+                                         (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
+                                   select note)
                         .Include(note => note.Round)
                         .ThenInclude(r => r!.Server)
                         .Include(note => note.CreatedBy)
@@ -1556,9 +1554,16 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 async () =>
                 {
                     await using var db = await GetDb();
-                    return await GetBansAsNotesForUser(db, player);
+                    // Starlight start, no ban db refactor yet
+                    return await GetServerBansAsNotesForUser(db, player);
+                },
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    return await GetGroupedServerRoleBansAsNotesForUser(db, player);
+                    // Starlight end
                 });
-        }
+
         public async Task EditAdminNote(int id, string message, NoteSeverity severity, bool secret, Guid editedBy, DateTimeOffset editedAt, DateTimeOffset? expiryTime)
         {
             await using var db = await GetDb();

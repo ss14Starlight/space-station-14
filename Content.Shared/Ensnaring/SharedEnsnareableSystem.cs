@@ -49,7 +49,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         SubscribeLocalEvent<EnsnareableComponent, RemoveEnsnareAlertEvent>(OnRemoveEnsnareAlert);
         SubscribeLocalEvent<EnsnareableComponent, EnsnareableDoAfterEvent>(OnDoAfter);
 
-        SubscribeLocalEvent<EnsnaringComponent, ComponentRemove>(OnComponentRemove);
+        SubscribeLocalEvent<EnsnaringComponent, ComponentShutdown>(OnSnareShutdown); // Starlight
         SubscribeLocalEvent<EnsnaringComponent, StepTriggerAttemptEvent>(AttemptStepTrigger);
         SubscribeLocalEvent<EnsnaringComponent, StepTriggeredOffEvent>(OnStepTrigger);
         SubscribeLocalEvent<EnsnaringComponent, ThrowDoHitEvent>(OnThrowHit);
@@ -122,10 +122,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         UpdateAppearance(uid, component);
     }
 
-    private void UpdateAppearance(EntityUid uid, EnsnareableComponent component, AppearanceComponent? appearance = null)
-    {
-        Appearance.SetData(uid, EnsnareableVisuals.IsEnsnared, IsEnsnared(uid), appearance);
-    }
+    private void UpdateAppearance(EntityUid uid, EnsnareableComponent component, AppearanceComponent? appearance = null) => Appearance.SetData(uid, EnsnareableVisuals.IsEnsnared, IsEnsnared(uid), appearance);
 
     private void MovementSpeedModify(EntityUid uid, EnsnareableComponent component,
         RefreshMovementSpeedModifiersEvent args)
@@ -202,19 +199,15 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         }
     }
 
-    private void OnComponentRemove(EntityUid uid, EnsnaringComponent component, ComponentRemove args)
+    // Starlight start, deletion may already have removed the last snare from the container.
+    private void OnSnareShutdown(Entity<EnsnaringComponent> ent, ref ComponentShutdown args)
     {
-        // Starlight start - skip cleanup if the ensnared entity is being deleted
-        if (component.Ensnared != null && TerminatingOrDeleted(component.Ensnared.Value))
-            return;
-        // Starlight end
-
-        if (!TryComp<EnsnareableComponent>(component.Ensnared, out var ensnared))
+        if (ent.Comp.Ensnared is not { } target || TerminatingOrDeleted(target))
             return;
 
-        if (IsEnsnared((component.Ensnared.Value, ensnared)))
-            ForceFree((uid, component));
+        ForceFree(ent.AsNullable());
     }
+    // Starlight end
 
     private void AttemptStepTrigger(EntityUid uid, EnsnaringComponent component, ref StepTriggerAttemptEvent args)
     {
@@ -263,9 +256,19 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         // Starlight begin
         component.EnsnaredHandled = true;
 
-        var ensnareObject = component.ensnareFreedPrototype != null ? Spawn(component.ensnareFreedPrototype) : ensnare;
+        var ensnareObject = component.ensnareFreedPrototype is { } replacement ? Spawn(replacement) : ensnare;
+        if (!TryComp<EnsnaringComponent>(ensnareObject, out var applied) ||
+            !Container.Insert(ensnareObject, ensnareable.Container))
+        {
+            component.EnsnaredHandled = false;
+            if (ensnareObject != ensnare)
+                QueueDel(ensnareObject);
 
-        Container.Insert(ensnareObject, ensnareable.Container);
+            return false;
+        }
+
+        applied.EnsnaredHandled = true;
+        applied.Ensnared = target;
         // Starlight end
 
         // Apply stamina damage to target
@@ -274,11 +277,10 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
             _stamina.TakeStaminaDamage(target, component.StaminaDamage, with: ensnare, component: stamina);
         }
 
-        component.Ensnared = target;
         Dirty(target, ensnareable);
 
         UpdateAlert(target, ensnareable);
-        var ev = new EnsnareEvent(component.WalkSpeed, component.SprintSpeed);
+        var ev = new EnsnareEvent(applied.WalkSpeed, applied.SprintSpeed); // Starlight
         RaiseLocalEvent(target, ev);
         return true;
     }
@@ -297,11 +299,11 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         var target = entity.Comp.Ensnared.Value;
 
         // Starlight-start
-        if (ensnareable.Container.Contains(ensnare))
+        if (ensnareable.Container.Contains(entity.Owner))
             Container.Remove(entity.Owner, ensnareable.Container, force: true);
         // Starlight-end
 
-        Dirty(entity.Comp.Ensnared.Value, ensnareable);
+        Dirty(target, ensnareable); // Starlight
         entity.Comp.Ensnared = null;
         entity.Comp.EnsnaredHandled = false; // Starlight
 

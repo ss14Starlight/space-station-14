@@ -4,7 +4,7 @@
   id: BaseBloodBoundObjective
   components:
   - type: Objective
-    issuer: objective-issuer-blood-bound
+    issuer: BloodBound
   - type: RoleRequirement
     roles:
     - BloodBoundRole

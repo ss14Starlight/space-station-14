@@ -46,10 +46,7 @@ public sealed partial class LabelSystem : EntitySystem
         _nameModifier.RefreshNameModifiers(ent.Owner);
     }
 
-    private void OnLabelShutdown(Entity<LabelComponent> ent, ref ComponentShutdown args)
-    {
-        _nameModifier.RefreshNameModifiers(ent.Owner);
-    }
+    private void OnLabelShutdown(Entity<LabelComponent> ent, ref ComponentShutdown args) => _nameModifier.RefreshNameModifiers(ent.Owner);
 
     /// <summary>
     /// Add, change, or remove a label on an entity.
@@ -88,10 +85,7 @@ public sealed partial class LabelSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity from which the label should be removed.</param>
     /// <returns>true if a label was removed, or false if the entity already didn't have a label.</returns>
-    public bool RemoveLabel(Entity<LabelComponent?> ent)
-    {
-        return RemComp<LabelComponent>(ent);
-    }
+    public bool RemoveLabel(Entity<LabelComponent?> ent) => RemComp<LabelComponent>(ent);
 
     /// <summary>
     /// Returns the text of the label from an entity, or <see langword="null"/> if it doesn't have a label.
@@ -111,10 +105,7 @@ public sealed partial class LabelSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity to check for a label.</param>
     [Pure]
-    public bool HasLabel(EntityUid ent)
-    {
-        return HasComp<LabelComponent>(ent);
-    }
+    public bool HasLabel(EntityUid ent) => HasComp<LabelComponent>(ent);
 
     private void OnExamine(Entity<LabelComponent> ent, ref ExaminedEvent args)
     {
@@ -127,7 +118,7 @@ public sealed partial class LabelSystem : EntitySystem
         // STARLIGHT: Remove all markup for the examine text.
         var text = Loc.GetString("hand-labeler-has-label", ("label", ent.Comp.CurrentLabel));
         var message = FormattedMessage.FromMarkupPermissive(text).ToString();
-        args.PushMarkup(message);
+        args.PushText(message); // Starlight
     }
 
     private void OnRefreshNameModifiers(Entity<LabelComponent> entity, ref RefreshNameModifiersEvent args)

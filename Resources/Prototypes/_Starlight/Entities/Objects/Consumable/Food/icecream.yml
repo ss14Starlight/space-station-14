@@ -155,7 +155,7 @@
   components:
   - type: FlavorProfile
     flavors:
-    - mintChocolateIcecream
+    - mintChocolateIceCream
   - type: Sprite
     sprite: _Starlight/Objects/Consumable/IceCream/mint_icecream_bowl.rsi
   - type: Icon

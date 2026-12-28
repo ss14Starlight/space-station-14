@@ -35,15 +35,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WoodDestroy
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
         damage: 25
       behaviors:
       - !type:DoActsBehavior

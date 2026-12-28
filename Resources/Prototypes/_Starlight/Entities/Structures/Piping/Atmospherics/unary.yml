@@ -107,7 +107,6 @@
     - type: Tag
       tags:
         - Unstackable
-    - type: Rotatable
     - type: Transform
       noRot: false
     - type: Sprite

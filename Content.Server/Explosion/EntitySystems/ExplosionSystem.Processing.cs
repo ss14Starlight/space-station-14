@@ -474,16 +474,19 @@ public sealed partial class ExplosionSystem
                     continue;
 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.ChangeDamage((entity, damageable), damage);
+                // Starlight start, internal blasts deal quadruple damage
+                var damageToApply = internalBodies.Contains(entity) ? damage * 4 : damage;
+                var damageDealt = _damageableSystem.ChangeDamage((entity, damageable), damageToApply, ignoreGlobalModifiers: true);
+                // Starlight end
 
                 if (_actorQuery.HasComp(entity))
                 {
                     // Log damage to player entities only; this will create a massive amount of log spam otherwise.
                     // Starlight - start
                     if (cause is not null)
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {damageToApply.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {damageDealt.GetTotal()} damage to {ToPrettyString(entity):subject}");
                     else
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {damageToApply.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {damageDealt.GetTotal()} damage to {ToPrettyString(entity):subject}");
                     // Starlight - end
                 }
             }

@@ -21,13 +21,13 @@ public sealed partial class DamageableSystem
 
     public DamageModifierSet? GetDamageModifierSet(Entity<DamageableComponent?> entity)
     {
-        if (!_damageableQuery.Resolve(entity, ref entity.Comp, false)
-            || entity.Comp.DamageModifierSetId is not { } proto
-            || !_prototypeManager.Resolve(proto, out var modifierSet)
-           )
+        if (!_damageableQuery.Resolve(entity, ref entity.Comp, false)) // Starlight
             return null;
 
-        return modifierSet;
+        var modifiers = entity.Comp.DamageModifierSetId is { } proto && _prototypeManager.Resolve(proto, out var resolved) // Starlight
+            ? resolved // Starlight
+            : null; // Starlight
+        return ApplyAdditiveModifiers(entity.Comp, modifiers); // Starlight
     }
 
     /// <summary>
@@ -150,31 +150,8 @@ public sealed partial class DamageableSystem
         // Apply resistances
         if (!ignoreResistances)
         {
-            //Starlight Start
-            var computedModifiers = new DamageModifierSet();
-            if (GetDamageModifierSet(ent) is { } modifierSet)
-            {
-                foreach (var coefficient in modifierSet.Coefficients)
-                    computedModifiers.Coefficients.Add(coefficient.Key, modifierSet.Coefficients[coefficient.Key]);
-
-                foreach (var modifier in modifierSet.FlatReductions)
-                    computedModifiers.FlatReductions.Add(modifier.Key, modifierSet.FlatReductions[modifier.Key]);
-            }
-
-            foreach(var additiveCoefficient in ent.Comp.AdditiveCoefficients)
-                if(computedModifiers.Coefficients.ContainsKey(additiveCoefficient.Key.ModifierKey))
-                    computedModifiers.Coefficients[additiveCoefficient.Key.ModifierKey] += additiveCoefficient.Value;
-                else
-                    computedModifiers.Coefficients.Add( additiveCoefficient.Key.ModifierKey, 1.0f + additiveCoefficient.Value);
-
-            foreach(var additiveModifier in ent.Comp.AdditiveModifiers)
-                if(computedModifiers.FlatReductions.ContainsKey(additiveModifier.Key.ModifierKey))
-                    computedModifiers.FlatReductions[additiveModifier.Key.ModifierKey] += additiveModifier.Value;
-                else
-                    computedModifiers.FlatReductions.Add( additiveModifier.Key.ModifierKey, 0.0f + additiveModifier.Value);
-
-            damage = DamageSpecifier.ApplyModifierSet(damage, computedModifiers, armorPenetration, canHeal);
-            //Starlight End
+            if (GetDamageModifierSet(ent) is { } modifiers) // Starlight, include additive modifiers and armor penetration.
+                damage = DamageSpecifier.ApplyModifierSet(damage, modifiers, armorPenetration, canHeal); // Starlight
 
             // TODO DAMAGE
             // byref struct event.

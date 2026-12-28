@@ -46,6 +46,7 @@
   - type: Anchorable
   - type: Pullable
   - type: Rotatable
+    increment: 90
   - type: NodeContainer
   - type: Tag
     tags:

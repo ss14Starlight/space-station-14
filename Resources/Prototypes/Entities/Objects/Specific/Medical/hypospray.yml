@@ -32,15 +32,6 @@
 
 - type: entity
   abstract: true
-  parent: BaseHypoInjector
-  id: BaseHypospray
-  components:
-  - type: Spillable
-    solution: hypospray
-    spillWhenThrown: false
-
-- type: entity
-  abstract: true
   parent: [SolutionHypospray, SolutionToolSmall]
   id: SolutionHypospraySmall
   components:

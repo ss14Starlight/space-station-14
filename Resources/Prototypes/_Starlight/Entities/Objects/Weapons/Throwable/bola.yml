@@ -9,12 +9,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 70
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:PlaySoundBehavior

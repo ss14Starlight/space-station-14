@@ -1,5 +1,5 @@
+using Content.Shared._Starlight.Medical.Body.Systems;
 using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
@@ -42,10 +42,10 @@ public sealed partial class AddReagentToBloodstream : EntityEffectBase<AddReagen
     [DataField]
     public FixedPoint2 Quantity = 1.0;
 
-    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys, ILocalizationManager loc) // Starlight
     {
         return prototype.Resolve(Reagent, out var proto)
-            ? Loc.GetString("entity-effect-guidebook-add-reagent-to-bloodstream", ("chance", Probability), ("reagent", proto.LocalizedName), ("quantity", Quantity))
+            ? loc.GetString("entity-effect-guidebook-add-reagent-to-bloodstream", ("chance", Probability), ("reagent", proto.LocalizedName), ("quantity", Quantity))
             : null;
     }
 }

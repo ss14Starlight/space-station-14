@@ -60,8 +60,6 @@
   - type: GuideHelp
     guides:
     - ShuttleCraft
-    - type: Anchorable # Starlight
-      delay: 10
 
 - type: entity
   id: Thruster

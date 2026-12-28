@@ -9,6 +9,22 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem
 {
+    private static DamageModifierSet? ApplyAdditiveModifiers(DamageableComponent damageable, DamageModifierSet? modifiers)
+    {
+        if (damageable.AdditiveCoefficients.Count == 0 && damageable.AdditiveModifiers.Count == 0)
+            return modifiers;
+
+        // Never write entity-specific changes back into the prototype.
+        var result = modifiers == null ? new DamageModifierSet() : new DamageModifierSet(modifiers);
+        foreach (var ((_, key), value) in damageable.AdditiveCoefficients)
+            result.Coefficients[key] = result.Coefficients.GetValueOrDefault(key, 1f) + value;
+
+        foreach (var ((_, key), value) in damageable.AdditiveModifiers)
+            result.FlatReductions[key] = result.FlatReductions.GetValueOrDefault(key) + value;
+
+        return result;
+    }
+
     /// <summary>
     /// Resolves data-only damage instructions into the concrete damage types stored by a damageable component.
     /// Mix-max healing is not meaningful for stored absolute damage, so it is discarded here.

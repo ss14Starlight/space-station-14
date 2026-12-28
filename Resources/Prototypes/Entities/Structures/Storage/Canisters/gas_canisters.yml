@@ -14,9 +14,9 @@
     noRot: true
     layers:
     - state: gray # Starlight
-        - state: HoseAttachment  # Starlight: An attachement for refilling quickly
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: HoseAttachment  # Starlight: An attachement for refilling quickly
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
     - state: paper
       visible: false
       map: [ "enum.PaperLabelVisuals.Layer" ]
@@ -38,10 +38,10 @@
         tankInserted:
           False: { state: can-open, visible: false }
           True: { state: can-open, visible: true }
-        enum.GasCanisterVisuals.HoseAttached: # Starlight: An attachement for refilling quickly
-          enum.GasCanisterVisuals.HoseAttached:
-            True: { visible: true }
-            False: { visible: false }
+      enum.GasCanisterVisuals.HoseAttached: # Starlight: An attachement for refilling quickly
+        enum.GasCanisterVisuals.HoseAttached:
+          True: { visible: true }
+          False: { visible: false }
       enum.LockVisuals.Locked:
         locked:
           False: { state: unlocked, shader: "unshaded" }
@@ -59,17 +59,17 @@
       enum.StorageVisuals.Open:
         enum.PaperLabelVisuals.Layer:
           True: { visible: false }
-        # Starlight BEGIN
-        enum.TamperSealVisuals.Opened:
-          enum.TamperSealLayers.Sealed:
-            False: {
-              sprite: _Starlight/Structures/Storage/tamper_seal64.rsi,
-              visible: true,
-              state: canister_cap_sealed,
-              color: "#ffffff"
-            }
-            True: { visible: false }
-        # Starlight END
+      # Starlight BEGIN
+      enum.TamperSealVisuals.Opened:
+        enum.TamperSealLayers.Sealed:
+          False: {
+            sprite: _Starlight/Structures/Storage/tamper_seal64.rsi,
+            visible: true,
+            state: canister_cap_sealed,
+            color: "#ffffff"
+          }
+          True: { visible: false }
+      # Starlight END
       enum.PaperLabelVisuals.LabelType:
         enum.PaperLabelVisuals.Layer:
           Paper: { state: paper }
@@ -126,7 +126,7 @@
     containers:
       tank_slot: !type:ContainerSlot {}
       paper_label: !type:ContainerSlot
-        hose_slot: !type:ContainerSlot {} # Starlight
+      hose_slot: !type:ContainerSlot {} # Starlight
   - type: NodeContainer
     nodes:
       port:
@@ -153,17 +153,17 @@
     explosionType: Minibomb # Mostly a pressure wave explosive so primarily blunt damage
     maxIntensity: 100
     tileBreakScale: 0.2 # Keeps the can from spacing all the hot gas it has now vented :). If this proves to be too much it can be removed.
-    - type: GasCanisterHoseSlot # Starlight
-      hoseSlot:
-        name: comp-gas-canister-slot-name-hose
-        insertOnInteract: true
-        disableEject: true
-        whitelist:
-          components:
-            - GasCanisterHose
-    - type: SimpleToolUsage # Starlight
-      quality: Screwing
-      doAfter: 1
+  - type: GasCanisterHoseSlot # Starlight
+    hoseSlot:
+      name: comp-gas-canister-slot-name-hose
+      insertOnInteract: true
+      disableEject: true
+      whitelist:
+        components:
+          - GasCanisterHose
+  - type: SimpleToolUsage # Starlight
+    quality: Screwing
+    doAfter: 1
   - type: StaticPrice
     price: 200
   - type: AccessReader
@@ -175,21 +175,21 @@
     - GasCanisters
   - type: Paintable
     group: Canisters
-    # Starlight BEGIN
-    - type: TamperSealable
-      destroyToolQualities: [Prying]
-    - type: PaperLabel # Overrides parent
-      labelSlot:
-        priority: 100 # <-- Only change relative to BasePaperLabelable.
-        insertVerbText: comp-paper-label-insert
-        ejectVerbText: comp-paper-label-eject
-        whitelist:
-          components:
-            - Paper
-        blacklist:
-          tags:
-            - Book
-    # Starlight END
+  # Starlight BEGIN
+  - type: TamperSealable
+    destroyToolQualities: [Prying]
+  - type: PaperLabel # Overrides parent
+    labelSlot:
+      priority: 100 # <-- Only change relative to BasePaperLabelable.
+      insertVerbText: comp-paper-label-insert
+      ejectVerbText: comp-paper-label-eject
+      whitelist:
+        components:
+          - Paper
+      blacklist:
+        tags:
+          - Book
+  # Starlight END
 
 - type: entity
   parent: GasCanister

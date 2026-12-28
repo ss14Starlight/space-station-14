@@ -24,12 +24,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 10
           behaviors:
             - !type:DoActsBehavior
@@ -122,12 +116,6 @@
       damageContainer: Inorganic
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 10

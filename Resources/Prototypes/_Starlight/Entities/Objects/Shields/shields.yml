@@ -49,12 +49,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 160
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 120
           behaviors:
             - !type:DoActsBehavior
@@ -128,12 +122,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 300
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 250 #Combined with damage resistances, IF raised, can tank 6 lector magdumps before finally breaking. You will STAM CRIT before then. If just held, or a laser is used it'll function like a normal shield more or less.
           behaviors:
             - !type:DoActsBehavior
@@ -190,12 +178,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 140
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 100
           behaviors:
             - !type:DoActsBehavior
@@ -239,12 +221,6 @@
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 200
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 180
@@ -301,12 +277,6 @@
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 60
@@ -450,12 +420,6 @@
       heldPrefix: ling
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 80
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 50

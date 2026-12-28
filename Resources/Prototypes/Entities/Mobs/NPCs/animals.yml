@@ -1210,7 +1210,7 @@
 
 - type: entity
   abstract: true
-  parent: [BaseMobRuminant, BaseSlicingRefinable]
+  parent: BaseSlicingRefinable # Starlight, no BaseMobRuminant
   id: MobSheepBase
   name: sheepBase
   description: A sheep.

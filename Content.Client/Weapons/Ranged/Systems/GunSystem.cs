@@ -1,7 +1,6 @@
-using System.Linq;
 using System.Numerics;
 using Content.Client.Animations;
-using Content.Client.Clickable;
+using Content.Client.Gameplay;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.Camera;
@@ -9,27 +8,23 @@ using Content.Shared.CCVar;
 using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.Physics;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Client.Animations;
-using Robust.Client.ComponentTrees;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
+using Robust.Client.State;
 using Robust.Shared.Animations;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
-using Robust.Shared.Graphics;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
@@ -54,15 +49,13 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private InputSystem _inputSystem = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IStateManager _state = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private AnimationPlayerSystem _animPlayer = default!;
-    [Dependency] private ClickableSystem _clickable = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private SpriteTreeSystem _spriteTree = default!;
 
     #region Starlight
     [Dependency] private IPrototypeManager _proto = default!;
@@ -70,7 +63,6 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private IRobustRandom _random = default!;
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
-    private GunTargetEntityComparer _comparer = default!;
     public const string ImpactProto = "ImpactEffect";
     public const string BulletHoleProto = "BulletHoleEffect";
     public const string SparksProto = "ImpactSparksEffect";
@@ -455,9 +447,14 @@ public sealed partial class GunSystem : SharedGunSystem
         }
 
         // Starlight-edit: relative to the grid, not the shooter.
-        var target = GetBestTarget(_eyeManager.CurrentEye, mousePos);
-
         var coordinates = TransformSystem.ToCoordinates(mousePos);
+
+        // Starlight start
+        // Everything's hitscan... so someone else'll have to port https://github.com/space-wizards/space-station-14/pull/39571
+        NetEntity? target = null;
+        if (_state.CurrentState is GameplayStateBase screen)
+            target = GetNetEntity(screen.GetClickedEntity(mousePos));
+        // Starlight end
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
