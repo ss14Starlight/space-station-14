@@ -1,13 +1,6 @@
 Entries:
 - author: Hot Mic
   changes:
-  - message: All Techlathes from Commands' Locker.
-    type: Remove
-  id: 411276
-  time: '2026-12-11T09:47:25.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7793
-- author: Hot Mic
-  changes:
   - message: Replace Station Goals Flatpack with Station Console circuitboard in Captain's Locker.
     type: Tweak
   id: 411277
@@ -2799,4 +2792,11 @@ Entries:
   id: 411675
   time: '2026-12-28T07:00:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7984
+- author: Rhapsody (Pepta, Soothe)
+  changes:
+  - message: Cyberlimb toggle actions now properly have a cooldown.
+    type: Fix
+  id: 411676
+  time: '2026-12-28T20:24:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8007
 Order: -1
