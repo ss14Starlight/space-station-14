@@ -287,14 +287,12 @@ public sealed partial class TraitSystem : EntitySystem
         var coords = transform.Coordinates;
         var organ = SpawnAttachedTo(effect.NewOrgan, coords);
 
-        var containerId = SharedBodySystem.GetOrganContainerId(effect.Slot);
-
-
         foreach(var part in _body.GetBodyChildren(player))
         {
-            if ((!_containers.TryGetContainer(part.Id, containerId, out var container)) || (!_body.CanInsertOrgan(part.Id, effect.Slot))){
-                continue;
-            }
+            if (!_body.CanInsertOrgan(part.Id, effect.Slot))
+            continue;
+
+            var containerId = SharedBodySystem.GetOrganContainerId(effect.Slot);
 
             if(_body.RemoveOrgan(Slot,containerId) && _body.InsertOrgan(part.Id, organ, effect.Slot)){
                 return;
