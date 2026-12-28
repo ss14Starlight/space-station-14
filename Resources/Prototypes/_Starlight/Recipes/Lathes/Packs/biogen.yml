@@ -1,7 +1,6 @@
 - type: latheRecipePack
   id: StarlightBioGenIngredientsStatic
   recipes:
-  - BioGenCompostAmmonia
   - BioGenSalt
   - BioGenFat
   - BioGenOliveOil

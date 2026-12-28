@@ -61,8 +61,9 @@
     - id: FoodMeat
       amount: 3
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoFelionoid
+  - type: Injurable
+    damageContainer: Hybrid
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

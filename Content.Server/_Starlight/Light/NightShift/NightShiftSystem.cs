@@ -256,10 +256,8 @@ public sealed partial class NightShiftSystem : EntitySystem
 
         foreach (var apc in net.Apcs)
         {
-#pragma warning disable CS0618 // Sadly can't make it in another way, needs to store Entity instead of Component to avoid Obsolete warning.
             if (TryComp<ApcLightingComponent>(apc.Owner, out var lighting) && lighting.Night)
                 return lighting;
-#pragma warning restore CS0618
         }
 
         return null;

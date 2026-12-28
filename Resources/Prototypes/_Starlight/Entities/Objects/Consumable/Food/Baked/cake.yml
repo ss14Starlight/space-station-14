@@ -45,8 +45,8 @@
         - state: mothcake
     - type: FlavorProfile
       flavors:
-        - Fiber
-        - Sweetness
+        - fiber
+        - sweet
     - type: ToolRefinable
       refineResult:
       - id: FoodCottonCakeSlice
@@ -83,8 +83,8 @@
         - state: mothcakeslice
     - type: FlavorProfile
       flavors:
-        - Fiber
-        - Sweetness
+        - fiber
+        - sweet
     - type: Solution
       id: food
       solution:

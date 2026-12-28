@@ -57,12 +57,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 600
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 200
           behaviors:
             - !type:DoActsBehavior

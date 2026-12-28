@@ -108057,77 +108057,66 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 31.5,-44.5
     - type: SonarDamageThreshold
   - uid: 12833
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 19.5,-26.5
     - type: SonarDamageThreshold
   - uid: 12834
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 18.5,-30.5
     - type: SonarDamageThreshold
   - uid: 12835
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 32.5,-44.5
     - type: SonarDamageThreshold
   - uid: 12836
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 30.5,-44.5
     - type: SonarDamageThreshold
   - uid: 12837
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 30.5,-42.5
     - type: SonarDamageThreshold
   - uid: 12838
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 31.5,-42.5
     - type: SonarDamageThreshold
   - uid: 12839
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 33.5,-50.5
     - type: SonarDamageThreshold
   - uid: 12840
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 32.5,-50.5
     - type: SonarDamageThreshold
   - uid: 12841
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 20.5,-28.5
     - type: SonarDamageThreshold
   - uid: 12842
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 21.5,-28.5
     - type: SonarDamageThreshold
   - uid: 12843
@@ -108938,14 +108927,12 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 35.5,-48.5
     - type: SonarDamageThreshold
   - uid: 12978
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 31.5,-50.5
     - type: SonarDamageThreshold
   - uid: 12979
@@ -112186,14 +112173,12 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 35.5,-47.5
     - type: SonarDamageThreshold
   - uid: 13519
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 27.5,-48.5
     - type: SonarDamageThreshold
   - uid: 13520
@@ -112212,56 +112197,48 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 30.5,-50.5
     - type: SonarDamageThreshold
   - uid: 13523
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 27.5,-47.5
     - type: SonarDamageThreshold
   - uid: 13524
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
       pos: 32.5,-42.5
     - type: SonarDamageThreshold
   - uid: 13525
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 19.5,-28.5
     - type: SonarDamageThreshold
   - uid: 13526
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 21.5,-26.5
     - type: SonarDamageThreshold
   - uid: 13527
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 20.5,-26.5
     - type: SonarDamageThreshold
   - uid: 13528
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 22.5,-30.5
     - type: SonarDamageThreshold
   - uid: 13529
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: 29.5,-50.5
     - type: SonarDamageThreshold
   - uid: 13530

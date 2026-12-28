@@ -87,8 +87,9 @@
   - type: Absorbable
   - type: Thirst
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: Neocyte
+  - type: Injurable
+    damageContainer: Hybrid
   - type: UserInterface
     interfaces:
       enum.HumanoidMarkingModifierKey.Key:

@@ -17,8 +17,6 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
     [Dependency] private SharedTransformSystem _transform = null!;
     [Dependency] private SharedAppearanceSystem _appearance = null!;
 
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
-
     private readonly Dictionary<MapId, List<CachedTarget>> _targetsByMap = new();
     private readonly List<EntityUid> _cachedReclaimers = [];
     private const float CacheRefreshInterval = 1f;
@@ -59,7 +57,7 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
 
         ResetPinpointer(uid);
 
-        if (!pinpointer.IsActive || !_xformQuery.TryGetComponent(uid, out var xform))
+        if (!pinpointer.IsActive || !TryComp(uid, out TransformComponent? xform))
             return;
 
         UpdateTarget(uid, reclaimer, xform);
@@ -89,7 +87,7 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
                 sensor.User != wearer ||
                 sensor.Mode == SuitSensorMode.SensorOff ||
                 !TryComp<MobStateComponent>(wearer, out var mobState) ||
-                !_xformQuery.TryGetComponent(wearer, out var wearerXform) ||
+                !TryComp(wearer, out TransformComponent? wearerXform) ||
                 wearerXform.MapID == MapId.Nullspace)
                 continue;
 
@@ -120,7 +118,7 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
             if (!TryComp<ItgResourceReclaimerComponent>(uid, out var reclaimer) ||
                 !TryComp<PinpointerComponent>(uid, out var pinpointer) ||
                 !pinpointer.IsActive ||
-                !_xformQuery.TryGetComponent(uid, out var xform))
+                !TryComp(uid, out TransformComponent? xform))
                 continue;
 
             UpdateTarget(uid, reclaimer, xform);
@@ -151,7 +149,7 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
             if (!Exists(target.Uid) ||
                 IsCarriedBy(reclaimerXform, target.Uid) ||
                 !MatchesMode(target.State, mode) ||
-                !_xformQuery.TryGetComponent(target.Uid, out var targetXform) ||
+                !TryComp(target.Uid, out TransformComponent? targetXform) ||
                 targetXform.MapID != mapId)
                 continue;
 
@@ -175,7 +173,7 @@ public sealed partial class ItgResourceReclaimerSystem : SharedItgResourceReclai
             if (parent == wearer)
                 return true;
 
-            if (!_xformQuery.TryGetComponent(parent, out var parentXform))
+            if (!TryComp(parent, out TransformComponent? parentXform))
                 break;
 
             parent = parentXform.ParentUid;

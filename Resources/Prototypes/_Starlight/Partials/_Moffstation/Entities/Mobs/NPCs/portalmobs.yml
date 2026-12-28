@@ -19,17 +19,9 @@
 - type: !PartialOnly entity
   id: MoffMobDemonNarsieFleshBase
   components:
-  - type: Damageable
-    damageContainer: MoffDemonBiological
   - type: Tag
     tags:
     - StutterImmune
-
-- type: !PartialOnly entity
-  id: MoffMobDemonNarsieConstructBase
-  components:
-  - type: Damageable
-    damageContainer: MoffDemonInorganic
 
 - type: !PartialOnly entity
   id: MoffMobDemonNarsieHarvester

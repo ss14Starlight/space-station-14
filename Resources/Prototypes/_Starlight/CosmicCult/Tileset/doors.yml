@@ -31,8 +31,9 @@
     delay: 6
     fx: EffectRCDDeconstruct6
   - type: Damageable
-    damageContainer: MalignStructure
     damageModifierSet: StructuralMalignStone
+  - type: Injurable
+    damageContainer: MalignStructure
   - type: Destructible
     thresholds:
     - trigger:

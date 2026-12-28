@@ -4,6 +4,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Storage.EntitySystems;
@@ -354,6 +355,32 @@ public abstract partial class SharedHandsSystem
 
         Dirty(ent);
         return true;
+    }
+
+    /// <summary>
+    ///     Cycles the currently active hand.
+    /// </summary>
+    public void SwapHands(Entity<HandsComponent?> ent, bool checkActionBlocker = false, bool reverse = false)
+    {
+        if (checkActionBlocker && !_actionBlocker.CanInteract(ent.Owner, null))
+            return;
+
+        // Starlight start, check the player, then cycle the hands of the controlled entity.
+        if (checkActionBlocker && TryComp<InteractionRelayComponent>(ent.Owner, out var relay) &&
+            relay.RelayEntity is { } target)
+            ent = target;
+
+        if (!Resolve(ent, ref ent.Comp, false)) // Starlight end
+            return;
+
+        if (ent.Comp.ActiveHandId == null || ent.Comp.Hands.Count < 2)
+            return;
+
+        var currentIndex = ent.Comp.SortedHands.IndexOf(ent.Comp.ActiveHandId);
+        var newActiveIndex = (currentIndex + (reverse ? -1 : 1) + ent.Comp.Hands.Count) % ent.Comp.Hands.Count;
+        var nextHand = ent.Comp.SortedHands[newActiveIndex];
+
+        TrySetActiveHand(ent, nextHand);
     }
 
     public bool IsHolding(Entity<HandsComponent?> entity, [NotNullWhen(true)] EntityUid? item)

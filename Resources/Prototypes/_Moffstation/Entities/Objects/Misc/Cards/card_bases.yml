@@ -15,7 +15,6 @@
   - type: EmitSoundOnLand
     sound:
       collection: cardShove
-  - type: Rotatable
   - type: UseDelay
     delay: 0.5
   - type: PlayingCard

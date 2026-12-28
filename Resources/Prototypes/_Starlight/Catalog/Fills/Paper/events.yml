@@ -44,6 +44,7 @@
     normalState: fire
   - type: Damageable
     damageModifierSet: Wood
+  - type: Injurable
   - type: Edible
     solution: food
     delay: 7

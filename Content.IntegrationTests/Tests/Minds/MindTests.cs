@@ -30,28 +30,29 @@ public sealed partial class MindTests : GameTest
 
     [TestPrototypes]
     private const string Prototypes = @"
-- type: entity
-  id: MindTestEntityDamageable
-  components:
-  - type: MindContainer
-  - type: Damageable
-    damageContainer: Biological
-  - type: Body
-    prototype: Human
-    requiredLegs: 2
-  - type: MobState
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      200: Dead
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTypeTrigger
-        damageType: Blunt
-        damage: 400
-        behaviors:
-        - !type:GibBehavior { }
+-   type: entity
+    id: MindTestEntityDamageable
+    components:
+    -   type: MindContainer
+    -   type: Damageable
+    -   type: Injurable
+        damageContainer: Biological
+    -   type: Body
+        prototype: Human
+        requiredLegs: 2
+    -   type: MobState
+    -   type: MobThresholds
+        thresholds:
+            0: Alive
+            200: Dead
+    -   type: Destructible
+        thresholds:
+        -   trigger:
+                !type:DamageTypeTrigger
+                damageType: Blunt
+                damage: 400
+                behaviors:
+                - !type:GibBehavior { }
 ";
 
     [Test]

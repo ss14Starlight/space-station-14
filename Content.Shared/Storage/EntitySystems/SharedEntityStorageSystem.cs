@@ -302,11 +302,13 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
                 break;
         }
 
+        // Starlight start
         if (LifeStage(target) >= EntityLifeStage.MapInitialized) // stop mappers from serializing air in locker
             TakeGas(target, target.Comp);
 
         ModifyComponents(target, target.Comp);
         _audio.PlayLocal(target.Comp.CloseSound, target, user);
+        // Starlight end
 
         var afterev = new StorageAfterCloseEvent(user);
         RaiseLocalEvent(target, ref afterev);
