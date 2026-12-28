@@ -1,11 +1,4 @@
 Entries:
-- author: Cloudzvv
-  changes:
-  - message: added suspicious grey trenchcoat to clothes mate when emagged.
-    type: Add
-  id: 411371
-  time: '2026-12-17T15:15:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7867
 - author: STARLIGHT TEAM
   changes:
   - message: (XM-14 "Mistress) Lil cleanbots!
@@ -2799,4 +2792,11 @@ Entries:
   id: 411770
   time: '2026-12-28T22:42:08.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8005
+- author: Swonki
+  changes:
+  - message: NPC pathing around chainlink fences and assorted other non-standard structures.
+    type: Fix
+  id: 411771
+  time: '2026-12-28T23:04:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7994
 Order: -1
