@@ -162,29 +162,6 @@
 
 - type: entity
   parent: [BaseChangelingObjective, BaseKillObjective]
-  id: ChangelingKillRandomPersonObjective
-  description: Make sure this person does not make it to CentComm.
-  components:
-  - type: Objective
-    hidden: true
-    hiddenTitle: objective-picker-hidden-kill
-    difficulty: 1.5
-    unique: false
-  - type: TargetObjective
-    title: objective-condition-kill-person-title
-  - type: PickRandomPerson
-    pool: !type:WeightedAlivePool
-      weightHighValue: true
-    filters:
-    - !type:TargetObjectiveMindFilter
-      blacklist:
-        components:
-        - KillPersonCondition
-  - type: KillPersonCondition
-    requireMaroon: true
-
-- type: entity
-  parent: [BaseChangelingObjective, BaseKillObjective]
   id: ChangelingKillRandomHeadObjective
   description: Make sure this person does not make it to CentComm.
   components:

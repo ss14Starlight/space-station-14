@@ -429,6 +429,8 @@
         Base: dead
       Dead:
         Base: dead
+  - type: Injurable
+    damageContainer: MoffDemonBiological
   - type: Barotrauma
     damage:
       types:

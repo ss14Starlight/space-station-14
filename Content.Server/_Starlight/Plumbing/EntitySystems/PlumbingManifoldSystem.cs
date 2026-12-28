@@ -9,27 +9,27 @@ namespace Content.Server._Starlight.Plumbing.EntitySystems;
 /// Passive manifold bridge behavior.
 /// Links connected side A and side B nodes as internal connections.
 /// </summary>
-public sealed class PlumbingManifoldSystem : EntitySystem
+public sealed partial class PlumbingManifoldSystem : EntitySystem
 {
+    [Dependency] private EntityQuery<NodeContainerComponent> _nodeQuery = default!;
+
     internal readonly Dictionary<(EntityUid Owner, string NodeName, PipeDirection Direction), EntityUid> SelectedDuctByMachineSide = [];
     /// <summary>
     /// Gets all sibling manifold nodes that should be internally bridged with the provided node.
     /// </summary>
     /// <param name="owner">The potential manifold entity.</param>
     /// <param name="nodeName">The source node name on the manifold.</param>
-    /// <param name="nodeQuery">NodeContainer query cache from caller.</param>
     /// <param name="bridged">Resolved bridged sibling plumbing nodes.</param>
     /// <returns>True when one or more bridged siblings are found for <paramref name="nodeName"/>.</returns>
     public bool TryGetBridgedNodes(EntityUid owner,
         string nodeName,
-        EntityQuery<NodeContainerComponent> nodeQuery,
         out List<Node> bridged)
     {
         var bridgedSet = new HashSet<Node>();
         bridged = new();
 
         if (!TryComp<PlumbingManifoldComponent>(owner, out var manifoldComp) ||
-            !nodeQuery.TryGetComponent(owner, out var manifoldContainer))
+            !_nodeQuery.TryGetComponent(owner, out var manifoldContainer))
             return false;
 
         var isSideA = IsConfiguredNode(nodeName, manifoldComp.SideANodeNames);

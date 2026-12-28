@@ -512,7 +512,7 @@
   description: Ensure the success of your handler; use your best judgement when alone.
   components:
     - type: Objective
-      issuer: objective-issuer-syndicate
+      issuer: TheSyndicate
       difficulty: 1
       icon:
         sprite: Objects/Specific/Medical/syndi_implanter.rsi

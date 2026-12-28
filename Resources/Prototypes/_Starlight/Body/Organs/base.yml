@@ -293,6 +293,7 @@
         Radiation: 10
         Caustic: 10
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: OrganVisualization
     layer: Eyes
@@ -315,6 +316,7 @@
         Radiation: 10
         Caustic: 10
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -330,6 +332,7 @@
         Bloodloss: 10
         Radiation: 10
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -339,6 +342,7 @@
   - type: OrganEars
   - type: OrganDamage
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -354,6 +358,7 @@
         Bloodloss: 20
         Radiation: 30
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -370,6 +375,7 @@
         Caustic: 20
         Radiation: 10
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -386,6 +392,7 @@
         Caustic: 20
         Radiation: 10
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -402,6 +409,7 @@
         Caustic: 20
         Radiation: 30
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 
 - type: entity
@@ -419,4 +427,5 @@
         Radiation: 10
         Cold: 120
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological

@@ -62,6 +62,7 @@
     - id: FoodMeat
       amount: 3
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: DamageVisuals
     damageOverlayGroups:

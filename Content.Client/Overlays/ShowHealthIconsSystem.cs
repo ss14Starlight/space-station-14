@@ -23,7 +23,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DamageableComponent, GetStatusIconsEvent>(OnGetStatusIconsEvent);
+        SubscribeLocalEvent<InjurableComponent, GetStatusIconsEvent>(OnGetStatusIconsEvent);
         SubscribeLocalEvent<ShowHealthIconsComponent, AfterAutoHandleStateEvent>(OnHandleState);
     }
 
@@ -53,7 +53,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         RefreshOverlay();
     }
 
-    private void OnGetStatusIconsEvent(Entity<DamageableComponent> entity, ref GetStatusIconsEvent args)
+    private void OnGetStatusIconsEvent(Entity<InjurableComponent> entity, ref GetStatusIconsEvent args)
     {
         // Starlight - start
         if (!TryGetDamageContainersForViewer(args.Viewer, out var damageContainers))
@@ -64,35 +64,26 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
     }
 
     private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(
-        Entity<DamageableComponent> entity,
+        Entity<InjurableComponent> entity,
         HashSet<string> damageContainers) // Starlight
     {
-        var damageableComponent = entity.Comp;
+        var injurableComp = entity.Comp;
 
-        if (damageableComponent.DamageContainerID == null ||
-            !damageContainers.Contains(damageableComponent.DamageContainerID)) // Starlight
+        if (injurableComp.DamageContainer == null ||
+            !damageContainers.Contains(injurableComp.DamageContainer)) // Starlight
         {
             return Array.Empty<HealthIconPrototype>();
         }
 
         var result = new List<HealthIconPrototype>();
 
-        // Here you could check health status, diseases, mind status, etc. and pick a good icon, or multiple depending on whatever.
-        /* Starlight - Respect icon display configuration
-        if (damageableComponent?.DamageContainerID == "Biological")
+        if (TryComp<MobStateComponent>(entity, out var state)) // Starlight, we support icons for more damage containers
         {
-        */
-            if (TryComp<MobStateComponent>(entity, out var state))
-            {
-                // Since there is no MobState for a rotting mob, we have to deal with this case first.
-                if (HasComp<RottingComponent>(entity) && _prototypeMan.Resolve(damageableComponent.RottingIcon, out var rottingIcon))
-                    result.Add(rottingIcon);
-                else if (damageableComponent.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.Resolve(value, out var icon))
-                    result.Add(icon);
-            }
-        /* Starlight
+            if (HasComp<RottingComponent>(entity) && _prototypeMan.Resolve(injurableComp.RottingIcon, out var rottingIcon))
+                result.Add(rottingIcon);
+            else if (injurableComp.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.Resolve(value, out var icon))
+                result.Add(icon);
         }
-        */
 
         return result;
     }

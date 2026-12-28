@@ -24,8 +24,9 @@
     - id: FoodMeatChicken
       amount: 5
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoVox
+  - type: Injurable
+    damageContainer: Hybrid
   - type: Destructible
     thresholds:
     - trigger:

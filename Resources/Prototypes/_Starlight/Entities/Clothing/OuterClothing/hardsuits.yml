@@ -33,7 +33,7 @@
         Caustic: 0.6
     staminaModifier: 0.6
   - type: ExplosionResistance
-    damageCoefficient: 0.6
+    damageCoefficient: 0.7
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitBlueshield
   - type: StealTarget
@@ -54,7 +54,7 @@
       highPressureMultiplier: 0.5
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.4
+      damageCoefficient: 0.6
     - type: Pierceable
       level: Metal
     - type: Armor
@@ -144,7 +144,7 @@
           Radiation: 0.3
       staminaModifier: 0.9
     - type: ExplosionResistance
-      damageCoefficient: 0.75
+      damageCoefficient: 0.9
     - type: ToggleableClothing
       clothingPrototype: ClothingHeadHelmetHardsuitXenoMerc
     - type: Construction
@@ -166,7 +166,7 @@
       highPressureMultiplier: 0.2
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.4
+      damageCoefficient: 0.45
     - type: Armor
       modifiers:
         coefficients:
@@ -229,7 +229,7 @@
           Caustic: 0.6
       staminaModifier: 0.3
     - type: ExplosionResistance
-      damageCoefficient: 0.5
+      damageCoefficient: 0.7
     - type: ToggleClothing
       action: ActionTogglePhaseCloak
       disableOnUnequip: true
@@ -284,7 +284,7 @@
       highPressureMultiplier: 0.2
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.4
+      damageCoefficient: 0.5
     - type: BreathMask
       allowedSlots: [MASK, HEAD, OUTERCLOTHING]
     - type: IngestionBlocker
@@ -334,7 +334,7 @@
     highPressureMultiplier: 0.5
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.5
+    damageCoefficient: 0.7
   - type: Pierceable
     level: Metal
   - type: Armor
@@ -378,7 +378,7 @@
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: ZombificationResistance
       zombificationResistanceCoefficient: 0.50
     - type: Pierceable
@@ -457,7 +457,7 @@
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.3
   - type: Pierceable
     level: Metal
   - type: Armor
@@ -492,7 +492,7 @@
       gasTank:
         length: 1.0
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 13 minutes of thrust
       volume: 5
@@ -500,6 +500,9 @@
       moles:
       - 1.025689525 # oxygen
       - 1.025689525 # nitrogen
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
   - type: Jetpack
     moleUsage: 0.00085
   - type: Tag
@@ -523,7 +526,7 @@
       highPressureMultiplier: 0.2
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.4
+      damageCoefficient: 0.5
     - type: Pierceable
       level: Metal
     - type: Armor
@@ -563,7 +566,7 @@
       highPressureMultiplier: 0.2
       lowPressureMultiplier: 1000
     - type: ExplosionResistance
-      damageCoefficient: 0.2
+      damageCoefficient: 0.3
     - type: Pierceable
       level: Metal
     - type: Armor
@@ -638,7 +641,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -687,7 +690,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -736,7 +739,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -785,7 +788,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -847,7 +850,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 1
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -896,7 +899,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.2
+      damageCoefficient: 0.4
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -945,7 +948,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -995,7 +998,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -1044,7 +1047,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -1093,7 +1096,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.3
+      damageCoefficient: 0.5
     - type: ToggleClothing
       action: ActionTogglePhaseCloak
       disableOnUnequip: true
@@ -1175,7 +1178,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.2
+      damageCoefficient: 0.4
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -1289,7 +1292,7 @@
       heatingCoefficient: 0.001
       coolingCoefficient: 0.001
     - type: ExplosionResistance
-      damageCoefficient: 0.2
+      damageCoefficient: 0.4
     - type: FireProtection
       reduction: 0.8
     - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
@@ -1430,7 +1433,7 @@
     - type: Clothing
       sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertleader.rsi
     - type: ExplosionResistance
-      damageCoefficient: 0.2
+      damageCoefficient: 0.5
     - type: Armor
       modifiers:
         coefficients:
@@ -1477,7 +1480,7 @@
     heatingCoefficient: 0.01
     coolingCoefficient: 0.01
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.35
   - type: Pierceable
     level: Flesh
   - type: Armor
@@ -1513,7 +1516,7 @@
     highPressureMultiplier: 0.2
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.3
+    damageCoefficient: 0.5
   # - type: StaminaResistance # Should not have stamina resistance, this is purely so people know it was not forgotten.
   - type: Pierceable
     level: Rock

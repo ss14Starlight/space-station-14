@@ -53,6 +53,7 @@
           layer:
             - WallLayer
     - type: Damageable
+    - type: Injurable
       damageContainer: Biological
     - type: Destructible
       thresholds:
@@ -334,6 +335,7 @@
   categories: [HideSpawnMenu]
   components:
     - type: Damageable
+    - type: Injurable
       damageContainer: ShadowHaze
     - type: Destructible
       thresholds:
@@ -420,6 +422,7 @@
     footstepSoundCollection: !type:SoundCollectionSpecifier
       collection: FootstepPuddle
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: SanguinePool
     trailPrototype: PuddleBlood

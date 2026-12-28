@@ -3005,19 +3005,16 @@ entities:
   - uid: 355
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,4.5
       parent: 1
   - uid: 356
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,7.5
       parent: 1
   - uid: 357
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,1.5
       parent: 1
   - uid: 358
@@ -3113,19 +3110,16 @@ entities:
   - uid: 376
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,-1.5
       parent: 1
   - uid: 377
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -2.5,14.5
       parent: 1
   - uid: 378
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,8.5
       parent: 1
 - proto: GunSafeLaserCarbine

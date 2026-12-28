@@ -46,8 +46,9 @@
     sprite: _FarHorizons/Mobs/Species/Proto-Vulp/parts.rsi
     state: full
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoVulpkanin
+  - type: Injurable
+    damageContainer: Hybrid
   - type: Body
     prototype: NeoVulpkanin
     requiredLegs: 2

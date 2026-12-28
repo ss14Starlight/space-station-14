@@ -22,68 +22,81 @@ public sealed class DeltaPressureTest : AtmosTest
 
     [TestPrototypes]
     private const string Prototypes = @"
-- type: entity
-  parent: BaseStructure
-  id: DeltaPressureSolidTest
-  placement:
-    mode: SnapgridCenter
-    snap:
-    - Wall
-  components:
-  - type: Physics
-    bodyType: Static
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: ""-0.5,-0.5,0.5,0.5""
-        mask:
-        - FullTileMask
-        layer:
-        - WallLayer
-        density: 1000
-  - type: Airtight
-  - type: DeltaPressure
-    minPressure: 15000
-    minPressureDelta: 10000
-    scalingType: Threshold
-    baseDamage:
-      types:
-        Structural: 1000
-  - type: Damageable
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 300
-      behaviors:
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          Girder:
-            min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts: [ ""Destruction"" ]
+-   type: entity
+    parent: BaseStructure
+    id: DeltaPressureSolidTest
+    placement:
+        mode: SnapgridCenter
+        snap:
+        - Wall
+    components:
+    -   type: Physics
+        bodyType: Static
+    -   type: Fixtures
+        fixtures:
+            fix1:
+                shape:
+                    !type:PhysShapeAabb
+                    bounds: ""-0.5,-0.5,0.5,0.5""
+                mask:
+                - FullTileMask
+                layer:
+                - WallLayer
+                density: 1000
+    -   type: Airtight
+    -   type: DeltaPressure
+        minPressure: 15000
+        minPressureDelta: 10000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
+        thresholds:
+        -   trigger:
+                !type:DamageTrigger
+                damage: 300
+            behaviors:
+            - !type:SpawnEntitiesBehavior
+                spawn:
+                    Girder:
+                        min: 1
+                        max: 1
+            - !type:DoActsBehavior
+                acts: [ ""Destruction"" ]
 
-- type: entity
-  parent: DeltaPressureSolidTest
-  id: DeltaPressureSolidTestNoAutoJoin
-  components:
-  - type: DeltaPressure
-    autoJoinProcessingList: false
+-   type: entity
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestNoAutoJoin
+    components:
+    -   type: DeltaPressure
+        autoJoinProcessingList: false
 
-- type: entity
-  parent: DeltaPressureSolidTest
-  id: DeltaPressureSolidTestAbsolute
-  components:
-  - type: DeltaPressure
-    minPressure: 10000
-    minPressureDelta: 15000
-    scalingType: Threshold
-    baseDamage:
-      types:
-        Structural: 1000
+-   type: entity
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestAbsolute
+    components:
+    -   type: DeltaPressure
+        minPressure: 10000
+        minPressureDelta: 15000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
+
+-   type: entity
+    parent: DeltaPressureSolidTest
+    id: DeltaPressureSolidTestDeltaOnly
+    components:
+    -   type: DeltaPressure
+        minPressure: 100000
+        minPressureDelta: 10000
+        scalingType: Threshold
+        baseDamage:
+            types:
+                Structural: 1000
 ";
 
     #endregion
@@ -337,5 +350,90 @@ public sealed class DeltaPressureTest : AtmosTest
 
             await Server.WaitRunTicks(30);
         }
+    }
+
+    /// <summary>
+    /// Asserts that diagonal pressure groupings do not trigger delta pressure damage.
+    /// </summary>
+    [Test]
+    public async Task ProcessingDeltaCardinalOnlyStandbyTest()
+    {
+        Entity<DeltaPressureComponent> dpEnt = default;
+
+        await Server.WaitPost(delegate
+        {
+            SAtmos.SetAtmosphereSimulation(ProcessEnt, false);
+            var uid = SEntMan.SpawnAtPosition("DeltaPressureSolidTestDeltaOnly", new EntityCoordinates(ProcessEnt.Owner, Vector2.Zero));
+            dpEnt = new Entity<DeltaPressureComponent>(uid, SEntMan.GetComponent<DeltaPressureComponent>(uid));
+            Assert.That(SAtmos.IsDeltaPressureEntityInList(ProcessEnt.Owner, dpEnt), "Entity was not in processing list when it should have been added!");
+
+            var indices = Transform.GetGridOrMapTilePosition(dpEnt);
+            var tiles = ProcessEnt.Comp1.Tiles;
+
+            // Same pressure on each opposing pair: N==S and E==W, so delta should be zero.
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.North)], 12_000f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.South)], 12_000f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.East)], 100f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.West)], 100f);
+        });
+
+        await Server.WaitPost(delegate
+        {
+            SAtmos.RunProcessingFull(ProcessEnt, ProcessEnt.Owner, SAtmos.AtmosTickRate);
+        });
+        await Server.WaitRunTicks(30);
+
+        await Server.WaitAssertion(delegate
+        {
+            Assert.That(!SEntMan.Deleted(dpEnt), $"{dpEnt} should not take damage when only diagonal comparisons would differ.");
+            foreach (var mix in SAtmos.GetAllMixtures(ProcessEnt))
+            {
+                mix.Clear();
+            }
+        });
+    }
+
+    /// <summary>
+    /// Asserts that opposing pressure groupings do trigger delta pressure damage.
+    /// </summary>
+    [Test]
+    public async Task ProcessingDeltaCardinalOnlyDamageTest()
+    {
+        Entity<DeltaPressureComponent> dpEnt = default;
+
+        await Server.WaitPost(delegate
+        {
+            SAtmos.SetAtmosphereSimulation(ProcessEnt, false);
+            var uid = SEntMan.SpawnAtPosition("DeltaPressureSolidTestDeltaOnly", new EntityCoordinates(ProcessEnt.Owner, Vector2.Zero));
+            dpEnt = new Entity<DeltaPressureComponent>(uid, SEntMan.GetComponent<DeltaPressureComponent>(uid));
+            Assert.That(SAtmos.IsDeltaPressureEntityInList(ProcessEnt.Owner, dpEnt), "Entity was not in processing list when it should have been added!");
+
+            var indices = Transform.GetGridOrMapTilePosition(dpEnt);
+            var tiles = ProcessEnt.Comp1.Tiles;
+
+            // There was a nasty bug where the indexing for comparisons was off and diagonals were
+            // being compared against instead of cardinals. This test basically
+            // stamps that out, so hopefully something silly doesn't happen again
+            // smile
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.North)], 12_000f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.South)], 100f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.East)], 12_000f);
+            SetTilePressure(tiles[indices.Offset(AtmosDirection.West)], 100f);
+        });
+
+        await Server.WaitPost(delegate
+        {
+            SAtmos.RunProcessingFull(ProcessEnt, ProcessEnt.Owner, SAtmos.AtmosTickRate);
+        });
+        await Server.WaitRunTicks(30);
+
+        await Server.WaitAssertion(delegate
+        {
+            Assert.That(SEntMan.Deleted(dpEnt), $"{dpEnt} should take damage when opposing cardinals have threshold pressure differences.");
+            foreach (var mix in SAtmos.GetAllMixtures(ProcessEnt))
+            {
+                mix.Clear();
+            }
+        });
     }
 }
