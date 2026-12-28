@@ -155,13 +155,6 @@
     state: icon
 
 - type: stealTargetGroup
-  id: NTRepHardsuit
-  name: steal-target-groups-clothing-outer-hardsuit-ntr
-  sprite:
-    sprite: _Starlight/Clothing/OuterClothing/Hardsuits/ntrepspace.rsi
-    state: icon
-
-- type: stealTargetGroup
   id: EncryptionKeyHybrid
   name: steal-target-groups-encryption-key-hybrid
   sprite:

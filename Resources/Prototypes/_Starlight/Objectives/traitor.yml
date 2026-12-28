@@ -326,15 +326,6 @@
 
 - type: entity
   parent: BaseTraitorNanoTrasenStealObjective
-  id: NTRepHardsuitStealObjective
-  components:
-  - type: StealCondition
-    stealGroup: NTRepHardsuit
-  - type: Objective
-    difficulty: 3 # Can't be stored in a bag, and NT Rep rarely leaves bridge without BSO.
-
-- type: entity
-  parent: BaseTraitorNanoTrasenStealObjective
   id: BSOHardsuitStealObjective
   components:
   - type: StealCondition
