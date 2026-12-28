@@ -61,6 +61,7 @@
     soundHit:
       collection: XenoBite
       params:
+        volume: -5
         variation: 0.125
     damage:
       types:
@@ -82,7 +83,7 @@
         emote: Hisses
         showInChat: false
   - type: BodyEmotes
-    soundsId: UnisexXeno
+    soundsId: GeneralBodyEmotes
   - type: Inventory
     speciesId: Xeno
     displacements:
