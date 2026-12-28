@@ -98,10 +98,10 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
             porous.NextUpdate += porous.TransferFrequency;
             Dirty(uid, porous);
-            if(porous.SpraySolutionEntity != null && !TryComp<SolutionComponent>(porous.SpraySolutionEntity, out var vaporSolution)){
+            if(porous.SpraySolutionEntity != null && TryComp<SolutionComponent>(porous.SpraySolutionEntity, out var vaporSolution)){
                 VaporReact((uid, porous, bloodstream), (porous.SpraySolutionEntity.Value, vaporSolution!));
             }
-            if(porous.PuddleEntity != null && !_puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp)){
+            if(porous.PuddleEntity != null && _puddleQuery.TryComp(porous.PuddleEntity, out var puddleComp)){
                 PuddleReact((uid, porous, bloodstream), (porous.PuddleEntity.Value, puddleComp!));
             }
         }
