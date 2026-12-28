@@ -608,10 +608,15 @@ public abstract partial class InteractionTest
 
         // wait out the DoAfters.
         var doAfters = ActiveDoAfters.ToList();
-        while (ActiveDoAfters.Any())
+        // Starlight start
+        // If a DoAfter gets stuck it should just fail the current test instead of timing us out, because that's useless info.
+        var maxTicks = (int)Math.Ceiling(doAfters.Max(x => x.Args.Delay.TotalSeconds) / TickPeriod) + 100;
+        for (var ticks = 0; ticks < maxTicks && ActiveDoAfters.Any(); ticks += 10) // Starlight end
         {
             await RunTicks(10);
         }
+
+        Assert.That(ActiveDoAfters, Is.Empty, $"DoAfter did not finish within {maxTicks} ticks."); // Starlight
 
         foreach (var doAfter in doAfters)
         {
