@@ -79388,13 +79388,11 @@ entities:
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: -45.5,34.5
   - uid: 13093
     components:
     - type: Transform
       parent: 2
-      rot: -1.5707963267948966 rad
       pos: -45.5,37.5
 - proto: ClosetBomb
   entities:
