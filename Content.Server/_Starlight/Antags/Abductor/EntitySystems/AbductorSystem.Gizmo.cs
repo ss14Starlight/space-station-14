@@ -81,7 +81,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         Dirty(ent);
 
         EnsureComp<AbductorVictimComponent>(args.Target.Value, out var victimComponent);
-        victimComponent.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
 
         if (_station.GetOwningStation(args.Target.Value) == null)
             return;

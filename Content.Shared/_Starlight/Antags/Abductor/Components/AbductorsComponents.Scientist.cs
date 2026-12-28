@@ -30,7 +30,7 @@ public sealed partial class AbductorVictimComponent : Component
 
     public TimeSpan MindshockSpikeUntil;
 
-    public TimeSpan MindshockWhisperAt;
+    public TimeSpan? MindshockWhisperedFor;
 }
 
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedAbductorSystem)), AutoGenerateComponentState]

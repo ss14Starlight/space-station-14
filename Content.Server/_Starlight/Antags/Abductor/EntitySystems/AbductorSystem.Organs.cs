@@ -170,8 +170,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             case AbductorOrganType.Mindshock:
                 HandleMindshockOrgan(uid, spiking);
-                if (!spiking)
-                    victim.MindshockWhisperAt = _time.CurTime + cooldown - TimeSpan.FromSeconds(5);
                 break;
         }
     }
@@ -199,11 +197,15 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         while (query.MoveNext(out var uid, out var victim))
         {
             if (victim.Organ != AbductorOrganType.Mindshock
-                || victim.MindshockWhisperAt == TimeSpan.Zero
-                || _time.CurTime < victim.MindshockWhisperAt)
+                || victim.LastActivation is not { } lastActivation
+                || victim.MindshockWhisperedFor == lastActivation)
                 continue;
 
-            victim.MindshockWhisperAt = TimeSpan.Zero;
+            var pulseAt = lastActivation + _organCooldowns[AbductorOrganType.Mindshock];
+            if (_time.CurTime < pulseAt - TimeSpan.FromSeconds(5) || _time.CurTime >= pulseAt)
+                continue;
+
+            victim.MindshockWhisperedFor = lastActivation;
 
             if (_mobState.IsAlive(uid))
                 _popup.PopupEntity(Loc.GetString($"abductor-mindshock-whisper-{_random.Next(1, 7)}"), uid, uid, PopupType.MediumCaution);
@@ -276,7 +278,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
             case AbductorOrganType.Mindshock: // Mindshock gland arcs electricity four times, which chains
                 ent.Comp.MindshockSpikeUntil = _time.CurTime + TimeSpan.FromSeconds(10);
-                ent.Comp.MindshockWhisperAt = ent.Comp.MindshockSpikeUntil + _organCooldowns[AbductorOrganType.Mindshock] - TimeSpan.FromSeconds(5);
                 _electrocution.TryDoElectrocution(uid, uid, 5, TimeSpan.FromSeconds(2), true, ignoreInsulation: true);
                 _stun.TryKnockdown(uid, TimeSpan.FromSeconds(10));
                 _lightning.ShootRandomLightnings(uid, MindshockRange, 2, "AbductorMindshockLightning", 2);
@@ -297,20 +298,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (!IsInHeartSlot(ent.Owner))
             return;
 
-        var hadVictim = HasComp<AbductorVictimComponent>(args.Body);
         var victim = EnsureComp<AbductorVictimComponent>(args.Body);
 
-        if (!hadVictim)
-            victim.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
-
+        victim.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
         victim.Organ = ent.Comp.Organ;
-
-        if (ent.Comp.Organ == AbductorOrganType.Mindshock)
-        {
-            victim.LastActivation ??= _time.CurTime;
-            var firstPulseAt = victim.LastActivation.Value + _organCooldowns[ent.Comp.Organ];
-            victim.MindshockWhisperAt = firstPulseAt > _time.CurTime ? firstPulseAt - TimeSpan.FromSeconds(5) : _time.CurTime;
-        }
 
         Dirty(args.Body, victim);
 
@@ -365,7 +356,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         victim.NextOvercharge = TimeSpan.Zero;
         victim.GlandStartTime = TimeSpan.Zero;
         victim.MindshockSpikeUntil = TimeSpan.Zero;
-        victim.MindshockWhisperAt = TimeSpan.Zero;
+        victim.MindshockWhisperedFor = null;
         victim.Organ = AbductorOrganType.None;
         Dirty(args.Body, victim);
 
