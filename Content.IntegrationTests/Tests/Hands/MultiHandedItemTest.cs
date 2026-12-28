@@ -28,27 +28,27 @@ public abstract class BaseMultiHandedItemTest : InteractionTest
 
     [TestPrototypes]
     private const string TestPrototypes = @$"
-- type: entity
+-   type: entity
     id: {Dummy1}
     name: Urist McOneHand
     components:
-    - type: DoAfter
-    - type: Hands
+    -   type: DoAfter
+    -   type: Hands
         hands:
             hand_right:
                 location: Right
         sortedHands:
         - hand_right
-    - type: ComplexInteraction
-    - type: MindContainer
-    - type: Puller
+    -   type: ComplexInteraction
+    -   type: MindContainer
+    -   type: Puller
 
-- type: entity
+-   type: entity
     parent: {Dummy1}
     id: {Dummy2}
     name: Urist McTwoHands
     components:
-    - type: Hands
+    -   type: Hands
         hands:
             hand_right:
                 location: Right
@@ -58,12 +58,12 @@ public abstract class BaseMultiHandedItemTest : InteractionTest
         - hand_right
         - hand_left
 
-- type: entity
+-   type: entity
     parent: {Dummy1}
     id: {Dummy3}
     name: Urist McThreeHands
     components:
-    - type: Hands
+    -   type: Hands
         hands:
             hand_right:
                 location: Right
@@ -76,12 +76,12 @@ public abstract class BaseMultiHandedItemTest : InteractionTest
         - hand_middle
         - hand_left
 
-- type: entity
+-   type: entity
     parent: {Dummy1}
     id: {Dummy4}
     name: Urist McFourHands
     components:
-    - type: Hands
+    -   type: Hands
         hands:
             hand_right1:
                 location: Right
@@ -97,47 +97,47 @@ public abstract class BaseMultiHandedItemTest : InteractionTest
         - hand_left1
         - hand_left2
 
-- type: entity
+-   type: entity
     parent: BaseItem
     id: {Crowbar1}
     components:
-    - type: Sprite
+    -   type: Sprite
         sprite: Objects/Tools/crowbar.rsi
         state: icon
 
-- type: entity
+-   type: entity
     parent: {Crowbar1}
     id: {Crowbar2}
     components:
-    - type: MultiHandedItem
+    -   type: MultiHandedItem
         handsNeeded: 2
 
-- type: entity
+-   type: entity
     parent: {Crowbar1}
     id: {Crowbar3}
     components:
-    - type: MultiHandedItem
+    -   type: MultiHandedItem
         handsNeeded: 3
 
-- type: entity
+-   type: entity
     parent: {Crowbar1}
     id: {CrowbarWield1}
     components:
-    - type: Wieldable
+    -   type: Wieldable
         freeHandsRequired: 0
 
-- type: entity
+-   type: entity
     parent: {Crowbar1}
     id: {CrowbarWield2}
     components:
-    - type: Wieldable
+    -   type: Wieldable
         freeHandsRequired: 1
 
-- type: entity
+-   type: entity
     parent: {Crowbar1}
     id: {CrowbarWield3}
     components:
-    - type: Wieldable
+    -   type: Wieldable
         freeHandsRequired: 2
 ";
 

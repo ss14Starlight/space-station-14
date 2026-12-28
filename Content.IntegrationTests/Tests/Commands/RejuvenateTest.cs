@@ -21,15 +21,15 @@ namespace Content.IntegrationTests.Tests.Commands
 
         [TestPrototypes]
         private const string Prototypes = @"
-- type: entity
+-   type: entity
     name: DamageableDummy
     id: DamageableDummy
     components:
-    - type: Damageable
-    - type: Injurable
+    -   type: Damageable
+    -   type: Injurable
         damageContainer: Biological
-    - type: MobState
-    - type: MobThresholds
+    -   type: MobState
+    -   type: MobThresholds
         thresholds:
             0: Alive
             200: Dead

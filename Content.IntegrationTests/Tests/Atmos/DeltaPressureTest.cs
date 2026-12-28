@@ -22,7 +22,7 @@ public sealed class DeltaPressureTest : AtmosTest
 
     [TestPrototypes]
     private const string Prototypes = @"
-- type: entity
+-   type: entity
     parent: BaseStructure
     id: DeltaPressureSolidTest
     placement:
@@ -30,9 +30,9 @@ public sealed class DeltaPressureTest : AtmosTest
         snap:
         - Wall
     components:
-    - type: Physics
+    -   type: Physics
         bodyType: Static
-    - type: Fixtures
+    -   type: Fixtures
         fixtures:
             fix1:
                 shape:
@@ -43,19 +43,19 @@ public sealed class DeltaPressureTest : AtmosTest
                 layer:
                 - WallLayer
                 density: 1000
-    - type: Airtight
-    - type: DeltaPressure
+    -   type: Airtight
+    -   type: DeltaPressure
         minPressure: 15000
         minPressureDelta: 10000
         scalingType: Threshold
         baseDamage:
             types:
                 Structural: 1000
-    - type: Damageable
-    - type: Injurable
-    - type: Destructible
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
         thresholds:
-        - trigger:
+        -   trigger:
                 !type:DamageTrigger
                 damage: 300
             behaviors:
@@ -67,18 +67,18 @@ public sealed class DeltaPressureTest : AtmosTest
             - !type:DoActsBehavior
                 acts: [ ""Destruction"" ]
 
-- type: entity
+-   type: entity
     parent: DeltaPressureSolidTest
     id: DeltaPressureSolidTestNoAutoJoin
     components:
-    - type: DeltaPressure
+    -   type: DeltaPressure
         autoJoinProcessingList: false
 
-- type: entity
+-   type: entity
     parent: DeltaPressureSolidTest
     id: DeltaPressureSolidTestAbsolute
     components:
-    - type: DeltaPressure
+    -   type: DeltaPressure
         minPressure: 10000
         minPressureDelta: 15000
         scalingType: Threshold
@@ -86,11 +86,11 @@ public sealed class DeltaPressureTest : AtmosTest
             types:
                 Structural: 1000
 
-- type: entity
+-   type: entity
     parent: DeltaPressureSolidTest
     id: DeltaPressureSolidTestDeltaOnly
     components:
-    - type: DeltaPressure
+    -   type: DeltaPressure
         minPressure: 100000
         minPressureDelta: 10000
         scalingType: Threshold

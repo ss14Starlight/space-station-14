@@ -60,53 +60,53 @@ namespace Content.IntegrationTests.Tests.Disposal
 
         [TestPrototypes]
         private const string Prototypes = @"
-- type: entity
+-   type: entity
     name: HumanDisposalDummy
     id: HumanDisposalDummy
     components:
-    - type: Body
+    -   type: Body
         prototype: Human
-    - type: MobState
-    - type: MobThresholds
+    -   type: MobState
+    -   type: MobThresholds
         thresholds:
             0: Alive
             200: Dead
-    - type: Damageable
-    - type: Injurable
+    -   type: Damageable
+    -   type: Injurable
         damageContainer: Biological
-    - type: Physics
+    -   type: Physics
         bodyType: KinematicController
-    - type: Fixtures
+    -   type: Fixtures
         fixtures:
             fix1:
                 shape:
                     !type:PhysShapeCircle
                     radius: 0.35
-    - type: DoAfter
+    -   type: DoAfter
 
-- type: entity
+-   type: entity
     name: WrenchDummy
     id: WrenchDummy
     components:
-    - type: Item
-    - type: Tool
+    -   type: Item
+    -   type: Tool
         qualities:
             - Anchoring
-    - type: Physics
+    -   type: Physics
         bodyType: Dynamic
-    - type: Fixtures
+    -   type: Fixtures
         fixtures:
             fix1:
                 shape:
                     !type:PhysShapeCircle
                     radius: 0.35
-    - type: DoAfter
+    -   type: DoAfter
 
-- type: entity
+-   type: entity
     name: DisposalUnitDummy
     id: DisposalUnitDummy
     components:
-    - type: DisposalUnit
+    -   type: DisposalUnit
         entryDelay: 0
         draggedEntryDelay: 0
         flushTime: 0
@@ -114,24 +114,24 @@ namespace Content.IntegrationTests.Tests.Disposal
             components:
             - Item
             - Body
-    - type: Anchorable
-    - type: ApcPowerReceiver
-    - type: Physics
+    -   type: Anchorable
+    -   type: ApcPowerReceiver
+    -   type: Physics
         bodyType: Static
-    - type: Fixtures
+    -   type: Fixtures
         fixtures:
             fix1:
                 shape:
                     !type:PhysShapeCircle
                     radius: 0.35
 
-- type: entity
+-   type: entity
     name: DisposalTrunkDummy
     id: DisposalTrunkDummy
     components:
-    - type: DisposalEntry
-    - type: DisposalTube
-    - type: Transform
+    -   type: DisposalEntry
+    -   type: DisposalTube
+    -   type: Transform
         anchored: true
 ";
 

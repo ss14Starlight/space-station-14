@@ -18,31 +18,31 @@ namespace Content.IntegrationTests.Tests.Destructible
 
         [TestPrototypes]
         public const string DamagePrototypes = $@"
-- type: damageType
+-   type: damageType
     id: {TestBluntDamageTypeId}
     name: damage-type-blunt
 
-- type: damageType
+-   type: damageType
     id: {TestSlashDamageTypeId}
     name: damage-type-slash
 
-- type: damageType
+-   type: damageType
     id: {TestPiercingDamageTypeId}
     name: damage-type-piercing
 
-- type: damageType
+-   type: damageType
     id: {TestHeatDamageTypeId}
     name: damage-type-heat
 
-- type: damageType
+-   type: damageType
     id: {TestShockDamageTypeId}
     name: damage-type-shock
 
-- type: damageType
+-   type: damageType
     id: {TestColdDamageTypeId}
     name: damage-type-cold
 
-- type: damageGroup
+-   type: damageGroup
     id: {TestBruteDamageGroupId}
     name: damage-group-brute
     damageTypes:
@@ -50,7 +50,7 @@ namespace Content.IntegrationTests.Tests.Destructible
         - {TestSlashDamageTypeId}
         - {TestPiercingDamageTypeId}
 
-- type: damageGroup
+-   type: damageGroup
     id: {TestBurnDamageGroupId}
     name: damage-group-burn
     damageTypes:
@@ -58,23 +58,23 @@ namespace Content.IntegrationTests.Tests.Destructible
         - {TestShockDamageTypeId}
         - {TestColdDamageTypeId}
 
-- type: entity
+-   type: entity
     id: {SpawnedEntityId}
     name: {SpawnedEntityId}
 
-- type: entity
+-   type: entity
     id: {DestructibleEntityId}
     name: {DestructibleEntityId}
     components:
-    - type: Damageable
-    - type: Injurable
-    - type: Destructible
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
         thresholds:
-        - trigger:
+        -   trigger:
                 !type:DamageTrigger
                 damage: 20
                 triggersOnce: false
-        - trigger:
+        -   trigger:
                 !type:DamageTrigger
                 damage: 50
                 triggersOnce: false
@@ -90,15 +90,15 @@ namespace Content.IntegrationTests.Tests.Destructible
             - !type:DoActsBehavior
                 acts: [""Breakage""]
 
-- type: entity
+-   type: entity
     id: {DestructibleDestructionEntityId}
     name: {DestructibleDestructionEntityId}
     components:
-    - type: Damageable
-    - type: Injurable
-    - type: Destructible
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
         thresholds:
-        - trigger:
+        -   trigger:
                 !type:DamageTrigger
                 damage: 50
             behaviors:
@@ -113,15 +113,15 @@ namespace Content.IntegrationTests.Tests.Destructible
             - !type:DoActsBehavior # This must come last as it destroys the entity.
                 acts: [""Destruction""]
 
-- type: entity
+-   type: entity
     id: {DestructibleDamageTypeEntityId}
     name: {DestructibleDamageTypeEntityId}
     components:
-    - type: Damageable
-    - type: Injurable
-    - type: Destructible
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
         thresholds:
-        - trigger:
+        -   trigger:
                 !type:AndTrigger
                 triggers:
                 - !type:DamageTypeTrigger
@@ -131,15 +131,15 @@ namespace Content.IntegrationTests.Tests.Destructible
                     damageType: {TestSlashDamageTypeId}
                     damage: 10
 
-- type: entity
+-   type: entity
     id: {DestructibleDamageGroupEntityId}
     name: {DestructibleDamageGroupEntityId}
     components:
-    - type: Damageable
-    - type: Injurable
-    - type: Destructible
+    -   type: Damageable
+    -   type: Injurable
+    -   type: Destructible
         thresholds:
-        - trigger:
+        -   trigger:
                 !type:AndTrigger
                 triggers:
                 - !type:DamageGroupTrigger
