@@ -171,6 +171,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
                 if (_puddleQuery.HasComponent(entContact)){
                     ent.Comp.PuddleEntity = entContact;
+                    Dirty(ent);
                     return; // New puddle found, no need to continue.
                 }else{
                     continue;
@@ -185,12 +186,13 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
                 if (HasComp<PorousAbsorbableVaporComponent>(entContact)){
                     ent.Comp.SpraySolutionEntity = entContact;
+                    Dirty(ent);
                     return; // New Vapor found, no need to continue.
                 }else{
                     continue;
                 }
-                ent.Comp.SpraySolutionEntity = null;
             }
+            ent.Comp.SpraySolutionEntity = null;
         }
         Dirty(ent);
     }
