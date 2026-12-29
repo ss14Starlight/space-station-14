@@ -19,8 +19,14 @@ public abstract partial class SharedRevenantOverloadedLightsSystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public void OverloadNearbyLights(Entity<RevenantComponent> revenant)
+    /// <summary>
+    /// Makes all visible nearby lights become overloaded and zap humanoids.
+    /// </summary>
+    public void OverloadNearbyLights(Entity<RevenantComponent?> revenant)
     {
+        if (!Resolve(revenant.Owner, ref revenant.Comp))
+            return;
+
         var lights = _lookup.GetEntitiesInRange<PoweredLightComponent>(
             Transform(revenant).Coordinates,
             revenant.Comp.OverloadRadius,
