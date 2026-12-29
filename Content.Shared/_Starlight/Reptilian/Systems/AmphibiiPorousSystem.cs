@@ -244,7 +244,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
 
         var availableTransfer = FixedPoint2.Min(solution.Volume, ent.Comp1.TransferRate);
         var transferAmount = FixedPoint2.Min(availableTransfer, bloodSolution.AvailableVolume);
-        var transferSolution = _solutionContainer.SplitSolution(vaporEntity, transferAmount * porous.SprayAbsorptionMultiplier); // Faster for absorbing sprays in order to give spray bottles time to really soak in. Also makes foams devastating if I get around to those.
+        var transferSolution = _solutionContainer.SplitSolution(vaporEntity, transferAmount * ent.Comp.SprayAbsorptionMultiplier); // Faster for absorbing sprays in order to give spray bottles time to really soak in. Also makes foams devastating if I get around to those.
 
         _reactive.DoEntityReaction(ent, transferSolution, ReactionMethod.Ingestion);
 
