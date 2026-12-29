@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: The stealth xenoborg's hypos will stop refilling for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411385
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The ion guns now have 2 extra shots.
-    type: Tweak
-  id: 411386
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
   - message: The scout xenoborg's jump, engi xenoborg's shock, stealth xenoborg's chameleon and cloak, heavy xenoborg's radio jammer and radiation modules will now be disabled for 10 seconds on EMP.
     type: Tweak
   id: 411387
@@ -2799,4 +2785,18 @@ Entries:
   id: 411784
   time: '2026-12-29T17:49:56.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7982
+- author: Swonki
+  changes:
+  - message: Hive xeno behaviours, less giant hordes and more localized attacks and retreats, as well as lower health.
+    type: Tweak
+  id: 411785
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
+- author: Swonki
+  changes:
+  - message: Hive xeno expedition changes, less hunters, more drones, and slower spawning.
+    type: Tweak
+  id: 411786
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
 Order: -1
