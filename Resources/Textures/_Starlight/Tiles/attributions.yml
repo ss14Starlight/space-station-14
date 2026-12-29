@@ -95,3 +95,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from Aurora Station"
   source: "https://github.com/Aurorastation/Aurora.3/blob/HEAD/icons/turf/flooring/carpet.dmi"
+
+- files: ["honeycomb.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "by Mintly"
+  source: "https://github.com/Mintly-Fresh"

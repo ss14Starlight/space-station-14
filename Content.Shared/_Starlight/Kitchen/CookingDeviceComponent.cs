@@ -120,6 +120,9 @@ namespace Content.Shared.Kitchen
         public bool Safe = true; // Starlight-edit
 
         [DataField]
+        public bool CanActivateInWorld;
+
+        [DataField]
         public CookingDeviceType DeviceType = CookingDeviceType.Microwave;
 
     }
