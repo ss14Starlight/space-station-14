@@ -1,11 +1,11 @@
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Database;
 using Content.Shared.Eye;
 using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
-using Content.Shared.Verbs;
-using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Timing;
+using Content.Shared.Verbs;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -15,12 +15,12 @@ namespace Content.Shared.SubFloor;
 
 public abstract partial class SharedTrayScannerSystem : EntitySystem
 {
-    [Dependency] private SharedAppearanceSystem _appearance = default!; // starlight edit: removed readonly
-    [Dependency] private SharedAudioSystem _audio = default!; // starlight edit: removed readonly
-    [Dependency] private SharedEyeSystem _eye = default!; // starlight edit: removed readonly
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private UseDelaySystem _delay = default!;
+    [Dependency] private INetManager _netMan = default!;
     [Dependency] private SharedRemoteControlConsoleSystem _remoteControl = default!; // Starlight
-    [Dependency] private UseDelaySystem _delay = default!; // Starlight
-    [Dependency] private INetManager _netMan = default!; // starlight edit: removed readonly
 
     public const float SubfloorRevealAlpha = 0.8f;
 
@@ -70,15 +70,12 @@ public abstract partial class SharedTrayScannerSystem : EntitySystem
         if (!userUid.HasValue)
             return;
 
-        // Starlight - start
-        // Preserve the cooldown for direct users without blocking remote-control mode changes.
-        if (!_remoteControl.TryGetControllerForRemoteEntity(userUid.Value, out _)
-            && !_delay.TryResetDelay(scanner, checkDelayed: true))
+        if (!_remoteControl.TryGetControllerForRemoteEntity(userUid.Value, out _) // Starlight
+            && !_delay.TryResetDelay(scanner, checkDelayed: true)) // Prevents ping spam
             return;
 
         scanner.Comp.Mode = Next(scanner.Comp.Mode);
         Dirty(scanner);
-        // Starlight - end
 
         // Play a slightly different sound when we're back to All mode
         var pitch = scanner.Comp.Mode == TrayScannerMode.All ? 1 : 0.8f;

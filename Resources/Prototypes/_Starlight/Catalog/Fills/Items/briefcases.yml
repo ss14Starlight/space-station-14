@@ -113,3 +113,16 @@
           - id: MultitoolImprovised
           - id: DeadManRemoteSignaller
           - id: Cablecuffs
+
+- type: entity
+  id: FultonBriefcase
+  parent: BriefcaseBrown
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        storagebase: !type:AllSelector
+          children:
+          - id: Fulton1
+            amount : 4
+          - id: FultonBeacon
+          - id: Fulton1

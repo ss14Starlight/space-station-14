@@ -1,4 +1,5 @@
 using Content.Shared._Starfall.Particles;
+using Content.Shared._Starfall.Particles.Effects;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Events;
 
@@ -14,7 +15,7 @@ namespace Content.Client._Starfall.Particles;
 /// </summary>
 public sealed partial class ParticleOnEventSystem : EntitySystem
 {
-    [Dependency] private ParticleSystem _particles = default!;
+    [Dependency] private ParticleSystem _particles = null!;
 
     // Track emitters spawned by OnThrown so we can stop them when the entity lands
     private readonly Dictionary<EntityUid, ActiveEmitter> _thrownEmitters = new();

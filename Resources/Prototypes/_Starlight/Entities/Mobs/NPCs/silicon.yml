@@ -73,8 +73,9 @@
   - type: ArmorSparkEffect
     alwaysSparks: true
   - type: Damageable
-    damageContainer: Silicon
     damageModifierSet: CivilianSilicon
+  - type: Injurable
+    damageContainer: Silicon
   - type: Destructible
     thresholds:
     - trigger:

@@ -33,10 +33,10 @@ public sealed partial class TrayScannerSystem : SharedTrayScannerSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private TrayScanRevealSystem _trayScanReveal = default!;
+    [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private EntityQuery<TrayScannerComponent> _trayScannerQuery = default!;
     [Dependency] private EntityQuery<SubFloorHideComponent> _subFloorHideQuery = default!;
     [Dependency] private RemoteControlInterface _remoteControl = default!; // Starlight
-    [Dependency] private IInputManager _inputManager = default!; // starlight edit: removed readonly
 
     private const string TRayAnimationKey = "trays";
     private const double AnimationLength = 0.3;

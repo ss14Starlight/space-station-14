@@ -27,18 +27,7 @@ public sealed partial class DisposalHolderSystem : SharedDisposalHolderSystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TileSystem _tile = default!;
 
-    private EntityQuery<DisposalUnitComponent> _disposalUnitQuery;
-    private EntityQuery<MetaDataComponent> _metaQuery;
-    private EntityQuery<TransformComponent> _xformQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _disposalUnitQuery = GetEntityQuery<DisposalUnitComponent>();
-        _metaQuery = GetEntityQuery<MetaDataComponent>();
-        _xformQuery = GetEntityQuery<TransformComponent>();
-    }
+    [Dependency] private EntityQuery<DisposalUnitComponent> _disposalUnitQuery = default!; // Starlight
 
     /// <inheritdoc/>
     public override void TransferAtmos(Entity<DisposalHolderComponent> ent, Entity<DisposalUnitComponent> unit)
@@ -70,9 +59,9 @@ public sealed partial class DisposalHolderSystem : SharedDisposalHolderSystem
         Dirty(ent);
 
         // Get the holder and grid transforms
-        var xform = _xformQuery.GetComponent(ent);
+        var xform = Transform(ent); // Starlight
         var gridUid = xform.GridUid;
-        _xformQuery.TryGetComponent(gridUid, out var gridXform);
+        TryComp<TransformComponent>(gridUid, out var gridXform); // Starlight
 
         // Determine the exit angle of the ejected entities
         var exitDirection = ent.Comp.CurrentDirection;
@@ -125,8 +114,8 @@ public sealed partial class DisposalHolderSystem : SharedDisposalHolderSystem
         {
             DetachEntity(held);
 
-            var heldMeta = _metaQuery.GetComponent(held);
-            var heldXform = _xformQuery.GetComponent(held);
+            var heldMeta = MetaData(held); // Starlight
+            var heldXform = Transform(held); // Starlight
 
             // Insert the child into the found disposal unit, then pop them out
             if (unit != null && unit.Value.Comp.Container != null && _container.Insert((held, heldXform, heldMeta), unit.Value.Comp.Container))

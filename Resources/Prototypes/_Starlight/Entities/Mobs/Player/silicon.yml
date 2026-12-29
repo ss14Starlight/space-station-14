@@ -67,8 +67,9 @@
     drainTime: 0.8
     disableHandInteraction: true
   - type: Damageable
-    damageContainer: Silicon
     damageModifierSet: CivilianSilicon
+  - type: Injurable
+    damageContainer: Silicon
   - type: Reactive
     groups:
       Acidic: [Touch]

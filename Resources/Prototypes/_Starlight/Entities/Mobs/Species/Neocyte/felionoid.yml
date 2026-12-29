@@ -25,6 +25,12 @@
     prototype: NeoFelionoid
     requiredLegs: 2
   - type: OwOAccent
+  - type: FelionoidPounce
+    baseChanceTargetWeight: 70
+    halfChanceTargetWeight: 115
+    pounceAttemptTirednessCost: 1.5
+    pounceKnockdownTirednessCost: 2
+    failedPounceStunDuration: 0.5
   - type: Tiredness
     sleepRecoveryMultiplier: 15
     severeTirednessMovementSpeedModifier: 0.95
@@ -61,8 +67,9 @@
     - id: FoodMeat
       amount: 3
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoFelionoid
+  - type: Injurable
+    damageContainer: Hybrid
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

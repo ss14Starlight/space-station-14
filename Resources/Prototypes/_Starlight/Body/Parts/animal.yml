@@ -12,6 +12,7 @@
   - type: Sprite
     sprite: Mobs/Species/Reptilian/parts.rsi
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: BodyPart
   - type: ContainerContainer
@@ -110,6 +111,7 @@
   - type: BodyPart
     partType: Torso
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: Extractable
     juiceSolution:

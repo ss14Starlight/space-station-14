@@ -1,0 +1,992 @@
+﻿# Advertising CDs
+- type: loadout
+  id: DiskCaptainTraining
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobCaptain
+        time: 18000
+  storage:
+    back:
+    - CDAdvertCaptainTraining
+
+- type: loadout
+  id: DiskBillMovie
+  storage:
+    back:
+    - CDAdvertBillMovie
+
+- type: loadout
+  id: DiskCargoniaRecruitment
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Cargo
+        time: 72000
+  storage:
+    back:
+    - CDAdvertCargoniaRecruitment
+
+- type: loadout
+  id: DiskChemistAdvert
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChemist
+        time: 18000
+  storage:
+    back:
+    - CDAdvertChemistryAdvert
+
+- type: loadout
+  id: DiskDanitosBurritos
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertDanitosBurritos
+
+- type: loadout
+  id: DiskDansTickets
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Cargo
+      time: 18000
+  storage:
+    back:
+    - CDAdvertDansTickets
+
+- type: loadout
+  id: DiskPopeCrunchCereal
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertPopeCrunchCereal
+
+- type: loadout
+  id: DiskDansQuickNoodles
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertDansQuickNoodles
+
+- type: loadout
+  id: DiskCloningPSA
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Medical
+        time: 72000
+  storage:
+    back:
+    - CDAdvertCloningPSA
+
+- type: loadout
+  id: DiskSecurityPSA
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Security
+        time: 72000
+  storage:
+    back:
+    - CDAdvertSecurityPSA
+
+- type: loadout
+  id: DiskBecomeSilicon
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobBorg
+        time: 18000
+  storage:
+    back:
+    - CDAdvertBecomeSilicon
+
+- type: loadout
+  id: DiskDonkPockets
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertDonkPockets
+
+- type: loadout
+  id: DiskGreybull
+  storage:
+    back:
+    - CDAdvertGreybull
+
+- type: loadout
+  id: DiskJoinCargonia
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Cargo
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinCargonia
+
+- type: loadout
+  id: DiskJoinEngineering
+  storage:
+    back:
+    - CDAdvertJoinEngineering
+
+- type: loadout
+  id: DiskJoinMedical
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Medical
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinMedical
+
+- type: loadout
+  id: DiskJoinSecurity
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Security
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinSecurity
+
+- type: loadout
+  id: DiskJoinTheJanitors
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobJanitor
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinTheJanitors
+
+- type: loadout
+  id: DiskJoinScienceTeam
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Science
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinScienceTeam
+
+- type: loadout
+  id: DiskMagmale
+  storage:
+    back:
+    - CDAdvertMagmale
+
+- type: loadout
+  id: DiskUncleGits
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobBartender
+        time: 18000
+  storage:
+    back:
+    - CDAdvertUncleGits
+
+- type: loadout
+  id: DiskDiscountDans
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobChef
+        time: 18000
+  storage:
+    back:
+    - CDAdvertDiscountDans
+
+- type: loadout
+  id: DiskSpeakerSecurityPSA
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:DepartmentTimeRequirement
+        department: Security
+        time: 72000
+  storage:
+    back:
+    - CDAdvertSpeakerSecurityPSA
+
+- type: loadout
+  id: DiskInspector
+  storage:
+    back:
+    - CDAdvertInspector
+
+- type: loadout
+  id: DiskJoinBotany
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobBotanist
+        time: 18000
+  storage:
+    back:
+    - CDAdvertJoinBotany
+
+- type: loadout
+  id: DiskKammerer
+  storage:
+    back:
+    - CDAdvertKammerer
+
+- type: loadout
+  id: DiskMimeFromBehind
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobMime
+        time: 18000
+  storage:
+    back:
+    - CDAdvertMimeFromBehind
+
+- type: loadout
+  id: DiskMosinNagant
+  storage:
+    back:
+    - CDAdvertMosinNagant
+
+- type: loadout
+  id: DiskNomads
+  storage:
+    back:
+    - CDAdvertNomads
+
+- type: loadout
+  id: DiskNTClownCollege
+  effects:
+    - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 18000
+  storage:
+    back:
+    - CDAdvertNTClownCollege
+
+- type: loadout
+  id: DiskSinguloTek
+  storage:
+    back:
+    - CDAdvertSinguloTek
+
+- type: loadout
+  id: DiskTOOB
+  storage:
+    back:
+    - CDAdvertTOOB
+
+
+# Vinyl Disks
+- type: loadout
+  id: DiskAirportLounge
+  storage:
+    back:
+    - VinylAirportLounge
+
+- type: loadout
+  id: DiskBoogiePart
+  storage:
+    back:
+    - VinylBoogiePart
+
+- type: loadout
+  id: DiskBurnTheWorldWaltz
+  storage:
+    back:
+    - VinylBurnTheWorldWaltz
+
+- type: loadout
+  id: DiskCorncob
+  storage:
+    back:
+    - VinylCorncob
+
+- type: loadout
+  id: DiskDeadlyRoulette
+  storage:
+    back:
+    - VinylDeadlyRoulette
+
+- type: loadout
+  id: DiskFeralAngelWaltz
+  storage:
+    back:
+    - VinylFeralAngelWaltz
+
+- type: loadout
+  id: DiskJingleBells
+  storage:
+    back:
+    - VinylJingleBells
+
+- type: loadout
+  id: DiskLateNightRadio
+  storage:
+    back:
+    - VinylLateNightRadio
+
+- type: loadout
+  id: DiskMesmerizingGalaxyLoop
+  storage:
+    back:
+    - VinylMesmerizingGalaxyLoop
+
+- type: loadout
+  id: DiskNightInVenice
+  storage:
+    back:
+    - VinylNightInVenice
+
+- type: loadout
+  id: DiskSpaceJazz
+  storage:
+    back:
+    - VinylSpaceJazz
+
+- type: loadout
+  id: DiskVibingOverVenus
+  storage:
+    back:
+    - VinylVibingOverVenus
+
+- type: loadout
+  id: DiskChristmasSong
+  storage:
+    back:
+    - VinylChristmasSong
+
+- type: loadout
+  id: DiskAlsoSprachZarathustra
+  storage:
+    back:
+    - VinylAlsoSprachZarathustra
+
+- type: loadout
+  id: DiskRussianDance
+  storage:
+    back:
+    - VinylRussianDance
+
+- type: loadout
+  id: DiskTheFlowerDuet
+  storage:
+    back:
+    - VinylTheFlowerDuet
+
+- type: loadout
+  id: DiskWinterVivaldi
+  storage:
+    back:
+    - VinylWinterVivaldi
+
+- type: loadout
+  id: DiskCelloSuite
+  storage:
+    back:
+    - VinylCelloSuite
+
+- type: loadout
+  id: DiskRideOfTheValkyries
+  storage:
+    back:
+    - VinylRideOfTheValkyries
+
+- type: loadout
+  id: DiskRomeoAndJuliet
+  storage:
+    back:
+    - VinylRomeoAndJuliet
+
+- type: loadout
+  id: DiskMaxi
+  storage:
+    back:
+    - VinylMaxi
+
+- type: loadout
+  id: DiskXtra
+  storage:
+    back:
+    - VinylXtra
+
+- type: loadout
+  id: DiskGiga
+  storage:
+    back:
+    - VinylGiga
+
+- type: loadout
+  id: DiskEveryoneIsSoAlive
+  storage:
+    back:
+    - VinylEveryoneIsSoAlive
+
+- type: loadout
+  id: DiskHighTechnologicBeat
+  storage:
+    back:
+    - VinylHighTechnologicBeat
+
+- type: loadout
+  id: DiskAfterParty
+  storage:
+    back:
+    - VinylAfterParty
+
+- type: loadout
+  id: DiskItFeelsGoodToBeAliveToo
+  storage:
+    back:
+    - VinylItFeelsGoodToBeAliveToo
+
+- type: loadout
+  id: DiskFunkadelic
+  storage:
+    back:
+    - VinylFunkadelic
+
+- type: loadout
+  id: DiskLunch
+  storage:
+    back:
+    - VinylLunch
+
+- type: loadout
+  id: DiskGroovy
+  storage:
+    back:
+    - VinylGroovy
+
+- type: loadout
+  id: DiskAnonymous
+  storage:
+    back:
+    - VinylAnonymous
+
+- type: loadout
+  id: DiskDistantStar
+  storage:
+    back:
+    - VinylDistantStar
+
+- type: loadout
+  id: DiskWaystations
+  storage:
+    back:
+    - VinylWaystations
+
+- type: loadout
+  id: DiskUpbeatOne
+  storage:
+    back:
+    - VinylUpbeatOne
+
+- type: loadout
+  id: DiskUpbeatTwo
+  storage:
+    back:
+    - VinylUpbeatTwo
+
+- type: loadout
+  id: DiskPlanets
+  storage:
+    back:
+    - VinylPlanets
+
+- type: loadout
+  id: DiskChillOne
+  storage:
+    back:
+    - VinylChillOne
+
+- type: loadout
+  id: DiskChillTwo
+  storage:
+    back:
+    - VinylChillTwo
+
+- type: loadout
+  id: DiskChillThree
+  storage:
+    back:
+    - VinylChillThree
+
+- type: loadout
+  id: DiskChillFour
+  storage:
+    back:
+    - VinylChillFour
+
+- type: loadout
+  id: DiskBeaches
+  storage:
+    back:
+    - VinylBeaches
+
+- type: loadout
+  id: DiskDanceOnASpaceVolcano
+  storage:
+    back:
+    - VinylDanceOnASpaceVolcano
+
+- type: loadout
+  id: DiskFloaty
+  storage:
+    back:
+    - VinylFloaty
+
+- type: loadout
+  id: DiskGraveyard
+  storage:
+    back:
+    - VinylGraveyard
+
+- type: loadout
+  id: DiskRiverdancer
+  storage:
+    back:
+    - VinylRiverdancer
+
+- type: loadout
+  id: DiskSpaceGardener
+  storage:
+    back:
+    - VinylSpaceGardener
+
+- type: loadout
+  id: DiskKeyLime
+  storage:
+    back:
+    - VinylKeyLime
+
+- type: loadout
+  id: DiskLayEggIsTrue
+  storage:
+    back:
+    - VinylLayEggIsTrue
+
+- type: loadout
+  id: DiskMonkeyRiot
+  storage:
+    back:
+    - VinylMonkeyRiot
+
+- type: loadout
+  id: DiskOhNoEvilStar
+  storage:
+    back:
+    - VinylOhNoEvilStar
+
+- type: loadout
+  id: DiskRepose
+  storage:
+    back:
+    - VinylRepose
+
+- type: loadout
+  id: DiskAdventureThree
+  storage:
+    back:
+    - VinylAdventureThree
+
+- type: loadout
+  id: DiskAdventureFour
+  storage:
+    back:
+    - VinylAdventureFour
+
+- type: loadout
+  id: DiskAdventureFive
+  storage:
+    back:
+    - VinylAdventureFive
+
+- type: loadout
+  id: DiskAtlas
+  storage:
+    back:
+    - VinylAtlas
+
+- type: loadout
+  id: DiskAtmosphere
+  storage:
+    back:
+    - VinylAtmosphere
+
+- type: loadout
+  id: DiskBanjoOne
+  storage:
+    back:
+    - VinylBanjoOne
+
+- type: loadout
+  id: DiskBiodome
+  storage:
+    back:
+    - VinylBiodome
+
+- type: loadout
+  id: DiskBlackWingInterface
+  storage:
+    back:
+    - VinylBlackWingInterface
+
+- type: loadout
+  id: DiskBumblebee
+  storage:
+    back:
+    - VinylBumblebee
+
+- type: loadout
+  id: DiskCloudSkyManGuy
+  storage:
+    back:
+    - VinylCloudSkyManGuy
+
+- type: loadout
+  id: DiskJourney
+  storage:
+    back:
+    - VinylJourney
+
+- type: loadout
+  id: DiskEphedrineOverdose
+  storage:
+    back:
+    - VinylEphedrineOverdose
+
+- type: loadout
+  id: DiskGetThatAntag
+  storage:
+    back:
+    - VinylGetThatAntag
+
+- type: loadout
+  id: DiskGreytideSong
+  storage:
+    back:
+    - VinylGreytideSong
+
+- type: loadout
+  id: DiskLaw2OpenArmory
+  storage:
+    back:
+    - VinylLaw2OpenArmory
+
+- type: loadout
+  id: DiskNukiesTrap
+  storage:
+    back:
+    - VinylNukiesTrap
+
+- type: loadout
+  id: DiskRunningOut
+  storage:
+    back:
+    - VinylRunningOut
+
+- type: loadout
+  id: DiskSponsoredBySyndicate
+  storage:
+    back:
+    - VinylSponsoredBySyndicate
+
+- type: loadout
+  id: DiskTraitorousIntent
+  storage:
+    back:
+    - VinylTraitorousIntent
+
+- type: loadout
+  id: DiskViolet
+  storage:
+    back:
+    - VinylViolet
+
+- type: loadout
+  id: DiskPeakAsshole
+  storage:
+    back:
+    - VinylPeakAsshole
+
+- type: loadout
+  id: DiskCrazyBot
+  storage:
+    back:
+    - VinylCrazyBot
+
+- type: loadout
+  id: DiskD2
+  storage:
+    back:
+    - VinylD2
+
+- type: loadout
+  id: DiskAcidRaindream
+  storage:
+    back:
+    - VinylAcidRaindream
+
+- type: loadout
+  id: DiskUntitled7
+  storage:
+    back:
+    - VinylUntitled7
+
+- type: loadout
+  id: DiskSmarties
+  storage:
+    back:
+    - VinylSmarties
+
+- type: loadout
+  id: DiskSilverAndCold
+  storage:
+    back:
+    - VinylSilverAndCold
+
+- type: loadout
+  id: DiskCirclesOfBlackAndRed
+  storage:
+    back:
+    - VinylCirclesOfBlackAndRed
+
+- type: loadout
+  id: DiskDepressedWawaTriesToProtest
+  storage:
+    back:
+    - VinylDepressedWawaTriesToProtest
+
+- type: loadout
+  id: DiskSpaceAsshole
+  storage:
+    back:
+    - VinylSpaceAsshole
+
+- type: loadout
+  id: DiskDriverUpdate
+  storage:
+    back:
+    - VinylDriverUpdate
+
+- type: loadout
+  id: DiskResonantInfinite
+  storage:
+    back:
+    - VinylResonantInfinite
+
+- type: loadout
+  id: DiskVadeRetro
+  storage:
+    back:
+    - VinylVadeRetro
+
+- type: loadout
+  id: DiskConcreteFlavoured
+  storage:
+    back:
+    - VinylConcreteFlavoured
+
+- type: loadout
+  id: DiskDamperII
+  storage:
+    back:
+    - VinylDamperII
+
+- type: loadout
+  id: DiskCathode
+  storage:
+    back:
+    - VinylCathode
+
+- type: loadout
+  id: DiskHitEm
+  storage:
+    back:
+    - VinylHitEm
+
+- type: loadout
+  id: DiskCryonauseogenesis
+  storage:
+    back:
+    - VinylCryonauseogenesis
+
+- type: loadout
+  id: DiskHeartloose
+  storage:
+    back:
+    - VinylHeartloose
+
+- type: loadout
+  id: DiskPlasmaflare
+  storage:
+    back:
+    - VinylPlasmaflare
+
+- type: loadout
+  id: DiskButtris
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylButtris
+
+- type: loadout
+  id: DiskWeAreNumberTwo
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylWeAreNumberTwo
+
+- type: loadout
+  id: DiskUguu
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylUguu
+
+- type: loadout
+  id: DiskPoo
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylPoo
+
+- type: loadout
+  id: DiskDiscoPoo
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylDiscoPoo
+
+- type: loadout
+  id: DiskCoreOfPoo
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylCoreOfPoo
+
+- type: loadout
+  id: DiskFartElise
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylFartElise
+
+- type: loadout
+  id: DiskHonkmas
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylHonkmas
+
+- type: loadout
+  id: DiskEggshell
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylEggshell
+
+- type: loadout
+  id: DiskWarriorsHonk
+  effects:
+  - !type:JobRequirementLoadoutEffect
+      requirement:
+        !type:RoleTimeRequirement
+        role: JobClown
+        time: 86400
+  storage:
+    back:
+    - VinylWarriorsHonk

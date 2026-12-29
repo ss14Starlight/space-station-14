@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Hands.Systems;
 using Content.Server.NPC.Queries;
@@ -41,6 +42,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Tag; // Persistence: Firebots can target reagent fires
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
+using Content.Shared.CombatMode;
 
 namespace Content.Server.NPC.Systems;
 
@@ -69,10 +71,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private NPCHidingWitnessSystem _hidingWitness = default!; // Starlight
     [Dependency] private SharedStealthSystem _stealth = default!;
-
-    private EntityQuery<PuddleComponent> _puddleQuery;
-    private EntityQuery<FootprintComponent> _footprintQuery; // Starlight-edit
-    private EntityQuery<TransformComponent> _xformQuery;
+    [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
+    [Dependency] private EntityQuery<FootprintComponent> _footprintQuery = default!; // Starlight
+    [Dependency] private EntityQuery<TagComponent> _tagQuery = default!; // Starlight
     private static readonly ProtoId<TagPrototype> _reagentFireTag = "ReagentFire";
 
     private ObjectPool<HashSet<EntityUid>> _entPool =
@@ -82,14 +83,6 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     private List<EntityUid> _entityList = new();
     private HashSet<Entity<IComponent>> _entitySet = new();
     private List<EntityPrototype.ComponentRegistryEntry> _compTypes = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _puddleQuery = GetEntityQuery<PuddleComponent>();
-        _footprintQuery = GetEntityQuery<FootprintComponent>(); // Starlight
-        _xformQuery = GetEntityQuery<TransformComponent>();
-    }
 
     /// <summary>
     /// Runs the UtilityQueryPrototype and returns the best-matching entities.
@@ -398,7 +391,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                         return 1f;
 
                     // Persistence Start: Firebots can target reagent fires
-                    if (TryComp(targetUid, out TagComponent? tags) && tags.Tags.AsReadOnly().Contains(_reagentFireTag))
+                    if (_tagQuery.TryComp(targetUid, out var tags) && tags.Tags.AsReadOnly().Contains(_reagentFireTag))
                         return 1f;
                     // Persistence End
 
@@ -423,7 +416,33 @@ public sealed partial class NPCUtilitySystem : EntitySystem
 
                     return temperature.CurrentTemperature <= con.MinTemp ? 1f : 0f;
                 }
-            // Starlight
+            // Starlight - start
+            case TargetBlockingCon con:
+            {
+                if (!blackboard.TryGetValue<EntityUid>("Target", out var goal, EntityManager) ||
+                    !TryComp(owner, out TransformComponent? ownerXform) ||
+                    !TryComp(targetUid, out TransformComponent? objXform) ||
+                    !TryComp(goal, out TransformComponent? goalXform))
+                    return 0f;
+
+                var ownerPos = _transform.GetMapCoordinates(owner, xform: ownerXform);
+                var objPos = _transform.GetMapCoordinates(targetUid, xform: objXform);
+                var goalPos = _transform.GetMapCoordinates(goal, xform: goalXform);
+
+                if (ownerPos.MapId != objPos.MapId || ownerPos.MapId != goalPos.MapId)
+                    return 0f;
+
+                var toObj = objPos.Position - ownerPos.Position;
+                var toGoal = goalPos.Position - ownerPos.Position;
+                var objLen = toObj.Length();
+                var goalLen = toGoal.Length();
+
+                if (objLen > con.Range || objLen < 0.01f || goalLen < 0.01f || objLen > goalLen)
+                    return 0f;
+
+                return Vector2.Dot(toObj / objLen, toGoal / goalLen) >= con.MinDot ? 1f : 0f;
+            }
+
             case PDTargetIFFCon con:
                 {
                     if (TryComp<ProjectileComponent>(targetUid, out var projectile) && projectile.Shooter is not null)
@@ -432,6 +451,15 @@ public sealed partial class NPCUtilitySystem : EntitySystem
 
                     return 1f;
                 }
+            case TargetInFactionCon con:
+                {
+                    return _npcFaction.IsMember(targetUid, con.Faction) ? 1f : 0f;
+                }
+            case TargetInCombatModeCon:
+                {
+                    return TryComp<CombatModeComponent>(targetUid, out var combat) && combat.IsInCombatMode ? 1f : 0f;
+                }
+            // Starlight - end
             default:
                 throw new NotImplementedException();
         }
@@ -465,7 +493,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 if (compQuery.Components.Count == 0)
                     return;
 
-                var mapPos = _transform.GetMapCoordinates(owner, xform: _xformQuery.GetComponent(owner));
+                var mapPos = _transform.GetMapCoordinates(owner, xform: Transform(owner));
                 _compTypes.Clear();
                 var i = -1;
                 EntityPrototype.ComponentRegistryEntry compZero = default!;
@@ -546,7 +574,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                     if (compQueryAny.Components.Count == 0)
                         return;
 
-                    var mapPos = _transform.GetMapCoordinates(owner, xform: _xformQuery.GetComponent(owner));
+                    var mapPos = _transform.GetMapCoordinates(owner, xform: Transform(owner));
                     _compTypes.Clear();
                     _entitySet.Clear();
                     foreach (var comp in compQueryAny.Components.Values)
@@ -569,7 +597,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     private void RecursiveAdd(EntityUid uid, HashSet<EntityUid> entities)
     {
         // TODO: Probably need a recursive struct enumerator on engine.
-        var xform = _xformQuery.GetComponent(uid);
+        var xform = Transform(uid);
         var enumerator = xform.ChildEnumerator;
         entities.Add(uid);
 

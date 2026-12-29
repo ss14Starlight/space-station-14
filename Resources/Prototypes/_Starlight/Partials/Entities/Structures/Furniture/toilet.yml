@@ -1,0 +1,4 @@
+- type: !PartialOnly entity
+  id: BaseToilet
+  components:
+  - type: !Remove SolutionRegeneration

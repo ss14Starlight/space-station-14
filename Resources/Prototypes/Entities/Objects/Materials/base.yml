@@ -15,8 +15,8 @@
     tags:
     - RawMaterial
   - type: Damageable
-  #- type: Injurable # Starlight
-    damageContainer: Inorganic # Starlight, no injurable/damageable split yet
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:

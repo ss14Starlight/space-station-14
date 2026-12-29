@@ -32,7 +32,10 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
-    [Dependency] private IAdminLogManager _admingLogSystem = default!;
+    [Dependency] private IAdminLogManager _adminLogSystem = default!;
+
+    [Dependency] private EntityQuery<InstrumentComponent> _instrumentQuery = default!;
+    [Dependency] private EntityQuery<ActiveInstrumentComponent> _activeInstrumentQuery = default!;
 
     private const float MaxInstrumentBandRange = 10f;
 
@@ -46,6 +49,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         base.Initialize();
 
         InitializeCVars();
+        InitializeRateLimits(); // Starlight-edit
 
         SubscribeNetworkEvent<InstrumentMidiEventEvent>(OnMidiEventRx);
         SubscribeNetworkEvent<InstrumentStartMidiEvent>(OnMidiStart);
@@ -117,8 +121,19 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
+
+        // Starlight-start
+        if (instrument.Playing)
+            return;
+
+        if (IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+        {
+            RejectStart(uid, instrument, args.SenderSession);
+            return;
+        }
+        // Starlight-end
 
         instrument.Playing = true;
         Dirty(uid, instrument);
@@ -131,7 +146,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
         Clean(uid, instrument);
@@ -143,6 +158,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
+
+        // Starlight-start
+        if (!IsInstrumentPlayer(args.SenderSession, instrument) || instrument.MinVolume == msg.MinVolume)
+            return;
+        // Starlight-end
 
         instrument.MinVolume = msg.MinVolume;
 
@@ -156,15 +176,24 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument) || !TryComp(uid, out ActiveInstrumentComponent? activeInstrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
-        if (msg.Tracks.Length > RobustMidiEvent.MaxChannels)
+        if (msg.Tracks is null || msg.Tracks.Length > RobustMidiEvent.MaxChannels) // Starlight-edit
         {
-            Log.Warning($"{args.SenderSession.UserId.ToString()} - Tried to send tracks over the limit! Received: {msg.Tracks.Length}; Limit: {RobustMidiEvent.MaxChannels}");
+            Log.Warning($"{args.SenderSession.UserId.ToString()} - Tried to send tracks over the limit! Received: {msg.Tracks?.Length}; Limit: {RobustMidiEvent.MaxChannels}"); // Starlight-edit
             return;
         }
 
+        // Starlight-start
+        if (IsRateLimited(args.SenderSession, MidiTracksRateLimitKey))
+        {
+            DeferTracks(instrument, args.SenderSession, msg.Tracks);
+            return;
+        }
+
+        instrument.PendingTracks = null;
+        // Starlight-end
 
         foreach (var t in msg.Tracks)
         {
@@ -179,7 +208,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             .Where(t => t != null)
             .Select(t => t!.ToString()));
 
-        _admingLogSystem.Add(
+        _adminLogSystem.Add(
             LogType.Instrument,
             LogImpact.Low,
             $"{ToPrettyString(args.SenderSession.AttachedEntity)} set the midi channels for {ToPrettyString(uid)} to {tracksString}");
@@ -200,11 +229,16 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
 
         if (master != null)
         {
+            // Starlight-start
+            if (master == uid || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+                return;
+            // Starlight-end
+
             if (!HasComp<ActiveInstrumentComponent>(master))
                 return;
 
@@ -232,11 +266,22 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
+        if (!IsInstrumentPlayer(args.SenderSession, instrument)) // Starlight-edit
             return;
+
+        // Starlight-start
+        if (msg.Channel is < 0 or >= RobustMidiEvent.MaxChannels)
+            return;
+        // Starlight-end
 
         if (msg.Channel == RobustMidiEvent.PercussionChannel && !instrument.AllowPercussion)
             return;
+
+        // Starlight-start
+        if (instrument.FilteredChannels[msg.Channel] == msg.Value
+            || IsRateLimited(args.SenderSession, MidiControlRateLimitKey))
+            return;
+        // Starlight-end
 
         instrument.FilteredChannels[msg.Channel] = msg.Value;
 
@@ -255,6 +300,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             && !_bui.IsUiOpen(uid, args.UiKey))
         {
             RemComp<ActiveInstrumentComponent>(uid);
+            component.PendingTracks = null; // Starlight-edit
         }
 
         Clean(uid, component);
@@ -280,13 +326,10 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     public (NetEntity, string)[] GetBands(EntityUid uid)
     {
-        var metadataQuery = GetEntityQuery<MetaDataComponent>();
-
         if (Deleted(uid))
             return Array.Empty<(NetEntity, string)>();
 
         var list = new ValueList<(NetEntity, string)>();
-        var instrumentQuery = GetEntityQuery<InstrumentComponent>();
 
         if (!TryComp(uid, out InstrumentComponent? originInstrument)
             || originInstrument.InstrumentPlayer is not {} originPlayer)
@@ -300,7 +343,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 continue;
 
             // Don't grab puppet instruments.
-            if (!instrumentQuery.TryGetComponent(entity, out var instrument) || instrument.Master != null)
+            if (!_instrumentQuery.TryGetComponent(entity, out var instrument) || instrument.Master != null)
                 continue;
 
             // We want to use the instrument player's name.
@@ -312,8 +355,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             if (!_examineSystem.InRangeUnOccluded(uid, entity, MaxInstrumentBandRange, e => e == playerUid || e == originPlayer))
                 continue;
 
-            if (!metadataQuery.TryGetComponent(playerUid, out var playerMetadata)
-                || !metadataQuery.TryGetComponent(entity, out var metadata))
+            if (!TryComp(playerUid, out MetaDataComponent? playerMetadata)
+                || !TryComp(entity, out MetaDataComponent? metadata))
                 continue;
 
             list.Add((GetNetEntity(entity), $"{playerMetadata.EntityName} - {metadata.EntityName}"));
@@ -343,6 +386,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         instrument.LastSequencerTick = 0;
         instrument.BatchesDropped = 0;
         instrument.LaggedBatches = 0;
+        ClearNotesOff(instrument); // Starlight-edit
         Dirty(uid, instrument);
     }
 
@@ -360,6 +404,17 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         {
             return;
         }
+
+        // Starlight-start
+        if (msg.MidiEvent is not { Length: > 0 })
+            return;
+
+        if (IsRateLimited(args.SenderSession, MidiBatchRateLimitKey))
+        {
+            DeferNotesOff(instrument, msg.MidiEvent);
+            return;
+        }
+        // Starlight-end
 
         var send = true;
 
@@ -401,8 +456,13 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             }
         }
 
-        if (++instrument.MidiEventCount > MaxMidiEventsPerSecond
-            || msg.MidiEvent.Length > MaxMidiEventsPerBatch)
+        // Starlight-start
+        instrument.MidiEventCount += msg.MidiEvent.Length;
+        if (instrument.MidiEventCount > MaxMidiEventsPerSecond * MidiEventWindowTolerance)
+            send = false;
+
+        if (msg.MidiEvent.Length > MaxMidiEventsPerBatch)
+        // Starlight-end
         {
             instrument.BatchesDropped++;
 
@@ -413,8 +473,14 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg);
+            RaiseNetworkEvent(PrepareRelay(instrument, msg, minTick)); // Starlight-edit
         }
+        // Starlight-start
+        else
+        {
+            DeferNotesOff(instrument, msg.MidiEvent);
+        }
+        // Starlight-end
     }
 
     public override void Update(float frameTime)
@@ -436,9 +502,6 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             _bandRequestQueue.Clear();
         }
 
-        var activeQuery = GetEntityQuery<ActiveInstrumentComponent>();
-        var transformQuery = GetEntityQuery<TransformComponent>();
-
         var query = AllEntityQuery<ActiveInstrumentComponent, InstrumentComponent>();
         while (query.MoveNext(out var uid, out _, out var instrument))
         {
@@ -450,15 +513,15 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                     continue;
                 }
 
-                var masterActive = activeQuery.CompOrNull(master);
+                _activeInstrumentQuery.TryComp(master, out var masterActive);
                 if (masterActive == null)
                 {
                     Clean(uid, instrument);
                     continue;
                 }
 
-                var trans = transformQuery.GetComponent(uid);
-                var masterTrans = transformQuery.GetComponent(master);
+                var trans = Transform(uid);
+                var masterTrans = Transform(master);
                 if (!_transform.InRange(masterTrans.Coordinates, trans.Coordinates, 10f))
                 {
                     Clean(uid, instrument);
@@ -482,6 +545,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 Clean(uid);
                 _bui.CloseUi(uid, InstrumentUiKey.Key);
             }
+
+            UpdateDeferred(uid, instrument); // Starlight-edit
 
             instrument.Timer += frameTime;
             if (instrument.Timer < 1)

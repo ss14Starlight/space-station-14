@@ -12,3 +12,15 @@
       storagebase:
         id: Matchstick
         amount: 12
+
+- type: !PartialOnly entity
+  id: GorlexMatchbox
+  components:
+  - type: Contraband
+    tier: Tier2
+
+- type: !PartialOnly entity
+  id: GorlexMatchstick
+  components:
+  - type: Contraband
+    tier: Tier2

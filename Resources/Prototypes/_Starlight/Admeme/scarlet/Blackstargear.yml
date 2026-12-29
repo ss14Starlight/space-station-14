@@ -162,7 +162,7 @@
         Radiation: 0.85
         Caustic: 0.85
   - type: ExplosionResistance
-    damageCoefficient: 0.7
+    damageCoefficient: 0.8
   - type: HideLayerClothing
     layers:
       Hair: HEAD

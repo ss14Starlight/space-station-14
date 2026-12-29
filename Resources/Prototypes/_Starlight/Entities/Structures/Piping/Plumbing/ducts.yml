@@ -46,6 +46,7 @@
   - type: Anchorable
   - type: Pullable
   - type: Rotatable
+    increment: 90
   - type: NodeContainer
   - type: Tag
     tags:
@@ -54,8 +55,9 @@
     canCollide: false
     bodyType: static
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

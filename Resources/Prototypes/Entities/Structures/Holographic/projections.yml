@@ -13,7 +13,8 @@
     lifetime: 90
   - type: Clickable
   - type: Damageable
-  # Starlight: Injurable is unavailable; damageContainer is set in the partial.
+  - type: Injurable
+    damageContainer: Inorganic
 
 - type: entity
   id: HolosignWetFloor
@@ -34,6 +35,7 @@
     lifetime: 90
   - type: Clickable
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:

@@ -11,3 +11,10 @@
   - type: Tag
     tags:
     - Citrus
+
+- type: !PartialOnly entity
+  id: FoodSoupEyeball
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism

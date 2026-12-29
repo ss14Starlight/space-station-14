@@ -19,11 +19,13 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetAltRepresentative
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: LuxuryPen
         - id: BoxFolderClipboardFilled
         - id: PrinterDocFlatpack
         - id: FaxMachineFlatpack
-        - id: ClothingOuterHardsuitNtrep
+        - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - id: BriefcaseSecure
         - !type:NestedSelector
           tableId: CorporateDocumentTable
@@ -58,11 +60,14 @@
         - id: ClothingShoesBootsLaceup
         - id: ClothingHeadsetMagistrate
         - id: WeaponDisabler
+        - id: RadioHandheldCommand
         - id: BookSpaceLaw
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard
         - id: PrinterDocFlatpack
         - id: FaxMachineFlatpack
+        - id: ClothingOuterCommandEMU
+        - id: ClothingHeadHelmetEVA
         - !type:NestedSelector
           tableId: SecureDocumentTable
 

@@ -185,6 +185,7 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         {
             var refineResultUid = PredictedSpawnNextToOrDrop(protoId, source);
             spawned.Add(refineResultUid);
+            NotifyRefinementResult(source, refineResultUid); // Starlight
 
             if (container == null || !_container.Insert(refineResultUid, container))
             {

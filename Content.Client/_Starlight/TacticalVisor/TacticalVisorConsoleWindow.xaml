@@ -1,0 +1,33 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'tactical-visor-console-title'}" MinSize="565 450" SetSize="685 475">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
+        <BoxContainer SeparationOverride="8">
+            <Label Name="Status" Text="{Loc 'tactical-visor-console-loading'}" HorizontalExpand="True" ClipText="True" />
+            <Button Name="Refresh" Text="{Loc 'tactical-visor-console-refresh'}" />
+        </BoxContainer>
+        <BoxContainer VerticalExpand="True" SeparationOverride="12">
+            <ItemList Name="Roster" HorizontalExpand="True" MinWidth="210" />
+            <BoxContainer Name="Assignment" Orientation="Vertical" SetWidth="250" Visible="False" SeparationOverride="5">
+                <Label Name="SelectedVisor" ClipText="True" StyleClasses="LabelHeading" />
+                <Label Text="{Loc 'tactical-visor-console-squad-label'}" />
+                <OptionButton Name="SquadSelect" />
+                <BoxContainer Name="FireteamControls" Orientation="Vertical">
+                    <Label Text="{Loc 'tactical-visor-console-fireteam-label'}" />
+                    <OptionButton Name="FireteamSelect" />
+                </BoxContainer>
+                <Label Text="{Loc 'tactical-visor-console-role-label'}" />
+                <OptionButton Name="RoleSelect" />
+                <BoxContainer Name="OfficerControls" Orientation="Vertical">
+                    <Label Text="{Loc 'tactical-visor-console-officer-label'}" />
+                    <OptionButton Name="OfficerSelect" ToolTip="{Loc 'tactical-visor-console-officer-hint'}" />
+                </BoxContainer>
+                <CheckBox Name="LockOrders" Text="{Loc 'tactical-visor-console-lock'}"
+                          ToolTip="{Loc 'tactical-visor-console-lock-hint'}" />
+                <Control VerticalExpand="True" />
+                <controls:ConfirmButton Name="Release" Text="{Loc 'tactical-visor-console-release'}"
+                                        ConfirmationText="{Loc 'tactical-visor-console-confirm-release'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

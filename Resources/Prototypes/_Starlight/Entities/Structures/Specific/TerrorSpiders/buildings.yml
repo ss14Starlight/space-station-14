@@ -10,6 +10,7 @@
   - type: Physics
   - type: Damageable
     damageModifierSet: Wood
+  - type: Injurable
   - type: Temperature
   - type: TemperatureDamage
     heatDamage:
@@ -53,12 +54,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
         damage: 100
       behaviors:
       - !type:DoActsBehavior
@@ -81,6 +76,7 @@
   - type: Physics
   - type: Damageable
     damageModifierSet: Wood
+  - type: Injurable
   - type: Temperature
   - type: TemperatureDamage
     heatDamage:
@@ -135,12 +131,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
         damage: 75
       behaviors:
       - !type:DoActsBehavior
@@ -176,6 +166,7 @@
   - type: Physics
   - type: Damageable
     damageModifierSet: Wood
+  - type: Injurable
   - type: Temperature
   - type: TemperatureDamage
     heatDamage:

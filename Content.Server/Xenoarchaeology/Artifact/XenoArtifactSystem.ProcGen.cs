@@ -203,7 +203,7 @@ public sealed partial class XenoArtifactSystem
         // Make sure we can't generate a single segment artifact.
         // We always want to have at least 2 segments. For variety.
         var segmentMin = ent.Comp.SegmentSize.Min;
-        var segmentMax = Math.Min(ent.Comp.SegmentSize.Max, Math.Max(nodeCount / 2, segmentMin));
+        var segmentMax = Math.Min(ent.Comp.SegmentSize.Max, Math.Max(nodeCount - segmentMin, segmentMin)); // Starlight-edit: Let larger segments generate more often
 
         var segmentSize = RobustRandom.Next((int)segmentMin, (int)segmentMax + 1); // account for non-inclusive max
         var remainder = nodeCount - segmentSize;

@@ -175,19 +175,19 @@ public sealed partial class DungeonSystem
 
         foreach (var templateEnt in _lookup.GetEntitiesIntersecting(templateMapUid, bounds, LookupFlags.Uncontained))
         {
-            var templateXform = _xformQuery.GetComponent(templateEnt);
+            var templateXform = Transform(templateEnt); // Starlight
             var childPos = Vector2.Transform(templateXform.LocalPosition - roomCenter, roomTransform);
 
             if (!clearExisting && reservedTiles?.Contains(childPos.Floored()) == true)
                 continue;
 
             var childRot = templateXform.LocalRotation + finalRoomRotation;
-            var protoId = _metaQuery.GetComponent(templateEnt).EntityPrototype?.ID;
+            var protoId = MetaData(templateEnt).EntityPrototype?.ID; // Starlight
 
             // TODO: Copy the templated entity as is with serv
             var ent = Spawn(protoId, new EntityCoordinates(gridUid, childPos));
 
-            var childXform = _xformQuery.GetComponent(ent);
+            var childXform = Transform(ent); // Starlight
             var anchored = templateXform.Anchored;
             _transform.SetLocalRotation(ent, childRot, childXform);
 

@@ -155,9 +155,9 @@
           reagent: BlindingStew
           min: 20
         probability: 0.03
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:ReagentCondition
           reagent: BlindingStew
@@ -223,6 +223,16 @@
         reagent: Stellibinin
         amount: -0.05
         # Starlight-End
+
+- type: reagent
+  id: XenoEgg
+  name: reagent-name-xenoegg
+  group: Foods
+  desc: reagent-desc-xenoegg
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: xenoEgg
+  color: "#9d42d5"
+  recognizable: true
 
 - type: reagent
   id: Menthol

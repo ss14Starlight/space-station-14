@@ -31,7 +31,7 @@
           Piercing: 0.4
           Caustic: 0.75
     - type: ExplosionResistance
-      damageCoefficient: 0.60
+      damageCoefficient: 0.9
     - type: Item
       size: Normal
 

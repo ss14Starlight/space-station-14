@@ -11,14 +11,6 @@
     castShadows: false
 
 - type: !PartialOnly entity
-  id: BaseLatheLube
-  components:
-  - type: SolutionManager
-    solutions:
-    - SolutionLatheLube
-  - type: !Remove SolutionContainerManager
-
-- type: !PartialOnly entity
   id: Autolathe
   components:
   - type: Lathe
@@ -107,6 +99,7 @@
     - OublietteCircuitBoard
     - ScienceDarkBreacher
     - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - StarlightMechBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - StarlightSecurityBoards
@@ -124,6 +117,7 @@
     dynamicPacks:
     - FarHorizonsVehicleBasicPartsDynamic # Far Horizons
     - FarHorizonsVehicleBasicAdvancedDynamic # Far Horizons
+    - StarlightMechParts
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StarlightSyndicateModules

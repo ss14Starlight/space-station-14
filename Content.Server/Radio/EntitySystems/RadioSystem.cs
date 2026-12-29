@@ -4,6 +4,7 @@ using Content.Server._Starlight.Radio.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
+using Content.Shared._FarHorizons.Tools.HandheldRadio;
 using Content.Shared._Starlight.Chat;
 using Content.Shared._Starlight.Language;
 using Content.Shared._Starlight.Silicons.Borgs;
@@ -46,14 +47,13 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private RadioChimeSystem _chime = default!; //🌟Starlight🌟
     [Dependency] private LanguageSystem _language = default!; // Starlight
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
-
-    private EntityQuery<TelecomExemptComponent> _exemptQuery;
 
     public override void Initialize()
     {
@@ -62,8 +62,6 @@ public sealed partial class RadioSystem : EntitySystem
         SubscribeLocalEvent<IntrinsicRadioReceiverComponent, EncryptionChannelsChangedEvent>(OnReceiverEncryptionChannelsChanged); // 🌟Starlight🌟
         SubscribeLocalEvent<IntrinsicRadioTransmitterComponent, EntitySpokeEvent>(OnIntrinsicSpeak);
         SubscribeLocalEvent<IntrinsicRadioTransmitterComponent, EncryptionChannelsChangedEvent>(OnTransmitterEncryptionChannelsChanged); // 🌟Starlight🌟
-
-        _exemptQuery = GetEntityQuery<TelecomExemptComponent>();
     }
 
     private void OnIntrinsicSpeak(EntityUid uid, IntrinsicRadioTransmitterComponent component, EntitySpokeEvent args)
@@ -225,8 +223,9 @@ public sealed partial class RadioSystem : EntitySystem
 
             if (!radio.ReceiveAllChannels)
             {
-                if (!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
-                                                             !intercom.SupportedChannels.Contains(channel.ID)))
+                if ((!radio.Channels.Contains(channel.ID) || (TryComp<IntercomComponent>(receiver, out var intercom) &&
+                    !intercom.SupportedChannels.Contains(channel.ID))) && // Starlight
+                    !IsTunedReceiver(receiver, channel.Frequency)) // Starlight
                     continue;
             }
 
@@ -346,8 +345,7 @@ public sealed partial class RadioSystem : EntitySystem
             if (!radio.ReceiveAllChannels)
             {
                 if (radio.CustomChannels.All(c => c.Id != channel.Id) ||
-                    (TryComp<IntercomComponent>(receiver, out var intercom) &&
-                     intercom.CustomChannels.All(c => c.Id != channel.Id)))
+                    (TryComp<IntercomComponent>(receiver, out var intercom) && intercom.CustomChannels.All(c => c.Id != channel.Id)))
                     continue;
             }
 

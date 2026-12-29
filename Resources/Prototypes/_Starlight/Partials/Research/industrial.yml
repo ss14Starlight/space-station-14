@@ -1,5 +1,0 @@
-# Was unlocked by the removed RipleyAPLU technology.
-- type: !PartialOnly technology
-  id: AdvancedToolsTechnology
-  recipeUnlocks:
-  - BorgModuleAdvancedLoading

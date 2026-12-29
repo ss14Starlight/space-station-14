@@ -86,7 +86,6 @@
     VampireHOSHardsuitStealObjective: 1 # Quite defensive.
     VampireQMHardsuitStealObjective: 1 # Would you believe it was never an objective before?
     VampireCaptainHardsuitStealObjective: 0.75 # Good luck.
-    VampireNTRepHardsuitStealObjective: 0.75 # Usually in the bridge... hard to get to.
     VampireBSOHardsuitStealObjective: 0.75 # Same as the above...
     VampireBSOWeaponStealObjective: 1
 
@@ -154,7 +153,6 @@
 - type: weightedRandom
   id: BloodBoundObjectiveGroupStory
   weights:
-    BloodBoundCookSentientsObjective: 1
     BloodBoundReplaceHeadObjective: 1
     BloodBoundConvertFollowersObjective: 1
     BloodBoundHarassObjective: 1
@@ -174,7 +172,6 @@
   weights:
     BloodBoundEscapeShuttleObjective: 1
 
-# TODO: figure out how to make the converted partner holding the objective item also count towards the objective
 - type: weightedRandom
   id: BloodBoundObjectiveGroupSteal
   weights:
@@ -211,6 +208,7 @@
 - type: weightedRandom
   id: BloodBoundObjectiveGroupKill
   weights:
+    BloodBoundCannibalismObjective: 1
     BloodBoundFirestakeObjective: 1
     BloodBoundKillRandomPersonObjective: 0.75
     BloodBoundKillRandomHeadObjective: 0.25

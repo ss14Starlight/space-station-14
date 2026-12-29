@@ -1,4 +1,12 @@
 - type: !PartialOnly guideEntry
   id: Antagonists
+  color: "#B02E26" # Sixteen dark red
   children:
   - !Index:6 BloodBound
+  - !Index:11 Abductors
+  - !Index:12 Brighteye
+  - !Index:13 CosmicCult # Stellar - Cosmic Cult
+  - !Index:14 Devil
+  - !Index:15 SELFAgent
+  - !Index:16 TerrorSpiders
+  - !Index:17 Vampires

@@ -1,0 +1,9 @@
+- type: !PartialOnly entity
+  id: BaseChemistryEmptyBottle
+  components:
+  - type: ItemPrice
+    priceCategory: miscellaneous
+  - type: DumpableSolution
+    solution: drink
+  - type: ItemPrice
+    priceCategory: miscellaneous

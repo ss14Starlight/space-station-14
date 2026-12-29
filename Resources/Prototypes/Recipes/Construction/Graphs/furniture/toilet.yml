@@ -15,7 +15,7 @@
               amount: 1 # Starlight
               doAfter: 1 # Starlight
     - node: toilet
-      entity: ToiletEmpty
+      entity: ConstructedToilet
       edges:
         - to: start
           completed:

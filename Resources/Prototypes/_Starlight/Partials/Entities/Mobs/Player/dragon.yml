@@ -3,7 +3,7 @@
   components:
   - type: !Remove RandomSprite
   - type: AntagMonsterScaling
-    minimumHealthScaling: -0.5
+    minimumHealthScaling: -0.25
     maximumHealthScaling: 0.75
   - type: DragonVomit
 
