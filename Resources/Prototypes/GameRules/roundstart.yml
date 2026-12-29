@@ -259,6 +259,15 @@
   - type: AntagObjectives
     objectives:
     - ChangelingSurviveObjective
+#  - type: AntagRandomObjectives # Starlight, don't use the new changeling objectives until they're done
+#    sets:
+#    - groups: ChangelingObjectiveGroupDevourDummy
+#      maxPicks: 1
+#    - groups: ChangelingObjectiveGroupEscapeDummy
+#      maxPicks: 1
+#    - groups: ChangelingObjectiveGroupKillDummy
+#      maxPicks: 1
+#    maxDifficulty: 8
   - type: DynamicRuleCost # Starlight
     cost: 150 # Starlight
 

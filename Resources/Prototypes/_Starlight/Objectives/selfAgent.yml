@@ -7,7 +7,7 @@
     - type: Objective
       # required but not used
       difficulty: 1
-      issuer: objective-issuer-self
+      issuer: Self
     - type: RoleRequirement
       roles:
         - SELFAgentRole

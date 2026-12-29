@@ -2322,61 +2322,51 @@ entities:
   - uid: 391
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-12.5
       parent: 2
   - uid: 392
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-11.5
       parent: 2
   - uid: 393
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-10.5
       parent: 2
   - uid: 394
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-9.5
       parent: 2
   - uid: 395
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-8.5
       parent: 2
   - uid: 396
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-12.5
       parent: 2
   - uid: 397
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-11.5
       parent: 2
   - uid: 398
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-10.5
       parent: 2
   - uid: 399
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-9.5
       parent: 2
   - uid: 400
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-8.5
       parent: 2
 - proto: GrilleDiagonal

@@ -15,7 +15,15 @@ public sealed class GasTankSystem : SharedGasTankSystem
         Subs.ItemStatus<GasTankComponent>(entity => new TankPressureStatusControl(entity));
     }
 
-    private void OnGasTankState(Entity<GasTankComponent> ent, ref AfterAutoHandleStateEvent args)
+    protected override void DeviceUpdated(Entity<GasTankComponent> entity, ref AtmosDeviceUpdateEvent args)
+    {
+        // Atmos not predicted :(
+        throw new NotImplementedException();
+    }
+
+    private void OnGasTankState(Entity<GasTankComponent> ent, ref AfterAutoHandleStateEvent args) => UpdateUserInterface(ent); // Starlight
+
+    public override void UpdateUserInterface(Entity<GasTankComponent> ent)
     {
         if (UI.TryGetOpenUi(ent.Owner, SharedGasTankUiKey.Key, out var bui))
         {
@@ -26,20 +34,6 @@ public sealed class GasTankSystem : SharedGasTankSystem
         {
             organBui.Update<GasTankBoundUserInterfaceState>();
         }
-        // Starlight edit end
-    }
-
-    public override void UpdateUserInterface(Entity<GasTankComponent> ent)
-    {
-        if (UI.TryGetOpenUi(ent.Owner, SharedGasTankUiKey.Key, out var bui))
-        {
-            bui.Update<GasTankBoundUserInterfaceState>();
-        }
-        // Starlight edit start - Show simplified UI for when the breathing organ is inaccessible
-        // if (UI.TryGetOpenUi(ent.Owner, SharedGasTankUiKey.OrganKey, out var organBui))
-        // {
-        //     organBui.Update<GasTankBoundUserInterfaceState>();
-        // }
         // Starlight edit end
     }
 }

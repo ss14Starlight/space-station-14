@@ -7105,7 +7105,6 @@ entities:
   - uid: 379
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -7.5,-5.5
       parent: 1
   - uid: 1538

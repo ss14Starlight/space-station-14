@@ -34,6 +34,15 @@ secure-terminal-fee-note = Processing fee: {$fee}
 secure-terminal-salary-note = Changes to salaries:
 secure-terminal-salary-source-everyone = Everyone
 secure-terminal-salary-source-interstellar-trade-guild = Interstellar Trade Guild
+secure-terminal-salary-source-central-administrative-division = Central Administrative Division
+secure-terminal-salary-source-central-cargo-division = Central Cargo Division
+secure-terminal-salary-source-central-domestic-division = Central Domestic Division
+secure-terminal-salary-source-central-engineering-division = Central Engineering Division
+secure-terminal-salary-source-central-medical-division = Central Medical Division
+secure-terminal-salary-source-central-research-division = Central Research Division
+secure-terminal-salary-source-central-security-division = Central Security Division
+secure-terminal-salary-source-nanotrasen = NanoTrasen
+secure-terminal-salary-source-private-account = private account
 secure-terminal-delay-note = { $minutes ->
     [1] ETA: 1 minute after authorization.
    *[other] ETA: {$minutes} minutes after authorization.

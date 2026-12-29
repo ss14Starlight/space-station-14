@@ -18,6 +18,7 @@ namespace Content.Shared.Store;
 /// </summary>
 public abstract partial class SharedStoreSystem : EntitySystem
 {
+    [Dependency] protected IPrototypeManager Proto = default!;
     [Dependency] protected SharedMindSystem Mind = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected SharedStackSystem Stack = default!;
@@ -142,7 +143,7 @@ public abstract partial class SharedStoreSystem : EntitySystem
         entity.Comp.Store = store;
     }
 
-            /// <summary>
+        /// <summary>
     /// Gets the value from an entity's currency component.
     /// Scales with stacks.
     /// </summary>
@@ -153,7 +154,7 @@ public abstract partial class SharedStoreSystem : EntitySystem
     /// <param name="uid"></param>
     /// <param name="component"></param>
     /// <returns>The value of the currency</returns>
-    public Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> GetCurrencyValue(EntityUid uid, CurrencyComponent component)
+    public Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> GetCurrencyValue(EntityUid uid, CurrencyComponent component) // Starlight
     {
         var amount = EntityManager.GetComponentOrNull<StackComponent>(uid)?.Count ?? 1;
         return component.Price.ToDictionary(v => v.Key, p => p.Value * amount);
@@ -197,7 +198,7 @@ public abstract partial class SharedStoreSystem : EntitySystem
     /// <param name="uid"></param>
     /// <param name="store">The store to add it to</param>
     /// <returns>Whether or not the currency was succesfully added</returns>
-    public bool TryAddCurrency(Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> currency, EntityUid uid, StoreComponent? store = null)
+    public bool TryAddCurrency(Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> currency, EntityUid uid, StoreComponent? store = null) // Starlight
     {
         if (!Resolve(uid, ref store))
             return false;
@@ -215,7 +216,6 @@ public abstract partial class SharedStoreSystem : EntitySystem
                 store.Balance[type.Key] += type.Value;
         }
 
-        // Starlight: Balance is not an AutoNetworkedField, so upstream DirtyField does not apply.
         UpdateUserInterface(null, uid, store);
         return true;
     }
@@ -224,8 +224,6 @@ public abstract partial class SharedStoreSystem : EntitySystem
     {
         ToggleUi(args.Performer, ent.Owner, ent.Comp);
     }
-
-    // Starlight: upstream ticks a store generator here. This fork has no generator partial.
 }
 
 [ByRefEvent]
@@ -253,3 +251,4 @@ public sealed class CurrencyInsertAttemptEvent : CancellableEntityEventArgs
         Store = store;
     }
 }
+

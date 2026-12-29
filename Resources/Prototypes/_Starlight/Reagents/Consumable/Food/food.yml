@@ -155,9 +155,9 @@
           reagent: BlindingStew
           min: 20
         probability: 0.03
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:ReagentCondition
           reagent: BlindingStew

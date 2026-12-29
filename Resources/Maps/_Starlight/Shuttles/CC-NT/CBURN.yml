@@ -4709,7 +4709,6 @@ entities:
   - uid: 13
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-1.5
       parent: 1
   - uid: 15
@@ -4925,19 +4924,16 @@ entities:
   - uid: 280
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 8.5,-5.5
       parent: 1
   - uid: 282
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 12.5,-5.5
       parent: 1
   - uid: 285
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 6.5,-4.5
       parent: 1
   - uid: 296
@@ -4953,13 +4949,11 @@ entities:
   - uid: 314
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 8.5,-8.5
       parent: 1
   - uid: 315
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 12.5,-8.5
       parent: 1
   - uid: 320
@@ -4985,49 +4979,41 @@ entities:
   - uid: 354
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,8.5
       parent: 1
   - uid: 355
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,8.5
       parent: 1
   - uid: 367
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -0.5,12.5
       parent: 1
   - uid: 368
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 1.5,12.5
       parent: 1
   - uid: 391
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 2.5,8.5
       parent: 1
   - uid: 523
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,7.5
       parent: 1
   - uid: 527
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,5.5
       parent: 1
   - uid: 528
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-2.5
       parent: 1
   - uid: 529
@@ -5158,19 +5144,16 @@ entities:
   - uid: 659
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 17.5,-2.5
       parent: 1
   - uid: 823
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 17.5,5.5
       parent: 1
   - uid: 1090
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 9.5,8.5
       parent: 1
 - proto: GunSafeBaseSecure

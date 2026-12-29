@@ -39,6 +39,8 @@
       action: ActionToggleXenoTail
       sound:
         collection: XenoGrowl
+        params:
+          volume: -3
       handWhitelist:
         tags:
           - Spear

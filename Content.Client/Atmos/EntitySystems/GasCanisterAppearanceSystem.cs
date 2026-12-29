@@ -1,3 +1,4 @@
+using Content.Client.Atmos.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.SprayPainter.Prototypes;
 using Robust.Client.GameObjects;
@@ -23,6 +24,19 @@ public sealed partial class GasCanisterAppearanceSystem : VisualizerSystem<GasCa
         // Create the given prototype and get its first layer.
         var tempUid = Spawn(protoName);
         SpriteSystem.LayerSetRsiState(uid, 0, SpriteSystem.LayerGetRsiState(tempUid, 0));
+
+        // Starlight start
+        // Keep the pressure integrity mask matched to canisters that have been spray painted.
+        if (TryComp<MaxPressureVisualsComponent>(tempUid, out var paintedPressure)
+            && TryComp<MaxPressureVisualsComponent>(uid, out var pressure)
+            && paintedPressure.IntegrityMask is { } mask
+            && SpriteSystem.LayerMapTryGet((uid, old), MaxPressureVisualLayers.Base, out var maskLayer, false))
+        {
+            pressure.IntegrityMask = mask;
+            SpriteSystem.LayerSetRsiState((uid, old), maskLayer, mask);
+        }
+        // Starlight end
+
         QueueDel(tempUid);
     }
 }

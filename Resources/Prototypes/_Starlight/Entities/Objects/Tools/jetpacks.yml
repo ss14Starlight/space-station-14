@@ -40,7 +40,7 @@
         - suitStorage
         - Belt
     - type: GasTank
-      outputPressure: 42.6
+      releasePressure: 42.6
       air:
         volume: 5
         temperature: 293.15
@@ -67,7 +67,7 @@
         - suitStorage
         - Belt
     - type: GasTank
-      outputPressure: 42.6
+      releasePressure: 42.6
       air:
         volume: 1.5
     - type: Tag
@@ -85,7 +85,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 4 minutes of thrust
       volume: 1.5
@@ -130,7 +130,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 13 minutes of thrust
       volume: 5
@@ -150,7 +150,7 @@
   - type: Jump
     action: JumpJetNoMoles
   - type: GasTank
-    outputPressure: 21.3
+    releasePressure: 21.3
     air:
       volume: 5
       temperature: 293.15

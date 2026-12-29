@@ -15,8 +15,9 @@
     prototype: Gingerbread
     requiredLegs: 2
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Gingerbread
+  - type: Injurable
+    damageContainer: Biological
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

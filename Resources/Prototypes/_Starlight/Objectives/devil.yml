@@ -4,7 +4,7 @@
   id: BaseDevilObjective
   components:
   - type: Objective
-    issuer: objective-issuer-devil
+    issuer: Devil
   - type: RoleRequirement
     roles:
     - DevilRole

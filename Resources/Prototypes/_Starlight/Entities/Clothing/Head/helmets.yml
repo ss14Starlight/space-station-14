@@ -18,7 +18,7 @@
         Radiation: 0.80
         Caustic: 0.95
   - type: ExplosionResistance
-    damageCoefficient: 0.75
+    damageCoefficient: 0.9
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/abductor.rsi
   - type: Clothing

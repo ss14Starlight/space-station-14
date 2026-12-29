@@ -87,8 +87,9 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Damageable
-    damageContainer: Silicon
     damageModifierSet: SecurityBorgArmor
+  - type: Injurable
+    damageContainer: Silicon
 
 - type: entity
   id: BorgChassisSecurityPowered

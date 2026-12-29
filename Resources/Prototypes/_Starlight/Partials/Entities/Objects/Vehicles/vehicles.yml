@@ -45,6 +45,7 @@
   - type: Pierceable
     level: HardenedMetal
   - type: Damageable
+  - type: Injurable
     damageContainer: StructuralInorganic
   - type: VehicleHull
   - type: Repairable
@@ -52,12 +53,6 @@
     qualityNeeded: Anchoring
   - type: Destructible
     thresholds: !Clear
-    - trigger:
-        !type:DamageTrigger
-        damage: 500
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
         damage: 450
