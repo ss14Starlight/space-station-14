@@ -46,7 +46,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
                 // Starlight - start
                 var spawned = SpawnAtPosition(proto, coords);
                 if (HasComp<MindContainerComponent>(spawned))
-                    _chunkOwnedEntitySystem.BeginTrackingEntity(spawned);
+                    _chunkOwnedEntitySystem.BeginTrackingEntity(new Entity<TransformComponent?>(spawned, null));
                 // Starlight - end
             }
         }

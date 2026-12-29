@@ -34,6 +34,9 @@ public sealed partial class ChunkOwnedEntitySystem : BaseWorldSystem
             _updateQueue.UnionWith(ownedEntities);
     }
 
+    /// <summary>
+    /// Reassigns queued entities to loaded chunks and deletes those without a loaded worldgen chunk.
+    /// </summary>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -53,6 +56,10 @@ public sealed partial class ChunkOwnedEntitySystem : BaseWorldSystem
             UpdateOwnedEntity(entity);
     }
 
+    /// <summary>
+    /// Spawns and tracks an entity. Ownership updates run every second; entities outside a worldgen map
+    /// or loaded chunk are deleted.
+    /// </summary>
     public EntityUid GenerateEntity(EntProtoId spawnProto, EntityCoordinates coordinates)
     {
         var spawned = SpawnAtPosition(spawnProto, coordinates);
@@ -60,8 +67,17 @@ public sealed partial class ChunkOwnedEntitySystem : BaseWorldSystem
         return spawned;
     }
 
-    public void BeginTrackingEntity(EntityUid uid)
-        => EnsureComp<ChunkOwnedEntityComponent>(uid);
+    /// <summary>
+    /// Tracks an existing entity. Ownership updates run every second; entities outside a worldgen map
+    /// or loaded chunk are deleted.
+    /// </summary>
+    public void BeginTrackingEntity(Entity<TransformComponent?> entity)
+    {
+        if (!Resolve(entity.Owner, ref entity.Comp))
+            return;
+
+        EnsureComp<ChunkOwnedEntityComponent>(entity.Owner);
+    }
 
     private void UpdateOwnedEntity(EntityUid uid)
     {

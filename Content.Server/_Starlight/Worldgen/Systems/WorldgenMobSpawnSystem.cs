@@ -29,7 +29,7 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
     private void OnChunkLoaded(Entity<WorldChunkComponent> ent, ref WorldChunkLoadedEvent args)
     {
         var chunk = ent.Comp;
-        var biome = _biomeSelection.GetBiomeForChunk(ent);
+        var biome = _biomeSelection.GetBiomeForChunk(new Entity<WorldChunkComponent?>(ent.Owner, chunk));
         if (biome is null
             || !biome.ChunkEntityTable.HasValue
             || !_prototypeManager.Resolve(biome.ChunkEntityTable, out var table))
@@ -65,7 +65,7 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
             return;
 
         var bounds = _transform.GetWorldMatrix(uid).TransformBox(grid.LocalAABB);
-        var chunkCoords = WorldGen.WorldToChunkCoords(bounds.Center).Ceiled();
+        var chunkCoords = WorldGen.WorldToChunkCoords(bounds.Center).Floored();
         var chunkUid = _worldController.GetOrCreateChunk(chunkCoords, map.Value, controller);
         if (chunkUid is not { } chunk
             || !TryComp<WorldChunkComponent>(chunk, out var worldChunk))
@@ -73,7 +73,7 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
             return;
         }
 
-        var biome = _biomeSelection.GetBiomeForChunk(new Entity<WorldChunkComponent>(chunk, worldChunk));
+        var biome = _biomeSelection.GetBiomeForChunk(new Entity<WorldChunkComponent?>(chunk, worldChunk));
         if (biome is null
             || !biome.DebrisEntityTable.HasValue
             || !_prototypeManager.Resolve(biome.DebrisEntityTable, out var table))
@@ -81,26 +81,26 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
             return;
         }
 
-        var halfWidth = bounds.Width / 2f;
-        var halfHeight = bounds.Height / 2f;
+        var localBounds = grid.LocalAABB;
         foreach (var spawnProto in _entityTable.GetSpawns(table))
         {
-            var coordinates = new EntityCoordinates(uid, Vector2.Zero);
-            var attempt = 0;
-            do
+            for (var attempt = 0; attempt < 6; attempt++)
             {
-                attempt++;
                 var offset = new Vector2(
-                    _random.NextFloat(-halfWidth, halfWidth),
-                    _random.NextFloat(-halfHeight, halfHeight));
-                coordinates = new EntityCoordinates(uid, Vector2.Zero).Offset(offset);
-            }
-            while (attempt <= 5
-                && _physics.TryCollideRect(
-                    Box2.FromDimensions(coordinates.X, coordinates.Y, 1, 1),
-                    _transform.ToMapCoordinates(coordinates).MapId));
+                    _random.NextFloat(localBounds.Left, localBounds.Right),
+                    _random.NextFloat(localBounds.Bottom, localBounds.Top));
+                var coordinates = new EntityCoordinates(uid, Vector2.Zero).Offset(offset);
+                var mapCoordinates = _transform.ToMapCoordinates(coordinates);
+                if (_physics.TryCollideRect(
+                        Box2.FromDimensions(mapCoordinates.Position.X, mapCoordinates.Position.Y, 1, 1),
+                        mapCoordinates.MapId))
+                {
+                    continue;
+                }
 
-            _chunkOwnedEntities.GenerateEntity(spawnProto, coordinates);
+                _chunkOwnedEntities.GenerateEntity(spawnProto, coordinates);
+                break;
+            }
         }
     }
 }

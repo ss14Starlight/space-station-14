@@ -13,7 +13,13 @@ public sealed partial class ConstructionSystem
             return;
 
         var grid = _transformSystem.GetGrid(ent.Owner);
-        if (grid.HasValue)
-            RemComp<OwnedDebrisComponent>(grid.Value);
+        if (grid is not { } gridUid)
+            return;
+
+        // Keep ownership so worldgen debris population can spawn tracked mobs.
+        if (HasComp<SimpleFloorPlanPopulatorComponent>(gridUid))
+            return;
+
+        RemComp<OwnedDebrisComponent>(gridUid);
     }
 }

@@ -6,15 +6,23 @@ namespace Content.Server.Worldgen.Systems.Biomes;
 
 public sealed partial class BiomeSelectionSystem
 {
-    public BiomePrototype? GetBiomeForChunk(Entity<WorldChunkComponent> chunk)
+    /// <summary>
+    /// Returns the first valid biome in priority order, or null if the chunk cannot resolve, has no selection,
+    /// or no biome is valid.
+    /// </summary>
+    public BiomePrototype? GetBiomeForChunk(Entity<WorldChunkComponent?> chunk)
     {
-        if (!TryComp<BiomeSelectionComponent>(chunk.Comp.Map, out var selection))
+        if (!Resolve(chunk.Owner, ref chunk.Comp))
+            return null;
+
+        if (chunk.Comp is not { } worldChunk
+            || !TryComp<BiomeSelectionComponent>(worldChunk.Map, out var selection))
             return null;
 
         foreach (var biomeId in selection.Biomes)
         {
             var biome = GetBiomePrototype(biomeId);
-            if (CheckBiomeValidity(chunk.Comp.Map, biome, chunk.Comp.Coordinates))
+            if (CheckBiomeValidity(worldChunk.Map, biome, worldChunk.Coordinates))
                 return biome;
         }
 

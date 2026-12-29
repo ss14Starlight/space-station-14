@@ -18,6 +18,7 @@ public sealed partial class TrappedFluidSystem : EntitySystem
     private EntityQuery<BlobFloorPlanBuilderComponent> _floorPlanBuilderQuery;
     private readonly Queue<Entity<TrappedFluidComponent>> _pendingSeed = new();
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -32,6 +33,7 @@ public sealed partial class TrappedFluidSystem : EntitySystem
             _pendingSeed.Enqueue(ent);
     }
 
+    /// <inheritdoc/>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
