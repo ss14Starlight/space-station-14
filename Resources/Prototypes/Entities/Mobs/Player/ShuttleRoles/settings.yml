@@ -806,6 +806,7 @@
       - MindRoleGhostRoleFreeAgent
       raffle:
         settings: short
+      job: Visitor
     - type: Loadout
       prototypes: [ SyndicateOperativeGearCivilian ]
       roleLoadout: [ RoleSurvivalSyndicate ]
