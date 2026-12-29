@@ -4,7 +4,7 @@ meta:
   engineVersion: 300.0.0
   forkId: starlight
   forkVersion: 7f8693c14b739d21c3a039e06498e1abaaae92a0
-  time: 12/29/2026 18:56:30
+  time: 12/29/2026 21:24:39
   entityCount: 24086
 maps:
 - 1
@@ -11454,7 +11454,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -414399.47
+      secondsUntilStateChange: -423260.06
   - uid: 283
     components:
     - type: Transform
@@ -11918,7 +11918,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -473714.2
+      secondsUntilStateChange: -482574.78
   - uid: 357
     components:
     - type: Transform
@@ -12096,7 +12096,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -305215.56
+      secondsUntilStateChange: -314076.16
   - uid: 391
     components:
     - type: Transform
@@ -13689,14 +13689,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -18.5,-3.5
-- proto: AlwaysPoweredLightBlackLight
-  entities:
-  - uid: 599
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 23.5,-62.5
 - proto: AmeController
   entities:
   - uid: 600
@@ -119472,6 +119464,14 @@ entities:
     - type: Transform
       parent: 2
       pos: -7.5,149.5
+- proto: PoweredlightBlackLight
+  entities:
+  - uid: 599
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 23.5,-62.5
 - proto: PoweredlightBlue
   entities:
   - uid: 16959
@@ -162150,7 +162150,7 @@ entities:
       pos: -8.5,41.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -342102.84
+      secondsUntilStateChange: -350963.44
   - uid: 23972
     components:
     - type: Transform
@@ -162158,7 +162158,7 @@ entities:
       pos: -8.5,40.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -342102.5
+      secondsUntilStateChange: -350963.1
 - proto: WoodenBench
   entities:
   - uid: 23973
