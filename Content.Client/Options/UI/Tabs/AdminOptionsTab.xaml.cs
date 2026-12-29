@@ -107,6 +107,8 @@ public sealed partial class AdminOptionsTab : Control
             OverlayGhostHideMin,
             OverlayGhostHideMax);
 
+        Control.AddOptionCheckBox(CCVars.AdminStripMenuOverlayDefault, EnableAdminStripOverlayDefault);
+
         // Starlight-start
         AHelpLayoutEditor.SetEntries(BwoinkControl.LayoutEntries);
         Control.AddOption(new OptionBarLayoutCVar(Control, IoCManager.Resolve<IConfigurationManager>(),

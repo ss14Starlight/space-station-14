@@ -3,5 +3,6 @@
   <NUnit>
     <MapWarningTo>Failed</MapWarningTo>
     <ConsoleOut>0</ConsoleOut>
+    <AssemblySelectLimit>100000</AssemblySelectLimit>
   </NUnit>
 </RunSettings>

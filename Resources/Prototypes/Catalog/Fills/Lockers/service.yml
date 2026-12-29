@@ -94,6 +94,7 @@
     - id: LightReplacer
     - id: BoxLightMixed
     - id: Holoprojector
+    - id: WireBrush
     # Starlight start
     - !type:GroupSelector
       children:
@@ -111,10 +112,6 @@
       - id: SoapNT
       - id: FlashlightLantern
       - id: Plunger
-      - id: WireBrush
-      - id: MoproachBox #Starlight
-    - id: WashingMachineFlatpack # Starlight
-    - id: BucketSmall # Starlight
     - id: PlushieLizardJobJanitor
       prob: 0.02
 
@@ -158,7 +155,7 @@
     - id: ClothingHeadBandBotany
     - id: ChemistryBottleRobustHarvest
       prob: 0.3
-    - id: ClothingBeltPlant
+    - id: ClothingBeltPlantFilled
     - id: PlantBag ##Some maps don't have nutrivend
     - id: BoxMouthSwab
     - id: Dropper

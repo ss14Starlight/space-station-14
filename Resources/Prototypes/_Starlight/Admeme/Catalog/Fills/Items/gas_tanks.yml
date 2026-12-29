@@ -34,7 +34,7 @@
   - type: Clothing
     sprite: _Starlight/Admeme/Inftanks/oxygen.rsi
   - type: GasTank
-    outputPressure: 21.3
+    releasePressure: 21.3
     air:
       volume: 2147483647
       moles:
@@ -55,7 +55,7 @@
   - type: Clothing
     sprite: _Starlight/Admeme/Inftanks/red.rsi
   - type: GasTank
-    outputPressure: 21.3
+    releasePressure: 21.3
     air:
       volume: 2147483647
       moles:

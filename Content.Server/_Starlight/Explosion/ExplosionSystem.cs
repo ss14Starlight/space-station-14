@@ -23,7 +23,7 @@ public sealed partial class ExplosionSystem
     internal readonly record struct DeferredPipeDamageInfo(
         DamageSpecifier Damage,
         float ThrowForce,
-        TransformComponent? Xform);
+        TransformComponent Xform);
 
     internal bool ShouldDeferPlumbingDuctDamage(EntityUid uid, string explosionPrototype)
         => string.Equals(explosionPrototype, NuclearRoundEndExplosionId, StringComparison.Ordinal)
@@ -36,7 +36,7 @@ public sealed partial class ExplosionSystem
         DamageSpecifier? damage,
         float throwForce,
         string id,
-        TransformComponent? xform,
+        TransformComponent xform,
         float? fireStacks,
         EntityUid? cause,
         HashSet<EntityUid> internalBodies)

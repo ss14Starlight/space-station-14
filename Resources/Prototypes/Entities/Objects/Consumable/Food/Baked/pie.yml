@@ -475,8 +475,6 @@
     heldPrefix: mime
 # Tastes like nothing.
 
-# No Slice
-
 - type: entity
   name: amanita pie
   parent: [FoodPieBase, BaseSlicingRefinableFood]
@@ -487,7 +485,9 @@
     flavors:
       - mushroom
   - type: Sprite
-    state: amanita
+    layers:
+    - state: tin
+    - state: amanita
   - type: Solution
     solution:
       reagents:

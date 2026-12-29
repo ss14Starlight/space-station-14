@@ -69,7 +69,8 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
         PrintReportButton.Disabled = true;
 
         if (target == null
-            || !_entityManager.TryGetComponent<DamageableComponent>(target, out var damageable))
+            || !_entityManager.HasComponent<DamageableComponent>(target)
+            || !_entityManager.TryGetComponent<InjurableComponent>(target, out var injurable))
         {
             // This part will never execute, since HealthAnalyzerSystem.UpdateScannedUser() does not send a message
             // for invalid targets. TODO will be fixed.
@@ -94,7 +95,7 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
         // i have no idea for a better fix. i hate this.
         foreach (var type in _prototypes.EnumeratePrototypes<DamageTypePrototype>())
         {
-            if (_damageable.CanBeDamagedBy((target.Value, damageable), type.ID))
+            if (_damageable.SupportsTypeForEntity(injurable, type.ID))
                 damageSpec.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
         }
         IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damagePerType = damageSpec.DamageDict;

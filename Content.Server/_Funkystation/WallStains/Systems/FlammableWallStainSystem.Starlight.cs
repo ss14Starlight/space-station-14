@@ -15,7 +15,6 @@ namespace Content.Server._Funkystation.WallStains.Systems;
 public sealed partial class FlammableWallStainSystem : EntitySystem
 {
     [Dependency] private EntityQuery<ReagentPuddleFireComponent> _puddleFireQuery;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery;
     private static readonly ProtoId<DamageTypePrototype> _structuralDamage = "Structural";
     private static readonly ProtoId<DamageTypePrototype> _heatDamage = "Heat";
     private readonly HashSet<EntityUid> _burningStains = [];

@@ -8,6 +8,7 @@ using Content.IntegrationTests.Pair;
 using Content.Server.Hands.Systems;
 using Content.Server.Stack;
 using Content.Server.Tools;
+using Content.Shared._Starlight.Hands;
 using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
@@ -16,6 +17,7 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
 using Content.Shared.Players;
 using Content.Shared.Weapons.Ranged.Systems;
+using NUnit.Framework.Interfaces;
 using Robust.Client.Input;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
@@ -27,7 +29,6 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.UnitTesting;
-using Content.Shared._Starlight.Hands; // Starlight
 
 namespace Content.IntegrationTests.Tests.Interaction;
 
@@ -278,11 +279,19 @@ public abstract partial class InteractionTest
         // Starlight edit Start
         if (Pair != null!)
         {
-            // Ensure the base Cleanup() handles map deletion properly inside CleanReturnAsync.
-            // LoadTestMap does not set Pair.TestMap, so we set it here for both code paths.
-            // Do NOT call MapSystem.DeleteMap before CleanReturnAsync — it corrupts game state.
-            Pair.TestMap ??= MapData;
-            await Pair.CleanReturnAsync();
+            // Like GameTest, discard a failed pair rather than trying to synchronize and clean up
+            // a potentially inconsistent game state. Otherwise teardown can mask the original failure.
+            if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+            {
+                await Pair.DisposeAsync();
+            }
+            else
+            {
+                // LoadTestMap does not set Pair.TestMap. Let CleanReturnAsync handle map deletion.
+                // Do NOT call MapSystem.DeleteMap before CleanReturnAsync — it corrupts game state
+                Pair.TestMap ??= MapData;
+                await Pair.CleanReturnAsync();
+            }
         }
         // Starlight edit End
         await TearDown();

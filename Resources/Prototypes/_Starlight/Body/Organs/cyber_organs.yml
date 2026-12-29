@@ -45,7 +45,7 @@
       6:
         glitchDuration: 5.0
         additionalEffects:
-          StatusEffectTemporaryBlindness: 2.0
+          StatusEffectBlindness: 2.0
 
 - type: entity
   id: CyberEyeThermal
@@ -75,7 +75,7 @@
       6:
         glitchDuration: 5.0
         additionalEffects:
-          StatusEffectTemporaryBlindness: 2.0
+          StatusEffectBlindness: 2.0
 
 - type: entity
   id: BudgetCyberEyes
@@ -117,7 +117,7 @@
       6:
         glitchDuration: 5.0
         additionalEffects:
-          StatusEffectTemporaryBlindness: 2.0
+          StatusEffectBlindness: 2.0
 
 - type: entity
   id: BudgetCyberTongue
@@ -225,13 +225,16 @@
     air:
       volume: 2.5
       temperature: 293.15
-    outputPressure: 21.3
+    releasePressure: 21.3
   - type: OrganGasTankFillable
     targetPressure: 1000.0
   - type: UseDelay
     delays:
       gasTank:
         length: 1.0
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
   - type: ActivatableUI
     key: enum.SharedGasTankUiKey.Key
   - type: UserInterface

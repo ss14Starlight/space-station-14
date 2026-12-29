@@ -77,7 +77,7 @@ public sealed partial class VehicleRideSystem : EntitySystem
                 foreach (var held in _hands.EnumerateHeld(driver))
                 {
                     if (TryComp<WieldableComponent>(held, out var wieldable))
-                        _wield.TryUnwield(held, wieldable, driver);
+                        _wield.TryUnwield((held, wieldable), driver);
                 }
             }
 

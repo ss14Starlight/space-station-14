@@ -139,5 +139,36 @@ public sealed partial class ChangelingDevourComponent : Component
     [DataField, AutoNetworkedField]
     public float DevourPreventionPercentageThreshold = 0.1f;
 
+    /// <summary>
+    /// DNA awarded for successfully devouring a new identity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> DevourDnaReward = new() // Starlight
+    {
+        { "ChangelingDNA", 10 }
+    };
+
     public override bool SendOnlyToOwner => true;
 }
+
+/// <summary>
+/// Event raised on the changeling and broadcast when a given changeling devours an entity.
+/// </summary>
+/// <param name="Changeling">The changeling devouring this entity.</param>
+/// <param name="Devoured">The entity that was devoured.</param>
+/// <param name="ObtainedIdentity">Whether the changeling is going to be given the target's identity after devouring.</param>
+/// <param name="Unique">Whether the changeling has never had the identity of this target before.</param>
+/// <param name="GrantedDna">Whether this devour has granted the changeling Dna.</param>
+[ByRefEvent]
+public record struct ChangelingDevouredEvent(EntityUid Changeling, EntityUid Devoured, bool ObtainedIdentity, bool Unique, bool GrantedDna);
+
+/// <summary>
+/// Event raised on an entity when devoured by a changeling.
+/// </summary>
+/// <param name="Changeling">The changeling devouring this entity.</param>
+/// <param name="Devoured">The entity that was devoured.</param>
+/// <param name="ObtainedIdentity">Whether the changeling is going to be given the target's identity after devouring.</param>
+/// <param name="Unique">Whether the changeling has never had the identity of this target before.</param>
+/// <param name="GrantedDna">Whether this devour has granted the changeling Dna.</param>
+[ByRefEvent]
+public record struct ChangelingGotDevouredEvent(EntityUid Changeling, EntityUid Devoured, bool ObtainedIdentity, bool Unique, bool GrantedDna);

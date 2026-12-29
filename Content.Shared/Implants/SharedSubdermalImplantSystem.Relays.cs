@@ -2,10 +2,10 @@ using Content.Shared._Starlight.Radio;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Implants.Components;
-using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Store;
+using Content.Shared.VoiceMask;
 
 namespace Content.Shared.Implants;
 
@@ -18,9 +18,10 @@ public abstract partial class SharedSubdermalImplantSystem
         SubscribeLocalEvent<ImplantedComponent, TransformSpeakerNameEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, TransformSpeechEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, SeeIdentityAttemptEvent>(RelayToImplantEvent);
-        SubscribeLocalEvent<ImplantedComponent, GetRadioJobIconEvent>(RelayToImplantEvent); // Starlight-edit
+        SubscribeLocalEvent<ImplantedComponent, GetRadioJobIconEvent>(RelayToImplantEvent); // Starlight
+        SubscribeLocalEvent<ImplantedComponent, VoiceMaskToggledEvent>(RelayToImplantEvent);
 
-        // Ref relays, so implants can write back into the event.
+        // Ref relays, for when you need to write to the event!
         SubscribeLocalEvent<ImplantedComponent, CurrencyInsertAttemptEvent>(RefRelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, GetStoreEvent>(RefRelayToImplantEvent);
     }
@@ -44,7 +45,7 @@ public abstract partial class SharedSubdermalImplantSystem
     }
 
     /// <summary>
-    /// Relays events from the implanted entity to each implant, then copies the event back.
+    /// Relays events from the implanted to the implant.
     /// </summary>
     private void RefRelayToImplantEvent<T>(Entity<ImplantedComponent> entity, ref T args) where T : notnull
     {

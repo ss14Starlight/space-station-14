@@ -39,7 +39,7 @@ public sealed partial class ShadekinSystem
 
         _stunSystem.TryUpdateStunDuration(args.Target, ent.Comp.ShadeSkipStunAmount);
         _stunSystem.TryKnockdown(args.Target, ent.Comp.ShadeSkipStunAmount, force: true);
-        _status.TryAddStatusEffectDuration(args.Target, "StatusEffectTemporaryBlindness", ent.Comp.ShadeSkipStunAmount);
+        _status.TryAddStatusEffectDuration(args.Target, "StatusEffectBlindness", ent.Comp.ShadeSkipStunAmount);
         _status.TryAddStatusEffectDuration(args.Target, "StatusEffectTheDark", TimeSpan.FromSeconds(70));
 
         args.Handled = true;

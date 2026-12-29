@@ -170,7 +170,7 @@
     equipDelay: 1
     unequipDelay: 1
   - type: ExplosionResistance
-    damageCoefficient: 0.5
+    damageCoefficient: 0.7
   - type: Armor
     modifiers:
       coefficients:

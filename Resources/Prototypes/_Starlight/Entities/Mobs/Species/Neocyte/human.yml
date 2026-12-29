@@ -30,8 +30,9 @@
       types:
         Blunt: 5
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoHuman
+  - type: Injurable
+    damageContainer: Hybrid
   - type: HumanoidAppearance
     species: NeoHuman
     hideLayersOnEquip:
