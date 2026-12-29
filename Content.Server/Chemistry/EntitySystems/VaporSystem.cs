@@ -73,7 +73,7 @@ namespace Content.Server.Chemistry.EntitySystems
                 }
 
                 // Starlight start
-                if(hitAmphibii && solution.Volume > 0 && TryComp<Bloodstreamcomponent>(args.OtherEntity, out var bloodstream)  && TryComp<AmphibiiPorousComponent>(args.OtherEntity, out var porous) && _solutionContainer.ResolveSolution(args.OtherEntity,bloodstream.BloodSolutionName,ref bloodstream.BloodSolution, out var bloodSolution) && bloodSolution.AvailableVolume > 0){
+                if(hitAmphibii && solution.Volume > 0 && TryComp<BloodstreamComponent>(args.OtherEntity, out var bloodstream)  && TryComp<AmphibiiPorousComponent>(args.OtherEntity, out var porous) && _solutionContainer.ResolveSolution(args.OtherEntity,bloodstream.BloodSolutionName,ref bloodstream.BloodSolution, out var bloodSolution) && bloodSolution.AvailableVolume > 0){
                     var transferAmount = FixedPoint2.Min(solution.Volume,bloodSolution.AvailableVolume);
                     if (transferAmount > 0){
                         _bloodstream.TryAddToBloodstream(args.OtherEntity, bloodstream, _solutionContainer.SplitSolution(soln,transferAmount));
