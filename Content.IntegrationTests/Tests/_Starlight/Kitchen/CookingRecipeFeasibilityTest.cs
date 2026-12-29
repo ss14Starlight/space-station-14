@@ -128,16 +128,16 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
             await Pair.RunTicksSync(10);
             await Server.WaitAssertion(() =>
             {
-                var activate = new ActivateInWorldEvent(deviceUid.Value, deviceUid.Value, true);
-                SEntMan.EventBus.RaiseLocalEvent(deviceUid.Value, activate);
+                var activate = new ActivateInWorldEvent(deviceUid!.Value, deviceUid!.Value, true);
+                SEntMan.EventBus.RaiseLocalEvent(deviceUid!.Value, activate);
 
                 Assert.That(activate.Handled, Is.True);
-                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid.Value, out _), Is.True);
+                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid!.Value, out _), Is.True);
             });
 
             await Pair.RunTicksSync(305);
             await Server.WaitAssertion(() =>
-                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid.Value, out _), Is.False));
+                Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid!.Value, out _), Is.False));
         }
         finally
         {
