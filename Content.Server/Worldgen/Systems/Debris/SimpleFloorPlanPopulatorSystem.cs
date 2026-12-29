@@ -51,9 +51,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
             }
         }
 
-        // Starlight - start
-        RaiseLocalEvent(uid, new WorldgenDebrisPopulatedEvent());
-        // Starlight - end
+        RaiseLocalEvent(uid, new WorldgenDebrisPopulatedEvent()); // Starlight
     }
 }
 
