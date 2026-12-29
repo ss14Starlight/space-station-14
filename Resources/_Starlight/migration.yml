@@ -666,3 +666,6 @@ ClothingBackpackERTSecurityLaserSniperFilled: ClothingBackpackERTSecurity
 # 2026-12-26
 ClothingOuterHardsuitNtrep: ClothingOuterCommandEMU
 ClothingHeadHelmetHardsuitNtrep: ClothingHeadHelmetEVA
+
+# 2026-12-28 - Replaces NT Default circuit boards with the new Station AI Standard
+NTDefaultCircuitBoard: StationAIStandardCircuitBoard
