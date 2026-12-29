@@ -24,7 +24,6 @@
   accentColor: "#753c2f"
   keepIndividualColors: true
   antags:
-  - Brighteye
   - SpaceNinja
   - Thief
 
@@ -47,7 +46,6 @@
   factionColor: "#B478E6"
   antags:
   - Wizard
-  - WizardDuelist
 
 - type: antagCategory
   id: Xenoborgs

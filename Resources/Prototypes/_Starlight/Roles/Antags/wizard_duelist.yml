@@ -5,7 +5,7 @@
   id: WizardDuelist
   name: roles-solo-antagonist-wizard-duelist-name
   antagonist: true
-  setPreference: true
+  setPreference: false # Disabled indefinitely, until someone makes the gamemode actually enjoyable
   objective: roles-solo-antagonist-wizard-duelist-objective
   roleLoadout: [ AntagWizardDuelist ]
   requirements:
