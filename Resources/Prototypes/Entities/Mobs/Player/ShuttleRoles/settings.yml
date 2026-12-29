@@ -15,7 +15,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: default
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorCaptain
@@ -107,7 +106,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: default
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorSecurityCadet
@@ -161,7 +159,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorCargoTechnician
@@ -195,7 +192,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorAtmosTech
@@ -239,7 +235,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorMedicalIntern
@@ -333,7 +328,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorResearchAssistant
@@ -367,7 +361,6 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: short
-      job: Visitor
 
 - type: randomHumanoidSettings
   id: VisitorBartender
