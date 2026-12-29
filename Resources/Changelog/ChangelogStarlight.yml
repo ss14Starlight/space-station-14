@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: The xenoborg energy dagger and sword module's weapons will be disabled for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411384
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
   - message: The stealth xenoborg's hypos will stop refilling for 10 seconds after getting EMP'd.
     type: Tweak
   id: 411385
@@ -2799,4 +2792,11 @@ Entries:
   id: 411783
   time: '2026-12-29T12:24:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8014
+- author: Johnny
+  changes:
+  - message: Changed the xenoborgs scout speed to be 5 instead of 6 (For reference, hyperzine is 5.625 speed).
+    type: Tweak
+  id: 411784
+  time: '2026-12-29T17:49:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7982
 Order: -1
