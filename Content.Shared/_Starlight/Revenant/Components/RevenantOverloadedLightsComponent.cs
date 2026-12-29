@@ -14,6 +14,9 @@ public sealed partial class RevenantOverloadedLightsComponent
     [DataField]
     public int ZapDamage = 40;
 
+    /// <summary>
+    /// How much time entity stunned by zap.
+    /// </summary>
     [DataField]
     public TimeSpan ZapStun = TimeSpan.FromSeconds(3);
 }

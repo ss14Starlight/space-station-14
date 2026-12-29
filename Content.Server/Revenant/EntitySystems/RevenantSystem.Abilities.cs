@@ -299,7 +299,7 @@ public sealed partial class RevenantSystem
 
         args.Handled = true;
 
-        OverloadNearbyLights((uid, component)); // Starlight-edit: SS13 behavior
+        _overloadedLights.OverloadNearbyLights((uid, component)); // Starlight-edit: SS13 behavior
     }
 
     private void OnBlightAction(EntityUid uid, RevenantComponent component, RevenantBlightActionEvent args)
