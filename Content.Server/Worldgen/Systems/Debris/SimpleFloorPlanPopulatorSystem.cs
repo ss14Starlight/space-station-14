@@ -52,6 +52,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
         }
 
         RaiseLocalEvent(uid, new WorldgenDebrisPopulatedEvent()); // Starlight
+        RemComp<SimpleFloorPlanPopulatorComponent>(uid);
     }
 }
 

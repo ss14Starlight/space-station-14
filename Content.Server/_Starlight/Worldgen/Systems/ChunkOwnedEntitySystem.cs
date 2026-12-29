@@ -30,8 +30,21 @@ public sealed partial class ChunkOwnedEntitySystem : BaseWorldSystem
     [SubscribeLocalEvent]
     private void OnChunkUnloaded(Entity<WorldChunkComponent> ent, ref WorldChunkUnloadedEvent args)
     {
-        if (_chunkToEntities.TryGetValue(ent.Owner, out var ownedEntities))
-            _updateQueue.UnionWith(ownedEntities);
+        if (!_chunkToEntities.TryGetValue(ent.Owner, out var ownedEntities))
+            return;
+
+        foreach (var uid in ownedEntities.ToArray())
+        {
+            if (TryComp(uid, out TransformComponent? xform)
+                && xform.MapUid == ent.Comp.Map
+                && GetChunkCoords(uid, xform) == ent.Comp.Coordinates)
+            {
+                QueueDel(uid);
+                continue;
+            }
+
+            UpdateOwnedEntity(uid);
+        }
     }
 
     /// <summary>
