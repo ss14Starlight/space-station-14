@@ -3,7 +3,6 @@ using Content.Server.Singularity.Events;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Atmos.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Item;
 using Content.Shared.Mind.Components;
@@ -44,6 +43,7 @@ public sealed partial class WhiteHoleSystem : VirtualController
     private const string AnnihilationExplosionType = "MicroBomb";
     private const float AnnihilationIntensitySlope = 1f;
     private const float AnnihilationMaxTileIntensity = 8f;
+    private const float AnnihilationExplosionPowerScale = 1.3f;
     private const int AnnihilationMaxSingularityLevel = 3;
     private static readonly TimeSpan LinkValidationInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _nextLinkValidation;
@@ -353,19 +353,13 @@ public sealed partial class WhiteHoleSystem : VirtualController
 
     internal float GetAnnihilationIntensity(byte level)
     {
-        var maximumRadius = MathF.Min(
-            _cfg.GetCVar(CCVars.AtmosTankFragment),
-            GasTankComponent.MaxExplosionRange);
+        var maxExplosionIntensity = _cfg.GetCVar(CCVars.AtmosTankFragment);
 
-        if (level == 0 || !float.IsFinite(maximumRadius) || maximumRadius <= 0f)
+        if (level == 0 || !float.IsFinite(maxExplosionIntensity) || maxExplosionIntensity <= 0f)
             return 0f;
 
-        var maxCapIntensity = _explosions.RadiusToIntensity(
-            maximumRadius,
-            AnnihilationIntensitySlope,
-            AnnihilationMaxTileIntensity);
         var levelScale = Math.Clamp((float) level / AnnihilationMaxSingularityLevel, 0f, 1f);
-        return maxCapIntensity * levelScale;
+        return maxExplosionIntensity * levelScale * AnnihilationExplosionPowerScale;
     }
 
     /// <summary>

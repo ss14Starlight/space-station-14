@@ -408,7 +408,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         // Starlight - start
         foreach (var result in rayCastResults)
         {
-            if (genQuery.HasComponent(result.HitEntity))
+            if (HasComp<ContainmentFieldGeneratorComponent>(result.HitEntity))
             {
                 closestResult = result;
                 break;

@@ -1,10 +1,8 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
-using Content.Server.Explosion.EntitySystems;
 using Content.Server.Physics.Components;
 using Content.Server._Starlight.Singularity.Components;
 using Content.Server._Starlight.Singularity.EntitySystems;
-using Content.Shared.Atmos.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Explosion.Components;
 using Content.Shared._Starlight.Singularity.Components;
@@ -124,24 +122,38 @@ public sealed class WhiteHoleSystemTests : GameTest
     }
 
     [Test]
-    public async Task AnnihilationIntensityScalesToTheGasTankExplosionCap()
+    public async Task AnnihilationIntensityIsThirtyPercentAboveTheGasTankExplosionCap()
     {
         var server = Pair.Server;
 
         await server.WaitAssertion(() =>
         {
             var whiteHole = server.System<WhiteHoleSystem>();
-            var explosion = server.System<ExplosionSystem>();
             var config = server.ResolveDependency<IConfigurationManager>();
-            var maximumRadius = MathF.Min(
-                config.GetCVar(CCVars.AtmosTankFragment),
-                GasTankComponent.MaxExplosionRange);
-            var maxCapIntensity = explosion.RadiusToIntensity(maximumRadius, 1f, 8f);
+            const float maxExplosionIntensity = 18f;
+            const float boostedExplosionIntensity = maxExplosionIntensity * 1.3f;
+            var previousMaxExplosionIntensity = config.GetCVar(CCVars.AtmosTankFragment);
+            try
+            {
+                config.SetCVar(CCVars.AtmosTankFragment, maxExplosionIntensity);
 
-            Assert.That(whiteHole.GetAnnihilationIntensity(1), Is.EqualTo(maxCapIntensity / 3f).Within(0.001f));
-            Assert.That(whiteHole.GetAnnihilationIntensity(2), Is.EqualTo(maxCapIntensity * 2f / 3f).Within(0.001f));
-            Assert.That(whiteHole.GetAnnihilationIntensity(3), Is.EqualTo(maxCapIntensity).Within(0.001f));
-            Assert.That(whiteHole.GetAnnihilationIntensity(6), Is.EqualTo(maxCapIntensity).Within(0.001f));
+                Assert.That(
+                    whiteHole.GetAnnihilationIntensity(1),
+                    Is.EqualTo(boostedExplosionIntensity / 3f).Within(0.001f));
+                Assert.That(
+                    whiteHole.GetAnnihilationIntensity(2),
+                    Is.EqualTo(boostedExplosionIntensity * 2f / 3f).Within(0.001f));
+                Assert.That(
+                    whiteHole.GetAnnihilationIntensity(3),
+                    Is.EqualTo(boostedExplosionIntensity).Within(0.001f));
+                Assert.That(
+                    whiteHole.GetAnnihilationIntensity(6),
+                    Is.EqualTo(boostedExplosionIntensity).Within(0.001f));
+            }
+            finally
+            {
+                config.SetCVar(CCVars.AtmosTankFragment, previousMaxExplosionIntensity);
+            }
         });
     }
 

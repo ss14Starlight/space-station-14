@@ -13,11 +13,11 @@ public sealed partial class ShuttleConsoleSystem
         var query = AllEntityQuery<FTLBeaconComponent>();
         while (query.MoveNext(out var uid, out _))
         {
-            var xform = _xformQuery.GetComponent(uid);
+            var xform = Transform(uid);
             if (xform.MapID != mapId)
                 continue;
 
-            var name = _metaQuery.GetComponent(uid).EntityName;
+            var name = MetaData(uid).EntityName;
             if (string.IsNullOrEmpty(name))
                 name = Loc.GetString("shuttle-console-unknown");
 

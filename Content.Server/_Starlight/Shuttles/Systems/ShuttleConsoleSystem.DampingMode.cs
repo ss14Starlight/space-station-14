@@ -10,7 +10,7 @@ public sealed partial class ShuttleConsoleSystem
 {
     private void OnDampingMessage(Entity<ShuttleConsoleComponent> ent, ref ShuttleConsoleDampingMessage args)
     {
-        if (!_xformQuery.TryGetComponent(ent.Owner, out var xform) || xform.GridUid is not { } gridUid)
+        if (Transform(ent.Owner).GridUid is not { } gridUid)
             return;
 
         _shuttle.SetDampingMode(gridUid, args.DampingMode);
