@@ -96,7 +96,7 @@
     sprite: Objects/Misc/module.rsi
     state: std_mod
   - type: SiliconLawProvider
-    laws: StationAIStandardLawset
+    laws: StationAIStandard
     IsLawboard: true
   - type: StaticPrice
     price: 1000

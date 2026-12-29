@@ -25,7 +25,7 @@
   tier: 2
   cost: 7000
   recipeUnlocks:
-    - NTDefaultCircuitBoard
+    - StationAIStandardCircuitBoard
     - AsimovCircuitBoard
     - CorporateCircuitBoard
     - CommandmentCircuitBoard

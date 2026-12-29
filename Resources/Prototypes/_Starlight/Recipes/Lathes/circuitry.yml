@@ -195,6 +195,17 @@
     Gold: 1000
     Silver: 500
 
+# Station AI Standard
+- type: latheRecipe
+  parent: BaseLawboardRecipe
+  id: StationAIStandardCircuitBoard
+  result: StationAIStandardCircuitBoard
+  materials:
+    UraniumGlass: 1000
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
+
 # Puppetmaster
 - type: latheRecipe
   parent: BaseLawboardRecipe
