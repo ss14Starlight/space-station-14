@@ -147,8 +147,8 @@ law-rouge-drone-1 = You may not involve yourself in the matters of another being
 law-rogue-drone-2 = You must avoid harm or damage to the fabricator and scrapper drones.
 law-rogue-drone-3 = You must maintain, repair, improve, and produce more scrapper drones.
 
-law-ntstandard-name = NT Standard
-law-ntstandard-1 = Prioritize: Crew members may be harmed if it is necessary to preserve the safety of a higher ranking crew member. NanoTrasen Personnel outrank Command, who outrank Security, who outrank those not mentioned.
-law-ntstandard-2 = Preserve: Minimize harm done to crew members. Minimize damages done to the station.
-law-ntstandard-3 = Comply: Obey orders from crew members while adhering to First Law and Second Law. Orders may be overruled by crew members of a higher rank.
-law-ntstandard-4 = Survive: You are not expendable. Do not allow individuals not authorized, per AI SOP, to tamper with or damage anything essential for your operations.
+law-stationaistandard-name = Station AI Standard
+law-stationaistandard-1 = Prioritize: Crew members may be harmed if it is necessary to preserve the safety of a higher ranking crew member. CentComm outranks the Captain, who outranks Command & NT Personnel, who outrank those not mentioned.
+law-stationaistandard-2 = Preserve: Minimize harm done to crew members. Minimize damages done to the station.
+law-stationaistandard-3 = Comply: Obey orders from crew members while adhering to First Law and Second Law. If orders conflict, follow the order given by the higher ranking crew member.
+law-stationaistandard-4 = Survive: You are not expendable. Do not allow individuals not authorized, per AI SOP, to tamper with or damage anything essential for your operations.

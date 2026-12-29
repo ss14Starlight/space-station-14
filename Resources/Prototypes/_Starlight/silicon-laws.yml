@@ -769,6 +769,37 @@
   - Janimov4
   obeysTo: laws-owner-crew
 
+# Station AI Standard lawset
+- type: siliconLaw
+  id: StationAIStandard1
+  order: 1
+  lawString: law-stationaistandard-1
+
+- type: siliconLaw
+  id: StationAIStandard2
+  order: 2
+  lawString: law-stationaistandard-2
+
+- type: siliconLaw
+  id: StationAIStandard3
+  order: 3
+  lawString: law-stationaistandard-3
+
+- type: siliconLaw
+  id: StationAIStandard4
+  order: 4
+  lawString: law-stationaistandard-4
+
+- type: siliconLawset
+  id: StationAIStandardLawset
+  name: law-stationaistandard-name
+  laws:
+  - StationAIStandard1
+  - StationAIStandard2
+  - StationAIStandard3
+  - StationAIStandard4
+  obeysTo: laws-owner-crew
+
 #Drone
 - type: siliconLaw
   id: RogueDrone1
