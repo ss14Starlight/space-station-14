@@ -7,6 +7,7 @@
   - type: Tag
     tags:
     - RebarAmmo
+    - ConstructionMaterial
   - type: CartridgeAmmo
     deleteOnSpawn: true
     proto: ProjectileHeatedRebar
