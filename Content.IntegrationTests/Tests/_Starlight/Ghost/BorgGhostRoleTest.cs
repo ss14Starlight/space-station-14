@@ -42,37 +42,33 @@ public sealed class BorgGhostRoleTest : GameTest
     private const string BrainlessBorgProtoId = "TestBrainlessGhostRoleBorg"; // Like a xenoroach.
     private const string OtherNamesBorgProtoId = "TestOtherNamesBorg";
 
+    // editorconfig-checker-disable
     [TestPrototypes]
     private const string Prototypes = $"""
-    -
-        type: entity
-        parent: PlayerBorgBattery
-        id: {OneTimeBorgProtoId}
-        components:
-            -
-                type: GhostRole
-                reregister: false
-            -
-                type: GhostTakeoverAvailable
-    -
-        type: entity
-        parent: BorgChassisGeneric
-        id: {BrainlessBorgProtoId}
-        components:
-            -
-                type: GhostRole
-            -
-                type: GhostTakeoverAvailable
-    -
-        type: entity
-        parent: PlayerBorgBattery
-        id: {OtherNamesBorgProtoId}
-        components:
-            -
-                type: RandomMetadata
-                nameSegments:
-                    - NamesSyndiBorgi
+    - type: entity
+      parent: PlayerBorgBattery
+      id: {OneTimeBorgProtoId}
+      components:
+      - type: GhostRole
+        reregister: false
+      - type: GhostTakeoverAvailable
+
+    - type: entity
+      parent: BorgChassisGeneric
+      id: {BrainlessBorgProtoId}
+      components:
+      - type: GhostRole
+      - type: GhostTakeoverAvailable
+
+    - type: entity
+      parent: PlayerBorgBattery
+      id: {OtherNamesBorgProtoId}
+      components:
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSyndiBorgi
     """;
+    // editorconfig-checker-enable
 
     public override PoolSettings PoolSettings => new()
     {
