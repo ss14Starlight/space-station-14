@@ -1,67 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: The xenoborg energy dagger and sword module's weapons will be disabled for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411384
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The stealth xenoborg's hypos will stop refilling for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411385
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The ion guns now have 2 extra shots.
-    type: Tweak
-  id: 411386
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The scout xenoborg's jump, engi xenoborg's shock, stealth xenoborg's chameleon and cloak, heavy xenoborg's radio jammer and radiation modules will now be disabled for 10 seconds on EMP.
-    type: Tweak
-  id: 411387
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborgs can now be affected by power 6 and 7 EMPs, although they're the same strength as power 8.
-    type: Tweak
-  id: 411388
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborg energy weapons/the engi xenoborg's barrier will now correctly lose their charge on emp.
-    type: Fix
-  id: 411389
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: EMPs now take full charge% instead of remaining charge%.
-    type: Fix
-  id: 411390
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Ion guns will no longer emp themselves.
-    type: Fix
-  id: 411391
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborg weapons will no longer be disabled by weaker EMPs.
-    type: Fix
-  id: 411392
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
 - author: R3v3l4t1on
   changes:
   - message: Removed the Xenoborg RCD module from (derelict) xenoborg engineers.
@@ -2799,4 +2736,67 @@ Entries:
   id: 411783
   time: '2026-12-29T12:24:52.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8014
+- author: Johnny
+  changes:
+  - message: Changed the xenoborgs scout speed to be 5 instead of 6 (For reference, hyperzine is 5.625 speed).
+    type: Tweak
+  id: 411784
+  time: '2026-12-29T17:49:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7982
+- author: Swonki
+  changes:
+  - message: Hive xeno behaviours, less giant hordes and more localized attacks and retreats, as well as lower health.
+    type: Tweak
+  id: 411785
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
+- author: Swonki
+  changes:
+  - message: Hive xeno expedition changes, less hunters, more drones, and slower spawning.
+    type: Tweak
+  id: 411786
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
+- author: Sparlight
+  changes:
+  - message: Ghosts can no longer take over a borg that is already being played.
+    type: Fix
+  id: 411787
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Answering the borging prompt late no longer kicks out the borg's current player.
+    type: Fix
+  id: 411788
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Borgis leave pawprints again instead of tire tracks.
+    type: Fix
+  id: 411789
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Borgs with a positronic brain can be taken over by another ghost after their player leaves.
+    type: Tweak
+  id: 411790
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: New station borgis have their brain switched on, so ghosts can join them right away.
+    type: Tweak
+  id: 411791
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Xale
+  changes:
+  - message: Deep fryer tooltip now has a guidebook link.
+    type: Fix
+  id: 411792
+  time: '2026-12-29T20:28:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8016
 Order: -1
