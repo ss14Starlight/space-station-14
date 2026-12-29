@@ -103,6 +103,8 @@
         - id: BoxFolderNanoTrasenClipboard
         - id: BriefcaseBrown # Empty
         - id: BoxTapeRecorder # Starlight
+        - id: ClothingOuterHardsuitEVA
+        - id: ClothingHeadHelmetEVA
         - !type:NestedSelector
           tableId: CriminalDocumentTable
 
@@ -122,6 +124,8 @@
         - id: BoxFolderNanoTrasenClipboard
         - id: BoxFolderBlue
         - id: BriefcaseBrown # Empty
+        - id: ClothingOuterHardsuitEVA
+        - id: ClothingHeadHelmetEVA
 
 - type: entity
   id: LockerBlueshieldFilled
