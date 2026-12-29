@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborg weapons will no longer be disabled by weaker EMPs.
-    type: Fix
-  id: 411392
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
 - author: R3v3l4t1on
   changes:
   - message: Removed the Xenoborg RCD module from (derelict) xenoborg engineers.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411791
   time: '2026-12-29T20:01:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Xale
+  changes:
+  - message: Deep fryer tooltip now has a guidebook link.
+    type: Fix
+  id: 411792
+  time: '2026-12-29T20:28:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8016
 Order: -1
