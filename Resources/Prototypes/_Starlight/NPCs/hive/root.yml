@@ -24,6 +24,32 @@
         - !type:HTNCompoundTask
           task: IdleCompound
 
+#LowHealth
+- type: htnCompound
+  id: XenoLowHealthRootCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: FleeToHealerLowHealthCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: DragCritTargetLowHealthCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: MeleeCombatCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ConvergeOnWoundedXenoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: DragCritTargetIdleCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: IdleCompound
+
 # Nest
 - type: htnCompound
   id: XenoNestRootCompound
