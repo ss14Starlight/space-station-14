@@ -19,7 +19,6 @@ using Content.Shared._Funkystation.WallStains; // Funky Wall Stains
 using Content.Shared.Vapor;
 // Starlight block start
 using Content.Shared.Body.Components;
-using Content.Shared.FixedPoint;
 using Content.Shared._Starlight.Medical.Body.Systems;
 using Content.Shared._Starlight.Reptilian.Components;
 // Starlight block end
