@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: The xenoborg energy sword module's shield will be disabled for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411383
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
   - message: The xenoborg energy dagger and sword module's weapons will be disabled for 10 seconds after getting EMP'd.
     type: Tweak
   id: 411384
@@ -2799,4 +2792,11 @@ Entries:
   id: 411782
   time: '2026-12-29T12:02:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8013
+- author: Romero/Littlemen
+  changes:
+  - message: Small hotfix to metal rods so they behave like they used to before my last pr.
+    type: Tweak
+  id: 411783
+  time: '2026-12-29T12:24:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8014
 Order: -1
