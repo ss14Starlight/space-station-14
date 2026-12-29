@@ -38,7 +38,7 @@
   considerations:
     - !type:TargetBlockingCon
       range: .5
-      minDot: .5
+      minDot: 1
       curve: !type:BoolCurve
     - !type:TargetAccessibleCon
       curve: !type:BoolCurve
@@ -86,7 +86,7 @@
         - !type:KeyExistsPrecondition
           key: Target
         - !type:SteeringStuckPrecondition
-          maxSpeed: 2
+          maxSpeed: 1
         - !type:BuckledPrecondition
           isBuckled: false
         - !type:PulledPrecondition
