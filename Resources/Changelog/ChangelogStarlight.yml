@@ -2031,7 +2031,7 @@ Entries:
   url: https://github.com/ss14Starlight/space-station-14/pull/7980
 - author: Hartlys
   changes:
-  - message: EMU softsuit for command and NT staff who lack a hardsuit.
+  - message: EMU softsuit for command and NT staff who lack a hardsuit, and replaced NT rep's hardsuit with the new EMU.
     type: Add
   id: 411675
   time: '2026-12-28T07:00:14.000000+00:00'
