@@ -1,46 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Hyper SMES has been swapped for advanced SMES.
-    type: Tweak
-  id: 411375
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) The power network/power source has been changed.
-    type: Tweak
-  id: 411376
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Some walls have been replaced with their weaker counterparts.
-    type: Tweak
-  id: 411377
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: Swonki
-  changes:
-  - message: Comrades now only wear the bounty bandolier.
-    type: Tweak
-  id: 411378
-  time: '2026-12-17T15:51:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7883
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Predicted energy dome toggling verbs and on/off status in their tooltip so they appear instantly instead of with a delay. This will be noticeable on any item with an energy dome, like the elite captain's cloak, HoS hardsuit, etc.
-    type: Fix
-  id: 411379
-  time: '2026-12-17T15:51:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7853
-- author: McAwesome
-  changes:
-  - message: Added percent healing effect.
-    type: Add
-  id: 411380
-  time: '2026-12-17T16:27:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7722
 - author: McAwesome
   changes:
   - message: Made arcryox and aloxadone also heal a percentage (0.5% and 1% respectively) of the current damage (so they're actually good at healing large amounts of damage).
@@ -2799,4 +2757,46 @@ Entries:
   id: 411774
   time: '2026-12-28T23:29:02.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8008
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed rotation from grills.
+    type: Fix
+  id: 411775
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed issue with secret door overlapping a normal wall.
+    type: Fix
+  id: 411776
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added AI cameras to fix AI vision issues.
+    type: Fix
+  id: 411777
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Corrected and color coded gas buying and selling pipes in cargo.
+    type: Fix
+  id: 411778
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Adjusted location of various pet beds.
+    type: Tweak
+  id: 411779
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Adjusted some dispo routing to make repairing issues easier.
+    type: Tweak
+  id: 411780
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
 Order: -1
