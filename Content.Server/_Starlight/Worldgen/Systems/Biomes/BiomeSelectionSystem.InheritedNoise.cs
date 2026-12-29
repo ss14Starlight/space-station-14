@@ -15,7 +15,7 @@ public sealed partial class BiomeSelectionSystem
         {
             var parentBiome = GetBiomePrototype(parentBiomeId);
             foreach (var noiseRange in parentBiome.NoiseRanges)
-                biome.NoiseRanges[noiseRange.Key] = noiseRange.Value;
+                biome.NoiseRanges.TryAdd(noiseRange.Key, noiseRange.Value);
         }
 
         return biome;

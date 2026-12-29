@@ -92,7 +92,7 @@ public sealed partial class WorldgenMobSpawnSystem : EntitySystem
                 var coordinates = new EntityCoordinates(uid, Vector2.Zero).Offset(offset);
                 var mapCoordinates = _transform.ToMapCoordinates(coordinates);
                 if (_physics.TryCollideRect(
-                        Box2.FromDimensions(mapCoordinates.Position.X, mapCoordinates.Position.Y, 1, 1),
+                        Box2.CenteredAround(mapCoordinates.Position, Vector2.One),
                         mapCoordinates.MapId))
                 {
                     continue;
