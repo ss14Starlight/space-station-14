@@ -136,8 +136,9 @@
     - DoorBumpOpener
     - Unimplantable
   - type: Damageable
-    damageContainer: MalignStructure
     damageModifierSet: Malignstone
+  - type: Injurable
+    damageContainer: MalignStructure
   - type: Destructible
     thresholds:
     - trigger:
@@ -182,7 +183,7 @@
     - Alive
     - Dead
   - type: AntagMonsterScaling
-    minimumHealthScaling: -0.25
+    minimumHealthScaling: -0.15
     maximumHealthScaling: 0.5
   - type: ToolRefinable
     refineTime: 16

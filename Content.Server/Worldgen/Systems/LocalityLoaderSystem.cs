@@ -10,17 +10,17 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
 {
     [Dependency] private TransformSystem _xformSys = default!;
 
+    [Dependency] private EntityQuery<LoadedChunkComponent> _loadedQuery = default!; // Starlight
+    [Dependency] private EntityQuery<WorldControllerComponent> _controllerQuery = default!; // Starlight
+
     /// <inheritdoc />
     public override void Update(float frameTime)
     {
         var e = EntityQueryEnumerator<LocalityLoaderComponent, TransformComponent>();
-        var loadedQuery = GetEntityQuery<LoadedChunkComponent>();
-        var xformQuery = GetEntityQuery<TransformComponent>();
-        var controllerQuery = GetEntityQuery<WorldControllerComponent>();
 
         while (e.MoveNext(out var uid, out var loadable, out var xform))
         {
-            if (!controllerQuery.TryGetComponent(xform.MapUid, out var controller))
+            if (!_controllerQuery.TryGetComponent(xform.MapUid, out var controller)) // Starlight
             {
                 RaiseLocalEvent(uid, new LocalStructureLoadedEvent());
                 RemCompDeferred<LocalityLoaderComponent>(uid);
@@ -34,12 +34,12 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                 for (var j = -1; j < 2 && !done; j++)
                 {
                     var chunk = GetOrCreateChunk(coords + (i, j), xform.MapUid!.Value, controller);
-                    if (!loadedQuery.TryGetComponent(chunk, out var loaded) || loaded.Loaders is null)
+                    if (!_loadedQuery.TryGetComponent(chunk, out var loaded) || loaded.Loaders is null) // Starlight
                         continue;
 
                     foreach (var loader in loaded.Loaders)
                     {
-                        if (!xformQuery.TryGetComponent(loader, out var loaderXform))
+                        if (!TryComp(loader, out TransformComponent? loaderXform)) // Starlight
                             continue;
 
                         if ((_xformSys.GetWorldPosition(loaderXform) - _xformSys.GetWorldPosition(xform)).Length() > loadable.LoadingDistance)

@@ -34,14 +34,11 @@ public sealed partial class PlumbingDeviceSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    private EntityQuery<TransformComponent> _xformQuery;
-
     private static readonly ProtoId<TagPrototype> _plungerTag = "Plunger";
 
     public override void Initialize()
     {
         base.Initialize();
-        _xformQuery = GetEntityQuery<TransformComponent>();
 
         SubscribeLocalEvent<PlungeableComponent, InteractUsingEvent>(OnPlungeableInteractUsing);
         SubscribeLocalEvent<PlumbingDeviceComponent, AnchorStateChangedEvent>(OnAnchorChanged);
@@ -68,7 +65,7 @@ public sealed partial class PlumbingDeviceSystem : EntitySystem
         while (query.MoveNext(out var uid, out var device))
         {
             // Cached query for better performance
-            if (device.RequireAnchored && (!_xformQuery.TryGetComponent(uid, out var xform) || !xform.Anchored))
+            if (device.RequireAnchored && (!TryComp(uid, out TransformComponent? xform) || !xform.Anchored))
                 continue;
 
             if (curTime < device.NextUpdateTime)

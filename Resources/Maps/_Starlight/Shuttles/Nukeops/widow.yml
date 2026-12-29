@@ -2992,55 +2992,46 @@ entities:
   - uid: 358
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -1.5,10.5
       parent: 1
   - uid: 359
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,10.5
       parent: 1
   - uid: 360
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -3.5,10.5
       parent: 1
   - uid: 361
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 2.5,10.5
       parent: 1
   - uid: 362
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -2.5,10.5
       parent: 1
   - uid: 363
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,10.5
       parent: 1
   - uid: 364
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -0.5,10.5
       parent: 1
   - uid: 365
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 0.5,-1.5
       parent: 1
   - uid: 366
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -1.5,-1.5
       parent: 1
 - proto: Gyroscope

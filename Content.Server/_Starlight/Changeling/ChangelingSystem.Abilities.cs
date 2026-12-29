@@ -46,6 +46,7 @@ namespace Content.Server._Starlight.Changeling;
 
 public sealed partial class ChangelingSystem : EntitySystem
 {
+    [Dependency] private EntityQuery<PoweredLightComponent> _poweredLightQuery = default!;
     [Dependency] private StatusEffectsSystem _statusEffect = default!;
     [Dependency] private ChangelingIdentitySystem _changelingIdentitySystem = default!;
     [Dependency] private LanguageSystem _language = default!;
@@ -223,8 +224,12 @@ public sealed partial class ChangelingSystem : EntitySystem
             return;
 
         var target = args.Target;
-        if (TryComp<ChangelingIdentityComponent>(uid, out var identityStorage))
-            _changelingIdentitySystem.CloneToPausedMap((uid, identityStorage), target);
+        if (TryComp<ChangelingIdentityComponent>(uid, out var identityStorage)
+            && !_changelingIdentitySystem.HasIdentity((uid, identityStorage), target)
+            && _changelingIdentitySystem.HasFreeDisguiseSlot((uid, identityStorage)))
+        {
+            _changelingIdentitySystem.GrantIdentity((uid, identityStorage), target);
+        }
         _popup.PopupEntity(Loc.GetString("changeling-sting", ("target", Identity.Entity(target, EntityManager))), uid, uid);
 
     }
@@ -329,10 +334,9 @@ public sealed partial class ChangelingSystem : EntitySystem
         _flash.FlashArea(uid, uid, power, TimeSpan.FromMilliseconds(power * 2f * 1000f), 0.8f, false, 1f, null, ignoreList);
 
         var lookup = _lookup.GetEntitiesInRange(uid, power);
-        var lights = GetEntityQuery<PoweredLightComponent>();
         foreach (var ent in lookup)
             // breaks lights
-            if (lights.HasComponent(ent))
+            if (_poweredLightQuery.HasComponent(ent))
                 _light.TryDestroyBulb(ent);
     }
     private void OnToggleStrainedMuscles(EntityUid uid, ChangelingComponent comp, ref ToggleStrainedMusclesEvent args) => ToggleStrainedMuscles(uid, comp);
@@ -378,7 +382,7 @@ public sealed partial class ChangelingSystem : EntitySystem
 
         _blindable.AdjustEyeDamage((target, blindable), 2);
         var timeSpan = TimeSpan.FromSeconds(5f);
-        _statusEffect.TryAddStatusEffectDuration(target, "StatusEffectTemporaryBlindness", timeSpan);
+        _statusEffect.TryAddStatusEffectDuration(target, "StatusEffectBlindness", timeSpan);
     }
 
     private void OnStingChem(Entity<ChangelingComponent> ent, ref StingChemEvent ev) => TryReagentSting(ent.Owner, ent.Comp, ev, ev.Chems);
@@ -487,14 +491,14 @@ public sealed partial class ChangelingSystem : EntitySystem
         }
 
         // Remove bolas
-        if (TryComp<EnsnareableComponent>(uid, out var ensnareable))
+        if (TryComp<EnsnareableComponent>(uid, out var ensnareable) && ensnareable.Container != null)
         {
             foreach (var ensnaring in ensnareable.Container.ContainedEntities)
             {
                 if (!TryComp<EnsnaringComponent>(ensnaring, out var ensnaringComponent) || !_tag.HasTag(ensnaring, BolaTag))
                     continue;
 
-                _ensnareable.ForceFree(ensnaring, ensnaringComponent);
+                _ensnareable.ForceFree((ensnaring, ensnaringComponent));
                 QueueDel(ensnaring);
                 break;
             }

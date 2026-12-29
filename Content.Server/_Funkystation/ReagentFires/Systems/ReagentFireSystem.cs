@@ -65,7 +65,6 @@ public sealed partial class ReagentFireSystem : EntitySystem
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery;
     [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery;
     [Dependency] private EntityQuery<SolutionComponent> _solutionQuery;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery;
 
     private float _puddleDamageMultiplier = 1.0f;
     private bool _footprintsFlammable = true;
@@ -206,7 +205,7 @@ public sealed partial class ReagentFireSystem : EntitySystem
             if (fireComp.Flammability != oldFlammability || fireComp.FireState != oldFireState)
                 UpdateFireVisuals(uid, fireComp);
         }
-        else if (_xformQuery.TryComp(uid, out var xform))
+        else if (TryComp(uid, out TransformComponent? xform))
         {
             // Solution changes are the only time a dormant spill needs to inspect ambient heat.
             // Explicit heat sources and atmos fires use TileExposedEvent / TileFireEvent.
@@ -394,7 +393,7 @@ public sealed partial class ReagentFireSystem : EntitySystem
             }
 
             if (!_solutionQuery.TryComp(uid, out var solution)
-                || !_xformQuery.TryComp(uid, out var xform))
+                || !TryComp(uid, out TransformComponent? xform))
             {
                 Extinguish(uid);
                 continue;
@@ -623,7 +622,7 @@ public sealed partial class ReagentFireSystem : EntitySystem
             if (TerminatingOrDeleted(ent))
                 continue;
 
-            if (!_xformQuery.TryComp(ent, out var entXform))
+            if (!TryComp(ent, out TransformComponent? entXform))
                 continue;
 
             if (_transform.GetGridTilePositionOrDefault((ent, entXform)) != tilePos)

@@ -4,7 +4,7 @@
   id: BaseBloodBoundObjective
   components:
   - type: Objective
-    issuer: objective-issuer-blood-bound
+    issuer: BloodBound
   - type: RoleRequirement
     roles:
     - BloodBoundRole
@@ -57,7 +57,7 @@
       state: burning
   - type: NumberObjective
     min: 1
-    max: 4
+    max: 3
   - type: FirestakeCondition
     title: objective-condition-blood-bound-firestake
     description: objective-condition-blood-bound-firestake-description

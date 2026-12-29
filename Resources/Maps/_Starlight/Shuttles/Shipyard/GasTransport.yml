@@ -1324,13 +1324,11 @@ entities:
   - uid: 146
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,1.5
       parent: 1
   - uid: 147
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,2.5
       parent: 1
   - uid: 148

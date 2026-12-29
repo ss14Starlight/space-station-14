@@ -26,6 +26,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private EntityQuery<ContainmentFieldGeneratorComponent> _genQuery = default!;
 
     #region Starlight
     private bool _pendingConnectionRebuild;
@@ -401,7 +402,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         var ray = new CollisionRay(worldPosition, dirRad.ToVec(), component.CollisionMask);
         // Starlight - end
         var rayCastResults = _physics.IntersectRay(gen1XForm.MapID, ray, component.MaxLength, generator, false);
-        var genQuery = GetEntityQuery<ContainmentFieldGeneratorComponent>();
 
         RayCastResults? closestResult = null;
 
@@ -546,12 +546,10 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     /// </summary>
     public void GridCheck(Entity<ContainmentFieldGeneratorComponent> generator)
     {
-        var xFormQuery = GetEntityQuery<TransformComponent>();
-
         foreach (var (_, generators) in generator.Comp.Connections)
         {
-            var gen1ParentGrid = xFormQuery.GetComponent(generator).ParentUid;
-            var gent2ParentGrid = xFormQuery.GetComponent(generators.Item1).ParentUid;
+            var gen1ParentGrid = Transform(generator).ParentUid;
+            var gent2ParentGrid = Transform(generators.Item1).ParentUid;
 
             if (gen1ParentGrid != gent2ParentGrid)
                 RemoveConnections(generator);

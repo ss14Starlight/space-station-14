@@ -1721,145 +1721,121 @@ entities:
   - uid: 24
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-9.5
       parent: 1
   - uid: 25
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-8.5
       parent: 1
   - uid: 26
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,-8.5
       parent: 1
   - uid: 27
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-8.5
       parent: 1
   - uid: 28
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 7.5,-8.5
       parent: 1
   - uid: 29
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-9.5
       parent: 1
   - uid: 30
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-10.5
       parent: 1
   - uid: 31
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-11.5
       parent: 1
   - uid: 32
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-12.5
       parent: 1
   - uid: 33
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-13.5
       parent: 1
   - uid: 34
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 6.5,-14.5
       parent: 1
   - uid: 35
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 5.5,-17.5
       parent: 1
   - uid: 36
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-15.5
       parent: 1
   - uid: 37
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-14.5
       parent: 1
   - uid: 38
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-13.5
       parent: 1
   - uid: 39
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-12.5
       parent: 1
   - uid: 40
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-11.5
       parent: 1
   - uid: 41
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,-10.5
       parent: 1
   - uid: 42
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 3.5,-18.5
       parent: 1
   - uid: 91
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-16.5
       parent: 1
   - uid: 98
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 4.5,-18.5
       parent: 1
   - uid: 269
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-15.5
       parent: 1
   - uid: 272
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 2.5,-17.5
       parent: 1
   - uid: 280
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 1.5,-16.5
       parent: 1
 - proto: Gyroscope

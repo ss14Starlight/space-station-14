@@ -326,15 +326,6 @@
 
 - type: entity
   parent: BaseTraitorNanoTrasenStealObjective
-  id: NTRepHardsuitStealObjective
-  components:
-  - type: StealCondition
-    stealGroup: NTRepHardsuit
-  - type: Objective
-    difficulty: 3 # Can't be stored in a bag, and NT Rep rarely leaves bridge without BSO.
-
-- type: entity
-  parent: BaseTraitorNanoTrasenStealObjective
   id: BSOHardsuitStealObjective
   components:
   - type: StealCondition
@@ -521,7 +512,7 @@
   description: Ensure the success of your handler; use your best judgement when alone.
   components:
     - type: Objective
-      issuer: objective-issuer-syndicate
+      issuer: TheSyndicate
       difficulty: 1
       icon:
         sprite: Objects/Specific/Medical/syndi_implanter.rsi

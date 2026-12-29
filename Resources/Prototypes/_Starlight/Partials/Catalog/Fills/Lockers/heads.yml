@@ -42,3 +42,10 @@
   table:
     children:
     - id: RadioHandheldCommand
+
+- type: !PartialOnly entityTable
+  id: LockerFillHeadOfPersonnel
+  table:
+    children:
+      - id: ClothingOuterCommandEMU
+      - id: ClothingHeadHelmetEVA

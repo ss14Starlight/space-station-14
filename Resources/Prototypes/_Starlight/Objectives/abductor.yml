@@ -5,7 +5,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-abductors
+    issuer: Abductors
   - type: RoleRequirement
     roles:
     - Abductor

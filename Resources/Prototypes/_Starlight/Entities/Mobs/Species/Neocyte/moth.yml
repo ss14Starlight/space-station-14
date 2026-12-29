@@ -29,8 +29,9 @@
     prototype: NeoMoth
     requiredLegs: 2
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoMoth
+  - type: Injurable
+    damageContainer: Hybrid
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Butcherable

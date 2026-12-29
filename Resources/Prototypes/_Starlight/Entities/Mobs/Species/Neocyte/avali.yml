@@ -65,8 +65,9 @@
       baseWeightlessFriction: 1
       baseWeightlessModifier: 1
     - type: Damageable
-      damageContainer: Hybrid
       damageModifierSet: NeoAvali
+    - type: Injurable
+      damageContainer: Hybrid
     - type: DamageVisuals
       damageOverlayGroups:
         Brute:

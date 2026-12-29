@@ -75,8 +75,9 @@
     proto: slime
   - type: Vocal
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Slime
+  - type: Injurable
+    damageContainer: Biological
   - type: PassiveDamage # Double the Baseline for other species
     allowedStates:
     - Alive

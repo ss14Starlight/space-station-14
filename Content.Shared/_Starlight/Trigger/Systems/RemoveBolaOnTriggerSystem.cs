@@ -16,7 +16,7 @@ public sealed partial class RemoveBolaOnTriggerSystem : XOnTriggerSystem<RemoveB
 
     protected override void OnTrigger(Entity<RemoveBolaOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
-        if (!TryComp<EnsnareableComponent>(target, out var ensnareable))
+        if (!TryComp<EnsnareableComponent>(target, out var ensnareable) || ensnareable.Container == null)
             return;
 
         foreach (var snare in ensnareable.Container.ContainedEntities)
@@ -24,7 +24,7 @@ public sealed partial class RemoveBolaOnTriggerSystem : XOnTriggerSystem<RemoveB
             if (!TryComp<EnsnaringComponent>(snare, out var ensnaring) || !_tag.HasTag(snare, _bolaTag))
                 continue;
 
-            _ensnareable.ForceFree(snare, ensnaring);
+            _ensnareable.ForceFree((snare, ensnaring));
             args.Handled = true;
             return;
         }

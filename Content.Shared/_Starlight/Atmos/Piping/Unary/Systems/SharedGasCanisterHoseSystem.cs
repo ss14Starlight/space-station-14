@@ -61,7 +61,7 @@ public abstract partial class SharedGasCanisterHoseSystem : EntitySystem
                 return;
 
             args.Handled = true;
-            if (TryComp<GasTankComponent>(args.Used, out var tank) && tank.IsValveOpen)
+            if (TryComp<GasTankComponent>(args.Used, out var tank) && tank.ReleaseValveOpen)
                 return;
 
             RefillTank(canister, args.Used, args.User);

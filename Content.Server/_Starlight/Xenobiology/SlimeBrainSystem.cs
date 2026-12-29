@@ -69,14 +69,16 @@ public sealed partial class SlimeBrainSystem : EntitySystem
         // Don't cannibalize other slimes
         if (_entManager.HasComponent<SlimeComponent>(entity)) return false;
 
-        if (!_entManager.TryGetComponent<DamageableComponent>(entity, out var damage)) return false;
+        if (!_entManager.HasComponent<DamageableComponent>(entity) ||
+            !_entManager.TryGetComponent<InjurableComponent>(entity, out var damage))
+            return false;
 
         // Don't target entities that aren't mobs
         if (!_entManager.HasComponent<MobStateComponent>(entity)) return false;
 
         // Don't target entities in the wrong damage group
         if (OnlyTarget.HasValue)
-            if (!(damage.DamageContainerID.HasValue && damage.DamageContainerID.Value == OnlyTarget.Value))
+            if (!(damage.DamageContainer.HasValue && damage.DamageContainer.Value == OnlyTarget.Value))
                 return false;
         // Only target entities that are not damaged enough
         if (!(_damageable.GetTotalDamage(entity) < TargetDamageThreshold)) return false;

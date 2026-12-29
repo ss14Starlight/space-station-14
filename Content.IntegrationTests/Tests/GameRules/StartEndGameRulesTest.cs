@@ -1,10 +1,13 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.Server._Starlight.GameTicking.Rules;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Presets;
 using Content.Shared.CCVar;
 using Content.Shared._Starlight.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.GameRules;
 
@@ -35,6 +38,9 @@ public sealed class StartEndGameRulesTest : GameTest
 
         await server.WaitAssertion(() =>
         {
+            var cooldowns = server.System<DynamicRuleCooldownSystem>(); // Starlight
+            cooldowns.BeginRound(SProtoMan.Index(new ProtoId<GamePresetPrototype>("AllerAtOnce"))); // Starlight
+
             var rules = gameTicker.GetAllGameRulePrototypes().ToList();
             rules.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal));
 

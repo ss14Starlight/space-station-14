@@ -33,7 +33,7 @@ public sealed partial class ObjectivePickerTest : GameTest
             -   type: Objective
                 difficulty: 3
                 unique: false
-                issuer: objective-issuer-syndicate
+                issuer: TheSyndicate
                 icon:
                     sprite: error.rsi
                     state: error

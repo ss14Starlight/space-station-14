@@ -173,7 +173,6 @@
         - BrigmedicHardsuitStealObjective
         - QMHardsuitStealObjective
         - CaptainHardsuitStealObjective
-        - NTRepHardsuitStealObjective
         - BSOHardsuitStealObjective
         - BSOMagbootsStealObjective
 
