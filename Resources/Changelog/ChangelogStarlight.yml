@@ -1,13 +1,6 @@
 Entries:
 - author: R3v3l4t1on
   changes:
-  - message: Removed the Xenoborg RCD module from (derelict) xenoborg engineers.
-    type: Remove
-  id: 411393
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
   - message: "Split the module screen for all cyborgs in 2: You now see the 'swappable modules' up top and 'default modules' below."
     type: Tweak
   id: 411394
@@ -2799,4 +2792,11 @@ Entries:
   id: 411792
   time: '2026-12-29T20:28:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8016
+- author: Swonki
+  changes:
+  - message: Anti-stuck made more selective.
+    type: Tweak
+  id: 411793
+  time: '2026-12-29T22:18:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8025
 Order: -1
