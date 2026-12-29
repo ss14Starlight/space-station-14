@@ -43,6 +43,9 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
+  - type: Tool
+    qualities:
+    - Shearing
   - type: BotanySampleTaker
 
 - type: entity

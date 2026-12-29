@@ -18,7 +18,7 @@
     - type: StaminaResistance
       damageCoefficient: 0.75
     - type: ExplosionResistance
-      damageCoefficient: 0.5
+      damageCoefficient: 0.7
     - type: Armor # ERT sec values
       modifiers:
         coefficients:

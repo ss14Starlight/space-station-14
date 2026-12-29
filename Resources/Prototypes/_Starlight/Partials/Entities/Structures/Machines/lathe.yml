@@ -11,14 +11,6 @@
     castShadows: false
 
 - type: !PartialOnly entity
-  id: BaseLatheLube
-  components:
-  - type: SolutionManager
-    solutions:
-    - SolutionLatheLube
-  - type: !Remove SolutionContainerManager
-
-- type: !PartialOnly entity
   id: Autolathe
   components:
   - type: Lathe

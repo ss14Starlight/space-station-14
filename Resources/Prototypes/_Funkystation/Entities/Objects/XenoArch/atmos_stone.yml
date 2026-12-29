@@ -19,7 +19,7 @@
         volume: -2
   - type: Damageable
     damageModifierSet: Rock
-  #- type: Injurable # Starlight, no Injurable component for now
+  - type: Injurable
     damageContainer: Inorganic
 
 - type: entity

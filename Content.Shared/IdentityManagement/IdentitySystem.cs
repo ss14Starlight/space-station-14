@@ -4,12 +4,15 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Clothing;
 using Content.Shared.CriminalRecords.Systems;
 using Content.Shared.Database;
+using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Verbs;
 using Content.Shared.VoiceMask;
+using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -30,6 +33,7 @@ public sealed partial class IdentitySystem : EntitySystem
     [Dependency] private SharedCriminalRecordsConsoleSystem _criminalRecordsConsole = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
 
     // The name of the container holding the identity entity
     private const string SlotName = "identity";
@@ -56,6 +60,8 @@ public sealed partial class IdentitySystem : EntitySystem
         SubscribeLocalEvent<IdentityComponent, WearerMaskToggledEvent>((uid, _, _) => QueueIdentityUpdate(uid));
         SubscribeLocalEvent<IdentityComponent, EntityRenamedEvent>((uid, _, _) => QueueIdentityUpdate(uid));
         SubscribeLocalEvent<IdentityComponent, VoiceMaskNameUpdatedEvent>((uid, _, _) => QueueIdentityUpdate(uid));
+
+        SubscribeLocalEvent<IdentityBlockerComponent, GetVerbsEvent<ExamineVerb>>(OnDetailedExamine);
     }
 
     /// <summary>
@@ -120,6 +126,43 @@ public sealed partial class IdentitySystem : EntitySystem
     {
         ent.Comp.Enabled = !args.Mask.Comp.IsToggled;
         Dirty(ent);
+    }
+
+    private void OnDetailedExamine(EntityUid ent, IdentityBlockerComponent component, ref GetVerbsEvent<ExamineVerb> args)
+    {
+        var coverage = component.Coverage;
+
+        string coverageText;
+        string iconTexture;
+
+        switch (coverage)
+        {
+            case IdentityBlockerCoverage.MOUTH:
+                coverageText = "identity-block-coverage-text-mouth";
+                iconTexture = "/Textures/Interface/VerbIcons/human-head-mouth.svg.192dpi.png";
+                break;
+
+            case IdentityBlockerCoverage.EYES:
+                coverageText = "identity-block-coverage-text-eyes";
+                iconTexture = "/Textures/Interface/VerbIcons/human-head-eyes.svg.192dpi.png";
+                break;
+
+            case IdentityBlockerCoverage.FULL:
+                coverageText = "identity-block-coverage-text-full";
+                iconTexture = "/Textures/Interface/VerbIcons/human-head-mask.svg.192dpi.png";
+                break;
+
+            default:
+                // technically the coverage can be NONE, so we return just in case
+                return;
+        }
+
+        _examine.AddHoverExamineVerb(args,
+            component,
+            Loc.GetString("identity-block-examinable-verb-text"),
+            Loc.GetString(coverageText),
+            iconTexture
+        );
     }
 
     #endregion
@@ -255,6 +298,22 @@ public sealed partial class IdentitySystem : EntitySystem
     }
 
     #endregion
+
+    /// <summary>
+    /// Attempts to get a display name and ID title for the given entity.
+    /// For example "Urist McHands (Captain)" for players or "Robby (SI-123)" for silicons.
+    /// </summary>
+    /// <param name="target"> The entity to find the name for.</param>
+    /// <param name="whileInteractingWith"> The entity being used to request the target's name.</param>
+    /// <param name="forLogging"> For special IDs that don't leave behind a log trail; It compares to<c>IdCardComponent.BypassLogging</c>.</param> // TODO: This should not be here.
+    /// <returns> A string of the name and ID or null if no valid identity or no ID card was found.</returns>
+    [PublicAPI]
+    public string? GetIdentityShortInfo(EntityUid target, EntityUid? whileInteractingWith = null, bool forLogging = false)
+    {
+        var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(target, whileInteractingWith, forLogging);
+        RaiseLocalEvent(target, tryGetIdentityShortInfoEvent, true);
+        return tryGetIdentityShortInfoEvent.Title;
+    }
 }
 
 /// <summary>

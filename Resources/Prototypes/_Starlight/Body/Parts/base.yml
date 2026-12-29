@@ -9,6 +9,7 @@
   - type: SurgeryTarget
   - type: BaseLayerId
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: BodyPart
   - type: ContainerContainer

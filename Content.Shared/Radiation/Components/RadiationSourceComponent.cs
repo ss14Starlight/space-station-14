@@ -6,7 +6,7 @@ namespace Content.Shared.Radiation.Components;
 /// <summary>
 /// Irradiate all objects in range.
 /// </summary>
-[RegisterComponent, AutoGenerateComponentState]
+[RegisterComponent, AutoGenerateComponentState] // Starlight
 [Access(typeof(SharedRadiationSystem))]
 public sealed partial class RadiationSourceComponent : Component
 {
@@ -30,5 +30,5 @@ public sealed partial class RadiationSourceComponent : Component
     public bool Enabled = true;
 
     [ViewVariables]
-    public DynamicTree.Proxy Proxy = DynamicTree.Proxy.Free;
+    public DynamicTree.Proxy Proxy = DynamicTree.Proxy.Free; // Starlight
 }

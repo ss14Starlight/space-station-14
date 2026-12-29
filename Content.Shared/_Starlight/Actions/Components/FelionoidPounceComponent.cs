@@ -20,13 +20,57 @@ public sealed partial class FelionoidPounceComponent : Component
     [DataField] public float JumpSpeed = 15f;
 
     /// <summary>
-    /// How long a pounced target remains knocked down, in seconds.
+    /// The maximum distance of the pounce jump, in tiles.
     /// </summary>
-    [DataField] public float KnockdownDuration = 2f;
+    [DataField] public float JumpDistance = 7f;
 
-    [ViewVariables] public EntityUid? ChargingTarget;
+    /// <summary>
+    /// The time spent winding up before the pounce jump, in seconds.
+    /// </summary>
+    [DataField] public TimeSpan PounceDelay = TimeSpan.FromSeconds(1);
 
-    [ViewVariables] public EntityUid? PouncingTarget;
+    /// <summary>
+    /// How long the pouncer and tackled target remain knocked down, in seconds.
+    /// </summary>
+    [DataField] public float KnockdownDuration = 1.5f;
 
-    [ViewVariables] public TimeSpan PounceEndTime;
+    /// <summary>
+    /// The stamina damage taken when starting a pounce.
+    /// </summary>
+    [DataField] public float StaminaCost = 20f;
+
+    /// <summary>
+    /// The tiredness added when starting a pounce, in minutes.
+    /// </summary>
+    [DataField] public float PounceAttemptTirednessCost = 1.5f;
+
+    /// <summary>
+    /// The tiredness added after a successful knockdown, in minutes.
+    /// </summary>
+    [DataField] public float PounceKnockdownTirednessCost = 2f;
+
+    /// <summary>
+    /// How long both participants are stunned after a failed takedown, in seconds.
+    /// </summary>
+    [DataField] public float FailedPounceStunDuration = 0.5f;
+
+    /// <summary>
+    /// The target physics weight at which the base pounce chance applies.
+    /// </summary>
+    [DataField] public float BaseChanceTargetWeight = 70f;
+
+    /// <summary>
+    /// The target physics weight at which the pounce chance is halved.
+    /// </summary>
+    [DataField] public float HalfChanceTargetWeight = 115f;
+
+    [ViewVariables, AutoNetworkedField] public bool Pouncing;
+
+    [ViewVariables, AutoNetworkedField] public bool PounceInCombatMode;
+
+    [ViewVariables, AutoNetworkedField] public bool PounceStopThrowPending;
+
+    [ViewVariables, AutoNetworkedField] public EntityUid? PouncePendingHitTarget;
+
+    [ViewVariables, AutoNetworkedField] public TimeSpan PounceEndTime;
 }

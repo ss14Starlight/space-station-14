@@ -189,7 +189,7 @@ public sealed partial class HemomancerSystem : EntitySystem
         }
 
         if (TryComp<WieldableComponent>(claws, out var wieldable) && _hands.IsHolding(uid, claws, out _))
-            _wieldable.TryWield(claws, wieldable, uid);
+            _wieldable.TryWield((claws, wieldable), uid);
     }
 
     private void OnHemomancerTendrils(VampireHemomancerTendrilsActionEvent args)

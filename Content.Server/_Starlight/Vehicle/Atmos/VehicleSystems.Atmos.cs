@@ -171,7 +171,7 @@ public sealed partial class VehicleAtmosphereSystem : EntitySystem
 
         if (external == null
             || external.Pressure <= MinExternalPressure
-            || tankAir.Pressure >= tankComp.MaxOutputPressure - PressureTolerance)
+            || tankAir.Pressure >= tankComp.MaxReleasePressure - PressureTolerance)
         {
             SetFanState(fanModule, FanState.Idle);
             return false;

@@ -15,8 +15,9 @@
   - type: Transform
     anchored: true
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     drawdepth: WallMountedItems
     sprite: _Starlight/Structures/Machines/speaker.rsi
@@ -25,12 +26,6 @@
     price: 200
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 150
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 75

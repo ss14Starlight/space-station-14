@@ -32,6 +32,7 @@
     washAmount: 1
     washInterval: 0.5
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: ToolRefinable
     qualityNeeded: Slicing
@@ -49,12 +50,6 @@
     state: door_mat
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
     - trigger:
         !type:DamageTrigger
         damage: 10
@@ -79,12 +74,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
-    - trigger:
-        !type:DamageTrigger
         damage: 10
       behaviors:
       - !type:DoActsBehavior
@@ -105,12 +94,6 @@
     state: bless_this_spess
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [Destruction]
     - trigger:
         !type:DamageTrigger
         damage: 10

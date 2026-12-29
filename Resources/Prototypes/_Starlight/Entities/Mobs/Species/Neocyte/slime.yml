@@ -58,8 +58,9 @@
   - type: UseDelay
     delay: 0.5
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoSlimePerson
+  - type: Injurable
+    damageContainer: Hybrid
   - type: PassiveDamage
     allowedStates:
     - Alive

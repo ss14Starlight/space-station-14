@@ -10,21 +10,21 @@ namespace Content.Server.Power.NodeGroups
 {
     public interface IPowerNet : IBasePowerNet
     {
-        void AddDischarger(BatteryDischargerComponent discharger);
+        void AddDischarger(Entity<BatteryDischargerComponent> discharger); // Starlight
 
-        void RemoveDischarger(BatteryDischargerComponent discharger);
+        void RemoveDischarger(Entity<BatteryDischargerComponent> discharger); // Starlight
 
-        void AddCharger(BatteryChargerComponent charger);
+        void AddCharger(Entity<BatteryChargerComponent> charger); // Starlight
 
-        void RemoveCharger(BatteryChargerComponent charger);
+        void RemoveCharger(Entity<BatteryChargerComponent> charger); // Starlight
     }
 
     [NodeGroup(NodeGroupID.HVPower, NodeGroupID.MVPower)]
     [UsedImplicitly]
     public sealed partial class PowerNet : BasePowerNet<IPowerNet>, IPowerNet
     {
-        [ViewVariables] public readonly List<BatteryChargerComponent> Chargers = new();
-        [ViewVariables] public readonly List<BatteryDischargerComponent> Dischargers = new();
+        [ViewVariables] public readonly List<Entity<BatteryChargerComponent>> Chargers = new(); // Starlight
+        [ViewVariables] public readonly List<Entity<BatteryDischargerComponent>> Dischargers = new(); // Starlight
 
         public override void Initialize(Node sourceNode, IEntityManager entMan)
         {
@@ -44,7 +44,7 @@ namespace Content.Server.Power.NodeGroups
             netConnectorComponent.Net = this;
         }
 
-        public void AddDischarger(BatteryDischargerComponent discharger)
+        public void AddDischarger(Entity<BatteryDischargerComponent> discharger) // Starlight
         {
             if (EntMan == null)
                 return;
@@ -56,7 +56,7 @@ namespace Content.Server.Power.NodeGroups
             QueueNetworkReconnect();
         }
 
-        public void RemoveDischarger(BatteryDischargerComponent discharger)
+        public void RemoveDischarger(Entity<BatteryDischargerComponent> discharger) // Starlight
         {
             if (EntMan == null)
                 return;
@@ -73,7 +73,7 @@ namespace Content.Server.Power.NodeGroups
             QueueNetworkReconnect();
         }
 
-        public void AddCharger(BatteryChargerComponent charger)
+        public void AddCharger(Entity<BatteryChargerComponent> charger) // Starlight
         {
             if (EntMan == null)
                 return;
@@ -85,7 +85,7 @@ namespace Content.Server.Power.NodeGroups
             QueueNetworkReconnect();
         }
 
-        public void RemoveCharger(BatteryChargerComponent charger)
+        public void RemoveCharger(Entity<BatteryChargerComponent> charger) // Starlight
         {
             if (EntMan == null)
                 return;

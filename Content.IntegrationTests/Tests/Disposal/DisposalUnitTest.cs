@@ -60,78 +60,79 @@ namespace Content.IntegrationTests.Tests.Disposal
 
         [TestPrototypes]
         private const string Prototypes = @"
-- type: entity
-  name: HumanDisposalDummy
-  id: HumanDisposalDummy
-  components:
-  - type: Body
-    prototype: Human
-  - type: MobState
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      200: Dead
-  - type: Damageable
-    damageContainer: Biological
-  - type: Physics
-    bodyType: KinematicController
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-  - type: DoAfter
+-   type: entity
+    name: HumanDisposalDummy
+    id: HumanDisposalDummy
+    components:
+    -   type: Body
+        prototype: Human
+    -   type: MobState
+    -   type: MobThresholds
+        thresholds:
+            0: Alive
+            200: Dead
+    -   type: Damageable
+    -   type: Injurable
+        damageContainer: Biological
+    -   type: Physics
+        bodyType: KinematicController
+    -   type: Fixtures
+        fixtures:
+            fix1:
+                shape:
+                    !type:PhysShapeCircle
+                    radius: 0.35
+    -   type: DoAfter
 
-- type: entity
-  name: WrenchDummy
-  id: WrenchDummy
-  components:
-  - type: Item
-  - type: Tool
-    qualities:
-      - Anchoring
-  - type: Physics
-    bodyType: Dynamic
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-  - type: DoAfter
+-   type: entity
+    name: WrenchDummy
+    id: WrenchDummy
+    components:
+    -   type: Item
+    -   type: Tool
+        qualities:
+            - Anchoring
+    -   type: Physics
+        bodyType: Dynamic
+    -   type: Fixtures
+        fixtures:
+            fix1:
+                shape:
+                    !type:PhysShapeCircle
+                    radius: 0.35
+    -   type: DoAfter
 
-- type: entity
-  name: DisposalUnitDummy
-  id: DisposalUnitDummy
-  components:
-  - type: DisposalUnit
-    entryDelay: 0
-    draggedEntryDelay: 0
-    flushTime: 0
-    whitelist:
-      components:
-      - Item
-      - Body
-  - type: Anchorable
-  - type: ApcPowerReceiver
-  - type: Physics
-    bodyType: Static
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
+-   type: entity
+    name: DisposalUnitDummy
+    id: DisposalUnitDummy
+    components:
+    -   type: DisposalUnit
+        entryDelay: 0
+        draggedEntryDelay: 0
+        flushTime: 0
+        whitelist:
+            components:
+            - Item
+            - Body
+    -   type: Anchorable
+    -   type: ApcPowerReceiver
+    -   type: Physics
+        bodyType: Static
+    -   type: Fixtures
+        fixtures:
+            fix1:
+                shape:
+                    !type:PhysShapeCircle
+                    radius: 0.35
 
-- type: entity
-  name: DisposalTrunkDummy
-  id: DisposalTrunkDummy
-  components:
-  - type: DisposalEntry
-  - type: DisposalTube
-  - type: Transform
-    anchored: true
+-   type: entity
+    name: DisposalTrunkDummy
+    id: DisposalTrunkDummy
+    components:
+    -   type: DisposalEntry
+    -   type: DisposalTube
+    -   type: Transform
+        anchored: true
 ";
 
         [Test]

@@ -188,12 +188,6 @@
     - HandGrenade
   - type: Destructible
     thresholds:
-    - trigger: # Fragile
-        !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 5

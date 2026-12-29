@@ -17,7 +17,7 @@ public sealed partial class ObjectivePickerTest
             -   type: Objective
                 difficulty: 1
                 unique: false
-                issuer: objective-issuer-syndicate
+                issuer: TheSyndicate
                 icon:
                     sprite: error.rsi
                     state: error

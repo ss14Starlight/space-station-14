@@ -51,6 +51,7 @@
         amount: 4
   - type: CombatMode
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: MobThresholds
     thresholds:

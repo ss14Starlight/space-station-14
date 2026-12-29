@@ -34,6 +34,7 @@ namespace Content.IntegrationTests.Tests._Starlight.Body
             allowedStates:
                 - Alive
         -   type: Damageable
+        -   type: Injurable
         -   type: ThermalRegulator
             metabolismHeat: 5000
             radiatedHeat: 400

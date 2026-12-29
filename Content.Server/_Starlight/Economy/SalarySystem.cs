@@ -116,6 +116,11 @@ public sealed partial class SalarySystem : SharedSalarySystem
         return modifier;
     }
 
+    private string GetSalarySourceName(string source)
+        => Loc.TryGetString($"secure-terminal-salary-source-{source.ToLowerInvariant().Replace(' ', '-')}", out var name)
+            ? name
+            : source;
+
     internal int PaySalary(ICommonSession session)
     {
         if (!_mind.TryGetMind(session.UserId, out var mind))
@@ -140,8 +145,9 @@ public sealed partial class SalarySystem : SharedSalarySystem
             var amount = CalculateSalaryWithBonuses(salary, session, sender);
             _playerResources.TryUpdateResource(session, "credits", amount);
 
-            var message = Loc.GetString("economy-chat-salary-message", ("amount", amount), ("sender", sender));
-            var wrappedMessage = Loc.GetString("economy-chat-salary-wrapped-message", ("amount", amount), ("sender", sender), ("senderColor", "#2384CE"));
+            var senderName = GetSalarySourceName(sender);
+            var message = Loc.GetString("economy-chat-salary-message", ("amount", amount), ("sender", senderName));
+            var wrappedMessage = Loc.GetString("economy-chat-salary-wrapped-message", ("amount", amount), ("sender", senderName), ("senderColor", "#2384CE"));
             _chat.ChatMessageToOne(ChatChannel.Notifications, message, wrappedMessage, default, false, session.Channel, Color.FromHex("#57A3F7"));
             total += amount;
         }
