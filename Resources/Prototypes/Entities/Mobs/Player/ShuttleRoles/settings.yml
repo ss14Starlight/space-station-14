@@ -867,6 +867,7 @@
       - MindRoleGhostRoleFreeAgent
       raffle:
         settings: default
+      job: Visitor
     - type: Loadout
       prototypes: [ VisitorBlackmarketeer, VisitorBlackmarketeer ]
       roleLoadout: [ RoleSurvivalStandard ]
@@ -887,6 +888,7 @@
       - MindRoleGhostRoleFreeAgent
       raffle:
         settings: default
+      job: Visitor
     - type: Loadout
       prototypes: [ CossackGear ]
       roleLoadout: [ RoleSurvivalEVA ]
