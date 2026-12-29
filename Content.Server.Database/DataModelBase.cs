@@ -9,7 +9,6 @@ public abstract class DataModelBase
     public virtual void OnModelCreating(ServerDbContext dbContext, ModelBuilder modelBuilder)
     {
     }
-
 }
 
 public abstract partial class ServerDbContext
@@ -32,5 +31,4 @@ public abstract partial class ServerDbContext
             dataModel.OnModelCreating(this, modelBuilder);
         }
     }
-
 }

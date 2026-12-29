@@ -25,7 +25,7 @@
       Female: UnisexXeno
       Unsexed: UnisexXeno
   - type: BodyEmotes
-    soundsId: UnisexXeno
+    soundsId: GeneralBodyEmotes
   - type: Speech
     speechSounds: UnisexXeno
     allowedEmotes: ['Scream', 'Crying', 'Hisses', 'Purr', 'Growl', 'Scree']

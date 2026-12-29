@@ -212,7 +212,6 @@
   - type: StandingState
     downSound: null
   - type: Crawler
-  - type: Rotatable
   - type: SocialInteractionGiver
     interactionPrototypes:
     - Look

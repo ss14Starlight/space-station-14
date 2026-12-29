@@ -60,8 +60,9 @@
       - ReagentId: CopperBlood
         Quantity: 600
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoArachnid
+  - type: Injurable
+    damageContainer: Hybrid
   # Damage (Others)
   - type: MeleeWeapon
     animation: WeaponArcBite

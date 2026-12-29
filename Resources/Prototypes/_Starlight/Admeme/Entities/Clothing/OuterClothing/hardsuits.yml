@@ -12,7 +12,7 @@
     - type: ToggleableClothing
       clothingPrototype: ClothingHeadHelmetHardsuitNTNCConsortium
     - type: ExplosionResistance
-      damageCoefficient: 0.35
+      damageCoefficient: 0.6
     - type: Armor
       modifiers:
         coefficients:

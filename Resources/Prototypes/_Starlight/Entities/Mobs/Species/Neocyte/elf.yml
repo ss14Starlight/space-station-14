@@ -28,8 +28,9 @@
       types:
         Blunt: 5
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoElf
+  - type: Injurable
+    damageContainer: Hybrid
   - type: HumanoidAppearance
     species: NeoElf
     hideLayersOnEquip:

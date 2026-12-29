@@ -16,7 +16,7 @@
         enum.SharedGasTankUiKey.Key:
           type: GasTankBoundUserInterface
     - type: GasTank
-      outputPressure: 21.3
+      releasePressure: 21.3
       air:
         volume: 3000
         temperature: 293.15
@@ -31,7 +31,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 21.3
+    releasePressure: 21.3
     air:
       volume: 3000
       moles:

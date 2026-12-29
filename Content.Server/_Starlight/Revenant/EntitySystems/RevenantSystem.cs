@@ -63,12 +63,11 @@ public sealed partial class RevenantSystem
         var gunUid = args.Target;
 
         Entity<GunComponent> gun = (gunUid, gunComp);
-        var mobStateQuery = GetEntityQuery<MobStateComponent>();
         var gunPos = _transformSystem.GetWorldPosition(gunUid);
 
         // Find the nearest living mob to shoot.
         var target = _lookup.GetEntitiesInRange(gunUid, ent.Comp.MisfireTargetRadius)
-            .Where(e => mobStateQuery.HasComponent(e) && _mobState.IsAlive(e) &&
+            .Where(e => _mobStateQuery.HasComponent(e) && _mobState.IsAlive(e) &&
                         _interact.InRangeUnobstructed(e, gunUid, -1))
             .OrderBy(e => (_transformSystem.GetWorldPosition(e) - gunPos).LengthSquared())
             .FirstOrDefault();

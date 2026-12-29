@@ -99,6 +99,16 @@
     maxFootprintVolume: 0.5
 
 - type: !PartialOnly entity
+  id: MobCorgiBaseTemplate
+  components:
+  - type: Reactive
+    reactions:
+    - reagents: [ Water, SpaceCleaner ]
+      methods: [ Touch ]
+      effects:
+      - !type:WashCreamPie
+
+- type: !PartialOnly entity
   id: MobMonkeySyndicateAgentNukeops
   components:
   - type: LanguageSpeaker

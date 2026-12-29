@@ -1,5 +1,4 @@
-﻿using Content.Shared._Starlight.Lube;
-using Content.Shared._Starlight.Washing;
+﻿using Content.Shared._Starlight.Washing;
 using Content.Shared.Glue;
 using Content.Shared.Lube;
 using Content.Shared.Nutrition.Components;
@@ -13,7 +12,7 @@ public sealed partial class WashingFixtureSystem : SharedWashingFixtureSystem
 {
     [Dependency] private SharedCreamPieSystem _creamPie = default!;
     [Dependency] private GlueSystem _glueSystem = default!;
-    [Dependency] private SharedLubedSystem _lubedSystem = default!;
+    [Dependency] private LubedSystem _lubedSystem = default!;
 
     /// <summary>
     /// Handles cleaning the user entity.

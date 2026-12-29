@@ -47,9 +47,14 @@
       path: /Audio/_Starlight/Ambience/Objects/supermatter_calm.ogg
   - type: Damageable
     damageModifierSet: RGlass
+  - type: Injurable
     damageContainer: StructuralInorganic
  # - type: LightningTarget  Tesla needs to interact too.
  #   priority: 1
+  - type: GuideHelp
+    guides:
+    - Supermatter
+    - Power
 
 
 - type: entity
@@ -60,8 +65,9 @@
     mode: SnapgridCenter
   components:
     - type: Damageable
-      damageContainer: StructuralInorganic
       damageModifierSet: Glass
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: Destructible
       thresholds:
         - trigger:
@@ -109,6 +115,9 @@
       explosionType: Radioactive
       totalIntensity: 10
       tileBreakScale: 0.00001
+    - type: GuideHelp
+      guides:
+      - SupermatterDelamination
 
 - type: entity
   id: Cascad2
@@ -194,6 +203,7 @@
     - type: StaticPrice
       price: 150
     - type: Damageable
+    - type: Injurable
       damageContainer: Inorganic
     - type: Destructible
       thresholds:

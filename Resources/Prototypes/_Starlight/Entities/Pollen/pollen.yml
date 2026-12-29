@@ -4,7 +4,7 @@
   components:
   - type: Objective
     difficulty: 0
-    issuer: cards
+    issuer: Pollen
     icon:
       sprite: _Starlight/Interface/Actions/actions_diona.rsi
       state: open_shop

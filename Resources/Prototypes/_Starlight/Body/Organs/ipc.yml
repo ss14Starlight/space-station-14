@@ -51,7 +51,7 @@
         glitchDuration: 10.0
       6:
         additionalEffects:
-          StatusEffectTemporaryBlindness: 2.0
+          StatusEffectBlindness: 2.0
 
 - type: entity
   id: OrganIPCTongue

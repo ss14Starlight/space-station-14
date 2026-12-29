@@ -136,8 +136,9 @@
   - type: Stamina
     staminaAlert: "IPCStamina"
   - type: Damageable
-    damageContainer: IPC
     damageModifierSet: IPC
+  - type: Injurable
+    damageContainer: IPC
   - type: SolutionManager
     solutions:
     - SolutionBaseMobIPCBloodstream

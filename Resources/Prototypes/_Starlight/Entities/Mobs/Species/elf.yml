@@ -21,8 +21,9 @@
     sprite: _Starlight/Mobs/Species/Elf/parts.rsi
     state: full
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Elf
+  - type: Injurable
+    damageContainer: Biological
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

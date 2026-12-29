@@ -230,7 +230,7 @@
           Slash: 15
           Holy: 20
       soundHit:
-        path: /Audio/Weapons/chainsaw.ogg
+        path: /Audio/Weapons/chainsaw_rev.ogg
     - type: Item
     - type: DisarmMalus
     - type: Clothing

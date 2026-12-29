@@ -191,6 +191,19 @@ public sealed partial class ContrabandSystem : EntitySystem
             contraband.AllowedJobs.Any(job => _proto.Index(job).LocalizedName == jobTitle);
     }
 
+    /// <summary>
+    /// Use the ID of the holder for admin-overlay.
+    /// </summary>
+    public bool IsContraband(EntityUid item, EntityUid holder, out ProtoId<ContrabandTierPrototype> tier)
+    {
+        tier = default;
+        if (!TryComp<ContrabandComponent>(item, out var contraband) || IsAuthorizedToCarry(holder, contraband))
+            return false;
+
+        tier = contraband.Tier;
+        return true;
+    }
+
     private static FormattedMessage BuildExamineMessage(
         string classificationMessage,
         string? authorizationMessage,
@@ -209,15 +222,9 @@ public sealed partial class ContrabandSystem : EntitySystem
         return msg;
     }
 
-    private void SetContrabandExamine(bool val)
-    {
-        _contrabandExamineEnabled = val;
-    }
+    private void SetContrabandExamine(bool val) => _contrabandExamineEnabled = val;
 
-    private void SetContrabandExamineOnlyInHUD(bool val)
-    {
-        _contrabandExamineOnlyInHudEnabled = val;
-    }
+    private void SetContrabandExamineOnlyInHUD(bool val) => _contrabandExamineOnlyInHudEnabled = val;
 }
 
 /// <summary>

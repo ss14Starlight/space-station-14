@@ -31,7 +31,6 @@
     BrigmedicHardsuitStealObjective: 1 # You're not escaping.
     QMHardsuitStealObjective: 1 # Would you believe it was never an objective before?
     CaptainHardsuitStealObjective: 0.75 # Good luck.
-    NTRepHardsuitStealObjective: 0.75 # Usually in the bridge... hard to get to.
     NTRepBriefcaseSecureStealObjective: 0.75 # Same as most NT Rep stuff.
     BSOHardsuitStealObjective: 0.75 # Same as the above...
     BSOMagbootsStealObjective: 0.75 # Easier to hide, at least.
@@ -50,7 +49,7 @@
 - type: !PartialOnly weightedRandom
   id: TraitorObjectiveGroupOther
   weights:
-    MailFraudObjective: !Remove
+    HijackTradeStationObjective: !Remove
 
 - type: !PartialOnly weightedRandom
   id: ThiefObjectiveGroupCollection

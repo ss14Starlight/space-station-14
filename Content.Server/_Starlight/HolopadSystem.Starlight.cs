@@ -9,15 +9,6 @@ namespace Content.Server.Holopad;
 
 public sealed partial class HolopadSystem
 {
-    private bool IsHolopadContactUiOpen(EntityUid uid)
-    {
-        var uiKey = HasComp<StationAiCoreComponent>(uid)
-            ? HolopadUiKey.AiActionWindow
-            : HolopadUiKey.InteractionWindow;
-
-        return _userInterfaceSystem.IsUiOpen(uid, uiKey);
-    }
-
     private List<HolopadUiContact> BuildHolopadUiContacts()
     {
         var contacts = new List<HolopadUiContact>();

@@ -17,7 +17,6 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private EntityQuery<IgnitionSourceComponent> _ignitionQuery;
-    [Dependency] private EntityQuery<TransformComponent> _transformQuery;
     [Dependency] private SparksOnDamageSystem _damageSparks = default!;
 
     private float _updateAccumulator;
@@ -48,7 +47,7 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
         RaiseLocalEvent(args.User, originEvent);
         var origin = originEvent.Handled && originEvent.OriginEntity is { } other ? other : args.User;
 
-        if (!_transformQuery.TryComp(origin, out var xform) || xform.GridUid is not { } gridUid ||
+        if (!TryComp(origin, out TransformComponent? xform) || xform.GridUid is not { } gridUid ||
             !TryComp<MapGridComponent>(gridUid, out var grid))
             return;
 

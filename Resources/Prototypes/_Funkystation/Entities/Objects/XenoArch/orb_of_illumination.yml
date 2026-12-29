@@ -19,16 +19,10 @@
     enabled: True
   - type: Damageable
     damageModifierSet: FlimsyGlass
-  #- type: Injurable # Starlight, no Injurable component for now
+  - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:
-    - trigger: # Overkill threshold
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 5

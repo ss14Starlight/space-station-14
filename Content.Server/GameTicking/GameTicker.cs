@@ -146,6 +146,11 @@ namespace Content.Server.GameTicking
             UpdateRoundFlow(frameTime);
             UpdateGameRules();
         }
+
+        public static int GetRoundId(IEntitySystemManager esm)
+        {
+            return esm.GetEntitySystemOrNull<GameTicker>()?.RoundId ?? 0;
+        }
         #region Starlight
         /// <summary>
         /// Ends round if a nuke with the component to end the round goes off.

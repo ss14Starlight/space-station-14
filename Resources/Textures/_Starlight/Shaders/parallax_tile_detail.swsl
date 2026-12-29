@@ -1,0 +1,48 @@
+light_mode unshaded;
+
+uniform highp vec2 scroll;
+uniform highp float fieldScale;
+uniform highp float midpoint;
+uniform highp float gain;
+uniform highp float warp;
+uniform highp float contrast;
+uniform highp vec3 tint;
+uniform highp float tintStrength;
+
+varying highp vec2 worldPos;
+
+void vertex()
+{
+    worldPos = aPos;
+}
+
+highp vec4 wideSample(highp vec2 uv)
+{
+    highp vec2 px = TEXTURE_PIXEL_SIZE;
+    highp vec2 t = uv / px - 0.5;
+    highp vec2 i = floor(t);
+    highp vec2 f = fract(t);
+    f = f * f * (3.0 - 2.0 * f);
+
+    highp vec4 a = zTexture(fract((i + vec2(0.5, 0.5)) * px));
+    highp vec4 b = zTexture(fract((i + vec2(1.5, 0.5)) * px));
+    highp vec4 c = zTexture(fract((i + vec2(0.5, 1.5)) * px));
+    highp vec4 d = zTexture(fract((i + vec2(1.5, 1.5)) * px));
+
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void fragment()
+{
+    highp vec2 fieldUV = fract((worldPos - scroll * TIME) / fieldScale);
+    highp vec4 wide = wideSample(fieldUV);
+
+    highp float m = clamp((dot(wide.rgb, vec3(0.299, 0.587, 0.114)) - midpoint) * gain, -1.0, 1.0);
+
+    highp vec4 col = zTexture(fract(UV + vec2(0.0, m) * warp));
+
+    col.rgb *= max(0.0, 1.0 + m * contrast);
+    col.rgb = mix(col.rgb, col.rgb * tint, clamp(m, 0.0, 1.0) * tintStrength);
+
+    COLOR = col;
+}

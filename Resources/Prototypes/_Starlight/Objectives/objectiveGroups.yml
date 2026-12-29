@@ -86,7 +86,6 @@
     VampireHOSHardsuitStealObjective: 1 # Quite defensive.
     VampireQMHardsuitStealObjective: 1 # Would you believe it was never an objective before?
     VampireCaptainHardsuitStealObjective: 0.75 # Good luck.
-    VampireNTRepHardsuitStealObjective: 0.75 # Usually in the bridge... hard to get to.
     VampireBSOHardsuitStealObjective: 0.75 # Same as the above...
     VampireBSOWeaponStealObjective: 1
 

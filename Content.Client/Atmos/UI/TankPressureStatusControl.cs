@@ -32,8 +32,8 @@ public sealed partial class TankPressureStatusControl : PollingItemStatusControl
     protected override Data PollData()
     {
         var tank = _parent.Comp;
-        var pressureKpa = tank.TankPressure; // Starlight, missing a PR, change to tank.Air.Pressure when we get it.
-        var isValveOpen = tank.IsValveOpen; // Starlight, same but tank.ReleaseValveOpen.
+        var pressureKpa = tank.TankPressure; // Starlight
+        var isValveOpen = tank.ReleaseValveOpen;
 
         return new Data(pressureKpa, isValveOpen);
     }

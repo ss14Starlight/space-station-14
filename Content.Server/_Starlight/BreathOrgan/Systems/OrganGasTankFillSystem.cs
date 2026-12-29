@@ -16,6 +16,7 @@ namespace Content.Server._Starlight.BreathOrgan.Systems;
 /// </summary>
 public sealed partial class OrganGasTankFillSystem : EntitySystem
 {
+    [Dependency] private GasTankSystem _gasTank = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBodySystem _body = default!;
@@ -102,7 +103,7 @@ public sealed partial class OrganGasTankFillSystem : EntitySystem
                 {
                     _audio.PlayPvs(gasTank.ConnectSound, soundSource);
                 }
-                Dirty(tankEntity, gasTank);
+                _gasTank.RefreshTank((tankEntity, gasTank));
             }
         }
 
