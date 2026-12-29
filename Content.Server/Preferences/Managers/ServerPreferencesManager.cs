@@ -317,6 +317,7 @@ namespace Content.Server.Preferences.Managers
 
         public void OnClientDisconnected(ICommonSession session)
         {
+            SaveDelayedConstructionFavorites(session); // Starlight-edit
             _cachedPlayerPrefs.Remove(session.UserId);
         }
 
