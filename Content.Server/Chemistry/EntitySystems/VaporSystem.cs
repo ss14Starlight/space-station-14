@@ -35,7 +35,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private SharedMapSystem _map = default!;
         [Dependency] private SharedPhysicsSystem _physics = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-        [Dependency] private SharedTransformSystem _transformSystem;
+        [Dependency] private SharedTransformSystem _transformSystem = default!;
         [Dependency] private SharedBloodstreamSystem _bloodstream = default!; // Starlight, used for the amphibii logic. Yay?
 
         public override void Initialize()
@@ -76,7 +76,7 @@ namespace Content.Server.Chemistry.EntitySystems
                 if(hitAmphibii && solution.Volume > 0 && TryComp<BloodstreamComponent>(args.OtherEntity, out var bloodstream)  && TryComp<AmphibiiPorousComponent>(args.OtherEntity, out var porous) && _solutionContainer.ResolveSolution(args.OtherEntity,bloodstream.BloodSolutionName,ref bloodstream.BloodSolution, out var bloodSolution) && bloodSolution.AvailableVolume > 0){
                     var transferAmount = FixedPoint2.Min(solution.Volume,bloodSolution.AvailableVolume);
                     if (transferAmount > 0){
-                        _bloodstream.TryAddToBloodstream(args.OtherEntity, bloodstream, _solutionContainer.SplitSolution(soln,transferAmount));
+                        _bloodstream.TryAddToBloodstream((args.OtherEntity, bloodstream), _solutionContainer.SplitSolution(soln,transferAmount));
                     }
                 }
                 // Starlight end
