@@ -265,13 +265,13 @@
     eggSpawn:
     - id: MobXenoLarva
       orGroup: larva
-      prob: 0.9
+      prob: 0.8
     - id: MobXenoLarvaRoyal
       orGroup: larva
-      prob: 0.05
+      prob: 0.1
     - id: XenoHive
       orGroup: larva
-      prob: 0.05
+      prob: 0.1
     EggLayCooldownMin: 120
     EggLayCooldownMax: 180
   - type: !Append ToolRefinable
@@ -304,7 +304,7 @@
       NavClimb: !type:Bool
         true
       VisionRadius: !type:Single
-        20
+        13
       AggroVisionRadius: !type:Single
         10
   - type: MobThresholds
@@ -325,10 +325,10 @@
         Base: dead
   - type: DoAfter
   - type: LarvaFeed
-    feedTime: 15
+    feedTime: 5
     distanceThreshold: 2
     breakOnDamage: true
-    breakOnMove: true
+    breakOnMove: false
     targetStates:
       - Critical
     rotAfter: 1200 #seconds

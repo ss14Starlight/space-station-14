@@ -197,7 +197,7 @@
           components:
             - type: NPCRecentlyInjected
         - !type:TotalDamagePrecondition
-          damage: 45
+          damage: 40
         - !type:TotalDamagePrecondition
           damage: 70
           invert: true

@@ -200,7 +200,7 @@
     - proto: MobHiveXenoDrone
       cost: 1
     - proto: MobXenoHunter
-      cost: 3
+      cost: 2
       prob: 0.75
     - proto: MobXenoStunner
       cost: 2

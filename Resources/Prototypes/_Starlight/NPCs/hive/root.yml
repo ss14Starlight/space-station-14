@@ -4,13 +4,13 @@
   branches:
     - tasks:
         - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+    - tasks:
+        - !type:HTNCompoundTask
           task: FleeToHealerCompound
     - tasks:
         - !type:HTNCompoundTask
           task: DragCritTargetCompound
-    - tasks:
-        - !type:HTNCompoundTask
-          task: BreakBarricadeCompound
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound
@@ -30,13 +30,13 @@
   branches:
     - tasks:
         - !type:HTNCompoundTask
+          task: BreakBarricadeCompound
+    - tasks:
+        - !type:HTNCompoundTask
           task: FleeToHealerLowHealthCompound
     - tasks:
         - !type:HTNCompoundTask
           task: DragCritTargetLowHealthCompound
-    - tasks:
-        - !type:HTNCompoundTask
-          task: BreakBarricadeCompound
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound
