@@ -35,7 +35,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private SharedMapSystem _map = default!;
         [Dependency] private SharedPhysicsSystem _physics = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-        [Dependency] private SharedTransformSystem _transformSystem
+        [Dependency] private SharedTransformSystem _transformSystem;
         // Starlight block start
         [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
