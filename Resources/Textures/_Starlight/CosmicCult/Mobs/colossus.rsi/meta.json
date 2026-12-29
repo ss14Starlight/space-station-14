@@ -15,7 +15,18 @@
         },
         {
             "name": "colossus_damaged",
-            "copyright": "placeholder sir-lutz(Github)",
+            "copyright": "Made by Conflee(Github) for Starlight",
+            "directions": 4,
+            "delays": [
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+            ]
+        },
+                {
+            "name": "unshaded_fg_damaged",
+            "copyright": "Made by Conflee(Github) for Starlight",
             "directions": 4,
             "delays": [
                 [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
@@ -26,7 +37,18 @@
         },
         {
             "name": "colossus_heavily_damaged",
-            "copyright": "placeholder by sir-lutz(Github)",
+            "copyright": "Made by Conflee(Github) for Starlight",
+            "directions": 4,
+            "delays": [
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+            ]
+        },
+                {
+            "name": "unshaded_fg_heavily_damaged",
+            "copyright": "Made by Conflee(Github) for Starlight)",
             "directions": 4,
             "delays": [
                 [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
@@ -37,7 +59,18 @@
         },
         {
             "name": "colossus_crumbling",
-            "copyright": "placeholder by sir-lutz(Github)",
+            "copyright": "Made by Conflee(Github) for Starlight)",
+            "directions": 4,
+            "delays": [
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+                [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+            ]
+        },
+        {
+            "name": "unshaded_fg_crumbling",
+            "copyright": "Made by Conflee(Github) for Starlight",
             "directions": 4,
             "delays": [
                 [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
