@@ -360,7 +360,7 @@ public sealed partial class CCVars
     ///     Defaults to 2 minutes.
     /// </summary>
     public static readonly CVarDef<float> RoundRestartTime =
-        CVarDef.Create("game.round_restart_time", 120f, CVar.SERVERONLY);
+        CVarDef.Create("game.round_restart_time", 240f, CVar.SERVERONLY);  // Starlight Edit: Extended from 2 to 4 minutes.
 
     /// <summary>
     ///     The prototype to use for secret weights.
