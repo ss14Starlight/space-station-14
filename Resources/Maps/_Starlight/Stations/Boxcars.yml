@@ -110908,11 +110908,13 @@ entities:
     components:
     - type: Transform
       parent: 2
+      rot: -1.5707963267948966 rad
       pos: 28.5,105.5
   - uid: 15637
     components:
     - type: Transform
       parent: 2
+      rot: 3.141592653589793 rad
       pos: -18.5,120.5
 - proto: GrilleDiagonal
   entities:
