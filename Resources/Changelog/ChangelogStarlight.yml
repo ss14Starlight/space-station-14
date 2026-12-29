@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Non-energy xenoborg weapons will stop "charging" for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411382
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
   - message: The xenoborg energy sword module's shield will be disabled for 10 seconds after getting EMP'd.
     type: Tweak
   id: 411383
@@ -2799,4 +2792,11 @@ Entries:
   id: 411781
   time: '2026-12-29T05:03:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7983
+- author: wonderfulnewworld
+  changes:
+  - message: Removed Wizard Duelist and Brighteye from antag list, since both of them disabled right now.
+    type: Remove
+  id: 411782
+  time: '2026-12-29T12:02:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8013
 Order: -1
