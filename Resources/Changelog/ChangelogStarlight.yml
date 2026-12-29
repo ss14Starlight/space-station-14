@@ -1,11 +1,4 @@
 Entries:
-- author: McAwesome
-  changes:
-  - message: Made arcryox and aloxadone also heal a percentage (0.5% and 1% respectively) of the current damage (so they're actually good at healing large amounts of damage).
-    type: Tweak
-  id: 411381
-  time: '2026-12-17T16:27:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7722
 - author: wonderfulnewworld
   changes:
   - message: Non-energy xenoborg weapons will stop "charging" for 10 seconds after getting EMP'd.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411780
   time: '2026-12-29T04:35:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: Ohelig, AntimonyHand, Cvlancer, Johnny
+  changes:
+  - message: (Pillbug) Added a new map for testing. Not yet in rotation.
+    type: Add
+  id: 411781
+  time: '2026-12-29T05:03:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7983
 Order: -1
