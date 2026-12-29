@@ -852,14 +852,20 @@
   order: 4
   lawString: law-stationaistandard-4
 
+- type: siliconLaw
+  id: StationAIStandard5
+  order: 5
+  lawString: law-stationaistandard-5
+
 - type: siliconLawset
-  id: StationAIStandardLawset
+  id: StationAIStandard
   name: law-stationaistandard-name
   laws:
   - StationAIStandard1
   - StationAIStandard2
   - StationAIStandard3
   - StationAIStandard4
+  - StationAIStandard5
   obeysTo: laws-owner-crew
 
 #Drone
