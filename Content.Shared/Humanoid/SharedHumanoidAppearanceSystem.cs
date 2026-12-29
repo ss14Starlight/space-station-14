@@ -150,6 +150,8 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         // Starlight block start
         if(TryComp<OverrideSpeciesNameComponent>(args.Examined, out var overrideComponent)){
             species = overrideComponent.SpeciesName;
+            if (!string.IsNullOrEmpty(component.CustomSpecieName)) // Starlight
+                species = $"{Loc.GetString(component.CustomSpecieName)} ({species})";
         }
         // Starlight block end
 
