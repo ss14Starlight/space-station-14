@@ -272,8 +272,8 @@
     - id: XenoHive
       orGroup: larva
       prob: 0.1
-    EggLayCooldownMin: 120
-    EggLayCooldownMax: 180
+    eggLayCooldownMin: 120
+    eggLayCooldownMax: 180
   - type: !Append ToolRefinable
     refineResult:
     - id: FoodMeatXeno
