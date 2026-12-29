@@ -44,4 +44,7 @@
     - type: Speech
     - type: VespuliTrace
     - type: StatusEffectContainer
+    - type: ContainerContainer
+      containers:
+        status-effects: !type:Container { showEnts: true, occludes: false }
     - type: Clickable
