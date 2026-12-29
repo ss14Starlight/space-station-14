@@ -24,6 +24,7 @@ using YamlDotNet.RepresentationModel;
 #region Starlight
 using Content.Shared._Starlight.TextToSpeech;
 using Content.Shared._Starlight.Actions.Components;
+using Content.Shared._Starlight.Components;
 #endregion
 
 namespace Content.Shared.Humanoid;
@@ -145,6 +146,12 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         var identity = Identity.Entity(uid, EntityManager);
         var species = GetSpeciesRepresentation(component.Species, component.CustomSpecieName).ToLower(); // Starlight edit
         var age = GetAgeRepresentation(component.Species, component.Age);
+
+        // Starlight block start
+        if(TryComp<OverrideSpeciesNameComponent>(args.Examined, out var overrideComponent)){
+            species = overrideComponent.SpeciesName;
+        }
+        // Starlight block end
 
         args.PushText(Loc.GetString("humanoid-appearance-component-examine", ("user", identity), ("age", age), ("species", species)));
     }

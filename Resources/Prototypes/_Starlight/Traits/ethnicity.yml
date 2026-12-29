@@ -130,6 +130,8 @@
     - !type:AddCompsEffect
       components:
         - type: AmphibiiPorous
+        - type: OverrideSpeciesNameComponent
+          SpeciesName: amphibii
     - !type:OverrideCompsEffect
       components:
         - type: PassiveDamage # Added in order to compensate for taking damage from floor chemicals.
