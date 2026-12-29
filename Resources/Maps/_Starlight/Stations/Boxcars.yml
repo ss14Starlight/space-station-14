@@ -4,7 +4,7 @@ meta:
   engineVersion: 300.0.0
   forkId: starlight
   forkVersion: 7f8693c14b739d21c3a039e06498e1abaaae92a0
-  time: 12/29/2026 22:02:41
+  time: 12/29/2026 22:43:11
   entityCount: 24056
 maps:
 - 1
@@ -10598,31 +10598,12 @@ entities:
       pos: 12.5,186.5
 - proto: AirlockCommandLocked
   entities:
-  - uid: 176
-    components:
-    - type: Transform
-      parent: 2
-      pos: -3.5,189.5
   - uid: 177
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -6.5,198.5
-  - uid: 178
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,178.5
-    - type: AccessReader
-      accessListsOriginal: []
-  - uid: 179
-    components:
-    - type: Transform
-      parent: 2
-      pos: 12.5,179.5
-    - type: AccessReader
-      accessListsOriginal: []
 - proto: AirlockDetectiveLocked
   entities:
   - uid: 180
@@ -11465,7 +11446,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -425537.12
+      secondsUntilStateChange: -427962.44
   - uid: 283
     components:
     - type: Transform
@@ -11939,7 +11920,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -484851.84
+      secondsUntilStateChange: -487277.16
   - uid: 357
     components:
     - type: Transform
@@ -12117,7 +12098,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -316353.22
+      secondsUntilStateChange: -318778.53
   - uid: 391
     components:
     - type: Transform
@@ -12489,6 +12470,12 @@ entities:
       pos: 12.5,-43.5
 - proto: AirlockNTGlassLocked
   entities:
+  - uid: 176
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -3.5,189.5
   - uid: 452
     components:
     - type: Transform
@@ -12496,6 +12483,18 @@ entities:
       pos: -6.5,195.5
 - proto: AirlockNTLocked
   entities:
+  - uid: 178
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 12.5,179.5
+  - uid: 179
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 14.5,178.5
   - uid: 453
     components:
     - type: Transform
@@ -161434,7 +161433,7 @@ entities:
       pos: -8.5,41.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -353240.5
+      secondsUntilStateChange: -355665.8
   - uid: 23942
     components:
     - type: Transform
@@ -161442,7 +161441,7 @@ entities:
       pos: -8.5,40.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -353240.16
+      secondsUntilStateChange: -355665.47
 - proto: WoodenBench
   entities:
   - uid: 23943
