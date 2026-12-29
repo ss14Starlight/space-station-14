@@ -366,8 +366,17 @@ def method_of(test_name):
     return name[dot + 1:] if dot > 0 else name
 
 
+def qualified_name(uid):
+    """Reduce a test uid to '.Class.Method'."""
+    return "." + ".".join(uid.split("(")[0].strip().split(".")[-2:])
+
+
 def build_filter(methods, all_methods):
-    """Build a Microsoft test-case filter from NUnit method names."""
+    """Build a Microsoft test-case filter from '.Class.Method' names.
+
+    Name~ matches the whole test uid, so a bare method name like 'Test' would
+    also match namespaces and classes and run tests owned by other shards.
+    """
     if not methods:
         return ""
     universe = sorted(all_methods)
@@ -401,7 +410,10 @@ def cmd_generate():
               f"{', '.join(explicit_methods)}", file=sys.stderr)
 
     class_counts = extract_classes(tests)
-    all_methods = set(class_counts) | set(explicit_methods)
+    qualified = {}
+    for test in tests:
+        qualified.setdefault(method_of(test), set()).add(qualified_name(test))
+    all_methods = {qualified_name(t) for t in tests + explicit}
     print(f"Discovered {len(tests)} tests in {len(class_counts)} classes, distributing across {total} shards", file=sys.stderr)
 
     timings = load_timings(timings_path)
@@ -439,7 +451,7 @@ def cmd_generate():
     filters = []
     for shard in range(total):
         my_classes = sorted(shards[shard])
-        filter_expr = build_filter(my_classes, all_methods)
+        filter_expr = build_filter({q for c in my_classes for q in qualified[c]}, all_methods)
         filters.append(filter_expr)
         print(f"  Shard {shard}: {len(my_classes)} classes, weight {shard_loads[shard]:.1f} ({sum(class_counts[c] for c in my_classes)} tests)", file=sys.stderr)
         for cls in my_classes:
