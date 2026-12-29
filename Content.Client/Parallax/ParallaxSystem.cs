@@ -4,6 +4,7 @@ using Content.Client.Parallax.Managers;
 using Content.Shared.Parallax;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Parallax;
@@ -73,6 +74,15 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
 
     public string GetParallax(EntityUid mapUid)
     {
+        // Starlight - start
+        if (TryComp<MapComponent>(mapUid, out var map))
+        {
+            var parallaxOverride = GetLocalWeatherParallaxOverride(map.MapId);
+            if (!string.IsNullOrWhiteSpace(parallaxOverride))
+                return parallaxOverride;
+        }
+        // Starlight - end
+
         return TryComp<ParallaxComponent>(mapUid, out var parallax) ? parallax.Parallax : Fallback;
     }
 
