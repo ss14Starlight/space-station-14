@@ -40,6 +40,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     [Dependency] protected IPrototypeManager PrototypeManager = default!;
     [Dependency] protected SharedSolutionContainerSystem SolutionContainer = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
@@ -121,7 +122,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
     private void OnMapInit(Entity<BloodstreamComponent> entity, ref MapInitEvent args)
     {
-        entity.Comp.NextUpdate = _timing.CurTime + entity.Comp.AdjustedUpdateInterval;
+        entity.Comp.NextUpdate = _timing.CurTime + _random.Next(entity.Comp.AdjustedUpdateInterval);
         DirtyField(entity, entity.Comp, nameof(BloodstreamComponent.NextUpdate));
 
         SolutionContainer.EnsureSolution(entity.Owner, entity.Comp.BloodSolutionName, out var bloodSolution);
