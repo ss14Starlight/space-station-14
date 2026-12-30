@@ -1,5 +1,6 @@
 - type: trait
   id: DamagedThroat
+  applyOnAntag: true
   name: trait-damaged-throat-name
   description: trait-damaged-throat-desc
   category: SpeechTraits
