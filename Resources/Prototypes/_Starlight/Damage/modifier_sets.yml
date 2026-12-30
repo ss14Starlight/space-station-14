@@ -57,7 +57,7 @@
   coefficients:
     Blunt: 0.65
     Piercing: 0.5
-    Slash: 1.4
+    Slash: 1.35
     Heat: 0.3
     Bloodloss: 0
   flatReductions:
