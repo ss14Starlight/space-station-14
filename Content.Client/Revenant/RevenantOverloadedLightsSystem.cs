@@ -24,8 +24,8 @@ public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverl
 
         while (enumerator.MoveNext(out var uid, out var comp, out var light))
         {
-            //this looks cool :HECK:
-            _lights.SetEnergy(uid, 2f * Math.Abs((float) Math.Sin(0.25 * Math.PI * comp.Accumulator)), light);
+            // Starlight-edit
+            _lights.SetEnergy(uid, (comp.OriginalEnergy ?? 1f) * (1f + (2f * Math.Min(comp.Accumulator / comp.ZapDelay, 1f))), light);
         }
     }
 
@@ -33,9 +33,7 @@ public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverl
     {
         var light = _lights.EnsureLight(uid);
         component.OriginalEnergy = light.Energy;
-        component.OriginalEnabled = light.Enabled;
-
-        _lights.SetEnabled(uid, component.OriginalEnabled, light);
+        // Starlight-edit
         Dirty(uid, light);
     }
 
@@ -50,8 +48,7 @@ public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverl
             return;
         }
 
-        _lights.SetEnergy(uid, component.OriginalEnergy.Value, light);
-        _lights.SetEnabled(uid, component.OriginalEnabled, light);
+        _lights.SetEnergy(uid, component.OriginalEnergy.Value, light); // Starlight-edit
         Dirty(uid, light);
     }
 

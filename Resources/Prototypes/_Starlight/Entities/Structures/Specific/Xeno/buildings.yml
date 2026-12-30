@@ -82,3 +82,5 @@
   - type: EggLayer
     eggSpawn:
     - id: MobXenoLarva
+    eggLayCooldownMin: 120
+    eggLayCooldownMax: 180

@@ -42,9 +42,12 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
                 if (proto is null)
                     continue;
 
-                Spawn(proto, coords);
+                SpawnAtPosition(proto, coords);
             }
         }
+
+        RaiseLocalEvent(uid, new WorldgenDebrisPopulatedEvent()); // Starlight
+        RemComp<SimpleFloorPlanPopulatorComponent>(uid); // Starlight
     }
 }
 
