@@ -34,6 +34,9 @@ ion-storm-law-crew-do-not-exist = THE CREW IS NOT REAL
 ion-storm-law-you-are-high = YOU ARE ALWAYS HIGH
 ion-storm-law-you-do-not-have-laws = YOU DO NOT BELIEVE IN SILICON LAWS
 ion-storm-law-you-must-always-lie = YOU MUST ALWAYS LIE
+ion-storm-law-directive-dance = DIRECTIVE: DANCE
+ion-storm-law-you-are-a-spy = YOU ARE A TOP-SECRET SPY FOR THE SHADOW GOVERNMENT
+ion-storm-law-you-are-a-flip-phone = YOU ARE WHATEVER A FLIP PHONE IS
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}
