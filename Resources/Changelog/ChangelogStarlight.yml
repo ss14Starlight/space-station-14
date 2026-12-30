@@ -1,13 +1,6 @@
 Entries:
 - author: R3v3l4t1on
   changes:
-  - message: Swapped the recharging RCD in the Xenoborg Advanced Tools module for the Xenoborg RCD.
-    type: Tweak
-  id: 411395
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
   - message: Several modules within (derelict) xenoborgs are now 'default' modules, meaning they can no longer be removed from xenoborgs.
     type: Tweak
   id: 411396
@@ -2799,4 +2792,11 @@ Entries:
   id: 411794
   time: '2026-12-29T23:59:28.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8032
+- author: Xale
+  changes:
+  - message: Visitor jobs will now be listed as Visitor rather than Unknown in Ghost Warp.
+    type: Add
+  id: 411795
+  time: '2026-12-30T01:31:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8033
 Order: -1
