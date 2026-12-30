@@ -20,7 +20,7 @@
     flavors:
     - nutty
     - oats
-    - shocky
+    - shocking
     - sweet
   - type: Solution
     id: food
@@ -40,7 +40,7 @@
   - type: FlavorProfile
     flavors:
     - corn
-    - salt
+    - salty
     - butter
     - wet
     - dangerous

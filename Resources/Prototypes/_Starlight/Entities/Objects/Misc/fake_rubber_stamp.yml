@@ -32,7 +32,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Captian"
+      stampedName: stamp-component-stamped-name-rubber-stamp-captain-fake
       stampedColor: "#3681bb"
       stampState: "paper_stamp-cap"
     - type: Sprite
@@ -43,14 +43,14 @@
   id: RubberStampCaptainFake1
   components:
     - type: Stamp
-      stampedName: "Captan"
+      stampedName: stamp-component-stamped-name-rubber-stamp-captain-fake1
 
 - type: entity
   parent: RubberStampCaptainFake
   id: RubberStampCaptainFake2
   components:
     - type: Stamp
-      stampedName: "Captin"
+      stampedName: stamp-component-stamped-name-rubber-stamp-captain-fake2
 
 - type: entity
   name: joke captain's rubber stamp
@@ -59,7 +59,7 @@
   description: A funny rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Clown"
+      stampedName: stamp-component-stamped-name-clown
 
 - type: entity
   name: fake chaplain's rubber stamp
@@ -69,7 +69,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Chaqlain"
+      stampedName: stamp-component-stamped-name-rubber-stamp-chaplain-fake
       stampedColor: "#d70601"
       stampState: "paper_stamp-chaplain"
     - type: Sprite
@@ -80,14 +80,14 @@
   id: RubberStampChaplainFake1
   components:
     - type: Stamp
-      stampedName: "Captain"
+      stampedName: stamp-component-stamped-name-captain
 
 - type: entity
   parent: RubberStampChaplainFake
   id: RubberStampChaplainFake2
   components:
     - type: Stamp
-      stampedName: "Chaplan"
+      stampedName: stamp-component-stamped-name-rubber-stamp-chaplain-fake2
 
 - type: entity
   name: joke chaplain's rubber stamp
@@ -96,7 +96,7 @@
   description: A funny rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Cultist"
+      stampedName: stamp-component-stamped-name-rubber-stamp-chaplain-joke
 
 - type: entity
   name: fake lawyer's rubber stamp
@@ -106,7 +106,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Lawer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-lawyer-fake
       stampedColor: "#496130"
       stampState: "paper_stamp-lawyer-sl"
     - type: Sprite
@@ -119,14 +119,14 @@
   id: RubberStampLawyerFake1
   components:
     - type: Stamp
-      stampedName: "Lawier"
+      stampedName: stamp-component-stamped-name-rubber-stamp-lawyer-fake1
 
 - type: entity
   parent: RubberStampLawyerFake
   id: RubberStampLawyerFake2
   components:
     - type: Stamp
-      stampedName: "Lawyr"
+      stampedName: stamp-component-stamped-name-rubber-stamp-lawyer-fake2
 
 - type: entity
   name: joke lawyer's rubber stamp
@@ -135,7 +135,7 @@
   description: A funny rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Goodman"
+      stampedName: stamp-component-stamped-name-rubber-stamp-lawyer-joke
 
 - type: entity
   name: fake clown's rubber stamp
@@ -145,7 +145,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Cloun"
+      stampedName: stamp-component-stamped-name-rubber-stamp-clown-fake
       stampedColor: "#ff33cc"
       stampState: "paper_stamp-clown"
     - type: Sprite
@@ -156,14 +156,14 @@
   id: RubberStampClownFake1
   components:
     - type: Stamp
-      stampedName: "Klown"
+      stampedName: stamp-component-stamped-name-rubber-stamp-clown-fake1
 
 - type: entity
   parent: RubberStampClownFake
   id: RubberStampClownFake2
   components:
     - type: Stamp
-      stampedName: "Clawn"
+      stampedName: stamp-component-stamped-name-rubber-stamp-clown-fake2
 
 - type: entity
   name: joke clown's rubber stamp
@@ -172,7 +172,7 @@
   description: An extra funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Captain"
+      stampedName: stamp-component-stamped-name-captain
 
 - type: entity
   name: fake chief engineer's rubber stamp
@@ -182,7 +182,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Chief Engimeer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-ce-fake
       stampedColor: "#c69b17"
       stampState: "paper_stamp-ce"
     - type: Sprite
@@ -193,14 +193,14 @@
   id: RubberStampCEFake1
   components:
     - type: Stamp
-      stampedName: "Chef Engineer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-ce-fake1
 
 - type: entity
   parent: RubberStampCEFake
   id: RubberStampCEFake2
   components:
     - type: Stamp
-      stampedName: "Cheif Engineer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-ce-fake2
 
 - type: entity
   name: joke chief engineer's rubber stamp
@@ -209,7 +209,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Chief Looser"
+      stampedName: stamp-component-stamped-name-rubber-stamp-ce-joke
 
 - type: entity
   name: fake chief medical officer's rubber stamp
@@ -219,7 +219,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Chiet Medical Officer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-cmo-fake
       stampedColor: "#33ccff"
       stampState: "paper_stamp-cmo"
     - type: Sprite
@@ -230,14 +230,14 @@
   id: RubberStampCMOFake1
   components:
     - type: Stamp
-      stampedName: "Chief Medicol Officer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-cmo-fake1
 
 - type: entity
   parent: RubberStampCMOFake
   id: RubberStampCMOFake2
   components:
     - type: Stamp
-      stampedName: "Chief Medical Oficer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-cmo-fake2
 
 - type: entity
   name: joke chief medical officer's rubber stamp
@@ -246,7 +246,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Chief Drug Dealer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-cmo-joke
 
 - type: entity
   name: fake head of personnel's rubber stamp
@@ -256,7 +256,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Head of Persons"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hop-fake
       stampedColor: "#6ec0ea"
       stampState: "paper_stamp-hop"
     - type: Sprite
@@ -267,14 +267,14 @@
   id: RubberStampHopFake1
   components:
     - type: Stamp
-      stampedName: "Hed of Personnel"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hop-fake1
 
 - type: entity
   parent: RubberStampHopFake
   id: RubberStampHopFake2
   components:
     - type: Stamp
-      stampedName: "Head of Persommel"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hop-fake2
 
 - type: entity
   name: joke head of personnel's rubber stamp
@@ -283,7 +283,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Head of Tiders"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hop-joke
 
 - type: entity
   name: fake head of security's rubber stamp
@@ -293,7 +293,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Head of Shecurity"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hos-fake
       stampedColor: "#cc0000"
       stampState: "paper_stamp-hos"
     - type: Sprite
@@ -304,14 +304,14 @@
   id: RubberStampHosFake1
   components:
     - type: Stamp
-      stampedName: "Head of Securuty"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hos-fake1
 
 - type: entity
   parent: RubberStampHosFake
   id: RubberStampHosFake2
   components:
     - type: Stamp
-      stampedName: "Head ot Security"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hos-fake2
 
 - type: entity
   name: joke head of security's rubber stamp
@@ -320,7 +320,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Head of Shitcurity"
+      stampedName: stamp-component-stamped-name-rubber-stamp-hos-joke
 
 #Mime is hard to come up with stuff for.
 - type: entity
@@ -331,7 +331,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Mine"
+      stampedName: stamp-component-stamped-name-rubber-stamp-mime-fake
       stampedColor: "#777777"
       stampState: "paper_stamp-mime"
     - type: Sprite
@@ -345,7 +345,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Quatermaster"
+      stampedName: stamp-component-stamped-name-rubber-stamp-qm-fake
       stampedColor: "#a23e3e"
       stampState: "paper_stamp-qm"
     - type: Sprite
@@ -356,14 +356,14 @@
   id: RubberStampQmFake1
   components:
     - type: Stamp
-      stampedName: "Quartermister"
+      stampedName: stamp-component-stamped-name-rubber-stamp-qm-fake1
 
 - type: entity
   parent: RubberStampQmFake
   id: RubberStampQmFake2
   components:
     - type: Stamp
-      stampedName: "Quirtermaster"
+      stampedName: stamp-component-stamped-name-rubber-stamp-qm-fake2
 
 - type: entity
   name: joke quartermaster's rubber stamp
@@ -372,7 +372,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Spesos Slave"
+      stampedName: stamp-component-stamped-name-rubber-stamp-qm-joke
 
 - type: entity
   name: fake research director's rubber stamp
@@ -382,7 +382,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Rasaerch Director"
+      stampedName: stamp-component-stamped-name-rubber-stamp-rd-fake
       stampedColor: "#1f66a0"
       stampState: "paper_stamp-rd"
     - type: Sprite
@@ -393,14 +393,14 @@
   id: RubberStampRdFake1
   components:
     - type: Stamp
-      stampedName: "Rerseach Director"
+      stampedName: stamp-component-stamped-name-rubber-stamp-rd-fake1
 
 - type: entity
   parent: RubberStampRdFake
   id: RubberStampRdFake2
   components:
     - type: Stamp
-      stampedName: "Research Direcfor"
+      stampedName: stamp-component-stamped-name-rubber-stamp-rd-fake2
 
 - type: entity
   name: joke research director's rubber stamp
@@ -409,7 +409,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Mats Gobbler"
+      stampedName: stamp-component-stamped-name-rubber-stamp-rd-joke
 
 #Lost steam around here. Need to come back to it to finish it. 8/31/2026
 - type: entity
@@ -419,7 +419,7 @@
   description: A rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Traitor"
+      stampedName: stamp-component-stamped-name-rubber-stamp-trader-fake
       stampedColor: "#000000"
       stampState: "paper_stamp-trader"
     - type: Sprite
@@ -433,7 +433,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Warben"
+      stampedName: stamp-component-stamped-name-rubber-stamp-warden-fake
       stampedColor: "#5b0000"
       stampState: "paper_stamp-warden"
     - type: Sprite
@@ -473,7 +473,7 @@
   categories: [ DoNotMap ]
   components:
     - type: Stamp
-      stampedName: "Defective"
+      stampedName: stamp-component-stamped-name-rubber-stamp-detective-fake
       stampedColor: "#754d36"
       stampState: "paper_stamp-detective"
     - type: Sprite
@@ -487,7 +487,7 @@
   description: A rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Pschologist"
+      stampedName: stamp-component-stamped-name-rubber-stamp-psychologist-fake
       stampedColor: "#5B97BC"
       stampState: "paper_stamp-psychologist"
     - type: Sprite
@@ -501,7 +501,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Magisrate"
+      stampedName: stamp-component-stamped-name-rubber-stamp-magistrate-fake
       stampedColor: "#FF5297"
       stampState: "paper_stamp-magistrate"
     - type: Sprite
@@ -516,7 +516,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "NamoTrasem Representative"
+      stampedName: stamp-component-stamped-name-rubber-stamp-ntrep-fake
       stampedColor: "#fcc032"
       stampState: "paper_stamp-ntrep"
     - type: Sprite
@@ -531,7 +531,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Internal Attairs Agent"
+      stampedName: stamp-component-stamped-name-rubber-stamp-iaa-fake
       stampedColor: "#33CC33"
       stampState: "paper_stamp-ok"
     - type: Sprite
@@ -546,7 +546,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Blushield Oficer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-bso-fake
       stampedColor: "#004281"
       stampState: "paper_stamp-bso"
     - type: Sprite
@@ -560,7 +560,7 @@
   description: A funny rubber stamp for forging important documents.
   components:
     - type: Stamp
-      stampedName: "Blushit Officer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-bso-joke
 
 
 - type: entity
@@ -571,7 +571,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Brigdemedic"
+      stampedName: stamp-component-stamped-name-rubber-stamp-brigmedic-fake
       stampedColor: "#ae2e33"
       stampState: "paper_stamp-brigmedic"
     - type: Sprite
@@ -586,7 +586,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Guniry Sargnt"
+      stampedName: stamp-component-stamped-name-rubber-stamp-gunnery-sergeant-fake
       stampedColor: "#c4363b"
       stampState: "paper_stamp-gunnerysergeant"
     - type: Sprite
@@ -601,7 +601,7 @@
   suffix: DO NOT MAP
   components:
     - type: Stamp
-      stampedName: "Salvige Lead"
+      stampedName: stamp-component-stamped-name-rubber-stamp-salvage-lead-fake
       stampedColor: "#846433"
       stampState: "paper_stamp-salvagelead"
     - type: Sprite
@@ -615,7 +615,7 @@
   description: A rubber stamp for forging important documents. Hopefully they don't look too closely.
   components:
     - type: Stamp
-      stampedName: "Reporfer"
+      stampedName: stamp-component-stamped-name-rubber-stamp-reporter-fake
       stampedColor: "#4B75FF"
       stampState: "paper_stamp-psychologist"
     - type: Sprite

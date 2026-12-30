@@ -2881,7 +2881,6 @@ entities:
   - uid: 424
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,-0.5
       parent: 2
   - uid: 425
@@ -3002,13 +3001,11 @@ entities:
   - uid: 448
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 9.5,-2.5
       parent: 2
   - uid: 449
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 9.5,-0.5
       parent: 2
 - proto: Gyroscope

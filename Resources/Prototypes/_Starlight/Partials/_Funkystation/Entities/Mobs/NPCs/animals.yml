@@ -65,7 +65,6 @@
     prototype: Bloodsucker
   - type: Damageable
     damageModifierSet: MoffDemonFlesh
-    damageContainer: MoffDemonBiological
   - type: HTN
     blackboard:
       NavClimb: !type:Bool

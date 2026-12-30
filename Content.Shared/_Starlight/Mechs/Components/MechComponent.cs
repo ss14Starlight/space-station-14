@@ -114,6 +114,30 @@ public sealed partial class MechComponent : Component
     public SoundSpecifier? EquipmentSelectSound = new SoundPathSpecifier("/Audio/Machines/quickbeep.ogg");
 
     /// <summary>
+    /// Sound played when a piloted mech turns to another cardinal direction.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? TurnSound;
+
+    /// <summary>
+    /// Minimal time between two <see cref="TurnSound"/> plays.
+    /// </summary>
+    [DataField]
+    public TimeSpan TurnSoundCooldown = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// The earliest time at which <see cref="TurnSound"/> can be played again.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextTurnSound;
+
+    /// <summary>
+    /// Last cardinal direction the mech was facing, used to detect turns.
+    /// </summary>
+    [ViewVariables]
+    public Direction? LastFacing;
+
+    /// <summary>
     /// How much time we should wait between power checks.
     /// </summary>
     [DataField]

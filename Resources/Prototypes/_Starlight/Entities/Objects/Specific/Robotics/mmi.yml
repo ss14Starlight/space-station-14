@@ -54,3 +54,22 @@
     - type: DeviceLinkSink
       ports: [ RemoteControlControllable ]
     - type: LanguageSpeaker
+
+# Already switched on, for chassis that should be joinable as soon as they exist.
+- type: entity
+  parent: PositronicBrain
+  id: PositronicBrainSearching
+  suffix: Searching
+  components:
+    - type: Sprite
+      layers:
+      - state: posibrain-searching
+        map: ["base"]
+    - type: GhostRole
+      name: positronic-brain-role-name
+      description: positronic-brain-role-description
+      rules: ghost-role-information-silicon-rules
+      mindRoles:
+      - MindRoleGhostRoleSilicon
+      job: Borg
+    - type: GhostTakeoverAvailable

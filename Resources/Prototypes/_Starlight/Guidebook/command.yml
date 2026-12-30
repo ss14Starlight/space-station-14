@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: secure-terminal-guide
+  name: guide-entry-sl-secure-terminal-guide
+  text: "/ServerInfo/_Starlight/Guidebook/Command/SecureTerminal.xml"

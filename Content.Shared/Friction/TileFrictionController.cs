@@ -3,7 +3,6 @@ using Content.Shared.CCVar;
 using Content.Shared.Gravity;
 using Content.Shared.Ghost;
 using Content.Shared.Interaction.Components;
-using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
@@ -29,6 +28,7 @@ namespace Content.Shared.Friction
         [Dependency] private SharedMoverController _mover = default!;
         [Dependency] private SharedMapSystem _map = default!;
 
+        [Dependency] private EntityQuery<CanMoveInAirComponent> _canMoveInAirQuery = default!;
         [Dependency] private EntityQuery<TileFrictionModifierComponent> _frictionQuery = default!;
         [Dependency] private EntityQuery<PullerComponent> _pullerQuery = default!;
         [Dependency] private EntityQuery<PullableComponent> _pullableQuery = default!;
@@ -74,8 +74,8 @@ namespace Content.Shared.Friction
                 float friction;
 
                 // If we're not touching the ground, don't use tileFriction.
-                // TODO: Make IsWeightless event-based; we already have grid traversals tracked so just raise events
-                if (body.BodyStatus == BodyStatus.InAir || _gravity.IsWeightless(uid) || !xform.Coordinates.IsValid(EntityManager))
+                if (body.BodyStatus != BodyStatus.OnGround && !_canMoveInAirQuery.HasComp(uid)
+                    || _gravity.IsWeightless(uid) || !xform.Coordinates.IsValid(EntityManager))
                     friction = xform.GridUid == null || !_gridQuery.HasComp(xform.GridUid) ? _offGridDamping : _airDamping;
                 else
                     friction = _frictionModifier * GetTileFriction(uid, body, xform);

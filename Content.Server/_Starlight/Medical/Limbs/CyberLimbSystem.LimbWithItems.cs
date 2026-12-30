@@ -73,6 +73,7 @@ public sealed partial class CyberLimbSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.Sound, args.Performer);
 
         Dirty(ent);
+        args.Handled = true;
     }
 
     private void OnCyberneticsDisrupted(Entity<LimbItemDeployerComponent> ent, ref CyberneticDisruptionEvent args)

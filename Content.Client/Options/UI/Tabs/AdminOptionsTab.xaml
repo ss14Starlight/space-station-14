@@ -51,6 +51,9 @@
                         <sui:OptionSlider Name="OverlayMergeDistanceSlider" Title="{Loc 'ui-options-admin-overlay-merge-distance'}" />
                         <sui:OptionSlider Name="OverlayGhostFadeSlider" Title="{Loc 'ui-options-admin-overlay-ghost-fade-distance'}" />
                         <sui:OptionSlider Name="OverlayGhostHideSlider" Title="{Loc 'ui-options-admin-overlay-ghost-hide-distance'}" />
+                        <Label Text="{Loc 'ui-options-admin-strip-overlay-title'}"
+                            StyleClasses="LabelKeyText"/>
+                        <CheckBox Name="EnableAdminStripOverlayDefault" Text="{Loc 'ui-options-admin-strip-overlay-setting'}" />
                     </BoxContainer>
                 </PanelContainer>
             </BoxContainer>

@@ -1,0 +1,5 @@
+- type: !PartialOnly noiseChannel
+  id: Temperature
+  fractalType: None
+  frequency: 0.007
+  inputMultiplier: 1

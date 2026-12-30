@@ -77,8 +77,8 @@
     containers: [machine_parts, machine_board, entity_storage]
   - type: Damageable
     damageModifierSet: Metallic
-  #- type: Injurable # Starlight, don't have this pr yet
-    damageContainer: Inorganic # Starlight
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:

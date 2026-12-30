@@ -60,11 +60,10 @@ public sealed partial class PhysicsReportSystem : EntitySystem
 
     private static readonly ResPath _reportDir = new("/physics_reports");
 
-    private EntityQuery<MapComponent> _mapQuery;
-    private EntityQuery<MapGridComponent> _gridQuery;
-    private EntityQuery<MetaDataComponent> _metaQuery;
-    private EntityQuery<JointComponent> _jointQuery;
-    private EntityQuery<DungeonAtlasTemplateComponent> _atlasQuery;
+    [Dependency] private EntityQuery<MapComponent> _mapQuery = default!;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
+    [Dependency] private EntityQuery<JointComponent> _jointQuery = default!;
+    [Dependency] private EntityQuery<DungeonAtlasTemplateComponent> _atlasQuery = default!;
 
     private readonly Dictionary<string, double> _tick = new();
     private readonly List<(long Start, long End, bool Pre)> _solveRanges = new();
@@ -79,12 +78,6 @@ public sealed partial class PhysicsReportSystem : EntitySystem
 
         // Probe and snapshot right before physics.
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
-
-        _mapQuery = GetEntityQuery<MapComponent>();
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-        _metaQuery = GetEntityQuery<MetaDataComponent>();
-        _jointQuery = GetEntityQuery<JointComponent>();
-        _atlasQuery = GetEntityQuery<DungeonAtlasTemplateComponent>();
 
         SubscribeLocalEvent<PhysicsWakeEvent>(OnWake);
         SubscribeLocalEvent<StartCollideEvent>(OnStartCollide);
@@ -388,12 +381,12 @@ public sealed partial class PhysicsReportSystem : EntitySystem
         {
             var gridMap = GetMapStats(s, gridXform.MapUid);
             gridMap.Grids++;
-            gridMap.GridName ??= _metaQuery.TryComp(gridUid, out var gridMeta) ? gridMeta.EntityName : null;
+            gridMap.GridName ??= TryComp(gridUid, out MetaDataComponent? gridMeta) ? gridMeta.EntityName : null;
             s.Grids++;
         }
     }
 
-    private bool IsPaused(EntityUid uid) => _metaQuery.TryComp(uid, out var meta) && meta.EntityPaused;
+    private bool IsPaused(EntityUid uid) => TryComp(uid, out MetaDataComponent? meta) && meta.EntityPaused;
 
     private MapStats GetMapStats(Session s, EntityUid? mapUid)
     {
@@ -402,7 +395,7 @@ public sealed partial class PhysicsReportSystem : EntitySystem
             return stats;
 
         stats = new MapStats { Uid = mapUid };
-        if (mapUid is { } uid && _metaQuery.TryComp(uid, out var meta))
+        if (mapUid is { } uid && TryComp(uid, out MetaDataComponent? meta))
         {
             stats.MapName = meta.EntityName;
             stats.Paused = meta.EntityPaused;
@@ -421,7 +414,7 @@ public sealed partial class PhysicsReportSystem : EntitySystem
         if (_mapQuery.HasComp(uid))
             return "(map)";
 
-        return _metaQuery.TryComp(uid, out var meta)
+        return TryComp(uid, out MetaDataComponent? meta)
             ? meta.EntityPrototype?.ID ?? "(no prototype)"
             : "(deleted)";
     }

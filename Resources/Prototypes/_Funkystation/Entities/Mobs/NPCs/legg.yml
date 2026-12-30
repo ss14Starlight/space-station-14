@@ -41,7 +41,7 @@
   - type: ZombieImmune
   - type: Climbing
   - type: Damageable
-  #- type: Injurable # Starlight, no Injurable component for now
+  - type: Injurable
     damageContainer: Biological
   - type: Destructible
     thresholds:

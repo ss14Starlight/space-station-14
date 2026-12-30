@@ -20,7 +20,7 @@ public sealed partial class PaperVisualsComponent : Component
     ///     the PatchMargin in a <code>StyleBoxTexture</code>
     /// </summary>
     [DataField]
-    public Thickness BackgroundPatchMargin;
+    public Thickness BackgroundPatchMargin; // Starlight
 
     /// <summary>
     ///     Modulate the background image by this color. Can be used to add colorful
@@ -57,7 +57,7 @@ public sealed partial class PaperVisualsComponent : Component
     ///     Any additional margin to add around the header
     /// </summary>
     [DataField]
-    public Thickness HeaderMargin;
+    public Thickness HeaderMargin; // Starlight
 
     /// <summary>
     /// A path to an image which will be used as a footer on the paper
@@ -75,7 +75,7 @@ public sealed partial class PaperVisualsComponent : Component
     /// Any additional margin to add around the footer
     /// </summary>
     [DataField]
-    public Thickness FooterMargin;
+    public Thickness FooterMargin; // Starlight
 
     /// <summary>
     ///     Path to an image to use as the background to the "content" of the paper
@@ -96,7 +96,7 @@ public sealed partial class PaperVisualsComponent : Component
     ///     An additional margin around the content (including header)
     /// </summary>
     [DataField]
-    public Thickness ContentMargin;
+    public Thickness ContentMargin; // Starlight
 
     /// <summary>
     ///     The number of lines that the content image represents. The
@@ -112,7 +112,7 @@ public sealed partial class PaperVisualsComponent : Component
     ///     can still use markup to override color for subsections.
     /// </summary>
     [DataField]
-    public Color? DefaultTextColor;
+    public Color? DefaultTextColor; // Starlight
 
     /// <summary>
     ///     This can enforce that your paper has a limited area to write in.

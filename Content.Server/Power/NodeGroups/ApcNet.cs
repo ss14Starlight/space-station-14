@@ -24,7 +24,7 @@ namespace Content.Server.Power.NodeGroups
     [UsedImplicitly]
     public sealed partial class ApcNet : BasePowerNet<IApcNet>, IApcNet
     {
-        [ViewVariables] public readonly List<ApcComponent> Apcs = new();
+        [ViewVariables] public readonly List<Entity<ApcComponent>> Apcs = new(); // Starlight
         [ViewVariables] public readonly List<ApcPowerProviderComponent> Providers = new();
 
         //Debug property
@@ -53,7 +53,7 @@ namespace Content.Server.Power.NodeGroups
                 netBattery.NetworkBattery.LinkedNetworkDischarging = default;
 
             QueueNetworkReconnect();
-            Apcs.Add(apc);
+            Apcs.Add((uid, apc)); // Starlight
         }
 
         public void RemoveApc(EntityUid uid, ApcComponent apc)
@@ -62,7 +62,7 @@ namespace Content.Server.Power.NodeGroups
                 netBattery.NetworkBattery.LinkedNetworkDischarging = default;
 
             QueueNetworkReconnect();
-            Apcs.Remove(apc);
+            Apcs.Remove((uid, apc)); // Starlight
         }
 
         public void AddPowerProvider(ApcPowerProviderComponent provider)

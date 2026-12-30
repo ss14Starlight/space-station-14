@@ -55,8 +55,7 @@ public sealed partial class PhysicsAwakeMetricsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    private EntityQuery<MapGridComponent> _gridQuery;
-    private EntityQuery<MetaDataComponent> _metaQuery;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
     private readonly List<Entity<PhysicsComponent, TransformComponent>> _pending = new();
     private HashSet<EntityUid> _previous = new();
@@ -79,9 +78,6 @@ public sealed partial class PhysicsAwakeMetricsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-        _metaQuery = GetEntityQuery<MetaDataComponent>();
 
         Subs.CVar(_cfg, CVars.MetricsEnabled, value => _metricsEnabled = value, true);
         Subs.CVar(_cfg, StarlightCCVars.PhysicsAwakeMetricsInterval, value => _interval = value, true);
@@ -147,7 +143,7 @@ public sealed partial class PhysicsAwakeMetricsSystem : EntitySystem
             _counts.Awake++;
 
             // Paused bodies are never solved, so only their count is meaningful.
-            if (_metaQuery.TryComp(uid, out var meta) && meta.EntityPaused)
+            if (TryComp(uid, out MetaDataComponent? meta) && meta.EntityPaused)
             {
                 _counts.Paused++;
                 continue;

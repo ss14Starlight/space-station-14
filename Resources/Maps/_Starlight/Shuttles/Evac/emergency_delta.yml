@@ -6225,19 +6225,16 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -13.5,3.5
   - uid: 869
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: 1.5,3.5
   - uid: 870
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -11.5,3.5
 - proto: Gyroscope
   entities:

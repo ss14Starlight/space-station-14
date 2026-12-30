@@ -24,9 +24,6 @@
   suffix: Full
   components:
   - type: Material
-#  - type: PhysicalComposition
-#    materialComposition:
-#      Gold: 100 sdasdasdasdasdadasdsadasdasdsadasd
   - type: Stack
     stackType: Abyssium
     baseLayer: base
@@ -42,14 +39,6 @@
   - type: Item
     heldPrefix: abyssium
   - type: Appearance
-#  - type: Extractable
-#    grindableSolutionName: gold
-#  - type: SolutionContainerManager
-#    solutions:
-#      gold:
-#        reagents:
-#        - ReagentId: Gold
-#          Quantity: 10
 
 - type: entity
   parent: IngotAbyssium

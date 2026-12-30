@@ -24,8 +24,9 @@
     - id: FoodMeatHuman
       amount: 5
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoLagomorph
+  - type: Injurable
+    damageContainer: Hybrid
   - type: Body
     prototype: NeoLagomorph
     requiredLegs: 2

@@ -22,9 +22,7 @@ public sealed partial class BeamSystem : SharedBeamSystem
 
         if (TryComp<SpriteComponent>(beam, out var sprites))
         {
-            _sprite.SetRotation((beam, sprites), args.UserAngle);
-
-            if (args.BodyState != null && Prototype(beam)?.ID == "Lightning")
+            if (args.BodyState != null)
             {
                 _sprite.LayerSetRsiState((beam, sprites), 0, args.BodyState);
                 sprites.LayerSetShader(0, args.Shader);

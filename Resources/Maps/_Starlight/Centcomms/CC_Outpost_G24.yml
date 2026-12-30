@@ -29551,7 +29551,6 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -30.5,8.5
   - uid: 4736
     components:
@@ -29572,7 +29571,6 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -28.5,12.5
   - uid: 4740
     components:
@@ -29583,13 +29581,11 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -32.5,8.5
   - uid: 4742
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -31.5,8.5
   - uid: 4743
     components:

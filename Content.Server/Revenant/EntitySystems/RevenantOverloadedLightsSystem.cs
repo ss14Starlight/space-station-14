@@ -12,19 +12,5 @@ public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverl
     [Dependency] private BeamSystem _beam = default!;
 
     protected override void OnZap(Entity<RevenantOverloadedLightsComponent> lights)
-    {
-        var component = lights.Comp;
-        if (component.Target == null)
-            return;
-
-        var lxform = Transform(lights);
-        if (!TryComp(component.Target.Value, out TransformComponent? txform)) return; // Starlight-edit: target may be deleted before the zap
-
-        if (!lxform.Coordinates.TryDistance(EntityManager, txform.Coordinates, out var distance))
-            return;
-        if (distance > component.ZapRange)
-            return;
-
-        _beam.TryCreateBeam(lights, component.Target.Value, component.ZapBeamEntityId);
-    }
+        => ZapNearbyMobs(lights); // Starlight-edit: SS13 behavior
 }

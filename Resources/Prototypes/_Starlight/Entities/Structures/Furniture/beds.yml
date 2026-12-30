@@ -32,20 +32,12 @@
     needsHands: false
   - type: Damageable
     damageModifierSet: Inflatable
+  - type: Injurable
     damageContainer: Inorganic
   - type: PlaceableSurface
     placeCentered: true
   - type: Destructible
     thresholds:
-    - trigger: # Excess damage, don't spawn entities
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WeakHit
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
         damage: 75

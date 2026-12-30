@@ -18,15 +18,6 @@
       thresholds:
       - trigger:
           !type:DamageTrigger
-          damage: 600
-        behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalSlam
-      - trigger:
-          !type:DamageTrigger
           damage: 400
         behaviors:
         - !type:PlaySoundBehavior
@@ -55,8 +46,9 @@
             params:
               volume: -6
     - type: Damageable
-      damageContainer: StructuralInorganic
       damageModifierSet: StructuralMetallicStrong
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: Appearance
     - type: DamageVisuals
       thresholds: [0, 150, 300]

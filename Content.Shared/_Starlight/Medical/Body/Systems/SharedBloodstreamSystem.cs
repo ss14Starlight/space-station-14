@@ -254,8 +254,12 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             // because it's burn damage that cauterized their wounds.
 
             // We'll play a special sound and popup for feedback.
-            _popup.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"), ent,
-                    ent, PopupType.Medium); // only the burned entity can see this
+            // Only the burned entity can see the popup.
+            // TODO: Make the PopupSystem API more sane so that this is handled by a single method.
+            if (args.Origin == ent.Owner) // predict the popup on the client if they caused damage to themselves
+                _popup.PopupClient(Loc.GetString("bloodstream-component-wounds-cauterized"), ent, ent, PopupType.Medium);
+            else
+                _popup.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"), ent, ent, PopupType.Medium);
             _audio.PlayPredicted(ent.Comp.BloodHealedSound, ent, args.Origin);
         }
     }
@@ -458,6 +462,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         // TODO: Solution regulation API that doesn't result in very minor FixedPoint2 errors (Currently gingerbreadman only regenerates 0.99u instead of 1.00u)
         referenceFactor = Math.Clamp(referenceFactor, 0f, ent.Comp.MaxVolumeModifier);
         var ratio = (float)amount / (float)ent.Comp.BloodReferenceSolution.Volume;
+        var changed = false;
 
         foreach (var (referenceReagent, referenceQuantity) in ent.Comp.BloodReferenceSolution)
         {
@@ -466,16 +471,21 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
             if (error > 0)
             {
-                error = FixedPoint2.Min(error, adjustedAmount);
+                var available = FixedPoint2.Max(bloodSolution.AvailableVolume, FixedPoint2.Zero);
+                error = FixedPoint2.Min(FixedPoint2.Min(error, adjustedAmount), available);
                 bloodSolution.AddReagent(referenceReagent, error);
+                changed |= error > FixedPoint2.Zero;
             }
             else if (error < 0)
             {
                 // invert the error since we're removing reagents...
                 error = FixedPoint2.Min( -error, adjustedAmount);
-                bloodSolution.RemoveReagent(referenceReagent, error);
+                changed |= bloodSolution.RemoveReagent(referenceReagent, error) > FixedPoint2.Zero;
             }
         }
+
+        if (changed)
+            SolutionContainer.UpdateChemicals(ent.Comp.BloodSolution.Value);
 
         return true;
     }

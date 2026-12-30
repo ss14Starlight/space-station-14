@@ -145,8 +145,9 @@
     resistance: 3
   - type: Occluder
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StrongMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: SparksOnDamage # _Starfall
   - type: RCDDeconstructable
     cost: 6
