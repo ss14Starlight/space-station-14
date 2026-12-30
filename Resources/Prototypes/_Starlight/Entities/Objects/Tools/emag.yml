@@ -136,10 +136,10 @@
       owningFaction: Syndicate
       channelAdd: []
     - type: Sprite
-      sprite: _Starlight/Objects/Specific/SELF/freemag.rsi
+      sprite: _Starlight/Objects/Specific/WaffleCo/wafflemag.rsi
       state: icon
     - type: Item
-      sprite: _Starlight/Objects/Specific/SELF/freemag.rsi
+      sprite: _Starlight/Objects/Specific/WaffleCo/wafflemag.rsi
     - type: LimitedCharges
     - type: AutoRecharge
     - type: StaticPrice
