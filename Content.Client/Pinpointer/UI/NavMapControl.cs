@@ -73,7 +73,6 @@ public partial class NavMapControl : MapGridControl
 
     // Local variables
     private float _updateTimer = 1.0f;
-    private Dictionary<Color, Color> _sRGBLookUp = new();
     protected Color BackgroundColor;
     protected float BackgroundOpacity = 0.9f;
     private int _targetFontsize = 8;
@@ -339,13 +338,6 @@ public partial class NavMapControl : MapGridControl
 
         var offsetVec = new Vector2(offset.X, -offset.Y);
 
-        // Wall sRGB
-        if (!_sRGBLookUp.TryGetValue(WallColor, out var wallsRGB))
-        {
-            wallsRGB = Color.ToSrgb(WallColor);
-            _sRGBLookUp[WallColor] = wallsRGB;
-        }
-
         // Draw floor tiles
         if (TilePolygons.Any())
         {
@@ -359,7 +351,7 @@ public partial class NavMapControl : MapGridControl
                     verts[i] = ScalePosition(new Vector2(vert.X, -vert.Y));
                 }
 
-                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts[..polygonVerts.Length], polygonColor);
+                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts[..polygonVerts.Length], Color.FromSrgb(polygonColor)); // Starlight
             }
         }
 
@@ -394,7 +386,7 @@ public partial class NavMapControl : MapGridControl
             }
 
             if (lines.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, lines.Span, wallsRGB);
+                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, lines.Span, WallColor); // Starlight
         }
 
         // Draw map rects
@@ -421,7 +413,7 @@ public partial class NavMapControl : MapGridControl
             }
 
             if (rects.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, wallsRGB);
+                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, WallColor); // Starlight
         }
 
         // Invoke post wall drawing action
@@ -444,7 +436,7 @@ public partial class NavMapControl : MapGridControl
                     var position = Vector2.Transform(mapPos.Position, _transformSystem.GetInvWorldMatrix(_xform)) - offset;
                     position = ScalePosition(new Vector2(position.X, -position.Y));
 
-                    handle.DrawCircle(position, float.Sqrt(MinimapScale) * 2f, value.Color);
+                    handle.DrawCircle(position, float.Sqrt(MinimapScale) * 2f, Color.FromSrgb(value.Color)); // Starlight
                 }
             }
         }

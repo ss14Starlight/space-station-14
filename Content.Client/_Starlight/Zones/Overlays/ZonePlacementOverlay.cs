@@ -132,7 +132,7 @@ public sealed class ZonePlacementOverlay : Robust.Client.Graphics.Overlay
             Clip(_clipB, _clipA, p => high - layout.Diagonal(p));
 
             if (_clipA.Count >= 3)
-                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, _clipA, RoomColour(view, room, band).WithAlpha(RoomFillAlpha));
+                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, _clipA, Color.FromSrgb(RoomColour(view, room, band).WithAlpha(RoomFillAlpha)));
         }
     }
 
@@ -185,7 +185,7 @@ public sealed class ZonePlacementOverlay : Robust.Client.Graphics.Overlay
 
                 foreach (var circle in set.Circles)
                 {
-                    handle.DrawCircle(circle.Center, circle.Radius, color.WithAlpha(FillAlpha));
+                    handle.DrawCircle(circle.Center, circle.Radius, Color.FromSrgb(color.WithAlpha(FillAlpha)));
                     handle.DrawCircle(circle.Center, circle.Radius, color, false);
                 }
             }

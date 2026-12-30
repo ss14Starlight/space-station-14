@@ -127,7 +127,7 @@ namespace Content.Client.Power
             var gridLinesEquatorial = 8;
 
             // Draw base
-            handle.DrawCircle(new Vector2(point, point), RadiusCircle + 1, fakeAA);
+            handle.DrawCircle(new Vector2(point, point), RadiusCircle + 1, Color.FromSrgb(fakeAA)); // Starlight
             handle.DrawCircle(new Vector2(point, point), RadiusCircle, Color.Black);
 
             // Draw grid lines

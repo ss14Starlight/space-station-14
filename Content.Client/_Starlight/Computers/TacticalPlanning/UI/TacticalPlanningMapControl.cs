@@ -299,7 +299,7 @@ public sealed class TacticalPlanningMapControl : NavMapControl
             var center = ToScreen(points[0], offset);
             if (selected)
                 handle.DrawCircle(center, 9f, Color.White);
-            handle.DrawCircle(center, 6f, color);
+            handle.DrawCircle(center, 6f, Color.FromSrgb(color));
             return;
         }
 

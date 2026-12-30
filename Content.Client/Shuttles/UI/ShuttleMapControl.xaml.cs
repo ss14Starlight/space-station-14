@@ -298,7 +298,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
             var adjustedPos = Vector2.Transform(mapCoords.Position, matty);
             var localPos = ScalePosition(adjustedPos with { Y = -adjustedPos.Y});
-            handle.DrawCircle(localPos, exclusion.Range * MinimapScale, exclusionColor.WithAlpha(0.05f));
+            handle.DrawCircle(localPos, exclusion.Range * MinimapScale, Color.FromSrgb(exclusionColor.WithAlpha(0.05f))); // Starlight
             handle.DrawCircle(localPos, exclusion.Range * MinimapScale, exclusionColor, filled: false);
 
             _viewportExclusions.Add(exclusion);
@@ -385,12 +385,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         // really only affects forks with lots of grids.
         foreach (var (color, sendVerts) in _verts)
         {
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, sendVerts, color.WithAlpha(0.05f));
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, sendVerts, Color.FromSrgb(color.WithAlpha(0.05f))); // Starlight
         }
 
         foreach (var (color, sendEdges) in _edges)
         {
-            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, color);
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, Color.FromSrgb(color)); // Starlight
         }
 
         foreach (var (color, sendStrings) in _strings)
@@ -446,7 +446,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                     // Draw FTL buffer around the mouse.
                     var ourFTLBuffer = _shuttles.GetFTLBufferRange(_shuttleEntity.Value, grid);
                     ourFTLBuffer *= MinimapScale;
-                    handle.DrawCircle(mouseLocalPos, ourFTLBuffer, Color.Magenta.WithAlpha(0.01f));
+                    handle.DrawCircle(mouseLocalPos, ourFTLBuffer, Color.FromSrgb(Color.Magenta.WithAlpha(0.01f))); // Starlight
                     handle.DrawCircle(mouseLocalPos, ourFTLBuffer, Color.Magenta, filled: false);
 
                     // Draw line from our shuttle to target
@@ -456,8 +456,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                     // Draw shuttle pre-vis
                     var mouseVerts = GetMapObject(mouseLocalPos, _ftlAngle, scale: MinimapScale);
 
-                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, mouseVerts.Span, color.WithAlpha(0.05f));
-                    handle.DrawPrimitives(DrawPrimitiveTopology.LineLoop, mouseVerts.Span, color);
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, mouseVerts.Span, Color.FromSrgb(color.WithAlpha(0.05f))); // Starlight
+                    handle.DrawPrimitives(DrawPrimitiveTopology.LineLoop, mouseVerts.Span, Color.FromSrgb(color)); // Starlight
 
                     // Draw a notch indicating direction.
                     var ftlLength = GetMapObjectRadius() + 16f;

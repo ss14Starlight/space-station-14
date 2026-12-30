@@ -55,7 +55,7 @@ public sealed partial class AlignRPDAtmosPipeLayers : PlacementMode
     public AtmosPipeLayer CurrentLayer { get; private set; } = AtmosPipeLayer.Primary;
     private EntityUid? _lastLayerEntity;
     private AtmosPipeLayer? _lastSentLayer;
-    private readonly Color _guideColor = new(0, 0, 0.5785f);
+    private readonly Color _guideColor = Color.FromSrgb(new(0, 0, 0.5785f));
 
     public AlignRPDAtmosPipeLayers(PlacementSystem pMan) : base(pMan)
     {

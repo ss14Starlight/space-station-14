@@ -339,7 +339,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             {
                 var consolePositionWorld = _transform.GetWorldPosition((EntityUid)_consoleEntity);
                 var p = Vector2.Transform(consolePositionWorld, worldToShuttle * shuttleToView);
-                handle.DrawCircle(p, 5, Color.ToSrgb(Color.Cyan), true);
+                handle.DrawCircle(p, 5, Color.Cyan, true); // Starlight
             }
         }
 
@@ -374,7 +374,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                     continue;
                 }
 
-                var color = Color.ToSrgb(state.HighlightedColor);
+                var color = state.HighlightedColor; // Starlight
 
                 var verts = new[]
                 {
@@ -401,10 +401,10 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         var v1 = center + new Vector2(-s * 0.65f, s * 0.5f); // bottom-left
         var v2 = center + new Vector2(s * 0.65f, s * 0.5f);  // bottom-right
         var verts = new[] { v0, v1, v2 };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.85f));
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, Color.FromSrgb(color.WithAlpha(0.85f))); // Starlight
         // Outline
         var outline = new[] { v0, v1, v2, v0 };
-        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, outline, color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, outline, Color.FromSrgb(color)); // Starlight
     }
 
     // _Starlight
@@ -415,7 +415,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     {
         const float BaseRadius = 5f;
         var r = BaseRadius * scale;
-        handle.DrawCircle(center, r, color.WithAlpha(0.85f));
+        handle.DrawCircle(center, r, Color.FromSrgb(color.WithAlpha(0.85f)));
         handle.DrawCircle(center, r, color, false);  // outline
     }
 
@@ -432,9 +432,9 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         var br = center + new Vector2(h, h);
         var bl = center + new Vector2(-h, h);
         var verts = new[] { tl, tr, br, bl };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.85f));
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, Color.FromSrgb(color.WithAlpha(0.85f)));
         var outline = new[] { tl, tr, br, bl, tl };
-        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, outline, color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, outline, Color.FromSrgb(color));
     }
 
     private Vector2 InverseScalePosition(Vector2 value)

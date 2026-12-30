@@ -284,7 +284,7 @@ public sealed partial class TacticalVisorOverlay
     {
         if (direction.LengthSquared() < 0.01f)
         {
-            screen.DrawCircle(center, 2 * scale, color);
+            screen.DrawCircle(center, 2 * scale, Color.FromSrgb(color));
             return;
         }
 

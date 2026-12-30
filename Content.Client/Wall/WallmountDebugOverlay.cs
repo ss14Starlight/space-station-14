@@ -53,6 +53,6 @@ public sealed partial class WallmountDebugOverlay : Overlay
             verts[i + 1] = position + pos * radius;
         }
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, Color.Green.WithAlpha(0.5f));
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, Color.FromSrgb(Color.Green.WithAlpha(0.5f))); // Starlight
     }
 }

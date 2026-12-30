@@ -41,11 +41,11 @@ public sealed class AmbientSoundOverlay : Overlay
             {
                 if (_ambient.IsActive((ent, ambientSound)))
                 {
-                    worldHandle.DrawCircle(xformSystem.GetWorldPosition(xform), Size, Color.LightGreen.WithAlpha(Alpha * 2f));
+                    worldHandle.DrawCircle(xformSystem.GetWorldPosition(xform), Size, Color.FromSrgb(Color.LightGreen.WithAlpha(Alpha * 2f))); // Starlight
                 }
                 else
                 {
-                    worldHandle.DrawCircle(xformSystem.GetWorldPosition(xform), Size, Color.Orange.WithAlpha(Alpha));
+                    worldHandle.DrawCircle(xformSystem.GetWorldPosition(xform), Size, Color.FromSrgb(Color.Orange.WithAlpha(Alpha))); // Starlight
                 }
             }
             else

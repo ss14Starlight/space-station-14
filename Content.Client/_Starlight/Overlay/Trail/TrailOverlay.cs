@@ -168,7 +168,7 @@ public sealed class TrailOverlay : Robust.Client.Graphics.Overlay
             }
         }
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _verts.ToArray(), baseColor);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _verts.ToArray(), Color.FromSrgb(baseColor));
 
         if (shader != null)
             handle.UseShader(null);

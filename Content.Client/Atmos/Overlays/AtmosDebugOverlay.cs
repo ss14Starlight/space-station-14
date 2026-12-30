@@ -170,7 +170,7 @@ public sealed partial class AtmosDebugOverlay : Overlay
             handle.DrawCircle(tileCentre, 0.15f, Color.Yellow);
 
         if (data.MapAtmosphere)
-            handle.DrawCircle(tileCentre, 0.1f, Color.Orange);
+            handle.DrawCircle(tileCentre, 0.1f, Color.FromSrgb(Color.Orange)); // Starlight
 
         if (data.NoGrid)
             handle.DrawCircle(tileCentre, 0.05f, Color.Black);

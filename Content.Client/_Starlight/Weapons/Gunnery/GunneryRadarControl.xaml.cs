@@ -367,7 +367,7 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
             const float CH = 6f;
             handle.DrawLine(cursor - new Vector2(CH, 0), cursor + new Vector2(CH, 0), aimColor);
             handle.DrawLine(cursor - new Vector2(0, CH), cursor + new Vector2(0, CH), aimColor);
-            handle.DrawCircle(cursor, CH, aimColor.WithAlpha(0.25f));
+            handle.DrawCircle(cursor, CH, Color.FromSrgb(aimColor.WithAlpha(0.25f)));
 
             // Coordinate readout just above the crosshair.
             var worldTarget = ScreenToWorld(cursor);
@@ -483,14 +483,14 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
         const float S = 7f;
         var s = S * scale;
         var verts = new Vector2[] { center + new Vector2(0, -s), center + new Vector2(-s * 0.65f, s * 0.5f), center + new Vector2(s * 0.65f, s * 0.5f) };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, color.WithAlpha(0.85f));
-        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { verts[0], verts[1], verts[2], verts[0] }, color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, Color.FromSrgb(color.WithAlpha(0.85f)));
+        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { verts[0], verts[1], verts[2], verts[0] }, Color.FromSrgb(color));
     }
 
     private static void DrawBlipCircle(DrawingHandleScreen handle, Vector2 center, Color color, float scale)
     {
         var r = 5f * scale;
-        handle.DrawCircle(center, r, color.WithAlpha(0.85f));
+        handle.DrawCircle(center, r, Color.FromSrgb(color.WithAlpha(0.85f)));
         handle.DrawCircle(center, r, color, false);
     }
 
@@ -498,8 +498,8 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
     {
         var h = 5f * scale;
         var verts = new Vector2[] { center + new Vector2(-h, -h), center + new Vector2(h, -h), center + new Vector2(h, h), center + new Vector2(-h, h) };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, color.WithAlpha(0.85f));
-        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { verts[0], verts[1], verts[2], verts[3], verts[0] }, color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, Color.FromSrgb(color.WithAlpha(0.85f)));
+        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { verts[0], verts[1], verts[2], verts[3], verts[0] }, Color.FromSrgb(color));
     }
 
     /// <summary>Draws a filled diamond (rotated square) — used for cannon blips.</summary>
@@ -511,7 +511,7 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
         var bottom = center + new Vector2(0, h);
         var left   = center + new Vector2(-h, 0);
         var verts  = new Vector2[] { top, right, bottom, left };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, color.WithAlpha(0.80f));
-        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { top, right, bottom, left, top }, color);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, (ReadOnlySpan<Vector2>)verts, Color.FromSrgb(color.WithAlpha(0.80f)));
+        handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, (ReadOnlySpan<Vector2>)new Vector2[] { top, right, bottom, left, top }, Color.FromSrgb(color));
     }
 }
