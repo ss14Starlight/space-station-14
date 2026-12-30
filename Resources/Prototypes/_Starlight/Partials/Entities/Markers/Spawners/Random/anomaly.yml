@@ -9,3 +9,11 @@
         # don't dilute the pool with a flesh anomaly variant
         - !CombineIndex:3 id: RandomFleshAnomalySpawner
         - id: AnomalyBanana
+
+- type: !PartialOnly entity
+  id: RandomAnomalyInjectorSpawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: CosmicAnomalyTrap
