@@ -2,14 +2,12 @@
   id: TaikoInstrument
   components:
   - type: Instrument
-    program: 7
-    bank: 100 # Defined in space-station-14.sf2
+    program: 116
     allowPercussion: true
 
 - type: !PartialOnly entity
   id: TomDrumsInstrument
   components:
   - type: Instrument
-    program: 7
-    bank: 100 # Defined in space-station-14.sf2
+    program: 117
     allowPercussion: true
