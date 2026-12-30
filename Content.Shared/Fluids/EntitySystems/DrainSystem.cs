@@ -56,10 +56,8 @@ public sealed partial class DrainSystem : EntitySystem
     }
 
     private void OnDrainMapInit(Entity<DrainComponent> ent, ref MapInitEvent args)
-    {
-        // Randomise puddle drains so roundstart ones don't all dump at the same time.
-        ent.Comp.NextUpdate = _timing.CurTime + _random.Next(ent.Comp.DrainInterval); // Starlight-edit: removed Dirty
-    }
+    // Randomise puddle drains so roundstart ones don't all dump at the same time.
+    => ent.Comp.NextUpdate = _timing.CurTime + _random.Next(ent.Comp.DrainInterval); // Starlight-edit: removed Dirty
 
     private void AddEmptyVerb(Entity<DrainComponent> ent, ref GetVerbsEvent<Verb> args)
     {
