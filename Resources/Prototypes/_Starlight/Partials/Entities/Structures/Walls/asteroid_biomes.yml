@@ -1,0 +1,29 @@
+- type: !PartialOnly entity
+  id: WallRockGibtonite
+  components:
+  - type: !Remove Gatherable
+
+- type: !PartialOnly entity
+  id: WallRockBasaltGibtonite
+  components:
+  - type: !Remove Gatherable
+
+- type: !PartialOnly entity
+  id: WallRockSnowGibtonite
+  components:
+  - type: !Remove Gatherable
+
+- type: !PartialOnly entity
+  id: WallRockSandGibtonite
+  components:
+  - type: !Remove Gatherable
+
+- type: !PartialOnly entity
+  id: WallRockChromiteGibtonite
+  components:
+  - type: !Remove Gatherable
+
+- type: !PartialOnly entity
+  id: WallRockAndesiteGibtonite
+  components:
+  - type: !Remove Gatherable

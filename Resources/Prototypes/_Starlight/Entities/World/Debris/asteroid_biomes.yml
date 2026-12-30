@@ -6,8 +6,8 @@
   components:
     - type: MapGrid
     - type: BlobFloorPlanBuilder
-      radius: 12
-      floorPlacements: 36
+      radius: 30
+      floorPlacements: 140
 
 - type: entity
   id: BaseIronrockDebris
@@ -499,7 +499,7 @@
 - type: entity
   id: ChromiteDebrisLargeRich
   parent: BaseChromiteDebrisRich
-  name: large barren chromite debris
+  name: large rich chromite debris
   categories: [ HideSpawnMenu ]
   components:
     - type: MapGrid
@@ -1522,7 +1522,7 @@
 - type: entity
   id: ConglomerateDebrisLargeRich
   parent: BaseConglomerateDebrisRich
-  name: large conglomerate debris
+  name: large rich conglomerate debris
   categories: [ HideSpawnMenu ]
   components:
     - type: MapGrid
@@ -1545,7 +1545,7 @@
 
 - type: entity
   id: ConglomerateDebrisHugeBarren
-  parent: BaseConglomerateDebrisRich
+  parent: BaseConglomerateDebrisBarren
   name: huge barren conglomerate debris
   categories: [ HideSpawnMenu ]
   components:
