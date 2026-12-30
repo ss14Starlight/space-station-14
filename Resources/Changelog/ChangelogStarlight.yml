@@ -1,186 +1,4 @@
 Entries:
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Added the fluid ducts to the plastic quickcraft menu.
-    type: Add
-  id: 411443
-  time: '2026-12-18T11:24:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7772
-- author: MyAccountIgnitesOften
-  changes:
-  - message: Modified the fluid duct recipe names.
-    type: Tweak
-  id: 411444
-  time: '2026-12-18T11:24:33.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7772
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added a crafting recipe to the ore box.
-    type: Add
-  id: 411445
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: the ore box is now unsellable.
-    type: Tweak
-  id: 411446
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: small tweak to the wood and steel QuickCraft menus.
-    type: Tweak
-  id: 411447
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added a crafting recipe to the diagonal shuttle window.
-    type: Add
-  id: 411448
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added a crafting recipe to the mining and diagonal mining window.
-    type: Add
-  id: 411449
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added a crafting recipe to the mining and diagonal mining wall.
-    type: Add
-  id: 411450
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added diagonal girders and reinforced diagonal girders (made by Hartlys).
-    type: Add
-  id: 411451
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added recipes for diagonal walls and diagonal reinforced walls.
-    type: Add
-  id: 411452
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: modified the shuttle wall and diagonal shuttle wall recipes.
-    type: Tweak
-  id: 411453
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: added the diagonal girder to the steel quickcraft.
-    type: Tweak
-  id: 411454
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: MyAccountIgnitesOften
-  changes:
-  - message: minor tweaks to health point values of the mining wall, diagonal mining wall and diagonal shuttle wall, to support their new recipes.
-    type: Unknown
-  id: 411455
-  time: '2026-12-19T04:25:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7787
-- author: CommanderAlex365
-  changes:
-  - message: Fixed Radio Host, Gunnery Sergeant, and Assistant Manager icons missing in the ID console.
-    type: Fix
-  id: 411456
-  time: '2026-12-19T04:46:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7866
-- author: adroithill
-  changes:
-  - message: added 2 new airlocks for medtak mappers.
-    type: Add
-  id: 411457
-  time: '2026-12-19T05:08:21.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7894
-- author: wonderfulnewworld
-  changes:
-  - message: Observers can no longer use mass scanners.
-    type: Remove
-  id: 411458
-  time: '2026-12-19T10:06:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7904
-- author: Maxim
-  changes:
-  - message: Added AI whitelist to several machines that the AI couldn't previously interact with.
-    type: Tweak
-  id: 411459
-  time: '2026-12-19T10:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7828
-- author: Romero/Littlemen
-  changes:
-  - message: The dark wizard is back baby! (see full patchnote in pr).
-    type: Add
-  id: 411460
-  time: '2026-12-19T10:58:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7265
-- author: Romero/Littlemen
-  changes:
-  - message: Major edit to all spells with general overall nerfs in cooldown, damage, spell use (most cant be used through walls).
-    type: Tweak
-  id: 411461
-  time: '2026-12-19T10:58:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7265
-- author: Romero/Littlemen
-  changes:
-  - message: more sounds effect to spells to show their danger.
-    type: Tweak
-  id: 411462
-  time: '2026-12-19T10:58:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7265
-- author: Romero/Littlemen
-  changes:
-  - message: armor and melee nerfed.
-    type: Tweak
-  id: 411463
-  time: '2026-12-19T10:58:53.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7265
-- author: Rinary
-  changes:
-  - message: Added base mechs implementation, now it works on vehicles system.
-    type: Add
-  id: 411464
-  time: '2026-12-19T21:13:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7824
-- author: Rinary
-  changes:
-  - message: Added Ripley and his Clamp.
-    type: Add
-  id: 411465
-  time: '2026-12-19T21:13:34.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7824
-- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
-  changes:
-  - message: Added command and freelancer radios.
-    type: Add
-  id: 411466
-  time: '2026-12-19T21:35:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7761
-- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
-  changes:
-  - message: You can now print handheld radios at the cargo/salvage lathes.
-    type: Add
-  id: 411467
-  time: '2026-12-19T21:35:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7761
-- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
-  changes:
-  - message: The handheld and expedition radio now allow you to set your channel frequency, so you can have private chats over different frequencies. The expedition radio is on the expedition channel's frequency by default, and the handheld one can't reach that frequency.
-    type: Tweak
-  id: 411468
-  time: '2026-12-19T21:35:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7761
 - author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
   changes:
   - message: The command, security, and engineering (and aspace) radios now allow you to set your channel frequency within the same 1s place, allowing you to have 10 different channels.
@@ -2799,4 +2617,186 @@ Entries:
   id: 411842
   time: '2026-12-30T20:45:23.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8031
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Removed Assistant Spawnpoint from Service Breakroom.
+    type: Fix
+  id: 411843
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Set Observer Spawn Point.
+    type: Fix
+  id: 411844
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a disposal unit to Kitchen.
+    type: Add
+  id: 411845
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a stove to kitchen.
+    type: Add
+  id: 411846
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Removed railings around Medbay lockers that were causing them to bump.
+    type: Fix
+  id: 411847
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Removed railings around Genpop lockers that were causing them to bump.
+    type: Fix
+  id: 411848
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Removed railings around Evac lockers that were causing them to bump.
+    type: Fix
+  id: 411849
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some emergency lockers to East Evac.
+    type: Add
+  id: 411850
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a disposal unit to HoP.
+    type: Add
+  id: 411851
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a command techfab to Bridge conference room.
+    type: Add
+  id: 411852
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a cargo techfab to Cargo Bay.
+    type: Add
+  id: 411853
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a beacon to Tool Room.
+    type: Add
+  id: 411854
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a LOT more maps.
+    type: Add
+  id: 411855
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a LOT more atms.
+    type: Add
+  id: 411856
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some cameras to hallways to fix unintended AI blindspots.
+    type: Add
+  id: 411857
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added missing Botany Tools dispenser.
+    type: Add
+  id: 411858
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Removed extraneous WT550 mags HoS started with.
+    type: Remove
+  id: 411859
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some spray bottles to Janitor.
+    type: Add
+  id: 411860
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added another hyper SMES to give crew more time to get power started.
+    type: Add
+  id: 411861
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added a sink to Botany.
+    type: Add
+  id: 411862
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some oxygen and nitrogen tanks to the Paramedic room.
+    type: Add
+  id: 411863
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Moved the SM Air Alarm so you don't have to walk in front of the emitters to reach it.
+    type: Fix
+  id: 411864
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some rad suit lockers to Atmos.
+    type: Add
+  id: 411865
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added some cell rechargers to Atmos.
+    type: Add
+  id: 411866
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Redesigned the SM so not all rad collectors require a space walk to refill.
+    type: Fix
+  id: 411867
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Ohelig
+  changes:
+  - message: (Pillbug) Added sentry turrets to the vault and tech vault.
+    type: Add
+  id: 411868
+  time: '2026-12-30T23:08:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8057
 Order: -1
