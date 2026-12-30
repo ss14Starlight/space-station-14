@@ -255,11 +255,14 @@ public sealed partial class DamageGateSystem : EntitySystem
 
     private void LimitPositiveDamage(EntityUid uid, DamageSpecifier damage, FixedPoint2 maximum)
     {
+        if (!TryComp<InjurableComponent>(uid, out var injurable))
+            return;
+
         var damageTypes = new List<ProtoId<DamageTypePrototype>>();
         long totalPositiveDamage = 0;
         foreach (var (type, value) in damage.DamageDict)
         {
-            if (value <= FixedPoint2.Zero || !_damageable.CanBeDamagedBy(uid, type))
+            if (value <= FixedPoint2.Zero || !_damageable.SupportsTypeForEntity(injurable, type))
                 continue;
 
             totalPositiveDamage += value.Value;
@@ -283,10 +286,13 @@ public sealed partial class DamageGateSystem : EntitySystem
 
     private long GetTotalPositiveDamage(EntityUid uid, DamageSpecifier damage)
     {
+        if (!TryComp<InjurableComponent>(uid, out var injurable))
+            return 0;
+
         long totalPositiveDamage = 0;
         foreach (var (type, value) in damage.DamageDict)
         {
-            if (value > FixedPoint2.Zero && _damageable.CanBeDamagedBy(uid, type))
+            if (value > FixedPoint2.Zero && _damageable.SupportsTypeForEntity(injurable, type))
                 totalPositiveDamage += value.Value;
         }
 

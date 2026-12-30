@@ -1450,7 +1450,6 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,0.5
   - uid: 174
     components:

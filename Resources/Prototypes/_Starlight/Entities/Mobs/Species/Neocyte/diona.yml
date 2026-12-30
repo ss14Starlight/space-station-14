@@ -42,8 +42,9 @@
   - type: BodyEmotes
     soundsId: DionaBodyEmotes
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoDiona
+  - type: Injurable
+    damageContainer: Hybrid
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

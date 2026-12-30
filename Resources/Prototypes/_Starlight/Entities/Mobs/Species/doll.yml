@@ -31,8 +31,9 @@
     prototype: Doll
     requiredLegs: 2
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Doll
+  - type: Injurable
+    damageContainer: Biological
   - type: Vocal
   - type: Inventory
     speciesId: Doll
@@ -146,8 +147,9 @@
     prototype: DollFresh
     requiredLegs: 2
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Doll
+  - type: Injurable
+    damageContainer: Biological
   - type: Vocal
   - type: Inventory
     speciesId: Doll

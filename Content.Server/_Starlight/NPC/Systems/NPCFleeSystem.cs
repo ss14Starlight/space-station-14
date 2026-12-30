@@ -3,7 +3,7 @@ using Content.Server._Starlight.NPC.Components;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
-using Content.Shared.EntityList;
+using Content.Shared._Starlight.EntityList;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC;

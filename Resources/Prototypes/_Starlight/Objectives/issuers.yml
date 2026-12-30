@@ -1,0 +1,43 @@
+- type: objectiveIssuer
+  id: Abductors
+  name: objective-issuer-abductors
+
+- type: objectiveIssuer
+  id: BloodBound
+  name: objective-issuer-blood-bound
+
+- type: objectiveIssuer
+  id: Brighteye
+  name: objective-issuer-brighteye
+
+- type: objectiveIssuer
+  id: CosmicCult
+  name: objective-issuer-cosmiccult
+
+- type: objectiveIssuer
+  id: Devil
+  name: objective-issuer-devil
+
+- type: objectiveIssuer
+  id: Mind
+  name: objective-issuer-mind
+
+- type: objectiveIssuer
+  id: Pirate
+  name: objective-issuer-pirate
+
+- type: objectiveIssuer
+  id: Pollen
+  name: objective-issuer-pollen
+
+- type: objectiveIssuer
+  id: Self
+  name: objective-issuer-self
+
+- type: objectiveIssuer
+  id: Terminator
+  name: objective-issuer-terminator
+
+- type: objectiveIssuer
+  id: Vampire
+  name: objective-issuer-vampire

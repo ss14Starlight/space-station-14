@@ -12,7 +12,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Ensnaring.Components;
+using Content.Shared.Ensnaring;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
@@ -46,6 +46,7 @@ public sealed partial class GargantuaSystem : EntitySystem
     private static readonly ProtoId<DamageGroupPrototype> _bruteGroupId = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> _burnGroupId = "Burn";
 
+    [Dependency] private SharedEnsnareableSystem _ensnareable = default!;
     [Dependency] private VampireSystem _vampire = default!;
 
     [Dependency] private ActionsSystem _actions = default!;
@@ -446,7 +447,7 @@ public sealed partial class GargantuaSystem : EntitySystem
         if (gargantua.IsCharging)
             return;
 
-        if (TryComp<EnsnareableComponent>(uid, out var ensnareable) && ensnareable.IsEnsnared)
+        if (_ensnareable.IsEnsnared(uid))
         {
             _popup.PopupEntity(Loc.GetString("vampire-legs-ensnared"), uid, uid, PopupType.Medium);
             return;

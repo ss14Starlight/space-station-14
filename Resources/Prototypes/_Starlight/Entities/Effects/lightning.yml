@@ -12,3 +12,15 @@
       layers:
       - state: "yellow_lightning"
         shader: unshaded
+
+- type: entity
+  parent: LightningRevenant
+  id: LightningRevenantOverload
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Electrified
+    enabled: false
+  - type: Beam
+    sound: /Audio/Items/Defib/defib_zap.ogg
+  - type: TimedDespawn
+    lifetime: 0.5

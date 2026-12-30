@@ -1,6 +1,8 @@
 - type: !PartialOnly entity
   id: BaseThruster
   components:
+  - type: Anchorable
+    delay: 10
   - type: WiresPanel
   - type: WiresVisuals
   - type: AdjustableThruster

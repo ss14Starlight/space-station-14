@@ -5,7 +5,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-mind
+    issuer: Mind
 
 - type: entity
   parent: BaseTerrorSpiderObjective

@@ -5,178 +5,191 @@
   name: gas canister
   description: A canister that can contain any type of gas. It can be attached to connector ports using a wrench.
   components:
-    - type: Animateable
-    - type: InteractionOutline
-    - type: Transform
-      noRot: true
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/canister.rsi # Starlight Edit: Structures/Storage/canister.rsi -> _Starlight/Structures/Storage/canister.rsi
-      noRot: true
-      layers:
-        - state: grey
-        - state: HoseAttachment  # Starlight: An attachement for refilling quickly
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
-        - state: paper
-          visible: false
-          map: [ "enum.PaperLabelVisuals.Layer" ]
-    - type: Appearance
-    - type: GenericVisualizer
-      visuals:
-        enum.AnchorVisuals.Anchored:
-          connectedToPort:
-            False: { state: can-connector, visible: false }
-            True: { state: can-connector, visible: true }
-        enum.GasCanisterVisuals.TankInserted:
-          tankInserted:
-            False: { state: can-open, visible: false }
-            True: { state: can-open, visible: true }
-        enum.GasCanisterVisuals.HoseAttached: # Starlight: An attachement for refilling quickly
-          enum.GasCanisterVisuals.HoseAttached:
-            True: { visible: true }
-            False: { visible: false }
-        enum.LockVisuals.Locked:
-          locked:
-            False: { state: unlocked, shader: "unshaded" }
-            True: { state: locked, shader: "unshaded" }
-        enum.GasCanisterVisuals.PressureState:
-          pressureLight:
-            0: { state: can-o0, shader: "unshaded" }
-            1: { state: can-o1, shader: "unshaded" }
-            2: { state: can-o2, shader: "unshaded" }
-            3: { state: can-o3, shader: "unshaded" }
-        enum.PaperLabelVisuals.HasLabel:
-          enum.PaperLabelVisuals.Layer:
-            True: { visible: true }
-            False: { visible: false }
-        enum.StorageVisuals.Open:
-          enum.PaperLabelVisuals.Layer:
-            True: { visible: false }
-        # Starlight BEGIN
-        enum.TamperSealVisuals.Opened:
-          enum.TamperSealLayers.Sealed:
-            False: {
-              sprite: _Starlight/Structures/Storage/tamper_seal64.rsi,
-              visible: true,
-              state: canister_cap_sealed,
-              color: "#ffffff"
-            }
-            True: { visible: false }
-        # Starlight END
-        enum.PaperLabelVisuals.LabelType:
-          enum.PaperLabelVisuals.Layer:
-            Paper: { state: paper }
-            Bounty: { state: bounty }
-            CaptainsPaper: { state: captains_paper }
-            Invoice: { state: invoice }
-    - type: ActivatableUI
-      key: enum.GasCanisterUiKey.Key
-    - type: UIRequiresLock
-      userInterfaceKeys:
-      - enum.GasCanisterUiKey.Key
-    - type: UserInterface
-      interfaces:
-        enum.GasCanisterUiKey.Key:
-          type: GasCanisterBoundUserInterface
-    - type: Destructible
-      thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 600
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
-            damage: 300
-          behaviors:
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalBreak
-            - !type:SpawnEntitiesBehavior
-              spawn:
-                GasCanisterBrokenBase:
-                  min: 1
-                  max: 1
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:DumpCanisterBehavior
-    - type: Damageable
-      damageContainer: Inorganic
-      damageModifierSet: Metallic
-    - type: Physics
-      bodyType: Dynamic
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.25,-0.25,0.25,0.25"
-          density: 190
-          mask:
-          - SmallMobMask
-          layer:
-          - MachineLayer
-    - type: AtmosDevice
-      requireAnchored: false
-      joinSystem: true
-    - type: ContainerContainer
-      containers:
-        tank_slot: !type:ContainerSlot {}
-        paper_label: !type:ContainerSlot
-        hose_slot: !type:ContainerSlot {} # Starlight
-    - type: NodeContainer
-      nodes:
-        port:
-          !type:PortablePipeNode
-          nodeGroupID: Pipe
-          rotationsEnabled: false
-          volume: 1
-    - type: GasPortable
-    - type: GasCanister
-      gasTankSlot:
-        name: comp-gas-canister-slot-name-gas-tank
-        ejectOnBreak: true
-        whitelist:
-          components:
-            - GasTank
-    - type: GasCanisterHoseSlot # Starlight
-      hoseSlot:
-        name: comp-gas-canister-slot-name-hose
-        insertOnInteract: true
-        disableEject: true
-        whitelist:
-          components:
-            - GasCanisterHose
-    - type: SimpleToolUsage # Starlight
-      quality: Screwing
-      doAfter: 1
-    - type: StaticPrice
-      price: 200
-    - type: AccessReader
-      access: [["Atmospherics"], ["Engineering"], ["Research"]]
-    - type: Lock
-      locked: false
-    - type: GuideHelp
-      guides:
-      - GasCanisters
-    - type: Paintable
-      group: Canisters
-    # Starlight BEGIN
-    - type: TamperSealable
-      destroyToolQualities: [Prying]
-    - type: PaperLabel # Overrides parent
-      labelSlot:
-        priority: 100 # <-- Only change relative to BasePaperLabelable.
-        insertVerbText: comp-paper-label-insert
-        ejectVerbText: comp-paper-label-eject
-        whitelist:
-          components:
-            - Paper
-        blacklist:
-          tags:
-            - Book
-    # Starlight END
+  - type: Animateable
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/canister.rsi # Starlight Edit: Structures/Storage/canister.rsi -> _Starlight/Structures/Storage/canister.rsi
+    noRot: true
+    layers:
+    - state: gray # Starlight
+    - state: HoseAttachment  # Starlight: An attachement for refilling quickly
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-gray # Starlight
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AnchorVisuals.Anchored:
+        connectedToPort:
+          False: { state: can-connector, visible: false }
+          True: { state: can-connector, visible: true }
+      enum.GasCanisterVisuals.TankInserted:
+        tankInserted:
+          False: { state: can-open, visible: false }
+          True: { state: can-open, visible: true }
+      enum.GasCanisterVisuals.HoseAttached: # Starlight: An attachement for refilling quickly
+        enum.GasCanisterVisuals.HoseAttached:
+          True: { visible: true }
+          False: { visible: false }
+      enum.LockVisuals.Locked:
+        locked:
+          False: { state: unlocked, shader: "unshaded" }
+          True: { state: locked, shader: "unshaded" }
+      enum.GasCanisterVisuals.PressureState:
+        pressureLight:
+          0: { state: can-o0, shader: "unshaded" }
+          1: { state: can-o1, shader: "unshaded" }
+          2: { state: can-o2, shader: "unshaded" }
+          3: { state: can-o3, shader: "unshaded" }
+      enum.PaperLabelVisuals.HasLabel:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+      enum.StorageVisuals.Open:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: false }
+      # Starlight BEGIN
+      enum.TamperSealVisuals.Opened:
+        enum.TamperSealLayers.Sealed:
+          False: {
+            sprite: _Starlight/Structures/Storage/tamper_seal64.rsi,
+            visible: true,
+            state: canister_cap_sealed,
+            color: "#ffffff"
+          }
+          True: { visible: false }
+      # Starlight END
+      enum.PaperLabelVisuals.LabelType:
+        enum.PaperLabelVisuals.Layer:
+          Paper: { state: paper }
+          Bounty: { state: bounty }
+          CaptainsPaper: { state: captains_paper }
+          Invoice: { state: invoice }
+  - type: ActivatableUI
+    key: enum.GasCanisterUiKey.Key
+  - type: UIRequiresLock
+    userInterfaceKeys:
+    - enum.GasCanisterUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GasCanisterUiKey.Key:
+        type: GasCanisterBoundUserInterface
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          GasCanisterBrokenBase:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:DumpCanisterBehavior
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 190
+        mask:
+        - SmallMobMask
+        layer:
+        - MachineLayer
+  - type: AtmosDevice
+    requireAnchored: false
+    joinSystem: true
+  - type: ContainerContainer
+    containers:
+      tank_slot: !type:ContainerSlot {}
+      paper_label: !type:ContainerSlot
+      hose_slot: !type:ContainerSlot {} # Starlight
+  - type: NodeContainer
+    nodes:
+      port:
+        !type:PortablePipeNode
+        nodeGroupID: Pipe
+        rotationsEnabled: false
+        volume: 1
+  - type: GasPortable
+  - type: MaxPressureVisuals
+    integrityMask: mask-gray # Starlight
+  - type: GasCanister
+    maxIntegrity: 15 # 5 times stronger than a gas tank
+    integrity: 15
+    maxReleasePressure: 1013.25
+    safetyPressure: 10132.5 # High enough that liquid tanks don't burst immediately, with an extra 33% wiggle room to work with
+    overpressure: 20265 # Purposefully high because cans react really fucking fast, may need to redo this value if reactions change!
+    gasTankSlot:
+      name: comp-gas-canister-slot-name-gas-tank
+      ejectOnBreak: true
+      whitelist:
+        components:
+          - GasTank
+  - type: Explosive
+    explosionType: Minibomb # Mostly a pressure wave explosive so primarily blunt damage
+    maxIntensity: 100
+    tileBreakScale: 0.2 # Keeps the can from spacing all the hot gas it has now vented :). If this proves to be too much it can be removed.
+  - type: GasCanisterHoseSlot # Starlight
+    hoseSlot:
+      name: comp-gas-canister-slot-name-hose
+      insertOnInteract: true
+      disableEject: true
+      whitelist:
+        components:
+          - GasCanisterHose
+  - type: SimpleToolUsage # Starlight
+    quality: Screwing
+    doAfter: 1
+  - type: StaticPrice
+    price: 200
+  - type: AccessReader
+    access: [["Atmospherics"], ["Engineering"], ["Research"]]
+  - type: Lock
+    locked: false
+  - type: GuideHelp
+    guides:
+    - GasCanisters
+  - type: Paintable
+    group: Canisters
+  # Starlight BEGIN
+  - type: TamperSealable
+    destroyToolQualities: [Prying]
+  - type: PaperLabel # Overrides parent
+    labelSlot:
+      priority: 100 # <-- Only change relative to BasePaperLabelable.
+      insertVerbText: comp-paper-label-insert
+      ejectVerbText: comp-paper-label-eject
+      whitelist:
+        components:
+          - Paper
+      blacklist:
+        tags:
+          - Book
+  # Starlight END
 
 - type: entity
   parent: GasCanister
@@ -185,22 +198,28 @@
   components:
     - type: Sprite
       layers:
-        - state: storage # Starlight Edit: yellow -> storage
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: storage # Starlight Edit: yellow -> storage
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-storage # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-storage # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -227,12 +246,24 @@
   components:
   - type: Sprite
     layers:
-      - state: air # Starlight Edit: grey -> air
-      - state: HoseAttachment  # Starlight
-        visible: false
-        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: air # Starlight Edit: grey -> air
+    - state: HoseAttachment  # Starlight
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-air # Starlight
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-air # Starlight
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Oxygen: 581.56 # oxygen 21%
@@ -240,12 +271,6 @@
       temperature: 293.15
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
@@ -270,24 +295,30 @@
   components:
   - type: Sprite
     layers:
-      - state: oxygen # Starlight Edit: blue -> oxygen
-      - state: HoseAttachment  # Starlight
-        visible: false
-        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: oxygen # Starlight Edit: blue -> oxygen
+    - state: HoseAttachment  # Starlight
+      visible: false
+      map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-oxygen # Starlight
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-oxygen # Starlight
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Oxygen: 2769.36 # oxygen
       temperature: 293.15
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
@@ -317,9 +348,21 @@
       - state: HoseAttachment  # Starlight
         visible: false
         map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-l_oxygen
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-l_oxygen
   # Starlight End
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Oxygen: 18710.71051 # oxygen
@@ -335,24 +378,30 @@
   components:
     - type: Sprite
       layers:
-        - state: nitrogen # Starlight Edit: red -> nitrogen
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: nitrogen # Starlight Edit: red -> nitrogen
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-nitrogen # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-nitrogen # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           Nitrogen: 2769.36 # nitrogen
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -382,9 +431,21 @@
       - state: HoseAttachment  # Starlight
         visible: false
         map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-l_nitrogen
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-l_nitrogen
   # Starlight End
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Nitrogen: 18710.71051 # nitrogen
@@ -400,24 +461,30 @@
   components:
     - type: Sprite
       layers:
-        - state: carbon # Starlight Edit: black -> carbon
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: carbon # Starlight Edit: black -> carbon
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-carbon # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-carbon # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           CarbonDioxide: 2769.36 # CO2
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -443,7 +510,7 @@
   description: A canister that can contain any type of gas. This one is supposed to contain liquid carbon dioxide. It can be attached to connector ports using a wrench.
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         CarbonDioxide: 18710.71051 # CO2
@@ -459,24 +526,30 @@
   components:
     - type: Sprite
       layers:
-        - state: plasma # Starlight Edit: orange -> plasma
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: plasma # Starlight Edit: orange -> plasma
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-plasma # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-plasma # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           Plasma: 2769.36 # plasma
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -503,24 +576,30 @@
   components:
     - type: Sprite
       layers:
-        - state: tritium # Starlight Edit: green -> tritium
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: tritium # Starlight Edit: green -> tritium
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-tritium # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-tritium # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           Tritium: 2769.36 # Tritium
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -547,24 +626,30 @@
   components:
     - type: Sprite
       layers:
-        - state: water_vapor
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: water_vapor
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-water_vapor
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-water_vapor
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           WaterVapor: 2769.36 # Water vapor
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -589,24 +674,30 @@
   components:
     - type: Sprite
       layers:
-        - state: ammonia # Starlight Edit: greenys -> ammonia
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: ammonia # Starlight Edit: greenys -> ammonia
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-ammonia # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-ammonia # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           Ammonia: 2769.36 # Ammonia
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -633,24 +724,30 @@
   components:
     - type: Sprite
       layers:
-        - state: nitrous_oxide # Starlight Edit: redws -> nitrous_oxide
-        - state: HoseAttachment  # Starlight
-          visible: false
-          map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: nitrous_oxide # Starlight Edit: redws -> nitrous_oxide
+      - state: HoseAttachment  # Starlight
+        visible: false
+        map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+      - state: paper
+        visible: false
+        map: [ "enum.PaperLabelVisuals.Layer" ]
+      - state: integrity-unshaded-0
+        map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+        shader: unshaded
+        visible: false
+      - state: mask-nitrous_oxide # Starlight
+        map: [ "enum.MaxPressureVisualLayers.Base" ]
+        visible: false
+    - type: MaxPressureVisuals
+      integrityMask: mask-nitrous_oxide # Starlight
     - type: GasCanister
-      gasMixture:
+      air:
         volume: 1500
         moles:
           NitrousOxide: 2769.36 # N2O
         temperature: 293.15
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
@@ -681,20 +778,26 @@
     - state: HoseAttachment  # Starlight
       visible: false
       map: [ "enum.GasCanisterVisuals.HoseAttached" ]
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-frezon
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-frezon
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Frezon: 2769.36 # Frezon
       temperature: 293.15
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
@@ -713,6 +816,22 @@
   - type: Lock
     locked: true
 
+
+- type: entity
+  parent: GasCanister
+  id: MaxCapCanister # As of writing canisters currently have about 9000 explosive intensity. 95% the total damage of a syndicate bomb but spread across a larger area.
+  categories: [ Debug ]
+  name: max cap in a can
+  suffix: Max Cap
+  components:
+  - type: GasCanister
+    air:
+      volume: 1500
+      moles:
+        Oxygen: 1400
+        Tritium: 700
+      temperature: 373.149
+
 # Broke Entities
 
 - type: entity
@@ -724,12 +843,6 @@
   components:
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 200
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 100
@@ -745,8 +858,9 @@
         - !type:DoActsBehavior
           acts: [ "Destruction" ]
     - type: Damageable
-      damageContainer: Inorganic
       damageModifierSet: Metallic
+    - type: Injurable
+      damageContainer: Inorganic
     - type: InteractionOutline
     - type: Sprite
       sprite: _Starlight/Structures/Storage/canister.rsi # Starlight Edit: Structures/Storage/canister.rsi -> _Starlight/Structures/Storage/canister.rsi

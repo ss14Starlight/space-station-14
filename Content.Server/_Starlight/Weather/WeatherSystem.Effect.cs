@@ -21,10 +21,9 @@ public sealed partial class WeatherSystem
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    private EntityQuery<MapComponent> _mapCompQuery;
-    private EntityQuery<RoofComponent> _roofQuery;
-    private EntityQuery<TransformComponent> _xformQuery;
-    private EntityQuery<MapGridComponent> _gridQuery; // SL
+    [Dependency] private EntityQuery<MapComponent> _mapCompQuery = default!;
+    [Dependency] private EntityQuery<RoofComponent> _roofQuery = default!;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
     /// <summary>
     /// Per-weather processing state for time-budgeted gathering and application.
@@ -33,11 +32,6 @@ public sealed partial class WeatherSystem
 
     private void InitEffects()
     {
-        _mapCompQuery = GetEntityQuery<MapComponent>();
-        _roofQuery = GetEntityQuery<RoofComponent>();
-        _xformQuery = GetEntityQuery<TransformComponent>();
-        _gridQuery = GetEntityQuery<MapGridComponent>(); // SL
-
         SubscribeLocalEvent<WeatherEffectsComponent, ComponentInit>(OnWeatherEffectsInit);
         SubscribeLocalEvent<WeatherEntityEffectComponent, ComponentShutdown>(OnWeatherEffectsShutdown);
     }
@@ -147,7 +141,7 @@ public sealed partial class WeatherSystem
     {
         while (state.PendingEntities.TryDequeue(out var targetUid))
         {
-            if (!_xformQuery.TryGetComponent(targetUid, out var xform) || xform.MapUid != state.MapUid)
+            if (!TryComp(targetUid, out TransformComponent? xform) || xform.MapUid != state.MapUid)
                 continue;
 
             var ev = new WeatherEntityAffectedEvent(targetUid);

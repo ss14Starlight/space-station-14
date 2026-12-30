@@ -9,14 +9,15 @@ namespace Content.Server.Power.Components
     [RegisterComponent]
     public sealed partial class BatteryChargerComponent : BasePowerNetComponent
     {
-        protected override void AddSelfToNet(IPowerNet net)
-        {
-            net.AddCharger(this);
-        }
+        protected override void AddSelfToNet(IPowerNet net) =>
+#pragma warning disable CS0618 // Starlight, BaseNetConnectorComponent callbacks do not yet provide the owner UID.
+            net.AddCharger((Owner, this));
+#pragma warning restore CS0618
 
-        protected override void RemoveSelfFromNet(IPowerNet net)
-        {
-            net.RemoveCharger(this);
-        }
+        protected override void RemoveSelfFromNet(IPowerNet net) =>
+#pragma warning disable CS0618 // Starlight, BaseNetConnectorComponent callbacks do not yet provide the owner UID.
+            net.RemoveCharger((Owner, this));
+#pragma warning restore CS0618
+
     }
 }

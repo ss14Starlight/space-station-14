@@ -76,6 +76,7 @@
       cell_slot: !type:ContainerSlot
       actions: !type:Container { showEnts: false }
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: Repairable
     damageValue: -15
@@ -178,6 +179,7 @@
         - MachineLayer
   - type: Pullable
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:

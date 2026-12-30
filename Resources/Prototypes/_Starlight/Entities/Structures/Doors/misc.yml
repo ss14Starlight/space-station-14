@@ -37,6 +37,7 @@
 - type: entity
   parent: BaseMaterialDoorNavMap
   id: AirlockXenoDoorBump
+  name: Xenonid Hive Door
   components:
   - type: Door
     bumpOpen: true
@@ -63,8 +64,9 @@
     delay: 6
     fx: EffectRCDDeconstruct6
   - type: Damageable
-    damageContainer: MalignStructure
     damageModifierSet: StructuralMalignStone
+  - type: Injurable
+    damageContainer: MalignStructure
   - type: Destructible
     thresholds:
     - trigger:
@@ -73,3 +75,14 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49" # don't want this colliding with walls or they won't close
+        density: 100
+        mask:
+        - FullTileMask
+        layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
+        - GlassAirlockLayer

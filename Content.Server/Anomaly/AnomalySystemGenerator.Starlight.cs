@@ -4,7 +4,6 @@ using Content.Shared.Physics;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Anomaly;
@@ -44,11 +43,10 @@ public sealed partial class AnomalySystem
                 _atmosphere.IsTileAirBlockedCached(grid.Owner, tile))
                 continue;
 
-            var physQuery = GetEntityQuery<PhysicsComponent>();
             var valid = true;
             foreach (var ent in _mapSystem.GetAnchoredEntities(grid.Owner, gridComp, tile))
             {
-                if (!physQuery.TryGetComponent(ent, out var body))
+                if (!_physicsQuery.TryGetComponent(ent, out var body))
                     continue;
                 if (body.BodyType != BodyType.Static ||
                     !body.Hard ||

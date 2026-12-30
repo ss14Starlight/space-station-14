@@ -1,5 +1,109 @@
 - type: !PartialOnly entity
+  id: BaseLighter
+  components:
+  - type: SurgeryTool
+  - type: Cautery
+    successRate: 0.1
+    startSound:
+      path: /Audio/_Starlight/Medical/Surgery/cautery1.ogg
+    endSound:
+      path: /Audio/_Starlight/Medical/Surgery/cautery2.ogg
+  - type: Tag
+    tags:
+    - Lighters
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - Lighter
+    - DiscountDanLighter
+    - FlippoLighter
+    - CybersunFlippo
+    - InterdyneFlippo
+    - NanotrasenFlippo
+    - SpiderclanFlippo
+    - WaffleCoFlippo
+    - HonkCoFlippo
+    - DonkcoLighter
+  components:
+  - type: ItemPrice
+    priceCategory: cigaretes
+
+- type: !PartialOnly entity
+  id: DiscountDanLighter
+  parent: !Clear [SolutionDiscountDanLighter, BaseLighter]
+  components:
+  - type: Welder
+    fuelConsumption: 0.2
+    fuelLitCost: 0.1
+
+- type: !PartialOnly entity
+  id: SyndicateFlippo
+  name: blood-red flippo
+  description: A 'Valid' choice in lighters. Contains no copper. Causes nasty burns if mishandled.
+  components:
+  - type: Welder
+    fuelLitCost: 0.01
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 8
+
+- type: !PartialOnly entity
   id: CybersunFlippo
+  name: CyberSun flippo
   components:
   - type: Contraband
     tier: Tier2
+  - type: Welder
+    fuelLitCost: 0.01
+
+- type: !PartialOnly entity
+  id: InterdyneFlippo
+  parent: !Clear [BaseBrandedLighter]
+  name: Interdyne flippo
+  components:
+  - type: Welder
+    fuelLitCost: 0.01
+
+- type: !PartialOnly entity
+  id: NanotrasenFlippo
+  name: NanoTrasen flippo
+  description: A navy blue luxury flippo, generally handed out to loyal heads of staff instead of a pay raise. Fueled with liquid plasma and burns a little hotter than usual.
+  components:
+  - type: Welder
+    fuelConsumption: 0.1
+    fuelLitCost: 0
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 4
+
+- type: !PartialOnly entity
+  id: CentCommFlippo
+  name: gilded CentComm flippo
+  components:
+  - type: Tool
+    qualities: !Clear [ Welding ]
+
+- type: !PartialOnly entity
+  id: WaffleCoFlippo
+  parent: !Clear [BaseBrandedLighter]
+
+- type: !PartialOnly entity
+  id: HonkCoFlippo
+  components:
+  - type: Welder
+    fuelConsumption: 0.02
+    fuelLitCost: 0.01
+
+- type: !PartialOnly entity
+  id: DonkcoLighter
+  description: The flippo of choice for terrible cooks. An edible novelty lighter made by Donk Co.
+  components:
+  - type: Tag
+    tags:
+    - Lighters
+  - type: Welder
+    fuelConsumption: 0.02
+    fuelLitCost: 0.01

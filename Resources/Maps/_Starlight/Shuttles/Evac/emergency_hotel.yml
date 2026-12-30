@@ -4757,25 +4757,21 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -4.5,-2.5
   - uid: 637
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -4.5,5.5
   - uid: 638
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: 7.5,5.5
   - uid: 639
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: 7.5,-2.5
   - uid: 640
     components:
@@ -4931,31 +4927,26 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,-10.5
   - uid: 671
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,-8.5
   - uid: 672
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,-9.5
   - uid: 673
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,-11.5
   - uid: 674
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,-7.5
   - uid: 675
     components:
@@ -4966,31 +4957,26 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,-11.5
   - uid: 677
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,-9.5
   - uid: 678
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,-8.5
   - uid: 679
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,-7.5
   - uid: 680
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,-10.5
 - proto: Gyroscope
   entities:

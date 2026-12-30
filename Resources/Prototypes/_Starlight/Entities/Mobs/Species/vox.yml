@@ -33,8 +33,9 @@
     - id: FoodMeatChicken
       amount: 5
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Vox
+  - type: Injurable
+    damageContainer: Biological
   - type: Destructible
     thresholds:
     - trigger:

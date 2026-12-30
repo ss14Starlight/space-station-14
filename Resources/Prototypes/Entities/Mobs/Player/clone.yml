@@ -9,14 +9,17 @@
   id: Body
   components:
   # general
+  - CreamPied
   - DetailExaminable
   - Dna
   - Fingerprint
   - Grammar # Pronouns
   #- HumanoidProfile # Age, Sex, Gender # Starlight, no nubody
+  - MeleeWeapon # Attack animation, damage and sound
   - NpcFactionMember
   - RandomPrice
-  - CreamPied
+  - TemperatureDamage
+  - TemperatureSpeed
   # traits
   - BlackAndWhiteOverlay
   - Clumsy
@@ -66,6 +69,7 @@
     # TTS - Starlight
   - TextToSpeech
   eventComponents:
+  - Puller
   - LanguageKnowledge #Clone languages via event so if they get changed you dont suddently re-learn languages.
   - Vocal # voice sounds
 
@@ -88,16 +92,20 @@
   - Revolutionary
   - NukeOperative
 
-# a full clone with all traits and items, but no antag roles
 - type: cloningSettings
-  id: BaseClone
-  parent: [Body, Special]
+  abstract: true
+  id: BaseEquipmentBlacklist
   blacklist:
     components:
     - AttachedClothing # helmets, which are part of the suit
     - HumanoidAppearance # Starlight, no nubody, so we need to keep this - Wizden's comment: will cause problems for downstream felinids getting cloned as Urists
     - Implanter # they will spawn full again, but you already get the implant. And we can't do item slot copying yet
     - VirtualItem
+
+# a full clone with all traits and items, but no antag roles
+- type: cloningSettings
+  id: BaseClone
+  parent: [Body, Special, BaseEquipmentBlacklist]
 
 # for cloning pods
 - type: cloningSettings
@@ -118,7 +126,7 @@
 # changeling identity copying
 - type: cloningSettings
   id: ChangelingCloningSettings
-  parent: Body
+  parent: [Body, BaseEquipmentBlacklist]
   components:
   # These are already part of the base species prototype that is spawned for the clone,
   # that means we only need to copy them over when switching between species.
@@ -146,9 +154,10 @@
   - Sericulture # arachnids
   - MovementSpeedModifier # moths when weightless
   - JumpAbility # vulp leaping
-  copyEquipment: null
   copyInternalStorage: false
   copyImplants: false
+  raiseEntityRenamedEvent: false
+
 
 # spawner
 - type: entity

@@ -41,7 +41,7 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
             if(_container.IsEntityOrParentInContainer(uid))
                 continue;
 
-            if (!_transformQuery.TryComp(uid, out var xform) || xform.GridUid is not { } gridUid)
+            if (!TryComp(uid, out TransformComponent? xform) || xform.GridUid is not { } gridUid) // Starlight
                 continue;
 
             var position = _transform.GetGridOrMapTilePosition(uid, xform);

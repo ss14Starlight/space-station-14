@@ -27,8 +27,9 @@
     sprite: _Starlight/Structures/Walls/abductor_diagonal.rsi
     state: state0
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Physics
     bodyType: Static
   - type: Reflect
@@ -66,8 +67,9 @@
   suffix: Reinforced, Exterior
   components:
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: StaticPrice
     price: 260
   - type: RadiationBlocker
@@ -94,8 +96,9 @@
   suffix: Reinforced
   components:
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     sprite: _Starlight/Structures/Walls/concrete_wall.rsi
   - type: Icon
@@ -214,15 +217,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 900
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalSlam
-    - trigger:
-        !type:DamageTrigger
         damage: 450
       behaviors:
       - !type:ChangeConstructionNodeBehavior
@@ -242,15 +236,6 @@
   components:
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 900
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
     - trigger:
         !type:DamageTrigger
         damage: 600
@@ -402,3 +387,44 @@
     - *reinforcedWallSprite
 
 # Honeypots END
+
+
+# Honeycomb
+
+- type: entity
+  parent: BaseWall #Starlight
+  id: HoneyCombWall
+  name: honeycomb wall
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/honeycomb.rsi #Starlight
+    state: honeycomb
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/honeycomb.rsi #Starlight
+    state: honeycomb
+  #Starlight Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Honeycomb:
+            min: 4
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: walls
+    base: honeycomb
+  - type: Construction
+    graph: HoneyCombWall
+    node: honeyCombWall
