@@ -78,4 +78,10 @@ public sealed partial class TraitPrototype : IPrototype
     /// </summary>
     [DataField]
     public int Priority = 1;
+
+    /// <summary>
+    /// Whether a trait applies on antags.
+    /// </summary>
+    [DataField]
+    public bool ApplyOnAntag = false;
 }

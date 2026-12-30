@@ -2,6 +2,8 @@
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
+using Content.Shared._Starlight.Traits;
+using System.Linq;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Shared.Preferences;
@@ -113,4 +115,10 @@ public sealed partial class HumanoidCharacterProfile
 
         return null;
     }
+
+    /// <summary>
+    /// Returns a copy of the profile with a filtered trait list.
+    /// </summary>
+    public HumanoidCharacterProfile WithTraitPreferencesForAntags(IPrototypeManager protoManager) => new(this) { _traitPreferences = _traitPreferences.Where(traitId => protoManager.TryIndex<TraitPrototype>(traitId, out var trait) && trait.ApplyOnAntag).ToHashSet() };
+
 }
