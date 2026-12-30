@@ -1153,11 +1153,7 @@
     - type: Sprite
       sprite: _Starlight/Objects/Misc/id_cards.rsi
       layers:
-        - state: black
-        - state: stripe_top
-          color: *color-syndicate-top
-        - state: stripe_bottom
-          color: *color-syndicate-bottom
+        - state: syndi
         - sprite: *starlight-icon-rsi
           offset: *icon-offset
           state: WaffleCoEmployee
