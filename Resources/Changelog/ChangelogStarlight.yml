@@ -1,25 +1,4 @@
 Entries:
-- author: Yavuz
-  changes:
-  - message: Health analyzer scans of borgs and IPCs now show their battery charge, and whether they have no power cell, are out of power, are locked down or require a reboot.
-    type: Add
-  id: 411440
-  time: '2026-12-18T11:03:58.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7819
-- author: Yavuz
-  changes:
-  - message: "Added two NT representative cloaks to the NTR's neck loadout: a black and gold executive cloak with a fur mantle and a black and silver operations cloak, both with the NanoTrasen logo on the back."
-    type: Add
-  id: 411441
-  time: '2026-12-18T11:04:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7852
-- author: Johnny
-  changes:
-  - message: Revamped the Psi Armoury to hold a wider range of equipment, comparable to the gamma armoury but more specifically targeted for what it was supposed to be designed for.
-    type: Tweak
-  id: 411442
-  time: '2026-12-18T11:04:05.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7890
 - author: MyAccountIgnitesOften
   changes:
   - message: Added the fluid ducts to the plastic quickcraft menu.
@@ -2799,4 +2778,25 @@ Entries:
   id: 411839
   time: '2026-12-30T20:22:22.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8000
+- author: Rinary
+  changes:
+  - message: Added reduced flashing lights option for people with epilepsy.
+    type: Add
+  id: 411840
+  time: '2026-12-30T20:45:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8031
+- author: Rinary
+  changes:
+  - message: Added colorblind correction options for people with different colorblindness.
+    type: Add
+  id: 411841
+  time: '2026-12-30T20:45:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8031
+- author: Rinary
+  changes:
+  - message: Added speech bubble and popup duration option, so you can make them stay for longer time, up to 3x duration.
+    type: Add
+  id: 411842
+  time: '2026-12-30T20:45:23.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8031
 Order: -1
