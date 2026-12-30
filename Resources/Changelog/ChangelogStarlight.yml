@@ -1,46 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug with unparsed markup in rankup message of salvagers.
-    type: Fix
-  id: 411397
-  time: '2026-12-17T21:47:42.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7812
-- author: Cloudzvv
-  changes:
-  - message: doubled the capacity of match boxes.
-    type: Tweak
-  id: 411398
-  time: '2026-12-17T22:28:51.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7774
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Predicted vehicle towing and hitching verbs so that they appear instantly in the context menu instead of with a delay.
-    type: Fix
-  id: 411399
-  time: '2026-12-17T22:58:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7817
-- author: Swonki
-  changes:
-  - message: ATS Pressure Regulators.
-    type: Fix
-  id: 411400
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Swonki
-  changes:
-  - message: Trekker now autodocks properly.
-    type: Fix
-  id: 411401
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Swonki
-  changes:
-  - message: ATS firelocks now have salvage access.
-    type: Tweak
-  id: 411402
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
 - author: Swonki
   changes:
   - message: Trekker firelocks now have salvage access.
@@ -2799,4 +2757,46 @@ Entries:
   id: 411796
   time: '2026-12-30T01:31:39.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7993
+- author: Mintly-Fresh
+  changes:
+  - message: We can finally be bees. This is good news.
+    type: Add
+  id: 411797
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: Mintly-Fresh
+  changes:
+  - message: Honey! It can be used to make Aurumine, as well as various food items.
+    type: Add
+  id: 411798
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: Mintly-Fresh
+  changes:
+  - message: Aurumine, a cryostasis chemical. It restores bloodloss damage from corpses. No more using 50 bloodpacks on shadekin.
+    type: Add
+  id: 411799
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: Mintly-Fresh
+  changes:
+  - message: Honeycomb can now be used to make walls and flooring.
+    type: Add
+  id: 411800
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: Mintly-Fresh
+  changes:
+  - message: Pheromone Traces. When left behind, will trigger a hidden message to whoever can see or smell it.
+    type: Add
+  id: 411801
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: Mintly-Fresh
+  changes:
+  - message: Vespic, the language of bees! Bzz.
+    type: Add
+  id: 411802
+  time: '2026-12-30T06:58:44.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8035
 Order: -1
