@@ -4,7 +4,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Rejuvenate;
-using Content.Shared._Starlight.Cybernetics.Components; // Starlight
+using Content.Shared._Starlight.Cybernetics.Components;
 using Content.Shared.StatusIcon;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
@@ -212,6 +212,11 @@ public sealed partial class ThirstSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // Starlight-start
+        if (_net.IsClient)
+            return;
+        // Starlight-end
+
         var query = EntityQueryEnumerator<ThirstComponent>();
         while (query.MoveNext(out var uid, out var thirst))
         {
@@ -227,9 +232,9 @@ public sealed partial class ThirstSystem : EntitySystem
                 var totalDrain =
                     thirst.ThirstDrains.Aggregate<(EntityUid, float, TimeSpan?), float>(1,
                         (current, modifier) => current * modifier.Item2);
-                ModifyThirst(uid, thirst, -totalDrain * thirst.ActualDecayRate * sleepingDrainMultiplier); // Starlight
+                DecayThirst(thirst, totalDrain * thirst.ActualDecayRate * sleepingDrainMultiplier); // Starlight
             }
-            else ModifyThirst(uid, thirst, -thirst.ActualDecayRate * sleepingDrainMultiplier); // Starlight
+            else DecayThirst(thirst, thirst.ActualDecayRate * sleepingDrainMultiplier); // Starlight
             //Starlight end
             var calculatedThirstThreshold = GetThirstThreshold(thirst, thirst.CurrentThirst);
 
@@ -237,6 +242,10 @@ public sealed partial class ThirstSystem : EntitySystem
                 continue;
 
             thirst.CurrentThirstThreshold = calculatedThirstThreshold;
+            // Starlight-start
+            DirtyField(uid, thirst, nameof(ThirstComponent.CurrentThirst));
+            DirtyField(uid, thirst, nameof(ThirstComponent.CurrentThirstThreshold));
+            // Starlight-end
             UpdateEffects(uid, thirst);
         }
     }
