@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: You can no longer get on a roller chair that's being tethered.
-    type: Fix
-  id: 411438
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
 - author: Yavuz
   changes:
   - message: The roboticist PDA now has the MedTek program and the Analyze Patient action, like other medical PDAs. It still only scans robotic bodies.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411837
   time: '2026-12-30T19:08:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7898
+- author: Floximo
+  changes:
+  - message: The remote control interface will no longer act like a biological organ, while still continue to work as a brain.
+    type: Fix
+  id: 411838
+  time: '2026-12-30T19:08:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7887
 Order: -1
