@@ -1,11 +1,4 @@
 Entries:
-- author: R3v3l4t1on
-  changes:
-  - message: Several modules within (derelict) xenoborgs are now 'default' modules, meaning they can no longer be removed from xenoborgs.
-    type: Tweak
-  id: 411396
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
 - author: Rinary
   changes:
   - message: Fixed bug with unparsed markup in rankup message of salvagers.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411795
   time: '2026-12-30T01:31:36.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8033
+- author: Rinary
+  changes:
+  - message: Changed light overload ability of revenant. Reworked to work it just like SS13 Paradise one.
+    type: Tweak
+  id: 411796
+  time: '2026-12-30T01:31:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7993
 Order: -1
