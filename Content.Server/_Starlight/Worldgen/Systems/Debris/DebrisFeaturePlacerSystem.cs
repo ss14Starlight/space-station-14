@@ -17,7 +17,7 @@ public sealed partial class DebrisFeaturePlacerSystem
         if (!prototype.TryComp<BlobFloorPlanBuilderComponent>(out var floorPlan, EntityManager.ComponentFactory))
             return false;
 
-        var outerRadius = floorPlan.Radius + 1;
+        var outerRadius = floorPlan.Radius + 2;
         if (outerRadius <= safetyZoneRadius)
             return false;
 
