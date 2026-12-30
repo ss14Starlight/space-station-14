@@ -113,4 +113,10 @@ public sealed partial class HumanoidCharacterProfile
 
         return null;
     }
+
+    public HumanoidCharacterProfile WithTraitPreferencesForAntags(IPrototypeManager protoManager)
+    {
+        return new (this){_traitPreferences = _traitPreferences.Where(traitId => protoManager.TryIndex<TraitPrototype>(traitId, out var trait) && trait.ApplyOnAntag).ToHashSet()};
+    }
+
 }

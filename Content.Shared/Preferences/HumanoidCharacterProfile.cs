@@ -500,13 +500,6 @@ namespace Content.Shared.Preferences
             };
         }
 
-        // Starlight block start
-        public HumanoidCharacterProfile WithTraitPreferencesForAntags(IPrototypeManager protoManager)
-        {
-            return new (this){_traitPreferences = _traitPreferences.Where(traitId => protoManager.TryIndex<TraitPrototype>(traitId, out var trait) && trait.ApplyOnAntag).ToHashSet()};
-        }
-        // Starlight block end
-
         public HumanoidCharacterProfile AsEnabled(bool enabled = true)
         {
             return new(this) { Enabled = enabled };
