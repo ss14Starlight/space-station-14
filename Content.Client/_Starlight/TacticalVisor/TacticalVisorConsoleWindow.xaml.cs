@@ -173,8 +173,8 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         TacticalVisorConsoleRow? selection = null;
         var showPlatoons = rows.Any(row => row.UsesFireteams) || _squads.Values.Any(unit => unit.Platoon > 1);
         foreach (var row in rows.OrderBy(row => row.Unit.Platoon)
-                     .ThenBy(row => row.Officer == TacticalVisorOfficer.None ? row.Unit.Number : 0)
-                     .ThenBy(row => row.Officer))
+            .ThenBy(row => row.Officer == TacticalVisorOfficer.None ? row.Unit.Number : 0)
+            .ThenBy(row => row.Officer))
         {
             // Command draws its members from multiple squads. Keep their actual squads in the model filter.
             if (row.Squad != TacticalVisorMoveMessage.Unassigned)

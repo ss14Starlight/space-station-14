@@ -26,7 +26,6 @@ blackstar-flare-map-carpet = Carpet bombing
 blackstar-flare-map-confirm-carpet = Confirm carpet
 blackstar-flare-map-moab = Call MOAB
 blackstar-flare-map-confirm = Confirm MOAB
-blackstar-flare-map-danger = MOAB · Large blast radius
 blackstar-flare-unavailable = No more strikes of this type are available.
 blackstar-flare-cooldown = This strike is still on cooldown.
 blackstar-moab-warning = MOAB inbound! Clear the area! Impact in { $seconds } s.

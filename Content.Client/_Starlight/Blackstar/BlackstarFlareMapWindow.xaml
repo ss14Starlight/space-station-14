@@ -45,7 +45,6 @@
                                             StyleClasses="ButtonColorRed" MinHeight="38" HorizontalExpand="True" />
                     <Label Name="MoabStatus" SetWidth="70" Align="Right" FontColorOverride="#C2DEEC" />
                 </BoxContainer>
-                <Label Text="{Loc 'blackstar-flare-map-danger'}" Align="Center" FontColorOverride="#FFCA6A" />
             </BoxContainer>
         </BoxContainer>
         <PanelContainer StyleClasses="LowDivider" />
