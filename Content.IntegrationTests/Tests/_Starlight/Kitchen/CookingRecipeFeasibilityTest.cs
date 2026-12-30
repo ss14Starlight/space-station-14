@@ -107,7 +107,7 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
     }
 
     [Test]
-    public async Task BeehiveMixFinishesAfterConfiguredTimeWithoutUi()
+    public async Task BeehiveUnmatchedHoneydropRecoversAfterConfiguredTime()
     {
         var map = await Pair.CreateTestMap();
         _coordinates = map.GridCoords;
@@ -151,6 +151,100 @@ public sealed class CookingRecipeFeasibilityTest : GameTest
             });
         }
     }
+
+    [Test]
+    public async Task BeehiveCompleteRoyalRecipeProducesExactOutputAndConsumesIngredients()
+        {
+            var map = await Pair.CreateTestMap();
+            _coordinates = map.GridCoords;
+            EntityUid? deviceUid = null;
+            EntityUid? honeydropUid = null;
+            EntityUid? carrierUid = null;
+            EntityUid? outputUid = null;
+            try
+            {
+                await Server.WaitAssertion(() =>
+                {
+                    var device = SEntity<CookingDeviceComponent>(SSpawnAtPosition("StructureApiary", _coordinates));
+                    deviceUid = device.Owner;
+                    honeydropUid = SSpawnAtPosition("Honeydrop", _coordinates);
+                    carrierUid = SSpawnAtPosition("DrinkWaterBottleEmpty", _coordinates);
+
+                    var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+                    Assert.That(solutions.TryGetDrainableSolution(carrierUid.Value, out var carrierSolutionEntity, out _), Is.True);
+                    Assert.That(solutions.TryAddReagent(
+                        carrierSolutionEntity!.Value,
+                        "Acrileni",
+                        FixedPoint2.New(5),
+                        out var acrileniAccepted), Is.True);
+                    Assert.That(acrileniAccepted, Is.EqualTo(FixedPoint2.New(5)));
+                    Assert.That(solutions.TryAddReagent(
+                        carrierSolutionEntity.Value,
+                        "Bicaridine",
+                        FixedPoint2.New(5),
+                        out var bicaridineAccepted), Is.True);
+                    Assert.That(bicaridineAccepted, Is.EqualTo(FixedPoint2.New(5)));
+
+                    var containers = SEntMan.System<SharedContainerSystem>();
+                    Assert.That(containers.Insert(honeydropUid.Value, device.Comp.Storage), Is.True);
+                    Assert.That(containers.Insert(carrierUid.Value, device.Comp.Storage), Is.True);
+                });
+
+                await Pair.RunTicksSync(10);
+                await Server.WaitAssertion(() =>
+                {
+                    var activate = new ActivateInWorldEvent(deviceUid!.Value, deviceUid!.Value, true);
+                    SEntMan.EventBus.RaiseLocalEvent(deviceUid!.Value, activate);
+
+                    Assert.That(activate.Handled, Is.True);
+                    Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid!.Value, out _), Is.True);
+                });
+
+                await Pair.RunTicksSync(305);
+                await Server.WaitAssertion(() =>
+                {
+                    Assert.That(STryComp<ActiveCookingDeviceComponent>(deviceUid!.Value, out _), Is.False);
+                    Assert.That(SEntMan.EntityExists(honeydropUid!.Value), Is.False);
+                    Assert.That(SEntMan.EntityExists(carrierUid!.Value), Is.True);
+
+                    var query = SEntMan.AllEntityQueryEnumerator<MetaDataComponent>();
+                    while (query.MoveNext(out var uid, out var metadata))
+                    {
+                        if (metadata.EntityPrototype?.ID == "AcrileniHoneydrop")
+                            outputUid = uid;
+                    }
+
+                    Assert.That(outputUid, Is.Not.Null);
+                    var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+                    Assert.That(solutions.TryGetSolution(outputUid!.Value, "food", out _, out var outputSolution), Is.True);
+                    Assert.That(outputSolution!.Contents.Count, Is.EqualTo(3));
+                    Assert.That(outputSolution.Volume, Is.EqualTo(FixedPoint2.New(25)));
+                    Assert.That(outputSolution.GetTotalPrototypeQuantity("Honey"), Is.EqualTo(FixedPoint2.New(5)));
+                    Assert.That(outputSolution.GetTotalPrototypeQuantity("ToughHoneydropBicaridine"), Is.EqualTo(FixedPoint2.New(15)));
+                    Assert.That(outputSolution.GetTotalPrototypeQuantity("Acrileni"), Is.EqualTo(FixedPoint2.New(5)));
+                    Assert.That(outputSolution.GetTotalPrototypeQuantity("Bicaridine"), Is.EqualTo(FixedPoint2.Zero));
+
+                    Assert.That(solutions.TryGetDrainableSolution(carrierUid!.Value, out _, out var carrierSolution), Is.True);
+                    Assert.That(carrierSolution!.GetTotalPrototypeQuantity("Acrileni"), Is.EqualTo(FixedPoint2.Zero));
+                    Assert.That(carrierSolution.GetTotalPrototypeQuantity("Bicaridine"), Is.EqualTo(FixedPoint2.Zero));
+                });
+            }
+            finally
+            {
+                await Server.WaitAssertion(() =>
+                {
+                    if (honeydropUid.HasValue && SEntMan.EntityExists(honeydropUid.Value))
+                        SDeleteNow(honeydropUid.Value);
+                    if (carrierUid.HasValue && SEntMan.EntityExists(carrierUid.Value))
+                        SDeleteNow(carrierUid.Value);
+                    if (outputUid.HasValue && SEntMan.EntityExists(outputUid.Value))
+                        SDeleteNow(outputUid.Value);
+                    if (deviceUid.HasValue && SEntMan.EntityExists(deviceUid.Value))
+                        SDeleteNow(deviceUid.Value);
+                    SDeleteNow(map.MapUid);
+                });
+            }
+        }
 
     private string? CheckAppliance(
         EntityPrototype prototype,
