@@ -197,3 +197,11 @@
   color: "#b2c21f"
   longRange: true
   autoTranslate: Spore
+
+- type: radioChannel
+  id: WaffleRadio
+  name: chat-radio-waffle
+  keycode: "!"
+  frequency: 4413
+  color: "#df8329"
+  longRange: true

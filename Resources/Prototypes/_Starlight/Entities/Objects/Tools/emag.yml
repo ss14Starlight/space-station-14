@@ -134,7 +134,7 @@
     - type: Emag
       lawset: WaffleLawset
       owningFaction: Syndicate
-      channelAdd: []
+      channelAdd: [ WaffleRadio ]
     - type: Sprite
       sprite: _Starlight/Objects/Specific/WaffleCo/wafflemag.rsi
       state: icon
