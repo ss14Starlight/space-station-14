@@ -1,4 +1,6 @@
 using Content.Server.Shuttles.Components;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared._Starlight.Shuttles.Events;
 using Content.Shared.CCVar;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
@@ -14,6 +16,12 @@ public sealed partial class ShuttleSystem
         SubscribeLocalEvent<IFFConsoleComponent, IFFShowIFFMessage>(OnIFFShow);
         SubscribeLocalEvent<IFFConsoleComponent, MapInitEvent>(OnInitIFFConsole);
         SubscribeLocalEvent<GridSplitEvent>(OnGridSplit);
+        Subs.BuiEvents<IFFConsoleComponent>(IFFConsoleUiKey.Key, subs =>
+        {
+            subs.Event<IFFSetColorMessage>(OnIFFSetColor); // Starlight
+            subs.Event<IFFSetDesignationMessage>(OnIFFSetDesignation); // Starlight
+            subs.Event<IFFShowVesselMessage>(OnIFFShowVessel); // Starlight
+        });
     }
 
     private void OnGridSplit(ref GridSplitEvent ev)
@@ -37,20 +45,23 @@ public sealed partial class ShuttleSystem
 
     private void OnIFFShow(EntityUid uid, IFFConsoleComponent component, IFFShowIFFMessage args)
     {
-        if (!TryComp(uid, out TransformComponent? xform) || xform.GridUid == null)
+        // Starlight - start
+        if ((component.AllowedFlags & IFFFlags.HideLabel) == 0 ||
+            !TryComp(uid, out TransformComponent? xform) ||
+            xform.GridUid is not { } gridUid)
         {
             return;
         }
 
         if (!args.Show)
         {
-            AddAllSupportedIFFFlags(xform, component);
+            AddIFFFlag(gridUid, IFFFlags.HideLabel);
         }
         else
         {
-            RemoveIFFFlag(xform.GridUid.Value, IFFFlags.HideLabel);
-            RemoveIFFFlag(xform.GridUid.Value, IFFFlags.Hide);
+            RemoveIFFFlag(gridUid, IFFFlags.HideLabel);
         }
+        // Starlight - end
     }
 
     private void OnInitIFFConsole(EntityUid uid, IFFConsoleComponent component, MapInitEvent args)
@@ -77,6 +88,10 @@ public sealed partial class ShuttleSystem
             {
                 AllowedFlags = component.AllowedFlags,
                 Flags = IFFFlags.None,
+                SignatureColor = IFFComponent.IFFColor,
+                ColorEditable = component.AllowColorChange,
+                Designation = IFFDesignation.Other,
+                DesignationEditable = component.AllowDesignationChange,
             });
         }
         else
@@ -85,6 +100,10 @@ public sealed partial class ShuttleSystem
             {
                 AllowedFlags = component.AllowedFlags,
                 Flags = iff.Flags,
+                SignatureColor = iff.Color, // Starlight
+                ColorEditable = component.AllowColorChange, // Starlight
+                Designation = iff.Designation, // Starlight
+                DesignationEditable = component.AllowDesignationChange, // Starlight
             });
         }
     }
@@ -103,6 +122,10 @@ public sealed partial class ShuttleSystem
             {
                 AllowedFlags = comp.AllowedFlags,
                 Flags = component.Flags,
+                SignatureColor = component.Color, // Starlight
+                ColorEditable = comp.AllowColorChange, // Starlight
+                Designation = component.Designation, // Starlight
+                DesignationEditable = comp.AllowDesignationChange, // Starlight
             });
         }
     }

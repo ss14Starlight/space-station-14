@@ -4,3 +4,10 @@
   - type: Tag
     tags:
       - DragonMeat
+
+- type: !PartialOnly entity
+  id: FoodMeatXeno
+  components:
+  - type: Tag
+    tags:
+      - XenoMeat

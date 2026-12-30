@@ -1,5 +1,7 @@
+using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
+using Content.Server.Singularity.Components;
 using Content.Server.Singularity.Events;
 using Content.Shared.Database;
 using Content.Shared.Mind.Components;
@@ -124,9 +126,24 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
         if (EntityManager.IsQueuedForDeletion(morsel)) // already handled, and we're substepping
             return;
 
+        // Starlight - start
+        // If this is a mind entity, redirect to white hole as before
         if (HasComp<MindContainerComponent>(morsel)
-            || _tagSystem.HasTag(morsel, HighRiskItemTag)
-            || HasComp<ContainmentFieldGeneratorComponent>(morsel))
+            && _whiteHole.TrySendMindEntityToLinkedWhiteHole(hungry, morsel))
+        {
+            _adminLogger.Add(LogType.EntityDelete, LogImpact.High,
+                $"{ToPrettyString(morsel):player} entered the event horizon of {ToPrettyString(hungry)} and was redirected through the linked white hole");
+
+            // Only notify the singularity side so energy/effects still update.
+            // Do not raise consumed events on the redirected entity, as that path can consume body containers (organs).
+            var teleported = new EntityConsumedByEventHorizonEvent(morsel, hungry, eventHorizon, outerContainer);
+            RaiseLocalEvent(hungry, ref teleported);
+            return;
+        }
+        // Starlight - end
+
+        // For logging, keep HighRiskItem and ContainmentFieldGeneratorComponent as high impact
+        if (_tagSystem.HasTag(morsel, HighRiskItemTag) || HasComp<ContainmentFieldGeneratorComponent>(morsel)) // Starlight
         {
             _adminLogger.Add(LogType.EntityDelete, LogImpact.High, $"{ToPrettyString(morsel):player} entered the event horizon of {ToPrettyString(hungry)} and was deleted");
         }
@@ -175,9 +192,13 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
             if (entity == uid)
                 continue;
 
-            // See TODO above
-            if (_physicsQuery.TryComp(entity, out var otherBody) && !_physics.IsHardCollidable((uid, null, body), (entity, null, otherBody)))
+            // Starlight - start
+            // Singularities consume targets in range even when their collision masks do not overlap.
+            if (_physicsQuery.TryComp(entity, out var otherBody) &&
+                !_physics.IsHardCollidable((uid, null, body), (entity, null, otherBody)) &&
+                !HasComp<SingularityComponent>(uid))
                 continue;
+            // Starlight - end
 
             AttemptConsumeEntity(uid, entity, eventHorizon);
         }
@@ -190,15 +211,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public void ConsumeEntitiesInContainer(EntityUid hungry, BaseContainer container, EventHorizonComponent eventHorizon, BaseContainer? outerContainer = null)
     {
-        // Removing the immune entities from the container needs to be deferred until after iteration or the iterator raises an error.
-        List<EntityUid> immune = new();
+        var containedEntities = new List<EntityUid>(container.ContainedEntities); // Starlight: List can be modified if nested...
 
-        foreach (var entity in container.ContainedEntities)
-        {
-            if (entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer))
-                immune.Add(entity); // The first check keeps singularities an admin smited into a locker from consuming themselves.
-                                    // The second check keeps things that have been rendered immune to singularities from being deleted by a singularity eating their container.
-        }
+        var immune = containedEntities
+            .Where(entity => entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer)).ToList();
 
         if (outerContainer == container || immune.Count <= 0)
             return; // The container we are intended to drop immune things to is the same container we are consuming everything in

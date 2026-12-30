@@ -68,26 +68,48 @@ public sealed partial class ParallaxOverlay : Overlay
         _unlit = _configurationManager.GetCVar(StarlightCCVars.UnlitSpace)
             && !_entManager.HasComponent<MapLightComponent>(_mapSystem.GetMapOrInvalid(args.MapId));
         // Starlight-end
-        var layers = _parallax.GetParallaxLayers(args.MapId);
+        // Starlight - start
         var realTime = (float)_timing.RealTime.TotalSeconds;
 
-        foreach (var layer in layers)
-            Render(position, worldHandle, layer, realTime, args);
+        // Get current parallax name
+        var currentParallax = _parallax.GetParallax(args.MapId);
+        var layers = _parallax.GetParallaxLayers(args.MapId);
 
-        // Starlight - Start
-        var mapUid = _mapSystem.GetMapOrInvalid(args.MapId);
-        if (_statusEffects.TryEffectsWithComp(mapUid, out _parallaxSet))
+        // Detect parallax change and start fade
+        if (_lastParallax != null && _lastParallax != currentParallax && !_fading)
         {
-            foreach (var (uid, parallax, status) in _parallaxSet)
+            _fading = true;
+            _fadeTimer = 0f;
+            _lastFadeStartTime = realTime;
+        }
+
+        // If fading, draw both old and new
+        if (_fading && _lastParallax != null && _lastParallax != currentParallax)
+        {
+            var oldLayers = _parallax.GetParallaxLayersByName(_lastParallax);
+            _fadeTimer = realTime - _lastFadeStartTime;
+            float t = MathF.Min(_fadeTimer / FadeDuration, 1f);
+
+            // Draw old parallax (fade out)
+            DrawParallaxLayers(args, oldLayers, position, worldHandle, realTime, 1f - t);
+            // Draw new parallax (fade in)
+            DrawParallaxLayers(args, layers, position, worldHandle, realTime, t);
+
+            if (t >= 1f)
             {
-                var alpha = _weather.GetWeatherPercent((uid, status));
-                foreach (var layer in GetVisibleParallaxLayers(uid, parallax.Parallax))
-                    Render(position, worldHandle, layer, realTime, args, Color.White.WithAlpha(alpha));
+                _fading = false;
+                _lastParallax = currentParallax;
             }
         }
-        // Starlight - End
+        else
+        {
+            // Not fading, just draw normally
+            DrawParallaxLayers(args, layers, position, worldHandle, realTime, 1f);
+            _lastParallax = currentParallax;
+        }
 
         worldHandle.UseShader(null);
+        // Starlight - end
     }
 
     // Starlight - Yeah this is his own private function now.

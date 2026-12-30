@@ -1,8 +1,6 @@
-// ReSharper disable CheckNamespace
-
 using Robust.Shared.Serialization;
 
-namespace Content.Shared.Shuttles.Events;
+namespace Content.Shared._Starlight.Shuttles.Events;
 
 [Serializable, NetSerializable]
 public sealed class ShuttleConsoleSurfaceReturnMessage : BoundUserInterfaceMessage

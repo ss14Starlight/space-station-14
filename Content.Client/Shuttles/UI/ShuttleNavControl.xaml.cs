@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Starlight.Sectors;
 using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared.Shuttles.BUIStates;
@@ -22,6 +23,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 {
     private readonly SharedMapSystem _mapManager = default!;
     private readonly SharedShuttleSystem _shuttles;
+    private readonly SharedSectorSystem _sectors; // Starlight
     private readonly SharedTransformSystem _transform;
 
     /// <summary>
@@ -43,6 +45,12 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     public bool ShowIFF { get; set; } = true;
     public bool ShowDocks { get; set; } = true;
     public bool RotateWithEntity { get; set; } = true;
+    #region Starlight
+    public IFFSortMode SortMode { get; set; } = IFFSortMode.Station | IFFSortMode.Ship | IFFSortMode.Other;
+    partial void SetWaypoint(MapCoordinates? coordinates); // Starlight
+
+    private const float SortFadeMultiplier = 0.1f;
+    #endregion
 
     /// <summary>
     /// Raised if the user left-clicks on the radar control with the relevant entitycoordinates.
@@ -56,6 +64,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         RobustXamlLoader.Load(this);
         _mapManager = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
+        _sectors = EntManager.System<SharedSectorSystem>(); // Starlight
         _transform = EntManager.System<SharedTransformSystem>();
     }
 
@@ -131,6 +140,9 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         // Starlight - end
         _blips = state.Blips; // Starlight
         _lasers = state.Lasers; // Starlight
+        _trackedEntities = state.TrackedEntities; // Starlight
+        SetWaypoint(state.Waypoint); // Starlight
+        SectorWeatherEvents = state.SectorWeatherEvents; // Starlight
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -157,12 +169,24 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         }
 
         var mapPos = _transform.ToMapCoordinates(_coordinates.Value);
+
+        // Starlight - start
+        var sectorName = _sectors.GetSectorName(_sectors.GetSector(mapPos.Position));
+        var sectorText = Loc.GetString("shuttle-console-sector-value", ("sector", sectorName));
+        handle.DrawString(Font, new Vector2(8f, 8f), sectorText, Color.White);
+        // Starlight - end
+
         var posMatrix = Matrix3Helpers.CreateTransform(_coordinates.Value.Position, _rotation.Value);
         var ourEntRot = RotateWithEntity ? _transform.GetWorldRotation(xform) : _rotation.Value;
         var ourEntMatrix = Matrix3Helpers.CreateTransform(_transform.GetWorldPosition(xform), ourEntRot);
         var shuttleToWorld = Matrix3x2.Multiply(posMatrix, ourEntMatrix);
         Matrix3x2.Invert(shuttleToWorld, out var worldToShuttle);
         var shuttleToView = Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) * Matrix3x2.CreateTranslation(MidPointVector);
+        // Starlight - start
+        var worldToView = worldToShuttle * shuttleToView;
+
+        var map = _transform.GetMap(xform.Coordinates);
+        DrawMapDetails(handle, worldToView, map);
 
         // Draw our grid in detail
         var ourGridId = xform.GridUid;
@@ -220,6 +244,8 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             // Color.FromHex("#FFC000FF")
             // Hostile default: Color.Firebrick
             var labelName = _shuttles.GetIFFLabel(grid, self: false, iff);
+            var designation = iff?.Designation ?? IFFDesignation.Other; // Starlight
+            var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f; // Starlight
 
             if (ShowIFF &&
                  labelName != null)
@@ -236,8 +262,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 var mapCoords = _transform.GetWorldPosition(gUid);
                 var coordsText = $"({mapCoords.X:0.0}, {mapCoords.Y:0.0})";
 
-                // yes 1.0 scale is intended here.
-                var labelDimensions = handle.GetDimensions(Font, labelText, 1f);
+                var labelDimensions = handle.GetDimensions(Font, labelText, labelScale); // Starlight
                 var coordsDimensions = handle.GetDimensions(Font, coordsText, 0.7f);
 
                 // y-offset the control to always render below the grid (vertically)
@@ -266,7 +291,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 labelUiPosition = Vector2.Clamp(labelUiPosition, Vector2.Zero, controlExtents);
 
                 // draw IFF label
-                handle.DrawString(Font, labelUiPosition, labelText, labelColor);
+                handle.DrawString(Font, labelUiPosition, labelText, labelScale, labelColor); // Starlight
 
                 // only draw coords label if close enough
                 if (offsetMax < 1)
@@ -338,12 +363,22 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             if (consoleXform.ParentUid != _coordinates.Value.EntityId)
             {
                 var consolePositionWorld = _transform.GetWorldPosition((EntityUid)_consoleEntity);
-                var p = Vector2.Transform(consolePositionWorld, worldToShuttle * shuttleToView);
+                var p = Vector2.Transform(consolePositionWorld, worldToView);
                 handle.DrawCircle(p, 5, Color.ToSrgb(Color.Cyan), true);
             }
         }
 
+        DrawTrackedEntities(handle, worldToView, xform.MapID); // Starlight
+
+        DrawWaypoint(handle, worldToView, WaypointCoords, ourGridId, xform.MapID); // Starlight
     }
+
+    #region Starlight
+    private bool ShouldFade(IFFComponent? iff)
+    {
+        return !_shuttles.MatchesSortTags(iff, SortMode);
+    }
+    #endregion
 
     private void DrawDocks(DrawingHandleScreen handle, EntityUid uid, Matrix3x2 gridToView)
     {

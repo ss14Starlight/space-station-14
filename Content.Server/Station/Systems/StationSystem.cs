@@ -4,6 +4,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Station.Components;
 using Content.Server.Station.Events;
+using Content.Server.Worldgen.Components.Debris;
 using Content.Shared.Station;
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
@@ -387,7 +388,18 @@ public sealed partial class StationSystem : SharedStationSystem
         RaiseLocalEvent(station, new StationGridAddedEvent(mapGrid, station, false), true);
 
         _sawmill.Info($"Adding grid {mapGrid} to station {Name(station)} ({station})");
+        // Starlight - start
+        OnGridClaimed(mapGrid);
+        // Starlight - end
     }
+
+    #region Starlight
+    private void OnGridClaimed(EntityUid mapGrid)
+    {
+        RemComp<OwnedDebrisComponent>(mapGrid);
+    }
+
+    #endregion Starlight
 
     /// <summary>
     /// Removes the given grid from a station.
