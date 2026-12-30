@@ -19,6 +19,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Random.Helpers;
 using Content.Shared._Starlight.EntityEffects.Effects.StatusEffects;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -29,6 +30,7 @@ namespace Content.Shared._Starlight.Medical.Body.Systems;
 public sealed partial class MetabolizerSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
@@ -70,6 +72,9 @@ public sealed partial class MetabolizerSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        if (_net.IsClient)
+            return;
+
         var query = EntityQueryEnumerator<MetabolizerComponent>();
 
         while (query.MoveNext(out var uid, out var comp))
@@ -80,7 +85,6 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
             comp.NextUpdate += comp.AdjustedUpdateInterval;
             TryMetabolize((uid, comp));
-            Dirty(uid, comp);
         }
     }
 
