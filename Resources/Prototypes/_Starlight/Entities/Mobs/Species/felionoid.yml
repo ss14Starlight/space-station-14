@@ -48,6 +48,12 @@
   - type:  HumanoidAppearance
     species: Felionoid
   - type: OwOAccent
+  - type: FelionoidPounce
+    baseChanceTargetWeight: 70
+    halfChanceTargetWeight: 115
+    pounceAttemptTirednessCost: 1.5
+    pounceKnockdownTirednessCost: 2
+    failedPounceStunDuration: 0.5
   - type: MobThresholds
     thresholds:
       0: Alive

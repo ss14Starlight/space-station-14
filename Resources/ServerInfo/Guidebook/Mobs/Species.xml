@@ -29,6 +29,7 @@
   <GuideEntityEmbed Entity="AppearanceThaven" Caption="Thaven"/>
   </Box>
   <Box>
+  <GuideEntityEmbed Entity="AppearanceVespuli" Caption="Vespuli"/>
   <GuideEntityEmbed Entity="AppearanceVox" Caption="Vox"/>
   <GuideEntityEmbed Entity="AppearanceVulpkanin" Caption="Vulpkanin"/>
   <GuideEntityEmbed Entity="AppearanceXeno" Caption="Xen'Kara"/>

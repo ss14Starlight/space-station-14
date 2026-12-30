@@ -50,6 +50,7 @@ namespace Content.Server.Preferences.Managers
             _netManager.RegisterNetMessage<MsgUpdateJobPriorities>(HandleUpdateJobPrioritiesMessage);
             _netManager.RegisterNetMessage<MsgUpdateConstructionFavorites>(HandleUpdateConstructionFavoritesMessage);
             _sawmill = _log.GetSawmill("prefs");
+            InitializeConstructionFavoritesRateLimit(); // Starlight-edit
         }
 
         // Starlight, we do profiles entirely differently than Wizden so we should honestly just move this file to our directory some day.
@@ -229,6 +230,11 @@ namespace Content.Server.Preferences.Managers
 
         private async void HandleUpdateConstructionFavoritesMessage(MsgUpdateConstructionFavorites message)
         {
+            // Starlight-start
+            if (!CanUpdateConstructionFavorites(message))
+                return;
+            // Starlight-end
+
             var userId = message.MsgChannel.UserId;
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
@@ -311,6 +317,7 @@ namespace Content.Server.Preferences.Managers
 
         public void OnClientDisconnected(ICommonSession session)
         {
+            SaveDelayedConstructionFavorites(session); // Starlight-edit
             _cachedPlayerPrefs.Remove(session.UserId);
         }
 
