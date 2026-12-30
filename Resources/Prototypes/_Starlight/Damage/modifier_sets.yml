@@ -327,7 +327,7 @@
     Slash: 0.25
     Piercing: 0.5
     Cold: 0.1 # Deathcult frozen stone
-    Heat: 0.8 # Deathcult frozen stone
+    Heat: 1 # Deathcult frozen stone
     Shock: 0.1
     Structural: 0.2 # High resistance as it is still stone, but should not be the main weakness.
     Holy: 1.5 # Both Chaplain and ERT does not oneshot but do solid damage.
