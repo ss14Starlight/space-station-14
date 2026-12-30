@@ -3,6 +3,8 @@ using Content.Server.Worldgen.Components.Debris;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
+// ReSharper disable CheckNamespace
+
 namespace Content.Server.Worldgen.Systems.Debris;
 
 public sealed partial class DebrisFeaturePlacerSystem
