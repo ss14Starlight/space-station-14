@@ -156,7 +156,7 @@ public sealed partial class NarsieConversionSystem : EntitySystem
         _npcFaction.AddFaction((target.Owner, null), CultistFaction);
         _implant.AddImplant(target.Owner, CultistRadioImplant);
         ApplyCultistBody(target.Owner);
-        Spawn(ConversionEffect, Transform(target.Owner).Coordinates);
+        SpawnAttachedTo(ConversionEffect, Transform(target.Owner).Coordinates);
 
         if (mind.UserId is { } userId && _player.TryGetSessionById(userId, out var session))
         {
