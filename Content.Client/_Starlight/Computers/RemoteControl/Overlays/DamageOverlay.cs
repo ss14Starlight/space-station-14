@@ -8,6 +8,8 @@ namespace Content.Client.UserInterface.Systems.DamageOverlays.Overlays;
 
 public sealed partial class DamageOverlay
 {
+    private const float StillCritDarkness = 0.92f;
+
     private RemoteControlInterface? _remoteControl;
 
     private bool StillScreenEffects => _entityManager.System<VisualSensitivitySystem>().StillScreenEffects;

@@ -176,7 +176,7 @@ public sealed partial class DamageOverlay : Overlay
                 }
                 else
                 {
-                    outerDarkness = 1f;
+                    outerDarkness = StillScreenEffects ? StillCritDarkness : 1f;
                 }
             }
             else
