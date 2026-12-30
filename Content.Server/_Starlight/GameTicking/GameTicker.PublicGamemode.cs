@@ -5,9 +5,7 @@ namespace Content.Server.GameTicking;
 
 public sealed partial class GameTicker
 {
-    private GamePresetPrototype? _currentDecoy;
-
-    private GamePresetPrototype? ActiveDecoy => CurrentPreset == null ? Decoy : _currentDecoy;
+    private GamePresetPrototype? _activeDecoy { get => CurrentPreset == null ? Decoy : field; set; }
 
     public string? PublicGamemodeTitle
     {
@@ -17,7 +15,7 @@ public sealed partial class GameTicker
                 return null;
 
             return string.IsNullOrWhiteSpace(GamemodeNameOverride)
-                ? (ActiveDecoy ?? preset).ModeTitle
+                ? (_activeDecoy ?? preset).ModeTitle
                 : GamemodeNameOverride;
         }
     }

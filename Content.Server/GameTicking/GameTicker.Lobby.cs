@@ -73,7 +73,7 @@ namespace Content.Server.GameTicking
             }
 
             // Starlight-start
-            var shownPreset = ActiveDecoy ?? preset;
+            var shownPreset = _activeDecoy ?? preset;
             var gmTitle = Loc.GetString(shownPreset.ModeTitle);
             var desc = Loc.GetString(shownPreset.Description);
             // Starlight-end
