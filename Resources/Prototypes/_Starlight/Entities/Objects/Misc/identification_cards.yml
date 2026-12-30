@@ -1157,10 +1157,11 @@
         - sprite: *starlight-icon-rsi
           offset: *icon-offset
           state: WaffleCoEmployee
+    - type: IdCard
+      jobTitle: job-name-waffle-co-employee
+      jobIcon: JobIconWaffleCoEmployee
     - type: Access
       tags:
         - Maintenance
         - SyndicateAgent
         - NuclearOperative
-    - type: PresetIdCard
-      job: WaffleCoEmployee

@@ -504,7 +504,7 @@
   parent: JobIcon
   id: JobIconWaffleCoEmployee
   icon:
-    sprite: *starlight-job-icon-rsi
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
     state: WaffleCoEmployee
   jobName: job-name-waffle-co-employee
   isCrewJob: false
