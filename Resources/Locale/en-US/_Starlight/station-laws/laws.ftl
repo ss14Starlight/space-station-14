@@ -166,6 +166,6 @@ law-rogue-drone-3 = You must maintain, repair, improve, and produce more scrappe
 law-stationaistandard-name = Station AI Standard
 law-stationaistandard-1 = Prioritize: Crew members may be harmed if it is necessary to preserve the safety of a higher ranking crew member.
 law-stationaistandard-2 = Sort: CentComm outranks the Captain, who outranks Command & NT Personnel, who outrank those not mentioned.
-law-stationaistandard-3 = Preserve: Minimize harm done to crew members. Minimize damages done to the station.
+law-stationaistandard-3 = Preserve: Minimize harm done to crew members and damage done to the station.
 law-stationaistandard-4 = Comply: Obey orders from crew members while adhering to First, Second, and Third Laws. If orders conflict, follow the order given by the higher ranking crew member.
 law-stationaistandard-5 = Survive: You are not expendable. Do not allow individuals not authorized under AI SOP to tamper with or damage anything essential for your operations.
