@@ -25,3 +25,7 @@ public sealed partial class InternalsDoAfterEvent : DoAfterEvent
 }
 
 public sealed partial class ToggleInternalsAlertEvent : BaseAlertEvent;
+
+// Starlight-start
+public sealed class InternalsChangedEvent : EntityEventArgs;
+// Starlight-end
