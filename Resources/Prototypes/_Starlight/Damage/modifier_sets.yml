@@ -56,7 +56,7 @@
   id: DragonResistances
   coefficients:
     Blunt: 0.65
-    Piercing: 0.5
+    Piercing: 0.45
     Slash: 1.35
     Heat: 0.3
     Bloodloss: 0
