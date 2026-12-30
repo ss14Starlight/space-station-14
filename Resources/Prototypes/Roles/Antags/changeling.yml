@@ -27,9 +27,7 @@
   allowNonHumans: false # Starlight start
   blacklist:
     components:
-    - AntagImmune
-  tags:
-    - CantBecomeRevolutionary # Starlight end
+    - AntagImmune # Starlight end
   components:
   - type: ChangelingDevour
   - type: ChangelingIdentity
