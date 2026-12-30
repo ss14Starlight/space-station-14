@@ -5,6 +5,7 @@ using Content.Server.Body.Components;
 using Content.Server.Chat.Managers;
 using Content.Shared._Starlight.Admeme.NarsieCult;
 using Content.Shared._Starlight.Admeme.Roles.Components;
+using Content.Shared._Starlight.Nutrition.Components;
 using Content.Shared.Administration;
 using Content.Shared.Alert;
 using Content.Shared.Database;
@@ -187,6 +188,7 @@ public sealed partial class NarsieConversionSystem : EntitySystem
 
         RemComp<ThirstComponent>(uid);
         RemComp<HungerComponent>(uid);
+        RemComp<StarvationComponent>(uid); // otherwise a starving Xeno keeps the vignette
         RemComp<RespiratorComponent>(uid);
         RemComp<BarotraumaComponent>(uid);
         RemComp<TemperatureDamageComponent>(uid);
