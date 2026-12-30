@@ -564,6 +564,109 @@
         tableId: GoldSlimeHostileTable
 
 
+# Any seed, but usually a common one
+- type: entityTable
+  id: SlimeSeedTable
+  table: !type:GroupSelector
+    children:
+      - !type:NestedSelector
+        tableId: SlimeCommonSeedTable
+        weight: 9
+      - !type:NestedSelector
+        tableId: SlimeRareSeedTable
+        weight: 1
+
+# Seeds sold by the MegaSeed Servitor, including when it is hacked or emagged
+- type: entityTable
+  id: SlimeCommonSeedTable
+  table: !type:GroupSelector
+    children:
+      - id: AloeSeeds
+      - id: AmbrosiaVulgarisSeeds
+      - id: AppleSeeds
+      - id: BananaSeeds
+      - id: BerrySeeds
+      - id: BloodTomatoSeeds
+      - id: BrownMushroomSeeds
+      - id: CabbageSeeds
+      - id: CannabisSeeds
+      - id: CarrotSeeds
+      - id: ChanterelleSeeds
+      - id: CherrySeeds
+      - id: ChiliSeeds
+      - id: CinnamonSeeds
+      - id: CocoaSeeds
+      - id: CornSeeds
+      - id: CottonSeeds
+      - id: EggplantSeeds
+      - id: FlyAmanitaSeeds
+      - id: GalaxythistleSeeds
+      - id: GarlicSeeds
+      - id: GrapeSeeds
+      - id: LemonSeeds
+      - id: LimeSeeds
+      - id: LingzhiSeeds
+      - id: MintSeeds
+      - id: OatSeeds
+      - id: OnionRedSeeds
+      - id: OnionSeeds
+      - id: OrangeSeeds
+      - id: OrganTreeSeeds
+      - id: PeaSeeds
+      - id: PineappleSeeds
+      - id: PoppySeeds
+      - id: PotatoSeeds
+      - id: PumpkinSeeds
+      - id: PyrottonSeeds
+      - id: ResinferaSeeds
+      - id: RiceSeeds
+      - id: SoybeanSeeds
+      - id: SugarcaneSeeds
+      - id: TeaPlantSeeds
+      - id: TobaccoSeeds
+      - id: TomatoSeeds
+      - id: TowercapSeeds
+      - id: WatermelonSeeds
+      - id: WheatSeeds
+
+# Seeds that the MegaSeed Servitor never sells
+- type: entityTable
+  id: SlimeRareSeedTable
+  table: !type:GroupSelector
+    children:
+      - id: AmbrosiaDeusSeeds
+      - id: AnomalyBerrySeeds
+      - id: BloonionSeeds
+      - id: BluePumpkinSeeds
+      - id: BlueTomatoSeeds
+      - id: BungoSeeds
+      - id: ChillySeeds
+      - id: CinnaflareSeeds
+      - id: DeathNettleSeeds
+      - id: EggySeeds
+      - id: EvilAppleSeeds
+      - id: ExtradimensionalOrangeSeeds
+      - id: FakeCapfruitSeeds
+      - id: GatfruitSeeds
+      - id: GlasstleSeeds
+      - id: GoldenAppleSeeds
+      - id: HolymelonSeeds
+      - id: KillerTomatoSeeds
+      - id: KoibeanSeeds
+      - id: LaughinPeaSeeds
+      - id: LemoonSeeds
+      - id: LilySeeds
+      - id: MeatwheatSeeds
+      - id: MimanaSeeds
+      - id: NettleSeeds
+      - id: PapercaneSeeds
+      - id: RainbowCannabisSeeds
+      - id: RealCapfruitSeeds
+      - id: SpacemansTrumpetSeeds
+      - id: SpearMintSeeds
+      - id: SteelcapSeeds
+      - id: WorldPeaSeeds
+
 - type: entityTable
   id: SlimeExtractsNoRainbow
   table: !type:GroupSelector

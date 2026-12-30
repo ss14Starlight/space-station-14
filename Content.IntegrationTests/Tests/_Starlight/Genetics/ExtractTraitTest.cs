@@ -20,6 +20,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Stacks;
 using Content.Shared.Tests;
+using Content.Shared.VendingMachines;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -97,6 +98,16 @@ public sealed class ExtractTraitTest : GameTest
     [TestCase("ExtractBloodCornOil", 2f, "Blood", 5f, "Cornoil", 100f)]
     [TestCase("ExtractPlasmaCognizine", 1f, "Plasma", 15f, "Cognizine", 1f)]
     [TestCase("ExtractPlasmaCognizine", 3f, "Plasma", 30f, "Cognizine", 6f)]
+    [TestCase("ExtractBloodMutagen", 2f, "Blood", 10f, "UnstableMutagen", 10f)]
+    [TestCase("ExtractBloodLeft4Zed", 2f, "Blood", 5f, "Left4Zed", 10f)]
+    [TestCase("ExtractBloodEnzyme", 1f, "Blood", 3f, "Enzyme", 1f)]
+    [TestCase("ExtractBloodEnzyme", 2f, "Blood", 30f, "Enzyme", 20f)]
+    [TestCase("ExtractWaterFlour", 1f, "Water", 5f, "Flour", 5f)]
+    [TestCase("ExtractWaterSalt", 1f, "Water", 5f, "TableSalt", 5f)]
+    [TestCase("ExtractWaterPepper", 1f, "Water", 5f, "Blackpepper", 5f)]
+    [TestCase("ExtractWaterFiber", 1f, "Water", 5f, "Fiber", 5f)]
+    [TestCase("ExtractWaterButter", 1f, "Water", 5f, "Butter", 5f)]
+    [TestCase("ExtractWaterEgg", 1f, "Water", 5f, "Egg", 5f)]
     public async Task ReagentTraitsMakePuddles(string trait, float strength, string reagent, float amount, string result, float expected)
     {
         await React([(trait, strength)], (reagent, amount));
@@ -140,6 +151,27 @@ public sealed class ExtractTraitTest : GameTest
         await Server.WaitAssertion(() => Assert.That(CountStacks("Plasma"), Is.EqualTo(expected)));
     }
 
+    private HashSet<string> TableIds(string table) => Server.EntMan.System<EntityTableSystem>()
+        .ListSpawns(Server.ProtoMan.Index<EntityTablePrototype>(table)).Select(spawn => spawn.spawn.Id).ToHashSet();
+
+    /// <summary>
+    /// Exotic seeds are those that the seed vendor never sells, even when hacked or emagged.
+    /// </summary>
+    [Test]
+    public async Task ExoticSeedsAreNotSold()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var vendor = Server.ProtoMan.Index<VendingMachineInventoryPrototype>("MegaSeedServitorInventory");
+            var sold = vendor.StartingInventory.Keys
+                .Concat(vendor.ContrabandInventory?.Keys.AsEnumerable() ?? [])
+                .Concat(vendor.EmaggedInventory?.Keys.AsEnumerable() ?? [])
+                .Select(id => id.Id).ToHashSet();
+            Assert.That(TableIds("SlimeRareSeedTable").Intersect(sold), Is.Empty);
+            Assert.That(TableIds("SlimeCommonSeedTable").Except(sold), Is.Empty);
+        });
+    }
+
     private int CountPrototypes(Func<string, bool> matches) => Server.EntMan.GetEntities()
         .Count(uid => Server.EntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype is { } proto && matches(proto.ID));
 
@@ -163,13 +195,16 @@ public sealed class ExtractTraitTest : GameTest
     [TestCase("ExtractWaterCritter", 2f, "Water", 30f, "GoldSlimePeacefulTable", 6)]
     [TestCase("ExtractBloodMonster", 1f, "Blood", 10f, "GoldSlimeHostileTable", 3)]
     [TestCase("ExtractBloodMonster", 2f, "Blood", 20f, "GoldSlimeHostileTable", 12)]
+    [TestCase("ExtractWaterSeed", 1f, "Water", 5f, "SlimeSeedTable", 1)]
+    [TestCase("ExtractWaterSeed", 2f, "Water", 30f, "SlimeSeedTable", 12)]
+    [TestCase("ExtractBloodRareSeed", 1f, "Blood", 10f, "SlimeRareSeedTable", 1)]
+    [TestCase("ExtractBloodRareSeed", 2f, "Blood", 30f, "SlimeRareSeedTable", 6)]
     public async Task RandomSpawns(string trait, float strength, string reagent, float amount, string table, int expected)
     {
         await React([(trait, strength)], (reagent, amount));
         await Server.WaitAssertion(() =>
         {
-            var items = Server.EntMan.System<EntityTableSystem>()
-                .ListSpawns(Server.ProtoMan.Index<EntityTablePrototype>(table)).Select(spawn => spawn.spawn.Id).ToHashSet();
+            var items = TableIds(table);
             Assert.That(CountPrototypes(items.Contains), Is.EqualTo(expected));
         });
     }

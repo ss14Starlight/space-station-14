@@ -116,6 +116,17 @@
         - ExtractBloodCornOil
         - ExtractPlasmaExplosion
         - ExtractPlasmaCognizine
+        - ExtractWaterSeed
+        - ExtractBloodRareSeed
+        - ExtractBloodMutagen
+        - ExtractBloodLeft4Zed
+        - ExtractWaterFlour
+        - ExtractWaterSalt
+        - ExtractWaterPepper
+        - ExtractWaterFiber
+        - ExtractWaterButter
+        - ExtractWaterEgg
+        - ExtractBloodEnzyme
     - type: Mood
       driftPerSecond: 0.1
       levels:

@@ -423,3 +423,169 @@
         - !type:SpillReagent
           reagent: Cognizine
           quantity: 0.0667 # 1u for 15u
+
+- type: geneticTrait
+  id: ExtractWaterSeed
+  name: Seed Extract
+  description: At least 5u of water turns the extract into random seeds, which are rarely exotic ones. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 5
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.2 # 1 for 5u
+          entityTable: !type:NestedSelector
+            tableId: SlimeSeedTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodRareSeed
+  name: Exotic Seed Extract
+  description: At least 10u of blood turns the extract into random exotic seeds. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 10
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.1 # 1 for 10u
+          entityTable: !type:NestedSelector
+            tableId: SlimeRareSeedTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodMutagen
+  name: Mutagenic Extract
+  description: At least 2u of blood turns the extract into unstable mutagen. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 2
+      effects:
+        - !type:SpillReagent
+          reagent: UnstableMutagen
+          quantity: 0.5 # 1u for 2u
+
+- type: geneticTrait
+  id: ExtractBloodLeft4Zed
+  name: Left-4-Zed Extract
+  description: Blood turns the extract into left-4-zed. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      effects:
+        - !type:SpillReagent
+          reagent: Left4Zed
+
+- type: geneticTrait
+  id: ExtractWaterFlour
+  name: Floury Extract
+  description: Water turns the extract into flour. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Flour
+
+- type: geneticTrait
+  id: ExtractWaterSalt
+  name: Salty Extract
+  description: Water turns the extract into table salt. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: TableSalt
+
+- type: geneticTrait
+  id: ExtractWaterPepper
+  name: Peppery Extract
+  description: Water turns the extract into black pepper. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Blackpepper
+
+- type: geneticTrait
+  id: ExtractWaterFiber
+  name: Fibrous Extract
+  description: Water turns the extract into fiber. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Fiber
+
+- type: geneticTrait
+  id: ExtractWaterButter
+  name: Buttery Extract
+  description: Water turns the extract into butter. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Butter
+
+- type: geneticTrait
+  id: ExtractWaterEgg
+  name: Eggy Extract
+  description: Water turns the extract into raw egg. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Egg
+
+- type: geneticTrait
+  id: ExtractBloodEnzyme
+  name: Enzyme Extract
+  description: At least 3u of blood turns the extract into universal enzyme. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 3
+      effects:
+        - !type:SpillReagent
+          reagent: Enzyme
+          quantity: 0.3334 # 1u for 3u
