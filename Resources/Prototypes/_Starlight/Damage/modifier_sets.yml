@@ -55,6 +55,7 @@
 - type: damageModifierSet
   id: DragonResistances
   coefficients:
+    Blunt: 0.65
     Piercing: 0.5
     Slash: 1.4
     Heat: 0.3
@@ -84,6 +85,7 @@
 - type: damageModifierSet
   id: DragonCarpResistances
   coefficients:
+    Blunt: 0.7
     Piercing: 0.75
     Slash: 2
     Heat: 0.6
