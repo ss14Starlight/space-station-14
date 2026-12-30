@@ -1,53 +1,4 @@
 Entries:
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Predicted coscult's siphon, shunt, and fragmentation abilities, as well as the act of depositing entropy.
-    type: Fix
-  id: 411429
-  time: '2026-12-18T04:11:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7861
-- author: cloudzvv
-  changes:
-  - message: bio recycler and bio fabricator are now lubeable.
-    type: Tweak
-  id: 411430
-  time: '2026-12-18T05:18:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7882
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Fixes a crash when doll organs are zombified.
-    type: Fix
-  id: 411431
-  time: '2026-12-18T10:31:26.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7888
-- author: wonderfulnewworld
-  changes:
-  - message: You now need a wrench to remove vehicle parts.
-    type: Tweak
-  id: 411432
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
-- author: wonderfulnewworld
-  changes:
-  - message: There is now a doafter for all unbuckle actions.
-    type: Tweak
-  id: 411433
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
-- author: wonderfulnewworld
-  changes:
-  - message: Buckling an already buckled person to a different object now takes the time it would've taken to unbuckle them from the original object and adds the time it would take to buckle them to the new one.
-    type: Tweak
-  id: 411434
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
-- author: wonderfulnewworld
-  changes:
-  - message: Fultons now detach tow cables before deploying.
-    type: Fix
-  id: 411435
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
 - author: wonderfulnewworld
   changes:
   - message: Wheelchair users can now actually pull things.
@@ -2799,4 +2750,53 @@ Entries:
   id: 411828
   time: '2026-12-30T07:18:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: Phantomcreator42
+  changes:
+  - message: Sprayed vapors are now absorbed by amphibii.
+    type: Add
+  id: 411829
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Water gun projectiles are now absorbed by amphibii.
+    type: Add
+  id: 411830
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Added OverrideSpeciesNameComponent to allow overriding species name via component.
+    type: Add
+  id: 411831
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Phibia now has unique chat speech verbs.
+    type: Add
+  id: 411832
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Guidebook page edited to reflect these changes.
+    type: Tweak
+  id: 411833
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Internals no longer stop amphibii inhaling foams due to their skin being porous.
+    type: Tweak
+  id: 411834
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: Phantomcreator42
+  changes:
+  - message: Ethnicity traits now apply on wizards, nuclear operatives, and ninjas.
+    type: Tweak
+  id: 411835
+  time: '2026-12-30T09:49:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8034
 Order: -1
