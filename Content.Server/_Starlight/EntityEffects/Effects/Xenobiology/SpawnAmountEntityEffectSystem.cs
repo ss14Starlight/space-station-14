@@ -11,7 +11,8 @@ public sealed partial class SpawnAmountEntityEffectSystem : EntityEffectSystem<T
 
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<SpawnAmount> args)
     {
-        var amount = (int) MathF.Floor(args.Effect.Amount * args.Scale);
+        // The small addition keeps rounding errors from turning e.g. 2.9999998 into 2.
+        var amount = (int) MathF.Floor((args.Effect.Amount * args.Scale) + 0.001f);
         if (amount > 0)
             _stack.SpawnMultipleNextToOrDrop(args.Effect.Entity, amount, entity);
     }

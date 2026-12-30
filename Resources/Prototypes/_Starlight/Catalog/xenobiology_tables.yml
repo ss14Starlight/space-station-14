@@ -356,6 +356,19 @@
         tableId: RandomRareSodaTable
 
 - type: entityTable
+  id: PyriteSlimeCrayonTable
+  table: !type:GroupSelector
+    children:
+      - id: CrayonRed
+      - id: CrayonOrange
+      - id: CrayonYellow
+      - id: CrayonGreen
+      - id: CrayonBlue
+      - id: CrayonPurple
+      - id: CrayonBlack
+      - id: CrayonWhite
+
+- type: entityTable
   id: GoldSlimePeacefulTable
   table: !type:GroupSelector
     children:

@@ -601,16 +601,8 @@
   effects:
     - effect: !type:SpawnEntityFromTable
         number: 1
-        entityTable: !type:GroupSelector
-          children:
-            - id: CrayonRed
-            - id: CrayonOrange
-            - id: CrayonYellow
-            - id: CrayonGreen
-            - id: CrayonBlue
-            - id: CrayonPurple
-            - id: CrayonBlack
-            - id: CrayonWhite
+        entityTable: !type:NestedSelector
+          tableId: PyriteSlimeCrayonTable
         offset: 0.2
       scalingFactor: 1
       scalingOffset: 0

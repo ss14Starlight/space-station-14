@@ -102,6 +102,20 @@
         - ExtractPlasmaFrostOil
         - ExtractWaterGlass
         - ExtractPlasmaMetal
+        - ExtractWaterEmp
+        - ExtractPlasmaPowerCell
+        - ExtractPlasmaSheets
+        - ExtractPlasmaColdGas
+        - ExtractWaterDrink
+        - ExtractPlasmaFood
+        - ExtractPlasmaBluespace
+        - ExtractBloodCrayon
+        - ExtractPlasmaRainbowCrayon
+        - ExtractWaterCritter
+        - ExtractBloodMonster
+        - ExtractBloodCornOil
+        - ExtractPlasmaExplosion
+        - ExtractPlasmaCognizine
     - type: Mood
       driftPerSecond: 0.1
       levels:

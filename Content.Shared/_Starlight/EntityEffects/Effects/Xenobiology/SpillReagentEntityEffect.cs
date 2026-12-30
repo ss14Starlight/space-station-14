@@ -1,6 +1,5 @@
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityEffects;
-using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Starlight.EntityEffects.Effects.Xenobiology;
@@ -15,5 +14,5 @@ public sealed partial class SpillReagent : EntityEffectBase<SpillReagent>
     public ProtoId<ReagentPrototype> Reagent;
 
     [DataField]
-    public FixedPoint2 Quantity = 1;
+    public float Quantity = 1f;
 }

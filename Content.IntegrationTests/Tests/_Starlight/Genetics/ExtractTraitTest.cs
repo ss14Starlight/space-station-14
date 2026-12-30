@@ -6,13 +6,18 @@ using Content.IntegrationTests.Tests.Atmos;
 using Content.Shared._Starlight.Genetics;
 using Content.Shared._Starlight.Genetics.Genes.Components;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
+using Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Prototypes;
 using Content.Shared._Starlight.Xenobiology.Genetics;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
+using Content.Shared.EntityTable;
+using Content.Shared.Power.Components;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Stacks;
 using Content.Shared.Tests;
 using Robust.Shared.GameObjects;
@@ -88,12 +93,16 @@ public sealed class ExtractTraitTest : GameTest
     [TestCase("ExtractBloodCapsaicin", 1.5f, "Blood", 5f, "CapsaicinOil", 15f)]
     [TestCase("ExtractBloodOmnizine", 2f, "Blood", 10f, "Omnizine", 10f)]
     [TestCase("ExtractPlasmaFrostOil", 1f, "Plasma", 5f, "FrostOil", 10f)]
+    [TestCase("ExtractBloodCornOil", 1f, "Blood", 1f, "Cornoil", 10f)]
+    [TestCase("ExtractBloodCornOil", 2f, "Blood", 5f, "Cornoil", 100f)]
+    [TestCase("ExtractPlasmaCognizine", 1f, "Plasma", 15f, "Cognizine", 1f)]
+    [TestCase("ExtractPlasmaCognizine", 3f, "Plasma", 30f, "Cognizine", 6f)]
     public async Task ReagentTraitsMakePuddles(string trait, float strength, string reagent, float amount, string result, float expected)
     {
         await React([(trait, strength)], (reagent, amount));
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Spilled(result), Is.EqualTo(expected).Within(0.1f));
+            Assert.That(Spilled(result), Is.EqualTo(expected).Within(0.02f));
             Assert.That(Spilled(reagent), Is.Zero);
         });
     }
@@ -119,6 +128,138 @@ public sealed class ExtractTraitTest : GameTest
         {
             Assert.That(CountStacks(first), Is.EqualTo(firstCount));
             Assert.That(CountStacks(second), Is.EqualTo(secondCount));
+        });
+    }
+
+    [TestCase(2f, 1f, 1)]
+    [TestCase(5f, 1f, 3)]
+    [TestCase(15f, 2f, 18)]
+    public async Task PlasmaSheetsScale(float plasma, float strength, int expected)
+    {
+        await React([("ExtractPlasmaSheets", strength)], ("Plasma", plasma));
+        await Server.WaitAssertion(() => Assert.That(CountStacks("Plasma"), Is.EqualTo(expected)));
+    }
+
+    private int CountPrototypes(Func<string, bool> matches) => Server.EntMan.GetEntities()
+        .Count(uid => Server.EntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype is { } proto && matches(proto.ID));
+
+    [Test]
+    public async Task PowerCellDoesNotScale()
+    {
+        await React([("ExtractPlasmaPowerCell", 4f)], ("Plasma", 20f));
+        await Server.WaitAssertion(() => Assert.That(CountPrototypes(id => id == "PowerCellHyper"), Is.EqualTo(1)));
+    }
+
+    /// <summary>
+    /// The spawned entities come from the right table, and are not deleted along with the extract.
+    /// </summary>
+    [TestCase("ExtractWaterDrink", 1f, "Water", 6f, "SilverSlimeDrinkTable", 1)]
+    [TestCase("ExtractWaterDrink", 3f, "Water", 30f, "SilverSlimeDrinkTable", 15)]
+    [TestCase("ExtractPlasmaFood", 1f, "Plasma", 6f, "SilverSlimeFoodTable", 1)]
+    [TestCase("ExtractPlasmaFood", 3f, "Plasma", 30f, "SilverSlimeFoodTable", 15)]
+    [TestCase("ExtractBloodCrayon", 1f, "Blood", 30f, "PyriteSlimeCrayonTable", 1)]
+    [TestCase("ExtractBloodCrayon", 3f, "Blood", 1f, "PyriteSlimeCrayonTable", 3)]
+    [TestCase("ExtractWaterCritter", 1f, "Water", 10f, "GoldSlimePeacefulTable", 1)]
+    [TestCase("ExtractWaterCritter", 2f, "Water", 30f, "GoldSlimePeacefulTable", 6)]
+    [TestCase("ExtractBloodMonster", 1f, "Blood", 10f, "GoldSlimeHostileTable", 3)]
+    [TestCase("ExtractBloodMonster", 2f, "Blood", 20f, "GoldSlimeHostileTable", 12)]
+    public async Task RandomSpawns(string trait, float strength, string reagent, float amount, string table, int expected)
+    {
+        await React([(trait, strength)], (reagent, amount));
+        await Server.WaitAssertion(() =>
+        {
+            var items = Server.EntMan.System<EntityTableSystem>()
+                .ListSpawns(Server.ProtoMan.Index<EntityTablePrototype>(table)).Select(spawn => spawn.spawn.Id).ToHashSet();
+            Assert.That(CountPrototypes(items.Contains), Is.EqualTo(expected));
+        });
+    }
+
+    [TestCase(3f, 1f, 1)]
+    [TestCase(30f, 1f, 10)]
+    [TestCase(30f, 3f, 30)]
+    public async Task BluespaceCrystalsScale(float plasma, float strength, int expected)
+    {
+        await React([("ExtractPlasmaBluespace", strength)], ("Plasma", plasma));
+        await Server.WaitAssertion(() => Assert.That(CountStacks("BluespaceCrystal"), Is.EqualTo(expected)));
+    }
+
+    [TestCase(30f, 1f, 1)]
+    [TestCase(1f, 3f, 3)]
+    public async Task RainbowCrayonsScaleWithStrengthOnly(float plasma, float strength, int expected)
+    {
+        await React([("ExtractPlasmaRainbowCrayon", strength)], ("Plasma", plasma));
+        await Server.WaitAssertion(() => Assert.That(CountPrototypes(id => id == "CrayonRainbow"), Is.EqualTo(expected)));
+    }
+
+    /// <summary>
+    /// The explosion happens after the delay, and more plasma makes it hurt more.
+    /// </summary>
+    [Test]
+    public async Task ExplosionScales()
+    {
+        var weak = await ExplosionDamage(2f);
+        var strong = await ExplosionDamage(30f);
+        Assert.That(weak, Is.GreaterThan(0f));
+        Assert.That(strong, Is.GreaterThan(weak));
+    }
+
+    private async Task<float> ExplosionDamage(float plasma)
+    {
+        var map = await Pair.CreateTestMap();
+        var ent = Server.EntMan;
+        EntityUid extract = default, victim = default;
+        await Server.WaitAssertion(() =>
+        {
+            extract = SpawnExtract(ent, map.GridCoords, ("ExtractPlasmaExplosion", 1f));
+            victim = ent.SpawnAtPosition("GeneticSlime", map.GridCoords);
+            Fill(ent, extract, "Plasma", plasma);
+        });
+
+        // The slime also gets hurt by the lack of air, so only count what happens around the explosion.
+        var before = 0f;
+        await Pair.RunSeconds(4.5f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(ent.EntityExists(extract));
+            ent.RemoveComponent<TraitAtmosReactionComponent>(victim);
+            before = ent.System<DamageableSystem>().GetTotalDamage(victim).Float();
+        });
+
+        var after = 0f;
+        await Pair.RunSeconds(1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(ent.EntityExists(extract), Is.False);
+            after = ent.System<DamageableSystem>().GetTotalDamage(victim).Float();
+        });
+        return after - before;
+    }
+
+    /// <summary>
+    /// More water makes the EMP reach further.
+    /// </summary>
+    [TestCase(5f, false)]
+    [TestCase(20f, true)]
+    public async Task EmpDrainsBatteriesInRange(float water, bool reachesFar)
+    {
+        var map = await Pair.CreateTestMap();
+        var ent = Server.EntMan;
+        EntityUid near = default, far = default;
+        await Server.WaitAssertion(() =>
+        {
+            var extract = SpawnExtract(ent, map.GridCoords, ("ExtractWaterEmp", 1f));
+            near = ent.SpawnAtPosition("PowerCellHyper", map.GridCoords);
+            far = ent.SpawnEntity("PowerCellHyper", map.MapCoords.Offset(6f, 0f));
+            Fill(ent, extract, "Water", water);
+        });
+        await Server.WaitRunTicks(3);
+        await Server.WaitAssertion(() =>
+        {
+            var battery = ent.System<SharedBatterySystem>();
+            var full = ent.GetComponent<BatteryComponent>(near).MaxCharge;
+            Assert.That(battery.GetCharge(near), Is.Zero);
+            Assert.That(battery.GetCharge(far), Is.EqualTo(reachesFar ? 0f : full));
+            Assert.That(ent.Count<GeneticExtractComponent>(), Is.Zero);
         });
     }
 
@@ -212,8 +353,60 @@ public sealed class ExtractTraitTest : GameTest
 }
 
 [TestFixture]
-public sealed class ExtractFireTest : AtmosTest
+public sealed class ExtractGasTest : AtmosTest
 {
+    /// <summary>
+    /// Puts an extract filled with plasma into a room of normal air, and waits until just after the delay of 5 seconds.
+    /// </summary>
+    private async Task ReactInAir(string trait)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(GetMarker(SEntMan.AllEntities<TestMarkerComponent>(), "source", out var source));
+            foreach (var tile in RelevantAtmos.Comp.Tiles.Values)
+            {
+                if (tile.Air is not { Immutable: false } air) continue;
+                air.Temperature = Atmospherics.T20C;
+                air.SetMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
+                air.SetMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
+            }
+
+            var extract = ExtractTraitTest.SpawnExtract(SEntMan, SEntMan.GetComponent<TransformComponent>(source).Coordinates, (trait, 1f));
+            ExtractTraitTest.Fill(SEntMan, extract, "Plasma", 5f);
+        });
+        await Pair.RunSeconds(5.5f);
+    }
+
+    private float TotalMoles(Gas gas) => RelevantAtmos.Comp.Tiles.Values.Sum(t => t.Air?.GetMoles(gas) ?? 0f);
+
+    private IEnumerable<float> Temperatures() => RelevantAtmos.Comp.Tiles.Values
+        .Where(t => t.Air is { Immutable: false, TotalMoles: > 1f }).Select(t => t.Air!.Temperature);
+
+    [Test]
+    public async Task PlasmaFireBurnsInAir()
+    {
+        await ReactInAir("ExtractPlasmaFire");
+        await Pair.RunSeconds(2f); // the atmosphere takes a moment to react
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(TotalMoles(Gas.CarbonDioxide), Is.GreaterThan(0f));
+            Assert.That(Temperatures().Max(), Is.GreaterThan(Atmospherics.FireMinimumTemperatureToExist));
+        });
+    }
+
+    [Test]
+    public async Task ColdGasCoolsRoom()
+    {
+        await ReactInAir("ExtractPlasmaColdGas");
+        await Server.WaitAssertion(() =>
+        {
+            var before = Temperatures().Count() * Atmospherics.NitrogenMolesStandard;
+            Assert.That(TotalMoles(Gas.Nitrogen), Is.EqualTo(before + 50f).Within(2f));
+            Assert.That(Temperatures().Min(), Is.LessThan(Atmospherics.T20C - 10f));
+            Assert.That(SEntMan.Count<GeneticExtractComponent>(), Is.Zero);
+        });
+    }
+
     protected override ResPath? TestMapPath => new("Maps/Test/Atmospherics/tile_atmosphere_test_room.yml");
 
     /// <summary>
