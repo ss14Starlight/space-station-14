@@ -4,7 +4,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Rejuvenate;
-using Content.Shared._Starlight.Cybernetics.Components; // Starlight
+using Content.Shared._Starlight.Cybernetics.Components;
 using Content.Shared.StatusIcon;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
@@ -50,7 +50,7 @@ public sealed partial class ThirstSystem : EntitySystem
 
             DirtyField(uid, component, nameof(ThirstComponent.CurrentThirst));
         }
-        component.NextUpdateTime = _timing.CurTime;
+        component.NextUpdateTime = _timing.CurTime + _random.Next(component.UpdateRate); // Starlight-edit
         component.CurrentThirstThreshold = GetThirstThreshold(component, component.CurrentThirst);
         component.LastThirstThreshold = ThirstThreshold.Okay; // TODO: Potentially change this -> Used Okay because no effects.
         // TODO: Check all thresholds make sense and throw if they don't.
