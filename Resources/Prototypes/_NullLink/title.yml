@@ -82,6 +82,14 @@
       color: "#f1eb58"
       roles:
       - 1272899036571238521 # Developer
+    - text: "Lead Playtester"
+      color: "#36e6a3"
+      roles:
+        - 1584949040976629790 # Lead Playtester
+    - text: "Playtest Coord"
+      color: "#6bd843"
+      roles:
+        - 1585041609467371724 # Playtest Coordinator
     - text: "Discord Admin"
       color: "#67daf1"
       roles:
@@ -106,6 +114,10 @@
       color: "#F1C40F"
       roles:
       - 1348030990811009044 # Prototyper
+    - text: "Playtester"
+      color: "#cae611"
+      roles:
+        - 1584926805532352513 # Playtester
     - text: "Staff Mapper"
       color: "#8ff10f"
       roles:
