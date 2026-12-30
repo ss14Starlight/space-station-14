@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: Wheelchair users can now actually pull things.
-    type: Fix
-  id: 411436
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
-- author: wonderfulnewworld
-  changes:
   - message: You won't randomly be teleported halfway to the destination if you get pulled into a portal by a towing rope.
     type: Fix
   id: 411437
@@ -2799,4 +2792,11 @@ Entries:
   id: 411835
   time: '2026-12-30T09:49:24.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8034
+- author: wonderfulnewworld, ahandleman
+  changes:
+  - message: Now presents anomaly uses Holiday system, so it appears automatically only on Christmas.
+    type: Tweak
+  id: 411836
+  time: '2026-12-30T12:48:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8037
 Order: -1
