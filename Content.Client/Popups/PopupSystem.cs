@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.CCVar;
 using System.Linq;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
@@ -289,12 +290,10 @@ namespace Content.Client.Popups
 
         #endregion
 
-        public static float GetPopupLifetime(PopupLabel label)
-        {
-            return Math.Clamp(PopupLifetimePerCharacter * label.Text.Length,
+        public float GetPopupLifetime(PopupLabel label) // Starlight-edit
+            => Math.Clamp(PopupLifetimePerCharacter * label.Text.Length,
                 MinimumPopupLifetime,
-                MaximumPopupLifetime);
-        }
+                MaximumPopupLifetime) * _configManager.GetCVar(StarlightCCVars.TextDurationMultiplier); // Starlight-edit
 
         public override void FrameUpdate(float frameTime)
         {
