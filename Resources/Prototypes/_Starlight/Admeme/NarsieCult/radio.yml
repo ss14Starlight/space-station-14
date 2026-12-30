@@ -1,0 +1,20 @@
+﻿- type: radioChannel
+  id: Narsie
+  name: chat-radio-narsie
+  keycode: "6"
+  frequency: 666
+  color: "#b00000"
+  longRange: true # works without telecomms servers and across maps
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: RadioImplantNarsie
+  name: Nar'sie radio implant
+  description: This implant grants access to the Nar'sie channel without a headset.
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: SubdermalImplant
+      permanent: true
+    - type: RadioImplant
+      radioChannels:
+        - Narsie
