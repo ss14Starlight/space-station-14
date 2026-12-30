@@ -79,7 +79,6 @@
     Radiation: 0.5
     Shock: 0.5
     Slash: 0.65
-    Structural: 0.5
     Holy: 0.5
 
 - type: damageModifierSet
