@@ -2,7 +2,7 @@
   id: Narsie
   name: chat-radio-narsie
   keycode: "6"
-  frequency: 666
+  frequency: 6660
   color: "#b00000"
   longRange: true # works without telecomms servers and across maps
 
