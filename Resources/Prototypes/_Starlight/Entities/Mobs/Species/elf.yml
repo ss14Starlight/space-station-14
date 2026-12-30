@@ -14,7 +14,6 @@
 #    - SolCommon
 #    - Darktongue
 #    - Sylvan
-  - type: Absorbable
   - type: Hunger
   - type: Thirst
   - type: Icon

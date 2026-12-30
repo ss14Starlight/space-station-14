@@ -183,9 +183,6 @@ public sealed partial class ChangelingDevourSystem : EntitySystem
         var devouredEv = new ChangelingGotDevouredEvent(ent.Owner, target, becomesIdentity, uniqueIdentity, willGrantDna);
         RaiseLocalEvent(target, ref devouredEv); // Don't broadcast this one, all neccessary data is in the previous event already. Just use that one if a broadcast is needed.
 
-        var consumeEv = new OnLingDevour(target); // Starlight, apply absorption effects
-        RaiseLocalEvent(ent, ref consumeEv); // Starlight
-
         EnsureComp<RecentlyDevouredComponent>(target);
 
         // Grants the DNA reward associated with a successful unique devour.
@@ -309,11 +306,3 @@ public sealed partial class ChangelingDevourSystem : EntitySystem
         return !data.GrantedDna;
     }
 }
-
-#region Starlight ling consume event
-[ByRefEvent]
-public struct OnLingDevour(EntityUid target)
-{
-    public EntityUid Consumed = target;
-}
-#endregion

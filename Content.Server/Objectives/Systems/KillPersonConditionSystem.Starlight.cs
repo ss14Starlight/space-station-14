@@ -8,12 +8,6 @@ namespace Content.Server.Objectives.Systems;
 
 public sealed partial class KillPersonConditionSystem
 {
-    /// <summary>
-    /// Reuses elimination's early removal and evacuation rules for composite objectives.
-    /// </summary>
-    public float GetEliminationProgress(EntityUid target)
-        => GetProgress(target, requireDead: false, requireMaroon: true);
-
     public bool IsTargetRemoved(Entity<MindComponent?> mind)
     {
         var comp = mind.Comp;

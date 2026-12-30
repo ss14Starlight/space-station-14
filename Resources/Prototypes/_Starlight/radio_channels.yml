@@ -141,14 +141,6 @@
   autoTranslate: Carpmind
 
 - type: radioChannel
-  id: ChangelingRadio
-  name: language-Changeling-name
-  frequency: 77781
-  color: "#ff75a8"
-  longRange: true
-  autoTranslate: Changeling
-
-- type: radioChannel
   id: DantalionRadio
   name: language-Dantalion-name
   frequency: 77782

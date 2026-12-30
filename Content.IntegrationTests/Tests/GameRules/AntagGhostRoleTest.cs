@@ -71,10 +71,9 @@ public sealed partial class AntagGhostRoleTest : AntagTest
         "DerelictXenoBorgiSpawn",
         // One-offs
         "ParadoxCrisisSpawn",
-        "SLChangelingLess",
+        "ChangelingLess",
         "ThiefLess",
         "ZombieOutbreak", // We don't use it, anyways
-        "Changeling", // We don't use Wizden Changelings
         /// Need their own tests ideally
         "Wizard",
         "WizardDuel",

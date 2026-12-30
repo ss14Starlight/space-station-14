@@ -17,7 +17,6 @@
   # Starlight-end
   - type: Jump
     action: JumpMoth
-  - type: Absorbable
   - type: HumanoidAppearance
     species: Moth
     hideLayersOnEquip:

@@ -342,9 +342,7 @@
     subtype: role-subtype-zombie
   - type: ZombieRole
 
-#TODO: Move the below to a _Starlight folder and add Upstream's Changeling
 # Changeling
-
 - type: entity
   parent: BaseMindRoleAntag
   id: MindRoleChangeling
@@ -352,5 +350,9 @@
   components:
   - type: MindRole
     antagPrototype: Changeling
-    subtype: role-subtype-changeling # Starlight
-  - type: SLChangelingRole
+    exclusiveAntag: true
+    roleType: SoloAntagonist
+    subtype: role-subtype-changeling
+  - type: ChangelingRole
+  - type: RoleBriefing
+    briefing: changeling-briefing

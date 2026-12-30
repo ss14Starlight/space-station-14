@@ -71,7 +71,7 @@ using Content.Shared._Starlight.Store.Events;
 using Content.Server._Starlight.Roles;
 using Content.Shared._Starlight.Medical.HealthAnalyzer;
 using Content.Shared._Starlight.Objectives.ObjectivePicker;
-using Content.Shared._Starlight.Changeling;
+using Content.Shared.Changeling.Components;
 using Content.Shared._Starlight.Medical;
 using Content.Shared._Starlight.Medical.Surgery.Components;
 using Content.Shared._Starlight.Medical.Surgery.Events;
@@ -797,7 +797,7 @@ public sealed partial class AchievementSystem : EntitySystem
     private void OnDefib(Entity<MobStateComponent> ent, ref TargetDefibrillatedEvent args)
     {
         if (TryComp<TagComponent>(ent.Owner, out var tag) && tag.Tags.AsReadOnly().Contains("Mouse")) QueueUnlockAchievement(args.User, "defib_mouse");
-        if (TryComp<ChangelingComponent>(ent.Owner, out _)) QueueUnlockAchievement(ent.Owner, "changeling_defib");
+        if (TryComp<ChangelingIdentityComponent>(ent.Owner, out _)) QueueUnlockAchievement(ent.Owner, "changeling_defib");
     }
 
     #endregion

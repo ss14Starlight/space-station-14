@@ -1,2 +1,5 @@
-changeling-passive-disable = Ability disabled!
-changeling-equip-neocyte-fail = Need to be a neocyte, and must not be wearing a neocyte frame.
+changeling-absorb-onexamine = [color=red]The body feels hollow.[/color]
+
+changeling-gamemode-title = Changelings
+changeling-gamemode-description =
+    The changeling hive has boarded the station, ready to take anything it desires - be it your equipment, your faces, or your lives!

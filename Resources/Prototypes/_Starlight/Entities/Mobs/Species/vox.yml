@@ -12,7 +12,6 @@
     - GalacticCommon
     - VoxPidgin
   # Starlight-end
-  - type: Absorbable
   - type: Hunger
   - type: Thirst
   - type: Icon

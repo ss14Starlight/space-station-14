@@ -19,3 +19,22 @@
       weightHighValue: true
   - type: KillPersonCondition
     requireDead: false
+
+# Fixed objectives, difficulty is only counted for the ones picked by player.
+- type: !PartialOnly entity
+  id: ChangelingUniqueIdentityObjective
+  components:
+  - type: Objective
+    difficulty: 0
+
+- type: !PartialOnly entity
+  id: ChangelingEscapeIdentityObjective
+  components:
+  - type: Objective
+    difficulty: 0
+  - type: PickRandomPerson
+    filters:
+    - !type:BodyBlacklistMindFilter # IPCs can't be devoured
+      blacklist:
+        tags:
+        - IPC

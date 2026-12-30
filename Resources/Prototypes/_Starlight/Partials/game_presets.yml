@@ -23,7 +23,7 @@
   minPlayers: 60
   rules:
     - SubWizard
-    - SLChangeling
+    - Changeling
     - SpaceTrafficControlEventScheduler
     - BasicRoundstartVariation # ShitStation
     - ShitStationEventScheduler # ShitStation
@@ -50,7 +50,7 @@
     - BasicRoundstartVariation # ShitStation
     - BasicRoundstartVariation # ShitStation
     - BasicRoundstartVariation # ShitStation
-    - SLChangeling
+    - Changeling
     - Vampire
     - SiliconLiberation
     - ThiefGamerule # Event Light

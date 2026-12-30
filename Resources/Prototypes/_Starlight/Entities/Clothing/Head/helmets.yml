@@ -317,28 +317,6 @@
       tags:
         - WhitelistChameleon
 
-- type: entity
-  parent: ClothingHeadBase
-  id: ChangelingClothingHeadHelmet
-  name: chitinous helmet
-  description: An all-consuming chitinous mass of armor.
-  suffix: Unremoveable
-  components:
-  - type: Sprite
-    sprite: _Starlight/Clothing/Head/Helmets/changeling.rsi
-  - type: Clothing
-    sprite: _Starlight/Clothing/Head/Helmets/changeling.rsi
-  - type: Pierceable
-    level: Metal
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.8 # Starlight start
-        Slash: 0.8 # It makes you instantly a target, so it should provide some actual defense.
-        Piercing: 0.85
-        Heat: 0.8 # Starlight end
-  - type: Unremoveable
-
 # atmosian helmet
 - type: entity
   parent: [ ClothingHeadLightBase, ClothingHeadLightParamsIntermediate, ClothingHeadBase ]

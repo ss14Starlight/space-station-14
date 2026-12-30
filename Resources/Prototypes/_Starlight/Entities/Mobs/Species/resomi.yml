@@ -17,7 +17,6 @@
     understands:
     - GalacticCommon
     - Scratch
-  - type: Absorbable
   - type: Jump
     action: JumpResomi
   - type: DamageVisuals

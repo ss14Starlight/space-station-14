@@ -1,61 +1,40 @@
 <Document>
   # Changelings
   <Box>
-    <GuideEntityEmbed Entity="ChangelingTransformEffect" Caption=""/>
+    <GuideEntityEmbed Entity="ArmBlade" Caption=""/>
   </Box>
-  A Changeling is an alien creature that is intelligent and able to morph into humans. Changelings are aliens in a form of a headslug, but before a shift starts, they either transform as someone while they're off-station or rather they somehow killed someone and made into a Changeling through unknown ways.
-  The main weapons of the Changeling are its ability to internally synthesize dangerous chemicals, morph into other creatures that it has absorbed, and blend in with humans.
+  A Changeling is an intelligent alien predator that devours people and assumes their identities. It hides among the crew, hunts for new identities and grows stronger with every victim.
 
-  The changeling can be anyone it's absorbed, it can switch identities instantaneously, only absorbing takes time and peace. Unlike the Traitor, the Changeling's only objective is to survive until the shuttle arrives and escape on it while transformed into somebody else.
+  Remember that Changelings are not obliged to work with each other, and may even turn on each other.
 
-  Remember that Changelings are not obliged to work eachother as a team, and some may go solo/rogue depending on how they like it.
+  ## Objectives
+  A Changeling has to survive, devour several different humanoids, and escape on the evacuation shuttle as a specific person: alive, unrestrained, and with an ID card with that person's name on it.
+  It may also pick additional objectives to kill someone or teach them a lesson.
 
-  ## I've turned into myself, what do?
+  ## Devouring
+  Devouring a humanoid stores their identity and grants [color=#FA2A55]DNA[/color], which is spent on new abilities.
+  - The victim must be dead, in critical condition, or restrained.
+  - Armor that protects the torso from physical damage prevents devouring. Take it off first.
+  - Rotten bodies and IPCs can't be devoured.
+  - It takes a while and makes noise, and you have to stay still. Find a quiet place.
+  - The same victim grants DNA only once.
+  - Victims are left dead, heavily mutilated and [color=red]hollow[/color], which anyone can notice by examining the body.
 
-  ### Chemicals
-  Chemicals are your source of abilities. Without them you won't be able to use your powers.
-  They regenerate slowly over time, and absorption will increase their max capacity.
+  ## Transforming
+  You can transform into anyone whose identity you have stored. This takes a few seconds and is noticeable to people around you.
+  You can store 5 identities at once, including your original one. Drop an identity you no longer need to make room for another.
+  Clothes and ID cards don't change on their own, so remember to take them from your victim.
 
-  ### Biomass
-  Your biomass is your health. In the beginning you have 30 biomass to begin. You spend 1 biomass each minute, and absorption fully recovers it.
-  Once your biomass levels get low enough, the effects of your decay will be seen by crew, such as:
-  - Vomiting blood
-  - Violently shaking
-  - Death.
-  You cannot die normally, as in being gibbed by blunt trauma, but your Biomass is slowly draining away, and if you don't get to absorb someone before it runs out, your game will be over.
-
-  ### DNA Absorption
-  Your main weapon is deception. Transform into other humanoid creatures to confuse the crew.
-  To do this, it must take ANY human, living or dead (even thrown away bodies from cloning), and absorb them using either the Absorb abliity, or the DNA Extraction Sting.
-  You can only have a maximum of 5 DNA strands at a time, and must transform to obtain more.
-
-  Acquiring DNA via absorption requires the victim's incapacitation, critical condition or death. Simply, handcuff, put him into crit or kill him if you need to absorb him.
-
-  - Absorbing someone takes a lot of time, so prepare a safe spot or do it somewhere with the least amount of ears possible.
-  - Absorbing a victim will recover all of your biomass, increase your maximum chemical capacity and give you bonus evolution points to buy new abilities.
-  - Absorbing another changeling will, on top of that, increase your maximum biomass capacity, allowing you to stay alive for more time and give you even more chemicals and evolution points.
-  - [color=red]Absorbed victims cannot be cloned.[/color] On the other hand, they can still be turned into cyborgs.
-
-  ### You exclaim, "I am the only one here!"
-  Changelings are limited, however, to how much DNA they can absorb at once! If a changeling has 5 DNAs stored and attempts to gain another, they must purge the older DNA by transforming. Eventually, any changeling will have to be a twin of someone else on the station, living or dead.
-  The changeling can shift its appearance, making them look and sound exactly like a victim of which they have absorbed. This can be massive compromise in security, especially if command staff are absorbed and the changeling is able to imitate them.
-  Changelings can also, via their lesser form ability, transform into monkeys and do monkey things.
-
-
-  ### Regeneration
-  Also known as Regenerative Stasis, changelings have the ability to 'kill' themselves, and appear dead. After an uncertain amount of time, the changeling can revive at will, fully healed of all injuries and illness.
-  Entering stasis drains all of the changeling's chemicals, and leaving costs 60. Chemicals will still regenerate while a changeling is dead, meaning it can always enter stasis unless it's biomass levels are critical.
-
-  Changelings can also choose to revive by defibrillator, making it even harder to tell if they are one or not.
-
-  This makes them nigh-unkillable, as they can fully regenerate themselves even from death if they have enough chemicals. Spaced changelings may also be able to make it back on station given enough time. The best way to permanently deal with a changeling is to starve it to death, putting them on mining colonies or solitary confinement.
-
-  ### Going Solo or Teaming Up
-  Like traitors, changelings operate individually and are in no way obligated to assist each other. It is not required for changelings to even reveal their identity to each other, as it's not uncommon for changelings to backstab each other to remove competition.
-  Even so, [colopr=red]a coordinated group of changelings is truly a terror to behold[/color].
+  ## Abilities
+  Use the [color=#FA2A55]DNA Store[/color] action to buy abilities. You begin with some DNA and get more by devouring.
+  - [bold]Combat:[/bold] a retractable arm blade that can pry open doors, and stings that blind or slow the target down.
+  - [bold]Stealth:[/bold] flesh clothing that mirrors the outfit of your disguise, and a sting that extracts an identity without devouring. Such identity doesn't grant DNA.
+  - [bold]Utility:[/bold] voice mimicry, acid that dissolves your restraints, and stings that poison or confuse the target.
 
   ## Identifying a changeling
-  Changelings have a different blood type. Even if a changeling is pretending to be a diona, vox or a moth person, they have one blood type.
-  Also, when put in a centrifuge, the changeling's blood reacts violently.
-  You cannot identify changelings in any other possible way, unless they're dead obvious and start going loud.
+  - No matter who a Changeling pretends to be, its blood is always the same. When put in a centrifuge, it reacts violently.
+  - Flesh clothing falls apart when somebody takes it off.
+  - Hollow bodies mean that there is a Changeling on the station. If the victim is seen walking around, you know who it is.
+
+  Changelings can be killed like anyone else, but they can also be revived like anyone else.
 </Document>

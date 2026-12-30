@@ -11,7 +11,6 @@
     - GalacticCommon
     - Nekomimetic
     - Cat
-  - type: Absorbable
   - type: Speech
     speechVerb: Felionoid
   - type: Vocal

@@ -6,7 +6,12 @@ using Content.Server.Mind;
 using Content.Server.Objectives.Components;
 using Content.Server.Roles;
 using Content.Server._Starlight.Objectives.ObjectivePicker;
-using Content.Server._Starlight.Roles;
+using Content.Server._Starlight.Changeling;
+using Content.Shared._Starlight.Changeling;
+using Content.Shared.Body.Components;
+using Content.Shared.Changeling.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Antag;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Roles.Components;
@@ -23,9 +28,9 @@ namespace Content.IntegrationTests.Tests._Starlight.Antags;
 public sealed class ChangelingRuleTest : GameTest
 {
     private static readonly EntProtoId _human = "MobHuman";
-    private static readonly EntProtoId _rule = "SLChangeling";
+    private static readonly EntProtoId _rule = "Changeling";
     private static readonly EntProtoId _role = "MindRoleChangeling";
-    private static readonly ProtoId<AntagSpecifierPrototype> _specifier = "SLChangeling";
+    private static readonly ProtoId<AntagSpecifierPrototype> _specifier = "Changeling";
 
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
@@ -59,6 +64,8 @@ public sealed class ChangelingRuleTest : GameTest
             SEntMan.EventBus.RaiseLocalEvent(rule, ref ev);
 
             // Fixed goals are assigned; additional random goals wait for confirmation.
+            Assert.That(mind.Comp.Objectives.Select(uid => SEntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID),
+                Is.EquivalentTo(new[] { "ChangelingSurviveObjective", "ChangelingUniqueIdentityObjective", "ChangelingEscapeIdentityObjective" }));
             var offers = SEntMan.GetComponent<PotentialObjectivesComponent>(mind);
             Assert.That(offers.MinimumDifficulty, Is.Zero);
             Assert.That(offers.ObjectiveOptions, Has.Count.EqualTo(4));
@@ -71,11 +78,10 @@ public sealed class ChangelingRuleTest : GameTest
                         Is.TypeOf<HighValueTargetsPool>());
             }
             Assert.That(mind.Comp.Objectives.All(uid => SEntMan.GetComponent<ObjectiveComponent>(uid).Difficulty == 0), Is.True);
-            // Check the changeling greeting is stored on its role and the crew briefing is preserved.
-            Assert.That(roles.MindHasRole<SLChangelingRoleComponent>(mind, out var changelingRole), Is.True);
+            // Check the changeling briefing is stored on its role and the crew briefing is preserved.
+            Assert.That(roles.MindHasRole<ChangelingRoleComponent>(mind, out var changelingRole), Is.True);
             Assert.That(SEntMan.GetComponent<RoleBriefingComponent>(changelingRole.Value.Owner).Briefing,
-                Is.EqualTo(Loc.GetString("changeling-role-greeting",
-                    ("name", SEntMan.GetComponent<MetaDataComponent>(body).EntityName))));
+                Is.EqualTo("changeling-briefing"));
             Assert.That(SEntMan.GetComponent<RoleBriefingComponent>(crew.Value.Owner).Briefing,
                 Is.EqualTo("Generic crew briefing"));
 
@@ -89,6 +95,33 @@ public sealed class ChangelingRuleTest : GameTest
         {
             Assert.That(SEntMan.HasComponent<PotentialObjectivesComponent>(mindId), Is.False);
             Assert.That(SEntMan.GetComponent<ObjectivePickerProgressComponent>(mindId).CanPickMore, Is.False);
+        });
+    }
+
+    [Test]
+    public async Task ChangelingLeavesEvidence()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ling = SEntMan.SpawnEntity(_human, MapCoordinates.Nullspace);
+            SEntMan.AddComponent<ChangelingBloodComponent>(ling);
+            Assert.That(SEntMan.GetComponent<BloodstreamComponent>(ling).BloodReferenceSolution.Contents.Select(r => r.Reagent.Prototype),
+                Is.EquivalentTo(new[] { "BloodChangeling" }));
+
+            var victim = SEntMan.SpawnEntity(_human, MapCoordinates.Nullspace);
+            var victimBlood = SEntMan.GetComponent<BloodstreamComponent>(victim).BloodReferenceSolution.Contents
+                .Select(r => r.Reagent.Prototype).ToArray();
+            Server.System<MobStateSystem>().ChangeMobState(victim, MobState.Dead);
+
+            var ev = new ChangelingGotDevouredEvent(ling, victim, true, true, true);
+            SEntMan.EventBus.RaiseLocalEvent(victim, ref ev);
+
+            Assert.That(SEntMan.HasComponent<AbsorbedComponent>(victim), Is.True);
+            Assert.That(SEntMan.GetComponent<BloodstreamComponent>(victim).BloodReferenceSolution.Contents.Select(r => r.Reagent.Prototype),
+                Is.EquivalentTo(victimBlood));
+
+            Server.System<MobStateSystem>().ChangeMobState(victim, MobState.Alive);
+            Assert.That(SEntMan.HasComponent<AbsorbedComponent>(victim), Is.False);
         });
     }
 }

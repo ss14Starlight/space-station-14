@@ -16,7 +16,6 @@
     understands:
     - GalacticCommon
     - Terrum
-  - type: Absorbable
   - type: Hunger
   - type: Icon
     sprite: _Starlight/Mobs/Species/Cyclorite/parts.rsi

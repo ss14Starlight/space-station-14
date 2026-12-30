@@ -18,7 +18,6 @@
   - type: XenoSpeechAccent
   - type: TypingIndicator
     proto: alien
-  - type: Absorbable
   - type: Hunger
     baseDecayRate: 0.1 #very, *very* hungry, for a player species
     starvingSlowdownModifier: 1.0

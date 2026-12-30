@@ -14,11 +14,6 @@ store-category-service-mime = Mime
 store-category-security-main = Security
 store-category-secret = Secret
 
-# Changeling
-store-ling-category-combat = Combat
-store-ling-category-sting = Stings
-store-ling-category-utility = Utility
-
 store-category-cantrips-standard = Standard Cantrips
 store-category-evolutions-standard = Standard Evolutions
 

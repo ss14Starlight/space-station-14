@@ -7,7 +7,6 @@
   - type: Body
     prototype: Lagomorph
     requiredLegs: 2
-  - type: Absorbable
   - type: LanguageKnowledge
     speaks:
     - GalacticCommon

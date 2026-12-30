@@ -29,7 +29,7 @@ public sealed partial class AntagRandomObjectivesSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<AntagRandomObjectivesComponent, AfterAntagEntitySelectedEvent>(CreatePicker,
-            after: [typeof(AntagObjectivesSystem), typeof(Content.Server._Starlight.GameTicking.ChangelingRuleSystem)]);
+            after: [typeof(AntagObjectivesSystem)]);
         SubscribeNetworkEvent<ObjectivePickerSelected>(OnObjectivesSelected);
         SubscribeNetworkEvent<ObjectivePickerMulligan>(OnMulligan);
         SubscribeNetworkEvent<ObjectivePickerRequestAdditional>(OnRequestAdditionalObjectives);

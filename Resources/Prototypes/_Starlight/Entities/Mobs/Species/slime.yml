@@ -33,7 +33,6 @@
         type: MagicMirrorBoundUserInterface
   - type: InteractionPopup # Starlight
     interactSuccessSound: /Audio/Voice/Slime/slime_squish.ogg # Starlight
-  - type: Absorbable
   - type: Hunger
   - type: Thirst
   - type: Icon

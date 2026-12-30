@@ -11,7 +11,6 @@ namespace Content.Server._Starlight.Objectives.Targeting;
 public sealed partial class ObjectiveTargetIconsSystem : EntitySystem
 {
     [Dependency] private SharedObjectivesSystem _objectives = default!;
-    [Dependency] private KillPersonConditionSystem _killPerson = default!;
 
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _accumulator;
@@ -64,14 +63,11 @@ public sealed partial class ObjectiveTargetIconsSystem : EntitySystem
             || TerminatingOrDeleted(targetBody))
             return;
 
-        if (HasComp<KillPersonConditionComponent>(objective) || HasComp<TeachALessonConditionComponent>(objective))
+        if (HasComp<KillPersonConditionComponent>(objective)
+            || HasComp<TeachALessonConditionComponent>(objective)
+            || HasComp<ChangelingEscapeIdentityConditionComponent>(objective))
         {
             if (_objectives.IsCompleted(objective, mind))
-                return;
-        }
-        else if (HasComp<ImpersonateConditionComponent>(objective))
-        {
-            if (_killPerson.GetEliminationProgress(targetMind) >= 1f)
                 return;
         }
         else

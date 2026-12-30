@@ -2,7 +2,6 @@
   id: Dragon
   hostile:
   - BloodBound
-  - Changeling
   - DungeonSoviet
   - DungeonSyndicate
   - Gorilla
@@ -28,7 +27,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate
@@ -63,7 +61,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate
@@ -79,7 +76,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate
@@ -96,7 +92,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Pirate
   - CosmicCult
@@ -111,7 +106,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate
@@ -130,7 +124,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate
@@ -145,7 +138,6 @@
   - HonkNeutral
   - HonkHostile
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate

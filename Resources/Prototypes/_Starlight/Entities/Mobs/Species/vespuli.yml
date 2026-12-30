@@ -12,7 +12,6 @@
     understands:
     - GalacticCommon
     - Vespic
-  - type: Absorbable
   - type: Sericulture
     action: ActionHoneyGather
     productionLength: 2

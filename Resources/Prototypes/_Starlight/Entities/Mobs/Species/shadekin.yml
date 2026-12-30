@@ -27,7 +27,6 @@
       5: Annoying
       10: High
       15: Extreme
-  - type: Absorbable
   - type: Hunger
   - type: Thirst
   - type: HumanoidAppearance

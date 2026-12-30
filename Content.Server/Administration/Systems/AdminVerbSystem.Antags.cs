@@ -175,7 +175,7 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(thief);
 
-        var changelingName = Loc.GetString("admin-verb-text-make-changeling-wip"); //SL edit, -wip as we allready have lings
+        var changelingName = Loc.GetString("admin-verb-text-make-changeling");
         Verb changeling = new()
         {
             Text = changelingName,
@@ -184,10 +184,10 @@ public sealed partial class AdminVerbSystem
             Act = () =>
             {
                 _antag.ForceMakeAntag<ChangelingRuleComponent>(targetPlayer, DefaultChangelingRule);
-                _autolog.LogToDiscord(string.Join(": ", changelingName, Loc.GetString("admin-verb-make-changeling-wip")), player.Name); //Starlight
+                _autolog.LogToDiscord(string.Join(": ", changelingName, Loc.GetString("admin-verb-make-changeling")), player.Name); //Starlight
             },
             Impact = LogImpact.High,
-            Message = string.Join(": ", changelingName, Loc.GetString("admin-verb-make-changeling-wip")), //SL edit: -wip as we have lings allready
+            Message = string.Join(": ", changelingName, Loc.GetString("admin-verb-make-changeling")),
         };
         args.Verbs.Add(changeling);
 
@@ -249,21 +249,6 @@ public sealed partial class AdminVerbSystem
         if (HasComp<HumanoidAppearanceComponent>(args.Target)) // only humanoids can be cloned
             args.Verbs.Add(paradox);
         /// Starlight START
-        Verb ling = new()
-        {
-            Text = Loc.GetString("admin-verb-text-make-changeling"),
-            Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Starlight/Interface/Actions/actions_changeling.rsi"), "transform"),
-            Act = () =>
-            {
-                _antag.ForceMakeAntag<SLChangelingRuleComponent>(targetPlayer, "SLChangeling");
-                _autolog.LogToDiscord(Loc.GetString("admin-verb-make-changeling"), player.Name);
-            },
-            Impact = LogImpact.High,
-            Message = Loc.GetString("admin-verb-make-changeling"),
-        };
-        args.Verbs.Add(ling);
-
         Verb vampire = new()
         {
             Text = Loc.GetString("admin-verb-text-make-vampire"),

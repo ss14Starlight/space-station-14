@@ -3,7 +3,6 @@
   id: BaseMobExperiment
   abstract: true
   components:
-  - type: Absorbable
   - type: Speech
     speechVerb: Experiment
     speechSounds: AllExpi

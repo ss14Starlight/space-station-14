@@ -92,8 +92,8 @@
   showInVote: false
   minPlayers: 20
   rules:
-    - SLChangeling
-    - SLChangelingLess
+    - Changeling
+    - ChangelingLess
     - SubGamemodesRuleNoChangelings
     - BasicStationEventScheduler
     - WireCutScheduler
@@ -110,7 +110,7 @@
   showInVote: true
   minPlayers: 20
   rules:
-    - SLChangeling
+    - Changeling
     - Traitor
     - SubGamemodesRuleNoChangelings
     - BasicStationEventScheduler
@@ -132,7 +132,7 @@
   showInVote: true
   minPlayers: 25
   rules:
-    - SLChangelingLess
+    - ChangelingLess
     - TraitorLess
     - VampireLess
     - SubGamemodesRuleVampTraitorLing
@@ -160,7 +160,7 @@
     - SubWizard
     - RampingStationEventScheduler
     - WireCutScheduler
-    - SLChangeling
+    - Changeling
     - SpaceTrafficControlEventScheduler
     - BasicRoundstartVariation
     - BasicRoundstartVariation
@@ -204,7 +204,7 @@
     - BasicRoundstartVariation
     - BasicRoundstartVariation
     - BasicRoundstartVariation
-    - SLChangeling
+    - Changeling
     - Vampire
     - SiliconLiberation
     - ThiefGamerule

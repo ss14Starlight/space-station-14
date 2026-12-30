@@ -49,8 +49,29 @@
 - type: !PartialOnly entity
   id: Changeling
   components:
+  - type: GameRule
+    minPlayers: 20
+    delay: # It doesn't really make lore sense that you can "remember" you're a Changeling, but it should give everyone some calm at the start.
+      min: 240
+      max: 420
+  - type: AntagSelection
+    lateJoinAdditional: true
+    antags: !Clear
+    - !type:LinearAntagCount
+      proto: Changeling
+      playerRatio: 31.2
+      range:
+        min: 1
+        max: 6
+  - type: DynamicRuleCost
+    cost: 125
+  - type: AntagObjectives
+    objectives:
+    - ChangelingSurviveObjective
+    - ChangelingUniqueIdentityObjective
+    - ChangelingEscapeIdentityObjective
   - type: AntagRandomObjectives
-    sets:
+    sets: !Clear
     - groups: ChangelingObjectiveGroupCombat
     maxDifficulty: 0
     maxOptions: 4
@@ -76,7 +97,7 @@
       prob: 0.4
     - id: BloodBound
       prob: 0.20
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.20
     - id: VampireLess
       prob: 0.20
@@ -94,7 +115,7 @@
       prob: 0.42
     - id: BloodBound
       prob: 0.20
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.20
     - id: VampireLess
       prob: 0.20
@@ -110,7 +131,7 @@
       prob: 0.60
     - id: BloodBound
       prob: 0.20
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.20
     - id: VampireLess
       prob: 0.20
@@ -128,7 +149,7 @@
       prob: 0.70
     - id: BloodBound
       prob: 0.15
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.15
     - id: VampireLess
       prob: 0.15

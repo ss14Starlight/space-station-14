@@ -14,7 +14,7 @@ using Robust.Server.Player;
 using Robust.Shared.Random;
 using Content.Shared._Starlight.Shadekin.Components;
 using Content.Shared._Starlight.NullSpace.Components;
-using Content.Shared._Starlight.Changeling;
+using Content.Shared.Changeling.Components;
 using Content.Shared._Starlight.Devil;
 using Content.Shared._Starlight.Antags.Vampires.Components;
 using Content.Shared._Starlight.Roles;
@@ -114,7 +114,7 @@ public sealed partial class CosmicConversionSystem : EntitySystem
         if (HasComp<BibleUserComponent>(target))
             return "cult-glyph-target-chaplain";
 
-        if (HasComp<ChangelingComponent>(target) || HasComp<VampireComponent>(target))
+        if (HasComp<ChangelingIdentityComponent>(target) || HasComp<VampireComponent>(target))
             return "cult-glyph-target-otherantag";
 
         if (HasComp<MindShieldComponent>(target))

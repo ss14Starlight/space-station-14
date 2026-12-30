@@ -212,7 +212,7 @@ achievement-vox-moment-name = Vox Moment
 achievement-vox-moment-description = SKREEEEE!!!!
 
 achievement-changeling-defib-name = Yeah sure that works too
-achievement-changeling-defib-description = Didn't want to enter stasis anyway
+achievement-changeling-defib-description = Get revived by a defibrillator as a Changeling
 
 achievement-uplink-balloon-name = A trip to syndieland
 achievement-uplink-balloon-description = And all I got was this stupid balloon

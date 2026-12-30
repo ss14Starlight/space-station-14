@@ -87,38 +87,6 @@
               damageCoefficient: 0.5
 
 - type: entity
-  parent: ClothingOuterBaseLarge
-  id: ChangelingClothingOuterArmor
-  name: chitinous armor
-  description: An all-consuming chitinous mass of armor.
-  suffix: Unremoveable
-  components:
-  - type: Sprite
-    sprite: _Starlight/Clothing/OuterClothing/Armor/changeling.rsi
-  - type: Clothing
-    sprite: _Starlight/Clothing/OuterClothing/Armor/changeling.rsi
-  - type: Pierceable
-    level: Metal
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.5
-        Radiation: 0.5
-        Caustic: 0.5
-    staminaModifier: 0.25
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.75
-  - type: HeldSpeedModifier
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
-  - type: GroupExamine
-  - type: Unremoveable
-
-- type: entity
   parent: [ BaseContrabandTier2, ClothingOuterArmorBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingOuterArmorPlate
   name: plate carrier

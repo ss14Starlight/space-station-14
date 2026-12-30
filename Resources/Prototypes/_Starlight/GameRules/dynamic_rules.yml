@@ -131,7 +131,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 10
-        - id: SLChangeling
+        - id: Changeling
           prob: 0.15
           conditions:
           - !type:HasBudgetCondition
@@ -239,7 +239,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 10
-        - id: SLChangelingLess
+        - id: ChangelingLess
           weight: 6
           prob: 0.50
           conditions:
@@ -247,7 +247,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:MutuallyExclusiveRuleCondition
             rules:
-            - SLChangeling # Don't double changelings
+            - Changeling # Don't double changelings
           - !type:PlayerCountCondition
             min: 20
         - id: SiliconLiberation
@@ -505,7 +505,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 10
-        - id: SLChangeling
+        - id: Changeling
           prob: 0.15
           conditions:
           - !type:HasBudgetCondition
@@ -611,7 +611,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 10
-        - id: SLChangelingLess
+        - id: ChangelingLess
           weight: 6
           prob: 0.50
           conditions:
@@ -619,7 +619,7 @@
           - !type:MaxRuleOccurenceCondition
           - !type:MutuallyExclusiveRuleCondition
             rules:
-            - SLChangeling # Don't double changelings
+            - Changeling # Don't double changelings
           - !type:PlayerCountCondition
             min: 20
         - id: SiliconLiberation

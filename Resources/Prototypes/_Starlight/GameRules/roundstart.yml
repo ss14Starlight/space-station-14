@@ -157,7 +157,7 @@
       prob: 0.40
     - id: BloodBound
       prob: 0.175
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.175
     - id: VampireLess
       prob: 0.175
@@ -176,7 +176,7 @@
       prob: 0.50
     - id: BloodBound
       prob: 0.20
-    - id: SLChangeling
+    - id: Changeling
       prob: 0.20
     - id: SubWizard
       prob: 0.05
@@ -216,7 +216,7 @@
       prob: 0.20
     - id: VampireLess
       prob: 0.20
-    - id: SLChangelingLess
+    - id: ChangelingLess
       prob: 0.20
     - id: SubXenoborgs # I think there's interesting roleplay opportunity if Xenoborgs spawn. You could willingly choose to get borged to prevent infection. I want to see how this plays out.
       prob: 0.05
@@ -233,7 +233,7 @@
       prob: 0.50
     - id: BloodBound
       prob: 0.15
-    - id: SLChangelingLess
+    - id: ChangelingLess
       prob: 0.15
     - id: VampireLess
       prob: 0.15

@@ -16,7 +16,6 @@
     - Zombie
     - Revolutionary
     - Vampire
-    - Changeling
     - AllHostile
     - Gorilla
     - Abductor
@@ -38,7 +37,6 @@
     - Zombie
     - Abyss
     - Vampire
-    - Changeling
     - AllHostile
     - Gorilla
     - Abductor
@@ -62,7 +60,6 @@
     - Revolutionary
     - Abyss
     - Vampire
-    - Changeling
     - AllHostile
     - Gorilla
     - Abductor
@@ -86,7 +83,6 @@
     - HonkNeutral
     - HonkHostile
     - Vampire
-    - Changeling
     - Wizard
     - Abyss
     - DungeonSoviet
@@ -107,7 +103,6 @@
   - Revolutionary
   - Abyss
   - Vampire
-  - Changeling
   - AllHostile
   - Wizard
   - Xenoborg
@@ -130,7 +125,6 @@
     - DungeonSoviet
     - Abyss
     - Vampire
-    - Changeling
     - AllHostile
     - Wizard
     - Xenoborg
@@ -156,7 +150,6 @@
   - Revolutionary
   - Abyss
   - Vampire
-  - Changeling
   - AllHostile
   - Wizard
   - Xenoborg
@@ -185,7 +178,6 @@
   - Revolutionary
   - Abyss
   - Vampire
-  - Changeling
   - AllHostile
   - Wizard
   - Xenoborg
@@ -200,21 +192,6 @@
   - CosmicCult
 
 - type: npcFaction
-  id: Changeling
-  hostile:
-  - BloodBound
-  - NanoTrasen
-  - NanoTrasenSilicon
-  - Syndicate
-  - SyndicateSilicon
-  - Zombie
-  - Revolutionary
-  - AllHostile
-  - Gorilla
-  - Pirate
-  - CosmicCult
-
-- type: npcFaction
   id: Vampire
   hostile:
   - BloodBound
@@ -225,7 +202,6 @@
   - Zombie
   - Revolutionary
   - Xeno
-  - Changeling
   - AllHostile
   - Gorilla
   - Pirate
@@ -313,7 +289,6 @@
   - DungeonSoviet
   - Abyss
   - Vampire
-  - Changeling
   - Gorilla
   - Abductor
   - Pirate

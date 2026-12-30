@@ -52,7 +52,6 @@ using Content.Shared.Changeling.Components;
 using Content.Server.Animals.Components;
 using Content.Shared.Animals;
 using Content.Shared.FixedPoint;
-using Content.Shared._Starlight.Changeling;
 #endregion Starlight
 
 namespace Content.Server.Zombies;
@@ -172,7 +171,6 @@ public sealed partial class ZombieSystem
         _language.AddLanguage(target, "Zombie");
 
         RemComp<VampireComponent>(target); //De-vamps Vampire zombies
-        RemComp<ChangelingComponent>(target); //De-lings Changeling zombies
         RemComp<ChangelingIdentityComponent>(target); //De-lings Changeling zombies
         RemComp<ChangelingDevourComponent>(target); //De-lings Changeling zombies
         RemComp<ChangelingTransformComponent>(target); //De-lings Changeling zombies
