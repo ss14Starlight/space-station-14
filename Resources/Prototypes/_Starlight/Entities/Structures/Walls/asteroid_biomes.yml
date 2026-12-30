@@ -49,8 +49,32 @@
 # Brown rocks
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRock ]
+  id: BaseWallRockGibtonite
+  abstract: true
+  parent: [ BaseRockGibtonite, BaseWall ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: SoundOnGather
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: IconSmooth
+    key: walls
+    mode: NoSprite
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock
+  - type: MiningScannerViewable
+  - type: SmoothEdge
+  - type: Sprite
+    sprite: Structures/Walls/rock.rsi
+
+- type: entity
+  parent: BaseWallRockGibtonite
   id: WallRockGibtonite
+  name: rock
   components:
   - type: Sprite
     layers:
@@ -120,9 +144,13 @@
 # Basalt variants
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRockBasalt ]
+  parent: BaseWallRockGibtonite
   id: WallRockBasaltGibtonite
+  name: basalt
   components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_wall
   - type: Sprite
     layers:
     - state: rock_wall
@@ -189,9 +217,13 @@
 # Snow variants
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRockSnow ]
+  parent: BaseWallRockGibtonite
   id: WallRockSnowGibtonite
+  name: loose ice wall
   components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_snow
   - type: Sprite
     layers:
     - state: rock_snow
@@ -258,9 +290,13 @@
 # Sand variants
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRockSand ]
+  parent: BaseWallRockGibtonite
   id: WallRockSandGibtonite
+  name: sandstone
   components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_sand
   - type: Sprite
     layers:
     - state: rock_sand
@@ -327,9 +363,13 @@
 # Chromite variants
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRockChromite ]
+  parent: BaseWallRockGibtonite
   id: WallRockChromiteGibtonite
+  name: chromite
   components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_chromite
   - type: Sprite
     layers:
     - state: rock_chromite
@@ -396,9 +436,13 @@
 # Andesite variants
 
 - type: entity
-  parent: [ BaseRockGibtonite, WallRockAndesite ]
+  parent: BaseWallRockGibtonite
   id: WallRockAndesiteGibtonite
+  name: andesite
   components:
+  - type: Icon
+    sprite: Structures/Walls/rock.rsi
+    state: rock_andesite
   - type: Sprite
     layers:
     - state: rock_andesite

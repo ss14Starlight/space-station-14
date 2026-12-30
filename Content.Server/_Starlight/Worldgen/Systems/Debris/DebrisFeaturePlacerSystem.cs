@@ -14,10 +14,13 @@ public sealed partial class DebrisFeaturePlacerSystem
     private bool HasSizeBasedCollision(string debrisProtoId, MapId mapId, Vector2 point, float safetyZoneRadius)
     {
         var prototype = _slPrototypeManager.Index<EntityPrototype>(debrisProtoId);
-        if (!prototype.TryComp<BlobFloorPlanBuilderComponent>(out var floorPlan, EntityManager.ComponentFactory) ||
-            floorPlan.Radius <= safetyZoneRadius)
+        if (!prototype.TryComp<BlobFloorPlanBuilderComponent>(out var floorPlan, EntityManager.ComponentFactory))
             return false;
 
-        return HasCollisions(mapId, Box2.UnitCentered.Enlarged(floorPlan.Radius).Translated(point));
+        var outerRadius = floorPlan.Radius + 1;
+        if (outerRadius <= safetyZoneRadius)
+            return false;
+
+        return HasCollisions(mapId, Box2.UnitCentered.Enlarged(outerRadius).Translated(point));
     }
 }
