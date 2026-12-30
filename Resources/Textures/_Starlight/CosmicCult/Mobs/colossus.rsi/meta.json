@@ -48,7 +48,7 @@
         },
                 {
             "name": "unshaded_fg_heavily_damaged",
-            "copyright": "Made by Conflee(Github) for Starlight)",
+            "copyright": "Made by Conflee(Github) for Starlight",
             "directions": 4,
             "delays": [
                 [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
@@ -59,7 +59,7 @@
         },
         {
             "name": "colossus_crumbling",
-            "copyright": "Made by Conflee(Github) for Starlight)",
+            "copyright": "Made by Conflee(Github) for Starlight",
             "directions": 4,
             "delays": [
                 [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
