@@ -1146,16 +1146,25 @@
       job: EmotionalSupportScurret
 
 - type: entity
-  parent: IDCardStandard
+  parent: [ SyndicateIDCard, BaseSyndicateContraband ]
   id: WaffleCoEmployeeIDCard
   name: waffle co. employee ID card
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Misc/id_cards.rsi
       layers:
-        - state: default
+        - state: black
+        - state: stripe_top
+          color: *color-syndicate-top
+        - state: stripe_bottom
+          color: *color-syndicate-bottom
         - sprite: *starlight-icon-rsi
           offset: *icon-offset
           state: WaffleCoEmployee
+    - type: Access
+      tags:
+        - Maintenance
+        - SyndicateAgent
+        - NuclearOperative
     - type: PresetIdCard
       job: WaffleCoEmployee
