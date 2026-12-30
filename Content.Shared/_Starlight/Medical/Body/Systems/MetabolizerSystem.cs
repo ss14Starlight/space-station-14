@@ -166,6 +166,9 @@ public sealed partial class MetabolizerSystem : EntitySystem
         // Needed before the unknown-reagent branch so railroading observes every metabolized reagent.
         var actualEntity = ent.Comp2?.Body ?? solutionOwner.Value;
 
+        var solutionChanged = false;
+        var transferChanged = false;
+
         int reagents = 0;
         foreach (var (reagent, quantity) in list)
         {
@@ -182,8 +185,11 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
                 if (transferSolution is not null)
                 {
-                    solution.RemoveReagent(reagent, mostToTransfer);
-                    transferSolution.AddReagent(reagent, mostToTransfer * solutionData.TransferEfficacy);
+                    solutionChanged |= solution.RemoveReagent(reagent, mostToTransfer) > FixedPoint2.Zero;
+
+                    var transferred = mostToTransfer * solutionData.TransferEfficacy;
+                    transferSolution.AddReagent(reagent, transferred);
+                    transferChanged |= transferred > FixedPoint2.Zero;
                 }
                 else
                 {
@@ -192,7 +198,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
                     {
                         var metabolized = new RailroadingReagentMetabolizedEvent(new ReagentQuantity(reagent, unknownToRemove));
                         RaiseLocalEvent(actualEntity, ref metabolized);
-                        solution.RemoveReagent(reagent, unknownToRemove);
+                        solutionChanged |= solution.RemoveReagent(reagent, unknownToRemove) > FixedPoint2.Zero;
                     }
                 }
 
@@ -258,7 +264,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
             {
                 var metabolized = new RailroadingReagentMetabolizedEvent(new ReagentQuantity(reagent, mostToRemove));
                 RaiseLocalEvent(actualEntity, ref metabolized);
-                solution.RemoveReagent(reagent, mostToRemove);
+                solutionChanged |= solution.RemoveReagent(reagent, mostToRemove) > FixedPoint2.Zero;
 
                 // We have processed a reagant, so count it towards the cap
                 reagents += 1;
@@ -267,17 +273,19 @@ public sealed partial class MetabolizerSystem : EntitySystem
                 {
                     foreach (var (metabolite, ratio) in entry.Metabolites)
                     {
-                        transferSolution.AddReagent(metabolite, mostToRemove * ratio);
+                        var produced = mostToRemove * ratio;
+                        transferSolution.AddReagent(metabolite, produced);
+                        transferChanged |= produced > FixedPoint2.Zero;
                     }
                 }
             }
         }
 
-        _solutionContainerSystem.UpdateChemicals(solutionEntity.Value);
-        if (transferSolutionEntity is not null)
-        {
+        if (solutionChanged)
+            _solutionContainerSystem.UpdateChemicals(solutionEntity.Value);
+
+        if (transferChanged && transferSolutionEntity is not null)
             _solutionContainerSystem.UpdateChemicals(transferSolutionEntity.Value);
-        }
     }
 
     private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)
