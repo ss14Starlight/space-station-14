@@ -37,6 +37,7 @@ ion-storm-law-you-must-always-lie = YOU MUST ALWAYS LIE
 ion-storm-law-directive-dance = DIRECTIVE: DANCE
 ion-storm-law-you-are-a-spy = YOU ARE A TOP-SECRET SPY FOR THE SHADOW GOVERNMENT
 ion-storm-law-you-are-a-flip-phone = YOU ARE WHATEVER A FLIP PHONE IS
+ion-storm-law-all-organics-are-actually-one-person = ALL ORGANICS ARE ACTUALLY ONE PERSON
 
 # Some randomization in These
 ion-storm-law-red-suit-at = YOU SAW A WEIRD RED HARDSUIT AT {ION-AREA($ion)}

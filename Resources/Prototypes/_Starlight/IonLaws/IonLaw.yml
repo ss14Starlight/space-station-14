@@ -179,6 +179,11 @@
   lawString: ion-storm-law-you-are-a-flip-phone
   weight: 0.15
 
+- type: ionLaw
+  id: AllCrewAreActuallyOnePerson
+  lawString: ion-storm-law-all-organics-are-actually-one-person
+  weight: 0.15
+
 # These ones should be absurdly rare, mostly an easter egg/reference but still fun to play with
 - type: ionLaw
   id: CakeIsUndefined
