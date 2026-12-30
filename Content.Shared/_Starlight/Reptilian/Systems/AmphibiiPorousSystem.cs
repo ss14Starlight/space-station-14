@@ -164,7 +164,7 @@ public sealed partial class AmphibiiPorousSystem : EntitySystem
         }else{
             return;
         }
-        
+
         if (ent.Comp.NextUpdate < _timing.CurTime) // To prevent constantly moving to new puddles/vapors resetting the timer.
         ent.Comp.NextUpdate = _timing.CurTime;
 

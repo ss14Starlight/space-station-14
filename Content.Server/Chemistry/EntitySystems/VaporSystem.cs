@@ -52,7 +52,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
 
             // Starlight Start
-            // Check if an amphibii was hit by a thing not handled within their own component/system (water gun bullets need this 
+            // Check if an amphibii was hit by a thing not handled within their own component/system (water gun bullets need this
             // because they delete themselves before amphibii collision with them is detected by amphibiiporoussystem.cs)
             // This basically only applies to targeted fluid projectiles from water guns however,
             // so I can use it to create a different path of logic for the solution transfer. (Yay!)
