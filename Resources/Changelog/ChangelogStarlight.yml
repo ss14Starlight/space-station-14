@@ -1,186 +1,4 @@
 Entries:
-- author: Swonki
-  changes:
-  - message: Trekker firelocks now have salvage access.
-    type: Tweak
-  id: 411403
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Swonki
-  changes:
-  - message: Trekker layout changed to allow easier movement.
-    type: Tweak
-  id: 411404
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Swonki
-  changes:
-  - message: Trekker machine slots moved.
-    type: Tweak
-  id: 411405
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Swonki
-  changes:
-  - message: ATS jugs moved into the open.
-    type: Tweak
-  id: 411406
-  time: '2026-12-17T22:58:50.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7865
-- author: Xale
-  changes:
-  - message: Xeno emote sound effects, shared with Xen'Kara.
-    type: Add
-  id: 411407
-  time: '2026-12-17T23:33:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7807
-- author: Yavuz
-  changes:
-  - message: Added the sleek turtleneck in six colours for assistants with 40 hours as Assistant.
-    type: Add
-  id: 411408
-  time: '2026-12-17T23:57:04.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7804
-- author: Floximo
-  changes:
-  - message: Better visual for the nuclear explosion (and hiding tiles while deletion is ongoing).
-    type: Tweak
-  id: 411409
-  time: '2026-12-17T23:57:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7790
-- author: Floximo
-  changes:
-  - message: Multiple visual and sound glitches involving nuclear explosion and destruction of big amounts of entities.
-    type: Fix
-  id: 411410
-  time: '2026-12-17T23:57:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7790
-- author: Floximo
-  changes:
-  - message: Some client crashes caused by too many sounds at once (not all of them, sorry).
-    type: Fix
-  id: 411411
-  time: '2026-12-17T23:57:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7790
-- author: Floximo
-  changes:
-  - message: Multi-playback crash of firelocks and metal breaking (adding spatial sound limiter).
-    type: Fix
-  id: 411412
-  time: '2026-12-17T23:57:07.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7790
-- author: Tjmaxmillion
-  changes:
-  - message: NTNC AI Core.
-    type: Add
-  id: 411413
-  time: '2026-12-17T23:57:10.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7825
-- author: Mack
-  changes:
-  - message: The [Sign] Block on forms will now prioritize the name and job role from your equipped ID.
-    type: Tweak
-  id: 411414
-  time: '2026-12-18T00:33:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7881
-- author: adroithill
-  changes:
-  - message: Devil's all seeing damnation lets you see through walls fully instead of granting thermal vision.
-    type: Tweak
-  id: 411415
-  time: '2026-12-18T00:33:17.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7833
-- author: cloudzvv
-  changes:
-  - message: cyber night eyes 4 TC > 2 TC.
-    type: Tweak
-  id: 411416
-  time: '2026-12-18T01:10:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7856
-- author: cloudzvv
-  changes:
-  - message: cyber nose implant 4TC > 2 TC.
-    type: Tweak
-  id: 411417
-  time: '2026-12-18T01:10:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7856
-- author: cloudzvv
-  changes:
-  - message: cyber syndie agent eye implant 5TC > 2 TC.
-    type: Tweak
-  id: 411418
-  time: '2026-12-18T01:10:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7856
-- author: cloudzvv
-  changes:
-  - message: cybersun robotic treatment kit 10TC > 5 TC.
-    type: Tweak
-  id: 411419
-  time: '2026-12-18T01:10:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7856
-- author: cloudzvv
-  changes:
-  - message: explosive collar 10TC > 4 TC.
-    type: Tweak
-  id: 411420
-  time: '2026-12-18T01:10:31.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7856
-- author: Rinary
-  changes:
-  - message: Changed all sofas and benches to new IconSmooth system, so now you will have only one entity instead of 3-4, to build sofa you need to place them 2-3 in row with same rotation, you also can make corners with some of them.
-    type: Tweak
-  id: 411421
-  time: '2026-12-18T01:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7693
-- author: Rinary
-  changes:
-  - message: Added ability to disconnect connected(smoothed) entities such as sofa and benches. Requires screwdriver in hand to see verbs.
-    type: Add
-  id: 411422
-  time: '2026-12-18T01:10:35.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7693
-- author: Rinary
-  changes:
-  - message: Removed all mechs and their code from codebase.
-    type: Remove
-  id: 411423
-  time: '2026-12-18T01:10:38.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7816
-- author: Cloudzvv
-  changes:
-  - message: forged pistol mag increase by 2 and forged pistol is now the same size as other pistols also increased material cost.
-    type: Tweak
-  id: 411424
-  time: '2026-12-18T01:33:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7843
-- author: baltdev
-  changes:
-  - message: Dead players are now included in the teleport to the Cosmic Void on Cosmic Cult major victory, spawning as wisps.
-    type: Tweak
-  id: 411425
-  time: '2026-12-18T03:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7844
-- author: baltdev
-  changes:
-  - message: Players who have disconnected from the server will no longer be teleported to the Cosmic Void on Cosmic Cult major victory, and will instead simply be gibbed.
-    type: Tweak
-  id: 411426
-  time: '2026-12-18T03:50:08.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7844
-- author: Swonki
-  changes:
-  - message: New wrecks!
-    type: Add
-  id: 411427
-  time: '2026-12-18T04:11:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7871
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Predicted the Infuse Entropy verb on the Monument context menu so it appears instantly instead of after a delay.
-    type: Fix
-  id: 411428
-  time: '2026-12-18T04:11:56.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7861
 - author: Rhapsody (Pepta, Soothe)
   changes:
   - message: Predicted coscult's siphon, shunt, and fragmentation abilities, as well as the act of depositing entropy.
@@ -2799,4 +2617,186 @@ Entries:
   id: 411802
   time: '2026-12-30T06:58:44.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8035
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed south doors in atmos being unpowered.
+    type: Fix
+  id: 411803
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed a couple of doors not having tiles under them.
+    type: Fix
+  id: 411804
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed power issue with some vending machines.
+    type: Fix
+  id: 411805
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed wall locker that was clipping items into the walls.
+    type: Fix
+  id: 411806
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Anchored various unanchored doors and airlocks, relinked them as well.
+    type: Fix
+  id: 411807
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed wooden barricade that had become indestructable.
+    type: Fix
+  id: 411808
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added missing directional fans.
+    type: Fix
+  id: 411809
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed then re-added all fax machines to color code them.
+    type: Fix
+  id: 411810
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed reinforced walls that were hidden under some reinforced windows.
+    type: Fix
+  id: 411811
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Replaced salvage station beacon with mining station beacon.
+    type: Fix
+  id: 411812
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Replaced sec doors with ones that lock.
+    type: Fix
+  id: 411813
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed an issue with overlapping portable flashers.
+    type: Fix
+  id: 411814
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed unused APC in atmos substation.
+    type: Fix
+  id: 411815
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added various air alarms.
+    type: Fix
+  id: 411816
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added solars beacons.
+    type: Fix
+  id: 411817
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added matts to engi so they can power Pacman.
+    type: Fix
+  id: 411818
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed always powered light in maints bar.
+    type: Fix
+  id: 411819
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Changed doors on career trainers office and magistrate office.
+    type: Fix
+  id: 411820
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added some fire protection closets to maints.
+    type: Tweak
+  id: 411821
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Updated floor tiles to be color consistent across the station.
+    type: Tweak
+  id: 411822
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added cell charger to IPC surgery room.
+    type: Tweak
+  id: 411823
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added HV Cable Crate to AME room.
+    type: Tweak
+  id: 411824
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Made the maints bar easier to get powered.
+    type: Tweak
+  id: 411825
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Kitchen got a slight remodel in order to fit more cooking devices and a chef drobe.
+    type: Tweak
+  id: 411826
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added a pacman to maints.
+    type: Tweak
+  id: 411827
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed some tiles that were inaccessible and could have trash spawned on them.
+    type: Tweak
+  id: 411828
+  time: '2026-12-30T07:18:24.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8022
 Order: -1
