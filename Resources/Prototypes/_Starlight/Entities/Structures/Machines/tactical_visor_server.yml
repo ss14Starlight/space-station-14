@@ -1,0 +1,52 @@
+- type: sourcePort
+  id: TacticalVisorFeed
+  name: signal-port-name-visr-server
+  description: signal-port-description-visr-server
+  defaultLinks: [ TacticalVisorTerminal ]
+
+- type: sinkPort
+  id: TacticalVisorTerminal
+  name: signal-port-name-visr-terminal
+  description: signal-port-description-visr-terminal
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: TacticalVisorServerCircuitboard
+  name: Blackstar VISR server machine board
+  components:
+  - type: MachineBoard
+    prototype: TacticalVisorServer
+    stackRequirements:
+      Steel: 1
+      Cable: 2
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: TacticalVisorServer
+  name: Blackstar central VISR server
+  description: Blackstar built this relay to connect its FV-22-A and FV-22-B visors to OVERWATCH. Use a multitool to link the server to both the visor administration console and OVERWATCH.
+  components:
+  - type: Machine
+    board: TacticalVisorServerCircuitboard
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    snapCardinals: true
+    layers:
+    - state: server-off
+    - state: server-on
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - state: variant-crew
+      color: "#77b7ff"
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+  - type: TacticalVisorServer
+  - type: DeviceLinkSource
+    ports: [ TacticalVisorFeed ]

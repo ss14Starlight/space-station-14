@@ -33,7 +33,7 @@ public sealed partial class TacticalVisorLinkSystem
         // Older consoles only stored the unit on each registered visor.
         foreach (var uid in ent.Comp.Visors)
         {
-            if (TryComp<TacticalVisorRegistrationComponent>(uid, out var registration) && registration.Squad > 0)
+            if (_registrationQuery.TryComp(uid, out var registration) && registration.Console == ent.Owner && registration.Squad > 0)
                 ent.Comp.Squads.TryAdd(registration.Squad, registration.Unit);
         }
     }
@@ -122,7 +122,8 @@ public sealed partial class TacticalVisorLinkSystem
         TacticalVisorMoveMessage args)
     {
         var squad = args.Squad;
-        var usesFireteams = Comp<TacticalVisorComponent>(visor).UsesFireteams;
+        var device = Comp<TacticalVisorComponent>(visor);
+        var usesFireteams = device.UsesFireteams;
         var unit = default(TacticalVisorSquad);
         List<EntityUid>? members = null;
         switch (squad)
@@ -148,9 +149,9 @@ public sealed partial class TacticalVisorLinkSystem
                     return;
                 }
 
-                if (members.Count >= TacticalVisorComponent.MaxSquadSize)
+                if (members.Count >= device.MaxSquadSize)
                 {
-                    _popup.PopupEntity(Loc.GetString("tactical-visor-link-full", ("max", TacticalVisorComponent.MaxSquadSize)), ent, args.Actor);
+                    _popup.PopupEntity(Loc.GetString("tactical-visor-link-full", ("max", device.MaxSquadSize)), ent, args.Actor);
                     return;
                 }
                 break;
@@ -211,6 +212,10 @@ public sealed partial class TacticalVisorLinkSystem
         else if (platoon != 1 && nextSquad == 1)
             return false;
 
+        // Reserve platoon command callsigns without renumbering existing squads.
+        if (usesFireteams && nextSquad is 6 or 7)
+            nextSquad = 8;
+
         unit = new TacticalVisorSquad(platoon, nextSquad);
         return true;
     }
@@ -219,8 +224,8 @@ public sealed partial class TacticalVisorLinkSystem
     {
         foreach (var uid in ent.Comp.Visors)
         {
-            if (TryComp<TacticalVisorRegistrationComponent>(uid, out var registration) && registration.Squad == squad
-                && TryComp<TacticalVisorLinkComponent>(uid, out var link) && link.Members != null)
+            if (_registrationQuery.TryComp(uid, out var registration) && registration.Console == ent.Owner
+                && registration.Squad == squad && _linkQuery.TryComp(uid, out var link) && link.Members != null)
                 return link.Members;
         }
         return null;
@@ -286,16 +291,16 @@ public sealed partial class TacticalVisorLinkSystem
         if (!TryGetRegistration(ent, args.Visor, args.Registration, out var visor)
             || visor.Comp.Squad == TacticalVisorMoveMessage.Unassigned
             || !Comp<TacticalVisorComponent>(visor).UsesFireteams || args.Officer == visor.Comp.Officer
-            || args.Officer is not (TacticalVisorOfficer.None or TacticalVisorOfficer.PlatoonCommander or TacticalVisorOfficer.PlatoonSergeant))
+            || !Enum.IsDefined(args.Officer))
             return;
 
-        // Each platoon has one commander and one sergeant, independent of squad leadership.
+        // Each appointment is unique within its platoon, independent of squad leadership.
         if (args.Officer != TacticalVisorOfficer.None)
         {
             foreach (var uid in ent.Comp.Visors)
             {
-                if (TryComp<TacticalVisorRegistrationComponent>(uid, out var other) && other.Platoon == visor.Comp.Platoon
-                    && other.Officer == args.Officer)
+                if (_registrationQuery.TryComp(uid, out var other) && other.Console == ent.Owner
+                    && other.Platoon == visor.Comp.Platoon && other.Officer == args.Officer)
                 {
                     other.Officer = TacticalVisorOfficer.None;
                     if (other.Squad != visor.Comp.Squad && FindConsoleSquad(ent, other.Squad) is { } oldSquad)
@@ -401,11 +406,11 @@ public sealed partial class TacticalVisorLinkSystem
         // A destroyed console releases its equipment. Established squads keep their local links.
         foreach (var uid in ent.Comp.Visors.ToArray())
         {
-            if (!TryComp<TacticalVisorRegistrationComponent>(uid, out var registration) || registration.Console != ent.Owner)
+            if (!_registrationQuery.TryComp(uid, out var registration) || registration.Console != ent.Owner)
                 continue;
 
             RemComp<TacticalVisorRegistrationComponent>(uid);
-            if (TryComp<TacticalVisorLinkComponent>(uid, out var link) && link.Members != null)
+            if (_linkQuery.TryComp(uid, out var link) && link.Members != null)
             {
                 link.CommandVacant = false;
                 if (link.Members.Count == 1)
@@ -467,17 +472,18 @@ public sealed partial class TacticalVisorLinkSystem
         var rows = new List<TacticalVisorConsoleRow>(ent.Comp.Visors.Count);
         foreach (var uid in ent.Comp.Visors)
         {
-            if (!TryComp<TacticalVisorRegistrationComponent>(uid, out var registration))
+            if (!_registrationQuery.TryComp(uid, out var registration) || registration.Console != ent.Owner
+                || !_visorQuery.TryComp(uid, out var device))
                 continue;
 
             var transform = Transform(uid);
             var wearer = transform.ParentUid;
             if (_visors.IsWornBy((uid, transform), wearer))
                 registration.LastWearer = _visors.ReadIdentity(wearer).Name;
-            TryComp<TacticalVisorLinkComponent>(uid, out var link);
+            _linkQuery.TryComp(uid, out var link);
             rows.Add(new TacticalVisorConsoleRow(GetNetEntity(uid), registration.Snapshot,
                 registration.LastWearer ?? Loc.GetString("tactical-visor-unregistered"), registration.Unit,
-                link?.Role ?? registration.LastRole, Comp<TacticalVisorComponent>(uid).UsesFireteams,
+                link?.Role ?? registration.LastRole, device.UsesFireteams,
                 link?.ActiveFireteam ?? registration.LastFireteam, registration.Locked, registration.Officer));
         }
         return rows.ToArray();

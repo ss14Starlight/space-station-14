@@ -1,0 +1,44 @@
+- files: ["select.ogg"]
+  license: "CC0-1.0"
+  copyright: "clickswitch-04.wav by simonjsounds. OpenAI Codex trimmed, filtered and leveled the Freesound HQ preview for the radio selector and exported mono Vorbis."
+  source: https://freesound.org/people/simonjsounds/sounds/265183/
+
+- files: ["pin.ogg"]
+  license: "CC0-1.0"
+  copyright: "stopwatch beep.wav by vestibule-door. OpenAI Codex isolated the key press and chirp from the Freesound HQ preview, filtered, normalized and exported mono Vorbis."
+  source: https://freesound.org/people/vestibule-door/sounds/668985/
+
+- files: ["startup.ogg"]
+  license: "CC0-1.0"
+  copyright: "Walkie Talkie power on by SEF7. OpenAI Codex trimmed, filtered and leveled the Freesound HQ preview and exported mono Vorbis."
+  source: https://freesound.org/people/SEF7/sounds/701327/
+
+- files: ["transmit.ogg"]
+  license: "CC0-1.0"
+  copyright: "Walkie Talkie radio static by SEF7, button_on.wav by florian_reinke (https://freesound.org/people/florian_reinke/sounds/63529/) and Walkie-talkie end of transmission by LukaCafuka (https://freesound.org/people/LukaCafuka/sounds/760245/). OpenAI Codex trimmed, filtered and mixed the CC0 Freesound HQ previews and exported mono Vorbis."
+  source: https://freesound.org/people/SEF7/sounds/701330/
+
+- files: ["acknowledge.ogg"]
+  license: "CC0-1.0"
+  copyright: "Walkie Talkie famous beep by SEF7 with a short squelch from Walkie-talkie end of transmission by LukaCafuka (https://freesound.org/people/LukaCafuka/sounds/760245/). OpenAI Codex trimmed, filtered and mixed both CC0 Freesound HQ previews and exported mono Vorbis."
+  source: https://freesound.org/people/SEF7/sounds/701326/
+
+- files: ["flyby.ogg"]
+  license: "CC0-1.0"
+  copyright: "Fighter jets pass nearby by PostProdDog and Jet Flyby 2 by unfa (https://freesound.org/people/unfa/sounds/168078/). OpenAI Codex selected, aligned, equalized and faded the recorded passes from both CC0 Freesound HQ previews and exported mono Vorbis."
+  source: https://freesound.org/people/PostProdDog/sounds/581098/
+
+- files: ["heavy_flyby.ogg"]
+  license: "CC0-1.0"
+  copyright: "Vulcan Fly Over (Last Ever Flight) by FlatHill and Jet Flyby 2 by unfa (https://freesound.org/people/unfa/sounds/168078/). OpenAI Codex selected, aligned, filtered and faded the recorded passes from both CC0 Freesound HQ previews and exported mono Vorbis."
+  source: https://freesound.org/people/FlatHill/sounds/324751/
+
+- files: ["carpet_flyby.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "AIR Lancaster By1.wav by Geldart (https://creativecommons.org/licenses/by/4.0/) with Airplane Overhead.wav by mffm (CC0-1.0, https://freesound.org/people/mffm/sounds/235957/). OpenAI Codex trimmed, retimed, filtered, mixed and faded the Freesound HQ previews and exported mono Vorbis."
+  source: https://freesound.org/people/Geldart/sounds/325563/
+
+- files: ["whistle.ogg", "moab_whistle.ogg"]
+  license: "CC0-1.0"
+  copyright: "Gale Wind.wav by LanDub and S16-26 Bomb whine and explosion.wav by craigsmith (https://freesound.org/people/craigsmith/sounds/674877/). OpenAI Codex cut the wind and pre-impact whine from both CC0 Freesound HQ previews, filtered and retimed them for precision and MOAB, and exported mono Vorbis."
+  source: https://freesound.org/people/LanDub/sounds/181935/

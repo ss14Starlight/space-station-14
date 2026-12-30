@@ -28,6 +28,7 @@ public enum TacticalVisorOfficer : byte
     None,
     PlatoonCommander,
     PlatoonSergeant,
+    PlatoonMedic,
 }
 
 /// <summary>Editable part of a member's assignment, shared by the console and the leader's visor.</summary>
@@ -73,13 +74,18 @@ public readonly partial record struct TacticalVisorSquad(int Platoon, int Number
         => Loc.GetString("tactical-visor-unit-code", ("platoon", Platoon), ("squad", Number),
             ("team", team == TacticalVisorFireteam.None ? string.Empty : team.ToString()));
 
-    /// <summary>Appends a platoon officer's title to the squad code when assigned.</summary>
+    /// <summary>A platoon appointment takes precedence over the squad and fireteam callsign.</summary>
     public string Designation(TacticalVisorFireteam team, TacticalVisorOfficer officer)
     {
-        var code = Code(team);
-        return officer == TacticalVisorOfficer.None
-            ? code
-            : Loc.GetString("tactical-visor-position-role", ("unit", code), ("role", officer.GetName()));
+        var code = officer switch
+        {
+            TacticalVisorOfficer.PlatoonCommander => "6",
+            TacticalVisorOfficer.PlatoonSergeant => "7",
+            TacticalVisorOfficer.PlatoonMedic => "7M",
+            _ => null,
+        };
+        return code == null ? Code(team) : Loc.GetString("tactical-visor-officer-designation",
+            ("platoon", Platoon), ("code", code), ("role", officer.GetName()));
     }
 }
 

@@ -1,0 +1,225 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: BlackstarFlareMapCircuitboard
+  name: Blackstar OVERWATCH console board
+  suffix: Admeme
+  components:
+  - type: ComputerBoard
+    prototype: BlackstarFlareMap
+
+- type: entity
+  id: BaseBlackstarOverwatch
+  abstract: true
+  components:
+  - type: DeviceLinkSink
+    ports: [ TacticalVisorTerminal ]
+  - type: BlackstarFlareMap
+    precision: BlackstarAirstrike
+    moab: BlackstarMOAB
+    carpet: BlackstarCarpetBombing
+    approach: SouthWest
+    openSound:
+      path: /Audio/_Starlight/Blackstar/startup.ogg
+      params:
+        volume: -9
+    selectSound:
+      path: /Audio/_Starlight/Blackstar/pin.ogg
+      params:
+        volume: -4
+    acknowledgeSound:
+      path: /Audio/_Starlight/Blackstar/acknowledge.ogg
+      params:
+        volume: -6
+        maxDistance: 6
+  - type: ActivatableUI
+    blockSpectators: true
+    singleUser: true
+    key: enum.BlackstarFlareMapUiKey.Key
+
+- type: entity
+  parent: [ BaseBlackstarOverwatch, BaseComputer ]
+  id: BlackstarFlareMap
+  name: OVERWATCH console
+  suffix: Admeme
+  description: Blackstar's air support console. Calls precision strikes, MOABs and carpet bombing runs on green flares. Link it to the same VISR server as the administration console to track registered wearers.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: eris_control
+    - map: ["computerLayerKeys"]
+      state: recruitment_key
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: Computer
+    board: BlackstarFlareMapCircuitboard
+  - type: PointLight
+    radius: 2.5
+    energy: 1.8
+    color: "#e0da69"
+    castShadows: false
+  - type: UserInterface
+    interfaces:
+      enum.BlackstarFlareMapUiKey.Key:
+        type: BlackstarFlareMapBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+
+- type: entity
+  parent: [ BaseBlackstarOverwatch, BaseHandheldComputer ]
+  id: BlackstarHandheldOverwatch
+  name: handheld OVERWATCH
+  suffix: Admeme
+  description: Blackstar built this field version of the OVERWATCH console for forward observers. Use it in hand to call strikes on green flares. Link it to a VISR server to track registered wearers.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/tablets.rsi
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: South
+    layers:
+    - state: tablet
+    # Fit the 22×9 south-facing TSF display inside the tablet's 16×12 bezel.
+    - sprite: Structures/Machines/computers.rsi
+      state: eris_control
+      shader: unshaded
+      scale: 0.727273, 1.333333
+      offset: 0, -0.145833
+  - type: Item
+    sprite: Objects/Devices/tablets.rsi
+  - type: ActivatableUI
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.BlackstarFlareMapUiKey.Key:
+        type: BlackstarFlareMapBoundUserInterface
+
+- type: entity
+  parent: Flare
+  id: BlackstarGreenFlare
+  name: Blackstar green flare
+  suffix: Admeme
+  description: Light it in hand, then drop or throw it under open sky. Its green signal lasts three minutes and can guide one strike.
+  components:
+  - type: BlackstarFlareMarker
+  - type: ExpendableLight
+    glowDuration: 165
+    fadeOutDuration: 15
+    glowColorLit: "#35ff63"
+  - type: PointLight
+    color: "#80ff90"
+  - type: Icon
+    state: flare_unlit
+  - type: Sprite
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#35ff63"
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#26ff5c"
+      visible: false
+      shader: unshaded
+    - map: [ "smoke" ]
+      sprite: Effects/chempuff.rsi
+      state: chempuff
+      offset: 0.25, 0.375
+      scale: 0.5, 0.5
+      rotation: 180
+      color: "#66ff80a0"
+      visible: false
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.ExpendableLightVisuals.State:
+        smoke:
+          Lit: { visible: true }
+          Fading: { visible: true }
+          Dead: { visible: false }
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: unlit-inhand-left
+        color: "#35ff63"
+      right:
+      - state: unlit-inhand-right
+        color: "#35ff63"
+
+- type: entity
+  id: BlackstarFlareMarker
+  name: Blackstar green flare marker
+  suffix: Admeme, Lit
+  description: A lit signal marker. Place it under open sky on a planet to mark one target for OVERWATCH.
+  components:
+  - type: Transform
+    anchored: true
+  - type: TimedDespawn
+    lifetime: 180
+  - type: BlackstarFlareMarker
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    noRot: true
+    layers:
+    - state: flare_unlit
+      color: "#35ff63"
+    - state: flare_base
+    - sprite: Effects/chempuff.rsi
+      state: chempuff
+      offset: 0.25, 0.375
+      scale: 0.5, 0.5
+      rotation: 180
+      color: "#66ff80a0"
+      shader: unshaded
+    - state: flare_burn
+      color: "#26ff5c"
+      shader: unshaded
+  - type: PointLight
+    color: "#80ff90"
+    radius: 3
+    energy: 2
+
+- type: entity
+  parent: BlackstarAirstrike
+  id: BlackstarMOAB
+  name: Blackstar MOAB strike
+  components:
+  - type: BlackstarAirstrike
+    maxConcurrent: 1
+    warning: 12
+    warningMessage: blackstar-moab-warning
+    speed: 8
+    releaseDistance: 14
+    bombScale: 1.8
+    aircraftScale: 1.18
+    shadowOpacity: 0.6
+    fallTime: 4.2
+    approachTime: 3
+    departureTime: 4.5
+    aircraft:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/bomber.rsi
+      state: shadow
+    bomb:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/moab_payload.rsi
+      state: bomb
+    flyby:
+      path: /Audio/_Starlight/Blackstar/heavy_flyby.ogg
+      params:
+        volume: -3
+        maxDistance: 42
+        referenceDistance: 10
+    whistle:
+      path: /Audio/_Starlight/Blackstar/moab_whistle.ogg
+      params:
+        volume: -2
+        maxDistance: 38
+        referenceDistance: 9
+    radius: 16
+    slope: 3.5
+    maxIntensity: 36
+    tileBreakScale: 0.45

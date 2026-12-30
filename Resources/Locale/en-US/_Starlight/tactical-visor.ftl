@@ -74,6 +74,7 @@ tactical-visor-role-badge =
        *[Member] MBR
     }
 tactical-visor-unit-code = { $platoon }-{ $squad }{ $team }
+tactical-visor-officer-designation = { $platoon }-{ $code } { $role }
 tactical-visor-position-role = { $unit } · { $role }
 tactical-visor-fireteam = Fireteam { $team }
 tactical-visor-fireteam-badge = { $team } { $badge }
@@ -81,6 +82,7 @@ tactical-visor-officer =
     { $officer ->
         [PlatoonCommander] PltCO
         [PlatoonSergeant] PltSgt
+        [PlatoonMedic] PltMed
        *[None] None
     }
 
@@ -121,11 +123,12 @@ tactical-visor-console-new-squad = Create squad
 tactical-visor-console-new-platoon = Create platoon { $number }
 tactical-visor-console-add-squad = New squad in platoon { $number }
 tactical-visor-console-unit-heading = Platoon { $platoon } · Squad { $squad }
+tactical-visor-console-command-heading = Platoon { $platoon } · Command
 tactical-visor-console-fireteam-label = Fireteam
 tactical-visor-console-lock = Lock to console
 tactical-visor-console-lock-hint = Only this console can change this visor’s role, fireteam or squad while locked.
 tactical-visor-console-locked = This visor’s assignment is locked to its administration console.
 tactical-visor-console-officer-label = Platoon appointment
-tactical-visor-console-officer-hint = Appointing a platoon commander or sergeant transfers that title from its current holder in this platoon.
+tactical-visor-console-officer-hint = Each platoon has one commander, one sergeant and one medic. An appointment transfers the title from its current holder.
 tactical-visor-console-release = Release visor
 tactical-visor-console-confirm-release = Confirm release

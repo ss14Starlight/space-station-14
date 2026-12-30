@@ -22,6 +22,8 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private TacticalVisorOverlay? _overlay;
+    internal readonly TacticalVisorPanel Instruments = new();
+    internal readonly TacticalVisorPanel Squad = new();
 
     [SubscribeLocalEvent]
     private void OnTrackerState(Entity<TacticalVisorTrackerComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -93,8 +95,8 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
             0 => null,
             _ when tracker?.ConsoleSquad is { Number: > 0 } squad => Loc.GetString("tactical-visor-managed-header",
                 ("squad", device.UsesFireteams || squad.Platoon > 1 ? squad.Code() : squad.Number.ToString()),
-                ("count", size), ("max", TacticalVisorComponent.MaxSquadSize)),
-            _ => Loc.GetString("tactical-visor-squad-header", ("count", size), ("max", TacticalVisorComponent.MaxSquadSize)),
+                ("count", size), ("max", device.MaxSquadSize)),
+            _ => Loc.GetString("tactical-visor-squad-header", ("count", size), ("max", device.MaxSquadSize)),
         };
         var position = GetWearerPosition(wearer);
         var fix = position.MapId == MapId.Nullspace
@@ -121,14 +123,12 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
 
     private string PositionName(TacticalVisorContact contact, TacticalVisorSquad? squad)
     {
-        var role = contact.Officer != TacticalVisorOfficer.None
-            ? contact.Role.GetBadge(contact.UsesFireteams)
-            : contact.Role.GetName(contact.UsesFireteams);
+        var role = contact.Role.GetName(contact.UsesFireteams);
         if (!contact.UsesFireteams || (squad == null && contact.Fireteam == TacticalVisorFireteam.None))
             return role;
 
         var unit = squad?.Designation(contact.Fireteam, contact.Officer) ?? contact.Fireteam.GetName();
-        if (contact.Role == TacticalVisorRole.Member)
+        if (contact.Role == TacticalVisorRole.Member || contact.Officer != TacticalVisorOfficer.None)
             return unit;
         return Loc.GetString("tactical-visor-position-role", ("unit", unit), ("role", role));
     }
@@ -164,18 +164,26 @@ public sealed partial class TacticalVisorHudSystem : EquipmentHudSystem<Tactical
             var designation = contact.UsesFireteams
                 ? tracker.ConsoleSquad?.Designation(contact.Fireteam, contact.Officer)
                 : null;
-            if (contact.Fireteam != TacticalVisorFireteam.None)
+            if (contact.Fireteam != TacticalVisorFireteam.None && contact.Officer == TacticalVisorOfficer.None)
             {
                 var team = contact.Fireteam.ToString();
                 designation ??= team;
                 badge = badge == null ? team : Loc.GetString("tactical-visor-fireteam-badge", ("team", team), ("badge", badge));
             }
-            var nameplate = conditionLabel == null ? contact.Name
-                : Loc.GetString("tactical-visor-nameplate-alert", ("status", conditionLabel), ("name", contact.Name));
-            rows.Add(new TacticalVisorSquadRow(contact, range, badge, role, designation, conditionLabel, nameplate));
+            rows.Add(new TacticalVisorSquadRow(contact, range, badge, role, designation, conditionLabel,
+                GetNameplate(contact, conditionLabel)));
         }
 
         return rows.ToArray();
+    }
+
+    internal static string? GetNameplate(TacticalVisorContact contact, string? condition)
+    {
+        if (contact.UsesFireteams)
+            return condition;
+
+        return condition == null ? contact.Name
+            : Robust.Shared.Localization.Loc.GetString("tactical-visor-nameplate-alert", ("status", condition), ("name", contact.Name));
     }
 
     internal MapCoordinates? ResolvePosition(TacticalVisorContact contact)
@@ -197,4 +205,4 @@ internal readonly record struct TacticalVisorReadout(string Name, string Job, st
     bool Jammed);
 
 internal readonly record struct TacticalVisorSquadRow(TacticalVisorContact Contact, string Range, string? Badge, string RoleName,
-    string? Designation, string? ConditionLabel, string Nameplate);
+    string? Designation, string? ConditionLabel, string? Nameplate);

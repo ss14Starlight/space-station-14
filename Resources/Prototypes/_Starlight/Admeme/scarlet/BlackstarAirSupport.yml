@@ -1,0 +1,151 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseBlackstarSupportRadio
+  suffix: Admeme
+  components:
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Small
+  - type: LimitedCharges
+    maxCharges: 3
+  - type: EyeCursorOffset
+    maxOffset: 7
+    pvsIncrease: 0.6
+  - type: BlackstarSupportRadio
+    range: 18
+    targetingZoom: 1.65
+    approach: -1,-1
+    transmissionTime: 1.5
+    cooldown: 30
+    selectSound:
+      path: /Audio/_Starlight/Blackstar/select.ogg
+      params:
+        volume: -5
+    transmitSound:
+      path: /Audio/_Starlight/Blackstar/transmit.ogg
+      params:
+        volume: -4
+        maxDistance: 6
+    acknowledgeSound:
+      path: /Audio/_Starlight/Blackstar/acknowledge.ogg
+      params:
+        volume: -6
+        maxDistance: 6
+
+- type: entity
+  parent: BaseBlackstarSupportRadio
+  id: BlackstarRadioAirstrike
+  name: Blackstar airstrike radio
+  description: Calls a jet to drop a single bomb. Hold the radio under open sky and designate a visible point on a planet.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/airstrike.rsi
+  - type: Item
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/airstrike.rsi
+  - type: BlackstarSupportRadio
+    action: ActionBlackstarAirstrike
+
+- type: entity
+  id: ActionBlackstarAirstrike
+  name: Designate airstrike
+  description: Mark an impact point. Right-click to cancel targeting. Move to interrupt transmission.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/airstrike.rsi
+      state: action
+  - type: TargetAction
+    # The radio checks range and sight to the visible face of the selected tile.
+    range: 0
+    checkCanAccess: false
+    targetingIndicator: false
+  - type: WorldTargetAction
+    rotateOnUse: false
+    event: !type:BlackstarAirstrikeActionEvent
+      strike: BlackstarAirstrike
+
+- type: entity
+  parent: BaseBlackstarSupportRadio
+  id: BlackstarRadioMOAB
+  name: Blackstar MOAB radio
+  description: A guarded switch authorizes one heavy conventional bomb. Mark a visible point under open sky, confirm the strike and clear the blast area.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/moab.rsi
+  - type: Item
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/moab.rsi
+  - type: LimitedCharges
+    maxCharges: 1
+  - type: EyeCursorOffset
+    maxOffset: 10
+    pvsIncrease: 0.85
+  - type: BlackstarSupportRadio
+    action: ActionBlackstarMOAB
+    requiresConfirmation: true
+    range: 24
+    targetingZoom: 2
+  - type: UserInterface
+    interfaces:
+      enum.BlackstarConfirmationKey.Key:
+        type: BlackstarConfirmationBoundUserInterface
+
+- type: entity
+  parent: ActionBlackstarAirstrike
+  id: ActionBlackstarMOAB
+  name: Designate MOAB
+  description: Mark the impact point and confirm the single-use strike. Right-click to cancel targeting. Move to interrupt transmission.
+  components:
+  - type: Action
+    icon:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/moab.rsi
+      state: action
+  - type: WorldTargetAction
+    event: !type:BlackstarAirstrikeActionEvent
+      strike: BlackstarMOAB
+
+- type: entity
+  id: BlackstarAirstrike
+  name: Blackstar airstrike
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: BlackstarAirstrike
+    maxConcurrent: 2
+    warning: 6
+    speed: 12
+    releaseDistance: 10.5
+    bombScale: 1.15
+    aircraftScale: 1.35
+    shadowOpacity: 0.55
+    fallTime: 2.2
+    visibleFallTime: 0.34
+    approachTime: 1.8
+    departureTime: 3.2
+    aircraft:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/jet.rsi
+      state: shadow
+    bomb:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/airstrike.rsi
+      state: bomb
+    flyby:
+      path: /Audio/_Starlight/Blackstar/flyby.ogg
+      params:
+        maxDistance: 24
+        referenceDistance: 5
+    whistle:
+      path: /Audio/_Starlight/Blackstar/whistle.ogg
+      params:
+        volume: -3
+        maxDistance: 20
+        referenceDistance: 4
+    explosion: Default
+    radius: 5.5
+    slope: 5.5
+    maxIntensity: 25
+    tileBreakScale: 0.6
+    maxTileBreak: 1

@@ -29,9 +29,6 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         Refresh.OnPressed += _ => RequestRoster();
         FireteamSelect.AddItem(TacticalVisorFireteam.A.GetName(), (int)TacticalVisorFireteam.A);
         FireteamSelect.AddItem(TacticalVisorFireteam.B.GetName(), (int)TacticalVisorFireteam.B);
-        OfficerSelect.AddItem(TacticalVisorOfficer.None.GetName(), (int)TacticalVisorOfficer.None);
-        OfficerSelect.AddItem(TacticalVisorOfficer.PlatoonCommander.GetName(), (int)TacticalVisorOfficer.PlatoonCommander);
-        OfficerSelect.AddItem(TacticalVisorOfficer.PlatoonSergeant.GetName(), (int)TacticalVisorOfficer.PlatoonSergeant);
         Roster.OnItemSelected += args =>
         {
             if (!_updating && Roster[args.ItemIndex].Metadata is TacticalVisorConsoleRow row)
@@ -172,24 +169,30 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
 
         _updating = true;
         var index = 0;
-        var lastSquad = -1;
+        (int Platoon, int Squad)? lastGroup = null;
         TacticalVisorConsoleRow? selection = null;
         var showPlatoons = rows.Any(row => row.UsesFireteams) || _squads.Values.Any(unit => unit.Platoon > 1);
-        foreach (var row in rows.OrderBy(row => row.Unit.Platoon).ThenBy(row => row.Unit.Number))
+        foreach (var row in rows.OrderBy(row => row.Unit.Platoon)
+                     .ThenBy(row => row.Officer == TacticalVisorOfficer.None ? row.Unit.Number : 0)
+                     .ThenBy(row => row.Officer))
         {
-            if (row.Squad != lastSquad)
+            // Command draws its members from multiple squads. Keep their actual squads in the model filter.
+            if (row.Squad != TacticalVisorMoveMessage.Unassigned)
+                models.TryAdd(row.Squad, row.UsesFireteams);
+            var command = row.Officer != TacticalVisorOfficer.None;
+            var group = (row.Unit.Platoon, command ? 0 : row.Squad);
+            if (group != lastGroup)
             {
-                var heading = SquadName(row.Unit, showPlatoons);
+                var heading = command
+                    ? Loc.GetString("tactical-visor-console-command-heading", ("platoon", row.Unit.Platoon))
+                    : SquadName(row.Unit, showPlatoons);
                 if (row.Squad != TacticalVisorMoveMessage.Unassigned)
-                {
-                    models.Add(row.Squad, row.UsesFireteams);
                     heading = WithModel(heading, row.UsesFireteams);
-                }
                 SetItem(index++, heading);
-                lastSquad = row.Squad;
+                lastGroup = group;
             }
             var name = Loc.GetString("tactical-visor-console-unit", ("number", row.Number), ("name", row.Name));
-            if (row.Role != TacticalVisorRole.Member)
+            if (!command && row.Role != TacticalVisorRole.Member)
                 name = Loc.GetString("tactical-visor-roster-entry", ("role", row.Role.GetBadge(row.UsesFireteams)), ("id", name));
             if (row.Squad == TacticalVisorMoveMessage.Unassigned)
                 name = WithModel(name, row.UsesFireteams);
@@ -280,7 +283,17 @@ public sealed partial class TacticalVisorConsoleWindow : FancyWindow
         if (FireteamControls.Visible)
             FireteamSelect.SelectId((int)row.Fireteam);
         if (OfficerControls.Visible)
+        {
+            OfficerSelect.Clear();
+            foreach (var officer in Enum.GetValues<TacticalVisorOfficer>())
+            {
+                var label = officer == TacticalVisorOfficer.None
+                    ? officer.GetName()
+                    : row.Unit.Designation(TacticalVisorFireteam.None, officer);
+                OfficerSelect.AddItem(label, (int)officer);
+            }
             OfficerSelect.SelectId((int)row.Officer);
+        }
         LockOrders.Visible = row.UsesFireteams;
         LockOrders.Pressed = row.Locked;
 

@@ -76,9 +76,9 @@ public abstract partial class SharedTacticalVisorLinkSystem : EntitySystem
             }
 
             var count = GetSquadSize(source);
-            if (count >= TacticalVisorComponent.MaxSquadSize)
+            if (count >= source.Comp.MaxSquadSize)
             {
-                _popup.PopupClient(Loc.GetString("tactical-visor-link-full", ("max", TacticalVisorComponent.MaxSquadSize)), target, args.User);
+                _popup.PopupClient(Loc.GetString("tactical-visor-link-full", ("max", source.Comp.MaxSquadSize)), target, args.User);
                 return;
             }
 

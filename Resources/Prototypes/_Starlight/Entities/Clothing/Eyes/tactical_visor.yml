@@ -44,6 +44,8 @@
   - type: TacticalVisor
     phosphorColor: '#77B7FF'
     usesFireteams: true
+  - type: EmpResistance
+    durationMultiplier: 1.25
 
 - type: entity
   parent: BaseToggleAction

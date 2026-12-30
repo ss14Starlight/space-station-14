@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original four-engine heavy bomber silhouette by OpenAI Codex for Starlight.",
+  "size": {
+    "x": 384,
+    "y": 384
+  },
+  "states": [
+    {
+      "name": "shadow"
+    }
+  ]
+}
