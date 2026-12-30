@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld, princess_gurchi, Corrupt Omega, Littlemen
-  changes:
-  - message: The command, security, and engineering (and aspace) radios now allow you to set your channel frequency within the same 1s place, allowing you to have 10 different channels.
-    type: Tweak
-  id: 411469
-  time: '2026-12-19T21:35:00.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7761
 - author: wonderfulnewworld, DuckManZach
   changes:
   - message: Blood Bound can now see icons on people to know who's convertible.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411868
   time: '2026-12-30T23:08:36.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8057
+- author: Rinary
+  changes:
+  - message: Fixed bug when ninja can steal same technology twice.
+    type: Fix
+  id: 411869
+  time: '2026-12-30T23:39:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8060
 Order: -1
