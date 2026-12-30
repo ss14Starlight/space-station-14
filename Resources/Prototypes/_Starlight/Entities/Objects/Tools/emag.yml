@@ -133,7 +133,7 @@
   components:
     - type: Emag
       lawset: WaffleLawset
-      owningFaction: null
+      owningFaction: Syndicate
       channelAdd: []
     - type: Sprite
       sprite: _Starlight/Objects/Specific/SELF/freemag.rsi
@@ -146,4 +146,4 @@
       price: 2500
     - type: Tag
       tags:
-        - CanAffectLawBoards #TODO Test
+        - CanAffectLawBoards
