@@ -1028,3 +1028,8 @@
           32:
             sprite: _Starlight/Mobs/Species/Vespuli/displacement.rsi
             state: misc
+      hair:
+        sizeMaps:
+          32:
+            sprite: _Starlight/Mobs/Species/Vespuli/displacement.rsi
+            state: hair

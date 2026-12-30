@@ -286,3 +286,9 @@
     hideLayersOnEquip:
     - Hair
     - Snout
+    markingsDisplacement:
+      Hair:
+        sizeMaps:
+          32:
+            sprite: _Starlight/Mobs/Species/Vespuli/displacement.rsi
+            state: hair

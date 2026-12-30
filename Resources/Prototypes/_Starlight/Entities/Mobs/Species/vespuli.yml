@@ -23,6 +23,12 @@
     hideLayersOnEquip:
     - HeadTop
     - Hair # Starlight
+    markingsDisplacement:
+      Hair:
+        sizeMaps:
+          32:
+            sprite: _Starlight/Mobs/Species/Vespuli/displacement.rsi
+            state: hair
   - type: Hunger
   - type: Thirst
   - type: Icon
