@@ -30,7 +30,6 @@ using Robust.Shared.Timing;
 using Content.Shared.Cuffs.Components;
 using Robust.Shared.Player;
 using Content.Shared.Silicons.Laws.Components;
-using Robust.Shared.Audio;
 
 namespace Content.Server.GameTicking.Rules;
 
@@ -232,7 +231,7 @@ public sealed partial class RevolutionaryRuleSystem : GameRuleSystem<Revolutiona
                 if (HasComp<HeadRevolutionaryComponent>(uid) || HasComp<SiliconLawBoundComponent>(uid)) // Starlight-edit: silicons cannot be deconverted
                     continue;
 
-                _audioSystem.PlayGlobal("/Audio/_Starlight/Misc/rev_end.ogg", Filter.Entities(uid), false, AudioParams.Default.WithVolume(0f)); // Starlight-edit
+                _audioSystem.PlayGlobal(_deconversionSound, Filter.Entities(uid), false); // Starlight-edit
 
                 _npcFaction.RemoveFaction(uid, RevolutionaryNpcFaction);
                 _stun.TryUpdateParalyzeDuration(uid, stunTime);

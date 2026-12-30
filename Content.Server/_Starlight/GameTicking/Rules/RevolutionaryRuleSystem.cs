@@ -45,6 +45,9 @@ public sealed partial class RevolutionaryRuleSystem
     [Dependency] private SpecialLobbyContentSystem _specialLobbyContent = default!;
     [Dependency] private StoreSystem _store = default!;
 
+    private static readonly SoundSpecifier _victorySound = new SoundPathSpecifier("/Audio/_Starlight/Effects/sov_choir_global.ogg");
+    private static readonly SoundSpecifier _deconversionSound = new SoundPathSpecifier("/Audio/_Starlight/Misc/rev_end.ogg");
+
     // last time at least 1 command member was on station
     private TimeSpan _commandLastTimeOnStation = default;
 
@@ -76,7 +79,7 @@ public sealed partial class RevolutionaryRuleSystem
 
         // Play the revolutionary end sound globally
         var filter = Filter.Broadcast();
-        _audioSystem.PlayGlobal("/Audio/_Starlight/Effects/sov_choir_global.ogg", filter, false);
+        _audioSystem.PlayGlobal(_victorySound, filter, false);
 
         // First, end the game rule
         GameTicker.EndGameRule(uid, gameRule);
@@ -425,7 +428,7 @@ public sealed partial class RevolutionaryRuleSystem
             if (Exists(entity))
             {
                 // Spawn ash at the rift's location
-                Spawn("Ash", coordinates);
+                SpawnAtPosition("Ash", coordinates);
 
                 if (uid == default)
                 {
@@ -463,7 +466,7 @@ public sealed partial class RevolutionaryRuleSystem
             if (Exists(entity))
             {
                 // Spawn ash at the implanter's location
-                Spawn("Ash", coordinates);
+                SpawnAtPosition("Ash", coordinates);
 
                 // Delete the implanter
                 QueueDel(entity);
