@@ -1,13 +1,6 @@
 Entries:
 - author: wonderfulnewworld
   changes:
-  - message: You won't randomly be teleported halfway to the destination if you get pulled into a portal by a towing rope.
-    type: Fix
-  id: 411437
-  time: '2026-12-18T10:31:32.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7886
-- author: wonderfulnewworld
-  changes:
   - message: You can no longer get on a roller chair that's being tethered.
     type: Fix
   id: 411438
@@ -2799,4 +2792,11 @@ Entries:
   id: 411836
   time: '2026-12-30T12:48:33.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8037
+- author: Starlight
+  changes:
+  - message: Remote controlling a cyborg in a cardboard box no longer wrongly applies accesses of the cyborg itself (CyborgAA) but the access privileges/log creation of the one using the cyborg.
+    type: Fix
+  id: 411837
+  time: '2026-12-30T19:08:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7898
 Order: -1
