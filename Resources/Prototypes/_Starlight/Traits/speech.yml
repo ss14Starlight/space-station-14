@@ -11,7 +11,7 @@
 
 - type: trait
   id: Accentless
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-accentless-name
   description: trait-accentless-desc
   category: SpeechTraits
@@ -31,7 +31,7 @@
 
 - type: trait
   id: PoliteAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-polite-accent-name
   description: trait-polite-accent-desc
   category: SpeechTraits
@@ -43,7 +43,7 @@
 
 - type: trait
   id: SouthernAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-southern-name
   description: trait-southern-desc
   category: SpeechTraits
@@ -54,7 +54,7 @@
 
 - type: trait
   id: PirateAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-pirate-accent-name
   description: trait-pirate-accent-desc
   category: SpeechTraits
@@ -65,7 +65,7 @@
 
 - type: trait
   id: CowboyAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-cowboy-name
   description: trait-cowboy-desc
   category: SpeechTraits
@@ -77,7 +77,7 @@
 
 - type: trait
   id: ItalianAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-italian-name
   description: trait-italian-desc
   category: SpeechTraits
@@ -89,7 +89,7 @@
 
 - type: trait
   id: FrenchAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-french-name
   description: trait-french-desc
   category: SpeechTraits
@@ -100,7 +100,7 @@
 
 - type: trait
   id: GermanAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-german-name
   description: trait-german-desc
   category: SpeechTraits
@@ -111,7 +111,7 @@
 
 - type: trait
   id: SpanishAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-spanish-name
   description: trait-spanish-desc
   category: SpeechTraits
@@ -122,7 +122,7 @@
 
 - type: trait
   id: Liar
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-liar-name
   description: trait-liar-desc
   category: SpeechTraits
@@ -134,7 +134,7 @@
 
 - type: trait
   id: NerdAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-nerd-accent-name
   description: trait-nerd-accent-desc
   category: SpeechTraits
@@ -145,7 +145,7 @@
 
 - type: trait
   id: ChavAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-chav-accent-name
   description: trait-chav-accent-desc
   category: SpeechTraits
@@ -156,7 +156,7 @@
 
 - type: trait
   id: ArchaicAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-archaic-accent-name
   description: trait-archaic-accent-desc
   category: SpeechTraits
@@ -168,7 +168,7 @@
 
 - type: trait
   id: SocialAnxiety
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-socialanxiety-name
   description: trait-socialanxiety-desc
   category: SpeechTraits
@@ -184,7 +184,7 @@
 
 - type: trait
   id: FrontalLisp
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-frontal-lisp-name
   description: trait-frontal-lisp-desc
   category: SpeechTraits
@@ -196,7 +196,7 @@
 
 - type: trait
   id: ScottishAccent
-  ApplyOnAntag: true
+  applyOnAntag: true
   name: trait-scottish-accent-name
   description: trait-scottish-accent-desc
   category: SpeechTraits
