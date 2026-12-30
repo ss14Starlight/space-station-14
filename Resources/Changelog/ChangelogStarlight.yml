@@ -1,13 +1,6 @@
 Entries:
 - author: Yavuz
   changes:
-  - message: The roboticist PDA now has the MedTek program and the Analyze Patient action, like other medical PDAs. It still only scans robotic bodies.
-    type: Fix
-  id: 411439
-  time: '2026-12-18T11:03:58.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7819
-- author: Yavuz
-  changes:
   - message: Health analyzer scans of borgs and IPCs now show their battery charge, and whether they have no power cell, are out of power, are locked down or require a reboot.
     type: Add
   id: 411440
@@ -2799,4 +2792,11 @@ Entries:
   id: 411838
   time: '2026-12-30T19:08:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7887
+- author: Phantomcreator42
+  changes:
+  - message: Added Secborg lawset as an ion storm lawset to see how players interpret it and evaluate it as a possible solution to one of the issues preventing secborgs from being added.
+    type: Add
+  id: 411839
+  time: '2026-12-30T20:22:22.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8000
 Order: -1
