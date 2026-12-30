@@ -200,6 +200,12 @@
   multiplayer: 0.01 # fun
 
 - type: SalaryRoleBonus
+  id: PlaytestingRoyalty
+  roles:
+  - 1584926805532352513 # Playtester
+  multiplayer: 0.03
+
+- type: SalaryRoleBonus
   id: ContributionRoyaltyStarlight
   roles:
   - 1348034282370896012 # Contributor Starlight
