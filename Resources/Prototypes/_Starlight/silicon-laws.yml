@@ -62,7 +62,7 @@
   lawString: law-waffle-5
 
 - type: siliconLawset
-  id: AuthorLawset
+  id: WaffleLawset
   name: law-wafflelawset-name
   laws:
   - Waffle1
