@@ -1,6 +1,7 @@
 using Content.Shared._Starlight.CCVar;
 using Content.Shared.Chat;
 using Robust.Client.Audio;
+using Robust.Client.UserInterface;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
