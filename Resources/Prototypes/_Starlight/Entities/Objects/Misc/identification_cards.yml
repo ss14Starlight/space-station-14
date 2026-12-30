@@ -1144,3 +1144,18 @@
           state: EmotionalSupportScurret
     - type: PresetIdCard
       job: EmotionalSupportScurret
+
+- type: entity
+  parent: IDCardStandard
+  id: WaffleCoEmployeeIDCard
+  name: waffle co. employee ID card
+  components:
+    - type: Sprite
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      layers:
+        - state: default
+        - sprite: *starlight-icon-rsi
+          offset: *icon-offset
+          state: WaffleCoEmployee
+    - type: PresetIdCard
+      job: WaffleCoEmployee
