@@ -227,7 +227,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
                 // Starlight-start
                 var dockPanel = _dockPanels[dock.Entity];
-                var dockButton = dockPanel?.State == DockButtonState.Dock ? dockPanel.Button : null;
+                var dockButton = dockPanel.State is DockButtonState.Dock or DockButtonState.Undock ? dockPanel.Button : null;
                 // Starlight-end
 
                 // Rate limit

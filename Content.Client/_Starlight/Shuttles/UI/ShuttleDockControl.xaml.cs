@@ -12,6 +12,9 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
     private readonly HashSet<DockPanel> _drawnDocks = [];
 
+    /// <summary>
+    /// Updates the dock buttons and panels from <see cref="DockState"/>.
+    /// </summary>
     public void UpdateDocks()
     {
         var viewedEnt = ViewedDock;
@@ -92,11 +95,13 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
             }
         };
 
-        container.AddChild(new Label()
+        var label = new Label()
         {
             Text = dock.Name,
             HorizontalAlignment = HAlignment.Center,
-        });
+        };
+
+        container.AddChild(label);
 
         Button button = new()
         {
@@ -108,7 +113,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         AddChild(panel);
         panel.Measure(Vector2Helpers.Infinity);
 
-        DockPanel obj = new(panel, button);
+        DockPanel obj = new(panel, button, label);
 
         button.OnPressed += _ =>
         {
@@ -137,6 +142,8 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
     private void UpdateButton(bool isPilotedShuttle, DockingPortState dock, DockPanel panel)
     {
+        panel.Label.Text = dock.Name;
+
         if (isPilotedShuttle)
         {
             panel.Button.Text = Loc.GetString("shuttle-console-view");
@@ -156,10 +163,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         }
     }
 
-    private sealed class DockPanel(Control panel, Button button)
+    private sealed class DockPanel(Control panel, Button button, Label label)
     {
         public readonly Control Panel = panel;
         public readonly Button Button = button;
+        public readonly Label Label = label;
         public DockButtonState State;
     }
 
