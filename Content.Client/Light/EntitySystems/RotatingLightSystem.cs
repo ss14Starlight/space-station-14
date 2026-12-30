@@ -44,6 +44,7 @@ public sealed partial class RotatingLightSystem : SharedRotatingLightSystem
         SubscribeLocalEvent<RotatingLightComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<RotatingLightComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         SubscribeLocalEvent<RotatingLightComponent, AnimationCompletedEvent>(OnAnimationComplete);
+        _sensitivity.ReducedFlashingChanged += RefreshAnimations; // Starlight-edit
     }
 
     private void OnStartup(EntityUid uid, RotatingLightComponent comp, ComponentStartup args)

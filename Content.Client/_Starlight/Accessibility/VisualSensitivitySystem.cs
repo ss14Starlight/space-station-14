@@ -15,6 +15,11 @@ public sealed partial class VisualSensitivitySystem : EntitySystem
     private const float MaxHueCycleRate = 0.1f;
     private const float ReducedFlashAlpha = 0.4f;
 
+    /// <summary>
+    /// Raised after <see cref="ReducedFlashing"/> is updated.
+    /// </summary>
+    public event Action? ReducedFlashingChanged;
+
     public bool ReducedFlashing { get; private set; }
 
     public bool ReducedMotion { get; private set; }
@@ -26,8 +31,14 @@ public sealed partial class VisualSensitivitySystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        Subs.CVar(_cfg, StarlightCCVars.ReducedFlashing, value => ReducedFlashing = value, true);
+        Subs.CVar(_cfg, StarlightCCVars.ReducedFlashing, OnReducedFlashingChanged, true);
         Subs.CVar(_cfg, CCVars.ReducedMotion, value => ReducedMotion = value, true);
+    }
+
+    private void OnReducedFlashingChanged(bool value)
+    {
+        ReducedFlashing = value;
+        ReducedFlashingChanged?.Invoke();
     }
 
     public float LimitFlashEnergy(float energy)

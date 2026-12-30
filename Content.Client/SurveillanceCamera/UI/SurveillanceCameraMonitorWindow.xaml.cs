@@ -1,4 +1,3 @@
-using Content.Client._Starlight.Accessibility;
 using System.Linq;
 using Content.Client._Starlight.UserInterface;
 using Content.Client.Resources;
@@ -54,7 +53,7 @@ public sealed partial class SurveillanceCameraMonitorWindow : PopOutWindow // St
         var texture = _resourceCache.GetTexture("/Textures/Interface/Nano/square_black.png");
         var shader = _prototypeManager.Index(CameraStaticShader).Instance().Duplicate();
 
-        shader.SetParameter("still", _entityManager.System<VisualSensitivitySystem>().ReducedFlashing ? 1f : 0f); // Starlight-edit
+        SetupStaticShader(shader); // Starlight-edit
 
         CameraView.ViewportSize = new Vector2i(500, 500);
         CameraView.Eye = _defaultEye; // sure

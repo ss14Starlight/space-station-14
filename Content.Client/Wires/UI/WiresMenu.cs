@@ -1,6 +1,3 @@
-using Content.Client._Starlight.Wires;
-using Content.Shared._Starlight.CCVar;
-using Robust.Shared.Configuration;
 using System.Numerics;
 using Content.Client.Examine;
 using Content.Client.Resources;
@@ -469,7 +466,7 @@ namespace Content.Client.Wires.UI
             }
         }
 
-        private sealed class StatusLight : Control
+        private sealed partial class StatusLight : Control // Starlight-edit
         {
             private static readonly Animation _blinkingFast = new()
             {
@@ -543,7 +540,6 @@ namespace Content.Client.Wires.UI
                 };
 
                 Animation? animation = null;
-                var reducedFlashing = IoCManager.Resolve<IConfigurationManager>().GetCVar(StarlightCCVars.ReducedFlashing); // Starlight-edit
 
                 switch (data.State)
                 {
@@ -553,10 +549,10 @@ namespace Content.Client.Wires.UI
                     case StatusLightState.On:
                         break;
                     case StatusLightState.BlinkingFast:
-                        animation = reducedFlashing ? _blinkingSlow : _blinkingFast; // Starlight-edit
+                        animation = _blinkingFast;
                         break;
                     case StatusLightState.BlinkingSlow:
-                        animation = reducedFlashing ? ReducedFlashingWireAnimations.VerySlowBlink : _blinkingSlow; // Starlight-edit
+                        animation = _blinkingSlow;
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();
@@ -564,15 +560,7 @@ namespace Content.Client.Wires.UI
 
                 if (animation != null)
                 {
-                    activeLight.PlayAnimation(animation, "blink");
-
-                    activeLight.AnimationCompleted += s =>
-                    {
-                        if (s == "blink")
-                        {
-                            activeLight.PlayAnimation(animation, s);
-                        }
-                    };
+                    SetupBlink(activeLight, animation); // Starlight-edit
                 }
 
                 var font = resourceCache.GetFont("/Fonts/Boxfont-round/Boxfont Round.ttf", 12);

@@ -10,8 +10,11 @@ public sealed partial class DamageOverlay
 {
     private RemoteControlInterface? _remoteControl;
 
+    private bool StillScreenEffects => _entityManager.System<VisualSensitivitySystem>().StillScreenEffects;
+
     private float GetPulse(float time)
-        => _entityManager.System<VisualSensitivitySystem>().StillScreenEffects ? 0.5f : MathF.Max(0f, MathF.Sin(time));
+        => StillScreenEffects ? 0.5f : MathF.Max(0f, MathF.Sin(time));
+
     private readonly Dictionary<EntityUid, ViewerState> _viewerStates = [];
 
     internal void SetRemoteControl(RemoteControlInterface? remoteControl)
