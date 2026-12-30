@@ -275,7 +275,7 @@
   name: royal tough honeydrop
   parent: [SolutionFood, SolutionTiny, BaseItem]
   id: AcrileniHoneydrop
-  description: A drop of honey that is infused with acrileni, with a strong tart taste.
+  description: A drop of honey infused with acrileni and bicaridine, with a strong tart taste.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
@@ -296,6 +296,8 @@
         Quantity: 5
       - ReagentId: ToughHoneydropBicaridine
         Quantity: 15
+      - ReagentId: Acrileni
+        Quantity: 5
   - type: Tag
     tags:
       - FoodSnack
@@ -304,7 +306,7 @@
   name: royal cool honeydrop
   parent: [SolutionFood, SolutionTiny, BaseItem]
   id: AloeHoneydrop
-  description: A drop of honey that is infused with aloe, with a strong cooling taste.
+  description: A drop of honey infused with aloe and dermaline, with a strong cooling taste.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
@@ -325,6 +327,8 @@
         Quantity: 5
       - ReagentId: CoolHoneydropDermaline
         Quantity: 15
+      - ReagentId: Aloe
+        Quantity: 5
   - type: Tag
     tags:
       - FoodSnack
@@ -333,7 +337,7 @@
   name: royal sweet honeydrop
   parent: [SolutionFood, SolutionTiny, BaseItem]
   id: UltravasculineHoneydrop
-  description: A drop of honey that is infused with ultravasculine, with a strong sweet taste.
+  description: A drop of honey infused with ultravasculine and dylovene, with a strong sweet taste.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Consumable/Food/honeydrop.rsi
@@ -354,6 +358,8 @@
         Quantity: 5
       - ReagentId: SweetHoneydropDylovene
         Quantity: 15
+      - ReagentId: Ultravasculine
+        Quantity: 5
   - type: Tag
     tags:
       - FoodSnack

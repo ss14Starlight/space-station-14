@@ -23,6 +23,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._Starlight.Medical.Body.Systems;
 
 namespace Content.Server._Starlight.Vespuli;
 
@@ -43,7 +44,9 @@ public sealed partial class VespuliTraceSystem : EntitySystem
     [Dependency] private StepTriggerSystem _stepTrigger = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedInternalsSystem _internals = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -143,7 +146,10 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         if (target == component.OwnerUid)
             return;
 
-        var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller) && smeller.Sniffing;
+        var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller)
+            && smeller.Sniffing
+            && !(smeller.Perception == ScentPerception.Partial
+                && _internals.AreInternalsWorking(target));
         if (!HasTraceAction(target) && !canSmellTrace)
             return;
 
