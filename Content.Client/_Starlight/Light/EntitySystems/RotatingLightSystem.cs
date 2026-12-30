@@ -54,7 +54,7 @@ public sealed partial class RotatingLightSystem
                     {
                         new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(start), 0),
                         new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(start + step), stepTime),
-                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(start + step * 2f), stepTime),
+                        new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(start + (step * 2f)), stepTime),
                         new AnimationTrackProperty.KeyFrame(Angle.FromDegrees(360), stepTime),
                     },
                 },

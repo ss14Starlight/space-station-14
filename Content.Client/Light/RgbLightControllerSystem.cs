@@ -237,7 +237,7 @@ namespace Content.Client.Light
         {
             var delta = (float)(curTime - offset).TotalSeconds;
             var entOffset = Math.Abs(rgb.Owner.Id * 0.09817f);
-            var hue = (delta * _sensitivity.LimitHueCycleRate(rgb.Comp.CycleRate) + entOffset) % 1; // Starlight-edit
+            var hue = ((delta * _sensitivity.LimitHueCycleRate(rgb.Comp.CycleRate)) + entOffset) % 1; // Starlight-edit
             return Color.FromHsv(new Vector4(
                 MathF.Abs(hue),
                 1.0f,

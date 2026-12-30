@@ -81,7 +81,7 @@ namespace Content.Client.Chat.UI
             ContentSize = bubble.DesiredSize;
             VerticalOffsetAchieved = -ContentSize.Y;
 
-            _deathTime = _timing.RealTime + TotalTime * ConfigManager.GetCVar(StarlightCCVars.TextDurationMultiplier); // Starlight-edit
+            _deathTime = _timing.RealTime + (TotalTime * ConfigManager.GetCVar(StarlightCCVars.TextDurationMultiplier)); // Starlight-edit
         }
 
         protected abstract Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null);

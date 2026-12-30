@@ -168,7 +168,7 @@ public sealed partial class DamageOverlay : Overlay
                 var adjustedTime = time * 2f;
                 critTime = StillScreenEffects
                     ? 0f
-                    : MathF.Max(0, MathF.Sin(adjustedTime) + 2 * MathF.Sin(2 * adjustedTime / 4f) + MathF.Sin(adjustedTime / 4f) - 3f);
+                    : MathF.Max(0, MathF.Sin(adjustedTime) + (2 * MathF.Sin(2 * adjustedTime / 4f)) + MathF.Sin(adjustedTime / 4f) - 3f);
 
                 if (critTime > 0f)
                 {
