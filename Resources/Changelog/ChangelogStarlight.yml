@@ -1,158 +1,4 @@
 Entries:
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Hyper SMES has been swapped for advanced SMES.
-    type: Tweak
-  id: 411375
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) The power network/power source has been changed.
-    type: Tweak
-  id: 411376
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: STARLIGHT TEAM
-  changes:
-  - message: (XM-14 "Mistress) Some walls have been replaced with their weaker counterparts.
-    type: Tweak
-  id: 411377
-  time: '2026-12-17T15:51:41.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7792
-- author: Swonki
-  changes:
-  - message: Comrades now only wear the bounty bandolier.
-    type: Tweak
-  id: 411378
-  time: '2026-12-17T15:51:45.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7883
-- author: Rhapsody (Pepta, Soothe)
-  changes:
-  - message: Predicted energy dome toggling verbs and on/off status in their tooltip so they appear instantly instead of with a delay. This will be noticeable on any item with an energy dome, like the elite captain's cloak, HoS hardsuit, etc.
-    type: Fix
-  id: 411379
-  time: '2026-12-17T15:51:48.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7853
-- author: McAwesome
-  changes:
-  - message: Added percent healing effect.
-    type: Add
-  id: 411380
-  time: '2026-12-17T16:27:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7722
-- author: McAwesome
-  changes:
-  - message: Made arcryox and aloxadone also heal a percentage (0.5% and 1% respectively) of the current damage (so they're actually good at healing large amounts of damage).
-    type: Tweak
-  id: 411381
-  time: '2026-12-17T16:27:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7722
-- author: wonderfulnewworld
-  changes:
-  - message: Non-energy xenoborg weapons will stop "charging" for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411382
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The xenoborg energy sword module's shield will be disabled for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411383
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The xenoborg energy dagger and sword module's weapons will be disabled for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411384
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The stealth xenoborg's hypos will stop refilling for 10 seconds after getting EMP'd.
-    type: Tweak
-  id: 411385
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The ion guns now have 2 extra shots.
-    type: Tweak
-  id: 411386
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: The scout xenoborg's jump, engi xenoborg's shock, stealth xenoborg's chameleon and cloak, heavy xenoborg's radio jammer and radiation modules will now be disabled for 10 seconds on EMP.
-    type: Tweak
-  id: 411387
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborgs can now be affected by power 6 and 7 EMPs, although they're the same strength as power 8.
-    type: Tweak
-  id: 411388
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborg energy weapons/the engi xenoborg's barrier will now correctly lose their charge on emp.
-    type: Fix
-  id: 411389
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: EMPs now take full charge% instead of remaining charge%.
-    type: Fix
-  id: 411390
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Ion guns will no longer emp themselves.
-    type: Fix
-  id: 411391
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: wonderfulnewworld
-  changes:
-  - message: Xenoborg weapons will no longer be disabled by weaker EMPs.
-    type: Fix
-  id: 411392
-  time: '2026-12-17T16:27:13.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7768
-- author: R3v3l4t1on
-  changes:
-  - message: Removed the Xenoborg RCD module from (derelict) xenoborg engineers.
-    type: Remove
-  id: 411393
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
-  - message: "Split the module screen for all cyborgs in 2: You now see the 'swappable modules' up top and 'default modules' below."
-    type: Tweak
-  id: 411394
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
-  - message: Swapped the recharging RCD in the Xenoborg Advanced Tools module for the Xenoborg RCD.
-    type: Tweak
-  id: 411395
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
-  - message: Several modules within (derelict) xenoborgs are now 'default' modules, meaning they can no longer be removed from xenoborgs.
-    type: Tweak
-  id: 411396
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
 - author: Rinary
   changes:
   - message: Fixed bug with unparsed markup in rankup message of salvagers.
@@ -2101,7 +1947,7 @@ Entries:
   url: https://github.com/ss14Starlight/space-station-14/pull/7980
 - author: Hartlys
   changes:
-  - message: EMU softsuit for command and NT staff who lack a hardsuit.
+  - message: EMU softsuit for command and NT staff who lack a hardsuit, and replaced NT rep's hardsuit with the new EMU.
     type: Add
   id: 411675
   time: '2026-12-28T07:00:14.000000+00:00'
@@ -2799,4 +2645,158 @@ Entries:
   id: 411774
   time: '2026-12-28T23:29:02.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8008
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed rotation from grills.
+    type: Fix
+  id: 411775
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed issue with secret door overlapping a normal wall.
+    type: Fix
+  id: 411776
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added AI cameras to fix AI vision issues.
+    type: Fix
+  id: 411777
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Corrected and color coded gas buying and selling pipes in cargo.
+    type: Fix
+  id: 411778
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Adjusted location of various pet beds.
+    type: Tweak
+  id: 411779
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Adjusted some dispo routing to make repairing issues easier.
+    type: Tweak
+  id: 411780
+  time: '2026-12-29T04:35:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8011
+- author: Ohelig, AntimonyHand, Cvlancer, Johnny
+  changes:
+  - message: (Pillbug) Added a new map for testing. Not yet in rotation.
+    type: Add
+  id: 411781
+  time: '2026-12-29T05:03:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7983
+- author: wonderfulnewworld
+  changes:
+  - message: Removed Wizard Duelist and Brighteye from antag list, since both of them disabled right now.
+    type: Remove
+  id: 411782
+  time: '2026-12-29T12:02:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8013
+- author: Romero/Littlemen
+  changes:
+  - message: Small hotfix to metal rods so they behave like they used to before my last pr.
+    type: Tweak
+  id: 411783
+  time: '2026-12-29T12:24:52.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8014
+- author: Johnny
+  changes:
+  - message: Changed the xenoborgs scout speed to be 5 instead of 6 (For reference, hyperzine is 5.625 speed).
+    type: Tweak
+  id: 411784
+  time: '2026-12-29T17:49:56.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7982
+- author: Swonki
+  changes:
+  - message: Hive xeno behaviours, less giant hordes and more localized attacks and retreats, as well as lower health.
+    type: Tweak
+  id: 411785
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
+- author: Swonki
+  changes:
+  - message: Hive xeno expedition changes, less hunters, more drones, and slower spawning.
+    type: Tweak
+  id: 411786
+  time: '2026-12-29T20:01:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8017
+- author: Sparlight
+  changes:
+  - message: Ghosts can no longer take over a borg that is already being played.
+    type: Fix
+  id: 411787
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Answering the borging prompt late no longer kicks out the borg's current player.
+    type: Fix
+  id: 411788
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Borgis leave pawprints again instead of tire tracks.
+    type: Fix
+  id: 411789
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: Borgs with a positronic brain can be taken over by another ghost after their player leaves.
+    type: Tweak
+  id: 411790
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Sparlight
+  changes:
+  - message: New station borgis have their brain switched on, so ghosts can join them right away.
+    type: Tweak
+  id: 411791
+  time: '2026-12-29T20:01:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7997
+- author: Xale
+  changes:
+  - message: Deep fryer tooltip now has a guidebook link.
+    type: Fix
+  id: 411792
+  time: '2026-12-29T20:28:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8016
+- author: Swonki
+  changes:
+  - message: Anti-stuck made more selective.
+    type: Tweak
+  id: 411793
+  time: '2026-12-29T22:18:06.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8025
+- author: Hartlys
+  changes:
+  - message: standard EVA suit and helmet to IAA and NCT lockers.
+    type: Add
+  id: 411794
+  time: '2026-12-29T23:59:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8032
+- author: Xale
+  changes:
+  - message: Visitor jobs will now be listed as Visitor rather than Unknown in Ghost Warp.
+    type: Add
+  id: 411795
+  time: '2026-12-30T01:31:36.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8033
+- author: Rinary
+  changes:
+  - message: Changed light overload ability of revenant. Reworked to work it just like SS13 Paradise one.
+    type: Tweak
+  id: 411796
+  time: '2026-12-30T01:31:39.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7993
 Order: -1

@@ -101,6 +101,8 @@
         - id: BookSpaceLaw
         - id: LuxuryPen
         - id: BoxFolderNanoTrasenClipboard
+        - id: ClothingOuterHardsuitEVA
+        - id: ClothingHeadHelmetEVA
         - id: BriefcaseBrown # Empty
         - id: BoxTapeRecorder # Starlight
         - !type:NestedSelector
@@ -122,6 +124,8 @@
         - id: BoxFolderNanoTrasenClipboard
         - id: BoxFolderBlue
         - id: BriefcaseBrown # Empty
+        - id: ClothingOuterHardsuitEVA
+        - id: ClothingHeadHelmetEVA
 
 - type: entity
   id: LockerBlueshieldFilled
