@@ -12,6 +12,7 @@ using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -37,6 +38,7 @@ public sealed partial class DrainSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!; // Starlight-edit
 
     private readonly HashSet<Entity<PuddleComponent>> _puddles = [];
 
@@ -56,8 +58,7 @@ public sealed partial class DrainSystem : EntitySystem
     private void OnDrainMapInit(Entity<DrainComponent> ent, ref MapInitEvent args)
     {
         // Randomise puddle drains so roundstart ones don't all dump at the same time.
-        ent.Comp.NextUpdate = _timing.CurTime + _random.Next(ent.Comp.DrainInterval);
-        Dirty(ent);
+        ent.Comp.NextUpdate = _timing.CurTime + _random.Next(ent.Comp.DrainInterval); // Starlight-edit: removed Dirty
     }
 
     private void AddEmptyVerb(Entity<DrainComponent> ent, ref GetVerbsEvent<Verb> args)
@@ -130,6 +131,11 @@ public sealed partial class DrainSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // Starlight-start
+        if (_net.IsClient)
+            return;
+        // Starlight-end
+
         var query = EntityQueryEnumerator<DrainComponent>();
         var curTime = _timing.CurTime;
         while (query.MoveNext(out var uid, out var drain))
@@ -137,8 +143,7 @@ public sealed partial class DrainSystem : EntitySystem
             if (curTime < drain.NextUpdate)
                 continue;
 
-            drain.NextUpdate += drain.DrainInterval;
-            Dirty(uid, drain);
+            drain.NextUpdate += drain.DrainInterval; // Starlight-edit
 
             // Best to do this one every second rather than once every tick...
             if (!_solutionContainerSystem.ResolveSolution(uid, DrainComponent.SolutionName, ref drain.Solution, out var drainSolution))
@@ -151,7 +156,8 @@ public sealed partial class DrainSystem : EntitySystem
             }
 
             // Remove a bit from the buffer.
-            _solutionContainerSystem.SplitSolution(drain.Solution.Value, drain.UnitsDestroyedPerSecond * drain.DrainInterval.TotalSeconds);
+            if (drainSolution.Volume > 0) // Starlight-edit
+                _solutionContainerSystem.SplitSolution(drain.Solution.Value, drain.UnitsDestroyedPerSecond * drain.DrainInterval.TotalSeconds);
 
             // This will ensure that UnitsPerSecond is per second...
             var amount = drain.UnitsPerSecond * drain.DrainInterval.TotalSeconds;
