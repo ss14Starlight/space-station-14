@@ -323,7 +323,7 @@
 - type: damageModifierSet
   id: Malignstone
   coefficients:
-    Blunt: 0.65
+    Blunt: 0.50
     Slash: 0.25
     Piercing: 0.5
     Cold: 0.1 # Deathcult frozen stone
