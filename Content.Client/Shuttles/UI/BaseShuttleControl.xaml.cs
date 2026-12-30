@@ -100,12 +100,12 @@ public partial class BaseShuttleControl : MapGridControl
             if (radius > cornerDistance)
                 continue;
 
-            var color = Color.ToSrgb(gridLines).WithAlpha(0.05f);
+            var color = gridLines.WithAlpha(0.05f); // Starlight
             var scaledRadius = MinimapScale * radius;
             var text = $"{radius:0}m";
             var textDimensions = handle.GetDimensions(Font, text, UIScale);
 
-            handle.DrawCircle(origin, scaledRadius, Color.FromSrgb(color), false); // Starlight
+            handle.DrawCircle(origin, scaledRadius, color, false);
             handle.DrawString(Font, ScalePosition(new Vector2(0f, -radius)) - new Vector2(0f, textDimensions.Y), text, UIScale, color);
         }
 

@@ -37,7 +37,7 @@ public sealed partial class AlignAtmosPipeLayers : SnapgridCenter
     private EntityCoordinates _unalignedMouseCoords = default;
     private const float MouseDeadzoneRadius = 0.25f;
 
-    private Color _guideColor = Color.FromSrgb(new Color(0, 0, 0.5785f)); // Starlight
+    private Color _guideColor = Color.FromSrgb(new(0, 0, 0.5785f)); // Starlight
     // Carpmosia-start - 5 pipe layers
     private const float GuideRadius = 0.05f;
     private const float GuideOffset = 0.125f;
