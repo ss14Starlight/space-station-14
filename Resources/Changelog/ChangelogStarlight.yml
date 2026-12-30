@@ -1,13 +1,6 @@
 Entries:
 - author: R3v3l4t1on
   changes:
-  - message: "Split the module screen for all cyborgs in 2: You now see the 'swappable modules' up top and 'default modules' below."
-    type: Tweak
-  id: 411394
-  time: '2026-12-17T16:27:16.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7789
-- author: R3v3l4t1on
-  changes:
   - message: Swapped the recharging RCD in the Xenoborg Advanced Tools module for the Xenoborg RCD.
     type: Tweak
   id: 411395
@@ -2799,4 +2792,11 @@ Entries:
   id: 411793
   time: '2026-12-29T22:18:06.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8025
+- author: Hartlys
+  changes:
+  - message: standard EVA suit and helmet to IAA and NCT lockers.
+    type: Add
+  id: 411794
+  time: '2026-12-29T23:59:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8032
 Order: -1
