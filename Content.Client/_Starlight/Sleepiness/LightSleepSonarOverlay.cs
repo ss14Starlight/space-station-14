@@ -1033,7 +1033,7 @@ public abstract partial class LightSleepSonarOverlay : Robust.Client.Graphics.Ov
         var color = wave.IsRed
             ? new Color(1f, 0.1f, 0.08f, alpha)
             : new Color(0.15f, 0.8f, 1f, alpha);
-        handle.DrawCircle(GetWaveOrigin(wave), radius, color, false);
+        handle.DrawCircle(GetWaveOrigin(wave), radius, Color.FromSrgb(color), false);
     }
 
     private Vector2 GetWaveOrigin(SonarWave wave)

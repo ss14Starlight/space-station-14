@@ -273,7 +273,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
                 var range = _shuttles.GetFTLRange(_shuttleEntity.Value);
                 range *= MinimapScale;
-                handle.DrawCircle(gridUiPos, range, Color.Gold, filled: false);
+                handle.DrawCircle(gridUiPos, range, Color.FromSrgb(Color.Gold), filled: false); // Starlight
             }
         }
 

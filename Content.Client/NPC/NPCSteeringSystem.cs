@@ -103,7 +103,7 @@ public sealed class NPCSteeringOverlay : Overlay
             if (!args.WorldAABB.Contains(worldPos))
                 continue;
 
-            args.WorldHandle.DrawCircle(worldPos, 1f, Color.Green, false);
+            args.WorldHandle.DrawCircle(worldPos, 1f, Color.FromSrgb(Color.Green), false); // Starlight
             var rotationOffset = _entManager.System<MoverController>().GetParentGridAngle(mover);
 
             foreach (var point in comp.DangerPoints)

@@ -145,11 +145,11 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
                     {
                         // render hovered node if we have one
                         _hoveredNode = node;
-                        handle.DrawCircle(pos, NodeRadius, HoveredNodeColor);
+                        handle.DrawCircle(pos, NodeRadius, Color.FromSrgb(HoveredNodeColor)); // Starlight
                     }
 
                     // render circle and text with node id inside
-                    handle.DrawCircle(pos, NodeRadius, Color.ToSrgb(color), false);
+                    handle.DrawCircle(pos, NodeRadius, color, false); // Starlight
 
                     var text = _artifactSystem.GetNodeId(node);
                     var dimensions = handle.GetDimensions(_font, text, 1);

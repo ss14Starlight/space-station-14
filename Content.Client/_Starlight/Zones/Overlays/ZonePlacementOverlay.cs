@@ -186,7 +186,7 @@ public sealed class ZonePlacementOverlay : Robust.Client.Graphics.Overlay
                 foreach (var circle in set.Circles)
                 {
                     handle.DrawCircle(circle.Center, circle.Radius, Color.FromSrgb(color.WithAlpha(FillAlpha)));
-                    handle.DrawCircle(circle.Center, circle.Radius, color, false);
+                    handle.DrawCircle(circle.Center, circle.Radius, Color.FromSrgb(color), false);
                 }
             }
 

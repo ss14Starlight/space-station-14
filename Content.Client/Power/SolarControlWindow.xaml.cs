@@ -133,7 +133,7 @@ namespace Content.Client.Power
             // Draw grid lines
             for (var i = 0; i < gridLinesEquatorial; i++)
             {
-                handle.DrawCircle(new Vector2(point, point), (RadiusCircle / gridLinesEquatorial) * i, gridLines, false);
+                handle.DrawCircle(new Vector2(point, point), RadiusCircle / gridLinesEquatorial * i, Color.FromSrgb(gridLines), false); // Starlight
             }
 
             for (var i = 0; i < gridLinesRadial; i++)

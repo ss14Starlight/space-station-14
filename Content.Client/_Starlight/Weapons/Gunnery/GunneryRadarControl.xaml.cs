@@ -491,7 +491,7 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
     {
         var r = 5f * scale;
         handle.DrawCircle(center, r, Color.FromSrgb(color.WithAlpha(0.85f)));
-        handle.DrawCircle(center, r, color, false);
+        handle.DrawCircle(center, r, Color.FromSrgb(color), false);
     }
 
     private static void DrawBlipSquare(DrawingHandleScreen handle, Vector2 center, Color color, float scale)

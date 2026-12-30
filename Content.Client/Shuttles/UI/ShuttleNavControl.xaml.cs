@@ -416,7 +416,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         const float BaseRadius = 5f;
         var r = BaseRadius * scale;
         handle.DrawCircle(center, r, Color.FromSrgb(color.WithAlpha(0.85f)));
-        handle.DrawCircle(center, r, color, false);  // outline
+        handle.DrawCircle(center, r, Color.FromSrgb(color), false);  // outline
     }
 
     // _Starlight

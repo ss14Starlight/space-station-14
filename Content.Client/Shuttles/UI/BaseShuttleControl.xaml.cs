@@ -105,7 +105,7 @@ public partial class BaseShuttleControl : MapGridControl
             var text = $"{radius:0}m";
             var textDimensions = handle.GetDimensions(Font, text, UIScale);
 
-            handle.DrawCircle(origin, scaledRadius, color, false);
+            handle.DrawCircle(origin, scaledRadius, Color.FromSrgb(color), false); // Starlight
             handle.DrawString(Font, ScalePosition(new Vector2(0f, -radius)) - new Vector2(0f, textDimensions.Y), text, UIScale, color);
         }
 
