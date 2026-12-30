@@ -91,6 +91,17 @@
         - AtmosNeedsNormalPressure
         - AtmosNeedsHighPressure
         - AtmosNeedsVeryHighPressure
+        - ExtractWaterEpinephrine
+        - ExtractBloodMonkeyCubes
+        - ExtractPlasmaSlime
+        - ExtractWaterSmoke
+        - ExtractBloodCapsaicin
+        - ExtractPlasmaFire
+        - ExtractBloodOmnizine
+        - ExtractWaterFoam
+        - ExtractPlasmaFrostOil
+        - ExtractWaterGlass
+        - ExtractPlasmaMetal
     - type: Mood
       driftPerSecond: 0.1
       levels:
@@ -151,5 +162,7 @@
       AtmosNeedsNormalPressure: 1.0
       AtmosNeedsOxygen: 1.0
       AtmosNeedsNitrogen: 1.0
+      ExtractBloodMonkeyCubes: 1.0
+      ExtractPlasmaSlime: 1.0
   technicalName: SLmE1
   name: Base Slime Gene

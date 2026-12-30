@@ -44,5 +44,4 @@
     - type: Genes
       classes:
         - SlimeExtract
-      availableTraits: []
     - type: GeneticExtract

@@ -18,9 +18,9 @@ public sealed partial class GenesComponent : Component
     /// <summary>
     /// The traits that can be pulled from to make a gene. Note that these do not have to apply to the entity in order
     /// to be a valid trait. This can be useful for "crossbreed" discoveries where a trait found by one method can be
-    /// transplanted to another.
+    /// transplanted to another. Not needed for entities that never mutate, like slime extracts.
     /// </summary>
-    [ViewVariables, AutoNetworkedField, DataField(required: true)]
+    [ViewVariables, AutoNetworkedField, DataField]
     public HashSet<ProtoId<GeneticTraitPrototype>> AvailableTraits = [];
 
     /// <summary>
