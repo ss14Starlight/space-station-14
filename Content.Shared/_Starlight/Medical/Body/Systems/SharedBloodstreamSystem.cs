@@ -471,7 +471,8 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
             if (error > 0)
             {
-                error = FixedPoint2.Min(error, adjustedAmount);
+                var available = FixedPoint2.Max(bloodSolution.AvailableVolume, FixedPoint2.Zero);
+                error = FixedPoint2.Min(FixedPoint2.Min(error, adjustedAmount), available);
                 bloodSolution.AddReagent(referenceReagent, error);
                 changed |= error > FixedPoint2.Zero;
             }
