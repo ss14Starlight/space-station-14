@@ -2,6 +2,7 @@
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
+using Content.Shared._Starlight.Traits;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Shared.Preferences;
