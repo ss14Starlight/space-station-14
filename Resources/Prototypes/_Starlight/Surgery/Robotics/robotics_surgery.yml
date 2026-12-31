@@ -281,6 +281,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: EyeImplant
+    container: eye_implant
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Medical/implants.rsi
     layers:
@@ -337,6 +338,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganEyes
+    container: eyes
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     layers:
@@ -391,6 +393,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganTongue
+    container: tongue
   - type: Sprite
     sprite: _Starlight/Mobs/Species/IPC/organs.rsi
     state: tongue

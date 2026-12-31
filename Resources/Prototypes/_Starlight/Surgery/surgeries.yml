@@ -300,6 +300,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganLiver
+    container: liver
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: liver
@@ -386,6 +387,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganKidneys
+    container: kidneys
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     layers:
@@ -445,6 +447,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganStomach
+    container: stomach
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: stomach
@@ -502,6 +505,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganLungs
+    container: lungs
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     layers:
@@ -561,6 +565,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganLungs
+    container: lungs
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     layers:
@@ -618,6 +623,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganHeart
+    container: heart
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: heart-on
@@ -671,6 +677,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganHeart
+    container: heart
   - type: Sprite
     sprite: Mobs/Species/Slime/organs.rsi
     state: heart-on
@@ -725,6 +732,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganEyes
+    container: eyes
   - type: SurgerySpeciesCondition
     speciesBlacklist:
     - IPC
@@ -783,6 +791,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: EyeImplant
+    container: eye_implant
   - type: SurgerySpeciesCondition
     speciesBlacklist:
     - IPC
@@ -844,6 +853,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: NoseImplant
+    container: nose_implant
   - type: SurgerySpeciesCondition
     speciesBlacklist:
     - IPC
@@ -904,6 +914,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: HandImplant
+    container: hand_implant
   - type: SurgerySpeciesCondition
     speciesBlacklist:
     - IPC
@@ -997,6 +1008,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: BrainImplant
+    container: brain_implant
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Medical/implants.rsi
     layers:
@@ -1060,6 +1072,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: BrainImplant
+    container: brain_implant
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Medical/implants.rsi
     layers:
@@ -1106,6 +1119,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganTongue
+    container: tongue
   - type: SurgerySpeciesCondition
     speciesBlacklist:
     - IPC
@@ -1191,6 +1205,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganBrain
+    container: brain
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
     state: brain
@@ -1253,6 +1268,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganBrain
+    container: core
   - type: Sprite
     sprite: Mobs/Species/Slime/organs.rsi
     state: brain
@@ -1384,6 +1400,7 @@
   - type: SurgeryOrganDontExistCondition
     organ:
     - type: OrganShadekinCore
+    container: core
   - type: Sprite
     sprite: _Starlight/Mobs/Species/Shadekin/organs.rsi
     state: core

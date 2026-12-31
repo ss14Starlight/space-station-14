@@ -93,11 +93,12 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
 
     private void OnStepOrganInsertComplete(Entity<SurgeryStepOrganInsertComponent> ent, ref SurgeryStepEvent args)
     {
-        if (args.Tools.Count == 0
-            || !(args.Tools.FirstOrDefault() is var organId)
+        var tools = args.StartTools.Count == 0 ? args.Tools : args.StartTools;
+        if (tools.Count == 0
             || !TryComp<BodyPartComponent>(args.Part, out var bodyPart))
             return;
 
+        var organId = tools[0];
         var containerId = SharedBodySystem.GetOrganContainerId(ent.Comp.Slot);
 
         if (ent.Comp.Slot == "cavity" && _containers.TryGetContainer(args.Part, containerId, out var container))

@@ -48,23 +48,11 @@ public abstract partial class SharedSurgerySystem
 
         if (ent.Comp.Container != null)
         {
-            foreach (var slotId in Comp<BodyPartComponent>(args.Part).Organs.Keys)
-            {
-                if (ent.Comp.Container == slotId)
-                {
-                    if (!_containers.TryGetContainer(args.Part, ent.Comp.Container, out var container))
-                        continue;
-
-                    foreach (var containedEnt in container.ContainedEntities)
-                    {
-                        if (HasComp(containedEnt, type))
-                        {
-                            args.Cancelled = true;
-                            return;
-                        }
-                    }
-                }
-            }
+            var containerId = SharedBodySystem.GetOrganContainerId(ent.Comp.Container);
+            if (!_body.CanInsertOrgan(args.Part, ent.Comp.Container)
+                || !_containers.TryGetContainer(args.Part, containerId, out var container)
+                || container.ContainedEntities.Count > 0)
+                args.Cancelled = true;
         }
         else
         {
