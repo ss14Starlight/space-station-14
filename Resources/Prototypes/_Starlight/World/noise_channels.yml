@@ -33,3 +33,12 @@
   inputMultiplier: 1
   fractalType: None
   cellularReturnType: Distance2Sub
+
+- type: noiseChannel
+  id: DensityLow
+  noiseType: Perlin
+  fractalLacunarityByPi: 0.666666666
+  remapTo0Through1: true
+  inputMultiplier: 6
+  outputMultiplier: 128
+  minimum: 128
