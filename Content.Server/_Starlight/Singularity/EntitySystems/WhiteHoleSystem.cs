@@ -13,13 +13,15 @@ using Content.Shared.Singularity;
 using Content.Shared.Singularity.Components;
 using Content.Shared.Singularity.Events;
 using Content.Shared.Singularity.EntitySystems;
+using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Controllers;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Prototypes;
+using Content.Shared.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Configuration;
@@ -58,6 +60,7 @@ public sealed partial class WhiteHoleSystem : VirtualController
     [Dependency] private ExplosionSystem _explosions = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -445,8 +448,15 @@ public sealed partial class WhiteHoleSystem : VirtualController
         var sourceComponents = new List<IComponent>();
         foreach (var component in _entityManager.GetComponents(source))
         {
-            if (component is MetaDataComponent or TransformComponent or ContainerManagerComponent)
+            if (component is MetaDataComponent or TransformComponent or ContainerManagerComponent
+                or ContainerFillComponent or EntityTableContainerFillComponent) // Ensuring we don't run the fill components again
                 continue;
+
+            if (component is StorageComponent storage)
+            {
+                _storage.CopyComponent((source, storage), target);
+                continue;
+            }
 
             sourceComponents.Add(component);
         }
