@@ -411,7 +411,7 @@
   parent: BaseAction
   id: ActionVampireDarkPassage
   name: Dark Passage (20)
-  description: Teleport to an unobstructed location in your line of sight, lit or not. At full power, line of sight is not needed.
+  description: Teleport to an unobstructed location in your line of sight. At full power, line of sight is not needed.
   components:
     - type: Action
       useDelay: 40

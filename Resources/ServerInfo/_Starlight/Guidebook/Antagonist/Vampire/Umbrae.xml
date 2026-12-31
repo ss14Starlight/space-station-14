@@ -12,7 +12,8 @@
 
   [bold](150 | (toggle))[/bold] Cloak of Darkness
    Toggles whether you are currently cloaking yourself in darkness.
-   Cloak is strongest in darkness and weakest in bright light. People nearby also reveal you.
+   While enabled, increases your movement speed.
+   Less effective in brighter areas.
 
   [bold](200 | 20)[/bold] Shadow Snare
    You summon a trap on the ground. When crossed it will blind the target and ensnare them
@@ -27,7 +28,7 @@
    At full power, line of sight is not needed.
 
   [bold](400 | 0)[/bold] Extinguish
-   Shatters powered lights around you. Does not grant blood.
+   Shatters powered lights around you.
 
   [bold](800 | 50)[/bold] Shadow Boxing
    Your shadows beat up a target while you stay close.
