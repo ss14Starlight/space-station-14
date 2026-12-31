@@ -333,7 +333,7 @@ namespace Content.Shared.Movement.Systems
 
         private void OnAnchorState(Entity<InputMoverComponent> entity, ref AnchorStateChangedEvent args)
         {
-            if (args.Anchored || args.Detaching || EntityManager.IsQueuedForDeletion(entity.Owner) ||
+            if (args.Anchored || args.Detaching || EntityManager.IsQueuedForDeletion(entity.Owner) || // Starlight
                 !TryComp<PhysicsComponent>(entity.Owner, out _))
                 return; // Starlight: cleaner checks that prevent a lot of exceptions
 
