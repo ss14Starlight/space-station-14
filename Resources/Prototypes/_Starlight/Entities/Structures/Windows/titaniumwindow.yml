@@ -3,7 +3,7 @@
   name: titanium window
   parent: [BaseDeltaPressureTitanium, WindowRCDResistant]
   components:
-  - !Remove type: Construction
+  - type: !Remove Construction
   - type: Sprite
     drawdepth: WallTops
     sprite: _Starlight/Structures/Windows/titanium_window.rsi
