@@ -21,6 +21,7 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Stacks;
 using Content.Shared.Tests;
 using Content.Shared.VendingMachines;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -172,8 +173,14 @@ public sealed class ExtractTraitTest : GameTest
         });
     }
 
-    private int CountPrototypes(Func<string, bool> matches) => Server.EntMan.GetEntities()
-        .Count(uid => Server.EntMan.GetComponent<MetaDataComponent>(uid).EntityPrototype is { } proto && matches(proto.ID));
+    /// <summary>
+    /// Leaves out anything inside something else, since some of the food is a box with more food in it.
+    /// </summary>
+    private int CountPrototypes(Func<string, bool> matches) =>
+        Server.EntMan.AllEntities<MetaDataComponent>().Count(e =>
+            e.Comp.EntityPrototype is { } proto
+            && matches(proto.ID)
+            && !Server.EntMan.System<SharedContainerSystem>().IsEntityInContainer(e.Owner));
 
     [Test]
     public async Task PowerCellDoesNotScale()

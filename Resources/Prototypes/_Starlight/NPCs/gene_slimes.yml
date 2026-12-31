@@ -1,10 +1,19 @@
-# Attacks hostiles like SimpleHostileCompound, but also attacks structures while agitated.
+# Attacks hostiles like SimpleHostileCompound, but also eats produce if omnivorous, and attacks structures while agitated.
 - type: htnCompound
   id: GeneticSlimeCompound
   branches:
     - tasks:
         - !type:HTNCompoundTask
           task: MeleeCombatCompound
+    - preconditions:
+        - !type:HasComponentPrecondition
+          components:
+            - type: TraitOmnivore
+        - !type:InContainerPrecondition
+          isInContainer: false
+      tasks:
+        - !type:HTNCompoundTask
+          task: EatProduceCompound
     - preconditions:
         - !type:MoodPrecondition
           moods:
@@ -17,6 +26,32 @@
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound
+
+- type: htnCompound
+  id: EatProduceCompound
+  branches:
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:PickProduceOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MovementRange
+        - !type:HTNPrimitiveTask
+          operator: !type:EatProduceOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:SetFloatOperator
+            targetKey: IdleTime
+            amount: 1 # As long as between bites
+        - !type:HTNPrimitiveTask
+          operator: !type:WaitOperator
+            key: IdleTime
+          preconditions:
+            - !type:KeyExistsPrecondition
+              key: IdleTime
 
 - type: htnCompound
   id: AgitatedAttackStructureCompound

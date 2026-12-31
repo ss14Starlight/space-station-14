@@ -1,13 +1,18 @@
 using System.Linq;
 using Content.Shared._Starlight.Genetics.Genes.Systems;
+using Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 using Content.Shared._Starlight.Mood;
 using Content.Shared._Starlight.Nutrition.Events;
 using Content.Shared._Starlight.Weapons.Melee.Events;
+using Content.Shared.Botany.Items.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using GenesComponent = Content.Shared._Starlight.Genetics.Genes.Components.GenesComponent;
@@ -24,6 +29,8 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
     [Dependency] private IRobustRandom _robustRandom = null!;
     [Dependency] private MobStateSystem _mobState = null!;
     [Dependency] private MoodSystem _mood = null!;
+    [Dependency] private SharedAudioSystem _audio = null!;
+    [Dependency] private SharedContainerSystem _container = null!;
 
     /// <summary>
     /// True while <see cref="Split"/> is spawning children. A child's MapInit runs inside the spawn call, before
@@ -71,6 +78,36 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
             }
         }
 
+        TrySplit(entity);
+    }
+
+    /// <summary>
+    /// Whether a slime could eat this, if it had <see cref="TraitOmnivoreComponent"/>.
+    /// </summary>
+    public bool IsEdibleProduce(EntityUid uid) =>
+        HasComp<ProduceComponent>(uid)
+        && !HasComp<MobStateComponent>(uid) // Killer tomatoes are both. Those have to be bitten.
+        && !TerminatingOrDeleted(uid)
+        && !EntityManager.IsQueuedForDeletion(uid)
+        && !_container.IsEntityInContainer(uid);
+
+    /// <summary>
+    /// Makes an omnivorous slime eat a whole piece of produce, splitting it if that makes it full.
+    /// </summary>
+    public bool TryEatProduce(Entity<GeneticSlimeComponent> entity, EntityUid produce)
+    {
+        if (!HasComp<TraitOmnivoreComponent>(entity) || !IsEdibleProduce(produce)) return false;
+
+        if (TryComp<MeleeWeaponComponent>(entity, out var melee))
+            _audio.PlayPredicted(melee.HitSound, Transform(entity).Coordinates, entity);
+        PredictedQueueDel(produce);
+        _hungerSystem.ModifyHunger(entity.Owner, entity.Comp.BiteNutritionGain);
+        TrySplit(entity);
+        return true;
+    }
+
+    private void TrySplit(Entity<GeneticSlimeComponent> entity)
+    {
         if (!TryComp<HungerComponent>(entity.Owner, out var hungerComponent)) return;
         if (_hungerSystem.GetHungerThreshold(hungerComponent) > HungerThreshold.Okay)
         {

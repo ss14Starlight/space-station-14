@@ -91,6 +91,15 @@
         - AtmosNeedsNormalPressure
         - AtmosNeedsHighPressure
         - AtmosNeedsVeryHighPressure
+        - FarmerCropGrowth
+        - FarmerCropGrowthRadius
+        - FarmerPestkiller
+        - FarmerWeedkiller
+        - FarmerKudzu
+        - FarmerMutation
+        - FarmerMoney
+        - FarmerOmnivore
+        - FarmerWeedpocalypse
         - ExtractWaterEpinephrine
         - ExtractBloodMonkeyCubes
         - ExtractPlasmaSlime
