@@ -101,6 +101,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         SubscribeLocalEvent<GhostRoleMobSpawnerComponent, GetVerbsEvent<Verb>>(OnVerb);
         SubscribeLocalEvent<GhostRoleMobSpawnerComponent, GhostRoleRadioMessage>(OnGhostRoleRadioMessage);
         _playerManager.PlayerStatusChanged += PlayerStatusChanged;
+        InitializeBorgs(); // Starlight
     }
 
     private void OnMobStateChanged(Entity<GhostTakeoverAvailableComponent> component, ref MobStateChangedEvent args)
@@ -329,6 +330,9 @@ public sealed partial class GhostRoleSystem : EntitySystem
             Log.Error($"Attempt to register terminating/deleted ghost role: {ToPrettyString(role)}");
             return;
         }
+
+        if (IsNonAliveTakeover(role.Owner) || IsBorgOccupied(role.Owner) || TryHoldBrainRole(role.Owner))
+            return;
         // Starlight-end
 
         if (_ghostRoles.ContainsValue(role))
@@ -358,6 +362,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Starlight - End
 
         _ghostRoles[role.Comp.Identifier = GetNextRoleIdentifier()] = role;
+        RecordOfferOnce(role); // Starlight-edit
         UpdateAllEui();
     }
 
@@ -663,8 +668,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
     /// </summary>
     public int GetGhostRoleCount()
     {
-        var metaQuery = GetEntityQuery<MetaDataComponent>();
-        return _ghostRoles.Count(pair => metaQuery.GetComponent(pair.Value.Owner).EntityPaused == false);
+        return _ghostRoles.Count(pair => MetaData(pair.Value.Owner).EntityPaused == false);
     }
 
     /// <summary>
@@ -676,7 +680,6 @@ public sealed partial class GhostRoleSystem : EntitySystem
     public GhostRoleInfo[] GetGhostRolesInfo(ICommonSession? player)
     {
         var roles = new List<GhostRoleInfo>();
-        var metaQuery = GetEntityQuery<MetaDataComponent>();
 
         foreach (var (id, (uid, role)) in _ghostRoles)
         {
@@ -688,7 +691,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
             }
             // Starlight-end
 
-            if (metaQuery.GetComponent(uid).EntityPaused)
+            if (MetaData(uid).EntityPaused)
                 continue;
 
 
@@ -774,6 +777,10 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Starlight-start: Don't re-register if deleting
         if (TerminatingOrDeleted(uid))
             return;
+
+        // The player is only moving between a borg and its brain, they have not left.
+        if (IsMindMovingWithinBorg(uid, args.TransferEntity))
+            return;
         // Starlight-end
 
         ghostRole.Taken = false;
@@ -818,7 +825,6 @@ public sealed partial class GhostRoleSystem : EntitySystem
     private void OnRoleStartup(Entity<GhostRoleComponent> ent, ref ComponentStartup args)
     {
         RegisterGhostRole(ent);
-        _roundStatistics.RecordGhostRoleOffered(ent); // Starlight
     }
 
     private void OnRoleShutdown(Entity<GhostRoleComponent> role, ref ComponentShutdown args)
@@ -895,6 +901,16 @@ public sealed partial class GhostRoleSystem : EntitySystem
             return;
         }
 
+        // Starlight-start: Taking the brain of an occupied borg would kick its player out of the chassis.
+        if (IsBorgOccupied(uid))
+        {
+            Log.Warning($"{args.Player} tried to take the ghost role of {ToPrettyString(uid)}, but a player already occupies that borg");
+            UnregisterGhostRole((uid, ghostRole));
+            args.TookRole = false;
+            return;
+        }
+        // Starlight-end
+
         ghostRole.Taken = true;
 
         var mind = EnsureComp<MindContainerComponent>(uid);
@@ -908,6 +924,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (ghostRole.MakeSentient)
             _mindSystem.MakeSentient(uid, ghostRole.AllowMovement, ghostRole.AllowSpeech);
 
+        RenameBorgForNewPlayer(uid, args.Player.UserId); // Starlight
         GhostRoleInternalCreateMindAndTransfer(args.Player, uid, uid, ghostRole);
         UnregisterGhostRole((uid, ghostRole));
 

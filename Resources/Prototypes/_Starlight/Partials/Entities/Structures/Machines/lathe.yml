@@ -11,14 +11,6 @@
     castShadows: false
 
 - type: !PartialOnly entity
-  id: BaseLatheLube
-  components:
-  - type: SolutionManager
-    solutions:
-    - SolutionLatheLube
-  - type: !Remove SolutionContainerManager
-
-- type: !PartialOnly entity
   id: Autolathe
   components:
   - type: Lathe
@@ -101,13 +93,13 @@
     dynamicPacks:
     - SecurityScienceBlueSpace
     - StarlightShuttleBoards
-    - StarlightMechBoards
     - StarlightLawboards
     - StarlightCircuitImprinterLootable
     - ReactorCircuitboards # FH edit
     - OublietteCircuitBoard
     - ScienceDarkBreacher
     - ServiceBoardsGoob # Goobstation - Radio Host boards
+    - StarlightMechBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - StarlightSecurityBoards
@@ -123,18 +115,13 @@
   components:
   - type: Lathe
     dynamicPacks:
-    - StarlightMechReactors
-    - StarlightMechEquipment
-    - StarlightSecurityMechs
-    - StarlightMechParts
     - FarHorizonsVehicleBasicPartsDynamic # Far Horizons
     - FarHorizonsVehicleBasicAdvancedDynamic # Far Horizons
+    - StarlightMechParts
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StarlightSyndicateModules
     - PrescriptionHudModuleStatic
-    emagDynamicPacks:
-    - StarlightMechWeapon
 
 - type: !PartialOnly entity
   id: Biofabricator
@@ -171,7 +158,6 @@
     - SecurityDisablers
     - SecurityCyberLimbs
     - SecurityImplants
-    - StarlightSecurityMechsWeapons
     - StarlightSecurityTechFabLootable
     - !Remove SecurityEquipment
     - !Remove SecurityBoards
@@ -294,3 +280,11 @@
          enum.ToggleableVisuals.Layer:
           True: { visible: true }
           False: { visible: false }
+
+- type: !PartialOnly entity
+  id: Biofabricator
+  parent : BaseLatheLube
+
+- type: !PartialOnly entity
+  id: Biogenerator
+  parent : BaseLatheLube

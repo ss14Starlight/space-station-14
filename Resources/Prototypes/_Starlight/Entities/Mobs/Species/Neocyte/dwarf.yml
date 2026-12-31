@@ -30,9 +30,10 @@
       types:
         Asphyxiation: -1.0
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoDwarf
     displacement: Dwarfism
+  - type: Injurable
+    damageContainer: Hybrid
   - type: Body
     prototype: NeoDwarf
     requiredLegs: 2

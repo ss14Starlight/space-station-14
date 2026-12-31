@@ -9,6 +9,7 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Actions.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared._Starlight.Mechs.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws.Components;
 using JetBrains.Annotations;
@@ -184,7 +185,12 @@ public sealed class RemoteControlConsoleBoundUserInterface(EntityUid owner, Enum
         RefreshActions();
 
         if (_remoteEntity is { } remoteEntity && _window is { Disposed: false } window)
-            window.RefreshPredictedRemoteHands(remoteEntity);
+        {
+            if (EntMan.HasComponent<MechPilotComponent>(remoteEntity))
+                window.SetHands(Array.Empty<RemoteControlHandState>());
+            else
+                window.RefreshPredictedRemoteHands(remoteEntity);
+        }
     }
 
     private void OnRemoteHandSetActive(Entity<HandsComponent>? entity)

@@ -2335,7 +2335,7 @@
       maxSpeedMod: 1.0
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
 
 - type: entity
   id: RightLegCyberHydraulic
@@ -2362,7 +2362,7 @@
       maxSpeedMod: 1.0
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
 
 # Pilebunker Legs
 - type: entity
@@ -2437,7 +2437,7 @@
       maxDensity: 155
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: 0.1
     - type: LimbWithAction
@@ -2491,7 +2491,7 @@
       maxDensity: 155
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: 0.1
     - type: LimbWithAction

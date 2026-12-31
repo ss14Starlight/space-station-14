@@ -18,6 +18,10 @@
         Base: clown_ian_dead
       Dead:
         Base: clown_ian_dead
+  - type: CreamPied
+    sprite:
+      sprite: _Starlight/Effects/creampie_dogs.rsi
+      state: creampie_clown_ian
   - type: Grammar
     attributes:
       proper: true

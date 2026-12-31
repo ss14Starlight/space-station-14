@@ -22,6 +22,7 @@ public sealed partial class GuidebookDataSystem : EntitySystem
 
         SubscribeNetworkEvent<RequestGuidebookDataEvent>(OnRequestRules);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        InitializeRateLimit(); // Starlight-edit
 
         // Build initial cache
         GatherData(ref _cachedData);
@@ -29,6 +30,11 @@ public sealed partial class GuidebookDataSystem : EntitySystem
 
     private void OnRequestRules(RequestGuidebookDataEvent ev, EntitySessionEventArgs args)
     {
+        // Starlight-start
+        if (!CheckRateLimit(args.SenderSession))
+            return;
+        // Starlight-end
+
         // Send cached data to requesting client
         var sendEv = new UpdateGuidebookDataEvent(_cachedData);
         RaiseNetworkEvent(sendEv, args.SenderSession);

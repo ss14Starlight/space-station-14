@@ -3,3 +3,19 @@
   components:
   - type: Objective
     difficulty: 0
+
+- type: !PartialOnly entity
+  id: ChangelingKillRandomPersonObjective
+  description: Make sure this person does not make it to CentComm.
+  components:
+  - type: Objective
+    hidden: true
+    hiddenTitle: objective-picker-hidden-kill
+    difficulty: 1.5
+  - type: TargetObjective
+    title: objective-condition-kill-person-title
+  - type: PickRandomPerson
+    pool: !type:WeightedAlivePool
+      weightHighValue: true
+  - type: KillPersonCondition
+    requireDead: false

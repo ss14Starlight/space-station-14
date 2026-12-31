@@ -87,8 +87,9 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Damageable
-    damageContainer: Silicon
     damageModifierSet: SecurityBorgArmor
+  - type: Injurable
+    damageContainer: Silicon
 
 - type: entity
   id: BorgChassisSecurityPowered
@@ -101,9 +102,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        blacklist:
-          tags:
-          - MechReactor
 
 - type: entity
   id: BorgChassisPurrfus
@@ -228,7 +226,7 @@
     laws: SolgovLawset
   - type: FootstepModifier
     footstepSoundCollection:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -259,11 +257,6 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
-        #Starlight Start
-        blacklist:
-          tags:
-          - MechReactor
-        #Starlight End
   - type: RandomMetadata
     nameSegments: [NamesBorg]
   - type: SiliconLawProvider

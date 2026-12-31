@@ -1,4 +1,5 @@
 using  Content.Shared.Inventory;
+using Robust.Shared.Network;
 
 namespace Content.Shared.Actions;
 
@@ -10,6 +11,7 @@ public sealed partial class ActionGrantSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private INetManager _net = default!; // Starlight
 
     public override void Initialize()
     {
@@ -52,6 +54,10 @@ public sealed partial class ActionGrantSystem : EntitySystem
         {
             _actions.RemoveAction(ent.Owner, actionEnt);
             _actionContainer.RemoveAction(actionEnt);
+            // Starlight-start
+            if (_net.IsServer && !TerminatingOrDeleted(actionEnt))
+                QueueDel(actionEnt);
+            // Starlight-end
         }
     }
 }

@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._Starlight.GameTicking.Rules.Components;
 using Content.Server._Starlight.Antags.BloodBound.Systems;
+using Content.Server._Starlight.Bed.Cryostorage;
+using Content.Server._Starlight.Objectives.ObjectivePicker;
+using Content.Server._Starlight.Objectives.Systems;
 using Content.Server._Starlight.Roles;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
@@ -8,16 +12,18 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Objectives;
 using Content.Server.Objectives.Components;
-using Content.Server.Objectives.Systems;
 using Content.Server.Popups;
 using Content.Server.Roles;
 using Content.Server.Stunnable;
 using Content.Shared._Starlight.Antags.BloodBound.Components;
+using Content.Shared._Starlight.Antags.BloodBound.Systems;
+using Content.Shared._Starlight.Mind.Events;
 using Content.Shared._Starlight.Traits.Antags;
 using Content.Shared.Database;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -38,11 +44,16 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
     [Dependency] private AntagSelectionSystem _antagSystem = default!;
     [Dependency] private MindSystem _mindSystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
-    [Dependency] private ObjectivesSystem _objectivesSystem = default!;
+    [Dependency] private CommonObjectivesSystem _commonObjectives = default!;
+    [Dependency] private AntagRandomObjectivesSystem _objectivePicker = default!;
+    [Dependency] private FirestakeConditionSystem _firestake = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private RoleSystem _roleSystem = default!;
     [Dependency] private StunSystem _stunSystem = default!;
-    [Dependency] private TargetObjectiveSystem _targetObjectiveSystem = default!;
+
+    private readonly List<Entity<BloodBoundComponent>> _recruiters = [];
+    private readonly HashSet<EntityUid> _eligibleRecruiters = [];
+    private TimeSpan _nextConvertibleUpdate;
 
     public override void Initialize()
     {
@@ -50,7 +61,61 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
         SubscribeLocalEvent<BloodBoundRuleComponent, ObjectivesTextPrependEvent>(OnObjectivesTextPrepend);
         SubscribeLocalEvent<BloodBoundComponent, BloodBoundConvertActionEvent>(OnBloodBoundConvert);
-        SubscribeLocalEvent<BloodBoundComponent, BloodBoundCheckConvertActionEvent>(OnBloodBoundCheckConvert);
+        SubscribeLocalEvent<BloodBoundComponent, BloodBoundRecruitmentStartedEvent>(OnRecruitmentStarted);
+        SubscribeLocalEvent<MindContainerComponent, CryoStoredEvent>(OnCryoStored);
+        SubscribeLocalEvent<MetaDataComponent, MindGotAddedEvent>(OnMindAdded);
+        SubscribeLocalEvent<MetaDataComponent, MindGotRemovedEvent>(OnMindRemoved);
+        SubscribeLocalEvent<MetaDataComponent, MindUserIdChangedEvent>(OnMindUserIdChanged);
+    }
+
+    private void OnRecruitmentStarted(Entity<BloodBoundComponent> ent, ref BloodBoundRecruitmentStartedEvent args) => _nextConvertibleUpdate = Timing.CurTime;
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (Timing.CurTime < _nextConvertibleUpdate)
+            return;
+
+        var rules = EntityQueryEnumerator<BloodBoundRuleComponent>();
+        var interval = rules.MoveNext(out var rule)
+            ? rule.ConvertibleUpdateInterval
+            : BloodBoundRuleComponent.DefaultConvertibleUpdateInterval;
+        _nextConvertibleUpdate = Timing.CurTime + interval;
+
+        _recruiters.Clear();
+        var bound = EntityQueryEnumerator<BloodBoundComponent>();
+        while (bound.MoveNext(out var recruiter, out var comp))
+        {
+            if (comp.CanRecruit && comp.Partner == null && _mindSystem.TryGetMind(recruiter, out _, out _))
+                _recruiters.Add((recruiter, comp));
+        }
+
+        if (_recruiters.Count == 0)
+        {
+            _bloodBound.ClearRecruitmentIcons();
+            return;
+        }
+
+        var candidates = AllEntityQuery<HumanoidAppearanceComponent>();
+        while (candidates.MoveNext(out var target, out _))
+        {
+            _eligibleRecruiters.Clear();
+            foreach (var recruiter in _recruiters)
+            {
+                if (CanConvert(recruiter, target, out _))
+                    _eligibleRecruiters.Add(recruiter);
+            }
+
+            _bloodBound.UpdateRecruitmentIcon(target, _eligibleRecruiters);
+        }
+
+        var icons = AllEntityQuery<BloodBoundRecruitmentIconComponent>();
+        while (icons.MoveNext(out var uidWithIcon, out var icon))
+        {
+            if (!HasComp<HumanoidAppearanceComponent>(uidWithIcon))
+                RemCompDeferred(uidWithIcon, icon);
+        }
     }
 
     private void OnObjectivesTextPrepend(Entity<BloodBoundRuleComponent> entity, ref ObjectivesTextPrependEvent args)
@@ -106,7 +171,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
             return;
         }
 
-        if (!_mindSystem.TryGetMind(entity, out var mindId, out _))
+        if (!_mindSystem.TryGetMind(entity, out var mindId, out var mind))
             return;
 
         if (!_mindSystem.TryGetMind(args.Target, out var targetMindId, out var targetMind))
@@ -116,8 +181,15 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         var convertedComp = new BloodBoundComponent
         {
             BloodBoundIcon = originalComponent.BloodBoundIcon,
+            ConvertAction = originalComponent.ConvertAction,
+            RequiredAntagPreference = originalComponent.RequiredAntagPreference,
+            ConvertPopupText = originalComponent.ConvertPopupText,
+            ConvertStunTime = originalComponent.ConvertStunTime,
+            BriefingText = originalComponent.BriefingText,
+            BriefingColor = originalComponent.BriefingColor,
+            BriefingSound = originalComponent.BriefingSound,
             BloodBoundFaction = originalComponent.BloodBoundFaction,
-            EscapeObjective = originalComponent.EscapeObjective,
+            BloodBoundMindRole = originalComponent.BloodBoundMindRole,
         };
         AddComp(args.Target, convertedComp);
 
@@ -127,7 +199,10 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
 
         originalComponent.Partner = args.Target;
         if (_roleSystem.MindHasRole<BloodBoundRoleComponent>(mindId, out var role))
+        {
             role.Value.Comp2.Partner = targetMindId;
+            role.Value.Comp2.ReplacementRecruitment = BloodBoundReplacementRecruitment.Unavailable;
+        }
 
         if (!_roleSystem.MindHasRole(targetMindId, out Entity<MindRoleComponent, BloodBoundRoleComponent>? targetRole))
         {
@@ -144,18 +219,7 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         Dirty(entity, originalComponent);
         Dirty(args.Target, convertedComp);
 
-        _mindSystem.TryAddObjective(targetMindId, targetMind, entity.Comp.EscapeObjective);
-
-        if (!_objectivesSystem.TryCreateObjective((targetMindId, targetMind),
-                entity.Comp.AssistObjective,
-                out var newObjective))
-            return;
-
-        var targetObjective = EnsureComp<TargetObjectiveComponent>(newObjective.Value);
-
-        _targetObjectiveSystem.SetTarget(newObjective.Value, mindId, targetObjective);
-
-        _mindSystem.AddObjective(targetMindId, targetMind, newObjective.Value);
+        _commonObjectives.SetAuthority((targetMindId, targetMind), (mindId, mind));
 
         // Visuals
         _antagSystem.SendBriefing(args.Target,
@@ -174,30 +238,6 @@ public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRule
         if (entity.Comp.ConvertStunTime != null)
             _stunSystem.TryAddParalyzeDuration(args.Target, entity.Comp.ConvertStunTime.Value);
 
-    }
-
-    private void OnBloodBoundCheckConvert(Entity<BloodBoundComponent> entity,
-        ref BloodBoundCheckConvertActionEvent args)
-    {
-        if (!CanConvert(entity, args.Target, out var failureMessage))
-        {
-            _popupSystem.PopupEntity(
-                Loc.GetString(failureMessage,
-                    ("converter", Identity.Entity(entity, _entityManager)),
-                    ("converted", Identity.Entity(args.Target, _entityManager))),
-                args.Target,
-                entity,
-                PopupType.MediumCaution);
-            return;
-        }
-
-        _popupSystem.PopupEntity(
-            Loc.GetString("blood-bound-convert-convertible",
-                ("converter", Identity.Entity(entity, _entityManager)),
-                ("converted", Identity.Entity(args.Target, _entityManager))),
-            args.Target,
-            entity,
-            PopupType.Medium);
     }
 
     private bool CanConvert(

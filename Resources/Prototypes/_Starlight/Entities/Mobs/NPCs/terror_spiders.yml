@@ -84,8 +84,9 @@
   - type: Body
     prototype: AnimalHemocyanin
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: TerrorSpider
+  - type: Injurable
+    damageContainer: Biological
   - type: MobThresholds
     thresholds:
       0: Alive

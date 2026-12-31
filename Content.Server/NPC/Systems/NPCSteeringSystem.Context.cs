@@ -577,6 +577,8 @@ public sealed partial class NPCSteeringSystem
 
     #endregion
 
+    // Starlight Disabled Start
+/*
     #region Static Avoidance
 
     /// <summary>
@@ -610,7 +612,7 @@ public sealed partial class NPCSteeringSystem
                 continue;
             }
 
-            var xformB = _xformQuery.GetComponent(ent);
+            var xformB = Transform(ent); // Starlight
 
             if (!_physics.TryGetNearest(uid, ent,
                     out var pointA, out var pointB, out var distance,
@@ -652,6 +654,8 @@ public sealed partial class NPCSteeringSystem
     }
 
     #endregion
+*/
+    //Starlight Disabled End
 
     #region Dynamic Avoidance
 
@@ -692,7 +696,7 @@ public sealed partial class NPCSteeringSystem
                 continue;
             }
 
-            var xformB = _xformQuery.GetComponent(ent);
+            var xformB = Transform(ent); // Starlight
 
             if (!_physics.TryGetNearest(uid, ent, out var pointA, out var pointB, out var distance, xform, xformB))
             {

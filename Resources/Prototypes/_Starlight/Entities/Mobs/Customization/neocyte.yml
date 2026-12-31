@@ -279,15 +279,6 @@
     state: medium
 
 - type: marking
-  id: NeoVoxLEDFace
-  bodyPart: FaceCoverCover
-  markingCategory: FaceCoverCover
-  speciesRestriction: [NeoVox]
-  sprites:
-  - sprite: _FarHorizons/Mobs/Customization/proto-vox/led_shapes_face.rsi
-    state: face
-
-- type: marking
   id: NeoVoxLights
   bodyPart: BodyCoverCover
   markingCategory: BodyCoverCover
@@ -687,6 +678,15 @@
   speciesRestriction: [NeoAvali]
   sprites:
   - sprite: _FarHorizons/Mobs/Customization/proto-avali/led_shapes_face.rsi
+    state: face
+
+- type: marking
+  id: NeoAvaliLEDFaceBasic
+  bodyPart: FaceCoverCover
+  markingCategory: FaceCoverCover
+  speciesRestriction: [NeoAvali]
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Protogen/proto-avali/led_shapes_face_basic.rsi
     state: face
 
 - type: marking

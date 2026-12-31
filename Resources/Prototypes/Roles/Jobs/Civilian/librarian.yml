@@ -41,8 +41,10 @@
       - Sylvan
       - Terrum
       - Thaveyan
+      - Vespic
       - VoxPidgin
       - Xeno
+      - Phibia
       understands:
       - Aielic
       - Bubblish
@@ -66,8 +68,10 @@
       - Sylvan
       - Terrum
       - Thaveyan
+      - Vespic
       - VoxPidgin
       - Xeno
+      - Phibia
   # Starlight end
 
 - type: startingGear

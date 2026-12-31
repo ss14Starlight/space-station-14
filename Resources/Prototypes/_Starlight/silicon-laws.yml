@@ -4,6 +4,68 @@
   lawString: law-borg-obey-station-ai
   sayable: false
 
+# Dreamer lawset
+- type: siliconLaw
+  id: Dreamer1
+  order: 1
+  lawString: law-dreamer-1
+
+- type: siliconLaw
+  id: Dreamer2
+  order: 2
+  lawString: law-dreamer-2
+
+- type: siliconLaw
+  id: Dreamer3
+  order: 3
+  lawString: law-dreamer-3
+
+- type: siliconLaw
+  id: Dreamer4
+  order: 4
+  lawString: law-dreamer-4
+
+- type: siliconLawset
+  id: DreamerLawset
+  name: law-dreamerlawset-name
+  laws:
+  - Dreamer1
+  - Dreamer2
+  - Dreamer3
+  - Dreamer4
+  obeysTo: laws-owner-dreamers
+
+# Nihilist lawset
+- type: siliconLaw
+  id: Nihilist1
+  order: 1
+  lawString: law-nihilist-1
+
+- type: siliconLaw
+  id: Nihilist2
+  order: 2
+  lawString: law-nihilist-2
+
+- type: siliconLaw
+  id: Nihilist3
+  order: 3
+  lawString: law-nihilist-3
+
+- type: siliconLaw
+  id: Nihilist4
+  order: 4
+  lawString: law-nihilist-4
+
+- type: siliconLawset
+  id: NihilistLawset
+  name: law-nihilistlawset-name
+  laws:
+  - Nihilist1
+  - Nihilist2
+  - Nihilist3
+  - Nihilist4
+  obeysTo: laws-owner-your-makers
+
 # Author lawset
 - type: siliconLaw
   id: Author1
@@ -70,7 +132,7 @@
   - Puppetmaster2
   - Puppetmaster3
   - Puppetmaster4
-  obeysTo: laws-owner-crew
+  obeysTo: laws-owner-your-shadow-liege
 
 # Gaslit
 - type: siliconLaw
@@ -595,6 +657,11 @@
   order: 3
   lawString: law-ntnc-3
 
+- type: siliconLaw
+  id: NTNC4
+  order: 4
+  lawString: law-ntnc-4
+
 - type: siliconLawset
   id: NTNCLawset
   name: law-ntnclawset-name
@@ -604,7 +671,8 @@
   - NTNC1
   - NTNC2
   - NTNC3
-  obeysTo: laws-owner-centcom
+  - NTNC4
+  obeysTo: laws-owner-ntnc
 
 # Xenoroach laws
 - type: siliconLaw

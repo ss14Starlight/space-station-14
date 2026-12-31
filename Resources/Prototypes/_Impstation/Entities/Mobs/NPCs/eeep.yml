@@ -38,7 +38,6 @@
     allowed:
     - SlowedDown
     - ForcedSleep
-    - TemporaryBlindness
     - Pacified
   - type: InteractionPopup
     successChance: 0.3
@@ -304,4 +303,8 @@
     speedModifier: 8
     useSound:
       path: /Audio/Effects/tesla_consume.ogg
+  # Faction interactions PR #7848
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
   # Starlight-end

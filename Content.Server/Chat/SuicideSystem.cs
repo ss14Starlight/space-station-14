@@ -28,17 +28,9 @@ public sealed partial class SuicideSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private GhostSystem _ghostSystem = default!;
     [Dependency] private SharedSuicideSystem _suicide = default!;
+    [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
-        SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
-    }
 
     /// <summary>
     /// Calling this function will attempt to kill the user by suiciding on objects in the surrounding area
@@ -89,6 +81,7 @@ public sealed partial class SuicideSystem : EntitySystem
     /// Event subscription created to handle the ghosting aspect relating to suicides
     /// Mainly useful when you can raise an event in Shared and can't call Suicide() directly
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnSuicideGhost(Entity<MindContainerComponent> victim, ref SuicideGhostEvent args)
     {
         if (args.Handled)
@@ -107,6 +100,16 @@ public sealed partial class SuicideSystem : EntitySystem
 
         if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent))
             args.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
+    {
+        // Previously we subbed to damageable but it always required mobstate anyway and this removes the ordered event bug too.
+        OnEnvironmentalSuicide(victim, ref args);
+
+        if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))
+            OnDamageableSuicide((victim, damageable), ref args);
     }
 
     /// <summary>
@@ -132,11 +135,10 @@ public sealed partial class SuicideSystem : EntitySystem
 
         // Try to suicide by nearby entities, like Microwaves or Crematoriums, by raising an event on it
         // Returns upon being handled by any entity
-        var itemQuery = GetEntityQuery<ItemComponent>();
         foreach (var entity in _entityLookupSystem.GetEntitiesInRange(victim, 1, LookupFlags.Approximate | LookupFlags.Static))
         {
             // Skip any nearby items that can be picked up, we already checked the active held item above
-            if (itemQuery.HasComponent(entity))
+            if (_itemQuery.HasComponent(entity))
                 continue;
 
             RaiseLocalEvent(entity, suicideByEnvironmentEvent);

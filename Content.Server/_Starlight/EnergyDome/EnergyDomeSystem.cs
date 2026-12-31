@@ -2,32 +2,28 @@ using Content.Server.DeviceLinking.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._Starlight.EnergyDome;
+using Content.Shared._Starlight.EnergyDome.Systems;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceLinking.Events;
-using Content.Shared.Examine;
-using Content.Shared.Interaction;
-using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.Components;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Timing;
-using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Server._Starlight.EnergyDome;
 
 //TODO: This is all starlight code? move it
-public sealed partial class EnergyDomeSystem : EntitySystem
+public sealed partial class EnergyDomeSystem : SharedEnergyDomeSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BatterySystem _battery = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private DeviceLinkSystem _signalSystem = default!;
 
@@ -38,11 +34,8 @@ public sealed partial class EnergyDomeSystem : EntitySystem
         //Generator events
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, MapInitEvent>(OnInit);
 
-        SubscribeLocalEvent<EnergyDomeGeneratorComponent, ActivateInWorldEvent>(OnActivatedInWorld);
-        SubscribeLocalEvent<EnergyDomeGeneratorComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, SignalReceivedEvent>(OnSignalReceived);
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, GetItemActionsEvent>(OnGetActions);
-        SubscribeLocalEvent<EnergyDomeGeneratorComponent, ToggleEnergyDomeEvent>(OnToggleAction);
 
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, PowerCellChangedEvent>(OnPowerCellChanged);
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, PowerCellSlotEmptyEvent>(OnPowerCellSlotEmpty);
@@ -50,9 +43,8 @@ public sealed partial class EnergyDomeSystem : EntitySystem
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, PowerChangedEvent>(OnPower);
 
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, EntParentChangedMessage>(OnParentChanged);
-
-        SubscribeLocalEvent<EnergyDomeGeneratorComponent, GetVerbsEvent<ActivationVerb>>(AddToggleDomeVerb);
-        SubscribeLocalEvent<EnergyDomeGeneratorComponent, ExaminedEvent>(OnExamine);
+        SubscribeLocalEvent<EnergyDomeGeneratorComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
+        SubscribeLocalEvent<EnergyDomeGeneratorComponent, EntGotRemovedFromContainerMessage>(OnRemovedFromContainer);
 
         SubscribeLocalEvent<EnergyDomeGeneratorComponent, ComponentRemove>(OnComponentRemove);
         //Dome events
@@ -74,65 +66,22 @@ public sealed partial class EnergyDomeSystem : EntitySystem
 
         if (args.Port == generator.Comp.OnPort)
         {
-            AttemptToggle(generator, true);
+            AttemptToggle(generator.AsNullable(), true);
         }
         if (args.Port == generator.Comp.OffPort)
         {
-            AttemptToggle(generator, false);
+            AttemptToggle(generator.AsNullable(), false);
         }
         if (args.Port == generator.Comp.TogglePort)
         {
-            AttemptToggle(generator, !generator.Comp.Enabled);
+            AttemptToggle(generator.AsNullable(), !generator.Comp.Enabled);
         }
     }
 
-    private void OnAfterInteract(Entity<EnergyDomeGeneratorComponent> generator, ref AfterInteractEvent args)
-    {
-        if (generator.Comp.CanInteractUse)
-            AttemptToggle(generator, !generator.Comp.Enabled);
-    }
-
-    private void OnActivatedInWorld(Entity<EnergyDomeGeneratorComponent> generator, ref ActivateInWorldEvent args)
-    {
-        if (generator.Comp.CanInteractUse)
-            AttemptToggle(generator, !generator.Comp.Enabled);
-    }
-
-    private void OnExamine(Entity<EnergyDomeGeneratorComponent> generator, ref ExaminedEvent args)
-    => args.PushMarkup(Loc.GetString(
-        generator.Comp.Enabled
-        ? "energy-dome-on-examine-is-on-message"
-        : "energy-dome-on-examine-is-off-message"
-    ));
-
-    private void AddToggleDomeVerb(Entity<EnergyDomeGeneratorComponent> generator, ref GetVerbsEvent<ActivationVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || !generator.Comp.CanInteractUse)
-            return;
-
-        var @event = args;
-        ActivationVerb verb = new()
-        {
-            Text = Loc.GetString("energy-dome-verb-toggle"),
-            Act = () => AttemptToggle(generator, !generator.Comp.Enabled)
-        };
-
-        args.Verbs.Add(verb);
-    }
     private void OnGetActions(Entity<EnergyDomeGeneratorComponent> generator, ref GetItemActionsEvent args)
     {
         if (generator.Comp.CanInteractUse)
             args.AddAction(ref generator.Comp.ToggleActionEntity, generator.Comp.ToggleAction);
-    }
-
-    private void OnToggleAction(Entity<EnergyDomeGeneratorComponent> generator, ref ToggleEnergyDomeEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        AttemptToggle(generator, !generator.Comp.Enabled);
-
-        args.Handled = true;
     }
 
     // System interactions
@@ -191,11 +140,16 @@ public sealed partial class EnergyDomeSystem : EntitySystem
     }
 
     private void OnParentChanged(Entity<EnergyDomeGeneratorComponent> generator, ref EntParentChangedMessage args)
+        => CheckProtectedEntity(generator);
+
+    private void OnInsertedIntoContainer(Entity<EnergyDomeGeneratorComponent> generator, ref EntGotInsertedIntoContainerMessage args)
+        => CheckProtectedEntity(generator);
+
+    private void OnRemovedFromContainer(Entity<EnergyDomeGeneratorComponent> generator, ref EntGotRemovedFromContainerMessage args)
+        => CheckProtectedEntity(generator);
+
+    private void CheckProtectedEntity(Entity<EnergyDomeGeneratorComponent> generator)
     {
-        //To do: taking the active barrier in hand for some reason does not manage to change the parent in this case,
-        //and the barrier is not turned off.
-        //
-        //Laying down works well (-_-)
         if (GetProtectedEntity(generator) != generator.Comp.DomeParentEntity)
             TurnOff(generator, false);
     }
@@ -205,52 +159,14 @@ public sealed partial class EnergyDomeSystem : EntitySystem
 
     // Functional
 
-    public bool AttemptToggle(Entity<EnergyDomeGeneratorComponent> generator, bool status)
+    protected override void ApplyToggle(Entity<EnergyDomeGeneratorComponent> generator, bool status)
     {
-        if (_useDelay.IsDelayed(generator.Owner))
-        {
-            _audio.PlayPvs(generator.Comp.TurnOffSound, generator);
-            _popup.PopupEntity(
-                    Loc.GetString("energy-dome-recharging"),
-                    generator);
-            return false;
-        }
+        if (status)
+            TurnOn(generator);
+        else
+            TurnOff(generator, false);
 
-        if (TryComp<PowerCellSlotComponent>(generator, out var powerCellSlot))
-        {
-            if (!_powerCell.TryGetBatteryFromSlot((generator, powerCellSlot), out var cell))
-            {
-                _audio.PlayPvs(generator.Comp.TurnOffSound, generator);
-                _popup.PopupEntity(
-                    Loc.GetString("energy-dome-no-cell"),
-                    generator);
-                return false;
-            }
-
-            if (!_powerCell.HasDrawCharge(generator.Owner))
-            {
-                _audio.PlayPvs(generator.Comp.TurnOffSound, generator);
-                _popup.PopupEntity(
-                    Loc.GetString("energy-dome-no-power"),
-                    generator);
-                return false;
-            }
-        }
-
-        if (TryComp<BatteryComponent>(generator, out var battery))
-        {
-            if (_battery.GetCharge((generator, battery)) == 0)
-            {
-                _audio.PlayPvs(generator.Comp.TurnOffSound, generator);
-                _popup.PopupEntity(
-                    Loc.GetString("energy-dome-no-power"),
-                    generator);
-                return false;
-            }
-        }
-
-        Toggle(generator.Owner, status, generator.Comp);
-        return true;
+        Dirty(generator, generator.Comp);
     }
 
     private void OnPower(EntityUid uid, EnergyDomeGeneratorComponent component, ref PowerChangedEvent args)
@@ -258,20 +174,7 @@ public sealed partial class EnergyDomeSystem : EntitySystem
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var power))
             return;
 
-        Toggle(uid, power.Powered, component);
-    }
-
-    public void Toggle(EntityUid uid, bool status, EnergyDomeGeneratorComponent? component = null)
-    {
-        if (!Resolve(uid, ref component))
-            return;
-
-        var generator = new Entity<EnergyDomeGeneratorComponent>(uid, component);
-
-        if (status)
-            TurnOn(generator);
-        else
-            TurnOff(generator, false);
+        Toggle(new Entity<EnergyDomeGeneratorComponent?>(uid, component), power.Powered);
     }
 
     private void TurnOn(Entity<EnergyDomeGeneratorComponent> generator)
@@ -298,6 +201,7 @@ public sealed partial class EnergyDomeSystem : EntitySystem
         generator.Comp.SpawnedDome = newDome;
         _audio.PlayPvs(generator.Comp.TurnOnSound, generator);
         generator.Comp.Enabled = true;
+        Dirty(generator, generator.Comp);
     }
 
     private void TurnOff(Entity<EnergyDomeGeneratorComponent> generator, bool startReloading)
@@ -322,6 +226,7 @@ public sealed partial class EnergyDomeSystem : EntitySystem
                 _useDelay.TryResetDelay(new Entity<UseDelayComponent>(generator, useDelay));
             }
         }
+        Dirty(generator, generator.Comp);
     }
 
     // Util

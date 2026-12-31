@@ -99,9 +99,6 @@
         startingItem: PowerCellMicroreactor
         disableEject: true
         swap: false
-        blacklist:
-          tags:
-          - MechReactor
   - type: Unremoveable
 
 - type: entity

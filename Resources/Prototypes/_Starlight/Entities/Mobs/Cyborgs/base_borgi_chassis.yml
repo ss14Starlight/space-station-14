@@ -141,9 +141,6 @@
       slots:
         cell_slot:
           name: power-cell-slot-component-slot-name-default
-          blacklist:
-            tags:
-            - MechReactor
     - type: StatusEffects
       allowed:
       - Stun
@@ -168,9 +165,6 @@
     - type: LockedWiresPanel
     - type: Pullable
     - type: StandingState
-    - type: FootprintOwner
-      printState: Tire
-      alternateStepOffset: 0.15
     - type: Emoting
     - type: GuideHelp
       guides:
@@ -298,8 +292,5 @@
         cell_slot:
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellHyper
-          blacklist:
-            tags:
-            - MechReactor
     - type: AccessReader
       access: [["SyndicateAgent"], ["NuclearOperative"]]

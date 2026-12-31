@@ -32,6 +32,7 @@ public sealed partial class DamageOverlay
         if (!_viewerStates.TryGetValue(viewer, out var state))
             _viewerStates[viewer] = state = new ViewerState();
 
+        state.State = MobState.Alive;
         state.PainLevel = 0f;
         state.OldPainLevel = 0f;
         state.OxygenLevel = 0f;

@@ -23,7 +23,7 @@ internal static class EventTimingSummaryPatch
     private static readonly List<IDisposable> _hooks = [];
     private static int s_applied;
     private static int s_eventArgIndex;
-    private static FieldInfo? s_eventTypeField;
+    private static FieldInfo s_eventTypeField;
 
     internal static void Apply()
     {

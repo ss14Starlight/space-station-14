@@ -36,9 +36,9 @@ public sealed partial class AlertArmorySystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    private EntityQuery<PendingClockInComponent> _pendingQuery;
-    private EntityQuery<ArrivalsBlacklistComponent> _blacklistQuery;
-    private EntityQuery<MobStateComponent> _mobQuery;
+    [Dependency] private EntityQuery<PendingClockInComponent> _pendingQuery = default!;
+    [Dependency] private EntityQuery<ArrivalsBlacklistComponent> _blacklistQuery = default!;
+    [Dependency] private EntityQuery<MobStateComponent> _mobQuery = default!;
 
     public override void Initialize()
     {
@@ -49,9 +49,6 @@ public sealed partial class AlertArmorySystem : EntitySystem
         SubscribeLocalEvent<AlertArmoryShuttleComponent, FTLTagEvent>(SetShuttleTag);
         SubscribeLocalEvent<AlertArmoryShuttleComponent, FTLCompletedEvent>(AnnounceShuttleDocking);
 
-        _pendingQuery = GetEntityQuery<PendingClockInComponent>();
-        _blacklistQuery = GetEntityQuery<ArrivalsBlacklistComponent>();
-        _mobQuery = GetEntityQuery<MobStateComponent>();
     }
 
     ///<summary>
@@ -130,7 +127,7 @@ public sealed partial class AlertArmorySystem : EntitySystem
             // Announce recall at the start of FTL back to armory space
             var xform = Transform(ent.Owner);
             var location = FormattedMessage.RemoveMarkupPermissive(_nav.GetNearestBeaconString((ent.Owner, xform)));
-            var station = MetaData(ent.Comp.Station).EntityName;
+            var station = CompOrNull<MetaDataComponent>(ent.Comp.Station)?.EntityName ?? string.Empty;
 
             if (ent.Comp.RecallAnnouncement != null)
             {
@@ -165,7 +162,7 @@ public sealed partial class AlertArmorySystem : EntitySystem
 
         var xform = Transform(uid);
         var location = FormattedMessage.RemoveMarkupPermissive(_nav.GetNearestBeaconString((uid, xform)));
-        var station = MetaData(comp.Station).EntityName;
+        var station = CompOrNull<MetaDataComponent>(comp.Station)?.EntityName ?? string.Empty;
 
         // Announce arrival at station
         if (ev.MapUid != comp.ArmorySpaceUid && comp.Announcement != null)

@@ -7,6 +7,9 @@ thick-scales-remote-blocked-attacker = It can't get through {THE($target)}'s thi
 thick-scales-examine = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} [color=#8fbc8f]thick scales[/color] that a quick needle won't get through.
 thick-scales-examine-port-installed = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-HAVE($target)} [color=#8fbc8f]thick scales[/color], but {CONJUGATE-HAVE($target)} an [color=#9dc6cf]injection port[/color] installed.
 
+## Porous skin
+porous-syringe-faster = You  push the needle into {THE($target)}'s skin with shocking ease...
+
 ## Fire breath
 
 fire-breath-too-hungry = You're too hungry to stoke a flame.

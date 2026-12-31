@@ -1,0 +1,6 @@
+- type: !PartialOnly guideEntry
+  id: Security
+  department: Security
+  children:
+  - StirStir
+  - AmmoTypes

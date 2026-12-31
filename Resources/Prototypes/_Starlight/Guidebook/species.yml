@@ -91,6 +91,16 @@
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Xeno.xml"
 
 - type: guideEntry
+  id: Amphibii
+  name: species-name-amphibii
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/SubMobs/Amphibii.xml"
+
+- type: guideEntry
   id: IPC
   name: species-name-ipc
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/IPC.xml"
+
+- type: guideEntry
+  id: Vespuli
+  name: species-name-vespuli
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Vespuli.xml"

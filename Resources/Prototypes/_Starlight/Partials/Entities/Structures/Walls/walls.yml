@@ -33,3 +33,209 @@
       - cobwebs
     ignoreReagents:
       - Fiber
+
+- type: !PartialOnly entity
+  id: WallMining
+  components:
+  - type: Construction
+    graph: Girder
+    node: miningWall
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 700
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: StaticPrice
+    price: 275
+
+- type: !PartialOnly entity
+  id: WallMiningDiagonal
+  components:
+  - type: Construction
+    graph: DiagonalGirder
+    node: diagonalminingWall
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 700
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedDiagonalGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: StaticPrice
+    price: 138
+
+- type: !PartialOnly entity
+  id: WallReinforcedDiagonal
+  components:
+  - type: Construction
+    graph: DiagonalGirder
+    node: reinforcedDiagonalWall
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedDiagonalGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: StaticPrice
+    price: 115
+
+- type: !PartialOnly entity
+  id: WallReinforced
+  components:
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedGirder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: !PartialOnly entity
+  id: WallSolidDiagonal
+  components:
+  - type: Construction
+    graph: DiagonalGirder
+    node: diagonalWall
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: diagonalGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: !PartialOnly entity
+  id: WallShuttleDiagonal
+  components:
+  - type: Construction
+    graph: DiagonalGirder
+    node: diagonalshuttleWall
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedDiagonalGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: StaticPrice
+    price: 300
+
+- type: !PartialOnly entity
+  id: WallShuttle
+  components:
+  - type: !Remove Destructible
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: reinforcedGirder
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

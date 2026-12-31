@@ -1,27 +1,6 @@
 # PLEASE, KEEP THIS FILE ALPHABETIZED
 - type: Tag
-  id: ClarkeCentralControlModule
-
-- type: Tag
-  id: ClarkeHead
-
-- type: Tag
-  id: ClarkeLArm
-
-- type: Tag
-  id: ClarkePeripheralsControlModule
-
-- type: Tag
-  id: ClarkeRArm
-
-- type: Tag
-  id: ClarkeTreads
-
-- type: Tag
-  id: CombatMech
-
-- type: Tag
-  id: DurandArmor
+  id: DurandArmorPlates
 
 - type: Tag
   id: DurandCentralControlModule
@@ -48,7 +27,7 @@
   id: DurandTargetingControlModule
 
 - type: Tag
-  id: GygaxArmor
+  id: GygaxArmorPlates
 
 - type: Tag
   id: GygaxCentralControlModule
@@ -75,28 +54,25 @@
   id: GygaxTargetingControlModule
 
 - type: Tag
-  id: IndustrialMech
+  id: MechCombat
 
 - type: Tag
-  id: MechAirTank
+  id: MechIndustrial
 
 - type: Tag
-  id: MechReactor
+  id: RipleyCentralControlModule
 
 - type: Tag
-  id: MechReactorExpedition # BountySalvageReactor
+  id: RipleyLArm
 
 - type: Tag
-  id: MechThruster
+  id: RipleyLLeg
 
 - type: Tag
-  id: NonLethalMech # Used to allow nonlethal mech equipment on a mech.
+  id: RipleyPeripheralsControlModule
 
 - type: Tag
-  id: PaddyUpgradeKit
+  id: RipleyRArm
 
 - type: Tag
-  id: RipleyMKIIUpgradeKit
-
-- type: Tag
-  id: SpecialMech
+  id: RipleyRLeg

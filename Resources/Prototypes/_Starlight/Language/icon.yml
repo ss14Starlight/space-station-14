@@ -96,6 +96,14 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: LanguageIconRunicDraconic
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: runic_draconic
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
   id: LanguageIconMoth
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
@@ -244,4 +252,20 @@
   icon:
     sprite: /Textures/_Starlight/Interface/language_icon.rsi
     state: communist
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: LanguageIconAmphibii
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: phibia
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: LanguageIconVespic
+  icon:
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: vespic
   allowSelection: false

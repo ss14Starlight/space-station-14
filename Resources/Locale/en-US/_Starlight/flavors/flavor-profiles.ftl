@@ -64,8 +64,14 @@ flavor-complex-uranium-ice-cream = like sickening green candy apple
 flavor-complex-vox-ice-cream = like crisp mint and faint aftertaste of welding fluid
 flavor-base-cinnamon = cinnamony
 flavor-complex-sawian-blood = like science, and a lack of ethics
+flavor-complex-xeno-egg = mostly like night... mostly
 
 # Milks
 flavor-complex-chocolate-milk = like chocolate milk
 flavor-complex-strawberry-milk = like strawberry milk
 flavor-complex-banana-milk = like banana milk
+
+flavor-complex-blood = like blood
+flavor-base-chemical = chemical
+flavor-base-dangerous = dangerous
+flavor-base-wet = wet

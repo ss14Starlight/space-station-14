@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Starlight",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "xenoid_ghost",
+    "copyright": "Lesser drone sprites by @aleksh and @.sigma_draconis, edited by Conflee into a Ghost Theme",
+      "directions": 4
+    }
+  ]
+}

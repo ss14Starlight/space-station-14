@@ -31,11 +31,10 @@ public sealed partial class StealConditionSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedObjectivesSystem _objectives = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityQuery<ContainerManagerComponent> _containerQuery = default!;
     [Dependency] private SharedMindSystem _mindSystem = default!; // Starlight
     [Dependency] private RailroadingSystem _railroad = default!; // Starlight
     [Dependency] private ShadekinSystem _shadekin = default!; // Starlight
-
-    private EntityQuery<ContainerManagerComponent> _containerQuery;
 
     private HashSet<Entity<TransformComponent>> _nearestEnts = new();
     private HashSet<EntityUid> _countedItems = new();
@@ -43,8 +42,6 @@ public sealed partial class StealConditionSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _containerQuery = GetEntityQuery<ContainerManagerComponent>();
 
         SubscribeLocalEvent<StealConditionComponent, ObjectiveAssignedEvent>(OnAssigned);
         SubscribeLocalEvent<StealConditionComponent, ObjectiveAfterAssignEvent>(OnAfterAssign);
@@ -158,13 +155,20 @@ public sealed partial class StealConditionSystem : EntitySystem
 
     private float GetProgress(Entity<MindComponent> mind, Entity<StealConditionComponent> condition)
     {
-        if (!_containerQuery.TryGetComponent(mind.Comp.OwnedEntity, out var currentManager))
-            return 0;
-
         var containerStack = new Stack<ContainerManagerComponent>();
         var count = 0;
 
         _countedItems.Clear();
+        CountStolenItems(mind, condition, ref containerStack, ref count); // Starlight
+        CountPartnerItems(mind, condition, ref containerStack, ref count); // Starlight
+
+        return Math.Clamp(count / (float) condition.Comp.CollectionSize, 0, 1); // Starlight
+    }
+
+    private void CountStolenItems(Entity<MindComponent> mind, Entity<StealConditionComponent> condition, ref Stack<ContainerManagerComponent> containerStack, ref int count) // Starlight, Reuse for common objectives.
+    {
+        if (!_containerQuery.TryGetComponent(mind.Comp.OwnedEntity, out var currentManager)) // Starlight
+            return; // Starlight
 
         //check stealAreas
         if (condition.Comp.CheckStealAreas)
@@ -225,10 +229,6 @@ public sealed partial class StealConditionSystem : EntitySystem
                 }
             }
         } while (containerStack.TryPop(out currentManager));
-
-        var result = count / (float)condition.Comp.CollectionSize;
-        result = Math.Clamp(result, 0, 1);
-        return result;
     }
 
     private void CheckEntity(EntityUid entity, StealConditionComponent condition, ref Stack<ContainerManagerComponent> containerStack, ref int counter)

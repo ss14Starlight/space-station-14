@@ -21,6 +21,7 @@ using Content.Shared._Starlight.Medical.HealthAnalyzer;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Systems;
+using Content.Shared._Starlight.Components;
 
 namespace Content.Client._Starlight.HealthAnalyzer.UI;
 
@@ -69,7 +70,8 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
         PrintReportButton.Disabled = true;
 
         if (target == null
-            || !_entityManager.TryGetComponent<DamageableComponent>(target, out var damageable))
+            || !_entityManager.HasComponent<DamageableComponent>(target)
+            || !_entityManager.TryGetComponent<InjurableComponent>(target, out var injurable))
         {
             // This part will never execute, since HealthAnalyzerSystem.UpdateScannedUser() does not send a message
             // for invalid targets. TODO will be fixed.
@@ -94,7 +96,7 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
         // i have no idea for a better fix. i hate this.
         foreach (var type in _prototypes.EnumeratePrototypes<DamageTypePrototype>())
         {
-            if (_damageable.CanBeDamagedBy((target.Value, damageable), type.ID))
+            if (_damageable.SupportsTypeForEntity(injurable, type.ID))
                 damageSpec.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
         }
         IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damagePerType = damageSpec.DamageDict;
@@ -133,11 +135,19 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-text"));
         NameLabel.SetMessage(name);
 
-        SpeciesLabel.Text =
+        if(!_entityManager.TryGetComponent<OverrideSpeciesNameComponent>(target, out var overrideComponent)){
+            SpeciesLabel.Text =
             _entityManager.TryGetComponent<HumanoidAppearanceComponent>(target,
                 out var humanoidAppearanceComponent)
                 ? Loc.GetString(_prototypes.Index<SpeciesPrototype>(humanoidAppearanceComponent.Species).Name)
                 : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+        }else{
+            SpeciesLabel.Text =
+            _entityManager.TryGetComponent<HumanoidAppearanceComponent>(target,
+                out var humanoidAppearanceComponent)
+                ? Loc.GetString(overrideComponent.SpeciesName)
+                : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+        }
     }
 
     private void DrawVitals(HealthAnalyzerUiState state, EntityUid target, DamageSpecifier damageable, FixedPoint2 deathValue)

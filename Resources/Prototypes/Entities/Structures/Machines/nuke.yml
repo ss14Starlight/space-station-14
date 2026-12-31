@@ -77,7 +77,7 @@
     enabled: false
   - type: NukeLabel
   - type: Nuke
-    explosionType: Default
+    explosionType: NuclearRoundEnd # Starlight
     maxIntensity: 100
     intensitySlope: 5
     totalIntensity: 5000000

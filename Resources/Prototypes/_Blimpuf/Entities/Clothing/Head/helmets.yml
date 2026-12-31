@@ -11,8 +11,8 @@
     sprite: _Blimpuf/Clothing/Head/Helmets/z4-ku.rsi
   - type: Clothing
     sprite: _Blimpuf/Clothing/Head/Helmets/z4-ku.rsi
-    equipSound: /Audio/Mecha/mechmove03.ogg
-    unequipSound: /Audio/Mecha/mechmove03.ogg
+    equipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
+    unequipSound: /Audio/_Starlight/Mechs/mechmove03.ogg
     equipDelay: 2
     unequipDelay: 2
   - type: HideLayerClothing

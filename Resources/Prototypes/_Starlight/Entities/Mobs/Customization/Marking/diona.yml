@@ -1,0 +1,115 @@
+# Head
+
+- type: marking
+  id: DionaHoneycombHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: honeycomb_head
+
+- type: marking
+  id: DionaVineBeardHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: vinebeard_head
+
+- type: marking
+  id: DionaLeafyManeHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: leafymane_head
+
+- type: marking
+  id: DionaLeafyManeFullHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: leafymanefull_head
+
+- type: marking
+  id: DionaBirdNestHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: birdnest_head
+
+- type: marking
+  id: DionaLargeMushroomHead
+  bodyPart: Head
+  markingCategory: Head
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/head.rsi
+    state: largemushroom_head
+
+# Chest
+
+- type: marking
+  id: DionaHoneycombChest
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/chest.rsi
+    state: honeycomb_chest
+
+- type: marking
+  id: DionaMushroomChest
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Diona, NeoDiona, Neocyte]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#ffffff"
+  sprites:
+  - sprite: _Starlight/Mobs/Customization/Diona/chest.rsi
+    state: mushroom_chest

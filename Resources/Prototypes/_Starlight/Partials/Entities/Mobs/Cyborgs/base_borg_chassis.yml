@@ -15,12 +15,6 @@
   - type: HandlessDoAfter
   - type: CanCrawlWithoutHands
   - type: BorgModuleCrawlModifier
-  - type: ItemSlots
-    slots:
-      cell_slot:
-        blacklist:
-          tags:
-          - MechReactor
   - type: Speech
     allowedEmotes:
     - Beep
@@ -73,8 +67,11 @@
     damageModifierSet: ArmoredSilicon
   - type: EmpResistance
     strengthMultiplier: 1
-    minimumStrength: 8
+    minimumStrength: 6
+    protectContentsFromWeakPulses: true
     batteryDrainThresholds:
+      6: 0.1
+      7: 0.1
       8: 0.1
       9: 0.2
       10: 0.3

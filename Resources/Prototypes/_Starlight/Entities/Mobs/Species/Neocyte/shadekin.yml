@@ -87,8 +87,11 @@
         types:
           Slash: 5
     - type: Damageable
-      damageContainer: Hybrid
       damageModifierSet: NeoKin
+    - type: Injurable
+      damageContainer: Hybrid
+      excludedDamageTypes:
+        - Asphyxiation
     - type: Deathgasp
       damageType: Bloodloss
     - type: Reactive

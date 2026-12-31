@@ -504,6 +504,7 @@
     corruptionChance: 1
     corruptionReduction: 0.16
   - type: Damageable
+  - type: Injurable
   - type: DamageOnAttacked
     damage:
       types:
@@ -621,6 +622,7 @@
     corruptionChance: 1
     corruptionReduction: 0.16
   - type: Damageable
+  - type: Injurable
   - type: DamageOnAttacked
     damage:
       types:

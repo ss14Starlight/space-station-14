@@ -168,7 +168,7 @@
     - FootstepSound
   - type: Damageable
     damageModifierSet: MoffDemonFlesh
-  #- type: Injurable # Starlight, no Injurable yet
+  - type: Injurable
     damageContainer: MoffDemonBiological
   - type: AmbientSound
     range: 1
@@ -269,7 +269,7 @@
         - MobLayer
   - type: Damageable
     damageModifierSet: MoffDemonConstruct
-  #- type: Injurable # Starlight, no Injurable yet
+  - type: Injurable
     damageContainer: MoffDemonInorganic
   - type: FootstepModifier
     footstepSoundCollection:
@@ -467,7 +467,7 @@
     damageModifierSet: MoffNarSieJuggernaut
   - type: FootstepModifier
     footstepSoundCollection:
-      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+      path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
       params:
         volume: -6
 

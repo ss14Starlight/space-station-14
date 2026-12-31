@@ -1473,25 +1473,21 @@ entities:
   - uid: 144
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,1.5
       parent: 1
   - uid: 145
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -1.5,2.5
       parent: 1
   - uid: 146
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 2.5,2.5
       parent: 1
   - uid: 147
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 3.5,1.5
       parent: 1
   - uid: 148

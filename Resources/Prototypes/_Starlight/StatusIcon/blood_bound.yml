@@ -9,3 +9,15 @@
   icon:
     sprite: /Textures/_Harmony/Interface/Misc/job_icons.rsi
     state: BloodBrother
+
+- type: factionIcon
+  id: BloodBoundRecruitable
+  isShaded: true
+  priority: 11
+  visibleToGhosts: false
+  showTo:
+    components:
+    - BloodBound
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: BloodBoundRecruitable

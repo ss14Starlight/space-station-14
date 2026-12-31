@@ -31,7 +31,6 @@ using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 using Content.Client.DisplacementMap;
 using Content.Shared._Starlight.Effects;
-using Content.Shared.Mech.Components;
 using Content.Shared._Starlight.Utility;
 using Content.Shared._Starlight.CCVar;
 using Robust.Shared.Timing;
@@ -45,7 +44,6 @@ namespace Content.Client.Weapons.Ranged.Systems;
 // There've been so many radical changes here that you can basically consider the entire file as being under the Starlight folder now.
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private InputSystem _inputSystem = default!;
@@ -53,6 +51,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IStateManager _state = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
@@ -420,11 +419,6 @@ public sealed partial class GunSystem : SharedGunSystem
         }
         // Starlight - end
 
-        if (TryGetMechShooter(entity, out var pilotMech))
-        {
-            entity = pilotMech; // Starlight
-        }
-
         if (!TryGetGun(entity, out var gun))
         {
             return;
@@ -455,9 +449,12 @@ public sealed partial class GunSystem : SharedGunSystem
         // Starlight-edit: relative to the grid, not the shooter.
         var coordinates = TransformSystem.ToCoordinates(mousePos);
 
+        // Starlight start
+        // Everything's hitscan... so someone else'll have to port https://github.com/space-wizards/space-station-14/pull/39571
         NetEntity? target = null;
         if (_state.CurrentState is GameplayStateBase screen)
             target = GetNetEntity(screen.GetClickedEntity(mousePos));
+        // Starlight end
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 

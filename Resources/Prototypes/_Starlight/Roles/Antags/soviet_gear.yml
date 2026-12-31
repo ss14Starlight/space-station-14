@@ -25,7 +25,7 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitSovietFatigues
     outerClothing: ClothingOuterArmorSovietPlate
-    belt: ClothingBeltBandolier
+    belt: ClothingSovietBandolier
     mask: ClothingSovietGasMask
 - type: startingGear
   parent: SovietComradeGear

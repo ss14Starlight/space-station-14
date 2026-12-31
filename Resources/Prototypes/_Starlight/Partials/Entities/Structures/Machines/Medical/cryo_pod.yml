@@ -1,6 +1,7 @@
 - type: !PartialOnly entity
   id: CryoPod
   components:
+  - type: StationAiWhitelist
   - type: AmbientOnPowered
   - type: AmbientSound
     volume: -8

@@ -259,6 +259,7 @@ public abstract partial class InteractionTest
 
     /// <summary>
     /// Drops the currently held entity.
+    /// Causes an error if no entity was held.
     /// </summary>
     protected async Task Drop()
     {
@@ -275,6 +276,36 @@ public abstract partial class InteractionTest
 
         await RunTicks(1);
         Assert.That(HandSys.GetActiveItem((ToServer(Player), Hands)), Is.Null);
+    }
+
+    /// <summary>
+    /// Drops all currently held entities.
+    /// Does nothing if no entity was held.
+    /// </summary>
+    protected async Task DropAll()
+    {
+        await Server.WaitPost(() =>
+        {
+            HandSys.DropAll((ToServer(Player), Hands));
+        });
+
+        await RunTicks(1);
+
+        // make sure that all hands are empty
+        Assert.That(HandSys.GetEmptyHandCount((ToServer(Player), Hands)), Is.EqualTo(HandSys.GetHandCount((ToServer(Player), Hands))));
+    }
+
+    /// <summary>
+    /// Swaps the current hand.
+    /// </summary>
+    protected async Task SwapHands(bool reverse = false)
+    {
+        await Server.WaitPost(() =>
+        {
+            HandSys.SwapHands((ToServer(Player), Hands), reverse: reverse);
+        });
+
+        await RunTicks(1);
     }
 
     #region Interact
@@ -577,10 +608,15 @@ public abstract partial class InteractionTest
 
         // wait out the DoAfters.
         var doAfters = ActiveDoAfters.ToList();
-        while (ActiveDoAfters.Any())
+        // Starlight start
+        // If a DoAfter gets stuck it should just fail the current test instead of timing us out, because that's useless info.
+        var maxTicks = (int)Math.Ceiling(doAfters.Max(x => x.Args.Delay.TotalSeconds) / TickPeriod) + 100;
+        for (var ticks = 0; ticks < maxTicks && ActiveDoAfters.Any(); ticks += 10) // Starlight end
         {
             await RunTicks(10);
         }
+
+        Assert.That(ActiveDoAfters, Is.Empty, $"DoAfter did not finish within {maxTicks} ticks."); // Starlight
 
         foreach (var doAfter in doAfters)
         {

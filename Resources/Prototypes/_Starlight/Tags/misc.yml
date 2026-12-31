@@ -24,6 +24,9 @@
   id: ClownKudzu
 
 - type: Tag
+  id: EmpressChitin
+
+- type: Tag
   id: FlatpackBlacklist
 
 - type: Tag

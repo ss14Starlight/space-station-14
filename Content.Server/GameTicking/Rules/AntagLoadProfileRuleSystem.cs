@@ -105,6 +105,11 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
 
             if (args.Session is not null)
                 _traitSystem.ApplyTraits(args.Entity.Value, profile, args.Session);
+        }else{
+            if(args.Session is not null){
+                var newProfile = profile.WithTraitPreferencesForAntags(Proto);
+                _traitSystem.ApplyTraits(args.Entity.Value, newProfile, args.Session);
+            }
         }
 
         if (!string.IsNullOrEmpty(profile.ForcedPrototype))

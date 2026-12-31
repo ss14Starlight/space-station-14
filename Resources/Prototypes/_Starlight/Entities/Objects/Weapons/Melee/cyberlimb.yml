@@ -15,11 +15,11 @@
       map: [ "blade" ]
   - type: ItemToggleMeleeWeapon
     activatedSoundOnHit:
-     path: /Audio/Weapons/chainsaw.ogg
+     path: /Audio/Weapons/chainsaw_rev.ogg
      params:
        variation: 0.250
     activatedSoundOnHitNoDamage:
-     path: /Audio/Weapons/chainsaw.ogg
+     path: /Audio/Weapons/chainsaw_rev.ogg
      params:
        variation: 0.250
        volume: -10
@@ -48,9 +48,9 @@
     successRate: 0.6
     speed: 0.2
     startSound:
-      path: /Audio/Weapons/chainsawwield.ogg
+      path: /Audio/Weapons/chainsaw_pull.ogg
     endSound:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
   # 🌟Starlight-end🌟
   - type: Tag
     tags:
@@ -141,9 +141,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium
@@ -236,9 +233,6 @@
           whitelist:
             components:
               - PowerCell
-          blacklist:
-            tags:
-            - MechReactor
             requireAll: true
           name: power-cell-slot-component-slot-name-default
           startingItem: PowerCellMedium

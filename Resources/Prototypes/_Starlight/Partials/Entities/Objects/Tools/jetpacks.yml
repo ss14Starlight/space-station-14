@@ -10,6 +10,12 @@
   - type: HeldSpeedModifier
 
 - type: !PartialOnly entity
+  id: JetpackImprovised
+  components:
+  - type: Contraband
+    tier: Tier1
+
+- type: !PartialOnly entity
   id: JetpackBlack
   components:
   - type: ClothingSpeedModifier

@@ -1177,6 +1177,7 @@
     Sneeze:
       path: /Audio/_RMC/Voice/Xeno/alien_pounce.ogg
       params:
+        volume: -5
         variation: 0.125
     Honk:
       collection: BikeHorn
@@ -1187,15 +1188,18 @@
     Gasp:
       collection: XenoHiss
       params:
+        volume: -2
         pitch: 1.5
         variation: 0.125
     DefaultDeathgasp:
       collection: XenoDeath
       params:
+        volume: -5
         variation: 0.125
     Sigh:
       collection: XenoHiss
       params:
+        volume: -5
         pitch: 0.8
         variation: 0.125
     Crying:
@@ -1206,6 +1210,7 @@
     Cough:
       path: /Audio/_RMC/Voice/Xeno/alien_pounce.ogg
       params:
+        volume: -5
         pitch: 0.8
         variation: 0.125
     Yawn:
@@ -1215,6 +1220,7 @@
     Hisses:
       collection: XenoHiss
       params:
+        volume: -5
         variation: 0.125
     Purr:
       collection: XenoScreechDeep
@@ -1223,6 +1229,7 @@
     Growl:
       collection: XenoGrowl
       params:
+        volume: -5
         variation: 0.125
     Scree:
       collection: XenoRoar
@@ -1321,3 +1328,33 @@
       collection: FemaleDeathGasp
     Yawn:
       collection: FemaleYawn
+
+- type: emoteSounds
+  id: UnisexVespuli
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_scream.ogg
+    Laugh:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_laugh.ogg
+    Cough:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_cough.ogg
+    Yawn:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_yawn.ogg
+    Honk:
+      collection: BikeHorn
+    Sigh:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_exclaim.ogg
+    Crying:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_cry.ogg
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    ThavenGlub:
+      collection: ThavenGlub
+    Gasp:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_ask.ogg
+    DefaultDeathgasp:
+      path: /Audio/_Starlight/Voice/Vespuli/vespuli_deathgasp.ogg

@@ -4,3 +4,5 @@
   - type: EmitSoundOnPickup
     sound:
       collection: LiquidSlosh
+  - type: DumpableSolution
+    solution: drink

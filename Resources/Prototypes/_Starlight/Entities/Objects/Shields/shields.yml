@@ -41,17 +41,12 @@
       soundHit:
         path: "/Audio/Weapons/smash.ogg"
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ExaminableDamage
       messages: ShieldMessages
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 160
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 120
@@ -121,15 +116,10 @@
       sprintModifier: 0.5
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 300
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 250 #Combined with damage resistances, IF raised, can tank 6 lector magdumps before finally breaking. You will STAM CRIT before then. If just held, or a laser is used it'll function like a normal shield more or less.
@@ -182,15 +172,10 @@
         types:
           Blunt: 12
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 140
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 100
@@ -232,15 +217,10 @@
       sprintModifier: 0.9
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 200
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 180
@@ -293,15 +273,10 @@
         types:
           Blunt: 10
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 60
@@ -404,6 +379,7 @@
       activeBlockFraction: 0.3
     - type: Appearance
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ExaminableDamage
       messages: EnergyShieldMessages
@@ -423,6 +399,14 @@
       color: '#66b4fd'
 
 - type: entity
+  parent: EnergyShieldUnbreakable
+  id: EnergyShieldXenoborg
+  suffix: Xenoborg
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: EmpDisruptibleToggle
+
+- type: entity
   parent: BaseShield
   id: ChangelingShield
   name: organic shield
@@ -436,12 +420,6 @@
       heldPrefix: ling
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 80
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 50
@@ -598,6 +576,7 @@
           Piercing: 1
       damageEnergyDraw: 4
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: ContainerContainer
       containers:

@@ -27,3 +27,7 @@
       - CanBuildWindowOnTop # intact grilles
       - Airlock
     guideString: construction-step-condition-no-grille-or-airlock-in-tile
+
+- type: !PartialOnly construction
+  id: DiagonalShuttleWall
+  graph: DiagonalGirder

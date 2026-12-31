@@ -20,6 +20,18 @@
     - !type:BuyerAccessCondition
 
 - type: listing
+  id: VendorSalvageInjector
+  productEntity: TacticalJetInjector
+  cost:
+    SalvageTicket: 100
+  categories:
+    - SalvageEquipment
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerAccessCondition
+
+- type: listing
   id: VendorSalvageITGResourceReclaimer
   productEntity: ITGResourceReclaimer
   cost:
@@ -27,18 +39,6 @@
   categories:
   - SalvageEquipment
   conditions:
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageMechClarke
-  productEntity: MechClarke
-  cost:
-    SalvageTicket: 700
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyerAccessCondition
 
 - type: listing
@@ -51,16 +51,6 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 3
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageClothingOuterHardsuitLuxury
-  productEntity: ClothingOuterHardsuitLuxury
-  cost:
-    SalvageTicket: 150
-  categories:
-  - SalvageEquipment
-  conditions:
   - !type:BuyerAccessCondition
 
 - type: listing
@@ -88,18 +78,6 @@
   productEntity: MiningDrill
   cost:
     SalvageTicket: 200
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageMiningDrillDiamond
-  productEntity: MiningDrillDiamond
-  cost:
-    SalvageTicket: 400
   categories:
   - SalvageEquipment
   conditions:
@@ -154,40 +132,16 @@
   - !type:BuyerAccessCondition
 
 - type: listing
-  id: VendorSalvageWeaponMechMelleDrill
-  productEntity: WeaponMechMelleDrill
-  cost:
-    SalvageTicket: 400
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
-
-- type: listing
   id: VendorSalvageClothingShoesBootsMagSalvage
   productEntity: ClothingShoesBootsMagSalvage
   cost:
-    SalvageTicket: 500
+    SalvageTicket: 300
   categories:
     - SalvageEquipment
   conditions:
     - !type:ListingLimitedStockCondition
       stock: 5
     - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageWeaponMechMelleDrillDiamond
-  productEntity: WeaponMechMelleDrillDiamond
-  cost:
-    SalvageTicket: 800
-  categories:
-  - SalvageEquipment
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-  - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageFloodlight
@@ -258,16 +212,6 @@
     - !type:ListingLimitedStockCondition
       stock: 1
     - !type:BuyerAccessCondition
-
-#- type: listing
-#  id: VendorSalvageExpeditionEncryptionKey
-#  productEntity: EncryptionKeyExpedition
-#  cost:
-#    SalvageTicket: 100
-#  categories:
-#  - SalvageEquipment
-#  conditions:
-#  - !type:BuyerAccessCondition
 
 #weapons
 
@@ -446,6 +390,26 @@
   conditions:
     - !type:BuyerAccessCondition
 
+- type: listing
+  id: VendorSalvageMagazineBoltRifle
+  productEntity: MagazineBoltRifle
+  cost:
+    SalvageTicket: 300
+  categories:
+  - SalvageConsumeables
+  conditions:
+  - !type:BuyerAccessCondition
+
+- type: listing
+  id: VendorSalvageMagazineBoltPistol
+  productEntity: MagazineBoltPistol
+  cost:
+    SalvageTicket: 150
+  categories:
+  - SalvageConsumeables
+  conditions:
+  - !type:BuyerAccessCondition
+
 #Blueprints
 - type: listing
   id: VendorSalvageBlueprintBasicAmmo
@@ -540,27 +504,6 @@
   conditions:
     - !type:BuyerAccessCondition
 
-
-- type: listing
-  id: VendorSalvageMagazineBoltRifle
-  productEntity: MagazineBoltRifle
-  cost:
-    SalvageTicket: 300
-  categories:
-  - SalvageConsumeables
-  conditions:
-  - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageMagazineBoltPistol
-  productEntity: MagazineBoltPistol
-  cost:
-    SalvageTicket: 150
-  categories:
-  - SalvageConsumeables
-  conditions:
-  - !type:BuyerAccessCondition
-
 #Merc Stuff
 - type: listing
   id: VendorSalvageClothingHeadHatBeretSalvageMercPurple
@@ -622,15 +565,17 @@
   conditions:
   - !type:BuyerAccessCondition
 
-#- type: listing
-#  id: VendorSalvageClothingOuterHardsuitMercenary
-#  productEntity: ClothingOuterHardsuitMercenary
-#  cost:
-#    SalvageTicket: 250
-#  categories:
-#  - SalvageMercenaryEquipment
-#  conditions:
-#  - !type:BuyerAccessCondition
+- type: listing
+  id: VendorSalvageClothingOuterHardsuitMercenary
+  productEntity: ClothingOuterHardsuitMercenary
+  cost:
+    SalvageTicket: 900
+  categories:
+  - SalvageMercenaryEquipment
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+  - !type:BuyerAccessCondition
 
 - type: listing
   id: VendorSalvageClothingHeadHelmetSalvageMerc
@@ -722,13 +667,3 @@
   - SalvageCybernetics
   conditions:
   - !type:BuyerAccessCondition
-
-- type: listing
-  id: VendorSalvageDeathRattleImplanterSalvage
-  productEntity: DeathRattleImplanterSalvage
-  cost:
-    SalvageTicket: 200
-  categories:
-    - SalvageCybernetics
-  conditions:
-    - !type:BuyerAccessCondition

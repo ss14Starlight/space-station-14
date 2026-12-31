@@ -114,14 +114,14 @@ public sealed partial class PullingSystem : EntitySystem
 
     private void HandlePullStarted(EntityUid uid, HandsComponent component, PullStartedMessage args)
     {
-        if (args.PullerUid != uid)
+        if (args.PullerUid != uid || !TryComp<PullerComponent>(uid, out var pullerComp) || pullerComp.Pulling != args.PulledUid) // Starlight
             return;
 
         //Starlight begin: add ability for object to ignore needshands
         if (!TryComp<PullableComponent>(args.PulledUid, out var pulled))
             return;
 
-        if ((TryComp(args.PullerUid, out PullerComponent? pullerComp) && !pullerComp.NeedsHands) || pulled.IgnoreNeedsHands)
+        if (!pullerComp.NeedsHands || pulled.IgnoreNeedsHands)
             return;
         //Starlight end
 
@@ -143,7 +143,7 @@ public sealed partial class PullingSystem : EntitySystem
             if (!TryComp(held, out VirtualItemComponent? virtualItem) || virtualItem.BlockingEntity != args.PulledUid)
                 continue;
 
-            _handsSystem.TryDrop((args.PullerUid, component), held);
+            _handsSystem.TryDrop((uid, component), held, checkActionBlocker: false); // Starlight
             break;
         }
     }
@@ -631,5 +631,22 @@ public sealed partial class PullingSystem : EntitySystem
 
         StopPulling(pullableUid, pullable);
         return true;
+    }
+
+    /// <summary>
+    /// Copies compatible datafields of <see cref="PullerComponent"/> onto the target entity.
+    /// </summary>
+    /// <param name="source">The entity who's component will be taken.</param>
+    /// <param name="target">The entity to apply it to.</param>
+    public void CopyPullerComponent(Entity<PullerComponent?> source, EntityUid target)
+    {
+        if (!Resolve(source, ref source.Comp))
+            return;
+
+        var targetComp = EnsureComp<PullerComponent>(target);
+        targetComp.ThrowCooldown = source.Comp.ThrowCooldown;
+        targetComp.NeedsHands = source.Comp.NeedsHands;
+        targetComp.PullingAlert = source.Comp.PullingAlert;
+        Dirty(target, targetComp);
     }
 }

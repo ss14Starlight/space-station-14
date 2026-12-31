@@ -82,41 +82,18 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
     private void SwapHandsPressed(ICommonSession? session)
     {
-        SwapHands(session, false);
+        if (session?.AttachedEntity is not { } player)
+            return;
+
+        SwapHands(player, true, false);
     }
 
     private void SwapHandsReversePressed(ICommonSession? session)
     {
-        SwapHands(session, true);
-    }
-
-    private void SwapHands(ICommonSession? session, bool reverse)
-    {
-        if (session?.AttachedEntity is not { } attachedEntity)
+        if (session?.AttachedEntity is not { } player)
             return;
 
-        // Starlight start
-        var handsEntity = attachedEntity;
-        if (TryComp<InteractionRelayComponent>(attachedEntity, out var relay)
-            && relay.RelayEntity is { } relayEntity)
-        {
-            handsEntity = relayEntity;
-        }
-        // Starlight end
-
-        if (!TryComp(handsEntity, out HandsComponent? component))
-            return;
-
-        if (!_actionBlocker.CanInteract(attachedEntity, null))
-            return;
-
-        if (component.ActiveHandId == null || component.Hands.Count < 2)
-            return;
-
-        var currentIndex = component.SortedHands.IndexOf(component.ActiveHandId);
-        var newActiveIndex = (currentIndex + (reverse ? -1 : 1) + component.Hands.Count) % component.Hands.Count;
-        var nextHand = component.SortedHands[newActiveIndex];
-        TrySetActiveHand((handsEntity, component), nextHand);
+        SwapHands(player, true, true);
     }
 
     private bool DropPressed(ICommonSession? session, EntityCoordinates coords, EntityUid netEntity)

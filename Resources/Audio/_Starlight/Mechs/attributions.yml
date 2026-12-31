@@ -1,0 +1,41 @@
+- files: ["mechmove03.ogg"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from TG station."
+  source: "https://github.com/tgstation/tgstation/commit/d4f678a1772007ff8d7eddd21cf7218c8e07bfc0"
+- files: ["sound_mecha_hydraulic.ogg"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from TG station."
+  source: "https://github.com/tgstation/tgstation/commit/45123dd06cb6dc7c56e8004c528230682ea559b2"
+- files: ["sound_mecha_powerloader_step.ogg"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from TG station."
+  source: "https://github.com/tgstation/tgstation/commit/45123dd06cb6dc7c56e8004c528230682ea559b2"
+- files: ["drill.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from TG station."
+  source: "https://github.com/tgstation/tgstation/blob/2118c24327f1863794f137e12288607011c44eeb/sound/items/weapons/drill.ogg"
+# STARLIGHT
+- files:
+    - critdestrsyndi.ogg
+    - internaldmgalarm.ogg
+    - lowpower.ogg
+    - lowpowernano.ogg
+    - lowpowersyndi.ogg
+    - nominalnano.ogg
+    - nominalsyndi.ogg
+    - powerup.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Paradise Station."
+  source: "https://github.com/ParadiseSS13/Paradise/commit/d2eff85c174c2da46ee6c05d11ba7c1427a8b6c5"
+- files:
+    - longnanoactivation.ogg
+    - longsyndiactivation.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Paradise Station."
+  source: "https://github.com/ParadiseSS13/Paradise/commit/4fc35a68b1902902420f8b4f2c633a58108cf043"
+- files:
+    - critdestr.ogg
+    - nominal.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Paradise Station."
+  source: "https://github.com/ParadiseSS13/Paradise/commit/3517810d119fcb5eeb9d477c87cda3eb3cd2048c"

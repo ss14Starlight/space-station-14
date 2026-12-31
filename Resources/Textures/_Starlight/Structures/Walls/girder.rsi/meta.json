@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Diagonal girder and reinforced girder by Hartlys (Github)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "diagonal_wall_girder"
+    },
+    {
+      "name": "diagonal_reinforced_wall_girder"
+    }
+  ]
+}

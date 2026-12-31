@@ -30,6 +30,7 @@
         layer:
         - GlassLayer
   - type: Damageable
+  - type: Injurable
   - type: Destructible
     thresholds:
     - trigger:

@@ -45,12 +45,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:DoActsBehavior
@@ -96,11 +90,7 @@
           True: { visible: True }
           False: { visible: False }
   # Starlight-end
-  # ES START
-  - type: ESSparkOnHit
-    prob: 0.25
-    count: 2
-  # ES END
+  - type: SparksOnDamage # _Starfall
 
 - type: entity
   id: LockerBaseSecure
@@ -108,16 +98,11 @@
   name: secure closet # Starlight-edit
   components:
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 300
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
         damage: 150

@@ -33,8 +33,6 @@ construction-graph-tag-sun-glasses = sun glasses
 construction-graph-tag-security-helmet = security helmet
 
 # materials
-construction-graph-tag-manipulator = modular machine part
-construction-graph-tag-voice-trigger = a voice trigger
 construction-graph-tag-signal-trigger = a signal trigger
 construction-graph-tag-proximity-sensor = proximity sensor
 construction-graph-tag-glass-shard = a glass shard
@@ -92,41 +90,6 @@ construction-graph-tag-pink-carpet = pink carpet
 construction-graph-tag-purple-carpet = purple carpet
 construction-graph-tag-red-carpet = red carpet
 construction-graph-tag-white-carpet = white carpet
-
-# mechs
-construction-graph-tag-hamtr-central-control-module = HAMTR central control module
-construction-graph-tag-hamtr-peripherals-control-module = HAMTR peripherals control module
-construction-graph-tag-honk-central-control-module = H.O.N.K. central control module
-construction-graph-tag-honk-peripherals-control-module = H.O.N.K. peripherals control module
-construction-graph-tag-honk-weapon-control-and-targeting-module = H.O.N.K. weapon control and targeting module
-construction-graph-tag-ripley-central-control-module = ripley central control module
-construction-graph-tag-ripley-peripherals-control-module = ripley peripherals control module
-
-# SL Start
-
-construction-graph-tag-exosuit-air-tank = exosuit air tank
-construction-graph-tag-exosuit-thruster = exosuit thruster
-
-construction-graph-tag-exosuit-upgrade-kit = Exosuit Upgrade Kit
-construction-graph-tag-paddy-conversion-kit = Paddy Conversion Kit
-
-construction-graph-tag-gygax-central-control = gygax central control module
-construction-graph-tag-gygax-peripherals-control = gygax peripherals control module
-construction-graph-tag-gygax-weapon-targeting = gygax weapon control and targeting module
-construction-graph-tag-gygax-armor-plates = gygax armor plates
-
-construction-graph-tag-durand-central-control = durand central control module
-construction-graph-tag-durand-peripherals-control = durand peripherals control module
-construction-graph-tag-durand-weapon-targeting = durand weapon control and targeting module
-construction-graph-tag-durand-armor-plates = durand armor plates
-
-construction-graph-tag-clarke-central-control = clarke central control module
-construction-graph-tag-clarke-peripherals-control = clarke peripherals control module
-
-construction-graph-tag-ripley-central-control = ripley central control module
-construction-graph-tag-ripley-peripherals-control = ripley peripherals control module
-
-# SL End
 
 # structures
 construction-graph-tag-door-electronics-circuit-board = door electronics circuit board

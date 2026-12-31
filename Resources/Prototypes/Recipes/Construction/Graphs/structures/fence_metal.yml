@@ -34,7 +34,7 @@
       completed:
       - !type:SpawnPrototype
         prototype: PartRodMetal1
-        amount: 1
+        amount: 4 # Starlight-edit
       steps:
       - tool: Welding
         doAfter: 4.0

@@ -1,18 +1,3 @@
- # * Yeah... New StatusEffect System does not have Temp Blindness...
-# ! Remove it if Upstream ever make a version with the new StatusEffect
-- type: entity
-  parent: MobStatusEffectDebuff
-  id: StatusEffectTemporaryBlindness
-  name: temporary blindness
-  components:
-  - type: StatusEffect
-    whitelist:
-      components:
-      - MobState
-      - Blindable
-      requireAll: true
-  - type: TemporaryBlindness
-
 # Upstream also does not have an updated status effect for muted. Delete this when they do,
 # but keep the "maximumDuration", that's a Starlight change.
 - type: entity
@@ -88,3 +73,15 @@
   name: flashed
   components:
   - type: Flashed
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectPredatorHunt
+  name: Predator Hunt
+  components:
+  - type: PredatorHuntStatusEffect
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.92
+    sprintSpeedModifier: 0.92
+  - type: StatusEffectAlert
+    alert: PredatorHunt

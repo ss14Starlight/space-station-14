@@ -15,9 +15,6 @@
       - HandheldEngineeringMonitor # CE's handheld power/atmospherics monitor
       components:
       - AccessOverrider
-    blacklist:
-      tags:
-      - MechReactor
   - type: ItemMapper
     mapLayers:
       cutters_red:

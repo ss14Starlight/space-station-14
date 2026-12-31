@@ -1,4 +1,18 @@
 - type: !PartialOnly entity
+  id: FoodCakeBrain
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism
+
+- type: !PartialOnly entity
+  id: FoodCakeBrainSlice
+  components:
+  - type: Tag
+    tags:
+    - Cannibalism
+
+- type: !PartialOnly entity
   id: FoodCakeLemon
   components:
   - type: Tag

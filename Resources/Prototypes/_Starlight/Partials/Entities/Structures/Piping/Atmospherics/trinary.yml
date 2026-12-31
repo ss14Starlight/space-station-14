@@ -21,6 +21,7 @@
 - type: !PartialOnly entity
   id: GasFilter
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
     - type: ActivatableUI
@@ -73,6 +74,7 @@
 - type: !PartialOnly entity
   id: GasMixer
   components:
+    - type: StationAiWhitelist
     - type: SubFloorHide
       subfloorLayer: Pipes
     - type: ActivatableUI

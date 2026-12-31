@@ -24,6 +24,7 @@ using YamlDotNet.RepresentationModel;
 #region Starlight
 using Content.Shared._Starlight.TextToSpeech;
 using Content.Shared._Starlight.Actions.Components;
+using Content.Shared._Starlight.Components;
 #endregion
 
 namespace Content.Shared.Humanoid;
@@ -145,6 +146,14 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         var identity = Identity.Entity(uid, EntityManager);
         var species = GetSpeciesRepresentation(component.Species, component.CustomSpecieName).ToLower(); // Starlight edit
         var age = GetAgeRepresentation(component.Species, component.Age);
+
+        // Starlight block start
+        if(TryComp<OverrideSpeciesNameComponent>(args.Examined, out var overrideComponent)){
+            species = overrideComponent.SpeciesName;
+            if (!string.IsNullOrEmpty(component.CustomSpecieName)) // Starlight
+                species = $"{Loc.GetString(component.CustomSpecieName)} ({species})";
+        }
+        // Starlight block end
 
         args.PushText(Loc.GetString("humanoid-appearance-component-examine", ("user", identity), ("age", age), ("species", species)));
     }
@@ -521,13 +530,13 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             ? profile.Appearance.SkinColor.WithAlpha(facialHairAlpha) : profile.Appearance.FacialHairColor;
 
         if (_markingManager.Markings.TryGetValue(profile.Appearance.HairStyleId, out var hairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, hairPrototype, _proto))
+            _markingManager.CanBeApplied(profile.Species, profile.Sex, hairPrototype, _proto, profile.TraitPreferences)) // params changed by starlight
         {
             AddMarking(uid, profile.Appearance.HairStyleId, profile.Appearance.HairGlowing, hairColor, false); //starlight
         }
 
         if (_markingManager.Markings.TryGetValue(profile.Appearance.FacialHairStyleId, out var facialHairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, facialHairPrototype, _proto))
+            _markingManager.CanBeApplied(profile.Species, profile.Sex, facialHairPrototype, _proto, profile.TraitPreferences)) // params changed by starlight
         {
             AddMarking(uid, profile.Appearance.FacialHairStyleId, profile.Appearance.FacialHairGlowing, facialHairColor, false); //starlight
         }

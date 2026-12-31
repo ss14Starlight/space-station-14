@@ -4,8 +4,10 @@ using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Radio.Systems;
 using Content.Shared._Starlight.Speech;
 using Content.Shared.Chat;
+using Content.Shared.Players.RateLimiting;
 using Content.Shared.Radio;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared._Starlight.Language.Systems;
 using Content.Shared._Starlight.TextToSpeech;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -27,6 +29,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private IRobustRandom _rng = default!;
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
 
     private readonly List<string> _sampleText =
     [
@@ -35,6 +38,7 @@ public sealed partial class TTSSystem : EntitySystem
         "The singularity has reached the arrivals area!",
     ];
 
+    private const string PreviewRateLimitKey = "TTSPreview";
     private const int DefaultAnnounceVoice = 2001;
     private const int DefaultVoice = 0;
     private const int MaxChars = 200;
@@ -48,6 +52,11 @@ public sealed partial class TTSSystem : EntitySystem
     {
         _cfg.OnValueChanged(StarlightCCVars.TTSEnabled, v => _isEnabled = v, true);
 
+        _rateLimit.Register(PreviewRateLimitKey,
+            new RateLimitRegistration(StarlightCCVars.TTSPreviewRateLimitPeriod,
+                StarlightCCVars.TTSPreviewRateLimitCount,
+                null));
+
         SubscribeNetworkEvent<PreviewTTSRequestEvent>(OnRequestPreviewTTS);
         SubscribeNetworkEvent<ClientOptionTTSEvent>(OnClientOptionTTS);
 
@@ -59,6 +68,9 @@ public sealed partial class TTSSystem : EntitySystem
     private async void OnRequestPreviewTTS(PreviewTTSRequestEvent ev, EntitySessionEventArgs args)
     {
         if (!_isEnabled) return;
+
+        if (_rateLimit.CountAction(args.SenderSession, PreviewRateLimitKey) != RateLimitStatus.Allowed)
+            return;
 
         await Task.Yield();
         try
@@ -97,6 +109,7 @@ public sealed partial class TTSSystem : EntitySystem
             var filter = Filter.Entities(args.Receivers).RemovePlayers(_ignoredRecipients)
                 .RemoveWhere(x => x.AttachedEntity.HasValue
                     && x.AttachedEntity != args.Source
+                    && args.Language.ID != SharedLanguageSystem.UniversalPrototype
                     && !_language.CanUnderstand(x.AttachedEntity.Value, args.Language.ID, false));
             var voice = GetOrAssignVoice(args.Source);
             var channel = new ProtoId<RadioChannelPrototype>(args.Channel.ID);
@@ -165,6 +178,10 @@ public sealed partial class TTSSystem : EntitySystem
             return;
 
         await Task.Yield();
+
+        if (Deleted(uid))
+            return;
+
         try
         {
             var text = CleanText(args.Message.Tts);
@@ -261,7 +278,7 @@ public sealed partial class TTSSystem : EntitySystem
     {
         if (ev.Enabled)
             _ignoredRecipients.Remove(args.SenderSession);
-        else
+        else if (!_ignoredRecipients.Contains(args.SenderSession))
             _ignoredRecipients.Add(args.SenderSession);
     }
 

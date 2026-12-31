@@ -47,8 +47,9 @@
     showOverlays: false
     allowRevives: false
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: Electronic
+  - type: Injurable
+    damageContainer: Inorganic
   # Death: melt into acid. Xenoroaches are biological-silicon hybrids; on destruction
   # the chassis dissolves into acid just like a living xenomorph would.
   - type: Destructible
@@ -114,6 +115,7 @@
     - Bubblish
     - Chittin
     - Draconic
+    - RunicDraconic
     - Marish
     - Moffic
     - Nekomimetic

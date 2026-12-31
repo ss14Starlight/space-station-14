@@ -27,6 +27,7 @@
     effectsTable: !type:NestedSelector
       tableId: SLXenoArtifactEffectsDefaultTable # Starlight
   - type: Damageable
+  - type: Injurable
   - type: Actions
   - type: Physics
     bodyType: KinematicController

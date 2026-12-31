@@ -84,7 +84,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
     private readonly ActionBlockerSystem _actionBlocker;
     private readonly IPlayerManager _playerManager;
     [Dependency] private IInputManager _inputManager = default!;
-    [Dependency] private IPlacementManager _placementManager = default!;
+    private PlacementSystem _placementManager => _entityManager.System<PlacementSystem>();
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
 

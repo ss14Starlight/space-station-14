@@ -36,7 +36,7 @@ public sealed partial class DragonSystem : EntitySystem
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private SmokeSystem _smoke = default!;
 
-    private EntityQuery<CarpRiftsConditionComponent> _objQuery;
+    [Dependency] private EntityQuery<CarpRiftsConditionComponent> _carpRiftsConditionQuery = default!;
 
     /// <summary>
     /// Minimum distance between 2 rifts allowed.
@@ -53,8 +53,6 @@ public sealed partial class DragonSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _objQuery = GetEntityQuery<CarpRiftsConditionComponent>();
 
         SubscribeLocalEvent<DragonComponent, MapInitEvent>(OnInit);
         SubscribeLocalEvent<DragonComponent, ComponentShutdown>(OnShutdown);
@@ -246,7 +244,7 @@ public sealed partial class DragonSystem : EntitySystem
 
         foreach (var objId in mind.Objectives)
         {
-            if (_objQuery.TryGetComponent(objId, out var obj))
+            if (_carpRiftsConditionQuery.TryGetComponent(objId, out var obj))
             {
                 _carpRifts.ResetRifts(objId, obj);
                 break;
@@ -267,7 +265,7 @@ public sealed partial class DragonSystem : EntitySystem
 
         foreach (var objId in mind.Objectives)
         {
-            if (_objQuery.TryGetComponent(objId, out var obj))
+            if (_carpRiftsConditionQuery.TryGetComponent(objId, out var obj))
             {
                 _carpRifts.RiftCharged(objId, obj);
                 break;
@@ -291,21 +289,20 @@ public sealed partial class DragonSystem : EntitySystem
             if (_mind.TryGetMind(dragonUid, out _, out var mind))
             {
                 foreach (var objId in mind.Objectives)
-            {
-                if (_objQuery.TryGetComponent(objId, out var obj))
                 {
-                    _carpRifts.ResetRifts(objId, obj);
-                    break;
+                    if (_carpRiftsConditionQuery.TryGetComponent(objId, out var obj))
+                    {
+                        _carpRifts.ResetRifts(objId, obj);
+                        break;
+                    }
                 }
             }
+
+            // We can't predict the rift being destroyed anyway so no point adding weakened to shared.
+            comp.WeakenedAccumulator = comp.WeakenedDuration;
+            _movement.RefreshMovementSpeedModifiers(dragonUid);
+            _popup.PopupEntity(Loc.GetString("carp-rift-destroyed"), dragonUid, dragonUid);
         }
         // Starlight edit End
-        // We can't predict the rift being destroyed anyway so no point adding weakened to shared.
-        comp.WeakenedAccumulator = comp.WeakenedDuration;
-        // Starlight edit Start
-        _movement.RefreshMovementSpeedModifiers(dragonUid);
-        _popup.PopupEntity(Loc.GetString("carp-rift-destroyed"), dragonUid, dragonUid);
-        // Starlight edit End
-        }
     }
 }

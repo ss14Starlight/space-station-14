@@ -26,6 +26,7 @@ namespace Content.Server._Starlight.CosmicCult.EntitySystems;
 
 public sealed partial class CosmicRiftSystem : EntitySystem
 {
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
     [Dependency] private IRobustRandom _rand = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
@@ -95,13 +96,12 @@ public sealed partial class CosmicRiftSystem : EntitySystem
             }
 
             // don't spawn inside of solid objects
-            var physQuery = GetEntityQuery<PhysicsComponent>();
             var valid = true;
 
             // TODO: This should be using static lookup.
             foreach (var ent in _mapSystem.GetAnchoredEntities(grid, gridComp, tile))
             {
-                if (!physQuery.TryGetComponent(ent, out var body))
+                if (!_physicsQuery.TryGetComponent(ent, out var body))
                     continue;
                 if (body.BodyType != BodyType.Static ||
                     !body.Hard ||
@@ -228,8 +228,9 @@ public sealed partial class CosmicRiftSystem : EntitySystem
         comp.CosmicGlareStun = TimeSpan.FromSeconds(1);
         comp.CosmicImpositionDuration = TimeSpan.FromSeconds(7.4);
         comp.CosmicBlankDuration = TimeSpan.FromSeconds(26);
-        comp.CosmicBlankDelay = TimeSpan.FromSeconds(0.4);
+        comp.CosmicBlankDelay = CosmicCultComponent.EmpoweredCosmicBlankDelay;
         comp.Respiration = false;
+        Dirty(uid, comp);
         EnsureComp<PressureImmunityComponent>(args.User);
         EnsureComp<TemperatureImmunityComponent>(args.User);
         _popup.PopupCoordinates(
