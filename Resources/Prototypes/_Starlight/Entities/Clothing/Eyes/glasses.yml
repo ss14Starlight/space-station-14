@@ -90,6 +90,8 @@
         - id: HudModuleShowJobIcons
         - id: HudModuleShowIdAccess
         - id: HudModuleShowAccessReaderSettings
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: VisionCorrection
   - type: StealTarget
     stealGroup: RareGlassesCollection
@@ -139,6 +141,8 @@
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
         - id: HudModuleShowInorganicHealthBars
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -528,6 +532,8 @@
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
         - id: HudModuleShowInorganicHealthBars
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: VisionCorrection
   - type: Tag
     tags:
