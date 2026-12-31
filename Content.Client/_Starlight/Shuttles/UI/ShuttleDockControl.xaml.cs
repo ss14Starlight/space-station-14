@@ -113,25 +113,25 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         AddChild(panel);
         panel.Measure(Vector2Helpers.Infinity);
 
-        DockPanel obj = new(panel, button, label);
+        DockPanel obj = new(panel, button, label, dock);
 
         button.OnPressed += _ =>
         {
             switch (obj.State)
             {
                 case DockButtonState.View:
-                    SetViewedDock(dock);
+                    SetViewedDock(obj.Data);
                     break;
                 case DockButtonState.Dock:
                     if (ViewedDock == null)
                         return;
 
                     _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                    DockRequest?.Invoke(ViewedDock.Value, dock.Entity);
+                    DockRequest?.Invoke(ViewedDock.Value, obj.Data.Entity);
                     break;
                 case DockButtonState.Undock:
                     _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                    UndockRequest?.Invoke(dock.Entity);
+                    UndockRequest?.Invoke(obj.Data.Entity);
                     break;
                 default: return;
             }
@@ -143,6 +143,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
     private void UpdateButton(bool isPilotedShuttle, DockingPortState dock, DockPanel panel)
     {
         panel.Label.Text = dock.Name;
+        panel.Data = dock;
 
         if (isPilotedShuttle)
         {
@@ -163,11 +164,12 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         }
     }
 
-    private sealed class DockPanel(Control panel, Button button, Label label)
+    private sealed class DockPanel(Control panel, Button button, Label label, DockingPortState state)
     {
         public readonly Control Panel = panel;
         public readonly Button Button = button;
         public readonly Label Label = label;
+        public DockingPortState Data = state;
         public DockButtonState State;
     }
 
