@@ -64,9 +64,9 @@ public sealed partial class SupermatterSystem : AccUpdateEntitySystem
     {
         SubscribeLocalEvent<SupermatterComponent, ComponentInit>(AddSupermatter);
         SubscribeLocalEvent<SupermatterComponent, ComponentShutdown>(RemoveSupermatter);
-
         SubscribeLocalEvent<SupermatterComponent, EndCollideEvent>(OnCollide);
         SubscribeLocalEvent<SupermatterComponent, InteractHandEvent>(OnInteract);
+        SubscribeLocalEvent<SupermatterComponent, DamageChangedEvent>(OnDamageChanged);
     }
 
     private void OnInteract(Entity<SupermatterComponent> ent, ref InteractHandEvent args)
@@ -98,10 +98,10 @@ public sealed partial class SupermatterSystem : AccUpdateEntitySystem
 
     private void OnCollide(Entity<SupermatterComponent> ent, ref EndCollideEvent args)
     {
+        ent.Comp.Activated = true;
+
         if (TerminatingOrDeleted(args.OtherEntity) || EntityManager.IsQueuedForDeletion(args.OtherEntity))
             return;
-
-        ent.Comp.Activated = true;
 
         if (HasComp<ProjectileComponent>(args.OtherEntity)
         || HasComp<SingularityComponent>(args.OtherEntity)) return;
@@ -125,6 +125,12 @@ public sealed partial class SupermatterSystem : AccUpdateEntitySystem
         _adminLogger.Add(LogType.EntityDelete,
                         LogImpact.Medium,
                         $"Entity {ToPrettyString(args.OtherEntity):entity} collided with {ToPrettyString(ent):supermatter} and was deleted");
+    }
+
+    private void OnDamageChanged(Entity<SupermatterComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased)
+            ent.Comp.Activated = true;
     }
 
     // Check if entity is immune to supermatter (directly or via worn items)
