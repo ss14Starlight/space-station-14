@@ -74,8 +74,6 @@
         - id: HudModuleShowJobIcons
         - id: HudModuleShowIdAccess
         - id: HudModuleShowAccessReaderSettings
-  - type: StealTarget
-    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - WhitelistChameleon

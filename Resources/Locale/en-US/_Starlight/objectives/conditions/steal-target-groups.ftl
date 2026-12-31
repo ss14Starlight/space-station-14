@@ -53,8 +53,8 @@ steal-target-groups-captain-tablet = captain's management tablet
 steal-target-groups-handheld-monitors = handheld monitor
 steal-target-groups-galoshes = galosh
 steal-target-groups-rcd-rpd = RCDs and RPD
-steal-target-groups-misc-sunglasses = beer sunglasses, noir-tech glasses, or security glasses, sunglasses, and HUDs
-steal-target-groups-rare-sunglasses = administration, skill, blueshield, or brigmedic glasses, sunglasses, and HUDs
+steal-target-groups-misc-sunglasses = beer sunglasses, noir-tech glasses, security glasses, sunglasses or HUDs
+steal-target-groups-rare-sunglasses = administration, skill, blueshield, brigmedic glasses, sunglasses or HUDs
 steal-target-groups-assistant-headsets = assistant headset
 steal-target-groups-medical-belts = filled medical belt, EMT belt, corpsman duty belt, tactical trauma belt, tactical trauma rig, blueshield medical belt, or blueshield webbing
 
