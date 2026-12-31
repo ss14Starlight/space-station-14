@@ -48,7 +48,7 @@
   id: BulletRocket
   components:
   - type: RadarBlip
-    color: "#44FFAA"
+    color: "#0FFF67"
     scale: 1
     shape: Circle
     requireInSpace: true
@@ -69,7 +69,7 @@
   id: BulletGrenadeBlast
   components:
   - type: RadarBlip
-    color: "#FFDD00"
+    color: "#FFB800"
     scale: 1
     shape: Square
     requireInSpace: true
@@ -79,7 +79,7 @@
   id: BulletGrenadeFrag
   components:
   - type: RadarBlip
-    color: "#FFDD00"
+    color: "#FFB800"
     scale: 1
     shape: Square
     requireInSpace: true
@@ -102,7 +102,7 @@
   id: BulletGrenadeEMP
   components:
   - type: RadarBlip
-    color: "#44FFAA"
+    color: "#0FFF67"
     scale: 1
     shape: Circle
     requireInSpace: true

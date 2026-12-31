@@ -332,7 +332,7 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
 
             var cannonScreen = Vector2.Transform(cannonMapCoords.Position, blipWorldToView);
             var isSelected   = SelectedCannons.Contains(cannon.Entity);
-            var blipColor    = isSelected ? Color.Yellow : new Color(1f, 0.6f, 0.1f);
+            var blipColor    = isSelected ? Color.Yellow : new Color(1f, 0.3185f, 0.01f);
             DrawBlipDiamond(handle, cannonScreen, blipColor, isSelected ? 1.4f : 1.0f);
 
             // Label cannon name below the blip (short name).
@@ -348,6 +348,9 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
             var aimColor = _trackedGuidedProjectile != null
                 ? new Color(0.3f, 1f, 0.3f)   // green = guidance active
                 : new Color(1f, 0.85f, 0.1f);  // gold = normal aim
+            var aimFillColor = _trackedGuidedProjectile != null
+                ? new Color(0.0732f, 1f, 0.0732f)
+                : new Color(1f, 0.6921f, 0.01f);
 
             foreach (var cannon in _cannons)
             {
@@ -367,7 +370,7 @@ public sealed partial class GunneryRadarControl : BaseShuttleControl
             const float CH = 6f;
             handle.DrawLine(cursor - new Vector2(CH, 0), cursor + new Vector2(CH, 0), aimColor);
             handle.DrawLine(cursor - new Vector2(0, CH), cursor + new Vector2(0, CH), aimColor);
-            handle.DrawCircle(cursor, CH, aimColor.WithAlpha(0.25f));
+            handle.DrawCircle(cursor, CH, aimFillColor.WithAlpha(0.25f));
 
             // Coordinate readout just above the crosshair.
             var worldTarget = ScreenToWorld(cursor);

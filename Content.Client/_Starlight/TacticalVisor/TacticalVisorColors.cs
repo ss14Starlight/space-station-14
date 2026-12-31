@@ -4,14 +4,14 @@ namespace Content.Client._Starlight.TacticalVisor;
 
 internal static class TacticalVisorColors
 {
-    private static readonly Color Command = Color.FromHex("#F7CB75");
-    private static readonly Color Fireteam = Color.FromHex("#C6A7F2");
-    private static readonly Color Support = Color.FromHex("#82BDFF");
-    private static readonly Color Frontline = Color.FromHex("#86DE98");
-    private static readonly Color FireteamB = Color.FromHex("#FF777C");
-    private static readonly Color Hurt = Color.FromHex("#FFA052");
-    private static readonly Color Critical = Color.FromHex("#FFE45C");
-    private static readonly Color Dead = Color.FromHex("#FF626B");
+    private static readonly Color Command = Color.FromHex("#ED982D");
+    private static readonly Color Fireteam = Color.FromHex("#9063E2");
+    private static readonly Color Support = Color.FromHex("#3982FF");
+    private static readonly Color Frontline = Color.FromHex("#3DBA50");
+    private static readonly Color FireteamB = Color.FromHex("#FF2F33");
+    private static readonly Color Hurt = Color.FromHex("#FF5A16");
+    private static readonly Color Critical = Color.FromHex("#FFC61B");
+    private static readonly Color Dead = Color.FromHex("#FF1F25");
 
     /// <summary>Returns the role or fireteam color used when no health alert takes priority.</summary>
     public static Color ForRole(TacticalVisorRole? role, TacticalVisorFireteam team = TacticalVisorFireteam.None) => role switch
