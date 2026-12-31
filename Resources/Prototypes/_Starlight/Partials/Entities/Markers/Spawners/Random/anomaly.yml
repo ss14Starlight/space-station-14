@@ -1,9 +1,19 @@
 - type: !PartialOnly entity
   id: RandomAnomalySpawner
   components:
-  - type: RandomSpawner
-    prototypes:
-    # don't dilute the pool with a flesh anomaly variant
-    - !Remove AnomalyFlesh
-    - RandomFleshAnomalySpawner
-    - AnomalyBanana
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - !CombineIndex:0
+        children:
+        # don't dilute the pool with a flesh anomaly variant
+        - !CombineIndex:3 id: RandomFleshAnomalySpawner
+        - id: AnomalyBanana
+
+- type: !PartialOnly entity
+  id: RandomAnomalyInjectorSpawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: CosmicAnomalyTrap

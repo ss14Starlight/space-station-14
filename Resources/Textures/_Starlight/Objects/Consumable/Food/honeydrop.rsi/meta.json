@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "honeydrop",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "bicaridine",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "dermaline",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "dylovene",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "acrileni",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "aloe",
+      "copyright": "Mintly"
+    },
+    {
+      "name": "ultravasculine",
+      "copyright": "Mintly"
+    }
+  ]
+}

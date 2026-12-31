@@ -16,7 +16,7 @@ namespace Content.Shared.Fluids.Components;
 /// When the drain is full, it can be unclogged using a plunger (i.e. an entity with a Plunger tag attached).
 /// Later this can be refactored into a proper Plunger component if needed.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentPause] // Starlight-edit: removed network since drain is server-side only.
 [Access(typeof(DrainSystem))]
 public sealed partial class DrainComponent : Component
 {
@@ -33,7 +33,7 @@ public sealed partial class DrainComponent : Component
     /// <summary>
     /// Next time the drain should perform its draining.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField] // Starlight-edit
     public TimeSpan NextUpdate = TimeSpan.Zero;
 
     /// <summary>

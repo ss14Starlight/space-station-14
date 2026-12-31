@@ -129,7 +129,7 @@ public sealed partial class DamageOverlay : Overlay
             var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
             var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
 
-            var pulse = MathF.Max(0f, MathF.Sin(adjustedTime));
+            var pulse = GetPulse(adjustedTime);
 
             _bruteShader.SetParameter("time", pulse);
             _bruteShader.SetParameter("color", new Vector3(1f, 0f, 0f));
@@ -166,7 +166,9 @@ public sealed partial class DamageOverlay : Overlay
             if (state.OldCritLevel > 0f)
             {
                 var adjustedTime = time * 2f;
-                critTime = MathF.Max(0, MathF.Sin(adjustedTime) + 2 * MathF.Sin(2 * adjustedTime / 4f) + MathF.Sin(adjustedTime / 4f) - 3f);
+                critTime = StillScreenEffects
+                    ? 0f
+                    : MathF.Max(0, MathF.Sin(adjustedTime) + (2 * MathF.Sin(2 * adjustedTime / 4f)) + MathF.Sin(adjustedTime / 4f) - 3f);
 
                 if (critTime > 0f)
                 {
@@ -174,7 +176,7 @@ public sealed partial class DamageOverlay : Overlay
                 }
                 else
                 {
-                    outerDarkness = 1f;
+                    outerDarkness = StillScreenEffects ? StillCritDarkness : 1f;
                 }
             }
             else
@@ -205,7 +207,7 @@ public sealed partial class DamageOverlay : Overlay
             var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
             var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
 
-            var pulse = MathF.Max(0f, MathF.Sin(time));
+            var pulse = GetPulse(time);
 
             // If in crit then just fix it; also pulse it very occasionally so they can see more.
             _critShader.SetParameter("time", pulse);

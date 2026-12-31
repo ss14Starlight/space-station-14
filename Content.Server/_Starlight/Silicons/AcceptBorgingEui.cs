@@ -13,6 +13,12 @@ public sealed class AcceptBorgingEui(EntityUid brain, EntityUid mindId, MindComp
     private readonly MindComponent _mind = mind;
     private readonly BorgSystem _borgingSystem = borgingSys;
 
+    public override void Opened()
+    {
+        base.Opened();
+        _borgingSystem.SetUnconfirmedMind(_brain, _mindId);
+    }
+
     public override void HandleMessage(EuiMessageBase msg)
     {
         base.HandleMessage(msg);
@@ -21,11 +27,20 @@ public sealed class AcceptBorgingEui(EntityUid brain, EntityUid mindId, MindComp
         ||choice.Button != AcceptBorgingUiButton.Accept)
         {
             Close();
-            _borgingSystem.OpenGhostRole(_brain, _mindId, _mind);
+
+            // The player may have left the borg while the window was open.
+            if (_borgingSystem.CanRefuseBorging((_mindId, _mind), _brain))
+                _borgingSystem.OpenGhostRole(_brain, _mindId, _mind);
+
             return;
         }
 
-        _borgingSystem.TransferMindToChassis(_brain, _mindId, _mind);
+        _borgingSystem.SetUnconfirmedMind(_brain, null);
+
+        // Transferring the mind regardless would kick out whoever is in the chassis now.
+        if (_borgingSystem.CanAcceptBorging((_mindId, _mind), _brain))
+            _borgingSystem.TransferMindToChassis(_brain, _mindId, _mind);
+
         Close();
     }
 }
