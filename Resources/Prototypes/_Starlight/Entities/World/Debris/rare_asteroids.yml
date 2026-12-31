@@ -37,7 +37,7 @@
             prob: 0.2
     - type: IFF
       flags: HideLabel
-      color: "#917461"
+      color: "#482d1e"
 
 # Meat
 - type: entity
@@ -84,7 +84,7 @@
             prob: 1
     - type: IFF
       flags: HideLabel
-      color: "#a31a1a"
+      color: "#5d0303"
 
 ## Spawners
 

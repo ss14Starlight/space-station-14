@@ -315,7 +315,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         if (ShowBeacons)
         {
-            var beaconColor = Color.AliceBlue;
+            var beaconColor = Color.FromHex("#DEEFFF"); // Starlight
 
             foreach (var (beaconName, coords, mapO) in GetBeacons(viewportObjects, matty, controlLocalBounds))
             {

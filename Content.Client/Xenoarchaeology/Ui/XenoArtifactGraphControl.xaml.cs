@@ -51,7 +51,7 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
     public Color LockedNodeColor { get; set; } = Color.FromHex("#777777");
     public Color ActiveNodeColor { get; set; } = Color.Plum;
     public Color UnlockedNodeColor { get; set; } = Color.White;
-    public Color HoveredNodeColor { get; set; } = Color.DimGray;
+    public Color HoveredNodeColor { get; set; } = Color.FromHex("#242424"); // Starlight
     public Color UnlockableNodeColor { get; set; } = Color.LightSlateGray;
 
     public void SetArtifact(Entity<XenoArtifactComponent>? artifact)
