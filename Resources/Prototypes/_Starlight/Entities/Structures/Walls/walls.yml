@@ -196,7 +196,7 @@
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
-          Girder:
+          DiagonalGirder:
             min: 1
             max: 1
       - !type:DoActsBehavior
