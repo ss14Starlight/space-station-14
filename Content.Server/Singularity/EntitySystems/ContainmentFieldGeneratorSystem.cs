@@ -401,7 +401,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
                 (segmentAngle.Theta - Math.PI / 2d - generatorWorldRotation.Theta) * 180d / Math.PI;
             fieldXForm.LocalRotation = Angle.FromDegrees(localRotationDegrees);
             // Starlight - end
-
             fieldList.Add(newField);
             currentOffset += dirVec;
         }
