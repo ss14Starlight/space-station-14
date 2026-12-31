@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld, DuckManZach
-  changes:
-  - message: The blood bound cannibalism story objective has been made an actual trackable objective to eat X amount of organs/limbs/the cannibalism meals.
-    type: Tweak
-  id: 411473
-  time: '2026-12-19T21:35:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7878
 - author: Cvlancer
   changes:
   - message: (Oasis) Added one ATV and motorcycle to robotics bay.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411872
   time: '2026-12-31T03:14:13.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8063
+- author: WNP78
+  changes:
+  - message: Fixed docking buttons flickering and being inconsistent to click on.
+    type: Fix
+  id: 411873
+  time: '2026-12-31T03:44:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8061
 Order: -1
