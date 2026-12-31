@@ -96,6 +96,7 @@
 - type: entity
   id: OrganResomiTongue
   parent: OrganHumanTongue
+  name: resomi tongue
   suffix: Resomi
   components:
   - type: OrganTongue

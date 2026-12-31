@@ -33,6 +33,7 @@
 - type: entity
   id: OrganRodentiaTongue
   parent: OrganHumanTongue
+  name: rodentia tongue
   suffix: Rodentia
   components:
   - type: OrganTongue

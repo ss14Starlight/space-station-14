@@ -1,7 +1,7 @@
 ﻿- type: entity
   id: OrganExperimentStomach
   parent: [OrganAnimalStomach]
-  name: stomach
+  name: experiment stomach
   description: "Gross. This is hard to stomach."
   components:
   - type: Stomach
@@ -16,7 +16,7 @@
 - type: entity
   id: OrganExperimentHeart
   parent: [BaseAnimalOrgan, BaseOrganHeart]
-  name: heart
+  name: experiment heart
   description: "Skips a beat at the sight of landmines."
   components:
   - type: Tag
@@ -38,7 +38,7 @@
 - type: entity
   id: OrganExperimentLiver
   parent: [ BaseAnimalOrgan, BaseOrganLiver]
-  name: liver
+  name: experiment liver
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -55,7 +55,7 @@
 - type: entity
   id: OrganExperimentEyes
   parent: OrganHumanEyes
-  name: eyes
+  name: experiment eyes
   suffix: Experiment
   description: "Couldn't have seen that one coming."
   components:
@@ -73,7 +73,7 @@
 - type: entity
   id: OrganExperimentTongue
   parent: OrganHumanTongue
-  name: tongue
+  name: experiment tongue
   suffix: Experiment
   description: "A fleshy muscle mostly used for lying."
   components:

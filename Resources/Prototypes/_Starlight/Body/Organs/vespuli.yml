@@ -1,7 +1,7 @@
 - type: entity
   id: OrganVespuliEyes
   parent: OrganHumanEyes
-  name: eyes
+  name: vespuli eyes
   suffix: Vespuli
   description: "It's like a giant stress ball..."
   components:
