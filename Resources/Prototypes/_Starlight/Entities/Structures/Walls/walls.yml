@@ -132,6 +132,7 @@
   id: WallTitanium
   name: titanium wall
   suffix: Reinforced
+  description: A titanium wall. Looks brutalist.
   components:
   - type: Damageable
     damageModifierSet: StructuralMetallicStrong
@@ -161,6 +162,42 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: Tag
+    tags:
+    - Wall
+    - Inedible
+
+- type: entity
+  parent: WallDiagonalBase
+  id: WallTitaniumDiagonal
+  name: titanium wall
+  suffix: reinforced, diagonal
+  description: A diagonal titanium wall. Looks brutalist.
+  components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Sprite
+    drawdepth: Walls
+    sprite: Structures/Walls/titanium_wall_diagonal.rsi
+    state: state0
+  - type: Icon
+    sprite: Structures/Walls/titanium_wall_diagonal.rsi
+    state: state0
+  - type: Appearance
+  - type: Ricochetable
+    chance: 0.75
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: DiagonalGirder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
   - type: Tag
     tags:
     - Wall
