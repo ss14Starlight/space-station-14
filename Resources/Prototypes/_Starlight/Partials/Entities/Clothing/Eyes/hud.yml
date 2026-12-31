@@ -173,6 +173,8 @@
         children:
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -195,6 +197,8 @@
         children:
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -239,6 +243,8 @@
         - id: HudModuleShowJobIcons
         - id: HudModuleShowIdAccess
         - id: HudModuleShowAccessReaderSettings
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -304,6 +310,8 @@
         children:
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -312,3 +320,6 @@
     - PetWearable
   - type: Contraband
     tier: Tier2
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
+
