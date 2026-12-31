@@ -24,7 +24,7 @@
 - type: entity
   id: OrganXenoBrain
   parent: [BaseOrganBrain, BaseXenoOrgan]
-  name: brain
+  name: xeno brain
   description: "The source of incredible, unending hunger. Chomp."
   components:
   - type: Sprite
@@ -59,7 +59,7 @@
 - type: entity
   id: OrganXenoEyes
   parent: [BaseXenoOrgan, BaseOrganEyes]
-  name: eyes
+  name: xeno eyes
   description: "How exactly do they see with these..?"
   components:
   - type: Sprite
@@ -75,7 +75,7 @@
 - type: entity
   id: OrganXenoTongue
   parent: [BaseXenoOrgan, BaseOrganTongue]
-  name: tongue
+  name: xeno tongue
   description: "Proof that there is more jaws inside."
   components:
   - type: OrganTongue
@@ -97,7 +97,7 @@
 - type: entity
   id: OrganXenoAppendix
   parent: [BaseXenoOrgan, BaseOrganAppendix]
-  name: appendix
+  name: xeno appendix
   components:
   - type: Sprite
     layers:
@@ -108,7 +108,7 @@
 - type: entity
   id: OrganXenoEars
   parent: [BaseXenoOrgan, BaseOrganEars]
-  name: ears
+  name: xeno ears
   description: "It hears you breathe."
   components:
   - type: Sprite
@@ -117,7 +117,7 @@
 - type: entity
   id: OrganXenoLungs
   parent: [BaseXenoOrgan, BaseOrganLungs]
-  name: lungs
+  name: xeno lungs
   description: "Smells of alien pheromones and dog food."
   components:
   - type: Sprite
@@ -140,7 +140,7 @@
 - type: entity
   id: OrganXenoHeart
   parent: [BaseXenoOrgan, BaseOrganHeart]
-  name: heart
+  name: xeno heart
   description: "Full of acid!."
   components:
   - type: Sprite
@@ -156,7 +156,7 @@
 - type: entity
   id: OrganXenoStomach
   parent: [BaseXenoOrgan, BaseOrganStomach]
-  name: stomach
+  name: xeno stomach
   description: "It devours."
   components:
   - type: Sprite
@@ -183,7 +183,7 @@
 - type: entity
   id: OrganXenoLiver
   parent: [BaseXenoOrgan, BaseOrganLiver]
-  name: liver
+  name: xeno liver
   description: "Even if you normally like liver, you probably should not eat this."
   components:
   - type: Sprite
@@ -199,7 +199,7 @@
 - type: entity
   id: OrganXenoKidneys
   parent: [BaseXenoOrgan, BaseOrganKidneys]
-  name: kidneys
+  name: xeno kidneys
   description: "Filters toxins from the bloodstream. But not the acid!"
   components:
   - type: Sprite

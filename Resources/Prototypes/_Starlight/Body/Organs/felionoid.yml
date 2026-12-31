@@ -13,6 +13,7 @@
 - type: entity
   id: OrganFelionoidTongue
   parent: OrganHumanTongue
+  name: felionoid tongue
   suffix: Felionoid
   components:
   - type: OrganTongue

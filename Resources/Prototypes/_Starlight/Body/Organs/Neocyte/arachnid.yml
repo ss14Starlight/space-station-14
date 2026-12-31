@@ -22,6 +22,7 @@
 - type: entity
   id: OrganNeoArachnidTongue
   parent: OrganNeocyteTongue
+  name: arachnid cybernetic tongue
   suffix: Neo-Arachnid
   components:
   - type: OrganTongue
