@@ -9,3 +9,5 @@ ussp-uplink-conversion = +1 Conversion (Total: { $total })
 ussp-uplink-telebond = +1 Telebond (Total: { $total })
 ussp-uplink-telebond-total-for = +1 Telebond (Total: { $total }) (for { $name })
 ussp-uplink-telebond-for = +1 Telebond (for { $name })
+
+stack-telebond = telebond

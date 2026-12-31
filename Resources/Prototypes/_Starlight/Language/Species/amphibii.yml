@@ -4,6 +4,13 @@
   chatPrefix: amp
   speech:
     color: "#FF9CB8"
+    speechVerbOverrides:
+    - chat-speech-verb-amphibii-1
+    - chat-speech-verb-amphibii-2
+    - chat-speech-verb-amphibii-3
+    - chat-speech-verb-amphibii-4
+    - chat-speech-verb-amphibii-5
+    - chat-speech-verb-amphibii-6
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1

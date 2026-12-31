@@ -107,7 +107,8 @@ public enum CookingDeviceType
     Microwave,
     Oven,
     Stove,
-    IceCreamMaker
+    IceCreamMaker,
+    Apiary
 }
 
 // Starlight-end: Moved from SharedMicrowave

@@ -29,6 +29,18 @@ ui-options-hitscan-prediction-tooltip = Draws your bullets the moment you fire i
 
 ## Accessibility
 
+ui-options-reduced-flashing = Reduce flashing lights (photosensitive epilepsy)
+ui-options-reduced-flashing-tooltip = Holds flickering, blinking and strobing lights steady, and softens flashes from guns, explosions, flashbangs and screen effects.
+                                      Some animated sprites may still flicker, so this cannot rule out every trigger.
+ui-options-colorblind-filter = Color correction
+ui-options-colorblind-filter-desc = Shifts colors that are hard to tell apart in the game view. Does not change the interface.
+ui-options-colorblind-filter-off = Off
+ui-options-colorblind-filter-protanopia = Protanopia (red)
+ui-options-colorblind-filter-deuteranopia = Deuteranopia (green)
+ui-options-colorblind-filter-tritanopia = Tritanopia (blue)
+ui-options-colorblind-filter-strength = Color correction strength
+ui-options-text-duration = Speech bubble and popup duration
+ui-options-text-duration-desc = Keeps text above characters and objects on screen for longer.
 ui-options-arachnophobia = Arachnophobia Mode
 ui-options-disable-job-icon-animation = Disable animation for chat and status icons
 

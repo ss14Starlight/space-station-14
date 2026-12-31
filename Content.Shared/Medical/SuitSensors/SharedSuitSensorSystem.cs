@@ -1,10 +1,8 @@
 using System.Numerics;
-using Robust.Shared.GameObjects; // Starlight
 using Content.Shared._Starlight.StatusIcon;
 using Content.Shared.Access.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Clothing;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DoAfter;
@@ -106,7 +104,7 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
             ent.Comp.Mode = _random.Pick(modesDist);
         }
 
-        ent.Comp.NextUpdate = _timing.CurTime;
+        ent.Comp.NextUpdate = _timing.CurTime + _random.Next(ent.Comp.UpdateRate); // Starlight-edit
         Dirty(ent);
     }
 

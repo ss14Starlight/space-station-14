@@ -20,7 +20,6 @@ using Content.Server._Starlight.Statistics;
 using Content.Shared._Starlight.Store.Events;
 using Content.Shared._Starlight.Store.Conditions;
 using Content.Server._Starlight.Revolutionary;
-using Content.Server.GameTicking.Rules;
 
 
 namespace Content.Server.Store.Systems;
@@ -152,7 +151,7 @@ public sealed partial class StoreSystem
         if (listing.ProductEntity != null)
         {
             var product = Spawn(listing.ProductEntity, Transform(buyer).Coordinates);
-            LinkPurchasedRemotes(uid, product);
+            LinkPurchasedRemotes(uid, product); // Starlight-edit
             _hands.PickupOrDrop(buyer, product);
 
             HandleRefundComp(uid, component, product);
@@ -319,37 +318,6 @@ public sealed partial class StoreSystem
         }
 
         _roundStatistics.RecordStorePurchase(component.Name.Id, listing.ID, listing.IsCostModified); // Starlight
-    }
-
-    /// <summary>
-    /// Updates all USSP uplink UIs to ensure they show the latest stock counts and last purchaser information.
-    /// </summary>
-    public void UpdateAllUSSPUplinkUIs()
-    {
-        foreach (var uid in EntityManager.System<RevolutionaryRuleSystem>().EnumerateHeadStores())
-        {
-            if (!TryComp<StoreComponent>(uid, out var storeComp))
-                continue;
-
-            var buyer = storeComp.AccountOwner ?? uid;
-            UpdateUserInterface(buyer, uid, storeComp);
-        }
-    }
-
-    /// <summary>
-    /// Purchased radios and implanter contents are windows onto the store that sold them.
-    /// </summary>
-    private void LinkPurchasedRemotes(EntityUid store, EntityUid product)
-    {
-        if (TryComp<RemoteStoreComponent>(product, out var remote))
-            SetRemoteStore(product, store);
-
-        if (!TryComp(product, out TransformComponent? xform))
-            return;
-
-        var children = xform.ChildEnumerator;
-        while (children.MoveNext(out var child))
-            LinkPurchasedRemotes(store, child);
     }
 
     /// <summary>

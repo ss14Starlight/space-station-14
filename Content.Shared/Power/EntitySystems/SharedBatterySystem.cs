@@ -152,6 +152,11 @@ public abstract partial class SharedBatterySystem : EntitySystem
             if (battery.ChargeRate == 0f)
                 continue; // No need to check if it's constant.
 
+            // Starlight-start
+            if (!ShouldCheckState(uid))
+                continue;
+            // Starlight-end
+
             UpdateState((uid, battery));
         }
     }

@@ -31,6 +31,8 @@ public sealed partial class AccessibilityTab : Control
         Control.AddOptionCheckBox(CCVars.AccessibilityArachnophobia, ArachnophobiaCheckBox); // 🌟Starlight🌟
         Control.AddOptionCheckBox(CCVars.DisableJobIconAnimation, DisableJobIconAnimationCheckBox); // 🌟Starlight🌟
 
+        InitializeStarlight(); // Starlight-edit
+
         Control.Initialize();
     }
 }

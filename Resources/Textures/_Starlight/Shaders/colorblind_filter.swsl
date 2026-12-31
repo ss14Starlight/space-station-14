@@ -1,0 +1,42 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+// 1 protanopia, 2 deuteranopia, 3 tritanopia.
+uniform lowp int mode;
+uniform highp float strength;
+
+highp vec3 simulate(highp vec3 c)
+{
+    if (mode == 1)
+    {
+        return vec3(dot(c, vec3(0.152286, 1.052583, -0.204868)),
+            dot(c, vec3(0.114503, 0.786281, 0.099216)),
+            dot(c, vec3(-0.003882, -0.048116, 1.051998)));
+    }
+
+    if (mode == 2)
+    {
+        return vec3(dot(c, vec3(0.367322, 0.860646, -0.227968)),
+            dot(c, vec3(0.280085, 0.672501, 0.047413)),
+            dot(c, vec3(-0.011820, 0.042940, 0.968881)));
+    }
+
+    return vec3(dot(c, vec3(1.255528, -0.076749, -0.178779)),
+        dot(c, vec3(-0.078411, 0.930809, 0.147602)),
+        dot(c, vec3(0.004733, 0.691367, 0.303900)));
+}
+
+void fragment()
+{
+    highp vec4 color = zTextureSpec(SCREEN_TEXTURE, FRAGCOORD.xy * SCREEN_PIXEL_SIZE);
+    highp vec3 source = clamp(color.rgb, 0.0, 1.0);
+
+    highp vec3 lost = source - simulate(source);
+    highp vec3 shift;
+    if (mode == 3)
+        shift = vec3(lost.r + 0.7 * lost.b, lost.g + 0.7 * lost.b, 0.0);
+    else
+        shift = vec3(0.0, lost.g + 0.7 * lost.r, lost.b + 0.7 * lost.r);
+
+    COLOR = vec4(clamp(source + shift * strength, 0.0, 1.0), color.a);
+}

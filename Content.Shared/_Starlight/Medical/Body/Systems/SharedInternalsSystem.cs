@@ -185,6 +185,7 @@ public abstract partial class SharedInternalsSystem : EntitySystem
 
         Dirty(ent);
         _alerts.ShowAlert(ent.Owner, ent.Comp.InternalsAlert, GetSeverity(ent));
+        RaiseLocalEvent(ent.Owner, new InternalsChangedEvent());
     }
 
     public void DisconnectBreathTool(Entity<InternalsComponent> ent, EntityUid toolEntity, bool forced = false)
@@ -206,6 +207,7 @@ public abstract partial class SharedInternalsSystem : EntitySystem
         }
 
         _alerts.ShowAlert(ent.Owner, ent.Comp.InternalsAlert, GetSeverity(ent));
+        RaiseLocalEvent(ent.Owner, new InternalsChangedEvent());
     }
 
     public void DisconnectTank(Entity<InternalsComponent> ent, bool forced = false)
@@ -216,6 +218,7 @@ public abstract partial class SharedInternalsSystem : EntitySystem
         ent.Comp.GasTankEntity = null;
         Dirty(ent);
         _alerts.ShowAlert(ent.Owner, ent.Comp.InternalsAlert, GetSeverity(ent.Comp));
+        RaiseLocalEvent(ent.Owner, new InternalsChangedEvent());
     }
 
     public bool TryConnectTank(Entity<InternalsComponent> ent, EntityUid tankEntity)
@@ -229,6 +232,7 @@ public abstract partial class SharedInternalsSystem : EntitySystem
         ent.Comp.GasTankEntity = tankEntity;
         Dirty(ent);
         _alerts.ShowAlert(ent.Owner, ent.Comp.InternalsAlert, GetSeverity(ent));
+        RaiseLocalEvent(ent.Owner, new InternalsChangedEvent());
         return true;
     }
 
