@@ -153,7 +153,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000 # Half a plastitanium
+        damage: 800 # Between reinforced and plastitanium
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -180,10 +180,10 @@
     damageContainer: StructuralInorganic
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/titanium_wall_diagonal.rsi
+    sprite: _Starlight/Structures/Walls/titanium_wall_diagonal.rsi
     state: state0
   - type: Icon
-    sprite: Structures/Walls/titanium_wall_diagonal.rsi
+    sprite: _Starlight/Structures/Walls/titanium_wall_diagonal.rsi
     state: state0
   - type: Appearance
   - type: Ricochetable
@@ -192,7 +192,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000
+        damage: 800
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: DiagonalGirder
