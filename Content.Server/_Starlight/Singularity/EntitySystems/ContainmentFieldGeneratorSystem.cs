@@ -136,11 +136,8 @@ public sealed partial class ContainmentFieldGeneratorSystem
             !otherTransform.Anchored ||
             otherTransform.MapID != mapId ||
             generatorTransform.ParentUid != otherTransform.ParentUid ||
-            (generator.PowerBuffer < generator.PowerMinimum &&
-             otherGenerator.PowerBuffer < otherGenerator.PowerMinimum))
-        {
+            (generator.PowerBuffer < generator.PowerMinimum && otherGenerator.PowerBuffer < otherGenerator.PowerMinimum))
             return false;
-        }
 
         var opposite = direction.GetOpposite();
         if (otherGenerator.Connections.TryGetValue(opposite, out var reverse) &&
@@ -156,16 +153,11 @@ public sealed partial class ContainmentFieldGeneratorSystem
                 !TryComp(fieldUid, out TransformComponent? fieldTransform) ||
                 fieldTransform.MapID != mapId ||
                 (fieldTransform.ParentUid != generatorUid && fieldTransform.ParentUid != other.Owner))
-            {
                 return false;
-            }
 
             if (field.GeneratorUid is { Valid: true } sourceUid &&
-                (sourceUid != fieldTransform.ParentUid ||
-                 (sourceUid != generatorUid && sourceUid != other.Owner)))
-            {
+                (sourceUid != fieldTransform.ParentUid || (sourceUid != generatorUid && sourceUid != other.Owner)))
                 return false;
-            }
         }
 
         otherComponent = otherGenerator;
