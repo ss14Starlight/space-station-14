@@ -212,10 +212,11 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public void ConsumeEntitiesInContainer(EntityUid hungry, BaseContainer container, EventHorizonComponent eventHorizon, BaseContainer? outerContainer = null)
     {
-        var containedEntities = new List<EntityUid>(container.ContainedEntities); // Starlight: List can be modified if nested...
-
+        // Starlight - start
+        var containedEntities = new List<EntityUid>(container.ContainedEntities);
         var immune = containedEntities
             .Where(entity => entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer)).ToList();
+        // Starlight - end
 
         if (outerContainer == container || immune.Count <= 0)
             return; // The container we are intended to drop immune things to is the same container we are consuming everything in
@@ -360,36 +361,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// The value is specifically how long the subsystem should wait between scans.
     /// If the new scanning period would have already prompted a scan given the previous scan time one is prompted immediately.
     /// </summary>
+    // Starlight - start
     public void SetConsumePeriod(EntityUid uid, TimeSpan value, EventHorizonComponent? eventHorizon = null)
-        => SetConsumePeriod(uid, value, true, eventHorizon);
-
-    /// <summary>
-    /// Sets how often an event horizon consumes nearby entities and tiles.
-    /// </summary>
-    /// <param name="uid">The event horizon to update.</param>
-    /// <param name="value">The time between consumption waves.</param>
-    /// <param name="updateImmediately">Whether to run a wave if the updated deadline is overdue.</param>
-    /// <param name="eventHorizon">The event horizon component, if already available.</param>
-    public void SetConsumePeriod(
-        EntityUid uid,
-        TimeSpan value,
-        bool updateImmediately,
-        EventHorizonComponent? eventHorizon = null)
-    {
-        if (!Resolve(uid, ref eventHorizon))
-            return;
-
-        if (MathHelper.CloseTo(eventHorizon.TargetConsumePeriod.TotalSeconds, value.TotalSeconds))
-            return;
-
-        var diff = (value - eventHorizon.TargetConsumePeriod);
-        eventHorizon.TargetConsumePeriod = value;
-        eventHorizon.NextConsumeWaveTime += diff;
-
-        var curTime = _timing.CurTime;
-        if (updateImmediately && eventHorizon.NextConsumeWaveTime < curTime)
-            Update(uid, eventHorizon);
-    }
+        => SetConsumePeriod((uid, eventHorizon), value);
+    // Starlight - end
 
     #endregion Getters/Setters
 

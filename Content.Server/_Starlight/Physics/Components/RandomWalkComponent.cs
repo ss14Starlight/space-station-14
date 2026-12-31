@@ -1,5 +1,6 @@
 using Content.Server.Physics.Controllers;
 
+// ReSharper disable CheckNamespace
 namespace Content.Server.Physics.Components;
 
 public sealed partial class RandomWalkComponent

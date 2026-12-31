@@ -39,7 +39,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, ComponentRemove>(OnComponentRemoved);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, EventHorizonAttemptConsumeEntityEvent>(PreventBreach);
-        SubscribeLocalEvent<ContainmentFieldGeneratorComponent, MapInitEvent>(OnMapInit);
     }
 
     public override void Update(float frameTime)
@@ -47,10 +46,13 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         base.Update(frameTime);
 
         // Starlight - start
-        if (_pendingConnectionRebuild)
+        if (_pendingConnectionRebuilds.Count > 0)
         {
-            _pendingConnectionRebuild = false;
-            ReinitializeContainmentFields();
+            var pendingMaps = new List<MapId>(_pendingConnectionRebuilds);
+            _pendingConnectionRebuilds.Clear();
+
+            foreach (var mapId in pendingMaps)
+                ReinitializeContainmentFields(mapId);
         }
         // Starlight - end
 
@@ -229,7 +231,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     /// Stores power in the generator. If it hits the threshold, it tries to establish a connection.
     /// </summary>
     /// <param name="power">The power that this generator received from the collision in <see cref="HandleGeneratorCollide"/></param>
-    /// <param name="generator">The generator receiving the power.</param>
     public void ReceivePower(int power, Entity<ContainmentFieldGeneratorComponent> generator)
     {
         var component = generator.Comp;
@@ -258,8 +259,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     /// <summary>
     /// Removes stored power and disconnects fields when neither connected generator can sustain them.
     /// </summary>
-    /// <param name="generator">The generator losing power.</param>
-    /// <param name="power">The amount of power to remove.</param>
     public void LosePower(Entity<ContainmentFieldGeneratorComponent> generator, int power)
     {
         var component = generator.Comp;

@@ -1,6 +1,7 @@
 using Content.Shared.Singularity.Components;
 using Robust.Shared.Timing;
 
+// ReSharper disable CheckNamespace
 namespace Content.Server.Singularity.EntitySystems;
 
 public sealed partial class ContainmentFieldSystem
@@ -34,10 +35,8 @@ public sealed partial class ContainmentFieldSystem
             return false;
 
         foreach (var (_, (_, fields)) in generator.Connections)
-        {
             if (fields.Contains(uid))
                 return true;
-        }
 
         return false;
     }

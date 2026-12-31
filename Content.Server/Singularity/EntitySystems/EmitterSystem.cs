@@ -140,11 +140,13 @@ namespace Content.Server.Singularity.EntitySystems
 
         public void SwitchOff(EntityUid uid, EmitterComponent component)
         {
-            CancelUnpoweredAlert(uid); // Starlight
+            // Starlight - start
+            CancelUnpoweredAlert(uid);
+            // Starlight - end
             if (component.IsOn)
             {
                 component.IsOn = false;
-                Dirty(uid, component);
+                Dirty(uid, component); // Starlight
             }
             if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
                 powerConsumer.DrawRate = 1; // this needs to be not 0 so that the visuals still work.
@@ -159,7 +161,7 @@ namespace Content.Server.Singularity.EntitySystems
             if (!component.IsOn)
             {
                 component.IsOn = true;
-                Dirty(uid, component);
+                Dirty(uid, component); // Starlight
             }
             if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
                 powerConsumer.DrawRate = component.PowerUseActive;
@@ -182,10 +184,12 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = false;
+            // Starlight - start
             Dirty(uid, component);
-            UpdateAmbience(uid, component); // Starlight
 
-            ScheduleUnpoweredAlert(uid, component); // Starlight
+            UpdateAmbience(uid, component);
+            ScheduleUnpoweredAlert(uid, component);
+            // Starlight - end
 
             // Must be set while emitter powered.
             DebugTools.AssertNotNull(component.TimerCancel);
@@ -204,8 +208,10 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = true;
+            // Starlight - start
             Dirty(uid, component);
-            UpdateAmbience(uid, component); // Starlight
+            UpdateAmbience(uid, component);
+            // Starlight - end
 
             component.FireShotCounter = 0;
             component.TimerCancel = new CancellationTokenSource();
@@ -258,7 +264,7 @@ namespace Content.Server.Singularity.EntitySystems
 
             var targetPos = new EntityCoordinates(uid, new Vector2(0, -1));
 
-            _gun.Shoot((uid, gunComponent), ent, xform.Coordinates, targetPos, out _, out _); // Starlight-edit
+            _gun.Shoot((uid, gunComponent), ent, xform.Coordinates, targetPos, out _, out _); // Starlight
         }
 
         private void UpdateAppearance(EntityUid uid, EmitterComponent component)
@@ -310,21 +316,19 @@ namespace Content.Server.Singularity.EntitySystems
             }
         }
 
-        private void OnDestruction(Entity<EmitterComponent> ent, ref DestructionEventArgs args)
-        {
+        private void OnDestruction(Entity<EmitterComponent> ent, ref DestructionEventArgs args) =>
             // Engineering needs to know if an emitter is destroyed so they can replace it before the engine looses.
-            AlertRadio(ent, ent.Comp.LocDestroyed);
-        }
+            AlertRadio(ent, ent.Comp.LocDestroyed); // Starlight
 
-        private void OnDeconstructed(Entity<EmitterComponent> ent, ref MachineDeconstructedEvent args)
-        {
+        // Starlight - end
+        private void OnDeconstructed(Entity<EmitterComponent> ent, ref MachineDeconstructedEvent args) =>
             // right now you don't even need to unlock the emitter to deconstruct it. that's almost certainly a bug but even without it it probably still needs an alert
-            AlertRadio(ent, ent.Comp.LocDeconstructed);
-        }
+            AlertRadio(ent, ent.Comp.LocDeconstructed); // Starlight
 
-        private void AlertRadio(Entity<EmitterComponent> ent, string locString, bool requirePowered = true) // Starlight
+        // Starlight - start
+        private void AlertRadio(Entity<EmitterComponent> ent, string locString, bool requirePowered = true)
         {
-            if (!ent.Comp.AlertRadio || !ent.Comp.IsOn || (requirePowered && !ent.Comp.IsPowered)) // Starlight
+            if (!ent.Comp.AlertRadio || !ent.Comp.IsOn || (requirePowered && !ent.Comp.IsPowered))
                 return; // APEs do not need to scream over engineering radio, and an emitter that is off is probably not going to be alerting radios
 
             var message = Loc.GetString(
@@ -333,13 +337,14 @@ namespace Content.Server.Singularity.EntitySystems
             );
             _radio.SendRadioMessage(ent.Owner, message, ent.Comp.RadioChannel, ent.Owner);
         }
+        // Starlight - end
 
         private void OnLockToggled(Entity<EmitterComponent> ent, ref LockToggledEvent args)
         {
             if (args.Locked)
                 return;
 
-            AlertRadio(ent, ent.Comp.LocUnlocked);
+            AlertRadio(ent, ent.Comp.LocUnlocked); // Starlight
         }
     }
 }

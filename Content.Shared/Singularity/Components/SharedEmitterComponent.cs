@@ -13,18 +13,6 @@ public sealed partial class EmitterComponent : Component
     public CancellationTokenSource? TimerCancel;
 
     /// <summary>
-    /// Whether the power switch is on.
-    /// </summary>
-    [DataField, AutoNetworkedField] // Starlight
-    public bool IsOn; // Starlight
-
-    /// <summary>
-    /// Whether the emitter is on and has enough power to fire.
-    /// </summary>
-    [AutoNetworkedField] // Starlight
-    public bool IsPowered; // Starlight
-
-    /// <summary>
     /// counts the number of consecutive shots fired.
     /// </summary>
     [ViewVariables]

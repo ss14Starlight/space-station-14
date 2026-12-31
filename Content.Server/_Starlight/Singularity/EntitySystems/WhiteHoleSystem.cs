@@ -23,6 +23,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Configuration;
+using Robust.Shared.Containers;
 using System.Numerics;
 using Content.Shared._Starlight.Singularity.Components;
 
@@ -190,7 +191,6 @@ public sealed partial class WhiteHoleSystem : VirtualController
     /// <summary>
     /// Ensures a white hole exists for this singularity.
     /// </summary>
-    /// <param name="singularity">The singularity to pair with a white hole.</param>
     public void EnsureWhiteHoleForSingularity(Entity<SingularityComponent?> singularity)
     {
         if (!Resolve(singularity.Owner, ref singularity.Comp))
@@ -254,30 +254,28 @@ public sealed partial class WhiteHoleSystem : VirtualController
                 _transformSystem.SetMapCoordinates(whiteHole, whiteHoleCoords);
         }
 
-        if (TryComp<SingularityComponent>(uid, out var singularityComponent))
+        var singularityComponent = singularity.Comp!;
+        if (TryComp<AppearanceComponent>(whiteHole, out var appearance))
+            _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularityComponent.Level, appearance);
+
+        SetWhiteHoleRadiationIntensity(
+            whiteHole,
+            singularityComponent.Level * singularityComponent.RadsPerLevel * WhiteHoleRadiationScale);
+
+        if (TryComp<GravityWellComponent>(whiteHole, out var gravityWell))
         {
-            if (TryComp<AppearanceComponent>(whiteHole, out var appearance))
-                _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularityComponent.Level, appearance);
-
-            SetWhiteHoleRadiationIntensity(
-                whiteHole,
-                singularityComponent.Level * singularityComponent.RadsPerLevel * WhiteHoleRadiationScale);
-
-            if (TryComp<GravityWellComponent>(whiteHole, out var gravityWell))
-            {
-                gravityWell.MaxRange = SharedSingularitySystem.BaseGravityWellRadius * (singularityComponent.Level + 1);
-                gravityWell.BaseRadialAcceleration = -SharedSingularitySystem.BaseGravityWellAcceleration * singularityComponent.Level;
-                gravityWell.BaseTangentialAcceleration = 0f;
-            }
-
-            if (HasComp<SingularityDistortionComponent>(whiteHole))
-                RaiseLocalEvent(
-                    whiteHole,
-                    new SingularityLevelChangedEvent(
-                        singularityComponent.Level,
-                        singularityComponent.Level,
-                        singularityComponent));
+            gravityWell.MaxRange = SharedSingularitySystem.BaseGravityWellRadius * (singularityComponent.Level + 1);
+            gravityWell.BaseRadialAcceleration = -SharedSingularitySystem.BaseGravityWellAcceleration * singularityComponent.Level;
+            gravityWell.BaseTangentialAcceleration = 0f;
         }
+
+        if (HasComp<SingularityDistortionComponent>(whiteHole))
+            RaiseLocalEvent(
+                whiteHole,
+                new SingularityLevelChangedEvent(
+                    singularityComponent.Level,
+                    singularityComponent.Level,
+                    singularityComponent));
     }
 
     private static Vector2 GetWhiteHolePosition(SingularitySpiralComponent spiral, Vector2 singularityPosition)
@@ -400,8 +398,6 @@ public sealed partial class WhiteHoleSystem : VirtualController
     /// <summary>
     /// Ejects consumed entities from the white hole.
     /// </summary>
-    /// <param name="singularity">The singularity whose linked white hole ejects the entity.</param>
-    /// <param name="consumedEntity">The entity consumed by the singularity.</param>
     public void EjectConsumedEntity(Entity<SingularityComponent?> singularity, EntityUid consumedEntity)
     {
         if (!Resolve(singularity.Owner, ref singularity.Comp))
@@ -428,7 +424,8 @@ public sealed partial class WhiteHoleSystem : VirtualController
             return;
 
         _nextEntityEjection = _timing.CurTime + EntityEjectionInterval;
-        var ejected = Spawn(prototype, wholeXform.Coordinates);
+        var ejected = SpawnAtPosition(prototype, wholeXform.Coordinates);
+        CopyEjectedEntityState(consumedEntity, ejected);
 
         // Apply outward velocity from the white hole
         if (TryComp<PhysicsComponent>(ejected, out var physics))
@@ -443,12 +440,23 @@ public sealed partial class WhiteHoleSystem : VirtualController
         }
     }
 
+    private void CopyEjectedEntityState(EntityUid source, EntityUid target)
+    {
+        var sourceComponents = new List<IComponent>();
+        foreach (var component in _entityManager.GetComponents(source))
+        {
+            if (component is MetaDataComponent or TransformComponent or ContainerManagerComponent)
+                continue;
+
+            sourceComponents.Add(component);
+        }
+
+        _entityManager.CopyComponents(source, target, sourceComponents: sourceComponents.ToArray());
+    }
+
     /// <summary>
     /// Sends a mind-bearing entity through the linked white hole instead of deleting it.
     /// </summary>
-    /// <param name="singularity">The singularity whose linked white hole receives the entity.</param>
-    /// <param name="entity">The mind-bearing entity to send through the white hole.</param>
-    /// <returns>Whether the entity was sent through a linked white hole.</returns>
     public bool TrySendMindEntityToLinkedWhiteHole(Entity<SingularityComponent?> singularity, EntityUid entity)
     {
         if (!Resolve(singularity.Owner, ref singularity.Comp) ||

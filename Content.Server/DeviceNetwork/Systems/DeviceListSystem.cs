@@ -17,7 +17,6 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
     {
         base.Initialize();
         SubscribeLocalEvent<DeviceListComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<DeviceListComponent, MapInitEvent>(OnDeviceListMapInit);
         SubscribeLocalEvent<DeviceListComponent, BeforeBroadcastAttemptEvent>(OnBeforeBroadcast);
         SubscribeLocalEvent<DeviceListComponent, BeforePacketSentEvent>(OnBeforePacketSent);
         SubscribeLocalEvent<BeforeSerializationEvent>(OnMapSave);
@@ -39,15 +38,6 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
                 comp.DeviceLists.Remove(uid);
         }
         component.Devices.Clear();
-    }
-
-    private void OnDeviceListMapInit(EntityUid uid, DeviceListComponent component, ref MapInitEvent args)
-    {
-        foreach (var device in component.Devices)
-        {
-            if (_deviceNetworkQuery.TryGetComponent(device, out var deviceComponent))
-                deviceComponent.DeviceLists.Add(uid);
-        }
     }
 
     /// <summary>

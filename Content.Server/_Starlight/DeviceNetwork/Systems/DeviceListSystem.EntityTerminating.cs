@@ -1,11 +1,18 @@
 using Content.Shared.DeviceNetwork.Components;
-using Robust.Shared.GameObjects;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.DeviceNetwork.Systems;
 
 public sealed partial class DeviceListSystem
 {
+    [SubscribeLocalEvent]
+    private void OnDeviceListMapInit(EntityUid uid, DeviceListComponent component, ref MapInitEvent args)
+    {
+        foreach (var device in component.Devices)
+            if (_deviceNetworkQuery.TryGetComponent(device, out var deviceComponent))
+                deviceComponent.DeviceLists.Add(uid);
+    }
+
     [SubscribeLocalEvent]
     private void OnLinkedDeviceTerminating(EntityUid uid,DeviceNetworkComponent component,ref EntityTerminatingEvent args)
     {

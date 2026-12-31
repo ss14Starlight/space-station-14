@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Physics.Components;
@@ -7,6 +8,8 @@ using Content.Shared.CCVar;
 using Content.Shared.Explosion.Components;
 using Content.Shared._Starlight.Singularity.Components;
 using Content.Shared.Singularity.Components;
+using Content.Shared.Respawn;
+using Content.Shared.Stacks;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -244,6 +247,27 @@ public sealed class WhiteHoleSystemTests : GameTest
 
             Assert.That(Vector2.Distance(spiral.OrbitAnchor!.Value, expectedAnchor), Is.LessThan(0.001f));
             Assert.That(pairDistance, Is.EqualTo(initialPairDistance).Within(1f));
+
+            var gridOrigin = transform.GetMapCoordinates(map.Grid.Owner).Position;
+            var gridCenterOffset = expectedAnchor - gridOrigin;
+            var singularityPosition = transform.GetMapCoordinates(singularity).Position;
+            transform.SetMapCoordinates(
+                map.Grid.Owner,
+                new MapCoordinates(singularityPosition - gridCenterOffset, map.MapId));
+        });
+
+        await Pair.RunTicksSync(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var transform = server.System<SharedTransformSystem>();
+            var spiral = server.EntMan.GetComponent<SingularitySpiralComponent>(singularity);
+            var singularityPosition = transform.GetMapCoordinates(singularity).Position;
+            var whiteHolePosition = transform.GetMapCoordinates(whiteHole).Position;
+
+            Assert.That(Vector2.Distance(spiral.OrbitAnchor!.Value, singularityPosition), Is.GreaterThan(0.01f));
+            Assert.That(Vector2.Distance(singularityPosition, whiteHolePosition), Is.GreaterThan(1.5f));
+            Assert.That(server.EntMan.Deleted(singularity), Is.False);
         });
     }
 

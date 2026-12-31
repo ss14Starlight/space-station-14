@@ -458,6 +458,11 @@ internal sealed partial class SingularitySpiralController : VirtualController
 
     private static void SetOrbitAnchor(SingularitySpiralComponent spiral, Vector2 singularityPosition, Vector2 orbitAnchor)
     {
+        var radialOffset = singularityPosition - orbitAnchor;
+        if (radialOffset.LengthSquared() <= 0.0001f)
+            return;
+
+        var radius = radialOffset.Length();
         var previousPairDistance = 0f;
         if (spiral.OrbitAnchor is { } previousAnchor)
         {
@@ -475,11 +480,6 @@ internal sealed partial class SingularitySpiralController : VirtualController
         }
 
         spiral.OrbitAnchor = orbitAnchor;
-        var radialOffset = singularityPosition - orbitAnchor;
-        var radius = radialOffset.Length();
-        if (radius <= 0.0001f)
-            return;
-
         spiral.InitialOrbitRadius ??= radius;
         spiral.OrbitDirection = Vector2.Normalize(radialOffset);
 
