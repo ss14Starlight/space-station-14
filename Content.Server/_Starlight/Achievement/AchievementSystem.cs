@@ -60,6 +60,7 @@ using Content.Shared.Tag;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
+using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
@@ -103,6 +104,7 @@ public sealed partial class AchievementSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private SharedCuffableSystem _cuffableSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private static readonly TimeSpan _achievementHydrationRetryDelay = TimeSpan.FromSeconds(3);
     private static readonly ProtoId<TagPrototype> _arrowTag = "Arrow";
@@ -885,6 +887,24 @@ public sealed partial class AchievementSystem : EntitySystem
                 continue;
 
             if (!TryGetJobId(session, out var jobId) || !requiredJobs.Contains(jobId))
+                continue;
+
+            QueueUnlockAchievement(session, achievementId);
+        }
+    }
+
+    public void QueueUnlockAchievementForNearbyJobs(string achievementId, EntityCoordinates coordinates, float range, params string[] requiredJobIds)
+    {
+        foreach (var session in _playerManager.Sessions)
+        {
+            if (session.AttachedEntity is not { } uid
+                || !IsEligibleCrewSession(session)
+                || !_transform.InRange(Transform(uid).Coordinates, coordinates, range))
+            {
+                continue;
+            }
+
+            if (!TryGetJobId(session, out var jobId) || !requiredJobIds.Contains(jobId))
                 continue;
 
             QueueUnlockAchievement(session, achievementId);

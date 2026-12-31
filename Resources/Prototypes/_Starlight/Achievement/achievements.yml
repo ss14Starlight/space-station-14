@@ -938,3 +938,15 @@
     sprite: _Starlight/Interface/Achievements/icons.rsi
     state: heliosMedal
   requirements: []
+
+- type: achievement
+  id: akashic_records
+  name: achievement-akashic-records-name
+  description: achievement-akashic-records-description
+  category: milestones
+  hidden: false
+  showProgress: false
+  icon:
+    sprite: _Starlight/Interface/Achievements/icons.rsi
+    state: heliosMedal
+  requirements: []
