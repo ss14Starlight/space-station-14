@@ -2,6 +2,15 @@
                Title="{Loc 'credits-window-title'}"
                SetSize="650 650">
     <TabContainer Name="MasterTabContainer">
+        <!-- Starlight-start -->
+        <ScrollContainer Name="StarlightContributorsTab"
+                         HScrollEnabled="False">
+            <BoxContainer Name="StarlightContributorsContainer"
+                          Orientation="Vertical"
+                          Margin="2 2 0 0">
+            </BoxContainer>
+        </ScrollContainer>
+        <!-- Starlight-end -->
         <ScrollContainer Name="Ss14ContributorsTab"
                          HScrollEnabled="False">
             <BoxContainer Name="Ss14ContributorsContainer"
