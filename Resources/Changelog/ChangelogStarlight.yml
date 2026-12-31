@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Fixed hop line decals.
-    type: Fix
-  id: 411487
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Kiloton) Added one of each scooter and wheelchair type.
     type: Add
   id: 411488
@@ -2799,4 +2792,11 @@ Entries:
   id: 411886
   time: '2026-12-31T23:31:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8078
+- author: Rinary
+  changes:
+  - message: Added damage state info in organs examine. So know you can understand if it's good idea to insert heart with 1000 damage or not.
+    type: Add
+  id: 411887
+  time: '2026-12-31T23:32:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8079
 Order: -1
