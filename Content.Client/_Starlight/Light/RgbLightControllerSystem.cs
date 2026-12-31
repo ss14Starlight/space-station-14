@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._Starlight.Accessibility;
 using Content.Shared.Light.Components;
 using Robust.Client.GameObjects;
 using static Robust.Client.GameObjects.SpriteComponent;
@@ -8,6 +9,8 @@ namespace Content.Client.Light;
 
 public sealed partial class RgbLightControllerSystem
 {
+    [Dependency] private VisualSensitivitySystem _sensitivity = default!;
+
     private static bool IsLayerOf(SpriteComponent sprite, Layer layer) =>
         sprite.LayerData.Any(other => ReferenceEquals(other, layer));
 

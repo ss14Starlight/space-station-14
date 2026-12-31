@@ -5,6 +5,7 @@ uniform highp vec2 positionInput;
 uniform highp vec2 renderScale;
 uniform highp float life;
 uniform highp float range;
+uniform highp float soften; // Starlight-edit: 1 keeps the pulse dim and the view unwarped
 
 void fragment() {
 	highp vec2 finalCoords = (FRAGCOORD.xy - positionInput) / (renderScale * 32.0);
@@ -15,6 +16,7 @@ void fragment() {
 	highp vec2 fcOffset = vec2(zFBM(finalCoords.xy + life / 2.0),zFBM(finalCoords.yx + life / 2.0));
 	n *= zFBM((finalCoords + fcOffset) / (nlife / (n * 1.5))) * 1.1;
 	n *= clamp(nlife, 0.0, 1.0);
+	n *= 1.0 - 0.6 * soften; // Starlight-edit
 	highp float a = 0.0; // Alpha
 	highp float p = 0.0; // Position between L and R stops
 	lowp vec3 lCol = vec3(0.0); // Left stop color
@@ -49,7 +51,7 @@ void fragment() {
 
 	p = clamp(p, 0.0, 1.0);
 
-	highp vec4 warped = zTextureSpec(SCREEN_TEXTURE, (FRAGCOORD.xy*SCREEN_PIXEL_SIZE)+clamp(on*nlife*(fcOffset/8.0), 0.0, 1.0));
+	highp vec4 warped = zTextureSpec(SCREEN_TEXTURE, (FRAGCOORD.xy*SCREEN_PIXEL_SIZE)+clamp(on*nlife*(fcOffset/8.0), 0.0, 1.0) * (1.0 - soften)); // Starlight-edit
 
 	// Extremely hacky way to detect FoV cones
 	highp float osum = warped.r + warped.g + warped.b;

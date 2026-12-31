@@ -466,7 +466,7 @@ namespace Content.Client.Wires.UI
             }
         }
 
-        private sealed class StatusLight : Control
+        private sealed partial class StatusLight : Control // Starlight-edit
         {
             private static readonly Animation _blinkingFast = new()
             {
@@ -560,15 +560,7 @@ namespace Content.Client.Wires.UI
 
                 if (animation != null)
                 {
-                    activeLight.PlayAnimation(animation, "blink");
-
-                    activeLight.AnimationCompleted += s =>
-                    {
-                        if (s == "blink")
-                        {
-                            activeLight.PlayAnimation(animation, s);
-                        }
-                    };
+                    SetupBlink(activeLight, animation); // Starlight-edit
                 }
 
                 var font = resourceCache.GetFont("/Fonts/Boxfont-round/Boxfont Round.ttf", 12);

@@ -10,21 +10,20 @@ namespace Content.Shared.Revenant.Components;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class RevenantOverloadedLightsComponent : Component
 {
-    [ViewVariables]
-    public EntityUid? Target;
+    // Starlight-edit: removed Target, lights zap everyone nearby
 
     [ViewVariables(VVAccess.ReadWrite)]
     public float Accumulator = 0;
 
     [ViewVariables(VVAccess.ReadWrite)]
-    public float ZapDelay = 3f;
+    public float ZapDelay = 2f; // Starlight-edit
 
     [ViewVariables(VVAccess.ReadWrite)]
-    public float ZapRange = 4f;
+    public float ZapRange = 2f; // Starlight-edit
 
     [DataField]
-    public EntProtoId ZapBeamEntityId = "LightningRevenant";
+    public EntProtoId ZapBeamEntityId = "LightningRevenantOverload"; // Starlight-edit
 
     public float? OriginalEnergy;
-    public bool OriginalEnabled = false;
+    // Starlight-edit: removed OriginalEnabled
 }

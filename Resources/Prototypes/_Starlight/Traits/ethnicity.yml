@@ -1,6 +1,7 @@
 
 - type: trait
   id: HighElf
+  applyOnAntag: true
   name: trait-ethnicity-elf-high-name
   description: trait-ethnicity-elf-high-desc
   category: EthnicityTraits
@@ -19,6 +20,7 @@
 
 - type: trait
   id: WoodElf
+  applyOnAntag: true
   name: trait-ethnicity-elf-wood-name
   description: trait-ethnicity-elf-wood-desc
   category: EthnicityTraits
@@ -37,6 +39,7 @@
 
 - type: trait
   id: DarkElf
+  applyOnAntag: true
   name: trait-ethnicity-elf-dark-name
   description: trait-ethnicity-elf-dark-desc
   category: EthnicityTraits
@@ -56,6 +59,7 @@
 
 - type: trait
   id: CaveElf
+  applyOnAntag: true
   name: trait-ethnicity-elf-cave-name
   description: trait-ethnicity-elf-cave-desc
   category: EthnicityTraits
@@ -75,6 +79,7 @@
 
 - type: trait
   id: Drakari
+  applyOnAntag: true
   name: trait-ethnicity-reptilian-drakari-name
   description: trait-ethnicity-reptilian-drakari-desc
   category: EthnicityTraits
@@ -105,6 +110,7 @@
 - type: trait
   id: Amphibii
   priority: 0
+  applyOnAntag: true
   name: trait-ethnicity-reptilian-amphibii-name
   description: trait-ethnicity-reptilian-amphibii-desc
   category: EthnicityTraits

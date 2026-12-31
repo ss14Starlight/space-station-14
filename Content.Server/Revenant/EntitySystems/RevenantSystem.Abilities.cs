@@ -299,27 +299,7 @@ public sealed partial class RevenantSystem
 
         args.Handled = true;
 
-        var xform = Transform(uid);
-        var lookup = _lookup.GetEntitiesInRange(uid, component.OverloadRadius);
-        //TODO: feels like this might be a sin and a half
-        foreach (var ent in lookup)
-        {
-            if (!_mobStateQuery.HasComp(ent) || !_mobState.IsAlive(ent))
-                continue;
-
-            var nearbyLights = _lookup.GetEntitiesInRange(ent, component.OverloadZapRadius)
-                .Where(e => _poweredLightQuery.HasComp(e) && !HasComp<RevenantOverloadedLightsComponent>(e) &&
-                            _interact.InRangeUnobstructed(e, uid, -1)).ToArray();
-
-            if (!nearbyLights.Any())
-                continue;
-
-            //get the closest light
-            var allLight = nearbyLights.OrderBy(e =>
-                Transform(e).Coordinates.TryDistance(EntityManager, xform.Coordinates, out var dist) ? component.OverloadZapRadius : dist);
-            var comp = EnsureComp<RevenantOverloadedLightsComponent>(allLight.First());
-            comp.Target = ent; //who they gon fire at?
-        }
+        _overloadedLights.OverloadNearbyLights((uid, component)); // Starlight-edit: SS13 behavior
     }
 
     private void OnBlightAction(EntityUid uid, RevenantComponent component, RevenantBlightActionEvent args)

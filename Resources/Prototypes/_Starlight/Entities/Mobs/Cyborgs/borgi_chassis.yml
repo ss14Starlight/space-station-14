@@ -46,7 +46,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 - type: entity
   parent: BaseStationBorgiChassis
@@ -65,7 +65,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 - type: entity
   parent: SmartSubwooferBorgiChassis
@@ -81,7 +81,7 @@
     - type: ContainerFill
       containers:
         borg_brain:
-          - PositronicBrain
+          - PositronicBrainSearching
 
 # Syndicate Borgi
 
@@ -135,6 +135,9 @@
   name: XenoBorgi
   description:  A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg chassis to grow their army. This one seems to be an borgi type, as it has inferior flesh in exchange for hands to support the other Xenoborgs.
   components:
+    - type: FootprintOwner # Borg parents would give it tire tracks
+      printState: Paw
+      alternateStepOffset: 0.0625
     - type: Sprite
       drawdepth: Mobs
       sprite: Mobs/Pets/corgi.rsi
@@ -335,6 +338,9 @@
   name: derelict xenoborgi
   description:  Even after all these years, still loves the color blue.
   components:
+    - type: FootprintOwner # Borg parents would give it tire tracks
+      printState: Paw
+      alternateStepOffset: 0.0625
     - type: Sprite
       drawdepth: Mobs
       sprite: Mobs/Pets/corgi.rsi

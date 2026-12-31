@@ -87,6 +87,8 @@
   - type: ContainerFill
     containers:
       borg_brain: !Remove ''
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 5
   - type: DefaultBorgModules
     modules:
       - XenoborgModuleBasic

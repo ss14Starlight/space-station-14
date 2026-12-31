@@ -27,8 +27,9 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
         var coords = args.Coords;
         foreach (var biomeId in component.Biomes)
         {
-            var biome = _proto.Index<BiomePrototype>(biomeId);
-            if (!CheckBiomeValidity(args.Chunk, biome, coords))
+            var biome = GetBiomePrototype(biomeId); // Starlight
+
+            if (!CheckBiomeValidity(uid, biome, coords)) // Starlight
                 continue;
 
             biome.Apply(args.Chunk, _ser, EntityManager);
@@ -50,11 +51,11 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
         component.Biomes = sorted; // my hopes and dreams rely on this being pre-sorted by priority.
     }
 
-    private bool CheckBiomeValidity(EntityUid chunk, BiomePrototype biome, Vector2i coords)
+    private bool CheckBiomeValidity(EntityUid uid, BiomePrototype biome, Vector2i coords) // Starlight
     {
         foreach (var (noise, ranges) in biome.NoiseRanges)
         {
-            var value = _noiseIdx.Evaluate(chunk, noise, coords);
+            var value = _noiseIdx.Evaluate(uid, noise, coords); // Starlight
             var anyValid = false;
             foreach (var range in ranges)
             {

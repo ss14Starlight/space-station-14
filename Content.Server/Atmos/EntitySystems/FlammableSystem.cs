@@ -134,7 +134,7 @@ namespace Content.Server.Atmos.EntitySystems
 
         private void OnMapInit(EntityUid uid, FlammableComponent component, MapInitEvent args)
         {
-            component.NextUpdate = _timing.CurTime + UpdateTime;
+            component.NextUpdate = _timing.CurTime + _random.Next(UpdateTime); // Starlight-edit
 
             // Sets up a fixture for flammable collisions.
             // TODO: Should this be generalized into a general non-hard 'effects' fixture or something? I can't think of other use cases for it.

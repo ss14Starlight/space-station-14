@@ -50,6 +50,7 @@ public sealed partial class GlitchingEffectOverlay : Overlay
         _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
 
         _shader.SetParameter("maxSteps", (int)(30 * glitch.Intensity));
+        _shader.SetParameter("waveSpeed", GetWaveSpeed());
         _shader.SetParameter("vignettePower", 1.3f * glitch.Intensity);
         // Starlight - end
 

@@ -1,6 +1,8 @@
 light_mode unshaded;
 
 uniform sampler2D SCREEN_TEXTURE;
+// 1 stops the breathing, noise and warping for photosensitive or motion sick players.
+uniform highp float still;
 
 // Function to convert RGB to HSV.
 highp vec3 rgb2hsv(highp vec3 c)
@@ -30,6 +32,7 @@ highp float rand(highp vec2 n) {
 }
 
 void fragment() {
+    highp float time = TIME * (1.0 - still);
     highp vec4 color = zTextureSpec(SCREEN_TEXTURE, FRAGCOORD.xy * SCREEN_PIXEL_SIZE);
 
     // Increase the contrast of the image if the luminance is low enough.
@@ -42,11 +45,11 @@ void fragment() {
     highp vec3 hsvColor = rgb2hsv(color.rgb);
 
     // Apply a breathing effect to the value of the image.
-    hsvColor.z *= mix(0.35, 0.7, (sin(TIME) * 0.65));
+    hsvColor.z *= mix(0.35, 0.7, (sin(time) * 0.65));
 
     // Increase the saturation of the color, incorperating a random value, as long as the value is above 0.1.
     if (hsvColor.z > 0.065) {
-        hsvColor.y *= (rand(FRAGCOORD.xy * (TIME * 0.15)) * 1.5) + 1.0;
+        hsvColor.y *= (rand(FRAGCOORD.xy * (time * 0.15)) * 1.5) + 1.0;
     }
 
     // Convert back to RGB.
@@ -55,12 +58,12 @@ void fragment() {
 
 
     // get distortion magnitude. hand crafted from a random jumble of trig functions
-    highp float w = sin(TIME + (FRAGCOORD.x + FRAGCOORD.y + 2.0*sin(TIME*0.3) * sin(TIME*0.3 + FRAGCOORD.x - FRAGCOORD.y)) );
+    highp float w = sin(time + (FRAGCOORD.x + FRAGCOORD.y + 2.0*sin(time*0.3) * sin(time*0.3 + FRAGCOORD.x - FRAGCOORD.y)) );
 
     // visualize distortion via:
     // COLOR = vec4(w,w,w,1.0);
 
-    w *= 5.0;
+    w *= 5.0 * (1.0 - still);
 
     highp vec4 background = zTextureSpec(SCREEN_TEXTURE, ( FRAGCOORD.xy + vec2(w) ) * SCREEN_PIXEL_SIZE );
     highp vec3 hsvBg = rgb2hsv(background.rgb);

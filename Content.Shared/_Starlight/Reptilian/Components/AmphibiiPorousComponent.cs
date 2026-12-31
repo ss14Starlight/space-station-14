@@ -26,6 +26,12 @@ public sealed partial class AmphibiiPorousComponent : Component
     public EntityUid? PuddleEntity;
 
     /// <summary>
+    /// Sprays solutions currently affecting this entity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? SpraySolutionEntity;
+
+    /// <summary>
     /// The time at which the next absorption metabolism will occur.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
@@ -37,6 +43,12 @@ public sealed partial class AmphibiiPorousComponent : Component
     /// </summary>
     [DataField]
     public FixedPoint2 TransferRate = 1.0;
+
+    /// <summary>
+    /// Rate multiplier used when absorbing vapor solutions to compensate for their short period of exposure to the amphibii.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 SprayAbsorptionMultiplier = 3.0;
 
     /// <summary>
     /// The frequency of which chemicals are transferred from the puddle to the absorbing entity.

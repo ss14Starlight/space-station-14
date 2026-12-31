@@ -4,23 +4,17 @@
     - !type:RandomSpawnsLoot
       entries:
         - proto: RandomCommandCorpseSpawner
-          cost: 1
         - proto: RandomCommandCorpseSpawner
-          cost: 1
         - proto: RandomCommandCorpseSpawner
-          cost: 1
         - proto: WeaponTeslaGun
-          cost: 1
-          prob: 0.25
-        - proto: Stunbaton
-          cost: 1
           prob: 0.25
         - proto: C4Worn
-          cost: 1
           prob: 0.25
         - proto: ClothingOuterHardsuitMaxim
-          cost: 1
           prob: 0.1
         - proto: ClothingOuterHardsuitITGLossPrevention
-          cost: 1
           prob: 0.05
+        - proto: X4
+          prob: 0.5
+        - proto: WeaponLaserImmolator
+          prob: 0.25
