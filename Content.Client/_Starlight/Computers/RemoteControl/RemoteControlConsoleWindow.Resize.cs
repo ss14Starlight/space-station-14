@@ -22,7 +22,7 @@ public sealed partial class RemoteControlConsoleWindow
         {
             _aspectResizeMode = DragMode.None;
             var mode = GetDragModeFor(args.RelativePosition);
-            if (mode != DragMode.None && mode != DragMode.Move)
+            if (mode is not (DragMode.None or DragMode.Move))
             {
                 // BaseWindow uses Size for drag offsets but SetSize for resizing.
                 if (SetSize != Size)
@@ -36,7 +36,7 @@ public sealed partial class RemoteControlConsoleWindow
                 {
                     var viewportSize = RemoteView.Visible ? RemoteView.Size : viewportParent.Size;
                     var referenceSize = RemoteView.ViewportSize;
-                    if (viewportSize.X > 0 && viewportSize.Y > 0 && referenceSize.X > 0 && referenceSize.Y > 0)
+                    if (viewportSize is { X: > 0, Y: > 0 } && referenceSize is { X: > 0, Y: > 0 })
                     {
                         _aspectResizeMode = mode;
                         _resizeStartPosition = Position;
