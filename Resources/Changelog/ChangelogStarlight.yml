@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Changed evac shuttle to have shuttle windows instead of reinforced windows.
-    type: Tweak
-  id: 411482
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Changed turnstiles firelocks to edge firelocks.
-    type: Tweak
-  id: 411483
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Oasis) Fixed freezer air scrubber.
     type: Fix
   id: 411484
@@ -2799,4 +2785,18 @@ Entries:
   id: 411881
   time: '2026-12-31T10:49:45.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/7901
+- author: WNP78
+  changes:
+  - message: Stackable materials spawned from chemical reactions now auto-stack.
+    type: Tweak
+  id: 411882
+  time: '2026-12-31T11:16:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8070
+- author: WNP78
+  changes:
+  - message: Plumbing reactors now actually drop items that were spawned by their reactions.
+    type: Fix
+  id: 411883
+  time: '2026-12-31T11:16:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8070
 Order: -1
