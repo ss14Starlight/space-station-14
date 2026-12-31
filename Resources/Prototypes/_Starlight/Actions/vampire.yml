@@ -356,7 +356,7 @@
   parent: BaseAction
   id: ActionVampireShadowAnchor
   name: Shadow Anchor (20)
-  description: Plant a shadow anchor at your feet. Reactivate to warp back to your anchor or face an automatic recall.
+  description: Plant a shadow anchor at your feet. Reactivate to warp back to it. You are recalled automatically 2 minutes after placing it.
   components:
     - type: Action
       useDelay: 60 # 1min
@@ -411,7 +411,7 @@
   parent: BaseAction
   id: ActionVampireDarkPassage
   name: Dark Passage (20)
-  description: Teleport to target location using the shadows.
+  description: Teleport to an unobstructed location in your line of sight, lit or not. At full power, line of sight is not needed.
   components:
     - type: Action
       useDelay: 40
@@ -435,7 +435,7 @@
   parent: BaseAction
   id: ActionVampireExtinguish
   name: Extinguish Lights
-  description: Shatter nearby powered lights.
+  description: Shatter nearby powered lights. Does not grant blood.
   components:
     - type: Action
       useDelay: 20

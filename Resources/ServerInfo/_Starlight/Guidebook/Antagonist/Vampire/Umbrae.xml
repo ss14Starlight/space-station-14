@@ -12,7 +12,7 @@
 
   [bold](150 | (toggle))[/bold] Cloak of Darkness
    Toggles whether you are currently cloaking yourself in darkness.
-   When in darkness and toggled on, you move at increased speeds.
+   Cloak is strongest in darkness and weakest in bright light. People nearby also reveal you.
 
   [bold](200 | 20)[/bold] Shadow Snare
    You summon a trap on the ground. When crossed it will blind the target and ensnare them
@@ -20,13 +20,14 @@
 
   [bold](200 | 20)[/bold] Shadow Anchor
    You summon a dimensional anchor after a delay.
-   Casting again will teleport you back to the anchor. You will fake a recall after 2 minutes
+   Casting again will teleport you back to the anchor. You are recalled automatically after 2 minutes.
 
   [bold](300 | 20)[/bold] Dark Passage
-    Teleports you to a targeted turf.
+   Teleports you to an unobstructed tile in your line of sight, lit or not.
+   At full power, line of sight is not needed.
 
   [bold](400 | 0)[/bold] Extinguish
-   Absorbs light sources around you.
+   Shatters powered lights around you. Does not grant blood.
 
   [bold](800 | 50)[/bold] Shadow Boxing
    Your shadows beat up a target while you stay close.
