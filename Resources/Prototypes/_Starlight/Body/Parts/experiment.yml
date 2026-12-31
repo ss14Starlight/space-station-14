@@ -149,7 +149,7 @@
       symmetry: Left
     - type: MovementBodyPart
       sprintSpeed : 5.4 # Base running speed is 120% of human speed
-      walkSpeed: 2.875
+      walkSpeed: 3.0
       maxDensity: 55
 
 - type: entity
@@ -168,7 +168,7 @@
       symmetry: Right
     - type: MovementBodyPart
       sprintSpeed : 5.4
-      walkSpeed: 2.875
+      walkSpeed: 3.0
       maxDensity: 55
 
 - type: entity
