@@ -122,7 +122,7 @@ public sealed partial class EyeClosingSystem : EntitySystem
         if (TryComp<EyeClosingComponent>(blindable, out var eyelids) && !eyelids.NaturallyCreated)
             return;
 
-        if (ev.Blur < BlurryVisionComponent.MaxMagnitude || ev.Blur >= blindable.Comp.MaxDamage)
+        if (ev.Blur < BlurryVisionComponent.MaxMagnitude) // Starlight-edit
         {
             RemCompDeferred<EyeClosingComponent>(blindable);
             return;
