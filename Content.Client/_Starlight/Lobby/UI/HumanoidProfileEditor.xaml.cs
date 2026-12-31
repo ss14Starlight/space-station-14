@@ -131,6 +131,8 @@ namespace Content.Client._Starlight.Lobby.UI
             MoreButton.SetContent(MoreActions); // Starlight
 
             CCustomSpecieNameEdit.OnTextChanged += args => SetCustomSpecieName(args.Text);
+            SignatureEdit.OnDrawingChanged += SetSignature;
+            SignatureClearButton.OnPressed += _ => SignatureEdit.Clear();
 
             SexButton.OnItemSelected += args =>
             {
@@ -292,6 +294,7 @@ namespace Content.Client._Starlight.Lobby.UI
             UpdateSubspecies();
             UpdateCustomSpecieNameEdit();
             UpdateCharacterInfoEditorText();
+            SignatureEdit.Drawing = Profile?.Signature ?? "";
             UpdateSexControls();
             UpdateGenderControls();
             UpdateSizeControls();

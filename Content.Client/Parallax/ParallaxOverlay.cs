@@ -68,8 +68,7 @@ public sealed partial class ParallaxOverlay : Overlay
         _unlit = _configurationManager.GetCVar(StarlightCCVars.UnlitSpace)
             && !_entManager.HasComponent<MapLightComponent>(_mapSystem.GetMapOrInvalid(args.MapId));
         // Starlight-end
-        // Starlight - start
-        var realTime = (float)_timing.RealTime.TotalSeconds;
+        var realTime = HoldStill ? 0f : (float)_timing.RealTime.TotalSeconds; // Starlight-edit
 
         // Get current parallax name
         var currentParallax = _parallax.GetParallax(args.MapId);

@@ -370,7 +370,8 @@ namespace Content.Server.Database
                 profile.StarLightProfile?.CyberneticIds ?? [], // Starlight
                 profile.Enabled,
                 speciesLoadout // Far Horizons
-            );
+            )
+            { Signature = profile.StarLightProfile?.Signature ?? "" }; // Starlight
             // Cosmatic Drift Record System: Rehydrate saved CD records into the mutable profile copy
             if (profile.CDProfile?.CharacterRecords != null)
             {
@@ -399,20 +400,23 @@ namespace Content.Server.Database
 
             profile.CharacterName = humanoid.Name;
             profile.Voice = humanoid.Voice;
-            profile.SiliconVoice = humanoid.SiliconVoice; // 🌟Starlight🌟
-            profile.FlavorText = string.Empty; //Starlight
-            profile.CharacterInfo ??= new StarLightModel.CharacterInfo();//Starlight
-            profile.CharacterInfo.PhysicalDesc = humanoid.PhysicalDescription;//Starlight
-            profile.CharacterInfo.PersonalityDesc = humanoid.PersonalityDescription;//Starlight
-            profile.CharacterInfo.PersonalNotes = humanoid.PersonalNotes;//Starlight
-            profile.CharacterInfo.OOCNotes = humanoid.OOCNotes;//Starlight
-            profile.CharacterInfo.CharacterSecrets = humanoid.Secrets;//Starlight
-            profile.CharacterInfo.ExploitableInfo = humanoid.ExploitableInfo;//Starlight
+            // Starlight-start
+            profile.SiliconVoice = humanoid.SiliconVoice;
+            profile.FlavorText = string.Empty;
+            profile.CharacterInfo ??= new StarLightModel.CharacterInfo();
+            profile.CharacterInfo.PhysicalDesc = humanoid.PhysicalDescription;
+            profile.CharacterInfo.PersonalityDesc = humanoid.PersonalityDescription;
+            profile.CharacterInfo.PersonalNotes = humanoid.PersonalNotes;
+            profile.CharacterInfo.OOCNotes = humanoid.OOCNotes;
+            profile.CharacterInfo.CharacterSecrets = humanoid.Secrets;
+            profile.CharacterInfo.ExploitableInfo = humanoid.ExploitableInfo;
             profile.Species = humanoid.Species;
-            profile.StarLightProfile ??= new StarLightModel.StarLightProfile(); // Starlight
-            profile.StarLightProfile.CustomSpecieName = humanoid.CustomSpecieName; // Starlight
-            profile.StarLightProfile.ForcedPrototype = humanoid.ForcedPrototype; // Starlight
-            profile.StarLightProfile.CyberneticIds = humanoid.Cybernetics; // Starlight
+            profile.StarLightProfile ??= new StarLightModel.StarLightProfile();
+            profile.StarLightProfile.CustomSpecieName = humanoid.CustomSpecieName;
+            profile.StarLightProfile.ForcedPrototype = humanoid.ForcedPrototype;
+            profile.StarLightProfile.Signature = humanoid.Signature;
+            profile.StarLightProfile.CyberneticIds = humanoid.Cybernetics;
+            // Starlight-end
             profile.Age = humanoid.Age;
             profile.StarLightProfile.Width = appearance.Width; //starlight
             profile.StarLightProfile.Height = appearance.Height; //starlight

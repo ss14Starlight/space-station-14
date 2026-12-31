@@ -44,9 +44,9 @@ public sealed partial class TacticalPlanningConsoleWindow : FancyWindow
         IconsTool.OnPressed += _ => SetTool(TacticalPlanTool.Icons);
 
         RedInk.OnPressed += _ => ChooseInk(Color.FromHex("#FF0000"));
-        BlueInk.OnPressed += _ => ChooseInk(Color.FromHex("#38AEE8"));
-        YellowInk.OnPressed += _ => ChooseInk(Color.FromHex("#EFC54A"));
-        VioletInk.OnPressed += _ => ChooseInk(Color.FromHex("#AA7CDE"));
+        BlueInk.OnPressed += _ => ChooseInk(Color.FromHex("#0A6CCE"));
+        YellowInk.OnPressed += _ => ChooseInk(Color.FromHex("#DC8E11"));
+        VioletInk.OnPressed += _ => ChooseInk(Color.FromHex("#6733BA"));
         CustomColorPicker.SelectorType = ColorSelectorSliders.ColorSelectorType.Hsv;
         CustomColorPicker.OnColorChanged += color => ChooseInk(color, false);
         LayoutContainer.SetAnchorPreset(CustomColorPicker, LayoutContainer.LayoutPreset.Wide);

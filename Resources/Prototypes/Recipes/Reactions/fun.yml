@@ -77,7 +77,7 @@
     SulfuricAcid:
       amount: 2
   effects:
-    - !type:SpawnEntity
+    - !type:SpawnStackEntity # Starlight-edit
       entity: SheetPlastic1
 
 - type: reaction
@@ -173,7 +173,7 @@
     Charcoal:
       amount: 2
   effects:
-    - !type:SpawnEntity
+    - !type:SpawnStackEntity # Starlight-edit
       entity: MaterialGunpowder
 
 - type: reaction
@@ -186,7 +186,7 @@
     FrostOil:
       amount: 5
   effects:
-  - !type:SpawnEntity
+  - !type:SpawnStackEntity # Starlight-edit
     entity: IngotGold1
 
 - type: reaction
@@ -199,7 +199,7 @@
     FrostOil:
       amount: 5
   effects:
-  - !type:SpawnEntity
+  - !type:SpawnStackEntity # Starlight-edit
     entity: IngotSilver1
 
 - type: reaction

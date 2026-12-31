@@ -10,7 +10,7 @@ using Content.Shared.Atmos.Monitor.Components;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Pinpointer;
 using Content.Shared.Medical.CrewMonitoring;
-using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
+using Content.Shared._Starlight.Medical.CrewMonitoring;
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 using Robust.Server.GameObjects;
@@ -180,11 +180,21 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
             var airAlarmEntriesForEachGrid = new Dictionary<EntityUid, AtmosAlertsComputerEntry[]>();
             var fireAlarmEntriesForEachGrid = new Dictionary<EntityUid, AtmosAlertsComputerEntry[]>();
 
+            UpdateViewedGrids(); // Starlight-edit
+
             var query = AllEntityQuery<AtmosAlertsComputerComponent, TransformComponent>();
             while (query.MoveNext(out var ent, out var entConsole, out var entXform))
             {
                 if (entXform?.GridUid == null)
                     continue;
+
+                // Starlight-start
+                if (!_viewedGrids.Contains(entXform.GridUid.Value))
+                {
+                    _appearance.SetData(ent, AtmosAlertsComputerVisuals.ComputerLayerScreen, (int) GetHighestAlert(entXform.GridUid.Value, entConsole));
+                    continue;
+                }
+                // Starlight-end
 
                 // Make a list of alarm state data for all the air and fire alarms on the grid
                 if (!airAlarmEntriesForEachGrid.TryGetValue(entXform.GridUid.Value, out var airAlarmEntries))
@@ -273,11 +283,8 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
                 continue;
 
             // If emagged, change the alarm type to normal
-            var alarmState = (entAtmosAlarmable.LastAlarmState == AtmosAlarmType.Emagged) ? AtmosAlarmType.Normal : entAtmosAlarmable.LastAlarmState;
-
             // Unpowered alarms can't sound
-            if (TryComp<ApcPowerReceiverComponent>(ent, out var entAPCPower) && !entAPCPower.Powered)
-                alarmState = AtmosAlarmType.Invalid;
+            var alarmState = GetDisplayedAlarmState(ent, entAtmosAlarmable); // Starlight-edit
 
             // Create entry
             var netEnt = GetNetEntity(ent);

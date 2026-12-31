@@ -29,6 +29,11 @@ public partial struct StampDisplayInfo
     // 🌟Starlight edit🌟
     [DataField("font")]
     public string? Font { get; set; } = "/Fonts/NotoSans/NotoSans-Regular.ttf"; // Default font :3
+
+    #region Starlight (CS0282)
+    [DataField("drawing")]
+    public string? Drawing { get; set; }
+    #endregion
 };
 
 /// UMBRA

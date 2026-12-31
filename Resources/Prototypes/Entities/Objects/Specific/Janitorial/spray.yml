@@ -183,10 +183,12 @@
         mask:
         - FullTileMask
         - Opaque
+        - MobLayer # Starlight
         layer:
         - ItemMask
   - type: Appearance
   - type: VaporVisuals
+  - type: PorousAbsorbableVapor # Starlight
 
 - type: entity
   parent: Vapor

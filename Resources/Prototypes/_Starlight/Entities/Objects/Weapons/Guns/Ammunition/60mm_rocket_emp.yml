@@ -23,7 +23,7 @@
     color: "#2244FF"
     energy: 0.6
   - type: RadarBlip
-    color: "#4488FF"
+    color: "#0F3FFF"
     scale: 1.2
     shape: Circle
     requireInSpace: true
@@ -119,7 +119,7 @@
     color: "#2244FF"
     energy: 0.6
   - type: RadarBlip
-    color: "#4488FF"
+    color: "#0F3FFF"
     scale: 1.2
     shape: Circle
     requireInSpace: true

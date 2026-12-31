@@ -28,12 +28,15 @@ public sealed partial class ResearchStealerSystem : SharedResearchStealerSystem
 
         var ev = new ResearchStolenEvent(uid, target, new());
         var count = _random.Next(comp.MinToSteal, comp.MaxToSteal + 1);
+        // Starlight-start
+        var stealable = GetStealableTechnologies(uid, database);
         for (var i = 0; i < count; i++)
         {
-            if (database.UnlockedTechnologies.Count == 0)
+            if (stealable.Count == 0)
                 break;
 
-            var toRemove = _random.Pick(database.UnlockedTechnologies);
+            var toRemove = _random.PickAndTake(stealable);
+            // Starlight-end
             if (_research.TryRemoveTechnology((target, database), toRemove))
                 ev.Techs.Add(toRemove);
         }

@@ -202,9 +202,9 @@ public sealed partial class CosmicColossusSystem : EntitySystem
 
         var health = damagePercentage switch
         {
-            < 0.10f => ColossusHealth.Healthy,
-            < 0.35f => ColossusHealth.Damaged,
-            < 0.75f => ColossusHealth.HeavilyDamaged,
+            < 0.15f => ColossusHealth.Healthy,
+            < 0.40f => ColossusHealth.Damaged,
+            < 0.80f => ColossusHealth.HeavilyDamaged,
             _ => ColossusHealth.Crumbling,
         };
 

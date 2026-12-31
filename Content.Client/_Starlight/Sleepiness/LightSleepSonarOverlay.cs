@@ -1031,8 +1031,8 @@ public abstract partial class LightSleepSonarOverlay : Robust.Client.Graphics.Ov
         var pulse = wave.IsRed ? 0.65f + (0.35f * MathF.Sin((float)elapsed * 4f)) : 1f;
         var alpha = wave.MaximumAlpha * (1f - phase) * pulse;
         var color = wave.IsRed
-            ? new Color(1f, 0.1f, 0.08f, alpha)
-            : new Color(0.15f, 0.8f, 1f, alpha);
+            ? new Color(1f, 0.01f, 0.0072f, alpha)
+            : new Color(0.0196f, 0.6038f, 1f, alpha);
         handle.DrawCircle(GetWaveOrigin(wave), radius, color, false);
     }
 

@@ -233,11 +233,11 @@ namespace Content.Client.Light
             }
         }
 
-        public static Color GetCurrentRgbColor(TimeSpan curTime, TimeSpan offset, Entity<RgbLightControllerComponent> rgb)
+        public Color GetCurrentRgbColor(TimeSpan curTime, TimeSpan offset, Entity<RgbLightControllerComponent> rgb) // Starlight-edit
         {
             var delta = (float)(curTime - offset).TotalSeconds;
             var entOffset = Math.Abs(rgb.Owner.Id * 0.09817f);
-            var hue = (delta * rgb.Comp.CycleRate + entOffset) % 1;
+            var hue = ((delta * _sensitivity.LimitHueCycleRate(rgb.Comp.CycleRate)) + entOffset) % 1; // Starlight-edit
             return Color.FromHsv(new Vector4(
                 MathF.Abs(hue),
                 1.0f,

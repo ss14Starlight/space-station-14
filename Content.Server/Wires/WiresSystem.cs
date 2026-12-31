@@ -548,6 +548,11 @@ public sealed partial class WiresSystem : SharedWiresSystem
         if (!Resolve(uid, ref wires, ref ui, false)) // logging this means that we get a bunch of errors
             return;
 
+        // Starlight-start
+        if (!UI.IsUiOpen((uid, ui), WiresUiKey.Key))
+            return;
+        // Starlight-end
+
         var clientList = new List<ClientWire>();
         foreach (var entry in wires.WiresList)
         {
