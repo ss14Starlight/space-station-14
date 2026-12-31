@@ -12,6 +12,10 @@ public sealed partial class EmitterSystem
     private void OnMapInit(EntityUid uid, EmitterComponent component, ref MapInitEvent args)
         => _pendingEmitterReinitialization.Add(uid);
 
+    /// <summary>
+    /// Reinitializes emitters queued during map loading or explicit state restoration.
+    /// </summary>
+    /// <param name="frameTime">Elapsed time since the previous system update.</param>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -29,9 +33,16 @@ public sealed partial class EmitterSystem
         }
     }
 
+    /// <summary>
+    /// Queues an emitter to have its power-dependent state restored.
+    /// </summary>
+    /// <param name="uid">The emitter to reinitialize.</param>
     public void QueueEmitterReinitialization(EntityUid uid)
         => _pendingEmitterReinitialization.Add(uid);
 
+    /// <summary>
+    /// Queues all emitters to have their power-dependent state restored.
+    /// </summary>
     public void QueueAllEmittersForReinitialization()
     {
         var query = EntityQueryEnumerator<EmitterComponent>();

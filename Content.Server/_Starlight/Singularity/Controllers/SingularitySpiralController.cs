@@ -49,6 +49,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
     private readonly HashSet<EntityUid> _nearbyEntities = new();
     private readonly List<EntityUid> _staleContainmentFields = new();
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         UpdatesAfter.Add(typeof(TileFrictionController));
@@ -70,12 +71,12 @@ internal sealed partial class SingularitySpiralController : VirtualController
         }
         else
         {
-            component.OrbitAnchorEntity = null;
-            component.OrbitAnchor ??= FindLargestNearbyGridCenter(
-                    coordinates.MapId,
-                    coordinates.Position,
-                    component.WhiteHoleOrbitRadius)
-                ?? coordinates.Position;
+            var gridAnchor = FindLargestNearbyGrid(
+                coordinates.MapId,
+                coordinates.Position,
+                component.WhiteHoleOrbitRadius);
+            component.OrbitAnchorEntity = gridAnchor?.Uid;
+            component.OrbitAnchor = gridAnchor?.Position ?? coordinates.Position;
         }
 
         var radialOffset = coordinates.Position - component.OrbitAnchor.Value;
@@ -87,7 +88,8 @@ internal sealed partial class SingularitySpiralController : VirtualController
             component.OrbitDirection = Vector2.Normalize(radialOffset);
         }
 
-        _whiteHole.EnsureWhiteHoleForSingularity(uid);
+        if (TryComp<SingularityComponent>(uid, out var singularity))
+            _whiteHole.EnsureWhiteHoleForSingularity((uid, singularity));
     }
 
     [SubscribeLocalEvent]
@@ -155,6 +157,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
             spiral.ContainmentFieldContacts[args.OtherEntity] = count - 1;
     }
 
+    /// <inheritdoc/>
     public override void UpdateBeforeSolve(bool prediction, float frameTime)
     {
         base.UpdateBeforeSolve(prediction, frameTime);
@@ -204,14 +207,8 @@ internal sealed partial class SingularitySpiralController : VirtualController
 
             _physics.SetLinearDamping(uid, physics, 0f);
 
-            if (spiral.OrbitAnchorEntity is null &&
-                FindNearestPoweredAttractor(coordinates.MapId, coordinates.Position) is { } newAttractor)
-            {
-                spiral.OrbitAnchorEntity = newAttractor.Uid;
-                SetOrbitAnchor(spiral, coordinates.Position, newAttractor.Position);
-            }
-
-            var followAttractor = false;
+            var hasAnchor = false;
+            var followsAttractor = false;
             if (spiral.OrbitAnchorEntity is { } attractorUid &&
                 TryComp<SingularityAttractorComponent>(attractorUid, out _) &&
                 TryComp(attractorUid, out TransformComponent? attractorTransform) &&
@@ -222,19 +219,54 @@ internal sealed partial class SingularitySpiralController : VirtualController
                 if (attractorCoordinates.MapId == coordinates.MapId)
                 {
                     spiral.OrbitAnchor = attractorCoordinates.Position;
-                    followAttractor = true;
+                    hasAnchor = true;
+                    followsAttractor = true;
                 }
             }
 
-            if (!followAttractor && spiral.OrbitAnchorEntity is not null)
+            if (!followsAttractor &&
+                spiral.OrbitAnchorEntity is { } gridUid &&
+                TryGetGridAnchor(gridUid, coordinates.MapId, out var gridPosition))
             {
-                spiral.OrbitAnchorEntity = null;
-                var gridAnchor = FindLargestNearbyGridCenter(
+                if (spiral.OrbitAnchor != gridPosition)
+                    SetOrbitAnchor(spiral, coordinates.Position, gridPosition);
+
+                hasAnchor = true;
+            }
+
+            if (!followsAttractor &&
+                FindNearestPoweredAttractor(coordinates.MapId, coordinates.Position) is { } newAttractor)
+            {
+                if (spiral.OrbitAnchorEntity != newAttractor.Uid)
+                    SetOrbitAnchor(spiral, coordinates.Position, newAttractor.Position);
+                else
+                    spiral.OrbitAnchor = newAttractor.Position;
+
+                spiral.OrbitAnchorEntity = newAttractor.Uid;
+                hasAnchor = true;
+                followsAttractor = true;
+            }
+
+            if (!hasAnchor)
+            {
+                var gridAnchor = FindLargestNearbyGrid(
                     coordinates.MapId,
                     coordinates.Position,
-                    spiral.WhiteHoleOrbitRadius)
-                    ?? coordinates.Position;
-                SetOrbitAnchor(spiral, coordinates.Position, gridAnchor);
+                    spiral.WhiteHoleOrbitRadius);
+                if (gridAnchor is { } selectedGrid)
+                {
+                    if (spiral.OrbitAnchorEntity != selectedGrid.Uid)
+                        SetOrbitAnchor(spiral, coordinates.Position, selectedGrid.Position);
+                    else
+                        spiral.OrbitAnchor = selectedGrid.Position;
+
+                    spiral.OrbitAnchorEntity = selectedGrid.Uid;
+                    hasAnchor = true;
+                }
+                else
+                {
+                    spiral.OrbitAnchorEntity = null;
+                }
             }
 
             if (spiral.OrbitAnchor is not { } orbitAnchor)
@@ -312,6 +344,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
         }
     }
 
+    /// <inheritdoc/>
     public override void UpdateAfterSolve(bool prediction, float frameTime)
     {
         base.UpdateAfterSolve(prediction, frameTime);
@@ -423,21 +456,73 @@ internal sealed partial class SingularitySpiralController : VirtualController
 
     private static void SetOrbitAnchor(SingularitySpiralComponent spiral, Vector2 singularityPosition, Vector2 orbitAnchor)
     {
+        var previousPairDistance = 0f;
+        if (spiral.OrbitAnchor is { } previousAnchor)
+        {
+            var previousOrbitRadius = Vector2.Distance(singularityPosition, previousAnchor);
+            var previousReferenceRadius = spiral.WhiteHoleDistanceReferenceRadius ??
+                                          spiral.InitialOrbitRadius ??
+                                          previousOrbitRadius;
+            if (previousReferenceRadius > 0.0001f && spiral.WhiteHoleOrbitRadius > 0f)
+            {
+                previousPairDistance = previousOrbitRadius +
+                                       previousOrbitRadius * spiral.WhiteHoleOrbitRadius / previousReferenceRadius;
+            }
+        }
+
         spiral.OrbitAnchor = orbitAnchor;
         var radialOffset = singularityPosition - orbitAnchor;
-        if (radialOffset.LengthSquared() <= 0.0001f)
+        var radius = radialOffset.Length();
+        if (radius <= 0.0001f)
             return;
 
-        spiral.InitialOrbitRadius = radialOffset.Length();
-        spiral.WhiteHoleDistanceReferenceRadius = spiral.InitialOrbitRadius;
+        spiral.InitialOrbitRadius ??= radius;
         spiral.OrbitDirection = Vector2.Normalize(radialOffset);
+
+        if (spiral.WhiteHoleOrbitRadius <= 0f)
+            return;
+
+        if (previousPairDistance <= 0f)
+            previousPairDistance = radius + spiral.WhiteHoleOrbitRadius;
+
+        var holeRadius = MathF.Max(previousPairDistance - radius, 0.0001f);
+        spiral.WhiteHoleDistanceReferenceRadius = radius * spiral.WhiteHoleOrbitRadius / holeRadius;
     }
 
-    private Vector2? FindLargestNearbyGridCenter(MapId mapId, Vector2 position, float whiteHoleOrbitRadius)
+    private bool TryGetGridAnchor(EntityUid gridUid, MapId mapId, out Vector2 position)
     {
-        var candidates = new List<(Vector2 Center, float Area, float DistanceSquared)>();
+        if (!TryComp<MapGridComponent>(gridUid, out var grid) ||
+            !TryComp(gridUid, out TransformComponent? gridTransform) ||
+            gridTransform.MapID != mapId)
+        {
+            position = default;
+            return false;
+        }
+
+        var gridSize = grid.LocalAABB.Size;
+        var area = gridSize.X * gridSize.Y;
+        if (!float.IsFinite(area) || area <= 0f)
+        {
+            position = default;
+            return false;
+        }
+
+        var gridCenter = _transform.ToMapCoordinates(new EntityCoordinates(gridUid, grid.LocalAABB.Center));
+        if (gridCenter.MapId != mapId)
+        {
+            position = default;
+            return false;
+        }
+
+        position = gridCenter.Position;
+        return true;
+    }
+
+    private (EntityUid Uid, Vector2 Position)? FindLargestNearbyGrid(MapId mapId, Vector2 position, float whiteHoleOrbitRadius)
+    {
+        var candidates = new List<(EntityUid Uid, Vector2 Center, float Area, float DistanceSquared)>();
         var nearestDistanceSquared = float.PositiveInfinity;
-        Vector2? nearestGridCenter = null;
+        (EntityUid Uid, Vector2 Position)? nearestGrid = null;
         var query = EntityQueryEnumerator<MapGridComponent, TransformComponent>();
 
         while (query.MoveNext(out var gridUid, out var grid, out var gridXform))
@@ -455,33 +540,33 @@ internal sealed partial class SingularitySpiralController : VirtualController
                 continue;
 
             var distanceSquared = Vector2.DistanceSquared(position, gridCenter.Position);
-            candidates.Add((gridCenter.Position, area, distanceSquared));
+            candidates.Add((gridUid, gridCenter.Position, area, distanceSquared));
 
             if (!(distanceSquared < nearestDistanceSquared))
                 continue;
 
             nearestDistanceSquared = distanceSquared;
-            nearestGridCenter = gridCenter.Position;
+            nearestGrid = (gridUid, gridCenter.Position);
         }
 
-        if (nearestGridCenter is null)
+        if (nearestGrid is null)
             return null;
 
         // Use the distance to the estimated pair midpoint instead of a fixed map-wide search radius.
         var pairMidpointSearchRadius = (MathF.Sqrt(nearestDistanceSquared) + whiteHoleOrbitRadius) * 0.5f;
         var searchRadiusSquared = pairMidpointSearchRadius * pairMidpointSearchRadius;
         var largestArea = 0f;
-        Vector2? largestGridCenter = null;
+        (EntityUid Uid, Vector2 Position)? largestGrid = null;
 
-        foreach (var (center, area, distanceSquared) in candidates)
+        foreach (var (uid, center, area, distanceSquared) in candidates)
         {
             if (distanceSquared > searchRadiusSquared || area <= largestArea)
                 continue;
 
             largestArea = area;
-            largestGridCenter = center;
+            largestGrid = (uid, center);
         }
 
-        return largestGridCenter;
+        return largestGrid;
     }
 }

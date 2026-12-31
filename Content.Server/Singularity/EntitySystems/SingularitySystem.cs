@@ -154,7 +154,7 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
 
         comp.AmbientSoundStream = _audio.PlayPvs(comp.AmbientSound, uid)?.Entity;
         UpdateSingularityLevel(uid, comp);
-        _whiteHole.EnsureWhiteHoleForSingularity(uid); // Starlight
+        _whiteHole.EnsureWhiteHoleForSingularity((uid, comp)); // Starlight
     }
 
     /// <summary>
@@ -212,7 +212,7 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     /// <param name="args">The event arguments.</param>
     public void OnConsumedEntity(EntityUid uid, SingularityComponent comp, ref EntityConsumedByEventHorizonEvent args)
     {
-        _whiteHole.EjectConsumedEntity(uid, args.Entity); // Starlight
+        _whiteHole.EjectConsumedEntity((uid, comp), args.Entity); // Starlight
 
         // Don't double count singulo food
         if (HasComp<SinguloFoodComponent>(args.Entity))
@@ -286,25 +286,6 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
             TimeSpan.FromSeconds(consumePeriod),
             updateImmediately: false);
     }
-
-    #region Starlight
-    /// <summary>
-    /// Updates the singularity's drain to match its current level and sector weather.
-    /// </summary>
-    private void UpdateEnergyDrain(EntityUid uid, SingularityComponent comp)
-    {
-        comp.EnergyDrain = comp.Level switch
-        {
-            6 => 40,
-            5 => 30,
-            4 => 20,
-            3 => 10,
-            2 => 5,
-            1 => 1f,
-            _ => 0
-        };
-    }
-    #endregion
 
     /// <summary>
     /// Updates the possible speeds of the singulos random walk when the singularities level changes.

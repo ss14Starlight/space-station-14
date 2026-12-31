@@ -52,6 +52,7 @@
   - type: RandomWalk # To make the singularity move around.
     maxSpeed: 2.5
     minSpeed: 1.875
+    initialFreezeDuration: 10
   - type: SingularityDistortion
     falloffPower: 2.529822
     intensity: 3645

@@ -28,10 +28,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private EntityQuery<ContainmentFieldGeneratorComponent> _genQuery = default!;
 
-    #region Starlight
-    private bool _pendingConnectionRebuild;
-    #endregion
-
     public override void Initialize()
     {
         base.Initialize();
@@ -75,88 +71,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     }
 
     #region Events
-
-    #region Starlight
-    [SubscribeLocalEvent]
-    private void OnStartup(EntityUid uid, ContainmentFieldGeneratorComponent component, ComponentStartup args)
-    {
-        if (component.Enabled)
-            ChangeFieldVisualizer((uid, component));
-
-        QueueConnectionRebuild();
-
-        TryEstablishConnections((uid, component));
-        UpdateConnectedFieldBreachResistanceVisuals((uid, component));
-    }
-    #endregion Starlight
-
-    private void OnMapInit(Entity<ContainmentFieldGeneratorComponent> generator, ref MapInitEvent args)
-    {
-        // Starlight - start
-        OnStartup(generator, generator.Comp, new ComponentStartup());
-        // Starlight - end
-    }
-
-    #region Starlight
-    /// <summary>
-    /// Queues containment fields to be rebuilt on the next update.
-    /// </summary>
-    public void QueueConnectionRebuild()
-    {
-        _pendingConnectionRebuild = true;
-    }
-
-    /// <summary>
-    /// Rebuild the containment field graph from generator state after loading.
-    /// Persisted field entities are deleted and regenerated so they behave like emitted shields.
-    /// </summary>
-    private void ReinitializeContainmentFields()
-    {
-        var genQuery = EntityQueryEnumerator<ContainmentFieldGeneratorComponent>();
-        var genList = new List<(EntityUid, ContainmentFieldGeneratorComponent)>();
-        while (genQuery.MoveNext(out var genUid, out var generator))
-            genList.Add((genUid, generator));
-
-        var fieldEnumerator = EntityQueryEnumerator<ContainmentFieldComponent>();
-        while (fieldEnumerator.MoveNext(out var fieldUid, out _))
-        {
-            QueueDel(fieldUid);
-        }
-
-        foreach (var (genUid, gen) in genList)
-        {
-            gen.Connections.Clear();
-            gen.IsConnected = false;
-
-            var generatorEnt = new Entity<ContainmentFieldGeneratorComponent>(genUid, gen);
-            ChangeFieldVisualizer(generatorEnt);
-            ChangeOnLightVisualizer(generatorEnt);
-            ChangePowerVisualizer(gen.PowerBuffer, generatorEnt);
-        }
-
-        var xformQuery = GetEntityQuery<TransformComponent>();
-        foreach (var (genUid, gen) in genList)
-        {
-            if (!gen.Enabled || gen.PowerBuffer < gen.PowerMinimum)
-                continue;
-
-            if (!xformQuery.TryGetComponent(genUid, out var genXform) || !genXform.Anchored)
-                continue;
-
-            var directions = Enum.GetValues<Direction>().Length;
-            var generatorEnt = new Entity<ContainmentFieldGeneratorComponent>(genUid, gen);
-            for (var i = 0; i < directions - 1; i += 2)
-            {
-                var dir = (Direction) i;
-
-                if (gen.Connections.ContainsKey(dir))
-                    continue;
-
-                TryGenerateFieldConnection(dir, generatorEnt, genXform);
-            }
-        }
-    }
-    #endregion
 
     /// <summary>
     /// A generator receives power from a source colliding with it.
@@ -231,30 +145,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         _popupSystem.PopupEntity(Loc.GetString("comp-containment-turned-on"), generator);
     }
 
-    #region Starlight
-    private void TryEstablishConnections(Entity<ContainmentFieldGeneratorComponent> generator)
-    {
-        var (uid, component) = generator;
-
-        if (!component.Enabled || component.PowerBuffer < component.PowerMinimum)
-            return;
-
-        if (!TryComp(uid, out TransformComponent? genXform) || !genXform.Anchored)
-            return;
-
-        var directions = Enum.GetValues<Direction>().Length;
-        for (var i = 0; i < directions - 1; i += 2)
-        {
-            var dir = (Direction) i;
-
-            if (component.Connections.ContainsKey(dir))
-                continue;
-
-            TryGenerateFieldConnection(dir, generator, genXform);
-        }
-    }
-    #endregion
-
     private void TurnOff(Entity<ContainmentFieldGeneratorComponent> generator)
     {
         generator.Comp.Enabled = false;
@@ -282,6 +172,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         var (uid, component) = generator;
         var anyFieldsRemoved = false;
 
+        // Starlight-start
         var connectionSnapshot = new List<KeyValuePair<Direction, (Entity<ContainmentFieldGeneratorComponent>, List<EntityUid>)>>(component.Connections);
         foreach (var (direction, (otherGen, fields)) in connectionSnapshot)
         {
@@ -328,6 +219,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
 
         _adminLogger.Add(LogType.FieldGeneration, LogImpact.Medium, $"{ToPrettyString(uid)} lost field connections"); // Ideally LogImpact would depend on if there is a singulo nearby
     }
+    // Starlight-end
 
     #endregion
 
@@ -337,6 +229,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     /// Stores power in the generator. If it hits the threshold, it tries to establish a connection.
     /// </summary>
     /// <param name="power">The power that this generator received from the collision in <see cref="HandleGeneratorCollide"/></param>
+    /// <param name="generator">The generator receiving the power.</param>
     public void ReceivePower(int power, Entity<ContainmentFieldGeneratorComponent> generator)
     {
         var component = generator.Comp;
@@ -362,6 +255,11 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         UpdateConnectedFieldBreachResistanceVisuals(generator); // Starlight
     }
 
+    /// <summary>
+    /// Removes stored power and disconnects fields when neither connected generator can sustain them.
+    /// </summary>
+    /// <param name="generator">The generator losing power.</param>
+    /// <param name="power">The amount of power to remove.</param>
     public void LosePower(Entity<ContainmentFieldGeneratorComponent> generator, int power)
     {
         var component = generator.Comp;
@@ -408,11 +306,14 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         // Starlight - start
         foreach (var result in rayCastResults)
         {
-            if (HasComp<ContainmentFieldGeneratorComponent>(result.HitEntity))
-            {
-                closestResult = result;
+            if (HasComp<ContainmentFieldComponent>(result.HitEntity))
+                continue;
+
+            if (!HasComp<ContainmentFieldGeneratorComponent>(result.HitEntity))
                 break;
-            }
+
+            closestResult = result;
+            break;
         }
         // Starlight - end
         if (closestResult == null)
@@ -454,26 +355,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         _popupSystem.PopupEntity(Loc.GetString("comp-containment-connected"), generator);
         return true;
     }
-
-    #region Starlight
-    private static bool IsBreachResistant(ContainmentFieldGeneratorComponent component)
-    {
-        return component.IsConnected && component.PowerBuffer * 2 >= ContainmentFieldGeneratorComponent.MaxPowerBuffer;
-    }
-
-    private void UpdateConnectedFieldBreachResistanceVisuals(Entity<ContainmentFieldGeneratorComponent> generator)
-    {
-        var isResistant = IsBreachResistant(generator.Comp);
-
-        foreach (var (_, (_, fields)) in generator.Comp.Connections)
-        {
-            foreach (var field in fields)
-            {
-                _visualizer.SetData(field, ContainmentFieldVisuals.BreachResistant, isResistant);
-            }
-        }
-    }
-    #endregion
 
     /// <summary>
     /// Spawns fields between two generators if the <see cref="TryGenerateFieldConnection"/> finds two generators to connect.
@@ -536,21 +417,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         if (_light.TryGetLight(generator, out var pointLightComponent))
         {
             _light.SetEnabled(generator, generator.Comp.Connections.Count > 0, pointLightComponent);
-        }
-    }
-
-    /// <summary>
-    /// Checks to see if this or the other gens connected to a new grid. If they did, remove connection.
-    /// </summary>
-    public void GridCheck(Entity<ContainmentFieldGeneratorComponent> generator)
-    {
-        foreach (var (_, generators) in generator.Comp.Connections)
-        {
-            var gen1ParentGrid = Transform(generator).ParentUid;
-            var gent2ParentGrid = Transform(generators.Item1).ParentUid;
-
-            if (gen1ParentGrid != gent2ParentGrid)
-                RemoveConnections(generator);
         }
     }
 

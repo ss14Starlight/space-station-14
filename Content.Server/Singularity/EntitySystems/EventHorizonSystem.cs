@@ -129,7 +129,8 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
         // Starlight - start
         // If this is a mind entity, redirect to white hole as before
         if (HasComp<MindContainerComponent>(morsel)
-            && _whiteHole.TrySendMindEntityToLinkedWhiteHole(hungry, morsel))
+            && TryComp<SingularityComponent>(hungry, out var singularity)
+            && _whiteHole.TrySendMindEntityToLinkedWhiteHole((hungry, singularity), morsel))
         {
             _adminLogger.Add(LogType.EntityDelete, LogImpact.High,
                 $"{ToPrettyString(morsel):player} entered the event horizon of {ToPrettyString(hungry)} and was redirected through the linked white hole");
@@ -365,6 +366,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// <summary>
     /// Sets how often an event horizon consumes nearby entities and tiles.
     /// </summary>
+    /// <param name="uid">The event horizon to update.</param>
+    /// <param name="value">The time between consumption waves.</param>
+    /// <param name="updateImmediately">Whether to run a wave if the updated deadline is overdue.</param>
+    /// <param name="eventHorizon">The event horizon component, if already available.</param>
     public void SetConsumePeriod(
         EntityUid uid,
         TimeSpan value,

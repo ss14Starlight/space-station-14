@@ -30,7 +30,6 @@ public sealed partial class ParticleAcceleratorSystem
         SubscribeLocalEvent<ParticleAcceleratorControlBoxComponent, MultipartMachineAssemblyStateChanged>(OnMachineAssembledChanged);
     }
 
-    #region Starlight
     [SubscribeLocalEvent]
     private void OnControlBoxStartup(Entity<ParticleAcceleratorControlBoxComponent> ent, ref ComponentStartup args)
     {
@@ -59,7 +58,6 @@ public sealed partial class ParticleAcceleratorSystem
             UpdateUI(uid, ent.Comp);
         }
     }
-    #endregion
 
     public override void Update(float frameTime)
     {

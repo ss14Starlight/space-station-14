@@ -12,15 +12,6 @@ public sealed partial class DeviceListSystem
         foreach (var list in new List<EntityUid>(component.DeviceLists))
             OnDeviceShutdown(list, (uid, component));
 
-        var listQuery = AllEntityQuery<DeviceListComponent>();
-        while (listQuery.MoveNext(out var listUid, out var deviceList))
-        {
-            if (!deviceList.Devices.Remove(uid))
-                continue;
-
-            Dirty(listUid, deviceList);
-        }
-
         component.DeviceLists.Clear();
     }
 

@@ -141,7 +141,11 @@ namespace Content.Server.Singularity.EntitySystems
         public void SwitchOff(EntityUid uid, EmitterComponent component)
         {
             CancelUnpoweredAlert(uid); // Starlight
-            component.IsOn = false;
+            if (component.IsOn)
+            {
+                component.IsOn = false;
+                Dirty(uid, component);
+            }
             if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
                 powerConsumer.DrawRate = 1; // this needs to be not 0 so that the visuals still work.
             if (TryComp<ApcPowerReceiverComponent>(uid, out var apcReceiver))
@@ -152,7 +156,11 @@ namespace Content.Server.Singularity.EntitySystems
 
         public void SwitchOn(EntityUid uid, EmitterComponent component)
         {
-            component.IsOn = true;
+            if (!component.IsOn)
+            {
+                component.IsOn = true;
+                Dirty(uid, component);
+            }
             if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
                 powerConsumer.DrawRate = component.PowerUseActive;
             if (TryComp<ApcPowerReceiverComponent>(uid, out var apcReceiver))
@@ -174,6 +182,7 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = false;
+            Dirty(uid, component);
             UpdateAmbience(uid, component); // Starlight
 
             ScheduleUnpoweredAlert(uid, component); // Starlight
@@ -195,6 +204,7 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = true;
+            Dirty(uid, component);
             UpdateAmbience(uid, component); // Starlight
 
             component.FireShotCounter = 0;

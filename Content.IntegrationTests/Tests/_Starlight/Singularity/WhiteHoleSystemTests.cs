@@ -10,6 +10,7 @@ using Content.Shared.Singularity.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Starlight.Singularity;
@@ -20,6 +21,9 @@ public sealed class WhiteHoleSystemTests : GameTest
     private static readonly EntProtoId SingularityGeneratorPrototype = "SingularityGenerator";
     private static readonly EntProtoId EngineGeneratedSingularityPrototype = "SingularityEngineGenerated";
 
+    /// <summary>
+    /// Verifies that a singularity and its linked white hole are deleted on contact.
+    /// </summary>
     [Test]
     public async Task SingularityAndWhiteHoleAreDeletedOnContact()
     {
@@ -61,6 +65,9 @@ public sealed class WhiteHoleSystemTests : GameTest
         });
     }
 
+    /// <summary>
+    /// Verifies that a generated singularity spirals around its local white hole.
+    /// </summary>
     [Test]
     public async Task GeneratorSingularitySpiralsAroundItsLocalWhiteHole()
     {
@@ -121,6 +128,128 @@ public sealed class WhiteHoleSystemTests : GameTest
         Assert.That(Vector2.Distance(whiteHolePosition, expectedWhiteHolePosition), Is.LessThan(0.001f));
     }
 
+    /// <summary>
+    /// Verifies that an existing fixed white hole stays in place during periodic pair validation.
+    /// </summary>
+    [Test]
+    public async Task FixedWhiteHoleRemainsFixedDuringPairValidation()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+        EntityUid singularity = default;
+        EntityUid whiteHole = default;
+        var fixedPosition = new Vector2(-100f, 0f);
+
+        await server.WaitAssertion(() =>
+        {
+            singularity = server.EntMan.Spawn(
+                EngineGeneratedSingularityPrototype,
+                new MapCoordinates(new Vector2(100f, 0f), map.MapId));
+        });
+
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var query = server.EntMan.EntityQueryEnumerator<WhiteHoleComponent>();
+            while (query.MoveNext(out var uid, out var component))
+            {
+                if (component.LinkedSingularity != singularity)
+                    continue;
+
+                whiteHole = uid;
+                component.FollowSingularity = false;
+                server.System<SharedTransformSystem>().SetMapCoordinates(
+                    uid,
+                    new MapCoordinates(fixedPosition, map.MapId));
+                break;
+            }
+
+            Assert.That(whiteHole, Is.Not.EqualTo(default(EntityUid)));
+        });
+
+        await Pair.RunTicksSync(70);
+
+        await server.WaitAssertion(() =>
+        {
+            var component = server.EntMan.GetComponent<WhiteHoleComponent>(whiteHole);
+            var position = server.System<SharedTransformSystem>().GetMapCoordinates(whiteHole).Position;
+
+            Assert.That(component.FollowSingularity, Is.False);
+            Assert.That(Vector2.Distance(position, fixedPosition), Is.LessThan(0.001f));
+        });
+    }
+
+    /// <summary>
+    /// Verifies that a grid-based orbit anchor follows grid movement without changing pair separation.
+    /// </summary>
+    [Test]
+    public async Task GridOrbitAnchorTracksGridMovement()
+    {
+        var server = Pair.Server;
+        var map = await Pair.CreateTestMap();
+        EntityUid singularity = default;
+        EntityUid whiteHole = default;
+        var initialPairDistance = 0f;
+
+        await server.WaitAssertion(() =>
+        {
+            singularity = server.EntMan.Spawn(
+                EngineGeneratedSingularityPrototype,
+                new MapCoordinates(new Vector2(100f, 0f), map.MapId));
+        });
+
+        await Pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var spiral = server.EntMan.GetComponent<SingularitySpiralComponent>(singularity);
+            Assert.That(spiral.OrbitAnchorEntity, Is.EqualTo(map.Grid.Owner));
+
+            var query = server.EntMan.EntityQueryEnumerator<WhiteHoleComponent>();
+            while (query.MoveNext(out var uid, out var component))
+            {
+                if (component.LinkedSingularity != singularity)
+                    continue;
+
+                whiteHole = uid;
+                break;
+            }
+
+            Assert.That(whiteHole, Is.Not.EqualTo(default(EntityUid)));
+
+            var transform = server.System<SharedTransformSystem>();
+            initialPairDistance = Vector2.Distance(
+                transform.GetMapCoordinates(singularity).Position,
+                transform.GetMapCoordinates(whiteHole).Position);
+
+            var gridPosition = transform.GetMapCoordinates(map.Grid.Owner).Position;
+            transform.SetMapCoordinates(
+                map.Grid.Owner,
+                new MapCoordinates(gridPosition + new Vector2(10f, 5f), map.MapId));
+        });
+
+        await Pair.RunTicksSync(1);
+
+        await server.WaitAssertion(() =>
+        {
+            var transform = server.System<SharedTransformSystem>();
+            var grid = server.EntMan.GetComponent<MapGridComponent>(map.Grid.Owner);
+            var expectedAnchor = transform.ToMapCoordinates(
+                new EntityCoordinates(map.Grid.Owner, grid.LocalAABB.Center)).Position;
+            var spiral = server.EntMan.GetComponent<SingularitySpiralComponent>(singularity);
+            var pairDistance = Vector2.Distance(
+                transform.GetMapCoordinates(singularity).Position,
+                transform.GetMapCoordinates(whiteHole).Position);
+
+            Assert.That(Vector2.Distance(spiral.OrbitAnchor!.Value, expectedAnchor), Is.LessThan(0.001f));
+            Assert.That(pairDistance, Is.EqualTo(initialPairDistance).Within(1f));
+        });
+    }
+
+    /// <summary>
+    /// Verifies the level scaling of the annihilation explosion intensity.
+    /// </summary>
     [Test]
     public async Task AnnihilationIntensityIsThirtyPercentAboveTheGasTankExplosionCap()
     {
@@ -157,6 +286,9 @@ public sealed class WhiteHoleSystemTests : GameTest
         });
     }
 
+    /// <summary>
+    /// Verifies the singularity generator's default local-orbit prototype.
+    /// </summary>
     [Test]
     public async Task SingularityGeneratorDefaultsToTheLocalOrbitPrototype()
     {

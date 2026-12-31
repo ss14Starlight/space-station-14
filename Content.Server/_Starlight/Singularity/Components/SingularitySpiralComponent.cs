@@ -26,6 +26,9 @@ public sealed partial class SingularitySpiralComponent : Component
     /// </summary>
     [DataField] public Vector2? OrbitAnchor;
 
+    /// <summary>
+    /// The powered attractor or grid currently used as the orbit anchor.
+    /// </summary>
     public EntityUid? OrbitAnchorEntity;
 
     /// <summary>
@@ -33,6 +36,9 @@ public sealed partial class SingularitySpiralComponent : Component
     /// </summary>
     [DataField] public float? InitialOrbitRadius;
 
+    /// <summary>
+    /// Reference radius used to scale the linked white hole's distance from the orbit anchor.
+    /// </summary>
     public float? WhiteHoleDistanceReferenceRadius;
 
     /// <summary>
@@ -40,8 +46,23 @@ public sealed partial class SingularitySpiralComponent : Component
     /// </summary>
     [DataField] public Vector2 OrbitDirection = Vector2.UnitX;
 
+    /// <summary>
+    /// Active hard-fixture contacts with containment fields, counted per entity.
+    /// </summary>
     public Dictionary<EntityUid, int> ContainmentFieldContacts = new();
+
+    /// <summary>
+    /// The strongest pending containment-field bounce normal for the current physics step.
+    /// </summary>
     public Vector2 PendingContainmentBounceNormal;
+
+    /// <summary>
+    /// The strongest pending approach speed for the current physics step.
+    /// </summary>
     public float PendingContainmentApproachSpeed;
+
+    /// <summary>
+    /// Restitution associated with the strongest pending containment-field bounce.
+    /// </summary>
     public float PendingContainmentBounceRestitution;
 }

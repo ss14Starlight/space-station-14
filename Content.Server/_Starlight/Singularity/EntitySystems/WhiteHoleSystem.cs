@@ -61,11 +61,13 @@ public sealed partial class WhiteHoleSystem : VirtualController
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private IRobustRandom _random = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
     }
 
+    /// <inheritdoc/>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -126,6 +128,7 @@ public sealed partial class WhiteHoleSystem : VirtualController
         EnsureAllSingularityPairs();
     }
 
+    /// <inheritdoc/>
     public override void UpdateAfterSolve(bool prediction, float frameTime)
     {
         base.UpdateAfterSolve(prediction, frameTime);
@@ -175,20 +178,25 @@ public sealed partial class WhiteHoleSystem : VirtualController
     private void EnsureAllSingularityPairs()
     {
         var singularityQuery = EntityQueryEnumerator<SingularityComponent>();
-        while (singularityQuery.MoveNext(out var singularityUid, out _))
+        while (singularityQuery.MoveNext(out var singularityUid, out var singularity))
         {
             if (_entityManager.IsQueuedForDeletion(singularityUid))
                 continue;
 
-            EnsureWhiteHoleForSingularity(singularityUid);
+            EnsureWhiteHoleForSingularity((singularityUid, singularity));
         }
     }
 
     /// <summary>
     /// Ensures a white hole exists for this singularity.
     /// </summary>
-    public void EnsureWhiteHoleForSingularity(EntityUid uid)
+    /// <param name="singularity">The singularity to pair with a white hole.</param>
+    public void EnsureWhiteHoleForSingularity(Entity<SingularityComponent?> singularity)
     {
+        if (!Resolve(singularity.Owner, ref singularity.Comp))
+            return;
+
+        var uid = singularity.Owner;
         if (_entityManager.IsQueuedForDeletion(uid))
             return;
 
@@ -222,7 +230,10 @@ public sealed partial class WhiteHoleSystem : VirtualController
 
             // Link them together
             if (TryComp<WhiteHoleComponent>(whiteHole, out var hole))
+            {
                 hole.LinkedSingularity = uid;
+                hole.FollowSingularity = true;
+            }
         }
         else
         {
@@ -239,28 +250,33 @@ public sealed partial class WhiteHoleSystem : VirtualController
 
         if (TryComp<WhiteHoleComponent>(whiteHole, out var link))
         {
-            link.FollowSingularity = true;
-            _transformSystem.SetMapCoordinates(whiteHole, whiteHoleCoords);
+            if (link.FollowSingularity)
+                _transformSystem.SetMapCoordinates(whiteHole, whiteHoleCoords);
         }
 
-        if (TryComp<SingularityComponent>(uid, out var singularity))
+        if (TryComp<SingularityComponent>(uid, out var singularityComponent))
         {
             if (TryComp<AppearanceComponent>(whiteHole, out var appearance))
-                _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularity.Level, appearance);
+                _appearance.SetData(whiteHole, SingularityAppearanceKeys.Singularity, singularityComponent.Level, appearance);
 
             SetWhiteHoleRadiationIntensity(
                 whiteHole,
-                singularity.Level * singularity.RadsPerLevel * WhiteHoleRadiationScale);
+                singularityComponent.Level * singularityComponent.RadsPerLevel * WhiteHoleRadiationScale);
 
             if (TryComp<GravityWellComponent>(whiteHole, out var gravityWell))
             {
-                gravityWell.MaxRange = SharedSingularitySystem.BaseGravityWellRadius * (singularity.Level + 1);
-                gravityWell.BaseRadialAcceleration = -SharedSingularitySystem.BaseGravityWellAcceleration * singularity.Level;
+                gravityWell.MaxRange = SharedSingularitySystem.BaseGravityWellRadius * (singularityComponent.Level + 1);
+                gravityWell.BaseRadialAcceleration = -SharedSingularitySystem.BaseGravityWellAcceleration * singularityComponent.Level;
                 gravityWell.BaseTangentialAcceleration = 0f;
             }
 
             if (HasComp<SingularityDistortionComponent>(whiteHole))
-                RaiseLocalEvent(whiteHole, new SingularityLevelChangedEvent(singularity.Level, singularity.Level, singularity));
+                RaiseLocalEvent(
+                    whiteHole,
+                    new SingularityLevelChangedEvent(
+                        singularityComponent.Level,
+                        singularityComponent.Level,
+                        singularityComponent));
         }
     }
 
@@ -383,8 +399,14 @@ public sealed partial class WhiteHoleSystem : VirtualController
     /// <summary>
     /// Ejects consumed entities from the white hole.
     /// </summary>
-    public void EjectConsumedEntity(EntityUid singularityUid, EntityUid consumedEntity)
+    /// <param name="singularity">The singularity whose linked white hole ejects the entity.</param>
+    /// <param name="consumedEntity">The entity consumed by the singularity.</param>
+    public void EjectConsumedEntity(Entity<SingularityComponent?> singularity, EntityUid consumedEntity)
     {
+        if (!Resolve(singularity.Owner, ref singularity.Comp))
+            return;
+
+        var singularityUid = singularity.Owner;
         if (HasComp<SpecialRespawnComponent>(consumedEntity) ||
             HasComp<MindContainerComponent>(consumedEntity) ||
             !HasComp<ItemComponent>(consumedEntity) ||
@@ -423,11 +445,16 @@ public sealed partial class WhiteHoleSystem : VirtualController
     /// <summary>
     /// Sends a mind-bearing entity through the linked white hole instead of deleting it.
     /// </summary>
-    public bool TrySendMindEntityToLinkedWhiteHole(EntityUid singularityUid, EntityUid entity)
+    /// <param name="singularity">The singularity whose linked white hole receives the entity.</param>
+    /// <param name="entity">The mind-bearing entity to send through the white hole.</param>
+    /// <returns>Whether the entity was sent through a linked white hole.</returns>
+    public bool TrySendMindEntityToLinkedWhiteHole(Entity<SingularityComponent?> singularity, EntityUid entity)
     {
-        if (!HasComp<MindContainerComponent>(entity))
+        if (!Resolve(singularity.Owner, ref singularity.Comp) ||
+            !HasComp<MindContainerComponent>(entity))
             return false;
 
+        var singularityUid = singularity.Owner;
         if (!TryGetLinkedWhiteHole(singularityUid, out var wholeUid))
             return false;
 

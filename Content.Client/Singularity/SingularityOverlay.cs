@@ -47,7 +47,6 @@ namespace Content.Client.Singularity
         private readonly Vector2[] _positions = new Vector2[MaxCount];
         private readonly float[] _intensities = new float[MaxCount];
         private readonly float[] _falloffPowers = new float[MaxCount];
-        private readonly float[] _distortionDirections = new float[MaxCount]; // Starlight
         private int _count = 0;
 
         protected override bool BeforeDraw(in OverlayDrawArgs args)

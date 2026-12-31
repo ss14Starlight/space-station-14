@@ -17,6 +17,7 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
     {
         base.Initialize();
         SubscribeLocalEvent<DeviceListComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<DeviceListComponent, MapInitEvent>(OnDeviceListMapInit);
         SubscribeLocalEvent<DeviceListComponent, BeforeBroadcastAttemptEvent>(OnBeforeBroadcast);
         SubscribeLocalEvent<DeviceListComponent, BeforePacketSentEvent>(OnBeforePacketSent);
         SubscribeLocalEvent<BeforeSerializationEvent>(OnMapSave);
@@ -38,6 +39,15 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
                 comp.DeviceLists.Remove(uid);
         }
         component.Devices.Clear();
+    }
+
+    private void OnDeviceListMapInit(EntityUid uid, DeviceListComponent component, ref MapInitEvent args)
+    {
+        foreach (var device in component.Devices)
+        {
+            if (_deviceNetworkQuery.TryGetComponent(device, out var deviceComponent))
+                deviceComponent.DeviceLists.Add(uid);
+        }
     }
 
     /// <summary>
@@ -115,6 +125,9 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
             args.Cancel();
     }
 
+    /// <summary>
+    /// Removes a device from one of its linked lists when it shuts down.
+    /// </summary>
     public void OnDeviceShutdown(Entity<DeviceListComponent?> list, Entity<DeviceNetworkComponent> device)
     {
         device.Comp.DeviceLists.Remove(list.Owner);

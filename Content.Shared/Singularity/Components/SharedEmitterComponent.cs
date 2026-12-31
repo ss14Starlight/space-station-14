@@ -12,11 +12,15 @@ public sealed partial class EmitterComponent : Component
 {
     public CancellationTokenSource? TimerCancel;
 
-    // whether the power switch is in "on"
+    /// <summary>
+    /// Whether the power switch is on.
+    /// </summary>
     [DataField, AutoNetworkedField] // Starlight
     public bool IsOn; // Starlight
 
-    // Whether the power switch is on AND the machine has enough power (so is actively firing)
+    /// <summary>
+    /// Whether the emitter is on and has enough power to fire.
+    /// </summary>
     [AutoNetworkedField] // Starlight
     public bool IsPowered; // Starlight
 
@@ -32,6 +36,9 @@ public sealed partial class EmitterComponent : Component
     [DataField, AutoNetworkedField]
     public EntProtoId BoltType = "EmitterBolt";
 
+    /// <summary>
+    /// Entity types that may be selected as the emitter's projectile.
+    /// </summary>
     [DataField]
     public List<EntProtoId> SelectableTypes = new();
 
