@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Kiloton) Added one of each scooter and wheelchair type.
-    type: Add
-  id: 411488
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Kiloton) Added a ATV to a new garage type area near cargo.
     type: Add
   id: 411489
@@ -2799,4 +2792,11 @@ Entries:
   id: 411887
   time: '2026-12-31T23:32:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8079
+- author: Rinary
+  changes:
+  - message: Fixed bug when drinks won't count in railroad metabolize task if they have vomit effect.
+    type: Fix
+  id: 411888
+  time: '2026-12-31T23:58:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8082
 Order: -1
