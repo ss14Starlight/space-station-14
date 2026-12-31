@@ -275,6 +275,9 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     {
         UpdateEnergyDrain(uid, comp); // Starlight
 
+        if (!TryComp<EventHorizonComponent>(uid, out _))
+            return;
+
         var sizeFraction = Math.Clamp(
             (args.NewValue - 1f) / (MaxSingularityLevel - 1f),
             0f,
