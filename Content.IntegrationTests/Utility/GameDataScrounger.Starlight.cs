@@ -43,14 +43,12 @@ public static partial class GameDataScrounger
         => TryGetVariants(node, out var values) ? values.Children[variant] : node;
 
     private static List<string> GetParents(YamlNode? parent)
-    {
-        return parent switch
+        => parent switch
         {
             null => new(),
             YamlSequenceNode parents => parents.Children.Select(x => x.AsString()).ToList(),
             _ => [parent.AsString()],
         };
-    }
 
     private static void IndexVariants(EntityMetadata entity, YamlNode id, YamlNode? parent)
     {
@@ -138,7 +136,7 @@ public static partial class GameDataScrounger
             }
             else
             {
-                isAbstract = setsAbstract ?? partialOnly && !ids.Contains(id);
+                isAbstract = setsAbstract ?? (partialOnly && !ids.Contains(id));
             }
 
             if (isAbstract)
