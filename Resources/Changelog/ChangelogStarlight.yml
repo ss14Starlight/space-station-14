@@ -1,69 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Added a docuprinter, bookshelf and more space to gen pop island room.
-    type: Add
-  id: 411477
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Added plant analyzer to gen pop island.
-    type: Add
-  id: 411478
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Removed a extremely remote security intercom that basically gave away a free security comms key.
-    type: Remove
-  id: 411479
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Changed duty officer spawn prototype from 2 round start to 2 round start and 1 mid join allowing for 3 total duty officers.
-    type: Tweak
-  id: 411480
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Changed a bunch of the APCS to be named using the setup button.
-    type: Tweak
-  id: 411481
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Changed evac shuttle to have shuttle windows instead of reinforced windows.
-    type: Tweak
-  id: 411482
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Changed turnstiles firelocks to edge firelocks.
-    type: Tweak
-  id: 411483
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Fixed freezer air scrubber.
-    type: Fix
-  id: 411484
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Fixed the IAA apc being xenoborg for some reason.
-    type: Fix
-  id: 411485
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Oasis) Fixed gen pop island firelocks.
     type: Fix
   id: 411486
@@ -2799,4 +2736,67 @@ Entries:
   id: 411876
   time: '2026-12-31T05:57:18.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8066
+- author: Rinary
+  changes:
+  - message: Added Starlight Contributors list, so now you can know who supports Starlight Development.
+    type: Add
+  id: 411877
+  time: '2026-12-31T10:29:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8073
+- author: Mack
+  changes:
+  - message: You can now draw your own signature in the character editor.
+    type: Add
+  id: 411878
+  time: '2026-12-31T10:49:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7901
+- author: Mack
+  changes:
+  - message: You can view someones signature in the Character Records computer.
+    type: Tweak
+  id: 411879
+  time: '2026-12-31T10:49:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7901
+- author: Mack
+  changes:
+  - message: The Cybersun Pen can now copy signatures off documents.
+    type: Tweak
+  id: 411880
+  time: '2026-12-31T10:49:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7901
+- author: Mack
+  changes:
+  - message: Documents edited by a Cybersun Pen will have "Hardlight Residue" that can be detected by a forensic scanner.
+    type: Tweak
+  id: 411881
+  time: '2026-12-31T10:49:45.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/7901
+- author: WNP78
+  changes:
+  - message: Stackable materials spawned from chemical reactions now auto-stack.
+    type: Tweak
+  id: 411882
+  time: '2026-12-31T11:16:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8070
+- author: WNP78
+  changes:
+  - message: Plumbing reactors now actually drop items that were spawned by their reactions.
+    type: Fix
+  id: 411883
+  time: '2026-12-31T11:16:16.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8070
+- author: Conflee & SirLutz
+  changes:
+  - message: Added Sprites for Colossus Healthchange code, enjoy witnessing the Colossus crumbling!.
+    type: Add
+  id: 411884
+  time: '2026-12-31T11:47:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8029
+- author: SirLutz
+  changes:
+  - message: Supermatter now activates when hit by projectiles such as emitter bolts and bullets.
+    type: Add
+  id: 411885
+  time: '2026-12-31T12:27:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8075
 Order: -1
