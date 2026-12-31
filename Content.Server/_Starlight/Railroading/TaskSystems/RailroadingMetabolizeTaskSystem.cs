@@ -22,23 +22,35 @@ public sealed partial class RailroadingMetabolizeTaskSystem : EntitySystem
         SubscribeLocalEvent<RailroadMetabolizeTaskComponent, CollectObjectiveInfoEvent>(OnCollectObjectiveInfo);
 
         SubscribeLocalEvent<RailroadMetabolizerWatcherComponent, RailroadingReagentMetabolizedEvent>(OnMetabolized);
+        SubscribeLocalEvent<RailroadMetabolizerWatcherComponent, RailroadingReagentsIngestedEvent>(OnIngested);
     }
 
     private void OnMetabolized(Entity<RailroadMetabolizerWatcherComponent> ent, ref RailroadingReagentMetabolizedEvent args)
+        => AddProgress(ent, [args.Reagent], false);
+
+    private void OnIngested(Entity<RailroadMetabolizerWatcherComponent> ent, ref RailroadingReagentsIngestedEvent args)
+        => AddProgress(ent, args.Solution.Contents, true);
+
+    private void AddProgress(Entity<RailroadMetabolizerWatcherComponent> ent, List<ReagentQuantity> reagents, bool ingested)
     {
         if (!TryComp<RailroadableComponent>(ent, out var railroadable)
             || railroadable.ActiveCard is null
-            || !TryComp<RailroadMetabolizeTaskComponent>(railroadable.ActiveCard, out var task))
+            || !TryComp<RailroadMetabolizeTaskComponent>(railroadable.ActiveCard, out var task)
+            || task.CountOnIngestion != ingested)
             return;
 
-        var reagent = args.Reagent.Reagent;
-        if (!task.Reagents.Any(x => x.Reagent == reagent))
-            return;
+        var changed = false;
+        foreach (var (reagent, quantity) in reagents)
+        {
+            if (!task.Reagents.Any(x => x.Reagent == reagent))
+                continue;
 
-        if (task.MetabolizedReagents.TryGetValue(reagent.Prototype, out var current))
-            task.MetabolizedReagents[reagent.Prototype] = current + args.Reagent.Quantity;
-        else
-            task.MetabolizedReagents[reagent.Prototype] = args.Reagent.Quantity;
+            task.MetabolizedReagents[reagent.Prototype] = task.MetabolizedReagents.GetValueOrDefault(reagent.Prototype) + quantity;
+            changed = true;
+        }
+
+        if (!changed)
+            return;
 
         if (task.Reagents.All(x => task.MetabolizedReagents.TryGetValue(x.Reagent.Prototype, out var quantity) && quantity >= x.Quantity))
         {
