@@ -26,6 +26,8 @@
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
         - id: HudModuleShowInorganicHealthBars
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -64,6 +66,8 @@
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
         - id: HudModuleShowInorganicHealthBars
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -107,6 +111,8 @@
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
         - id: HudModuleShowInorganicHealthBars
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -140,6 +146,8 @@
     sprite: _Starlight/Clothing/Eyes/Hud/assistantpatch.rsi
   - type: ShowJobIcons
   - type: ShowAccess
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
 
 - type: entity
   parent: [ClothingEyesModularHudPatch, BaseRestrictedContraband]
@@ -154,6 +162,8 @@
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -273,6 +283,8 @@
         - id: HudModuleShowJobIcons
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowIdAccess
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: EyeProtection
     protectionTime: 5
 
