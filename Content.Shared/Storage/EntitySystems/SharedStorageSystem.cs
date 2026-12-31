@@ -902,7 +902,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         // Validate the source storage
         if (!TryGetStorageLocation(itemEnt, out var container, out _, out _) ||
-            !ValidateInput(args, GetNetEntity(container.Owner), out var sourcePlayer, out _))
+            !ValidateInput(args, GetNetEntity(container.Owner), out var sourcePlayer, out _) ||
+            !ValidateInput(args, msg.StorageEnt, out _, out _))
         {
             return;
         }
