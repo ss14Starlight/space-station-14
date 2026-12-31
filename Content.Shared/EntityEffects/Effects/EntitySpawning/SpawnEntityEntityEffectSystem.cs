@@ -1,4 +1,5 @@
-﻿using Robust.Shared.Network;
+﻿using Content.Shared.Chemistry.Components.SolutionManager;
+using Robust.Shared.Network;
 
 namespace Content.Shared.EntityEffects.Effects.EntitySpawning;
 
@@ -15,6 +16,15 @@ public sealed partial class SpawnEntityEntityEffectSystem : EntityEffectSystem<T
     {
         var quantity = args.Effect.Number * (int)Math.Floor(args.Scale);
         var proto = args.Effect.Entity;
+
+        // Starlight-start
+        // Prevents items from getting stuck inside plumbing reactors
+        if (TryComp(entity, out ContainedSolutionComponent? contained) && TryComp(contained.Container, out TransformComponent? containerTransform))
+        {
+            entity = new(contained.Container, containerTransform);
+        }
+
+        // Starlight-end
 
         if (args.Effect.Predicted)
         {
