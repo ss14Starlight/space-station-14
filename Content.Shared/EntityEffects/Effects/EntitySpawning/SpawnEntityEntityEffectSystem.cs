@@ -24,7 +24,9 @@ public sealed partial class SpawnEntityEntityEffectSystem : EntityEffectSystem<T
             entity = new(contained.Container, containerTransform);
         }
 
-        // Starlight-end
+        // Prevents items from getting stuck inside plumbing reactors
+        if (TryComp(entity, out ContainedSolutionComponent? contained) && TryComp(contained.Container, out TransformComponent? containerTransform))
+            entity = new(contained.Container, containerTransform);
 
         if (args.Effect.Predicted)
         {
