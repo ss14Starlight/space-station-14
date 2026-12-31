@@ -1635,3 +1635,240 @@
       blobDrawProb: .66
       radius: 16
       floorPlacements: 90
+
+- type: spaceBiome
+  id: BaseBiome
+  priority: 0
+  noiseRanges:
+    BiomeBaseMask:
+      - 0.4,1
+  debrisEntityTable: BaseSpaceMobTable
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: FrozenCrystalBiome
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 0,2
+  debrisEntityTable: BluespaceMobCreaturesTable
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: DensityLow
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: AsteroidDebrisSmall
+          prob: 0.7
+        - id: IceDebrisSmall
+        - id: IceDebrisSmallBarren
+        - id: IceDebrisSmallRich
+        - id: IceDebrisMedium
+          prob: 0.8
+        - id: IceDebrisMediumBarren
+          prob: 0.8
+        - id: IceDebrisMediumRich
+          prob: 0.8
+        - id: IceDebrisLarge
+          prob: 0.5
+        - id: IceDebrisLargeBarren
+          prob: 0.5
+        - id: IceDebrisLargeRich
+          prob: 0.5
+        - id: IceDebrisHuge
+          prob: 0.3
+        - id: IceDebrisHugeBarren
+          prob: 0.3
+        - id: IceDebrisHugeRich
+          prob: 0.3
+        - id: AsteroidDebrisHuge
+          prob: 0.15
+        - id: ChromiteDebrisSmall
+          prob: 0.9
+        - id: ChromiteDebrisSmallBarren
+          prob: 0.9
+        - id: ChromiteDebrisSmallRich
+          prob: 0.9
+        - id: ChromiteDebrisMedium
+          prob: 0.7
+        - id: ChromiteDebrisMedium
+          prob: 0.7
+        - id: ChromiteDebrisMedium
+          prob: 0.7
+        - id: ChromiteDebrisLarge
+          prob: 0.4
+        - id: ChromiteDebrisLarge
+          prob: 0.4
+        - id: ChromiteDebrisLarge
+          prob: 0.4
+        - id: ChromiteDebrisHuge
+          prob: 0.1
+        - id: ChromiteDebrisHugeBarren
+          prob: 0.1
+        - id: ChromiteDebrisHugeRich
+          prob: 0.1
+    - type: NoiseDrivenDebrisSelector
+      noiseChannel: Wreck
+      debrisTable:
+        - id: ScrapDebrisSmall
+        - id: ScrapDebrisMedium
+          prob: 0.7
+        - id: ScrapDebrisLarge
+          prob: 0.3
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: IronrockBiome
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 2,4
+  debrisEntityTable: DarkSpaceMobTable
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: DensityLow
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: IronrockDebrisSmall
+        - id: IronrockDebrisSmallBarren
+        - id: IronrockDebrisSmallRich
+        - id: IronrockDebrisMedium
+          prob: 0.7
+        - id: IronrockDebrisMediumBarren
+          prob: 0.7
+        - id: IronrockDebrisMediumRich
+          prob: 0.7
+        - id: IronrockDebrisLarge
+          prob: 0.3
+        - id: IronrockDebrisLargeBarren
+          prob: 0.3
+        - id: IronrockDebrisLargeRich
+          prob: 0.3
+        - id: IronrockDebrisHuge
+          prob: 0.1
+        - id: IronrockDebrisHugeBarren
+          prob: 0.1
+        - id: IronrockDebrisHugeRich
+          prob: 0.1
+        - id: ConglomerateDebrisSmall
+          prob: 0.5
+        - id: ConglomerateDebrisLarge
+          prob: 0.1
+        - id: AsteroidDebrisSmall
+        - id: AsteroidDebrisMedium
+          prob: 0.9
+        - id: AsteroidDebrisLarge
+          prob: 0.4
+        - id: AsteroidDebrisHuge
+          prob: 0.2
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: RockyWastesBiome
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 4,7
+  debrisEntityTable: BaseSpaceMobTable
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: DensityLow
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: AsteroidDebrisSmall
+        - id: ConglomerateDebrisSmall
+          prob: 0.7
+        - id: ConglomerateDebrisMedium
+          prob: 0.5
+        - id: ConglomerateDebrisLarge
+          prob: 0.3
+        - id: ConglomerateDebrisHuge
+          prob: 0.2
+        - id: IronrockDebrisMediumBarren
+          prob: 0.4
+        - id: AsteroidDebrisHuge
+          prob: 0.075
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: VolcanicBiome
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 7,9
+  debrisEntityTable: CarpMobCreaturesTable
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: DensityLow
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: BasaltDebrisSmall
+        - id: BasaltDebrisMedium
+          prob: 0.5
+        - id: BasaltDebrisLarge
+          prob: 0.3
+        - id: BasaltDebrisHuge
+          prob: 0.1
+        - id: AndesiteDebrisSmall
+        - id: AndesiteDebrisMedium
+          prob: 0.5
+        - id: AndesiteDebrisLarge
+          prob: 0.3
+        - id: AndesiteDebrisHuge
+          prob: 0.1
+        - id: ChromiteDebrisMediumRich
+          prob: 0.1
+    - type: NoiseDrivenDebrisSelector
+      noiseChannel: Wreck
+      debrisTable:
+        - id: ScrapDebrisLarge
+          prob: 0.3
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
+
+- type: spaceBiome
+  parent: BaseBiome
+  id: WeirdmetalBiome
+  priority: 1
+  noiseRanges:
+    BiomeBase:
+      - 9,10
+  debrisEntityTable: XenoMobTable
+  chunkComponents:
+    - type: DebrisFeaturePlacerController
+      densityNoiseChannel: DensityLow
+    - type: SimpleDebrisSelector
+      debrisTable:
+        - id: IceDebrisMedium
+          prob: 0.2
+        - id: ChromiteDebrisSmall
+        - id: IronrockDebrisMedium
+          prob: 0.8
+        - id: IronrockDebrisMediumRich
+          prob: 0.6
+        - id: ChromiteDebrisHuge
+          prob: 0.2
+        - id: ChromiteDebrisHugeRich
+          prob: 0.1
+        - id: BrassDebrisSmall
+          prob: 0.4
+        - id: BrassDebrisHuge
+          prob: 0.1
+    - type: NoiseDrivenDebrisSelector
+      noiseChannel: Wreck
+      debrisTable:
+        - id: ScrapDebrisSmall
+          prob: 0.9
+        - id: ScrapDebrisMedium
+          prob: 0.3
+        - id: ScrapDebrisLarge
+          prob: 0.1
+    - type: NoiseRangeCarver
+      ranges:
+        - 0.4, 0.6
+      noiseChannel: Carver
