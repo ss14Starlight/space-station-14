@@ -10,7 +10,7 @@ namespace Content.Shared._CD.Records;
 /// Combines both player-provided data and station record data.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class FullCharacterRecords(
+public sealed partial class FullCharacterRecords( // Starlight
     PlayerProvidedCharacterRecords pRecords,
     uint? stationRecordsKey,
     string name,
@@ -59,9 +59,6 @@ public sealed class FullCharacterRecords(
 
     [ViewVariables]
     public string? DNA = dna;
-
-    [ViewVariables]
-    public string Signature = ""; // Starlight
 
     /// <summary>
     /// Entity that owns this record. Only populated on the server.
