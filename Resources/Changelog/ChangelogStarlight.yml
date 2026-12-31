@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Added wheelchairs to medical, brigmedic and gen pop island medical bay.
-    type: Add
-  id: 411476
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Oasis) Added a docuprinter, bookshelf and more space to gen pop island room.
     type: Add
   id: 411477
@@ -2799,4 +2792,11 @@ Entries:
   id: 411875
   time: '2026-12-31T04:06:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8068
+- author: Rhapsody, metalgearsloth
+  changes:
+  - message: Fixed UI color changes caused by a recent engine update.
+    type: Fix
+  id: 411876
+  time: '2026-12-31T05:57:18.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8066
 Order: -1
