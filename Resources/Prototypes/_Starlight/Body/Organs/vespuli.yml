@@ -15,6 +15,9 @@
   parent: OrganHumanBrain
   name: vespuli brain
   suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganHumanBrain
 
 - type: entity
   id: OrganVespuliTongue
@@ -27,6 +30,9 @@
   parent: OrganAnimalHeart
   name: vespuli heart
   suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganAnimalHeart
 
 - type: entity
   id: OrganVespuliLungs
@@ -39,6 +45,9 @@
   parent: OrganAnimalStomach
   name: vespuli stomach
   suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganAnimalStomach
 
 - type: entity
   id: OrganVespuliLiver
