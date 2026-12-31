@@ -39,11 +39,11 @@ public static partial class GameDataScrounger
         return values != null;
     }
 
-    private static List<string> GetParents(YamlNode? parent, int variant)
-    {
-        if (TryGetVariants(parent, out var values))
-            parent = values.Children[variant];
+    private static YamlNode? ResolveVariant(YamlNode? node, int variant)
+        => TryGetVariants(node, out var values) ? values.Children[variant] : node;
 
+    private static List<string> GetParents(YamlNode? parent)
+    {
         return parent switch
         {
             null => new(),
@@ -56,12 +56,15 @@ public static partial class GameDataScrounger
     {
         foreach (var (variant, variantId) in GetPrototypeIds(id).Index())
         {
+            var variantParent = ResolveVariant(parent, variant);
+
             _entitiesMetaIndex![variantId] = new EntityMetadata
             {
                 Id = variantId,
                 Components = entity.Components.ToHashSet(),
-                Parents = GetParents(parent, variant),
+                Parents = GetParents(variantParent),
                 Abstract = entity.Abstract,
+                SingleParent = variantParent is YamlScalarNode,
             };
         }
     }
@@ -149,14 +152,28 @@ public static partial class GameDataScrounger
     {
         if (entry.TryGetNode("parent", out var parent))
         {
-            if (parent.Tag == "!Clear")
+            var variantParent = ResolveVariant(parent, variant);
+
+            entity.SingleParent = variantParent is YamlScalarNode && (entity.SingleParent || entity.Parents.Count == 0);
+
+            if (entity.SingleParent || parent.Tag == "!Clear")
                 entity.Parents.Clear();
 
-            entity.Parents.AddRange(GetParents(parent, variant));
+            entity.Parents.AddRange(GetParents(variantParent));
         }
 
-        if (!entry.TryGetNode("components", out YamlSequenceNode? components))
+        if (!entry.TryGetNode("components", out var componentsNode))
             return;
+
+        if (componentsNode.Tag == "!Remove")
+        {
+            if (componentsNode is YamlScalarNode or YamlSequenceNode { Children.Count: 0 })
+                entity.Components.Clear();
+
+            return;
+        }
+
+        var components = (YamlSequenceNode)componentsNode;
 
         if (components.Tag == "!Clear")
             entity.Components.Clear();

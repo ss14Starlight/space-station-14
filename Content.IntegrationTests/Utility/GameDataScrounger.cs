@@ -70,6 +70,7 @@ public static partial class GameDataScrounger
         public required HashSet<string> Components;
         public required List<string> Parents;
         public required bool Abstract;
+        public bool SingleParent; // Starlight
     }
 
     /// <summary>
