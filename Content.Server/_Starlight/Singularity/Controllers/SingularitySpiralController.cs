@@ -306,8 +306,9 @@ internal sealed partial class SingularitySpiralController : VirtualController
                 var awayFromField = coordinates.Position - fieldCoordinates.Position;
                 if (awayFromField.LengthSquared() > 0.0001f)
                 {
-                    repulsionAcceleration += Vector2.Normalize(awayFromField) *
-                                             (MaxSpiralAcceleration * ContainmentRepulsionAccelerationMultiplier);
+                    repulsionAcceleration +=
+                        Vector2.Normalize(awayFromField) *
+                        (MaxSpiralAcceleration * ContainmentRepulsionAccelerationMultiplier);
                 }
             }
 
@@ -400,10 +401,11 @@ internal sealed partial class SingularitySpiralController : VirtualController
             return;
         }
 
-        var referenceRadius = spiral.WhiteHoleDistanceReferenceRadius is { } currentReferenceRadius &&
-                              currentReferenceRadius > 0.0001f
-            ? currentReferenceRadius
-            : initialRadius;
+        var referenceRadius =
+            spiral.WhiteHoleDistanceReferenceRadius is { } currentReferenceRadius &&
+            currentReferenceRadius > 0.0001f
+                ? currentReferenceRadius
+                : initialRadius;
         var holeRadius = orbitRadius * spiral.WhiteHoleOrbitRadius / referenceRadius;
         var currentPairDistance = orbitRadius + holeRadius;
         var initialPairDistance = initialRadius + spiral.WhiteHoleOrbitRadius;
@@ -460,13 +462,15 @@ internal sealed partial class SingularitySpiralController : VirtualController
         if (spiral.OrbitAnchor is { } previousAnchor)
         {
             var previousOrbitRadius = Vector2.Distance(singularityPosition, previousAnchor);
-            var previousReferenceRadius = spiral.WhiteHoleDistanceReferenceRadius ??
-                                          spiral.InitialOrbitRadius ??
-                                          previousOrbitRadius;
+            var previousReferenceRadius =
+                spiral.WhiteHoleDistanceReferenceRadius ??
+                spiral.InitialOrbitRadius ??
+                previousOrbitRadius;
             if (previousReferenceRadius > 0.0001f && spiral.WhiteHoleOrbitRadius > 0f)
             {
-                previousPairDistance = previousOrbitRadius +
-                                       previousOrbitRadius * spiral.WhiteHoleOrbitRadius / previousReferenceRadius;
+                previousPairDistance =
+                    previousOrbitRadius +
+                    previousOrbitRadius * spiral.WhiteHoleOrbitRadius / previousReferenceRadius;
             }
         }
 

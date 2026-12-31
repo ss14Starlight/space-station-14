@@ -300,10 +300,11 @@ public sealed partial class WhiteHoleSystem : VirtualController
             return orbitAnchor - orbitDirection * spiral.WhiteHoleOrbitRadius;
         }
 
-        var distanceReferenceRadius = spiral.WhiteHoleDistanceReferenceRadius is { } referenceRadius &&
-                                      referenceRadius > 0.0001f
-            ? referenceRadius
-            : initialRadius;
+        var distanceReferenceRadius =
+            spiral.WhiteHoleDistanceReferenceRadius is { } referenceRadius &&
+            referenceRadius > 0.0001f
+                ? referenceRadius
+                : initialRadius;
         spiral.WhiteHoleDistanceReferenceRadius ??= distanceReferenceRadius;
 
         return orbitAnchor - (orbitOffset * (spiral.WhiteHoleOrbitRadius / distanceReferenceRadius));

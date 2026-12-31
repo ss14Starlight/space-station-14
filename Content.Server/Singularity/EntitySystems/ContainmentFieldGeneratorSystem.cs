@@ -374,8 +374,9 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         var dirVec = delta.Normalized();
         var stopDist = delta.Length();
         // Starlight - start
-        var worldSegment = _transformSystem.GetWorldPosition(secondGen.Owner) -
-                           _transformSystem.GetWorldPosition(firstGen.Owner);
+        var worldSegment =
+            _transformSystem.GetWorldPosition(secondGen.Owner) -
+            _transformSystem.GetWorldPosition(firstGen.Owner);
         var segmentAngle = worldSegment.ToAngle();
         var (_, generatorWorldRotation) = _transformSystem.GetWorldPositionRotation(Transform(firstGen));
         var currentOffset = dirVec;
