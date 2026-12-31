@@ -21,7 +21,11 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
 #region Dependencies
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;
+    [Dependency] private EventHorizonSystem _eventHorizon = default!;
 #endregion Dependencies
+
+    private const float MinimumConsumePeriodSeconds = 0.5f;
+    private const float MaximumConsumePeriodSeconds = 1.5f;
 
     /// <summary>
     /// The amount of energy singulos accumulate when they eat a tile.
@@ -270,6 +274,17 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     public void UpdateEnergyDrain(EntityUid uid, SingularityComponent comp, SingularityLevelChangedEvent args)
     {
         UpdateEnergyDrain(uid, comp); // Starlight
+
+        var sizeFraction = Math.Clamp(
+            (args.NewValue - 1f) / (MaxSingularityLevel - 1f),
+            0f,
+            1f);
+        var consumePeriod = MinimumConsumePeriodSeconds +
+                            (MaximumConsumePeriodSeconds - MinimumConsumePeriodSeconds) * sizeFraction;
+        _eventHorizon.SetConsumePeriod(
+            uid,
+            TimeSpan.FromSeconds(consumePeriod),
+            updateImmediately: false);
     }
 
     #region Starlight

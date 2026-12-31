@@ -493,7 +493,10 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         var dirVec = delta.Normalized();
         var stopDist = delta.Length();
         // Starlight - start
-        var segmentDirection = dirVec.GetDir();
+        var worldSegment = _transformSystem.GetWorldPosition(secondGen.Owner) -
+                           _transformSystem.GetWorldPosition(firstGen.Owner);
+        var segmentAngle = worldSegment.ToAngle();
+        var (_, generatorWorldRotation) = _transformSystem.GetWorldPositionRotation(Transform(firstGen));
         var currentOffset = dirVec;
         // Starlight - end
 
@@ -512,15 +515,10 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
             _transformSystem.SetParent(newField, fieldXForm, firstGen);
 
             // Starlight - start
-            // Preserve known-good layering and apply explicit cardinal orientation.
-            if (segmentDirection == Direction.East || segmentDirection == Direction.West)
-            {
-                fieldXForm.LocalRotation = Angle.FromDegrees(90);
-            }
-            else
-            {
-                fieldXForm.LocalRotation = Angle.Zero;
-            }
+            // The field sprite's long axis is vertical; align it to the generator connection.
+            var localRotationDegrees =
+                (segmentAngle.Theta - Math.PI / 2d - generatorWorldRotation.Theta) * 180d / Math.PI;
+            fieldXForm.LocalRotation = Angle.FromDegrees(localRotationDegrees);
             // Starlight - end
 
             fieldList.Add(newField);

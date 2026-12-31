@@ -5,6 +5,6 @@
   suffix: Engine
   components:
   - type: SingularitySpiral
-    inwardSpeed: 0.2
+    inwardSpeed: 0.135
     tangentialSpeed: 1.25
     whiteHoleOrbitRadius: 600

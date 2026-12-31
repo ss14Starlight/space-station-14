@@ -5,9 +5,11 @@ using Content.Server.Singularity.Components;
 using Content.Server._Starlight.Singularity.EntitySystems;
 using Content.Server._Starlight.Singularity.Components;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Friction;
 using Content.Shared.Physics;
+using Content.Shared._Starlight.Singularity.Components;
 using Content.Shared.Singularity.Components;
-using Robust.Shared.GameObjects;
+using Content.Shared.Singularity.EntitySystems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -15,19 +17,43 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Controllers;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Random;
 
 namespace Content.Server._Starlight.Singularity.Controllers;
 
 internal sealed partial class SingularitySpiralController : VirtualController
 {
+    private const float MaxSpiralSpeed = 1.25f;
+    private const float MinReliableSpiralSpeed = 0.1f;
+    // Sets a steering rate of about 0.1 radians per second at the speed cap.
+    private const float SpiralSteeringTime = 10f;
+    private const float MaxSpiralAcceleration = MaxSpiralSpeed / SpiralSteeringTime;
+    private const float ContainmentRepulsionAccelerationMultiplier = 2f;
+    private const float MaxSingularityEventHorizonRadius = SharedSingularitySystem.MaxSingularityLevel - 0.5f;
+    private const float ContainmentDistanceRegenerationMargin = 1f;
+    private const float MaxContainmentDistanceRegeneration =
+        MaxSingularityEventHorizonRadius + ContainmentDistanceRegenerationMargin;
+    private const float MinimumBounceAngleDegrees = 15f;
+    private const float MinimumBounceTangentSpeed = MaxSpiralSpeed * 0.05f;
+    private const float MaximumBounceTangentJitter = MaxSpiralSpeed * 0.1f;
+    private static readonly float MinimumBounceSlope = MathF.Tan(MinimumBounceAngleDegrees * MathF.PI / 180f);
+
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private WhiteHoleSystem _whiteHole = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private PowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private readonly HashSet<EntityUid> _singularityAffectedEntities = new();
     private readonly HashSet<EntityUid> _nearbyEntities = new();
+    private readonly List<EntityUid> _staleContainmentFields = new();
+
+    public override void Initialize()
+    {
+        UpdatesAfter.Add(typeof(TileFrictionController));
+        base.Initialize();
+    }
 
     [SubscribeLocalEvent]
     private void OnSpiralMapInit(EntityUid uid, SingularitySpiralComponent component, ref MapInitEvent args)
@@ -55,11 +81,78 @@ internal sealed partial class SingularitySpiralController : VirtualController
         var radialOffset = coordinates.Position - component.OrbitAnchor.Value;
         if (radialOffset.LengthSquared() > 0.0001f)
         {
-            component.InitialOrbitRadius ??= radialOffset.Length();
+            var initialRadius = radialOffset.Length();
+            component.InitialOrbitRadius ??= initialRadius;
+            component.WhiteHoleDistanceReferenceRadius ??= component.InitialOrbitRadius;
             component.OrbitDirection = Vector2.Normalize(radialOffset);
         }
 
         _whiteHole.EnsureWhiteHoleForSingularity(uid);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnContainmentFieldCollide(EntityUid uid, SingularitySpiralComponent spiral, ref StartCollideEvent args)
+    {
+        if (!args.OurFixture.Hard || !args.OtherFixture.Hard || !HasComp<ContainmentFieldComponent>(args.OtherEntity))
+            return;
+
+        spiral.ContainmentFieldContacts.TryGetValue(args.OtherEntity, out var count);
+        spiral.ContainmentFieldContacts[args.OtherEntity] = count + 1;
+
+        var singularityCoordinates = _transform.GetMapCoordinates(uid);
+        var fieldCoordinates = _transform.GetMapCoordinates(args.OtherEntity);
+        if (singularityCoordinates.MapId != fieldCoordinates.MapId)
+            return;
+
+        var fieldToSingularity = singularityCoordinates.Position - fieldCoordinates.Position;
+        var awayFromField = args.WorldNormal;
+        var incomingVelocity = args.OurBody.LinearVelocity;
+        if (awayFromField.LengthSquared() > 0.0001f)
+        {
+            awayFromField = Vector2.Normalize(awayFromField);
+            if (fieldToSingularity.LengthSquared() > 0.0001f &&
+                Vector2.Dot(awayFromField, fieldToSingularity) < 0f)
+            {
+                awayFromField = -awayFromField;
+            }
+        }
+        else
+        {
+            awayFromField = fieldToSingularity;
+        }
+
+        if (awayFromField.LengthSquared() <= 0.0001f)
+            return;
+
+        awayFromField = Vector2.Normalize(awayFromField);
+        var approachSpeed = -Vector2.Dot(incomingVelocity, awayFromField);
+        if (approachSpeed <= spiral.PendingContainmentApproachSpeed)
+            return;
+
+        var firstBounceThisStep = spiral.PendingContainmentApproachSpeed <= 0f;
+        spiral.PendingContainmentBounceNormal = awayFromField;
+        spiral.PendingContainmentApproachSpeed = approachSpeed;
+        spiral.PendingContainmentBounceRestitution = MathF.Max(
+            args.OurFixture.Restitution,
+            args.OtherFixture.Restitution);
+
+        if (firstBounceThisStep)
+            RegenerateWhiteHoleDistance(spiral, Vector2.Distance(singularityCoordinates.Position, spiral.OrbitAnchor ?? singularityCoordinates.Position));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnContainmentFieldEndCollide(EntityUid uid, SingularitySpiralComponent spiral, ref EndCollideEvent args)
+    {
+        if (!args.OurFixture.Hard || !args.OtherFixture.Hard)
+            return;
+
+        if (!spiral.ContainmentFieldContacts.TryGetValue(args.OtherEntity, out var count))
+            return;
+
+        if (count <= 1)
+            spiral.ContainmentFieldContacts.Remove(args.OtherEntity);
+        else
+            spiral.ContainmentFieldContacts[args.OtherEntity] = count - 1;
     }
 
     public override void UpdateBeforeSolve(bool prediction, float frameTime)
@@ -109,6 +202,8 @@ internal sealed partial class SingularitySpiralController : VirtualController
             if (coordinates.MapId == MapId.Nullspace)
                 continue;
 
+            _physics.SetLinearDamping(uid, physics, 0f);
+
             if (spiral.OrbitAnchorEntity is null &&
                 FindNearestPoweredAttractor(coordinates.MapId, coordinates.Position) is { } newAttractor)
             {
@@ -147,20 +242,144 @@ internal sealed partial class SingularitySpiralController : VirtualController
 
             var radialOffset = coordinates.Position - orbitAnchor;
             var radiusSquared = radialOffset.LengthSquared();
-            if (radiusSquared <= 0.0001f)
+            var radius = MathF.Sqrt(radiusSquared);
+
+            var radial = radiusSquared > 0.0001f
+                ? radialOffset / radius
+                : spiral.OrbitDirection;
+            var tangential = new Vector2(-radial.Y, radial.X);
+            var targetSpiralVelocity = -radial * spiral.InwardSpeed + tangential * spiral.TangentialSpeed;
+            var targetDirection = targetSpiralVelocity.LengthSquared() > 0.0001f
+                ? Vector2.Normalize(targetSpiralVelocity)
+                : -radial;
+            var attractionAcceleration = targetDirection * MaxSpiralAcceleration;
+
+            _staleContainmentFields.Clear();
+            var repulsionAcceleration = Vector2.Zero;
+            foreach (var (fieldUid, _) in spiral.ContainmentFieldContacts)
             {
-                var tangent = new Vector2(-spiral.OrbitDirection.Y, spiral.OrbitDirection.X);
-                var fallbackVelocity = -spiral.OrbitDirection * spiral.InwardSpeed
-                        + tangent * spiral.TangentialSpeed;
-                _physics.SetLinearVelocity(uid, fallbackVelocity, body: physics);
-                continue;
+                if (!TryComp<ContainmentFieldComponent>(fieldUid, out _))
+                {
+                    _staleContainmentFields.Add(fieldUid);
+                    continue;
+                }
+
+                var fieldCoordinates = _transform.GetMapCoordinates(fieldUid);
+                if (fieldCoordinates.MapId != coordinates.MapId)
+                {
+                    _staleContainmentFields.Add(fieldUid);
+                    continue;
+                }
+
+                var awayFromField = coordinates.Position - fieldCoordinates.Position;
+                if (awayFromField.LengthSquared() > 0.0001f)
+                {
+                    repulsionAcceleration += Vector2.Normalize(awayFromField) *
+                                             (MaxSpiralAcceleration * ContainmentRepulsionAccelerationMultiplier);
+                }
             }
 
-            var radial = radialOffset / MathF.Sqrt(radiusSquared);
-            var tangential = new Vector2(-radial.Y, radial.X);
-            var velocity = -radial * spiral.InwardSpeed + tangential * spiral.TangentialSpeed;
+            foreach (var fieldUid in _staleContainmentFields)
+                spiral.ContainmentFieldContacts.Remove(fieldUid);
+
+            var acceleration = attractionAcceleration + repulsionAcceleration;
+            var accelerationLengthSquared = acceleration.LengthSquared();
+            if (accelerationLengthSquared > MaxSpiralAcceleration * MaxSpiralAcceleration)
+                acceleration = Vector2.Normalize(acceleration) * MaxSpiralAcceleration;
+
+            var currentDirection = physics.LinearVelocity.LengthSquared() > MinReliableSpiralSpeed * MinReliableSpiralSpeed
+                ? Vector2.Normalize(physics.LinearVelocity)
+                : targetDirection;
+            var steeringDirection = acceleration.LengthSquared() > 0.0001f
+                ? Vector2.Normalize(acceleration)
+                : currentDirection;
+            var angleToSteeringDirection = MathF.Atan2(
+                currentDirection.X * steeringDirection.Y - currentDirection.Y * steeringDirection.X,
+                Vector2.Dot(currentDirection, steeringDirection));
+            var hasFieldRepulsion = repulsionAcceleration.LengthSquared() > 0.0001f;
+            var maxTurnAngle = hasFieldRepulsion
+                ? MaxSpiralAcceleration / MaxSpiralSpeed * MathF.Max(frameTime, 0f)
+                : MathF.PI;
+            var turnAngle = Math.Clamp(angleToSteeringDirection, -maxTurnAngle, maxTurnAngle);
+            var sinTurn = MathF.Sin(turnAngle);
+            var cosTurn = MathF.Cos(turnAngle);
+            var steeredDirection = new Vector2(
+                currentDirection.X * cosTurn - currentDirection.Y * sinTurn,
+                currentDirection.X * sinTurn + currentDirection.Y * cosTurn);
+            var velocity = steeredDirection * MaxSpiralSpeed;
+
             _physics.SetLinearVelocity(uid, velocity, body: physics);
         }
+    }
+
+    public override void UpdateAfterSolve(bool prediction, float frameTime)
+    {
+        base.UpdateAfterSolve(prediction, frameTime);
+
+        var query = EntityQueryEnumerator<SingularitySpiralComponent, PhysicsComponent>();
+        while (query.MoveNext(out var uid, out var spiral, out var physics))
+        {
+            var velocity = physics.LinearVelocity;
+            if (spiral.PendingContainmentApproachSpeed > 0f &&
+                spiral.PendingContainmentBounceNormal.LengthSquared() > 0.0001f)
+            {
+                var normal = Vector2.Normalize(spiral.PendingContainmentBounceNormal);
+                var tangent = new Vector2(-normal.Y, normal.X);
+                var normalSpeed = Vector2.Dot(velocity, normal);
+                var tangentSpeed = Vector2.Dot(velocity, tangent);
+
+                normalSpeed = normalSpeed < 0f
+                    ? -normalSpeed * spiral.PendingContainmentBounceRestitution
+                    : MathF.Max(
+                        normalSpeed,
+                        spiral.PendingContainmentApproachSpeed * spiral.PendingContainmentBounceRestitution);
+
+                tangentSpeed += _random.NextFloat(-MaximumBounceTangentJitter, MaximumBounceTangentJitter);
+                if (MathF.Abs(tangentSpeed) < MinimumBounceTangentSpeed)
+                    tangentSpeed = (_random.Prob(0.5f) ? -1f : 1f) * MinimumBounceTangentSpeed;
+
+                normalSpeed = MathF.Max(normalSpeed, MathF.Abs(tangentSpeed) * MinimumBounceSlope);
+                velocity = normal * normalSpeed + tangent * tangentSpeed;
+
+                spiral.PendingContainmentBounceNormal = Vector2.Zero;
+                spiral.PendingContainmentApproachSpeed = 0f;
+                spiral.PendingContainmentBounceRestitution = 0f;
+            }
+
+            var speedSquared = velocity.LengthSquared();
+            if (speedSquared <= MinReliableSpiralSpeed * MinReliableSpiralSpeed)
+                continue;
+
+            _physics.SetLinearVelocity(
+                uid,
+                velocity * (MaxSpiralSpeed / MathF.Sqrt(speedSquared)),
+                body: physics);
+        }
+    }
+
+    private static void RegenerateWhiteHoleDistance(SingularitySpiralComponent spiral, float orbitRadius)
+    {
+        if (spiral.InitialOrbitRadius is not { } initialRadius ||
+            initialRadius <= 0.0001f ||
+            orbitRadius <= 0.0001f ||
+            spiral.WhiteHoleOrbitRadius <= 0f)
+        {
+            return;
+        }
+
+        var referenceRadius = spiral.WhiteHoleDistanceReferenceRadius is { } currentReferenceRadius &&
+                              currentReferenceRadius > 0.0001f
+            ? currentReferenceRadius
+            : initialRadius;
+        var holeRadius = orbitRadius * spiral.WhiteHoleOrbitRadius / referenceRadius;
+        var currentPairDistance = orbitRadius + holeRadius;
+        var initialPairDistance = initialRadius + spiral.WhiteHoleOrbitRadius;
+        var availableRegeneration = initialPairDistance - currentPairDistance;
+        if (availableRegeneration <= 0f)
+            return;
+
+        var restoredHoleRadius = holeRadius + MathF.Min(availableRegeneration, MaxContainmentDistanceRegeneration);
+        spiral.WhiteHoleDistanceReferenceRadius = orbitRadius * spiral.WhiteHoleOrbitRadius / restoredHoleRadius;
     }
 
     [SubscribeLocalEvent]
@@ -210,6 +429,7 @@ internal sealed partial class SingularitySpiralController : VirtualController
             return;
 
         spiral.InitialOrbitRadius = radialOffset.Length();
+        spiral.WhiteHoleDistanceReferenceRadius = spiral.InitialOrbitRadius;
         spiral.OrbitDirection = Vector2.Normalize(radialOffset);
     }
 

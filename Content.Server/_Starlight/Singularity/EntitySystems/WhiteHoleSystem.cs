@@ -7,6 +7,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Item;
 using Content.Shared.Mind.Components;
 using Content.Shared.Physics;
+using Content.Shared.Respawn;
 using Content.Server._Starlight.Singularity.Components;
 using Content.Shared.Singularity;
 using Content.Shared.Singularity.Components;
@@ -275,12 +276,21 @@ public sealed partial class WhiteHoleSystem : VirtualController
         if (spiral.InitialOrbitRadius is not { } initialRadius || initialRadius <= 0.0001f)
         {
             if (orbitRadius > 0.0001f)
+            {
                 spiral.InitialOrbitRadius = orbitRadius;
+                spiral.WhiteHoleDistanceReferenceRadius ??= orbitRadius;
+            }
 
             return orbitAnchor - orbitDirection * spiral.WhiteHoleOrbitRadius;
         }
 
-        return orbitAnchor - orbitOffset * (spiral.WhiteHoleOrbitRadius / initialRadius);
+        var distanceReferenceRadius = spiral.WhiteHoleDistanceReferenceRadius is { } referenceRadius &&
+                                      referenceRadius > 0.0001f
+            ? referenceRadius
+            : initialRadius;
+        spiral.WhiteHoleDistanceReferenceRadius ??= distanceReferenceRadius;
+
+        return orbitAnchor - (orbitOffset * (spiral.WhiteHoleOrbitRadius / distanceReferenceRadius));
     }
 
     /// <summary>
@@ -375,7 +385,8 @@ public sealed partial class WhiteHoleSystem : VirtualController
     /// </summary>
     public void EjectConsumedEntity(EntityUid singularityUid, EntityUid consumedEntity)
     {
-        if (HasComp<MindContainerComponent>(consumedEntity) ||
+        if (HasComp<SpecialRespawnComponent>(consumedEntity) ||
+            HasComp<MindContainerComponent>(consumedEntity) ||
             !HasComp<ItemComponent>(consumedEntity) ||
             Transform(consumedEntity).Anchored)
             return;

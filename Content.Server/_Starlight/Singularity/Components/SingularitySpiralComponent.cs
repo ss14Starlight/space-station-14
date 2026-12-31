@@ -7,12 +7,12 @@ namespace Content.Server._Starlight.Singularity.Components;
 public sealed partial class SingularitySpiralComponent : Component
 {
     /// <summary>
-    /// The singularity's radial speed toward the grid center.
+    /// Desired radial contribution toward the grid center when steering the spiral.
     /// </summary>
-    [DataField] public float InwardSpeed = 0.2f;
+    [DataField] public float InwardSpeed = 0.1324f;
 
     /// <summary>
-    /// The singularity's tangential speed around the grid center.
+    /// Desired tangential contribution around the grid center when steering the spiral.
     /// </summary>
     [DataField] public float TangentialSpeed = 1.25f;
 
@@ -33,8 +33,15 @@ public sealed partial class SingularitySpiralComponent : Component
     /// </summary>
     [DataField] public float? InitialOrbitRadius;
 
+    public float? WhiteHoleDistanceReferenceRadius;
+
     /// <summary>
     /// Initial radial direction used if the singularity forms exactly at the orbit anchor.
     /// </summary>
     [DataField] public Vector2 OrbitDirection = Vector2.UnitX;
+
+    public Dictionary<EntityUid, int> ContainmentFieldContacts = new();
+    public Vector2 PendingContainmentBounceNormal;
+    public float PendingContainmentApproachSpeed;
+    public float PendingContainmentBounceRestitution;
 }

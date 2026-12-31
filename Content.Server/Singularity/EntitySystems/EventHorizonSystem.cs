@@ -360,6 +360,16 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// If the new scanning period would have already prompted a scan given the previous scan time one is prompted immediately.
     /// </summary>
     public void SetConsumePeriod(EntityUid uid, TimeSpan value, EventHorizonComponent? eventHorizon = null)
+        => SetConsumePeriod(uid, value, true, eventHorizon);
+
+    /// <summary>
+    /// Sets how often an event horizon consumes nearby entities and tiles.
+    /// </summary>
+    public void SetConsumePeriod(
+        EntityUid uid,
+        TimeSpan value,
+        bool updateImmediately,
+        EventHorizonComponent? eventHorizon = null)
     {
         if (!Resolve(uid, ref eventHorizon))
             return;
@@ -372,7 +382,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
         eventHorizon.NextConsumeWaveTime += diff;
 
         var curTime = _timing.CurTime;
-        if (eventHorizon.NextConsumeWaveTime < curTime)
+        if (updateImmediately && eventHorizon.NextConsumeWaveTime < curTime)
             Update(uid, eventHorizon);
     }
 
