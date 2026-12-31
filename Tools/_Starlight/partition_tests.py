@@ -372,8 +372,7 @@ def full_method_name(uid):
 
 
 def build_filter(methods):
-    """Build a Microsoft test-case filter from '.Class.Method' names.
-    """
+    """Build a Microsoft test-case filter from '.Class.Method' names."""
     return "|".join(f"FullyQualifiedName={method}" for method in sorted(methods))
 
 

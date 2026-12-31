@@ -160,6 +160,7 @@ public static partial class GameDataScrounger
         Assert.That(Directory.Exists($"{resDir}/Prototypes"));
 
         var ignoreList = GetIgnoredPrototypes(resDir);
+        var partialPaths = GetPartialPaths(resDir); // Starlight
 
         // Start with our root directory. We use this as a stack of directories to traverse.
         var explorationStack = new List<string>() { $"{resDir}/Prototypes" };
@@ -172,12 +173,18 @@ public static partial class GameDataScrounger
             if (ignoreList.Contains(dir))
                 continue; // It's all abstract anyway.
 
-            explorationStack.AddRange(Directory.EnumerateDirectories(dir));
+            if (partialPaths.Contains(Path.GetFullPath(dir))) // Starlight
+                continue; // Starlight
 
-            foreach (var file in Directory.EnumerateFiles(dir, "*.yml"))
+            explorationStack.AddRange(Directory.EnumerateDirectories(dir).Order(StringComparer.Ordinal)); // Starlight-edit
+
+            foreach (var file in Directory.EnumerateFiles(dir, "*.yml").Order(StringComparer.Ordinal)) // Starlight-edit
             {
                 if (ignoreList.Contains(file))
                     continue; // It's all abstract anyway.
+
+                if (partialPaths.Contains(Path.GetFullPath(file))) // Starlight
+                    continue; // Starlight
 
                 foreach (var (kind, id) in IndexPrototypesIn(file))
                 {
@@ -193,6 +200,7 @@ public static partial class GameDataScrounger
             }
         }
 
+        ApplyPartials(partialPaths); // Starlight
         PushInheritanceAndIndex();
     }
 
@@ -230,8 +238,7 @@ public static partial class GameDataScrounger
                     //       and not for parenting. However no such prototype exists in the game as of writing and solving
                     //       this is mildly nontrivial.
 
-                    // We use exact equality to match what serialization does.
-                    if (abstractNode.Value == "true")
+                    if (bool.TryParse(abstractNode.Value, out var parsed) && parsed) // Starlight-edit
                         @abstract = true;
                 }
 
@@ -276,7 +283,7 @@ public static partial class GameDataScrounger
                     Id = id.AsString(),
                 };
 
-                _entitiesMetaIndex![id.AsString()] = entity;
+                IndexVariants(entity, id, parentNode); // Starlight-edit
             }
         }
     }
