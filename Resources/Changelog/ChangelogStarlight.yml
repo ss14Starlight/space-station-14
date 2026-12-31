@@ -1,20 +1,6 @@
 Entries:
 - author: wonderfulnewworld, DuckManZach
   changes:
-  - message: Blood Bound can now see icons on people to know who's convertible.
-    type: Add
-  id: 411470
-  time: '2026-12-19T21:35:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7878
-- author: wonderfulnewworld, DuckManZach
-  changes:
-  - message: Blood Bound will now actually share their objectives with each other (this means the converted one can also get the achievement now).
-    type: Tweak
-  id: 411471
-  time: '2026-12-19T21:35:02.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7878
-- author: wonderfulnewworld, DuckManZach
-  changes:
   - message: If a Blood Bound cryos or goes catatonic, the remaining blood bound will be able to select a new Blood Bound.
     type: Tweak
   id: 411472
@@ -2799,4 +2785,18 @@ Entries:
   id: 411869
   time: '2026-12-30T23:39:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8060
+- author: SirLutz
+  changes:
+  - message: Drones of all types are now in the SimpleNeutral faction, this means some hyperaggressive factions do attack drones.
+    type: Add
+  id: 411870
+  time: '2026-12-31T03:14:11.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8065
+- author: SirLutz
+  changes:
+  - message: Floral anom beings are now slighly more aggressive to more factions.
+    type: Tweak
+  id: 411871
+  time: '2026-12-31T03:14:11.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8065
 Order: -1
