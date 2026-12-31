@@ -32,10 +32,15 @@ namespace Content.Server.Solar.EntitySystems
             if (_updateTimer >= 1)
             {
                 _updateTimer -= 1;
-                var state = new SolarControlConsoleBoundInterfaceState(_powerSolarSystem.TargetPanelRotation, _powerSolarSystem.TargetPanelVelocity, _powerSolarSystem.TotalPanelPower, _powerSolarSystem.TowardsSun);
+                var state = GetState(); // Starlight-edit
                 var query = EntityQueryEnumerator<SolarControlConsoleComponent, UserInterfaceComponent>();
                 while (query.MoveNext(out var uid, out _, out var uiComp))
                 {
+                    // Starlight-start
+                    if (!_uiSystem.IsUiOpen((uid, uiComp), SolarControlConsoleUiKey.Key))
+                        continue;
+                    // Starlight-end
+
                     _uiSystem.SetUiState((uid, uiComp), SolarControlConsoleUiKey.Key, state);
                 }
             }

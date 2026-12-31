@@ -28,7 +28,7 @@ using Content.Server._Starlight.Shuttles.Components;
 using Content.Shared._Starlight.Shuttles.Components;
 using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared.Medical.CrewMonitoring;
-using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
+using Content.Shared._Starlight.Medical.CrewMonitoring;
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 
@@ -63,11 +63,6 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     private static readonly TimeSpan _activeUpdateInterval = TimeSpan.FromMilliseconds(250);
 
-    /// <summary>
-    /// How often to transmit UI updates when nobody is actively looking at a console. This makes it so that the
-    /// consoles show a slightly outdated state initially when opened, rather than just a blank screen.
-    /// </summary>
-    private static readonly TimeSpan _idleUpdateInterval = TimeSpan.FromSeconds(10);
     #endregion
     [Dependency] private EntityQuery<PilotComponent> _pilotQuery = default!;
 
@@ -89,7 +84,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
-            subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args)); // Starlight
+            // Starlight-start
+            subs.Event<CrewMonitoringWarpRequestMessage>((uid, component, args) => HandleWarpRequest(args));
+            subs.Event<BoundUIOpenedEvent>(OnConsoleUIOpened);
+            // Starlight-end
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
 
@@ -138,8 +136,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public void RefreshShuttleConsoles(EntityUid gridUid)
     {
-        var exclusions = new List<ShuttleExclusionObject>();
-        GetExclusions(ref exclusions);
+        // Starlight-edit: removed unused exclusions
         _consoles.Clear();
         _lookup.GetChildEntities(gridUid, _consoles);
         DockingInterfaceState? dockState = null;
@@ -156,8 +153,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public void RefreshShuttleConsoles(bool forceUpdate = true)
     {
-        var exclusions = new List<ShuttleExclusionObject>();
-        GetExclusions(ref exclusions);
+        // Starlight-edit: removed unused exclusions
         var query = AllEntityQuery<ShuttleConsoleComponent>();
         DockingInterfaceState? dockState = null;
         DockingPortStates? dockingPortStates = null; // Starlight
@@ -305,15 +301,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         EntityUid? entity = consoleUid;
 
-        // Starlight BEGIN
+        // Starlight-start
         if (!TryComp<ShuttleConsoleComponent>(consoleUid, out var component)) return;
-        var shouldIdleUpdate = component.LastInterfaceUpdateTime + _idleUpdateInterval < _timing.CurTime;
-        var shouldActiveUpdate = component.LastInterfaceUpdateTime + _activeUpdateInterval < _timing.CurTime &&
-                                 _ui.IsUiOpen(consoleUid, ShuttleConsoleUiKey.Key);
-        if (!_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key) || !(forceUpdate || shouldIdleUpdate || shouldActiveUpdate))
+        if (!_ui.IsUiOpen(consoleUid, ShuttleConsoleUiKey.Key))
+            return;
+        if (!forceUpdate && component.LastInterfaceUpdateTime + _activeUpdateInterval >= _timing.CurTime)
             return;
         component.LastInterfaceUpdateTime = _timing.CurTime;
-        // Starlight END
+        // Starlight-end
 
         var getShuttleEv = new ConsoleShuttleEvent
         {

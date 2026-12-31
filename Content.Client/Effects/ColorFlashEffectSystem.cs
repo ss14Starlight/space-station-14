@@ -91,7 +91,7 @@ public sealed partial class ColorFlashEffectSystem : SharedColorFlashEffectSyste
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(color, 0f),
+                        new AnimationTrackProperty.KeyFrame(LimitFlashColor(color, sprite.Color), 0f), // Starlight-edit
                         new AnimationTrackProperty.KeyFrame(sprite.Color, AnimationLength)
                     }
                 }
