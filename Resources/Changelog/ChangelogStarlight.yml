@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Added one ATV and motorcycle to robotics bay.
-    type: Add
-  id: 411474
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Oasis) Added one of each crew scooter type.
     type: Add
   id: 411475
@@ -2799,4 +2792,11 @@ Entries:
   id: 411873
   time: '2026-12-31T03:44:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8061
+- author: Johnny
+  changes:
+  - message: The future has made many paths of technology even more advanced, said advancement of future tech allows the metal body of thine extermination force to not succumb to the dark path.
+    type: Fix
+  id: 411874
+  time: '2026-12-31T04:06:12.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8069
 Order: -1
