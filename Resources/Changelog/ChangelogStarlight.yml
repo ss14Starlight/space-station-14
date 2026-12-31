@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Oasis) Fixed freezer air scrubber.
-    type: Fix
-  id: 411484
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Oasis) Fixed the IAA apc being xenoborg for some reason.
     type: Fix
   id: 411485
@@ -2799,4 +2792,11 @@ Entries:
   id: 411883
   time: '2026-12-31T11:16:16.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8070
+- author: Conflee & SirLutz
+  changes:
+  - message: Added Sprites for Colossus Healthchange code, enjoy witnessing the Colossus crumbling!.
+    type: Add
+  id: 411884
+  time: '2026-12-31T11:47:28.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8029
 Order: -1
