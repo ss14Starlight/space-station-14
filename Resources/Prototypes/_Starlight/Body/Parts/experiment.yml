@@ -148,7 +148,7 @@
       partType: Leg
       symmetry: Left
     - type: MovementBodyPart
-      sprintSpeed : 5.175
+      sprintSpeed : 5.4 # Base running speed is 120% of human speed
       walkSpeed: 2.875
       maxDensity: 55
 
@@ -167,7 +167,7 @@
       partType: Leg
       symmetry: Right
     - type: MovementBodyPart
-      sprintSpeed : 5.175
+      sprintSpeed : 5.4
       walkSpeed: 2.875
       maxDensity: 55
 
