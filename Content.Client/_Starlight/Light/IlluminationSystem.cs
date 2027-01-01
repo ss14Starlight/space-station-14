@@ -23,6 +23,8 @@ public sealed partial class IlluminationSystem : SharedIlluminationSystem
         return false;
     }
 
+    public override float GetAmbientLevel(EntityUid uid) => 0f;
+
     public override bool TryGetLightColor(EntityUid uid, out Color color, IlluminationQuery query = default)
     {
         color = default;

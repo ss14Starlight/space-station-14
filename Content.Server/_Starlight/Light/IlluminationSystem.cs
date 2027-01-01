@@ -1,7 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Numerics;
+using Content.Server.GameTicking;
 using Content.Shared._Starlight.Light;
+using Content.Shared.Light.Components;
+using Content.Shared.Light.EntitySystems;
 using Robust.Server.GameObjects;
 using Robust.Shared;
 using Robust.Shared.ComponentTrees;
@@ -29,11 +32,18 @@ public sealed partial class IlluminationSystem : SharedIlluminationSystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private OccluderSystem _occluder = default!;
+    [Dependency] private SharedRoofSystem _roof = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     [Dependency] private EntityQuery<PointLightComponent> _lightQuery = default!;
     [Dependency] private EntityQuery<ContainerManagerComponent> _containerManagerQuery = default!;
     [Dependency] private EntityQuery<MapComponent> _mapQuery = default!;
     [Dependency] private EntityQuery<MapLightComponent> _mapLightQuery = default!;
+    [Dependency] private EntityQuery<LightCycleComponent> _lightCycleQuery = default!;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
+    [Dependency] private EntityQuery<RoofComponent> _roofQuery = default!;
+    [Dependency] private EntityQuery<ImplicitRoofComponent> _implicitRoofQuery = default!;
 
     #region Smth smth useful hardcode
     private const int ChunkSize = 16;
@@ -557,6 +567,44 @@ public sealed partial class IlluminationSystem : SharedIlluminationSystem
 
         state.Hit = true;
         return false;
+    }
+
+    public override float GetAmbientLevel(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (TryGetSealingContainer(uid, out _)
+            || xform.MapUid is not { } mapUid
+            || !TryGetAmbient(xform.MapID, out var color, out var lightingEnabled))
+            return 0f;
+
+        if (!lightingEnabled)
+            return ColorToLevel(Color.White);
+
+        if (GetRoofColor(uid, xform) is { } roofColor)
+            return ColorToLevel(roofColor);
+
+        if (_lightCycleQuery.TryComp(mapUid, out var cycle) && cycle.Running)
+        {
+            var time = _timing.CurTime + cycle.Offset - _ticker.RoundStartTimeSpan - _metadata.GetPauseTime(mapUid);
+            color = SharedLightCycleSystem.GetColor((mapUid, cycle), cycle.OriginalColor, (float) time.TotalSeconds);
+        }
+
+        return ColorToLevel(color);
+    }
+
+    private Color? GetRoofColor(EntityUid uid, TransformComponent xform)
+    {
+        if (xform.GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
+            return null;
+
+        if (_implicitRoofQuery.TryComp(gridUid, out var implicitRoof))
+            return implicitRoof.Color;
+
+        if (!_roofQuery.TryComp(gridUid, out var roof))
+            return null;
+
+        var tile = _map.TileIndicesFor(gridUid, grid, _transform.GetMapCoordinates(uid, xform));
+        return _roof.GetColor((gridUid, grid, roof), tile);
     }
 
     private bool TryGetAmbient(MapId mapId, out Color color, out bool lightingEnabled)

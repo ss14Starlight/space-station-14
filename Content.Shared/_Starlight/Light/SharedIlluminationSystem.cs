@@ -41,6 +41,8 @@ public abstract partial class SharedIlluminationSystem : EntitySystem
     public float GetLightLevel(EntityUid uid, IlluminationQuery query = default)
         => TryGetLightColor(uid, out var color, query) ? ColorToLevel(color) : 0f;
 
+    public abstract float GetAmbientLevel(EntityUid uid);
+
     public static float ColorToLevel(Color color)
         => MathF.Max(0f, (0.2126f * color.R) + (0.7152f * color.G) + (0.0722f * color.B));
 }

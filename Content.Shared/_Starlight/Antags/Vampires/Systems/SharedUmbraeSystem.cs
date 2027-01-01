@@ -51,7 +51,7 @@ public sealed partial class SharedUmbraeSystem : EntitySystem
 
             umbrae.NextCloakOfDarknessVisibilityUpdate = now + umbrae.CloakOfDarknessVisibilityUpdateInterval;
             if (_net.IsServer)
-                umbrae.CloakOfDarknessLightExposure = _shadekin.GetLightExposure(uid, umbrae.CloakOfDarknessMaxLightExposure);
+                umbrae.CloakOfDarknessLightExposure = _shadekin.GetLightExposure(uid, umbrae.CloakOfDarknessMaxLightExposure, includeAmbient: true);
 
             Dirty(uid, umbrae);
 
