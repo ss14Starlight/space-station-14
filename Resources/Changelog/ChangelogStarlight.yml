@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Changed nuclear reactor input to be two water vapor instead of one carbon and one water vapor.
-    type: Tweak
-  id: 411521
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Changed ai core computers around.
     type: Tweak
   id: 411522
@@ -2799,4 +2792,11 @@ Entries:
   id: 411920
   time: '2027-01-01T14:47:17.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8045
+- author: SirLutz
+  changes:
+  - message: Diona splitting to nymph, transfers the mind again!.
+    type: Fix
+  id: 411921
+  time: '2027-01-01T14:47:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8095
 Order: -1
