@@ -21,6 +21,10 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    internal int LastProcessedTiles { get; private set; }
+    internal double LastUpdateMilliseconds { get; private set; }
+    internal bool ReuseEntityListBuffer { get; set; } = true;
+
     /// <summary>
     ///     Used to limit explosion processing time. See <see cref="MaxProcessingTime"/>.
     /// </summary>
@@ -78,12 +82,14 @@ public sealed partial class ExplosionSystem
     {
         UpdateNodeGroupPauseWatchdog(); // Starlight
 
+        LastProcessedTiles = 0;
+        LastUpdateMilliseconds = 0;
+
         if (_activeExplosion == null && _explosionQueue.Count == 0)
             // nothing to do
             return;
 
         Stopwatch.Restart();
-        var x = Stopwatch.Elapsed.TotalMilliseconds;
 
         var tilesRemaining = TilesPerTick;
         while (tilesRemaining > 0 && MaxProcessingTime > Stopwatch.Elapsed.TotalMilliseconds)
@@ -168,7 +174,9 @@ public sealed partial class ExplosionSystem
 #endif
         }
 
-        Log.Info($"Processed {TilesPerTick - tilesRemaining} tiles in {Stopwatch.Elapsed.TotalMilliseconds}ms");
+        LastProcessedTiles = TilesPerTick - tilesRemaining;
+        LastUpdateMilliseconds = Stopwatch.Elapsed.TotalMilliseconds;
+        Log.Debug($"Processed {LastProcessedTiles} tiles in {LastUpdateMilliseconds}ms");
 
         // we have finished processing our tiles. Is there still an ongoing explosion?
         if (_activeExplosion != null)
@@ -221,15 +229,16 @@ public sealed partial class ExplosionSystem
         float currentIntensity,
         EntityUid? cause, // Starlight
         HashSet<EntityUid> internalBodies, // Starlight
-        Dictionary<EntityUid, DeferredPipeDamageInfo> deferredPipeDamage) // Starlight
+        Dictionary<EntityUid, DeferredPipeDamageInfo> deferredPipeDamage, // Starlight
+        List<(EntityUid, TransformComponent)> entityList)
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
 
         // get the entities on a tile. Note that we cannot process them directly, or we get
         // enumerator-changed-while-enumerating errors.
-        List<(EntityUid, TransformComponent)> list = new();
-        var state = (list, processed, EntityManager.TransformQuery);
+        entityList.Clear();
+        var state = (entityList, processed, EntityManager.TransformQuery);
 
         // get entities:
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
@@ -238,7 +247,7 @@ public sealed partial class ExplosionSystem
         lookup.StaticSundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
         // process those entities
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList)
         {
             // Starlight - start
             if (ShouldDeferPlumbingDuctDamage(uid, id))
@@ -251,6 +260,7 @@ public sealed partial class ExplosionSystem
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear();
 
         // heat the atmosphere
         if (temperature != null)
@@ -284,11 +294,10 @@ public sealed partial class ExplosionSystem
         if (throwForce <= 0)
             return !tileBlocked;
 
-        list.Clear();
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList)
         {
             // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
             // they should handle their own damage pass-through, with their own damage reduction calculation.
@@ -296,6 +305,7 @@ public sealed partial class ExplosionSystem
             ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, internalBodies);
         }
 
+        entityList.Clear();
         return !tileBlocked;
     }
 
@@ -331,12 +341,13 @@ public sealed partial class ExplosionSystem
         string id,
         float? fireStacks,
         EntityUid? cause, // Starlight
-        HashSet<EntityUid> internalBodies) // Starlight
+        HashSet<EntityUid> internalBodies, // Starlight
+        List<(EntityUid, TransformComponent)> entityList)
     {
         var gridBox = Box2.FromDimensions(tile * DefaultTileSize, new Vector2(DefaultTileSize, DefaultTileSize));
         var worldBox = spaceMatrix.TransformBox(gridBox);
-        var list = new List<(EntityUid, TransformComponent)>();
-        var state = (list, processed, invSpaceMatrix, lookup.Owner, EntityManager.TransformQuery, gridBox, _transformSystem);
+        entityList.Clear();
+        var state = (entityList, processed, invSpaceMatrix, lookup.Owner, EntityManager.TransformQuery, gridBox, _transformSystem);
 
         // get entities:
         lookup.Comp.DynamicTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
@@ -344,27 +355,28 @@ public sealed partial class ExplosionSystem
         lookup.Comp.SundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
         lookup.Comp.StaticSundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
 
-        foreach (var (uid, xform) in state.Item1)
+        foreach (var (uid, xform) in entityList)
         {
             processed.Add(uid);
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear();
 
         if (throwForce <= 0)
             return;
 
         // Also, throw any entities that were spawned as shrapnel. Compared to entity spawning & destruction, this extra
         // lookup is relatively minor computational cost, and throwing is disabled for nukes anyways.
-        list.Clear();
         lookup.Comp.DynamicTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
         lookup.Comp.SundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
 
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList)
         {
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear();
     }
 
     private static bool SpaceQueryCallback(
@@ -705,6 +717,7 @@ sealed class Explosion
     /// </summary>
     private readonly Dictionary<Entity<MapGridComponent>, List<(Vector2i, Tile)>> _tileUpdateDict = new();
     private readonly Dictionary<EntityUid, ExplosionSystem.DeferredPipeDamageInfo> _deferredPipeDamage = new(); // Starlight
+    private readonly List<(EntityUid, TransformComponent)> _entityList = new();
 
     /// <summary>
     ///     Total area that the explosion covers.
@@ -905,6 +918,10 @@ sealed class Explosion
                 break;
             }
 
+            var entityList = _system.ReuseEntityListBuffer
+                ? _entityList
+                : new List<(EntityUid, TransformComponent)>();
+
             // Is the current tile on a grid (instead of in space)?
             if (_currentGrid is { } currentGrid &&
                 _mapSystem.TryGetTileRef(currentGrid.Owner, currentGrid.Comp1, _currentEnumerator.Current, out var tileRef) &&
@@ -931,7 +948,8 @@ sealed class Explosion
                     _currentIntensity,
                     Cause,
                     InternalBodies,
-                    _deferredPipeDamage); // Starlight
+                    _deferredPipeDamage,
+                    entityList);
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
@@ -968,7 +986,8 @@ sealed class Explosion
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
                     Cause,
-                    InternalBodies); // Starlight: internalBodies
+                    InternalBodies,
+                    entityList);
             }
 
             if (!MoveNext())
