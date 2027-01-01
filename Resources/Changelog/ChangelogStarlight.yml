@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Removed a bunch of wires under windows in areas that didn't need it. (Sorry botany).
-    type: Remove
-  id: 411519
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed roboticist layout quite a bit.
-    type: Tweak
-  id: 411520
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Changed nuclear reactor input to be two water vapor instead of one carbon and one water vapor.
     type: Tweak
   id: 411521
@@ -2799,4 +2785,18 @@ Entries:
   id: 411918
   time: '2027-01-01T13:38:42.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8089
+- author: Vincolan
+  changes:
+  - message: Nar'sie Overtook Tome Buffed.
+    type: Add
+  id: 411919
+  time: '2027-01-01T14:47:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8045
+- author: Vincolan
+  changes:
+  - message: Nar'sie Cultists Objectives.
+    type: Add
+  id: 411920
+  time: '2027-01-01T14:47:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8045
 Order: -1
