@@ -569,10 +569,13 @@ public sealed partial class IlluminationSystem : SharedIlluminationSystem
         return false;
     }
 
-    public override float GetAmbientLevel(EntityUid uid)
+    public override float GetAmbientLevel(Entity<TransformComponent?> ent)
     {
-        var xform = Transform(uid);
-        if (TryGetSealingContainer(uid, out _)
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
+
+        var xform = ent.Comp;
+        if (TryGetSealingContainer(ent, out _)
             || xform.MapUid is not { } mapUid
             || !TryGetAmbient(xform.MapID, out var color, out var lightingEnabled))
             return 0f;
@@ -580,7 +583,7 @@ public sealed partial class IlluminationSystem : SharedIlluminationSystem
         if (!lightingEnabled)
             return ColorToLevel(Color.White);
 
-        if (GetRoofColor(uid, xform) is { } roofColor)
+        if (GetRoofColor(ent, xform) is { } roofColor)
             return ColorToLevel(roofColor);
 
         if (_lightCycleQuery.TryComp(mapUid, out var cycle) && cycle.Running)
