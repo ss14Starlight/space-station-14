@@ -141,10 +141,10 @@ public sealed partial class GeneEditorTab : BoxContainer
     {
         var draft = GetDraft();
         return draft.Name != _baseline.Name
-               || draft.Sequence != _baseline.Sequence
-               || draft.Traits.Traits.Count != _baseline.Traits.Traits.Count
-               || draft.Traits.Traits.Any(kv =>
-                   !_baseline.Traits.Traits.TryGetValue(kv.Key, out var strength) || strength != kv.Value);
+            || draft.Sequence != _baseline.Sequence
+            || draft.Traits.Traits.Count != _baseline.Traits.Traits.Count
+            || draft.Traits.Traits.Any(kv =>
+                !_baseline.Traits.Traits.TryGetValue(kv.Key, out var strength) || strength != kv.Value);
     }
 
     /// <summary>

@@ -42,6 +42,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
             if (gene is null) continue;
             ent.Comp.AllGenes.Add(gene.Value);
         }
+
         SetStatus(ent, null);
         Dirty(ent);
     }
@@ -60,9 +61,9 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (!TryComp<GeneSamplerComponent>(args.Used, out var geneSamplerComponent)) return;
         var count = 0;
         foreach (var gene in from gene in geneSamplerComponent.Genes
-                 let comp = Comp<IndividualGeneComponent>(gene)
-                 where !IsIdenticalInPool(ent, (gene, comp))
-                 select gene)
+            let comp = Comp<IndividualGeneComponent>(gene)
+            where !IsIdenticalInPool(ent, (gene, comp))
+            select gene)
         {
             count++;
             ent.Comp.AllGenes.Add(gene);
@@ -222,10 +223,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     }
 
     private void RefreshUI(Entity<UserInterfaceComponent?> ent, BoundUserInterfaceMessage args) =>
-        _ui.RaiseUiMessage(ent, GeneticsConsoleUiKey.Key, new GeneticsConsoleRefreshUiMessage
-        {
-            Actor = args.Actor
-        });
+        _ui.RaiseUiMessage(ent, GeneticsConsoleUiKey.Key, new GeneticsConsoleRefreshUiMessage { Actor = args.Actor });
 
     private static string CapName(string name) =>
         name.Length > IndividualGeneComponent.MaxNameLength ? name[..IndividualGeneComponent.MaxNameLength] : name;

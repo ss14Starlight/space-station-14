@@ -10,133 +10,134 @@ public static class TestGenes
 
     /// <summary>Spawns steel, whatever the mood.</summary>
     public const string Steel = "GeneticsTestSteelGene";
+
     public const string SteelTechnicalName = "TsT1";
 
     /// <summary>Spawns 5 steel, but only while satisfied.</summary>
     public const string SatisfiedSteel = "GeneticsTestSatisfiedSteelGene";
+
     public const string Satisfied = "GeneticsTestSatisfiedGene";
     public const string Agitated = "GeneticsTestAgitatedGene";
     public const string Eat = "GeneticsTestEatGene";
 
-    [TestPrototypes]
-    private const string Prototypes = $@"
+    [TestPrototypes] private const string Prototypes = $@"
 - type: geneticTrait
-  id: {SteelTrait}
-  name: Test Steel Spawn
-  description: Test
-  threshold: 1
-  classes:
-  - Slime
-  parts:
-  - !type:TraitPeriodicItemSpawnerPart
-    collections:
-    - GeneticsTestSteelCollection
+    id: {SteelTrait}
+    name: Test Steel Spawn
+    description: Test
+    threshold: 1
+    classes:
+    - Slime
+    parts:
+    - !type:TraitPeriodicItemSpawnerPart
+        collections:
+        - GeneticsTestSteelCollection
 
 - type: spawnCollection
-  id: GeneticsTestSteelCollection
-  groups:
-  - items:
-    - id: SheetSteel1
-      amount: 1
-  cooldown: 5
+    id: GeneticsTestSteelCollection
+    groups:
+    - items:
+        - id: SheetSteel1
+            amount: 1
+    cooldown: 5
 
 - type: geneticTrait
-  id: GeneticsTestSatisfiedSteelTrait
-  name: Test Satisfied Steel Spawn
-  description: Test
-  threshold: 1
-  classes:
-  - Slime
-  parts:
-  - !type:TraitPeriodicItemSpawnerPart
-    collections:
-    - GeneticsTestSatisfiedSteelCollection
+    id: GeneticsTestSatisfiedSteelTrait
+    name: Test Satisfied Steel Spawn
+    description: Test
+    threshold: 1
+    classes:
+    - Slime
+    parts:
+    - !type:TraitPeriodicItemSpawnerPart
+        collections:
+        - GeneticsTestSatisfiedSteelCollection
 
 - type: spawnCollection
-  id: GeneticsTestSatisfiedSteelCollection
-  groups:
-  - items:
-    - id: SheetSteel1
-      amount: 5
-  cooldown: 15
-  conditions:
-  - !type:MoodCondition
-    moods:
-    - Satisfied
+    id: GeneticsTestSatisfiedSteelCollection
+    groups:
+    - items:
+        - id: SheetSteel1
+            amount: 5
+    cooldown: 15
+    conditions:
+    - !type:MoodCondition
+        moods:
+        - Satisfied
 
 - type: geneticTrait
-  id: GeneticsTestSatisfiedTrait
-  name: Test Satisfied
-  description: Test
-  threshold: 1
-  classes:
-  - Slime
-  parts:
-  - !type:TraitPeriodicMoodShiftPart
-    amount: 5
-    cooldown: 10
+    id: GeneticsTestSatisfiedTrait
+    name: Test Satisfied
+    description: Test
+    threshold: 1
+    classes:
+    - Slime
+    parts:
+    - !type:TraitPeriodicMoodShiftPart
+        amount: 5
+        cooldown: 10
 
 - type: geneticTrait
-  id: GeneticsTestAgitatedTrait
-  name: Test Agitated
-  description: Test
-  threshold: 1
-  classes:
-  - Slime
-  parts:
-  - !type:TraitPeriodicMoodShiftPart
-    amount: -5
-    cooldown: 10
+    id: GeneticsTestAgitatedTrait
+    name: Test Agitated
+    description: Test
+    threshold: 1
+    classes:
+    - Slime
+    parts:
+    - !type:TraitPeriodicMoodShiftPart
+        amount: -5
+        cooldown: 10
 
 - type: geneticTrait
-  id: GeneticsTestEatTrait
-  name: Test Eat
-  description: Test
-  threshold: 1
-  classes:
-  - Slime
-  parts:
-  - !type:TraitMoodOnEatPart
-    amount: 5
+    id: GeneticsTestEatTrait
+    name: Test Eat
+    description: Test
+    threshold: 1
+    classes:
+    - Slime
+    parts:
+    - !type:TraitMoodOnEatPart
+        amount: 5
 
 - type: sampleGene
-  id: {Steel}
-  traits:
+    id: {Steel}
     traits:
-      {SteelTrait}: 3.7
-  technicalName: {SteelTechnicalName}
-  name: Test Steel Gene
+        traits:
+            {SteelTrait}: 3.7
+    technicalName: {SteelTechnicalName}
+    name: Test Steel Gene
 
 - type: sampleGene
-  id: {SatisfiedSteel}
-  traits:
+    id: {SatisfiedSteel}
     traits:
-      GeneticsTestSatisfiedSteelTrait: 1.0
-  technicalName: TsT2
-  name: Test Satisfied Steel Gene
+        traits:
+            GeneticsTestSatisfiedSteelTrait: 1.0
+    technicalName: TsT2
+    name: Test Satisfied Steel Gene
 
 - type: sampleGene
-  id: {Satisfied}
-  traits:
+    id: {Satisfied}
     traits:
-      GeneticsTestSatisfiedTrait: 1.0
-  technicalName: TsT3
-  name: Test Satisfied Gene
+        traits:
+            GeneticsTestSatisfiedTrait: 1.0
+    technicalName: TsT3
+    name: Test Satisfied Gene
 
 - type: sampleGene
-  id: {Agitated}
-  traits:
+    id: {Agitated}
     traits:
-      GeneticsTestAgitatedTrait: 1.0
-  technicalName: TsT4
-  name: Test Agitated Gene
+        traits:
+            GeneticsTestAgitatedTrait: 1.0
+    technicalName: TsT4
+    name: Test Agitated Gene
 
 - type: sampleGene
-  id: {Eat}
-  traits:
+    id: {Eat}
     traits:
-      GeneticsTestEatTrait: 1.0
-  technicalName: TsT5
-  name: Test Eat Gene
+        traits:
+            GeneticsTestEatTrait: 1.0
+    technicalName: TsT5
+    name: Test Eat Gene
 ";
 }

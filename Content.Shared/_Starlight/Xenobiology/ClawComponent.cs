@@ -11,10 +11,9 @@ public sealed partial class ClawComponent : Component
 
     [DataField(required: true), AutoNetworkedField]
     public EntityWhitelist AllowedEntities = default!;
-    
+
     [DataField(required: true), AutoNetworkedField]
     public float ClawInteractionRange = default!;
-    
-    [ViewVariables]
-    public ContainerSlot? Container = default!;
+
+    [ViewVariables] public ContainerSlot? Container = default!;
 }
