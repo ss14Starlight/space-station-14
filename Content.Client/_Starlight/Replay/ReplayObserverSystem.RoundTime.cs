@@ -108,7 +108,7 @@ public sealed partial class ReplayObserverSystem
             Log.Error($"Replay jump to {target} failed: {e}");
         }
 
-        if (replay.CurrentIndex != index)
+        if (replay.CurrentIndex != index && _replayPlayback.ScrubbingTarget != index)
         {
             Log.Warning($"Replay jump to {target} (index {index}) stopped at index {replay.CurrentIndex}.");
             message = Loc.GetString("replay-observer-jump-failed", ("time", shown));
