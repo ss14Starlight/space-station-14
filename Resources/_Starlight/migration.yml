@@ -665,6 +665,6 @@ ClothingBackpackERTSecurityLaserSniperFilled: ClothingBackpackERTSecurity
 ClothingOuterHardsuitNtrep: ClothingOuterCommandEMU
 ClothingHeadHelmetHardsuitNtrep: ClothingHeadHelmetEVA
 
-# 2027/01/01 - Dark Station Update
+# 2026/01/01 - Dark Station Update
 DarkRandom: DarkTile
 DarkGenerator: GeneratorBasic
