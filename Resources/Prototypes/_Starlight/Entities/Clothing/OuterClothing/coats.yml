@@ -737,3 +737,43 @@
         Piercing: 0.70
         Heat: 0.80
         Cold: 0.85
+
+# Cybersun lab coat
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSyndicateContraband]
+  id: ClothingOuterCybersunLabCoat
+  name: cybersun lab coat
+  description: A stylish orange and greyish/black blue lab coat with some fluffy bits providing warmth. Probably not the most sterile, but cybersun's scientists definitely win in the fashion department.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Cold: 0.7
+  - type: Contraband
+    tier: Tier1
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCybersunLabCoat]
+  id: ClothingOuterCybersunLabCoatOpened
+  name: cybersun lab coat
+
+# Cybersun windbreaker
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSyndicateContraband]
+  id: ClothingOuterWindbreakerCargo
+  name: cargo windbreaker
+  description: A stylish windbreaker bearing the colors of the Cybersun Corporation. Probably illegal in NT jurisdictions, but hey, you probably already knew that.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker
+  - type: Contraband
+    tier: Tier1
