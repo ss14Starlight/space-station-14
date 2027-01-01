@@ -85,12 +85,14 @@ public sealed partial class VespuliTraceSystem : EntitySystem
     private void OnSpawnTrace(VespuliTraceActionEvent args)
     {
         if (args.Handled
-            || !HasComp<VespuliTraceActionComponent>(args.Performer)
+            || !TryComp<VespuliTraceActionComponent>(args.Performer, out var traceAction)
             || !TryComp<ActorComponent>(args.Performer, out var actor))
             return;
 
         var performer = args.Performer;
         var session = actor.PlayerSession;
+        var action = args.Action;
+        var useSequence = ++traceAction.UseSequence;
         _quickDialog.OpenDialog(
             session,
             Loc.GetString("vespuli-trace-dialog-title"),
@@ -129,7 +131,15 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 traceComponent.OwnerName = Name(performer);
                 ResetDespawnTimer(trace);
             },
-            () => _actions.ClearCooldown(args.Action.AsNullable()));
+            () =>
+            {
+                if (Deleted(performer)
+                    || !TryComp<VespuliTraceActionComponent>(performer, out var currentTraceAction)
+                    || currentTraceAction.UseSequence != useSequence)
+                    return;
+
+                _actions.ClearCooldown(action.AsNullable());
+            });
 
         args.Handled = true;
     }
