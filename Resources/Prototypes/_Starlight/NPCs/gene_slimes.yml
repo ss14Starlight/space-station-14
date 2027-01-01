@@ -59,7 +59,7 @@
     - tasks:
         - !type:HTNPrimitiveTask
           operator: !type:UtilityOperator
-            proto: NearbyStructures
+            proto: GeneticSlimeNearbyStructures
         - !type:HTNPrimitiveTask
           operator: !type:MoveToOperator
             shutdownState: PlanFinished
@@ -76,7 +76,7 @@
 
 # The closest visible structure that can be damaged.
 - type: utilityQuery
-  id: NearbyStructures
+  id: GeneticSlimeNearbyStructures
   query:
     - !type:ComponentQuery
       components:

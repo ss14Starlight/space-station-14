@@ -30,14 +30,14 @@ public sealed class MoodTest : GameTest
     private const float Tolerance = 0.5f;
 
     [TestPrototypes] private const string Prototypes = @"
-- type: entity
+-   type: entity
     id: MoodTestDrifter
     components:
-    - type: Mood
+    -   type: Mood
         baseline: 10
         driftPerSecond: 100
         levels:
-        - mood: Calm
+        -   mood: Calm
             min: -100
 ";
 

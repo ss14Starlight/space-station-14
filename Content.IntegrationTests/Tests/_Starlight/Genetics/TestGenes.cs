@@ -21,86 +21,86 @@ public static class TestGenes
     public const string Eat = "GeneticsTestEatGene";
 
     [TestPrototypes] private const string Prototypes = $@"
-- type: geneticTrait
+-   type: geneticTrait
     id: {SteelTrait}
     name: Test Steel Spawn
     description: Test
     threshold: 1
     classes:
-    - Slime
+    -   Slime
     parts:
-    - !type:TraitPeriodicItemSpawnerPart
+    -   !type:TraitPeriodicItemSpawnerPart
         collections:
-        - GeneticsTestSteelCollection
+        -   GeneticsTestSteelCollection
 
-- type: spawnCollection
+-   type: spawnCollection
     id: GeneticsTestSteelCollection
     groups:
-    - items:
-        - id: SheetSteel1
+    -   items:
+        -   id: SheetSteel1
             amount: 1
     cooldown: 5
 
-- type: geneticTrait
+-   type: geneticTrait
     id: GeneticsTestSatisfiedSteelTrait
     name: Test Satisfied Steel Spawn
     description: Test
     threshold: 1
     classes:
-    - Slime
+    -   Slime
     parts:
-    - !type:TraitPeriodicItemSpawnerPart
+    -   !type:TraitPeriodicItemSpawnerPart
         collections:
-        - GeneticsTestSatisfiedSteelCollection
+        -   GeneticsTestSatisfiedSteelCollection
 
-- type: spawnCollection
+-   type: spawnCollection
     id: GeneticsTestSatisfiedSteelCollection
     groups:
-    - items:
-        - id: SheetSteel1
+    -   items:
+        -   id: SheetSteel1
             amount: 5
     cooldown: 15
     conditions:
-    - !type:MoodCondition
+    -   !type:MoodCondition
         moods:
-        - Satisfied
+        -   Satisfied
 
-- type: geneticTrait
+-   type: geneticTrait
     id: GeneticsTestSatisfiedTrait
     name: Test Satisfied
     description: Test
     threshold: 1
     classes:
-    - Slime
+    -   Slime
     parts:
-    - !type:TraitPeriodicMoodShiftPart
+    -   !type:TraitPeriodicMoodShiftPart
         amount: 5
         cooldown: 10
 
-- type: geneticTrait
+-   type: geneticTrait
     id: GeneticsTestAgitatedTrait
     name: Test Agitated
     description: Test
     threshold: 1
     classes:
-    - Slime
+    -   Slime
     parts:
-    - !type:TraitPeriodicMoodShiftPart
+    -   !type:TraitPeriodicMoodShiftPart
         amount: -5
         cooldown: 10
 
-- type: geneticTrait
+-   type: geneticTrait
     id: GeneticsTestEatTrait
     name: Test Eat
     description: Test
     threshold: 1
     classes:
-    - Slime
+    -   Slime
     parts:
-    - !type:TraitMoodOnEatPart
+    -   !type:TraitMoodOnEatPart
         amount: 5
 
-- type: sampleGene
+-   type: sampleGene
     id: {Steel}
     traits:
         traits:
@@ -108,7 +108,7 @@ public static class TestGenes
     technicalName: {SteelTechnicalName}
     name: Test Steel Gene
 
-- type: sampleGene
+-   type: sampleGene
     id: {SatisfiedSteel}
     traits:
         traits:
@@ -116,7 +116,7 @@ public static class TestGenes
     technicalName: TsT2
     name: Test Satisfied Steel Gene
 
-- type: sampleGene
+-   type: sampleGene
     id: {Satisfied}
     traits:
         traits:
@@ -124,7 +124,7 @@ public static class TestGenes
     technicalName: TsT3
     name: Test Satisfied Gene
 
-- type: sampleGene
+-   type: sampleGene
     id: {Agitated}
     traits:
         traits:
@@ -132,7 +132,7 @@ public static class TestGenes
     technicalName: TsT4
     name: Test Agitated Gene
 
-- type: sampleGene
+-   type: sampleGene
     id: {Eat}
     traits:
         traits:
