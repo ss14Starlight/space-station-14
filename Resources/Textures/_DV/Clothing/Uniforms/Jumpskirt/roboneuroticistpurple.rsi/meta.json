@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "state based attribution.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon",
+            "copyright": "suit by zweihawke, modified to be a jumpskirt and inhand sprites made by HTMLSystem. Taken from DeltaV repository at https://github.com/DeltaV-Station/Delta-v commit f937fb4."
+        },
+        {
+            "name": "equipped-INNERCLOTHING",
+            "directions": 4,
+            "copyright": "suit by zweihawke, modified to be a jumpskirt and inhand sprites made by HTMLSystem. Taken from DeltaV repository at https://github.com/DeltaV-Station/Delta-v commit f937fb4."
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4,
+            "copyright": "suit by zweihawke, modified to be a jumpskirt and inhand sprites made by HTMLSystem. Taken from DeltaV repository at https://github.com/DeltaV-Station/Delta-v commit f937fb4."
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4,
+            "copyright": "suit by zweihawke, modified to be a jumpskirt and inhand sprites made by HTMLSystem. Taken from DeltaV repository at https://github.com/DeltaV-Station/Delta-v commit f937fb4."
+        }
+    ]
+}
