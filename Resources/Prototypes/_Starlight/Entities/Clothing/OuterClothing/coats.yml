@@ -767,8 +767,8 @@
 # Cybersun windbreaker
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSyndicateContraband]
-  id: ClothingOuterWindbreakerCargo
-  name: cargo windbreaker
+  id: ClothingOuterWindbreakerCybersun
+  name: cybsersun windbreaker
   description: A stylish windbreaker bearing the colors of the Cybersun Corporation. Probably illegal in NT jurisdictions, but hey, you probably already knew that.
   components:
   - type: Sprite
