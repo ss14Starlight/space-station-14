@@ -20,6 +20,7 @@ using Robust.Shared.Utility;
 using Content.Shared._Starlight.Traits;
 using Content.Shared._Starlight.Humanoid;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared._Starlight.Paper;
 #endregion
 
 namespace Content.Shared.Preferences
@@ -202,6 +203,7 @@ namespace Content.Shared.Preferences
                 : PlayerProvidedCharacterRecords.DefaultRecords();
             CDCharacterRecords.EnsureValid();
             // Cosmatic Drift Record System-end
+            Signature = other.Signature; // Starlight
         }
 
         /// <summary>
@@ -520,8 +522,11 @@ namespace Content.Shared.Preferences
             if (Sex != other.Sex) return false;
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
-            if (CustomSpecieName != other.CustomSpecieName) return false; // Starlight
-            if (!Cybernetics.SequenceEqual(other.Cybernetics)) return false; // Starlight
+            // Starlight-start
+            if (CustomSpecieName != other.CustomSpecieName) return false;
+            if (!Cybernetics.SequenceEqual(other.Cybernetics)) return false;
+            if (Signature != other.Signature) return false;
+            // Starlight-end
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPreferences.SequenceEqual(other._jobPreferences)) return false;
             if (!_antagPreferences.SequenceEqual(other._antagPreferences)) return false;
@@ -722,7 +727,10 @@ namespace Content.Shared.Preferences
                 .ToList();
 
             Name = name;
-            CustomSpecieName = customspeciename; // Starlight
+            // Starlight-start
+            CustomSpecieName = customspeciename;
+            Signature = SignatureDrawing.Sanitize(Signature);
+            // Starlight-end
             FlavorText = flavortext;
             Age = age;
             Sex = sex;

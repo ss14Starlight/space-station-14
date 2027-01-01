@@ -190,7 +190,7 @@
           reagent: Nitrium
           min: 6
         reagent: NitrosylPlasmide
-        amount: 2.5
+        quantity: 2.5
         maxScale: 2 # Starlight
 
       - !type:GenericStatusEffect

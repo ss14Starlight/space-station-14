@@ -36,6 +36,7 @@
 - type: entity
   id: OrganNeoResomiTongue
   parent: OrganNeocyteTongueForked
+  name: resomi forked cybernetic tongue
   suffix: Neo-Resomi
   components:
   - type: OrganTongue

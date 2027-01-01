@@ -30,6 +30,7 @@ using Content.Shared.Body.Organ;
 using Content.Shared._Starlight.Abstract.Extensions;
 using Content.Shared._Starlight.Medical.Body.Components;
 using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared._Starlight.Railroading.Events;
 #endregion
 
 namespace Content.Shared.Nutrition.EntitySystems;
@@ -390,6 +391,9 @@ public sealed partial class IngestionSystem : EntitySystem
 
             return;
         }
+
+        var reagentsIngestedEv = new RailroadingReagentsIngestedEvent(split);
+        RaiseLocalEvent(entity, ref reagentsIngestedEv);
         #endregion
 
         if (!afterEv.Destroy)

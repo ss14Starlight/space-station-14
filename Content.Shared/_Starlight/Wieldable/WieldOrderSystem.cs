@@ -29,6 +29,6 @@ public sealed partial class WieldOrderSystem : EntitySystem
             return;
 
         // If wielding is not possible right now, fall through so the bolt still gets racked.
-        args.Handled = _wieldable.TryWield(ent, wieldable, args.User);
+        args.Handled = _wieldable.TryWield((ent.Owner, wieldable), args.User);
     }
 }

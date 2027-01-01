@@ -4,6 +4,7 @@ using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Effects;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Pulling.Components;
@@ -16,6 +17,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Content.Shared._Starlight.Antags.Abductor.EntitySystems;
 using Content.Shared._Starlight.Antags.Abductor.Components;
+using Content.Shared._Starlight.Computers.RemoteEye.Components;
 
 namespace Content.Server._Starlight.Antags.Abductor.EntitySystems;
 
@@ -132,10 +134,9 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        // Check again if abductor is stunned, cuffed, or dead during DoAfter
+        // Check again if abductor is stunned or cuffed during DoAfter
         if (HasComp<StunnedComponent>(ent) ||
-            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))) ||
-            _mobState.IsDead(ent))
+            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))))
             return;
 
         Return(ent, ent.Comp, null);
@@ -146,10 +147,9 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        // Check again if abductor is stunned, cuffed, or dead during DoAfter
+        // Check again if abductor is stunned or cuffed during DoAfter
         if (HasComp<StunnedComponent>(ent) ||
-            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))) ||
-            _mobState.IsDead(ent))
+            (TryComp<CuffableComponent>(ent, out var cuffable) && _cuffs.IsCuffed((ent, cuffable))))
             return;
 
         Return(ent, null, ent.Comp);
@@ -231,8 +231,16 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnGizmoMark(GizmoMarkEvent ev)
     {
+        var anchor = ev.Performer;
+        if (TryComp<RemoteEyeActorComponent>(ev.Performer, out var rider)
+            && rider.RemoteEntity is { Valid: true } eye)
+            anchor = eye;
+
         if (!HasComp<AbductorComponent>(ev.Target))
+        {
+            _popup.PopupEntity(Loc.GetString("abductor-gizmo-mark-invalid"), anchor, ev.Performer);
             return;
+        }
 
         if (!_inv.TryGetSlotContainer(ev.Performer, "pocket1", out var pocket1, out _) || !_inv.TryGetSlotContainer(ev.Performer, "pocket2", out var pocket2, out _))
             return;
@@ -240,10 +248,22 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         var pocket1PossibleGizmo = pocket1.ContainedEntity;
         var pocket2PossibleGizmo = pocket2.ContainedEntity;
 
-        if (TryComp<AbductorGizmoComponent>(pocket1PossibleGizmo, out var pocket1Gizmo))
+        if (pocket1PossibleGizmo is { } pocket1Entity && TryComp<AbductorGizmoComponent>(pocket1Entity, out var pocket1Gizmo))
+        {
             pocket1Gizmo.Target = GetNetEntity(ev.Target);
-        else if (TryComp<AbductorGizmoComponent>(pocket2PossibleGizmo, out var pocket2Gizmo))
+            Dirty(pocket1Entity, pocket1Gizmo);
+        }
+        else if (pocket2PossibleGizmo is { } pocket2Entity && TryComp<AbductorGizmoComponent>(pocket2Entity, out var pocket2Gizmo))
+        {
             pocket2Gizmo.Target = GetNetEntity(ev.Target);
+            Dirty(pocket2Entity, pocket2Gizmo);
+        }
+        else
+        {
+            _popup.PopupEntity(Loc.GetString("abductor-gizmo-mark-no-gizmo"), anchor, ev.Performer);
+            return;
+        }
 
+        _popup.PopupEntity(Loc.GetString("abductor-gizmo-marked", ("target", Identity.Entity(ev.Target, EntityManager))), anchor, ev.Performer);
     }
 }

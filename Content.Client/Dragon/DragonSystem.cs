@@ -1,4 +1,3 @@
-using Content.Shared._Starlight.Revolutionary.Components;
 using Content.Shared.Dragon;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameStates;
@@ -21,7 +20,7 @@ public sealed partial class DragonSystem : EntitySystem
         if (args.Current is not DragonRiftComponentState state)
             return;
 
-        component.ProgressPercentage = state.Percentage; // Starlight
+        component.ProgressPercentage = state.Percentage; // Starlight-edit
 
         if (component.State == state.State) return;
 
@@ -43,26 +42,16 @@ public sealed partial class DragonSystem : EntitySystem
                 }
                 break;
             case DragonRiftState.AlmostFinished:
+                // Starlight-start
+                if (TrySetRevolutionaryRiftColor(uid, sprite, light))
+                    break;
+                // Starlight-end
 
-                // Starlight: For RevSupplyRift, use a brighter red color instead of purple
-                if (HasComp<RevolutionaryRiftComponent>(uid))
+                _sprite.LayerSetColor((uid, sprite), 0, Color.FromHex("#cf4cff"));
+
+                if (light != null)
                 {
-                    sprite?.LayerSetColor(0, Color.FromHex("#ff3333"));
-
-                    if (light != null)
-                    {
-                        _lights.SetColor(uid, Color.FromHex("#cc0000"), light);
-                    }
-                }
-                else
-                {
-                    // Regular dragon rift still uses purple
-                    sprite?.LayerSetColor(0, Color.FromHex("#cf4cff"));
-
-                    if (light != null)
-                    {
-                        _lights.SetColor(uid, Color.FromHex("#9e2fc1"), light);
-                    } // Starlight End
+                    _lights.SetColor(uid, Color.FromHex("#9e2fc1"), light);
                 }
                 break;
             case DragonRiftState.Finished:

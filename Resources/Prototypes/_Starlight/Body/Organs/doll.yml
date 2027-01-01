@@ -27,7 +27,6 @@
   - type: StatusEffects
     allowed:
     - Electrocution
-    - TemporaryBlindness
     - Pacified
     - Flashed
     - Adrenaline
@@ -35,6 +34,7 @@
     price: 150
   - type: FloatingVisuals
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: Stamina
   - type: StunVisuals
@@ -106,7 +106,7 @@
 - type: entity
   id: OrganDollBrain
   parent: [BaseDollOrgan]
-  name: brain
+  name: doll brain
   description: "A strange mass of meat somehow equivalent to a brain."
   components:
   - type: Sprite
@@ -137,7 +137,7 @@
 - type: entity
   id: OrganDollEyes
   parent: [BaseDollOrgan, BaseOrganEyes]
-  name: eyes
+  name: doll eyes
   description: "There are too many of these..."
   components:
   - type: Sprite
@@ -155,7 +155,7 @@
 - type: entity
   id: OrganDollTongue
   parent: [BaseDollOrgan, BaseOrganTongue]
-  name: tongue
+  name: doll tongue
   description: "A fleshy muscle mostly used for whispering secrets from the dark."
   components:
   - type: OrganTongue
@@ -169,7 +169,7 @@
 - type: entity
   id: OrganDollEars
   parent: [BaseDollOrgan, BaseOrganEars]
-  name: ears
+  name: doll ears
   description: "There are three parts to the ear. Inner, middle and outer. You don't want to see any of it. Or for it to see you."
   components:
   - type: Sprite
@@ -178,7 +178,7 @@
 - type: entity
   id: OrganDollLungs
   parent: [BaseDollOrgan, BaseOrganLungs]
-  name: lungs
+  name: doll lungs
   description: "Dolls use these to breathe... somehow."
   components:
   - type: Sprite
@@ -198,7 +198,7 @@
 - type: entity
   id: OrganDollHeart
   parent: [BaseDollOrgan, BaseOrganHeart]
-  name: heart
+  name: doll heart
   description: "Is this even a heart?"
   components:
   - type: Tag
@@ -221,7 +221,7 @@
 - type: entity
   id: OrganDollStomach
   parent: [BaseDollOrgan, BaseOrganStomach]
-  name: stomach
+  name: doll stomach
   description: "Surprisingly large."
   components:
   - type: Sprite
@@ -251,7 +251,7 @@
 - type: entity
   id: OrganDollLiver
   parent: [BaseDollOrgan, BaseOrganLiver]
-  name: liver
+  name: doll liver
   description: "Indistinct mass of flesh. Probably the liver."
   components:
   - type: Sprite
@@ -264,7 +264,7 @@
 - type: entity
   id: OrganDollKidneys
   parent: [BaseDollOrgan, BaseOrganKidneys]
-  name: kidneys
+  name: doll kidneys
   description: "Ew, why does it have eyes?!?"
   components:
   - type: Sprite
@@ -304,6 +304,7 @@
         Slash: 5
         Piercing: 5
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: MarkingOrgan
     storeMarkings: true

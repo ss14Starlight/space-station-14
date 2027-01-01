@@ -9,61 +9,45 @@
   name: cable stack
   suffix: Full
   components:
-    - type: Tag
-      tags:
-        - CableCoil
-    # Starlight start
-    - type: UserInterface
-      interfaces:
-        enum.StackCustomSplitUiKey.Key:
-          type: StackCustomSplitBoundUserInterface
-    - type: Stack
-      # Starlight end
-      stackType: Cable
-    - type: Sprite
-      sprite: Objects/Tools/cable-coils.rsi
-    - type: Appearance
-    - type: Item
-      sprite: Objects/Tools/cable-coils.rsi
-      size: Small
-      storedRotation: -90
-    - type: CablePlacer
-    - type: Clickable
-    - type: StaticPrice
-      price: 0
-    - type: StackPrice
-      price: 2.25
-    - type: PhysicalComposition
-      materialComposition:
-        Steel: 15
-    - type: GuideHelp
-      guides:
-        - VoltageNetworks
-        - Power
-    - type: Damageable
-      damageContainer: Inorganic
-      damageModifierSet: Metallic
-    - type: Extractable
-      grindableSolutionName: composite
-    - type: Destructible
-      thresholds:
-        - trigger: !type:DamageTrigger
-            damage: 50
-          behaviors:
-            - !type:DoActsBehavior
-              acts: ["Destruction"]
-    # 🌟Starlight-start🌟
-    - type: ItemPrice
-      priceCategory: miscellaneous
-    - type: SurgeryTool
-    - type: Retractor
-      successRate: 0.6 # really not ideal, but in a pinch...
-      speed: 1.5
-      startSound:
-        path: /Audio/_Starlight/Medical/Surgery/retractor1.ogg
-      endSound:
-        path: /Audio/_Starlight/Medical/Surgery/retractor2.ogg
-  # 🌟Starlight-end🌟
+  - type: Tag
+    tags:
+    - CableCoil
+  - type: Stack
+    stackType: Cable
+  - type: Sprite
+    sprite: Objects/Tools/cable-coils.rsi
+  - type: Appearance
+  - type: Item
+    sprite: Objects/Tools/cable-coils.rsi
+    size: Small
+    storedRotation: -90
+  - type: CablePlacer
+  - type: Clickable
+  - type: StaticPrice
+    price: 0
+  - type: StackPrice
+    price: 2.25
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 15
+  - type: GuideHelp
+    guides:
+    - VoltageNetworks
+    - Power
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Extractable
+    grindableSolutionName: composite
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
 
 - type: entity
   id: CableHVStack

@@ -25,6 +25,7 @@
 - type: entity
   id: OrganThavenTongue
   parent: OrganHumanTongue
+  name: thaven tongue
   suffix: Thaven
   components:
   - type: OrganTongue

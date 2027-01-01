@@ -13,7 +13,9 @@
     blockUse: false
   - type: Appearance
   - type: WiresVisuals
-  - type: Damageable # Starlight, one day we'll get injurable...
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Fixtures
     fixtures:
       fix1:
@@ -89,6 +91,11 @@
     doAfterDelay: 30
   - type: DamagedSiliconAccent
     enableChargeCorruption: false
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 100
+    intensitySlope: 2
+    totalIntensity: 200
   - type: SurveillanceCameraSpeaker
   - type: SurveillanceCameraMonitor
   - type: RoboticsConsole
@@ -230,11 +237,6 @@
   - type: ShowElectrocutionHUD
   - type: PowerMonitoringCableNetworks
   - type: RadarConsole
-  - type: Explosive
-    explosionType: Default
-    maxIntensity: 100
-    intensitySlope: 2
-    totalIntensity: 200
 
 - type: entity
   parent: BaseAGhostAction

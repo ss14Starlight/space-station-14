@@ -63,7 +63,7 @@ public sealed partial class DockingScreen : BoxContainer
 
     private void BuildDocks(EntityUid? shuttle)
     {
-        DockingControl.BuildDocks(shuttle);
+        DockingControl.UpdateDocks(); // Starlight
         var currentDock = DockingControl.ViewedDock;
         // DockedWith.RemoveAllChildren();
         DockPorts.RemoveAllChildren();

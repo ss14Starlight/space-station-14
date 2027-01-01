@@ -1,7 +1,11 @@
 - type: htnCompound
   id: ConvergeOnWoundedXenoCompound
   branches:
-    - tasks:
+    - preconditions:
+        - !type:HasComponentPrecondition
+          components:
+            - type: NPCRecentlyInjected
+      tasks:
         - !type:HTNPrimitiveTask
           operator: !type:UtilityOperator
             proto: NearbyXenosInFight
@@ -21,9 +25,9 @@
           components:
             - type: NPCRecentlyInjected
         - !type:TotalDamagePrecondition
-          damage: 120
+          damage: 80
         - !type:TotalDamagePrecondition
-          damage: 140
+          damage: 120
           invert: true
         - !type:BuckledPrecondition
           isBuckled: false
@@ -103,9 +107,9 @@
           components:
             - type: NPCRecentlyInjected
         - !type:TotalDamagePrecondition
-          damage: 80
+          damage: 70
         - !type:TotalDamagePrecondition
-          damage: 120
+          damage: 110
           invert: true
         - !type:BuckledPrecondition
           isBuckled: false
@@ -181,3 +185,60 @@
         - !type:HTNPrimitiveTask
           operator: !type:LarvaFeedOperator
             targetKey: FeedTarget
+
+#LowHealthvariant
+
+- type: htnCompound
+  id: FleeToHealerLowHealthCompound
+  branches:
+    - preconditions:
+        - !type:HasComponentPrecondition
+          invert: true
+          components:
+            - type: NPCRecentlyInjected
+        - !type:TotalDamagePrecondition
+          damage: 40
+        - !type:TotalDamagePrecondition
+          damage: 70
+          invert: true
+        - !type:BuckledPrecondition
+          isBuckled: false
+        - !type:PulledPrecondition
+          isPulled: false
+      tasks:
+        # Let go of anyone mid-drag when the Xeno crosses threshold
+        - !type:HTNPrimitiveTask
+          operator: !type:StopPullingOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:PathToTagOperator
+            tag: XenoHealer
+            targetKey: HealerTarget
+            targetCoordinates: HealerCoordinates
+            pathfindKey: MovementPathfind
+            rangeKey: MovementRange
+            candidates: 2
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            targetKey: HealerCoordinates
+            pathfindInPlanning: false
+
+- type: htnCompound
+  id: DragCritTargetLowHealthCompound
+  branches:
+    - preconditions:
+        - !type:HasComponentPrecondition
+          invert: true
+          components:
+            - type: NPCRecentlyInjected
+        - !type:TotalDamagePrecondition
+          damage: 35
+        - !type:TotalDamagePrecondition
+          damage: 65
+          invert: true
+        - !type:BuckledPrecondition
+          isBuckled: false
+        - !type:PulledPrecondition
+          isPulled: false
+      tasks:
+        - !type:HTNCompoundTask
+          task: DragCritSequenceCompound

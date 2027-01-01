@@ -86,6 +86,7 @@
     - id: FoodMeatHuman
       amount: 3
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: DamageVisuals
     thresholds: [ 10, 30, 50, 70, 100]

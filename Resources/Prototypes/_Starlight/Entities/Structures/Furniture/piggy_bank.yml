@@ -13,12 +13,6 @@
         range: 5, 8
   - type: Destructible # Same as parent, but spawns BrokenBottle instead of ShardGlass
     thresholds:
-    - trigger: # Overkill threshold
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 50

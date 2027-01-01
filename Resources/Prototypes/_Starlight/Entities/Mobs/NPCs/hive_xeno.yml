@@ -42,9 +42,9 @@
           radius: 0.25
         density: 50
         mask:
-        - SmallMobMask
+        - MobMask
         layer:
-        - SmallMobLayer
+        - MobLayer
   - type: Tag
     tags:
       - HiveMember
@@ -84,13 +84,11 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      150: Dead
+      130: Dead
   - type: HTN
     rootTask:
       task: XenoRootCompound
     blackboard:
-      NavClimb: !type:Bool
-        true
       NavSmash: !type:Bool
         true
       NavInteract: !type:Bool
@@ -127,6 +125,24 @@
   id: MobXenoStunner
   name: xeno stunner
   components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead
+  - type: HTN
+    rootTask:
+      task: XenoLowHealthRootCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      VisionRadius: !type:Single
+        18
+      AggroVisionRadius: !type:Single
+        15
   - type: MeleeWeapon
     attackRate: .7
     altDisarm: true
@@ -150,6 +166,24 @@
   id: MobHiveXenoDrone
   name: xenonid drone
   components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead
+  - type: HTN
+    rootTask:
+      task: XenoLowHealthRootCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      VisionRadius: !type:Single
+        18
+      AggroVisionRadius: !type:Single
+        15
   - type: MeleeWeapon
     attackRate: 1
     altDisarm: true
@@ -160,7 +194,7 @@
     damage:
       types:
         Slash: 8
-        Caustic: 5
+        Structural: 15
   - type: MovementSpeedModifier
     baseSprintSpeed : 3.5
     baseWalkSpeed: 3
@@ -231,13 +265,15 @@
     eggSpawn:
     - id: MobXenoLarva
       orGroup: larva
-      prob: 0.9
+      prob: 0.8
     - id: MobXenoLarvaRoyal
       orGroup: larva
-      prob: 0.05
+      prob: 0.1
     - id: XenoHive
       orGroup: larva
-      prob: 0.05
+      prob: 0.1
+    eggLayCooldownMin: 120
+    eggLayCooldownMax: 180
   - type: !Append ToolRefinable
     refineResult:
     - id: FoodMeatXeno
@@ -268,7 +304,7 @@
       NavClimb: !type:Bool
         true
       VisionRadius: !type:Single
-        20
+        13
       AggroVisionRadius: !type:Single
         10
   - type: MobThresholds
@@ -289,10 +325,10 @@
         Base: dead
   - type: DoAfter
   - type: LarvaFeed
-    feedTime: 15
+    feedTime: 5
     distanceThreshold: 2
     breakOnDamage: true
-    breakOnMove: true
+    breakOnMove: false
     targetStates:
       - Critical
     rotAfter: 1200 #seconds

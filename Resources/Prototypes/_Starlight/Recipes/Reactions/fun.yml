@@ -21,7 +21,7 @@
     Ethanol:
       amount: 2
   effects:
-    - !type:SpawnEntity
+    - !type:SpawnStackEntity
       entity: CrushedPhosphorus1
 
 - type: reaction

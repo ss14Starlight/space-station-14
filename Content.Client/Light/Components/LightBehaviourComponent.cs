@@ -92,7 +92,7 @@ namespace Content.Client.Light.Components
 
             if (_entMan.TryGetComponent(_parent, out PointLightComponent? light))
             {
-                AnimationHelper.SetAnimatableProperty(light, Property, value);
+                AnimationHelper.SetAnimatableProperty(light, Property, LimitFlashing(value)); // Starlight-edit
             }
         }
 

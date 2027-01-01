@@ -16,5 +16,5 @@
   - type: RadarBlip
     scale: 0.85
     shape: Square
-    color: "#FFDD00"
+    color: "#FFB800"
     requireInSpace: true

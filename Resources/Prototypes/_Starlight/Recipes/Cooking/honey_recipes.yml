@@ -1,0 +1,128 @@
+- type: microwaveMealRecipe
+  id: RecipeHoneyBar
+  name: honey bar recipe
+  result: FoodHoneybar
+  time: 5
+  deviceType: Microwave
+  reagents:
+    Sugar: 2
+    Honey: 2
+    Oats: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyFrame
+  name: honey frame recipe
+  result: FoodHoneyFrame
+  time: 15
+  deviceType: Microwave
+  reagents:
+    Honey: 10
+  solids:
+    MaterialWoodPlank1: 2
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyLoaf
+  name: honey loaf recipe
+  result: FoodHoneyLoaf
+  time: 15
+  deviceType: Oven
+  solids:
+    Honeydrop: 1
+    FoodDough: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyRoll
+  name: honey roll recipe
+  result: FoodHoneyRoll
+  time: 15
+  deviceType: Microwave
+  solids:
+    Honeydrop: 1
+    FoodDoughPie: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDrop
+  name: honey drop recipe
+  result: Honeydrop
+  time: 1
+  deviceType: Microwave
+  reagents:
+    Honey: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyComb
+  name: honey comb recipe
+  result: Honeycomb
+  time: 1
+  deviceType: Microwave
+  solids:
+    Honeydrop: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropBicaridine
+  name: tough honey drop recipe
+  result: BicaridineHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Bicaridine: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropDermaline
+  name: cool honey drop recipe
+  result: DermalineHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Dermaline: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropDylovene
+  name: sweet honey drop recipe
+  result: DyloveneHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Dylovene: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropAcrileni
+  name: royal tough honey drop recipe
+  result: AcrileniHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Acrileni: 5
+    Bicaridine: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropAloe
+  name: royal cool honey drop recipe
+  result: AloeHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Aloe: 5
+    Dermaline: 5
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyDropUltravasculine
+  name: royal sweet honey drop recipe
+  result: UltravasculineHoneydrop
+  time: 5
+  deviceType: Apiary
+  solids:
+    Honeydrop: 1
+  reagents:
+    Ultravasculine: 5
+    Dylovene: 5

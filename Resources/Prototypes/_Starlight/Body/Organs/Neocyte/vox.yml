@@ -51,6 +51,7 @@
 - type: entity
   id: OrganNeoVoxTongue
   parent: OrganNeocyteTongue
+  name: vox cybernetic tongue
   suffix: Neo-Vox
   components:
   - type: OrganTongue

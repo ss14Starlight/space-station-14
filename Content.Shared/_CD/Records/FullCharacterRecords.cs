@@ -10,7 +10,7 @@ namespace Content.Shared._CD.Records;
 /// Combines both player-provided data and station record data.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class FullCharacterRecords(
+public sealed partial class FullCharacterRecords( // Starlight
     PlayerProvidedCharacterRecords pRecords,
     uint? stationRecordsKey,
     string name,

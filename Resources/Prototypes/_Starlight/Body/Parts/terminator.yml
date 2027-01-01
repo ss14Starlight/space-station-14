@@ -9,8 +9,9 @@
   - type: Icon
     sprite: Mobs/Species/Terminator/parts.rsi
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: Cybernetic
+  - type: Injurable
+    damageContainer: Inorganic
   - type: BodyPart
   - type: ContainerContainer
     containers:

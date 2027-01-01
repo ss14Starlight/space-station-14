@@ -71,10 +71,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private NPCHidingWitnessSystem _hidingWitness = default!; // Starlight
     [Dependency] private SharedStealthSystem _stealth = default!;
-
-    private EntityQuery<PuddleComponent> _puddleQuery;
-    private EntityQuery<FootprintComponent> _footprintQuery; // Starlight-edit
-    private EntityQuery<TransformComponent> _xformQuery;
+    [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
+    [Dependency] private EntityQuery<FootprintComponent> _footprintQuery = default!; // Starlight
+    [Dependency] private EntityQuery<TagComponent> _tagQuery = default!; // Starlight
     private static readonly ProtoId<TagPrototype> _reagentFireTag = "ReagentFire";
 
     private ObjectPool<HashSet<EntityUid>> _entPool =
@@ -84,14 +83,6 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     private List<EntityUid> _entityList = new();
     private HashSet<Entity<IComponent>> _entitySet = new();
     private List<EntityPrototype.ComponentRegistryEntry> _compTypes = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _puddleQuery = GetEntityQuery<PuddleComponent>();
-        _footprintQuery = GetEntityQuery<FootprintComponent>(); // Starlight
-        _xformQuery = GetEntityQuery<TransformComponent>();
-    }
 
     /// <summary>
     /// Runs the UtilityQueryPrototype and returns the best-matching entities.
@@ -400,7 +391,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                         return 1f;
 
                     // Persistence Start: Firebots can target reagent fires
-                    if (TryComp(targetUid, out TagComponent? tags) && tags.Tags.AsReadOnly().Contains(_reagentFireTag))
+                    if (_tagQuery.TryComp(targetUid, out var tags) && tags.Tags.AsReadOnly().Contains(_reagentFireTag))
                         return 1f;
                     // Persistence End
 
@@ -429,9 +420,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             case TargetBlockingCon con:
             {
                 if (!blackboard.TryGetValue<EntityUid>("Target", out var goal, EntityManager) ||
-                    !_xformQuery.TryGetComponent(owner, out var ownerXform) ||
-                    !_xformQuery.TryGetComponent(targetUid, out var objXform) ||
-                    !_xformQuery.TryGetComponent(goal, out var goalXform))
+                    !TryComp(owner, out TransformComponent? ownerXform) ||
+                    !TryComp(targetUid, out TransformComponent? objXform) ||
+                    !TryComp(goal, out TransformComponent? goalXform))
                     return 0f;
 
                 var ownerPos = _transform.GetMapCoordinates(owner, xform: ownerXform);
@@ -506,7 +497,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 if (compQuery.Components.Count == 0)
                     return;
 
-                var mapPos = _transform.GetMapCoordinates(owner, xform: _xformQuery.GetComponent(owner));
+                var mapPos = _transform.GetMapCoordinates(owner, xform: Transform(owner));
                 _compTypes.Clear();
                 var i = -1;
                 EntityPrototype.ComponentRegistryEntry compZero = default!;
@@ -587,7 +578,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                     if (compQueryAny.Components.Count == 0)
                         return;
 
-                    var mapPos = _transform.GetMapCoordinates(owner, xform: _xformQuery.GetComponent(owner));
+                    var mapPos = _transform.GetMapCoordinates(owner, xform: Transform(owner));
                     _compTypes.Clear();
                     _entitySet.Clear();
                     foreach (var comp in compQueryAny.Components.Values)
@@ -610,7 +601,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     private void RecursiveAdd(EntityUid uid, HashSet<EntityUid> entities)
     {
         // TODO: Probably need a recursive struct enumerator on engine.
-        var xform = _xformQuery.GetComponent(uid);
+        var xform = Transform(uid);
         var enumerator = xform.ChildEnumerator;
         entities.Add(uid);
 

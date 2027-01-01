@@ -1,7 +1,7 @@
 - type: zone
   id: Hallway
   name: zone-hallway
-  color: "#7A7A7A"
+  color: "#323232"
   priority: 0
   reverb: Hallway
   corridor: true
@@ -13,7 +13,7 @@
   id: Maintenance
   colorGrade: GradeMaintenance
   name: zone-maintenance
-  color: "#5B4A2E"
+  color: "#1B1107"
   priority: 10
   reverb: Maintenance
   doors:
@@ -30,7 +30,7 @@
   id: Command
   colorGrade: GradeCommand
   name: zone-command
-  color: "#3F51B5"
+  color: "#0D1576"
   priority: 20
   doors:
   - AirlockCommand
@@ -45,7 +45,7 @@
 - type: zone
   id: Nanotrasen
   name: zone-nanotrasen
-  color: "#dfe4ed"
+  color: "#bcc6d8"
   priority: 20
   doors:
   - AirlockNT
@@ -55,7 +55,7 @@
   id: Security
   colorGrade: GradeSecurity
   name: zone-security
-  color: "#A33030"
+  color: "#5D0808"
   priority: 20
   doors:
   - AirlockSecurity
@@ -75,7 +75,7 @@
   id: Medical
   colorGrade: GradeMedical
   name: zone-medical
-  color: "#4DB6AC"
+  color: "#137769"
   priority: 20
   doors:
   - AirlockMedical
@@ -95,7 +95,7 @@
   id: Engineering
   colorGrade: GradeEngineering
   name: zone-engineering
-  color: "#C9A227"
+  color: "#955C05"
   priority: 20
   doors:
   - AirlockEngineering
@@ -109,7 +109,7 @@
   id: Science
   colorGrade: GradeScience
   name: zone-science
-  color: "#8E44AD"
+  color: "#450F6B"
   priority: 20
   doors:
   - AirlockScience
@@ -125,7 +125,7 @@
   id: Cargo
   colorGrade: GradeCargo
   name: zone-cargo
-  color: "#B07219"
+  color: "#6F2B02"
   priority: 20
   doors:
   - AirlockCargo
@@ -145,7 +145,7 @@
   id: Service
   colorGrade: GradeWarm
   name: zone-service
-  color: "#5C9E31"
+  color: "#1B5708"
   priority: 20
   doors:
   - AirlockHydroponics
@@ -162,14 +162,14 @@
 - type: zone
   id: Arrivals
   name: zone-arrivals
-  color: "#4F7A8C"
+  color: "#143243"
   priority: 20
 
 - type: zone
   id: Atmospherics
   colorGrade: GradeEngineering
   name: zone-atmospherics
-  color: "#B85C38"
+  color: "#7A1B0A"
   priority: 30
   doors:
   - AirlockAtmospherics
@@ -180,7 +180,7 @@
   id: Bar
   colorGrade: GradeBar
   name: zone-bar
-  color: "#7D4B2A"
+  color: "#341206"
   priority: 30
   doors:
   - AirlockBarLocked
@@ -190,7 +190,7 @@
   id: Kitchen
   colorGrade: GradeWarm
   name: zone-kitchen
-  color: "#C4713A"
+  color: "#8D2A0B"
   priority: 30
   doors:
   - AirlockKitchenLocked
@@ -200,7 +200,7 @@
   id: Chapel
   colorGrade: GradeChapel
   name: zone-chapel
-  color: "#9E9E9E"
+  color: "#575757"
   priority: 30
   reverb: Chapel
   doors:
@@ -210,21 +210,21 @@
   id: Dormitory
   colorGrade: GradeDormitory
   name: zone-dormitory
-  color: "#6D8B74"
+  color: "#27422D"
   priority: 30
 
 - type: zone
   id: Solars
   colorGrade: GradeSolars
   name: zone-solars
-  color: "#2E4A62"
+  color: "#07111F"
   priority: 30
 
 - type: zone
   id: Detective
   colorGrade: GradeDetective
   name: zone-detective
-  color: "#6B5B45"
+  color: "#251B0F"
   priority: 30
   doors: # Inherits Security from AirlockSecurity.
   - AirlockDetectiveLocked
@@ -234,7 +234,7 @@
   id: Virology
   colorGrade: GradeVirology
   name: zone-virology
-  color: "#7CB342"
+  color: "#33730E"
   priority: 30
   doors: # Also listed under Medical, so virology is in both.
   - AirlockVirology

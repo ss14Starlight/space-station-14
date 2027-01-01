@@ -18,6 +18,9 @@
     weightlessModifier: 1
   - type: SyncSprite
   - type: ComplexInteraction
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
   - type: Hands
     showInHands: false
   - type: Inventory
@@ -67,8 +70,9 @@
     drainTime: 0.8
     disableHandInteraction: true
   - type: Damageable
-    damageContainer: Silicon
     damageModifierSet: CivilianSilicon
+  - type: Injurable
+    damageContainer: Silicon
   - type: Reactive
     groups:
       Acidic: [Touch]

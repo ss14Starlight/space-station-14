@@ -226,6 +226,7 @@ public sealed partial class GameTicker
         if (DummyTicker || Preset == null)
             return false;
 
+        _activeDecoy = Decoy; // Starlight-edit
         CurrentPreset = Preset;
         RaiseLocalEvent(new DynamicRuleCooldownRoundInitializingEvent(Preset)); // Starlight
         // Starlight - start
