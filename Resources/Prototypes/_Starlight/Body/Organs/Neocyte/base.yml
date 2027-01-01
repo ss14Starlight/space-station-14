@@ -268,6 +268,7 @@
 - type: entity
   id: OrganNeoFelionoidTongue
   parent: OrganNeocyteTongue
+  name: felionoid cybernetic tongue
   suffix: Neo-Felionoid
   components:
   - type: OrganTongue
@@ -279,6 +280,7 @@
 - type: entity
   id: OrganNeoVulpkaninTongue
   parent: OrganNeocyteTongue
+  name: vulpkanin cybernetic tongue
   suffix: Neo-Vulpkanin
   components:
   - type: OrganTongue

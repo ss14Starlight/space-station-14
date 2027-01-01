@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Starlight.Accessibility;
 using Content.Client._Starlight.Audio;
 using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client._Starlight.Explosion;
@@ -27,6 +28,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
     private RemoteControlInterface _remoteControl = default!;
     [Dependency] private ExplosionFireSystem _explosionFire = default!;
     [Dependency] private ConcussionSystem _concussion = default!;
+    [Dependency] private VisualSensitivitySystem _sensitivity = default!;
 
     /// <summary>
     /// Seconds for the colour split to fade to about a third.
@@ -162,7 +164,7 @@ public sealed partial class ScreenImpactSystem : EntitySystem
             Kick(viewer, amount, amount * 0.6f, new Vector3(color.R, color.G, color.B));
         }
 
-        if (hasEligibleViewport)
+        if (hasEligibleViewport && !_sensitivity.ReducedMotion)
             AddWave(epicenter, radius);
     }
 
@@ -238,7 +240,11 @@ public sealed partial class ScreenImpactSystem : EntitySystem
         if (!_viewerStates.TryGetValue(viewer, out var state))
             return;
 
-        state.Aberration = MathF.Max(state.Aberration, aberration * _strength);
+        if (!_sensitivity.StillScreenEffects)
+            state.Aberration = MathF.Max(state.Aberration, aberration * _strength);
+
+        if (_sensitivity.ReducedFlashing)
+            return;
 
         var scaledFlash = flash * _strength;
         if (scaledFlash > state.Flash)

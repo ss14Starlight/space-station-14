@@ -51,7 +51,7 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
     public Color LockedNodeColor { get; set; } = Color.FromHex("#777777");
     public Color ActiveNodeColor { get; set; } = Color.Plum;
     public Color UnlockedNodeColor { get; set; } = Color.White;
-    public Color HoveredNodeColor { get; set; } = Color.DimGray;
+    public Color HoveredNodeColor { get; set; } = Color.FromHex("#242424"); // Starlight
     public Color UnlockableNodeColor { get; set; } = Color.LightSlateGray;
 
     public void SetArtifact(Entity<XenoArtifactComponent>? artifact)
@@ -149,7 +149,7 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
                     }
 
                     // render circle and text with node id inside
-                    handle.DrawCircle(pos, NodeRadius, Color.ToSrgb(color), false);
+                    handle.DrawCircle(pos, NodeRadius, color, false);
 
                     var text = _artifactSystem.GetNodeId(node);
                     var dimensions = handle.GetDimensions(_font, text, 1);
@@ -205,4 +205,3 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
         return (NodeDiameter * num) + MinXSpacing * (num - 1);
     }
 }
-

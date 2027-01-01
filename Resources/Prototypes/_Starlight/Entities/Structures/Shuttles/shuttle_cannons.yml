@@ -74,7 +74,7 @@
             pitch: 2
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
   - type: RadarBlip
-    color: "#FFB300"
+    color: "#FF7300"
     scale: 1.4
     shape: Square
     requireInSpace: false
@@ -139,7 +139,7 @@
     proto: ApolloHeavyLaser
     fireCost: 500
   - type: RadarBlip
-    color: "#FF44FF"
+    color: "#FF0FFF"
     scale: 1.4
     shape: Square
     requireInSpace: false
@@ -232,7 +232,7 @@
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
   - type: Appearance
   - type: RadarBlip
-    color: "#44FF88"
+    color: "#0FFF3F"
     scale: 1.0
     shape: Circle
     requireInSpace: false
@@ -320,7 +320,7 @@
         pitch: 0.6
         volume: 3
   - type: RadarBlip
-    color: "#FF6600"
+    color: "#FF2200"
     scale: 2.0
     shape: Triangle
     requireInSpace: false
@@ -398,7 +398,7 @@
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
   - type: Appearance
   - type: RadarBlip
-    color: "#FFEE00"
+    color: "#FFDA00"
     scale: 1.0
     shape: Square
     requireInSpace: false
@@ -494,7 +494,7 @@
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
   - type: Appearance
   - type: RadarBlip
-    color: "#00FFAA"
+    color: "#00FF67"
     scale: 1.0
     shape: Circle
     requireInSpace: false
@@ -578,7 +578,7 @@
     powerLoad: 100
   - type: ExtensionCableReceiver
   - type: RadarBlip
-    color: "#88BBFF"
+    color: "#3F7FFF"
     scale: 0.6
     shape: Square
     requireInSpace: false
@@ -656,7 +656,7 @@
             pitch: 1.8
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
   - type: RadarBlip
-    color: "#FFB300"
+    color: "#FF7300"
     scale: 1.0
     shape: Square
     requireInSpace: false
@@ -741,7 +741,7 @@
             pitch: 1.5
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
   - type: RadarBlip
-    color: "#FF9900"
+    color: "#FF5100"
     scale: 1.2
     shape: Square
     requireInSpace: false
@@ -828,7 +828,7 @@
         pitch: 0.4
         volume: 5
   - type: RadarBlip
-    color: "#FF2200"
+    color: "#FF0400"
     scale: 2.5
     shape: Triangle
     requireInSpace: false
@@ -905,7 +905,7 @@
     proto: ScyllaWideLaser
     fireCost: 12000              # consumes the entire battery per shot
   - type: RadarBlip
-    color: "#00CCFF"
+    color: "#009AFF"
     scale: 2.0
     shape: Triangle
     requireInSpace: false
@@ -985,7 +985,7 @@
     proto: DynamreDualLaser
     fireCost: 1000
   - type: RadarBlip
-    color: "#FF44FF"
+    color: "#FF0FFF"
     scale: 1.8
     shape: Triangle
     requireInSpace: false

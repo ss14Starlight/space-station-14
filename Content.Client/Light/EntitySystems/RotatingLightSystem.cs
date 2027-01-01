@@ -44,6 +44,7 @@ public sealed partial class RotatingLightSystem : SharedRotatingLightSystem
         SubscribeLocalEvent<RotatingLightComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<RotatingLightComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         SubscribeLocalEvent<RotatingLightComponent, AnimationCompletedEvent>(OnAnimationComplete);
+        _sensitivity.ReducedFlashingChanged += RefreshAnimations; // Starlight-edit
     }
 
     private void OnStartup(EntityUid uid, RotatingLightComponent comp, ComponentStartup args)
@@ -85,7 +86,7 @@ public sealed partial class RotatingLightSystem : SharedRotatingLightSystem
 
         if (!_animations.HasRunningAnimation(uid, player, AnimKey))
         {
-            _animations.Play((uid, player), GetAnimation(comp.Speed), AnimKey);
+            _animations.Play((uid, player), GetAnimation(_sensitivity.LimitRotationSpeed(comp.Speed)), AnimKey); // Starlight-edit
         }
     }
 }

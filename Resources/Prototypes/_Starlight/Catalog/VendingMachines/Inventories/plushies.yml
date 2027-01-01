@@ -22,6 +22,17 @@
       stock: 1
 
 - type: listing
+  id: VendorPlushieChemmi
+  productEntity: PlushieChemmi
+  cost:
+    NTCredit: 20
+  categories:
+  - SLCrew
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: VendorPlushieDoxes
   productEntity: PlushieDoxes
   cost:
@@ -142,18 +153,18 @@
   - !type:ListingLimitedStockCondition
     stock: 1
 
+# Species within the game - Keep alphabetical, please!
 - type: listing
-  id: VendorPlushieChemmi
-  productEntity: PlushieChemmi
+  id: VendorPlushieAbductor
+  productEntity: PlushieAbductor
   cost:
     NTCredit: 20
   categories:
-  - SLCrew
+  - SLSpecies
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
 
-# Generic Playable Species - Keep alphabetical, please!
 - type: listing
   id: VendorPlushieArachind
   productEntity: PlushieArachind
@@ -188,6 +199,28 @@
     stock: 1
 
 - type: listing
+  id: VendorPlushieExperiment
+  productEntity: PlushieExperiment
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieGhost
+  productEntity: PlushieGhost
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: VendorPlushieHuman
   productEntity: PlushieHuman
   cost:
@@ -199,8 +232,41 @@
     stock: 1
 
 - type: listing
+  id: VendorPlushieLizard
+  productEntity: PlushieLizard
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: VendorPlushieMoth
   productEntity: PlushieMoth
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieShadekin
+  productEntity: PlushieShadekin
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieSlime
+  productEntity: PlushieSlime
   cost:
     NTCredit: 20
   categories:
@@ -231,21 +297,32 @@
   - !type:ListingLimitedStockCondition
     stock: 1
 
+- type: listing
+  id: VendorPlushieXeno
+  productEntity: PlushieXeno
+  cost:
+    NTCredit: 20
+  categories:
+  - SLSpecies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
 # General Plushies - Keep alphabetical, please!
 - type: listing
-  id: VendorPlushieAbductor
-  productEntity: PlushieAbductor
+  id: VendorPlushieAxolotl
+  productEntity: PlushieAxolotl
   cost:
     NTCredit: 20
   categories:
   - SLPlushies
   conditions:
   - !type:ListingLimitedStockCondition
-    stock: 1
+    stock: 3
 
 - type: listing
-  id: VendorPlushieAxolotl
-  productEntity: PlushieAxolotl
+  id: VendorPlushieBee
+  productEntity: PlushieBee
   cost:
     NTCredit: 20
   categories:
@@ -299,6 +376,17 @@
     stock: 3
 
 - type: listing
+  id: VendorPlushieCosmicCult
+  productEntity: PlushieCosmicCult
+  cost:
+    NTCredit: 500
+  categories:
+  - SLPlushies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: VendorPlushieDumboOctopus
   productEntity: PlushieDumboOctopus
   cost:
@@ -319,17 +407,6 @@
   conditions:
     - !type:ListingLimitedStockCondition
       stock: 2
-
-- type: listing
-  id: VendorPlushieExperiment
-  productEntity: PlushieExperiment
-  cost:
-    NTCredit: 20
-  categories:
-  - SLPlushies
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
 
 - type: listing
   id: VendorPlushieFrog
@@ -398,6 +475,28 @@
     stock: 3
 
 - type: listing
+  id: VendorPlushieLizardJobMultiweh
+  productEntity: PlushieLizardJobMultiweh
+  cost:
+    NTCredit: 200
+  categories:
+  - SLPlushies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardInversed
+  productEntity: PlushieLizardInversed
+  cost:
+    NTCredit: 400
+  categories:
+  - SLPlushies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: VendorPlushiePanda
   productEntity: PlushiePanda
   cost:
@@ -464,6 +563,28 @@
       stock: 2
 
 - type: listing
+  id: VendorPlushieSpaceSheep
+  productEntity: PlushieSpaceSheep
+  cost:
+    NTCredit: 20
+  categories:
+    - SLPlushies
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 2
+
+- type: listing
+  id: VendorPlushieSheep
+  productEntity: PlushieSheep
+  cost:
+    NTCredit: 20
+  categories:
+    - SLPlushies
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 2
+
+- type: listing
   id: VendorPlushieSeal
   productEntity: PlushieSeal
   cost:
@@ -475,15 +596,15 @@
       stock: 2
 
 - type: listing
-  id: VendorPlushieShadekin
-  productEntity: PlushieShadekin
+  id: VendorPlushieSharkBlue
+  productEntity: PlushieSharkBlue
   cost:
     NTCredit: 20
   categories:
-  - SLSpecies
+  - SLPlushies
   conditions:
   - !type:ListingLimitedStockCondition
-    stock: 1
+    stock: 3
 
 - type: listing
   id: VendorPlushieSharkGrey
@@ -506,6 +627,17 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
+
+- type: listing
+  id: VendorPlushieSnake
+  productEntity: PlushieSnake
+  cost:
+    NTCredit: 20
+  categories:
+  - SLPlushies
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
 
 - type: listing
   id: VendorPlushieSnail
@@ -532,17 +664,6 @@
 - type: listing
   id: VendorPlushieSus
   productEntity: PlushieSus
-  cost:
-    NTCredit: 20
-  categories:
-  - SLPlushies
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
-
-- type: listing
-  id: VendorPlushieXeno
-  productEntity: PlushieXeno
   cost:
     NTCredit: 20
   categories:
@@ -658,6 +779,436 @@
     NTCredit: 1000
   categories:
   - SLToys
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+# Jobs - Keep alphabetical, please!
+- type: listing
+  id: VendorPlushieLizardJobAssistant
+  productEntity: PlushieLizardJobAssistant
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobAtmospherictechnician
+  productEntity: PlushieLizardJobAtmospherictechnician
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobBartender
+  productEntity: PlushieLizardJobBartender
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobBotanist
+  productEntity: PlushieLizardJobBotanist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobBoxer
+  productEntity: PlushieLizardJobBoxer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobCaptain
+  productEntity: PlushieLizardJobCaptain
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobCargotechnician
+  productEntity: PlushieLizardJobCargotechnician
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobChef
+  productEntity: PlushieLizardJobChef
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobChemist
+  productEntity: PlushieLizardJobChemist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobChiefengineer
+  productEntity: PlushieLizardJobChiefengineer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobChiefmedicalofficer
+  productEntity: PlushieLizardJobChiefmedicalofficer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobClown
+  productEntity: PlushieLizardJobClown
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobDetective
+  productEntity: PlushieLizardJobDetective
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobHeadofpersonnel
+  productEntity: PlushieLizardJobHeadofpersonnel
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobHeadofsecurity
+  productEntity: PlushieLizardJobHeadofsecurity
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobJanitor
+  productEntity: PlushieLizardJobJanitor
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobLawyer
+  productEntity: PlushieLizardJobLawyer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobLibrarian
+  productEntity: PlushieLizardJobLibrarian
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobChaplain
+  productEntity: PlushieLizardJobChaplain
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobMedicaldoctor
+  productEntity: PlushieLizardJobMedicaldoctor
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobMedicalintern
+  productEntity: PlushieLizardJobMedicalintern
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobMime
+  productEntity: PlushieLizardJobMime
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobMusician
+  productEntity: PlushieLizardJobMusician
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: PlushieLizardJobParamedic
+  productEntity: PlushieLizardJobParamedic
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobPsychologist
+  productEntity: PlushieLizardJobPsychologist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobQuartermaster
+  productEntity: PlushieLizardJobQuartermaster
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobReporter
+  productEntity: PlushieLizardJobReporter
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobResearchassistant
+  productEntity: PlushieLizardJobResearchassistant
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobResearchdirector
+  productEntity: PlushieLizardJobResearchdirector
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobRoboticist
+  productEntity: PlushieLizardJobRoboticist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobSalvagespecialist
+  productEntity: PlushieLizardJobSalvagespecialist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobScientist
+  productEntity: PlushieLizardJobScientist
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobSecuritycadet
+  productEntity: PlushieLizardJobSecuritycadet
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobSecurityofficer
+  productEntity: PlushieLizardJobSecurityofficer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobServiceworker
+  productEntity: PlushieLizardJobServiceworker
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobStationengineer
+  productEntity: PlushieLizardJobStationengineer
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobTechnicalassistant
+  productEntity: PlushieLizardJobTechnicalassistant
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobWarden
+  productEntity: PlushieLizardJobWarden
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: VendorPlushieLizardJobZookeeper
+  productEntity: PlushieLizardJobZookeeper
+  cost:
+    NTCredit: 20
+  categories:
+  - SLJobs
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1

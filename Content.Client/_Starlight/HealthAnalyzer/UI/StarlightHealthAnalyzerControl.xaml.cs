@@ -21,6 +21,7 @@ using Content.Shared._Starlight.Medical.HealthAnalyzer;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Systems;
+using Content.Shared._Starlight.Components;
 
 namespace Content.Client._Starlight.HealthAnalyzer.UI;
 
@@ -134,11 +135,19 @@ public sealed partial class StarlightHealthAnalyzerControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-text"));
         NameLabel.SetMessage(name);
 
-        SpeciesLabel.Text =
+        if(!_entityManager.TryGetComponent<OverrideSpeciesNameComponent>(target, out var overrideComponent)){
+            SpeciesLabel.Text =
             _entityManager.TryGetComponent<HumanoidAppearanceComponent>(target,
                 out var humanoidAppearanceComponent)
                 ? Loc.GetString(_prototypes.Index<SpeciesPrototype>(humanoidAppearanceComponent.Species).Name)
                 : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+        }else{
+            SpeciesLabel.Text =
+            _entityManager.TryGetComponent<HumanoidAppearanceComponent>(target,
+                out var humanoidAppearanceComponent)
+                ? Loc.GetString(overrideComponent.SpeciesName)
+                : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+        }
     }
 
     private void DrawVitals(HealthAnalyzerUiState state, EntityUid target, DamageSpecifier damageable, FixedPoint2 deathValue)

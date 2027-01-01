@@ -120,6 +120,11 @@ public sealed partial class PoweredLightVisualizerSystem : VisualizerSystem<Powe
             }
         };
 
+        // Starlight-start
+        if (_sensitivity.ReducedFlashing)
+            blinkingAnim.AnimationTracks.Clear();
+        // Starlight-end
+
         if (comp.BlinkingSound != null)
         {
             var sound = _audio.ResolveSound(comp.BlinkingSound);

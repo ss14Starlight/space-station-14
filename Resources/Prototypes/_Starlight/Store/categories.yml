@@ -15,6 +15,10 @@
   name: store-category-plushie-crew
 
 - type: storeCategory
+  id: SLJobs
+  name: store-category-plushie-jobs
+
+- type: storeCategory
   id: SLChemistry
   name: store-category-medical-chemistry
 

@@ -97,7 +97,7 @@ public sealed partial class ProximityTriggerAnimationSystem : EntitySystem
                 break;
             case ProximityTriggerVisuals.Active:
                 if (_player.HasRunningAnimation(uid, player, AnimKey)) return;
-                _player.Play((uid, player), FlasherAnimation, AnimKey);
+                _player.Play((uid, player), _sensitivity.ReducedFlashing ? _reducedFlasherAnimation : FlasherAnimation, AnimKey); // Starlight-edit
                 break;
             case ProximityTriggerVisuals.Off:
             default:

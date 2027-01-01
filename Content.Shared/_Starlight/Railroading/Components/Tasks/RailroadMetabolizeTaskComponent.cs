@@ -17,6 +17,9 @@ public sealed partial class RailroadMetabolizeTaskComponent : Component
     [DataField]
     public HashSet<ReagentQuantity> Reagents = [];
 
+    [DataField]
+    public bool CountOnIngestion;
+
     public Dictionary<string, FixedPoint2> MetabolizedReagents = [];
 
     [DataField]

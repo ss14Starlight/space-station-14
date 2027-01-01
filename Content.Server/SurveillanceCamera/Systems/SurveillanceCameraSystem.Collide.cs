@@ -66,7 +66,7 @@ public partial class SurveillanceCameraSystem
         // TODO: Engine bug IsTouching box2d yay.
         var contacts = _physics.GetTouchingContacts(args.OtherEntity) - 1;
 
-        if (contacts > 0)
+        if (contacts > 0 || !cameraCollider.Enabled) // Starlight-edit
             return;
 
         cameraCollider.Enabled = false;
@@ -81,6 +81,11 @@ public partial class SurveillanceCameraSystem
 
         if (!_cameraQuery.TryComp(args.OtherEntity, out var cameraCollider))
             return;
+
+        // Starlight-start
+        if (cameraCollider.Enabled)
+            return;
+        // Starlight-end
 
         cameraCollider.Enabled = true;
         Dirty(args.OtherEntity, cameraCollider);

@@ -942,11 +942,15 @@ public sealed partial class ChatUIController : UIController
                 msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "Name", "color", GetNameColor(SharedChatSystem.GetStringInsideTag(msg, "Name"), msg.SenderEntity)); // Starlight-edit: Pass entity so you can use a consistent color.
         }
 
+        var unhighlighted = msg.WrappedMessage; // Starlight-edit
+
         // Color any words chosen by the client.
         foreach (var highlight in _highlights)
         {
             msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, highlight, "color", _highlightsColor);
         }
+
+        var highlighted = msg.WrappedMessage != unhighlighted; // Starlight-edit
 
         // Color any codewords for minds that have roles that use them
         if (_player.LocalUser != null && _mindSystem != null && _roleCodewordSystem != null)
@@ -968,6 +972,11 @@ public sealed partial class ChatUIController : UIController
             MessageAdded?.Invoke(msg);
 
             _chime?.PlayChime(msg.Chime); // 🌟Starlight🌟
+
+            // Starlight-start
+            if (highlighted && speechBubble)
+                TryPlayHighlightPing(msg);
+            // Starlight-end
 
             if (!msg.Read)
             {

@@ -7,3 +7,8 @@
         - AsteroidsFallback
         - Failsafe
         - AsteroidsStandard
+        - FrozenCrystalBiome # Starlight
+        - IronrockBiome # Starlight
+        - RockyWastesBiome # Starlight
+        - VolcanicBiome # Starlight
+        - WeirdmetalBiome # Starlight

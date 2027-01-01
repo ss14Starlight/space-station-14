@@ -11,3 +11,5 @@ narsie-cult-convert-no-mind = { $target } has no mind to claim.
 narsie-cult-convert-already = { $target } already serves Nar'Sie.
 narsie-cult-convert-dead = { $target } must be alive to be converted.
 narsie-cult-convert-success = { $target } has been claimed by Nar'Sie!
+chat-radio-narsie = Nar'sie
+objective-issuer-narsie-cult = [color=#b00000]Nar'Sie[/color]

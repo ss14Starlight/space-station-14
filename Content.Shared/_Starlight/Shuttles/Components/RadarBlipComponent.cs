@@ -28,7 +28,7 @@ public sealed partial class RadarBlipComponent : Component
     /// The color of the blip on radar.
     /// </summary>
     [DataField]
-    public Color Color = Color.OrangeRed;
+    public Color Color = Color.FromHex("#FF0F00");
 
     /// <summary>
     /// Size scale of the blip (1.0 = default ~7px base size).

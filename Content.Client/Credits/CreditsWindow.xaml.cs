@@ -48,6 +48,7 @@ public sealed partial class CreditsWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
+        TabContainer.SetTabTitle(StarlightContributorsTab, Loc.GetString("credits-window-starlight-tab")); // Starlight-edit
         TabContainer.SetTabTitle(Ss14ContributorsTab, Loc.GetString("credits-window-ss14contributorslist-tab"));
         TabContainer.SetTabTitle(PatronsTab, Loc.GetString("credits-window-patrons-tab"));
         TabContainer.SetTabTitle(LicensesTab, Loc.GetString("credits-window-licenses-tab"));
@@ -60,7 +61,7 @@ public sealed partial class CreditsWindow : DefaultWindow
 
         MasterTabContainer.OnTabChanged += OnTabChanged;
 
-        PopulateContributors(Ss14ContributorsContainer);
+        PopulateStarlightContributors(StarlightContributorsContainer); // Starlight-edit
     }
 
     /// <summary>
@@ -68,7 +69,11 @@ public sealed partial class CreditsWindow : DefaultWindow
     /// </summary>
     private void OnTabChanged(int tab)
     {
-        if (tab == Ss14ContributorsTab.GetPositionInParent())
+        // Starlight-start
+        if (tab == StarlightContributorsTab.GetPositionInParent())
+            PopulateStarlightContributors(StarlightContributorsContainer);
+        else if (tab == Ss14ContributorsTab.GetPositionInParent())
+            // Starlight-end
             PopulateContributors(Ss14ContributorsContainer);
         else if (tab == PatronsTab.GetPositionInParent())
             PopulatePatrons(PatronsContainer);

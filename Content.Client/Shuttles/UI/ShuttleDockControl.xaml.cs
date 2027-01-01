@@ -37,15 +37,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
     private List<Entity<MapGridComponent>> _grids = new();
 
-    private readonly HashSet<DockingPortState> _drawnDocks = new();
-    private readonly Dictionary<DockingPortState, Button> _dockButtons = new();
-
     private readonly Color _fallbackHighlightedColor = Color.Magenta;
-
-    /// <summary>
-    /// Store buttons for every other dock
-    /// </summary>
-    private readonly Dictionary<DockingPortState, Control> _dockContainers = new();
 
     private static readonly TimeSpan DockChangeCooldown = TimeSpan.FromSeconds(0.5);
 
@@ -190,7 +182,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
                 var collisionCenter = verts[0] + verts[1] + verts[3] + verts[5];
 
-                var otherDockConnection = Color.ToSrgb(Color.Pink);
+                var otherDockConnection = Color.Pink;
                 handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, otherDockConnection.WithAlpha(0.2f));
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, verts, otherDockConnection);
 
@@ -216,11 +208,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
                 if (HighlightedDock == dock.Entity)
                 {
-                    otherDockColor = Color.ToSrgb(dock.HighlightedColor);
+                    otherDockColor = dock.HighlightedColor;
                 }
                 else
                 {
-                    otherDockColor = Color.ToSrgb(dock.Color);
+                    otherDockColor = dock.Color;
                 }
 
                 /*
@@ -232,7 +224,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                  */
 
                 var canDraw = grid.Owner == GridEntity;
-                _dockButtons.TryGetValue(dock, out var dockButton);
+
+                // Starlight-start
+                var dockPanel = _dockPanels[dock.Entity];
+                var dockButton = dockPanel.State is DockButtonState.Dock or DockButtonState.Undock ? dockPanel.Button : null;
+                // Starlight-end
 
                 // Rate limit
                 if (dockButton != null && dock.GridDockedWith != null)
@@ -286,7 +282,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, verts, otherDockColor);
 
                 // Position the dock control above it
-                var container = _dockContainers[dock];
+                var container = dockPanel!.Panel; // Starlight
                 container.Visible = canDraw;
 
                 if (canDraw)
@@ -298,7 +294,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                     SetPosition(container, containerPos);
                 }
 
-                _drawnDocks.Add(dock);
+                _drawnDocks.Add(dockPanel); // Starlight
             }
         }
 
@@ -323,133 +319,5 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         // Draw the dock itself
         handle.DrawRect(ourDock, dockColor.WithAlpha(0.2f));
         handle.DrawRect(ourDock, dockColor, filled: false);
-    }
-
-    private void HideDocks()
-    {
-        foreach (var (dock, control) in _dockContainers)
-        {
-            if (_drawnDocks.Contains(dock))
-                continue;
-
-            control.Visible = false;
-        }
-    }
-
-    public void BuildDocks(EntityUid? shuttle)
-    {
-        var viewedEnt = ViewedDock;
-        _viewedState = null;
-
-        foreach (var btn in _dockButtons.Values)
-        {
-            btn.Dispose();
-        }
-
-        foreach (var container in _dockContainers.Values)
-        {
-            container.Dispose();
-        }
-
-        _dockButtons.Clear();
-        _dockContainers.Clear();
-
-        if (DockState == null)
-            return;
-
-        var gridNent = EntManager.GetNetEntity(GridEntity);
-
-        foreach (var (otherShuttle, docks) in DockState) // Starlight
-        {
-            // If it's our shuttle we add a view button
-
-            foreach (var dock in docks)
-            {
-                if (dock.Entity == viewedEnt)
-                {
-                    _viewedState = dock;
-                }
-
-                var container = new BoxContainer()
-                {
-                    Orientation = BoxContainer.LayoutOrientation.Vertical,
-                    Margin = new Thickness(3),
-                };
-
-                var panel = new PanelContainer()
-                {
-                    HorizontalAlignment = HAlignment.Center,
-                    VerticalAlignment = VAlignment.Center,
-                    PanelOverride = new StyleBoxFlat(new Color(30, 30, 34, 200)),
-                    Children =
-                    {
-                        container,
-                    }
-                };
-
-                Button button;
-
-                if (otherShuttle == gridNent)
-                {
-                    button = new Button()
-                    {
-                        Text = Loc.GetString("shuttle-console-view"),
-                    };
-
-                    button.OnPressed += args =>
-                    {
-                        SetViewedDock(dock);
-                    };
-                }
-                else
-                {
-                    if (dock.Connected)
-                    {
-                        button = new Button()
-                        {
-                            Text = Loc.GetString("shuttle-console-undock"),
-                        };
-
-                        button.OnPressed += args =>
-                        {
-                            _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                            UndockRequest?.Invoke(dock.Entity);
-                        };
-                    }
-                    else
-                    {
-                        button = new Button()
-                        {
-                            Text = Loc.GetString("shuttle-console-dock"),
-                            Disabled = true,
-                        };
-
-                        button.OnPressed += args =>
-                        {
-                            if (ViewedDock == null)
-                                return;
-
-                            _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                            DockRequest?.Invoke(ViewedDock.Value, dock.Entity);
-                        };
-                    }
-
-                    _dockButtons.Add(dock, button);
-                }
-
-                container.AddChild(new Label()
-                {
-                    Text = dock.Name,
-                    HorizontalAlignment = HAlignment.Center,
-                });
-
-                button.HorizontalAlignment = HAlignment.Center;
-                container.AddChild(button);
-
-                AddChild(panel);
-                panel.Measure(Vector2Helpers.Infinity);
-                _dockContainers[dock] = panel;
-            }
-        }
     }
 }
