@@ -48,7 +48,7 @@
       - ReagentId: Epinephrine
         Quantity: 240
   - type: AccessReader
-    access: [["Medtak"]]
+    access: [["MedTak"]]
 
 - type: entity
   parent: Solution
@@ -100,7 +100,7 @@
       - ReagentId: Epinephrine
         Quantity: 120
   - type: AccessReader
-    access: [["Medtak"]]
+    access: [["MedTak"]]
 
 - type: entity
   parent: PlumbingSmartDispenser
@@ -128,7 +128,7 @@
     solutions:
     - SolutionPlumbingSmartDispenserMedTakFilledFridge
   - type: AccessReader
-    access: [["Medtak"]]
+    access: [["MedTak"]]
 
 - type: entity
   parent: PlumbingSmartDispenserMedTakFilled
@@ -163,4 +163,4 @@
     solutions:
     - SolutionPlumbingSmartDispenserMedTakWallmountFilledFridge
   - type: AccessReader
-    access: [["Medtak"]]
+    access: [["MedTak"]]
