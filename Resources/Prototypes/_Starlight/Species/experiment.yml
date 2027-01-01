@@ -25,6 +25,7 @@
   maxAge: 35
   youngAge: 18
   oldAge: 25
+  playTimeTracker: SpecieExperiment
 
 - type: speciesBaseSprites
   id: MobExperimentSprites

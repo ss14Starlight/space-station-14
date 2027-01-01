@@ -1,3 +1,103 @@
 - type: playTimeTracker
   id: SpecieShadekin
   name: species-name-shadekin
+
+- type: playTimeTracker
+  id: SpecieAvali
+  name: species-name-avali
+
+- type: playTimeTracker
+  id: SpecieCyclorite
+  name: species-name-cyclorite
+
+- type: playTimeTracker
+  id: SpecieDoll
+  name: species-name-doll
+
+- type: playTimeTracker
+  id: SpecieElf
+  name: species-name-elf
+
+- type: playTimeTracker
+  id: SpecieExperiment
+  name: species-name-experiment
+
+- type: playTimeTracker
+  id: SpecieFelionoid
+  name: species-name-felionoid
+
+- type: playTimeTracker
+  id: SpecieIPC
+  name: species-name-ipc
+
+- type: playTimeTracker
+  id: SpecieLagomorph
+  name: species-name-lagomorph
+
+- type: playTimeTracker
+  id: SpecieResomi
+  name: species-name-resomi
+
+- type: playTimeTracker
+  id: SpecieRodentia
+  name: species-name-rodentia
+
+- type: playTimeTracker
+  id: SpecieRodentia
+  name: species-name-rodentia
+
+- type: playTimeTracker
+  id: SpecieThaven
+  name: species-name-thaven
+
+- type: playTimeTracker
+  id: SpecieVespuli
+  name: species-name-vespuli
+
+- type: playTimeTracker
+  id: SpecieXeno
+  name: species-name-xeno
+
+- type: playTimeTracker
+  id: SpecieNeocyte
+  name: species-name-neocyte
+
+- type: playTimeTracker
+  id: SpecieSlime
+  name: species-name-slime
+
+- type: playTimeTracker
+  id: SpecieArachnid
+  name: species-name-arachnid
+
+- type: playTimeTracker
+  id: SpecieDiona
+  name: species-name-diona
+
+- type: playTimeTracker
+  id: SpecieDwarf
+  name: species-name-dwarf
+
+- type: playTimeTracker
+  id: SpecieHuman
+  name: species-name-human
+
+- type: playTimeTracker
+  id: SpecieHuman
+  name: species-name-human
+
+- type: playTimeTracker
+  id: SpecieMoth
+  name: species-name-moth
+
+- type: playTimeTracker
+  id: SpecieReptilian
+  name: species-name-reptilian
+
+- type: playTimeTracker
+  id: SpecieVox
+  name: species-name-vox
+
+- type: playTimeTracker
+  id: SpecieVulpkanin
+  name: species-name-vulpkanin

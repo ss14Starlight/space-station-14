@@ -4,7 +4,6 @@
 # Tables kept to one line so editing is easier
 - { type: !PartialOnly species, id: Human, weight: 62 }
 - { type: !PartialOnly species, id: Vulpkanin, weight: 32 }
-- { type: !PartialOnly species, id: Shadekin, weight: 24 }
 - { type: !PartialOnly species, id: Moth, weight: 22 }
 - { type: !PartialOnly species, id: Reptilian, weight: 16 }
 - { type: !PartialOnly species, id: Doll, weight: 15 }
@@ -18,6 +17,7 @@
 - { type: !PartialOnly species, id: Lagomorph, weight: 8 }
 - { type: !PartialOnly species, id: Felionoid, weight: 8 }
 - { type: !PartialOnly species, id: Cyclorite, weight: 7 }
+- { type: !PartialOnly species, id: Shadekin, weight: 7 }
 - { type: !PartialOnly species, id: Diona, weight: 6 }
 - { type: !PartialOnly species, id: Rodentia, weight: 6 }
 - { type: !PartialOnly species, id: SlimePerson, weight: 4 }

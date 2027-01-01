@@ -21,6 +21,7 @@
   profileMigration:
     oldSpecies:
     - ProtoArachnid
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoArachnidSprites

@@ -531,7 +531,7 @@
   id: NeoKinMSounds
   sounds:
     Scream:
-      collection: ShadekinMaleScreams
+      path: /Audio/_Starlight/Voice/Shadekin/shadekin_male_scream.ogg
     Growl:
       collection: NeoFelionoidGrowl
 
@@ -540,7 +540,7 @@
   id: NeoKinFSounds
   sounds:
     Scream:
-      collection: ShadekinFemaleScreams
+      path: /Audio/_Starlight/Voice/Shadekin/shadekin_female_scream.ogg
     Growl:
       collection: NeoFelionoidGrowl
 

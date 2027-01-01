@@ -18,6 +18,7 @@
   youngAge: 30
   oldAge: 50
   maxAge: 70
+  playTimeTracker: SpecieDoll
 
 - type: speciesBaseSprites
   id: MobDollSprites

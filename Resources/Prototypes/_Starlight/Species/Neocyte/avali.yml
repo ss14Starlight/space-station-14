@@ -30,6 +30,7 @@
   profileMigration:
     oldSpecies:
     - ProtoAvali
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoAvaliSprites

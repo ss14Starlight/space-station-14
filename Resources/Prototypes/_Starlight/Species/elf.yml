@@ -17,6 +17,7 @@
   youngAge: 100
   oldAge: 300
   maxAge: 400
+  playTimeTracker: SpecieElf
 
 # The lack of a layer means that
 # this person cannot have round-start anything

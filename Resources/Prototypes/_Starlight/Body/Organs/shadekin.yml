@@ -42,7 +42,7 @@
   description: "Used to marr and occasionally wurble."
   components:
   - type: OrganTongue
-    allowedEmotes: ["Marr", "Wurble", "Hisses", "Growl", "Purr"]
+    allowedEmotes: ["Marr", "Wurble", "Warble", "Hisses", "Growl", "Purr"]
     sounds:
       Male: MaleShadekin
       Female: FemaleShadekin

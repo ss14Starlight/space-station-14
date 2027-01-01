@@ -15,6 +15,7 @@
   - Male
   - Female
   - Unsexed
+  playTimeTracker: SpecieThaven
 
 - type: speciesBaseSprites
   id: MobThavenSprites

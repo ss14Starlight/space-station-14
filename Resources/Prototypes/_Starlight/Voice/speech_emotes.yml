@@ -205,6 +205,29 @@
     - wurbles?
 
 - type: emote
+  id: Warble
+  name: chat-emote-name-warble
+  priority: 12
+  category: Vocal
+  available: false
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-warble"]
+  chatTriggers:
+    - warble
+    - warble.
+    - warble!
+    - warble?
+    - warbles
+    - warbles.
+    - warbles!
+    - warbles?
+
+- type: emote
   id: Scree
   name: chat-emote-name-scree
   priority: 30

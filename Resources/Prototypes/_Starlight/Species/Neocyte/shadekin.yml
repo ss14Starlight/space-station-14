@@ -23,6 +23,7 @@
   profileMigration:
     oldSpecies:
     - ProtoKin
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoKinSprites

@@ -23,6 +23,7 @@
   standardWeight: 31
   standardDensity: 11
   customName: true # Starlight
+  playTimeTracker: SpecieAvali
 
 - type: speciesBaseSprites
   id: MobAvaliSprites

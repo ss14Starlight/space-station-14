@@ -14,6 +14,7 @@
   - Male
   - Female
   - Unsexed
+  playTimeTracker: SpecieIPC
 
 - type: speciesBaseSprites
   id: MobIPCSprites

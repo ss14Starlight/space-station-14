@@ -24,6 +24,7 @@
   profileMigration:
     oldSpecies:
     - ProtoDwarf
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoDwarfSprites

@@ -22,6 +22,7 @@
   profileMigration:
     oldSpecies:
     - ProtoVulp
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoVulpkaninSprites

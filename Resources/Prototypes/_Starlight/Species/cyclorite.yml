@@ -18,6 +18,7 @@
   standardSize: 170
   standardWeight: 100
   standardDensity: 110
+  playTimeTracker: SpecieCyclorite
 
 - type: speciesBaseSprites
   id: MobCycloriteSprites

@@ -20,6 +20,7 @@
   profileMigration:
     oldSpecies:
     - ProtoSlimePerson
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoSlimePersonSprites
