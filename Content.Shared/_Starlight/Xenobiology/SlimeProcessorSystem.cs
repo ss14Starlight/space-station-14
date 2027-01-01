@@ -16,6 +16,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+
 // ReSharper disable UseCollectionExpression
 
 namespace Content.Shared._Starlight.Xenobiology;
@@ -45,10 +46,7 @@ public sealed partial class SlimeProcessorSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess)
             return;
 
-        var itemVerb = new InteractionVerb
-        {
-            Text = Loc.GetString("comp-slime-processor-verb-activate"),
-        };
+        var itemVerb = new InteractionVerb { Text = Loc.GetString("comp-slime-processor-verb-activate"), };
         if (CanActivate(ent))
         {
             itemVerb.Message = Loc.GetString("comp-slime-processor-verb-activate-message-success");
@@ -58,6 +56,7 @@ public sealed partial class SlimeProcessorSystem : EntitySystem
             itemVerb.Disabled = true;
             itemVerb.Message = Loc.GetString("comp-slime-processor-verb-activate-message-no-slimes");
         }
+
         itemVerb.Act = () => EnableProcessingWrapper(ent);
         args.Verbs.Add(itemVerb);
     }
@@ -69,7 +68,8 @@ public sealed partial class SlimeProcessorSystem : EntitySystem
         _audioSystem.PlayPredicted(new SoundPathSpecifier("/Audio/Machines/blender.ogg"), ent.Owner, null);
     }
 
-    private bool CanActivate(Entity<SlimeProcessorComponent> ent) => ent.Comp.SlimeContainer.ContainedEntities.Count > 0 && !HasComp<ActiveSlimeProcessorComponent>(ent.Owner);
+    private bool CanActivate(Entity<SlimeProcessorComponent> ent) =>
+        ent.Comp.SlimeContainer.ContainedEntities.Count > 0 && !HasComp<ActiveSlimeProcessorComponent>(ent.Owner);
 
     private void OnPowerChanged(Entity<SlimeProcessorComponent> ent, ref PowerChangedEvent args)
     {
@@ -124,7 +124,8 @@ public sealed partial class ActiveSlimeProcessorSystem : EntitySystem
             if (!TryComp(uid, out SlimeProcessorComponent? slimeProcessorComponent)) continue;
             if (!activeSlimeProcessorComponent.ProcessingFinishedMoment.HasValue)
             {
-                activeSlimeProcessorComponent.ProcessingFinishedMoment = _gameTiming.CurTime + slimeProcessorComponent.ProcessingTime;
+                activeSlimeProcessorComponent.ProcessingFinishedMoment =
+                    _gameTiming.CurTime + slimeProcessorComponent.ProcessingTime;
                 continue;
             }
 
@@ -134,8 +135,8 @@ public sealed partial class ActiveSlimeProcessorSystem : EntitySystem
                 if (TryComp(entity, out SlimeComponent? slimeComponent))
                 {
                     for (var i = 0;
-                         i < slimeProcessorComponent.YieldMultiplier + slimeComponent.SlimeSteroidAmount;
-                         i++)
+                        i < slimeProcessorComponent.YieldMultiplier + slimeComponent.SlimeSteroidAmount;
+                        i++)
                     {
                         var randomOffset =
                             new Vector2(_robustRandom.NextFloat(-0.2F, 0.2F), _robustRandom.NextFloat(-0.2F, 0.2F));
@@ -186,18 +187,22 @@ public sealed partial class CollectingSlimeProcessorSystem : EntitySystem
         while (query.MoveNext(out var uid, out var collectingSlimeProcessorComponent))
         {
             if (!TryComp(uid, out SlimeProcessorComponent? slimeProcessorComponent)) continue;
-            slimeProcessorComponent.SlimeContainer = _container.EnsureContainer<Container>(uid, SlimeProcessorComponent.SlimeContainerName);
+            slimeProcessorComponent.SlimeContainer =
+                _container.EnsureContainer<Container>(uid, SlimeProcessorComponent.SlimeContainerName);
             if (!collectingSlimeProcessorComponent.SlimeAcquireMoment.HasValue)
             {
-                collectingSlimeProcessorComponent.SlimeAcquireMoment = _gameTiming.CurTime + slimeProcessorComponent.SlimeAcquireCooldown;
+                collectingSlimeProcessorComponent.SlimeAcquireMoment =
+                    _gameTiming.CurTime + slimeProcessorComponent.SlimeAcquireCooldown;
                 continue;
             }
 
             if (collectingSlimeProcessorComponent.SlimeAcquireMoment.Value > _gameTiming.CurTime) continue;
             var slimesInRange = _entityLookupSystem.GetEntitiesInRange<SlimeComponent>(Transform(uid).Coordinates, 1F);
-            var successfulPickup = PickupSlime(slimesInRange, slimeProcessorComponent, collectingSlimeProcessorComponent);
+            var successfulPickup =
+                PickupSlime(slimesInRange, slimeProcessorComponent, collectingSlimeProcessorComponent);
             if (successfulPickup) continue;
-            var geneticSlimesInRange = _entityLookupSystem.GetEntitiesInRange<GeneticSlimeComponent>(Transform(uid).Coordinates, 1F);
+            var geneticSlimesInRange =
+                _entityLookupSystem.GetEntitiesInRange<GeneticSlimeComponent>(Transform(uid).Coordinates, 1F);
             PickupSlime(geneticSlimesInRange, slimeProcessorComponent, collectingSlimeProcessorComponent);
         }
     }
@@ -213,7 +218,8 @@ public sealed partial class CollectingSlimeProcessorSystem : EntitySystem
             if (!TryComp(entity, out DamageableComponent? damageableComponent)) continue;
             if (_damageable.GetTotalDamage(entity.Owner) < 200) continue;
             _container.Insert(entity.Owner, slimeProcessorComponent.SlimeContainer);
-            collectingSlimeProcessorComponent.SlimeAcquireMoment = _gameTiming.CurTime + slimeProcessorComponent.SlimeAcquireCooldown;
+            collectingSlimeProcessorComponent.SlimeAcquireMoment =
+                _gameTiming.CurTime + slimeProcessorComponent.SlimeAcquireCooldown;
             return true;
         }
 

@@ -10,16 +10,17 @@ public static class TestGenes
 
     /// <summary>Spawns steel, whatever the mood.</summary>
     public const string Steel = "GeneticsTestSteelGene";
+
     public const string SteelTechnicalName = "TsT1";
 
     /// <summary>Spawns 5 steel, but only while satisfied.</summary>
     public const string SatisfiedSteel = "GeneticsTestSatisfiedSteelGene";
+
     public const string Satisfied = "GeneticsTestSatisfiedGene";
     public const string Agitated = "GeneticsTestAgitatedGene";
     public const string Eat = "GeneticsTestEatGene";
 
-    [TestPrototypes]
-    private const string Prototypes = $@"
+    [TestPrototypes] private const string Prototypes = $@"
 - type: geneticTrait
   id: {SteelTrait}
   name: Test Steel Spawn

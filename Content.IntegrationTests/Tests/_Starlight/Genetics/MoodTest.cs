@@ -29,8 +29,7 @@ public sealed class MoodTest : GameTest
     /// </summary>
     private const float Tolerance = 0.5f;
 
-    [TestPrototypes]
-    private const string Prototypes = @"
+    [TestPrototypes] private const string Prototypes = @"
 - type: entity
   id: MoodTestDrifter
   components:
@@ -48,7 +47,8 @@ public sealed class MoodTest : GameTest
         var slime = ent.SpawnAtPosition("GeneticSlime", coords);
         var comp = ent.GetComponent<GenesComponent>(slime);
         foreach (var id in genes)
-            ent.System<GenesSystem>().InsertGene((slime, comp), ent.System<IndividualGeneSystem>().GeneFromSample(id)!.Value);
+            ent.System<GenesSystem>()
+                .InsertGene((slime, comp), ent.System<IndividualGeneSystem>().GeneFromSample(id)!.Value);
         ent.System<GenesSystem>().UpdateTraits((slime, comp));
         return slime;
     }
@@ -79,16 +79,19 @@ public sealed class MoodTest : GameTest
 
             Assert.That(mood.GetMood(slime)?.Id, Is.EqualTo("Calm"));
             foreach (var (value, expected) in new[]
-                     {
-                         (-100f, "Agitated"), (-50.5f, "Agitated"), (-50f, "Calm"),
-                         (49.5f, "Calm"), (50f, "Satisfied"), (100f, "Satisfied"),
-                     })
+                {
+                    (-100f, "Agitated"), (-50.5f, "Agitated"), (-50f, "Calm"), (49.5f, "Calm"), (50f, "Satisfied"),
+                    (100f, "Satisfied"),
+                })
             {
                 mood.SetValue(slime, value);
                 Assert.That(mood.GetMood(slime)?.Id, Is.EqualTo(expected), $"Wrong mood at {value}");
 
-                var message = Server.EntMan.System<ExamineSystemShared>().GetExamineText(slime, slime, out _).ToString();
-                Assert.That(message, Does.Contain($"looks {expected.ToLowerInvariant()}").Or.Contain($"look {expected.ToLowerInvariant()}"));
+                var message = Server.EntMan.System<ExamineSystemShared>().GetExamineText(slime, slime, out _)
+                    .ToString();
+                Assert.That(message,
+                    Does.Contain($"looks {expected.ToLowerInvariant()}").Or
+                        .Contain($"look {expected.ToLowerInvariant()}"));
             }
 
             mood.ShiftMood(slime, 500f);
