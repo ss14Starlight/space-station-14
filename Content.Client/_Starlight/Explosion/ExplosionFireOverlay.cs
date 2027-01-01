@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Accessibility;
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -22,6 +23,8 @@ public sealed partial class ExplosionFireOverlay : Robust.Client.Graphics.Overla
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
+    private const float ReducedFlashingHeat = 0.6f;
+
     public ExplosionFireOverlay()
     {
         IoCManager.InjectDependencies(this);
@@ -34,6 +37,7 @@ public sealed partial class ExplosionFireOverlay : Robust.Client.Graphics.Overla
 
     protected override void Draw(in OverlayDrawArgs args)
     {
+        var heatScale = _entMan.System<VisualSensitivitySystem>().ReducedFlashing ? ReducedFlashingHeat : 1f;
         var handle = args.WorldHandle;
         var now = _timing.CurTime;
 
@@ -70,6 +74,7 @@ public sealed partial class ExplosionFireOverlay : Robust.Client.Graphics.Overla
             foreach (var (iteration, tiles) in blast.Tiles)
             {
                 var (heat, smoke) = ExplosionFireSystem.Sample(blast, iteration, since);
+                heat *= heatScale;
                 if (heat < 0.004f && smoke < 0.004f)
                     continue;
 

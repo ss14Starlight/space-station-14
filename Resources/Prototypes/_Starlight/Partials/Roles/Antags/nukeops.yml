@@ -3,3 +3,8 @@
   id: SyndicateLoneOperativeGearFull
   equipment:
     pocket1: LoneopDeclarationOfWar
+
+- type: !PartialOnly antagSpecifier
+  id: BaseNukeops
+  tags:
+  - CantBecomeRevolutionary

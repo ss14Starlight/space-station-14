@@ -57,8 +57,9 @@
       - type: MovementAlwaysTouching
       - type: CanMoveInAir
       - type: Damageable
-        damageContainer: ManifestedSpirit
         damageModifierSet: ManifestedSpirit
+      - type: Injurable
+        damageContainer: ManifestedSpirit
       # Starlight-start: Destructible component is now added dynamically by AnimateSpellSystem with HP based on entity size
       # - type: Destructible
       #   thresholds:

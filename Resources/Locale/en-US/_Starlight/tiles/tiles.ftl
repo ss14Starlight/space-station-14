@@ -40,6 +40,7 @@ tiles-metal-pruple-floor = purple metal floor
 tiles-metal-red-floor = red metal floor
 tiles-metal-green-floor = green metal floor
 tiles-astro-asteroid-tile = astro-asteroid tile
+tiles-astro-ice-space = astro-ice space
 tiles-astro-dirt-floor = astro-dirt floor
 tiles-3x3-black-floor = 3x3 black tile floor
 tiles-3x3-brown-floor = 3x3 brown tile floor
@@ -52,6 +53,7 @@ tiles-rough-metal-floor = rough metal floor
 tiles-rusty-metal-floor = rusty metal floor
 tiles-steel-grate-floor = steel grate floor
 tiles-tech-greeb-floor = tech maints greeb floor
+tiles-honeycomb-floor = honeycomb floor
 
 # Grass
 tiles-mowed-dark-astro-grass = mowed dark astro-grass

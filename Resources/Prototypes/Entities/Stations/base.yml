@@ -116,7 +116,7 @@
             inherent: true
           - type: IFF
             flags: HideLabel
-            color: "#88b0d1"
+            color: "#3f6fa3" # Starlight
           protos:
           - ChunkDebrisSmall
           - ChunkDebrisSmall

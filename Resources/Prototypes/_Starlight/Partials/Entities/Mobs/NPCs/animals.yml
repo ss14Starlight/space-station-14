@@ -69,6 +69,7 @@
     east: 0.2,-0.13
     west: -0.2,-0.13
   - type: CosmicCultConvertible
+  - type: AlwaysRevolutionaryConvertible
 
 - type: !PartialOnly entity
   id: MobCatSpace
@@ -97,6 +98,16 @@
     footstepDistance: 0.25
     minFootprintVolume: 0.25
     maxFootprintVolume: 0.5
+
+- type: !PartialOnly entity
+  id: MobCorgiBaseTemplate
+  components:
+  - type: Reactive
+    reactions:
+    - reagents: [ Water, SpaceCleaner ]
+      methods: [ Touch ]
+      effects:
+      - !type:WashCreamPie
 
 - type: !PartialOnly entity
   id: MobMonkeySyndicateAgentNukeops
@@ -148,3 +159,25 @@
     sprite:
       sprite: _Starlight/Effects/creampie_dogs.rsi
       state: creampie_urist
+
+- type: !PartialOnly entity
+  id: MobBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon
+
+- type: !PartialOnly entity
+  id: MobAngryBee
+  components:
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Vespic
+    understands:
+    - Vespic
+    - GalacticCommon

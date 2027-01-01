@@ -77,8 +77,9 @@
   - type: GhostOnMove
     mustBeDead: true
   - type: Damageable
-    damageContainer: MalignStructure
     damageModifierSet: Malignstone
+  - type: Injurable
+    damageContainer: MalignStructure
   - type: CosmicRiftHealth
     healthPerCorpse: 2
   - type: Destructible

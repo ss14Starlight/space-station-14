@@ -785,3 +785,173 @@
           type: [ Cyclorite ]
         reagent: Synthol
         amount: -0.2
+
+- type: reagent
+  id: Aurumine
+  name: reagent-name-aurumine
+  group: Medicine
+  desc: reagent-desc-aurumine
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: medicine
+  color: "#d99e0b"
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:HealthChange
+          conditions:
+          - !type:TemperatureCondition
+            max: 213.0
+          - !type:MobStateCondition
+            mobstate: Dead
+          damage:
+            types:
+              Bloodloss: -5
+        # Starlight-Start: Cyclorite Metabolism
+        - !type:AdjustReagent
+          conditions:
+            - !type:MetabolizerTypeCondition
+              type: [ Cyclorite ]
+          reagent: Aurumine
+          amount: -0.5
+        # Starlight-End
+
+- type: reagent
+  id: ToughHoneydropBicaridine
+  parent: Bicaridine
+  name: reagent-name-bicaridine
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Brute: -1.5
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: ToughHoneydropBicaridine
+          min: 15
+        damage:
+          types:
+            Asphyxiation: 0.5
+            Poison: 1.5
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: ToughHoneydropBicaridine
+          min: 30
+        probability: 0.02
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: ToughHoneydropBicaridine
+          min: 15
+      - !type:Drunk
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Cyclorite ]
+        reagent: ToughHoneydropBicaridine
+        amount: -0.5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBruteProtection
+        time: 2
+        type: Add
+
+- type: reagent
+  id: CoolHoneydropDermaline
+  parent: Dermaline
+  name: reagent-name-dermaline
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -1.5
+            Shock: -1.5
+            Cold: -1.5
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: CoolHoneydropDermaline
+          min: 10
+        damage:
+          types:
+            Asphyxiation: 1
+            Cold: 2
+          groups:
+            Brute: 0.5
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: CoolHoneydropDermaline
+          min: 10
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Cyclorite ]
+        reagent: CoolHoneydropDermaline
+        amount: -0.5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBurnProtection
+        time: 2
+        type: Add
+
+- type: reagent
+  id: SweetHoneydropDylovene
+  parent: Dylovene
+  name: reagent-name-dylovene
+  group: Honeydrops
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -1
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: SweetHoneydropDylovene
+          min: 20
+        damage:
+          groups:
+            Brute: 2
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: SweetHoneydropDylovene
+          min: 20
+      - !type:PopupMessage
+        conditions:
+        - !type:ReagentCondition
+          reagent: SweetHoneydropDylovene
+          min: 20
+        type: Local
+        visualType: Medium
+        messages: [ "generic-reagent-effect-nauseous" ]
+        probability: 0.2
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: SweetHoneydropDylovene
+          min: 20
+        probability: 0.02
+      - !type:Drunk
+        conditions:
+        - !type:ReagentCondition
+          reagent: SweetHoneydropDylovene
+          min: 15
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Cyclorite ]
+        reagent: SweetHoneydropDylovene
+        amount: -0.5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectToxinProtection
+        time: 2
+        type: Add

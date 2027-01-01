@@ -1,7 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Robust.Shared.CPUJob.JobQueues;
-using Robust.Shared.CPUJob.JobQueues.Queues;
+using Content.Server._Starlight.Salvage.VGRoid;
 using Content.Server.Decals;
 using Content.Server.GameTicking.Events;
 using Content.Shared.CCVar;
@@ -12,6 +11,7 @@ using Content.Shared.Physics;
 using Content.Shared.Procedural;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
+using Robust.Shared.CPUJob.JobQueues;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -19,7 +19,6 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Content.Server._Starlight.Salvage.VGRoid; // Starlight
 
 namespace Content.Server.Procedural;
 
@@ -42,9 +41,6 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
 
     private readonly List<(Vector2i, Tile)> _tiles = new();
 
-    private EntityQuery<MetaDataComponent> _metaQuery;
-    private EntityQuery<TransformComponent> _xformQuery;
-
     private double DungeonJobTime = 0.005; // Starlight: set from StarlightCCVars.DungeonJobTime
 
     public const int CollisionMask = (int) CollisionGroup.Impassable;
@@ -65,8 +61,6 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
     {
         base.Initialize();
 
-        _metaQuery = GetEntityQuery<MetaDataComponent>();
-        _xformQuery = GetEntityQuery<TransformComponent>();
         _console.RegisterCommand("dungen", Loc.GetString("cmd-dungen-desc"), Loc.GetString("cmd-dungen-help"), GenerateDungeon, CompletionCallback);
         _console.RegisterCommand("dungen_preset_vis", Loc.GetString("cmd-dungen_preset_vis-desc"), Loc.GetString("cmd-dungen_preset_vis-help"), DungeonPresetVis, PresetCallback);
         _console.RegisterCommand("dungen_pack_vis", Loc.GetString("cmd-dungen_pack_vis-desc"), Loc.GetString("cmd-dungen_pack_vis-help"), DungeonPackVis, PackCallback);

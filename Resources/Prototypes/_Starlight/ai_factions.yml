@@ -208,6 +208,7 @@
   id: Floral # It's so plant anom creatures don't attack diona.
   hostile:
   - CosmicCult
+  - SimpleNeutral
 
 - type: npcFaction
   id: Changeling

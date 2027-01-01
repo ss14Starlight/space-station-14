@@ -144,4 +144,5 @@
 - type: entity
   id: OrganAbductorTongue
   parent: OrganHumanTongue
+  name: strange tongue
   suffix: Abductor

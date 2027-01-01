@@ -21194,7 +21194,6 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: 1.5,2.5
   - uid: 3376
     components:
@@ -21255,19 +21254,16 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -1.5,2.5
   - uid: 3388
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: 2.5,2.5
   - uid: 3389
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -0.5,2.5
   - uid: 3390
     components:
@@ -21288,31 +21284,26 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,25.5
   - uid: 3394
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,24.5
   - uid: 3395
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 6.5,27.5
   - uid: 3396
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 5.5,28.5
   - uid: 3397
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 4.5,29.5
   - uid: 3398
     components:
@@ -37793,163 +37784,136 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -39.5,53.5
   - uid: 5562
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -40.5,53.5
   - uid: 5563
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -38.5,53.5
   - uid: 5564
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -37.5,53.5
   - uid: 5565
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -35.5,53.5
   - uid: 5566
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -34.5,53.5
   - uid: 5567
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,1.5
   - uid: 5568
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,2.5
   - uid: 5569
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,4.5
   - uid: 5570
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,5.5
   - uid: 5571
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 3.5,6.5
   - uid: 5572
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -2.5,1.5
   - uid: 5573
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -2.5,2.5
   - uid: 5574
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -2.5,4.5
   - uid: 5575
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -2.5,5.5
   - uid: 5576
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -2.5,6.5
   - uid: 5577
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -4.5,3.5
   - uid: 5578
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -4.5,2.5
   - uid: 5579
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -4.5,1.5
   - uid: 5580
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 5.5,1.5
   - uid: 5581
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 5.5,2.5
   - uid: 5582
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 5.5,3.5
   - uid: 5583
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 0.5,8.5
   - uid: 5584
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -0.5,8.5
   - uid: 5585
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -1.5,8.5
   - uid: 5586
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 1.5,8.5
   - uid: 5587
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 2.5,8.5
   - uid: 5588
     components:
@@ -37990,145 +37954,121 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -16.5,26.5
   - uid: 5596
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -15.5,26.5
   - uid: 5597
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -14.5,26.5
   - uid: 5598
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -13.5,26.5
   - uid: 5599
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -12.5,26.5
   - uid: 5600
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -9.5,30.5
   - uid: 5601
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -9.5,31.5
   - uid: 5602
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -9.5,32.5
   - uid: 5603
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -19.5,30.5
   - uid: 5604
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -19.5,31.5
   - uid: 5605
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -19.5,32.5
   - uid: 5606
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -17.5,33.5
   - uid: 5607
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -11.5,33.5
   - uid: 5608
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -10.5,35.5
   - uid: 5609
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -10.5,36.5
   - uid: 5610
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -10.5,37.5
   - uid: 5611
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -18.5,35.5
   - uid: 5612
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -18.5,36.5
   - uid: 5613
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -18.5,37.5
   - uid: 5614
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -11.5,54.5
   - uid: 5615
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -12.5,54.5
   - uid: 5616
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -13.5,54.5
   - uid: 5617
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -15.5,30.5
   - uid: 5618
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
       pos: -13.5,30.5
   - uid: 5619
     components:
@@ -38214,661 +38154,551 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,33.5
   - uid: 5636
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,33.5
   - uid: 5637
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -43.5,33.5
   - uid: 5638
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -42.5,33.5
   - uid: 5639
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -42.5,34.5
   - uid: 5640
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,29.5
   - uid: 5641
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,29.5
   - uid: 5642
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -46.5,29.5
   - uid: 5643
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -41.5,29.5
   - uid: 5644
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -40.5,29.5
   - uid: 5645
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -39.5,29.5
   - uid: 5646
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -38.5,29.5
   - uid: 5647
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -37.5,29.5
   - uid: 5648
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -36.5,29.5
   - uid: 5649
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -35.5,29.5
   - uid: 5650
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -34.5,29.5
   - uid: 5651
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -33.5,29.5
   - uid: 5652
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -31.5,29.5
   - uid: 5653
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -30.5,29.5
   - uid: 5654
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -32.5,29.5
   - uid: 5655
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -29.5,29.5
   - uid: 5656
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -28.5,29.5
   - uid: 5657
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -27.5,29.5
   - uid: 5658
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -27.5,28.5
   - uid: 5659
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -26.5,28.5
   - uid: 5660
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -26.5,27.5
   - uid: 5661
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -25.5,27.5
   - uid: 5662
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -25.5,26.5
   - uid: 5663
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,26.5
   - uid: 5664
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,25.5
   - uid: 5665
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,22.5
   - uid: 5666
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,21.5
   - uid: 5667
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,20.5
   - uid: 5668
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,19.5
   - uid: 5669
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,18.5
   - uid: 5670
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,17.5
   - uid: 5671
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,16.5
   - uid: 5672
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,15.5
   - uid: 5673
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,14.5
   - uid: 5674
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,13.5
   - uid: 5675
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,10.5
   - uid: 5676
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -24.5,9.5
   - uid: 5677
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -25.5,9.5
   - uid: 5678
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -26.5,9.5
   - uid: 5679
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -27.5,9.5
   - uid: 5680
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -27.5,10.5
   - uid: 5681
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -28.5,10.5
   - uid: 5682
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -29.5,10.5
   - uid: 5683
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -29.5,11.5
   - uid: 5684
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -30.5,11.5
   - uid: 5685
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -31.5,11.5
   - uid: 5686
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -31.5,12.5
   - uid: 5687
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -32.5,12.5
   - uid: 5688
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -33.5,12.5
   - uid: 5689
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -33.5,13.5
   - uid: 5690
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -34.5,13.5
   - uid: 5691
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -35.5,13.5
   - uid: 5692
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -35.5,14.5
   - uid: 5693
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -36.5,14.5
   - uid: 5694
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -37.5,14.5
   - uid: 5695
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -37.5,15.5
   - uid: 5696
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -38.5,15.5
   - uid: 5697
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -39.5,15.5
   - uid: 5698
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -39.5,16.5
   - uid: 5699
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -40.5,16.5
   - uid: 5700
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -41.5,16.5
   - uid: 5701
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -41.5,17.5
   - uid: 5702
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -42.5,17.5
   - uid: 5703
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -42.5,18.5
   - uid: 5704
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -43.5,18.5
   - uid: 5705
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -43.5,19.5
   - uid: 5706
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -43.5,20.5
   - uid: 5707
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -43.5,21.5
   - uid: 5708
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,21.5
   - uid: 5709
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,22.5
   - uid: 5710
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,23.5
   - uid: 5711
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -44.5,24.5
   - uid: 5712
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,24.5
   - uid: 5713
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,25.5
   - uid: 5714
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,26.5
   - uid: 5715
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -45.5,27.5
   - uid: 5716
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -46.5,27.5
   - uid: 5717
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -46.5,28.5
   - uid: 5718
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -18.5,13.5
   - uid: 5719
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -17.5,13.5
   - uid: 5720
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -16.5,13.5
   - uid: 5721
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -15.5,13.5
   - uid: 5722
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -14.5,13.5
   - uid: 5723
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -13.5,13.5
   - uid: 5724
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -8.5,59.5
   - uid: 5725
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -7.5,59.5
   - uid: 5726
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -6.5,59.5
   - uid: 5727
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -5.5,59.5
   - uid: 5728
     components:
     - type: Transform
       parent: 1
-      rot: -1.5707963267948966 rad
       pos: -4.5,59.5
   - uid: 5729
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 12.5,86.5
   - uid: 5730
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 13.5,86.5
   - uid: 5731
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 14.5,86.5
   - uid: 5732
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 15.5,86.5
   - uid: 5733
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 12.5,89.5
   - uid: 5734
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 13.5,89.5
   - uid: 5735
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 14.5,89.5
   - uid: 5736
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: 15.5,89.5
   - uid: 5737
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -11.5,89.5
   - uid: 5738
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -12.5,89.5
   - uid: 5739
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -13.5,89.5
   - uid: 5740
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -14.5,89.5
   - uid: 5741
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -14.5,86.5
   - uid: 5742
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -13.5,86.5
   - uid: 5743
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -12.5,86.5
   - uid: 5744
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -11.5,86.5
   - uid: 5745
     components:

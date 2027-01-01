@@ -46,8 +46,9 @@
       150: Critical # 50 extra health than base species to crit
       300: Dead # 100 extra damage required to kill
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoCyclorite
+  - type: Injurable
+    damageContainer: Hybrid
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

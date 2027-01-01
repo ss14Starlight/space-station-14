@@ -36,7 +36,7 @@
             orGroup: tree
     - type: IFF
       flags: HideLabel
-      color: "#795382"
+      color: "#311639"
 
 - type: entity
   id: TheDarkDebrisSmall
@@ -119,7 +119,7 @@
             orGroup: tree
     - type: IFF
       flags: HideLabel
-      color: "#eb93ff"
+      color: "#d44aff"
 
 - type: entity
   id: BaseTheDarkScrapDebris
@@ -166,7 +166,7 @@
             prob: 0.2
     - type: IFF
       flags: HideLabel
-      color: "#88b0d1"
+      color: "#3f6fa3"
 
 - type: entity
   id: TheDarkScrapDebrisSmall

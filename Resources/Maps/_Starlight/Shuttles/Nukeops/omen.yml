@@ -2547,7 +2547,6 @@ entities:
   - uid: 339
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 5.5,12.5
       parent: 1
   - uid: 340
@@ -2563,7 +2562,6 @@ entities:
   - uid: 342
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 13.5,12.5
       parent: 1
   - uid: 343

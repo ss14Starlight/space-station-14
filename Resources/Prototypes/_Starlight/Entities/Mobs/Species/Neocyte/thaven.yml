@@ -65,8 +65,9 @@
         layer:
         - MobLayer
   - type: Damageable
-    damageContainer: Hybrid
     damageModifierSet: NeoThaven
+  - type: Injurable
+    damageContainer: Hybrid
   - type: Inventory
     templateId: neocyte
     displacements:

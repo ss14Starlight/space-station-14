@@ -2,3 +2,5 @@
   id: Wizard
   briefing:
     sound: "/Audio/_Starlight/Ambience/Antag/wizard.ogg"
+  tags:
+  - CantBecomeRevolutionary

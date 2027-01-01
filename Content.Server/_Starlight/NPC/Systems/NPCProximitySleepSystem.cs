@@ -25,12 +25,12 @@ public sealed partial class NPCProximitySleepSystem : EntitySystem
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    private EntityQuery<ActiveNPCComponent> _activeQuery;
-    private EntityQuery<NPCProximityDormantComponent> _dormantQuery;
-    private EntityQuery<NPCProximitySleepExemptComponent> _exemptQuery;
-    private EntityQuery<NPCPointDefenseComponent> _pointDefenseQuery;
-    private EntityQuery<ActorComponent> _actorQuery;
-    private EntityQuery<MindContainerComponent> _mindQuery;
+    [Dependency] private EntityQuery<ActiveNPCComponent> _activeQuery = default!;
+    [Dependency] private EntityQuery<NPCProximityDormantComponent> _dormantQuery = default!;
+    [Dependency] private EntityQuery<NPCProximitySleepExemptComponent> _exemptQuery = default!;
+    [Dependency] private EntityQuery<NPCPointDefenseComponent> _pointDefenseQuery = default!;
+    [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
+    [Dependency] private EntityQuery<MindContainerComponent> _mindQuery = default!;
 
     private readonly Dictionary<MapId, List<Vector2>> _playerPositions = new();
     private readonly List<List<Vector2>> _positionListPool = new();
@@ -43,13 +43,6 @@ public sealed partial class NPCProximitySleepSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _activeQuery = GetEntityQuery<ActiveNPCComponent>();
-        _dormantQuery = GetEntityQuery<NPCProximityDormantComponent>();
-        _exemptQuery = GetEntityQuery<NPCProximitySleepExemptComponent>();
-        _pointDefenseQuery = GetEntityQuery<NPCPointDefenseComponent>();
-        _actorQuery = GetEntityQuery<ActorComponent>();
-        _mindQuery = GetEntityQuery<MindContainerComponent>();
 
         Subs.CVar(_cfg, StarlightCCVars.NPCProximitySleep, OnEnabledChanged, true);
         Subs.CVar(_cfg, StarlightCCVars.NPCProximitySleepRange, value => _rangeSquared = value * value, true);

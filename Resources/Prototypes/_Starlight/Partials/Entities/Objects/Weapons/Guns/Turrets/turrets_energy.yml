@@ -1,3 +1,9 @@
 - type: !PartialOnly entity
+  id: WeaponEnergyTurretStationBase
+  components:
+  - type: Lock
+    locked: false
+
+- type: !PartialOnly entity
   id: WeaponEnergyTurretAI
   suffix: AI

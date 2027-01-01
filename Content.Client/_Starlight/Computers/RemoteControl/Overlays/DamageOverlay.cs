@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Accessibility;
 using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared.Mobs;
 using Robust.Client.Graphics;
@@ -7,7 +8,15 @@ namespace Content.Client.UserInterface.Systems.DamageOverlays.Overlays;
 
 public sealed partial class DamageOverlay
 {
+    private const float StillCritDarkness = 0.92f;
+
     private RemoteControlInterface? _remoteControl;
+
+    private bool StillScreenEffects => _entityManager.System<VisualSensitivitySystem>().StillScreenEffects;
+
+    private float GetPulse(float time)
+        => StillScreenEffects ? 0.5f : MathF.Max(0f, MathF.Sin(time));
+
     private readonly Dictionary<EntityUid, ViewerState> _viewerStates = [];
 
     internal void SetRemoteControl(RemoteControlInterface? remoteControl)
@@ -32,6 +41,7 @@ public sealed partial class DamageOverlay
         if (!_viewerStates.TryGetValue(viewer, out var state))
             _viewerStates[viewer] = state = new ViewerState();
 
+        state.State = MobState.Alive;
         state.PainLevel = 0f;
         state.OldPainLevel = 0f;
         state.OxygenLevel = 0f;

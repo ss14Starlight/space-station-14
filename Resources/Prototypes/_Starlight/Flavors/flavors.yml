@@ -347,3 +347,23 @@
   id: xenoEgg
   flavorType: Complex
   description: flavor-complex-xeno-egg
+
+- type: flavor
+  id: blood
+  flavorType: Complex
+  description: flavor-complex-blood
+
+- type: flavor
+  id: chemical
+  flavorType: Base
+  description: flavor-base-chemical
+
+- type: flavor
+  id: dangerous
+  flavorType: Base
+  description: flavor-base-dangerous
+
+- type: flavor
+  id: wet
+  flavorType: Base
+  description: flavor-base-wet

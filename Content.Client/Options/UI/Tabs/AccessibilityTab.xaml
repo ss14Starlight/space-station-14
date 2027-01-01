@@ -9,9 +9,14 @@
                 <Label Text="{Loc 'ui-options-accessability-header-visuals'}" StyleClasses="LabelKeyText" Margin="0 0 0 4" />
                 <PanelContainer StyleClasses="InsetPanel" Margin="0 0 0 12">
                     <BoxContainer Orientation="Vertical" Margin="10 6" SeparationOverride="4">
+                        <CheckBox Name="ReducedFlashingCheckBox" Text="{Loc 'ui-options-reduced-flashing'}" ToolTip="{Loc 'ui-options-reduced-flashing-tooltip'}" />
                         <CheckBox Name="ReducedMotionCheckBox" Text="{Loc 'ui-options-reduced-motion'}" />
+                        <CheckBox Name="DisableAiStaticCheckBox" Text="{Loc 'ui-options-disable-ai-static'}" />
                         <CheckBox Name="EnableColorNameCheckBox" Text="{Loc 'ui-options-enable-color-name'}" />
                         <CheckBox Name="ColorblindFriendlyCheckBox" Text="{Loc 'ui-options-colorblind-friendly'}" />
+                        <slui:OptionDropDown Name="ColorblindFilterDropDown" Title="{Loc 'ui-options-colorblind-filter'}" Description="{Loc 'ui-options-colorblind-filter-desc'}" />
+                        <slui:OptionSlider Name="ColorblindFilterStrengthSlider" Title="{Loc 'ui-options-colorblind-filter-strength'}" />
+                        <slui:OptionSlider Name="TextDurationSlider" Title="{Loc 'ui-options-text-duration'}" Description="{Loc 'ui-options-text-duration-desc'}" />
                         <slui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
                         <slui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />
                         <slui:OptionSlider Name="SpeechBubbleSpeakerOpacitySlider" Title="{Loc 'ui-options-speech-bubble-speaker-opacity'}" />
@@ -19,6 +24,7 @@
                         <CheckBox Name="EnableChatTypingPreview" Text="{Loc 'ui-options-chat-preview'}" />
                         <slui:OptionSlider Name="PreviewBubbleBackgroundOpacitySlider" Title="{Loc 'ui-options-preview-bubble-background-opacity'}" />
                         <CheckBox Name="AutoFillHighlightsCheckBox" Text="{Loc 'ui-options-auto-fill-highlights'}" />
+                        <CheckBox Name="HighlightPingCheckBox" Text="{Loc 'ui-options-highlight-ping'}" />
                         <ui:OptionColorSlider Name="HighlightsColorSlider"
                             Title="{Loc 'ui-options-highlights-color'}"
                             Example="{Loc 'ui-options-highlights-color-example'}"/>

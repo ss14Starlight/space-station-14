@@ -15,6 +15,7 @@
 - type: entity
   id: OrganNeoKinTongue
   parent: OrganNeocyteTongueForked
+  name: shadekin forked cybernetic tongue
   suffix: NeoKin
   components:
   - type: OrganTongue

@@ -23,15 +23,48 @@
       curve: !type:PresetCurve
         preset: TargetDistance
 
-# Chasing a target but not getting anywhere, with a loose object in the way: hit the object.
+- type: utilityQuery
+  id: NearbyStructures
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: Damageable
+        - type: Destructible
+    - !type:ComponentFilter
+      components:
+        - type: MobState
+        - type: Item
+      retainWithComp: false
+  considerations:
+    - !type:TargetBlockingCon
+      range: .5
+      minDot: 1
+      curve: !type:BoolCurve
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+
 - type: htnCompound
   id: BreakBarricadeCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeUnanchoredCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: BreakBarricadeAnchoredCompound
+
+# Chasing a target but not getting anywhere, with a loose object in the way: hit the object.
+- type: htnCompound
+  id: BreakBarricadeUnanchoredCompound
   branches:
     - preconditions:
         - !type:KeyExistsPrecondition
           key: Target
         - !type:SteeringStuckPrecondition
-          maxSpeed: 2
+          maxSpeed: 1
         - !type:BuckledPrecondition
           isBuckled: false
         - !type:PulledPrecondition
@@ -45,6 +78,28 @@
         - !type:HTNPrimitiveTask
           operator: !type:MeleeOperator
             targetKey: BarricadeTarget
+
+- type: htnCompound
+  id: BreakBarricadeAnchoredCompound
+  branches:
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: Target
+        - !type:SteeringStuckPrecondition
+          maxSpeed: 1
+        - !type:BuckledPrecondition
+          isBuckled: false
+        - !type:PulledPrecondition
+          isPulled: false
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UtilityOperator
+            proto: NearbyStructures
+            key: StructuresTarget
+            keyCoordinates: StructuresCoordinates
+        - !type:HTNPrimitiveTask
+          operator: !type:MeleeOperator
+            targetKey: StructuresTarget
 
 # Chasing a target but not getting anywhere, with a loose object in the way: move the object.
 - type: htnCompound

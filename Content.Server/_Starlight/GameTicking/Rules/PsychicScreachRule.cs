@@ -101,7 +101,7 @@ public sealed partial class PsychicScreachRule : StationEventSystem<PsychicScrea
             if (HasComp<BorgChassisComponent>(ent) || HasComp<GlitchOnEMPComponent>(ent) || HasComp<GlitchOnIonStormComponent>(ent))
             {
                 _popup.PopupEntity(Loc.GetString("station-event-psychicscreach-borg"), ent, ent, PopupType.LargeCaution);
-                _statusEffect.TryAddStatusEffectDuration(ent, "StatusEffectTemporaryBlindness", TimeSpan.FromSeconds(5));
+                _statusEffect.TryAddStatusEffectDuration(ent, "StatusEffectBlindness", TimeSpan.FromSeconds(5));
                 _glitching.ApplyGlitch(ent, TimeSpan.FromSeconds(35), TimeSpan.FromSeconds(5));
                 _stunSystem.TryAddStunDuration(ent, TimeSpan.FromSeconds(5));
             }

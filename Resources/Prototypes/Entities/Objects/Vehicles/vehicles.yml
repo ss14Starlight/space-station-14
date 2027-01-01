@@ -56,7 +56,7 @@
     size: Ginormous
   - type: Damageable
     damageModifierSet: Metallic
-  #- type: Injurable # Starlight, still don't have this pr...
+  - type: Injurable
     damageContainer: Inorganic
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
@@ -125,12 +125,6 @@
   - type: GravityAffected
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 500
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 250

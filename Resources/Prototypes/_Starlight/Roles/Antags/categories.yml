@@ -46,7 +46,6 @@
   factionColor: "#B478E6"
   antags:
   - Wizard
-  - WizardDuelist
 
 - type: antagCategory
   id: Xenoborgs

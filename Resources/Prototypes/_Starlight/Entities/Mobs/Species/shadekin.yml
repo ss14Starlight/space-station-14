@@ -47,7 +47,6 @@
       types:
         Slash: 5
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Shadekin
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -64,6 +63,10 @@
         color: "#1c1624"
       Burn:
         sprite: Mobs/Effects/burn_damage.rsi
+  - type: Injurable
+    damageContainer: Biological
+    excludedDamageTypes:
+      - Asphyxiation
   - type: Deathgasp
     damageType: Bloodloss
   - type: Reactive

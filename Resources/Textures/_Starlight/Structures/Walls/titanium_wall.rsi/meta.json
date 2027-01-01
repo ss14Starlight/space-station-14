@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "copyright": "State based copyright",
+    "license": "CC-BY-SA-3.0",
+    "states": [
+        {
+            "name": "full",
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state0",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state1",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state2",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state3",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state4",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state5",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state6",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        },
+        {
+            "name": "state7",
+            "directions": 4,
+            "copyright": "Made by Eclipse on Starlight discord"
+        }
+    ]
+}

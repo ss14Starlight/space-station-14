@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Accessibility;
 using Content.Client.Light.Visualizers;
 using Content.Shared._Starlight.Light.Flicker;
 using Content.Shared.Light;
@@ -24,6 +25,7 @@ public sealed partial class LightFlickerSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPointLightSystem _pointLight = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private VisualSensitivitySystem _sensitivity = default!;
 
     public override void FrameUpdate(float frameTime)
     {
@@ -33,7 +35,7 @@ public sealed partial class LightFlickerSystem : EntitySystem
         var query = EntityQueryEnumerator<LightFlickerComponent, PoweredLightVisualsComponent, AppearanceComponent>();
         while (query.MoveNext(out var uid, out var flicker, out var visuals, out var appearance))
         {
-            var profileId = visuals.IsBlinking ? null : flicker.Profile;
+            var profileId = visuals.IsBlinking || _sensitivity.ReducedFlashing ? null : flicker.Profile;
             if (profileId != flicker.Playing)
             {
                 SetToggled((uid, flicker, visuals, appearance), false);

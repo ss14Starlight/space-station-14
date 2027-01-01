@@ -1,0 +1,19 @@
+- type: !PartialOnly entity
+  id: ScrapDebrisSmall
+  components:
+  - type: BlobFloorPlanBuilder
+    floorPlacements: 12
+
+- type: !PartialOnly entity
+  id: ScrapDebrisMedium
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 9
+    floorPlacements: 24
+
+- type: !PartialOnly entity
+  id: ScrapDebrisLarge
+  components:
+  - type: BlobFloorPlanBuilder
+    radius: 11
+    floorPlacements: 36

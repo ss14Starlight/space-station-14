@@ -70,3 +70,8 @@ flavor-complex-xeno-egg = mostly like night... mostly
 flavor-complex-chocolate-milk = like chocolate milk
 flavor-complex-strawberry-milk = like strawberry milk
 flavor-complex-banana-milk = like banana milk
+
+flavor-complex-blood = like blood
+flavor-base-chemical = chemical
+flavor-base-dangerous = dangerous
+flavor-base-wet = wet

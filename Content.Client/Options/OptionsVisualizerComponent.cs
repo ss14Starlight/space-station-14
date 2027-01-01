@@ -1,4 +1,5 @@
-﻿using Content.Shared.CCVar;
+﻿using Content.Shared._Starlight.CCVar;
+using Content.Shared.CCVar;
 
 namespace Content.Client.Options;
 
@@ -87,5 +88,10 @@ public enum OptionVisualizerOptions
     /// Corresponds to the <see cref="CCVars.AccessibilityArachnophobia"/> CVar being set.
     /// </summary>
     Arachnophobia = 1 << 2,
+
+    /// <summary>
+    /// Corresponds to the <see cref="StarlightCCVars.ReducedFlashing"/> CVar being set.
+    /// </summary>
+    ReducedFlashing = 1 << 3,
     #endregion Starlight
 }

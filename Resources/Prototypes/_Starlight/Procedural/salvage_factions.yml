@@ -197,12 +197,14 @@
   id: Hive
   desc: salvage-faction-hive
   entries:
+    - proto: MobHiveXenoDrone
+      cost: 1
     - proto: MobXenoHunter
       cost: 2
-      prob: 0.95
+      prob: 0.75
     - proto: MobXenoStunner
-      cost: 1
-      prob: 0.5
+      cost: 2
+      prob: 0.25
     - proto: MobXenoEmpress
       cost: 100
   difficulties:

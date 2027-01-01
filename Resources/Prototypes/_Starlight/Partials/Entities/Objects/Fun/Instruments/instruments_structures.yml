@@ -1,0 +1,13 @@
+- type: !PartialOnly entity
+  id: TaikoInstrument
+  components:
+  - type: Instrument
+    program: 116
+    allowPercussion: true
+
+- type: !PartialOnly entity
+  id: TomDrumsInstrument
+  components:
+  - type: Instrument
+    program: 117
+    allowPercussion: true

@@ -13,6 +13,7 @@
       - Service
       - Engineering
       - Law
+      - NanoTrasen
       privilegedIdSlot:
         name: AccessOverrider-privilegedId
     - type: StealTarget

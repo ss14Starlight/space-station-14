@@ -2,18 +2,19 @@
   id: RandomFleshAnomalySpawner
   parent: MarkerBase
   components:
-    - type: Sprite
-      layers:
-        - state: red
-        - sprite: Structures/Specific/anomaly.rsi
-          state: anom5
-    - type: RandomSpawner
-      prototypes:
-      - AnomalyFlesh
-      rarePrototypes:
-      - AnomalyClown
-      rareChance: 0.20 # 1 in 5 chance of spawning clown instead of flesh
-      offset: 0.15
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Structures/Specific/anomaly.rsi
+      state: anom5
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: AnomalyFlesh
+        weight: 4
+      - id: AnomalyClown
+        weight: 1
+    offset: 0.15
 
 - type: entity
   id: DarkAnomalyLootSpawner

@@ -93,6 +93,11 @@
     brightness: 1.5
 
 - type: shader
+  id: ColorblindFilter
+  kind: source
+  path: "/Textures/_Starlight/Shaders/colorblind_filter.swsl"
+
+- type: shader
   id: NullSpaceShader
   kind: source
   path: "/Textures/_Starlight/Shaders/nullspace.swsl"
@@ -298,3 +303,17 @@
   id: ChemicalFoam
   kind: source
   path: "/Textures/_Starlight/Shaders/chemical_foam.swsl"
+
+- type: shader
+  id: ParallaxTileDetail
+  kind: source
+  path: "/Textures/_Starlight/Shaders/parallax_tile_detail.swsl"
+  params:
+    scroll: 0.0, 6.0
+    fieldScale: 40.0
+    midpoint: 0.019
+    gain: 40.0
+    warp: 0.3
+    contrast: 0.5
+    tint: 1.0, 0.82, 0.68
+    tintStrength: 0.5

@@ -15,6 +15,7 @@ namespace Content.Shared.Eye
         Scent = 1 << 6, // 🌟Starlight🌟 - Scent trails, scent system
         MonumentCosmicCult = 1 << 7, // 🌟Starlight🌟 - Cosmic Cult Monument. (Yep only for that!)
         NullSpaceNoGhost = 1 << 8, // 🌟Starlight🌟 - Nullspace but without Ghosts.
+        VespuliTrace = 1 << 9, //🌟Starlight🌟 - Vespuli Trace
         Net = 1 << 15, // 32768 🌟Starlight🌟
     }
 }

@@ -40,11 +40,9 @@ public sealed class ImmutableTypedHwid(ImmutableArray<byte> hwid, HwidType type)
         return true;
     }
 
-    private static int GetBase64ByteLength(string value)
-    {
-        // Why is .NET like this man wtf.
-        return 3 * (value.Length / 4) - value.TakeLast(2).Count(c => c == '=');
-    }
+    // Why is .NET like this man wtf.
+    private static int GetBase64ByteLength(string value) =>
+        (3 * (value.Length / 4)) - value.TakeLast(2).Count(c => c == '=');
 }
 
 /// <summary>

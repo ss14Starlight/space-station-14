@@ -27,8 +27,9 @@
     sprite: _Starlight/Structures/Walls/abductor_diagonal.rsi
     state: state0
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Physics
     bodyType: Static
   - type: Reflect
@@ -66,8 +67,9 @@
   suffix: Reinforced, Exterior
   components:
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: StaticPrice
     price: 260
   - type: RadiationBlocker
@@ -94,8 +96,9 @@
   suffix: Reinforced
   components:
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     sprite: _Starlight/Structures/Walls/concrete_wall.rsi
   - type: Icon
@@ -122,6 +125,87 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+
+
+- type: entity
+  parent: BaseWall
+  id: WallTitanium
+  name: titanium wall
+  suffix: Reinforced
+  description: A titanium wall. Looks brutalist.
+  components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/titanium_wall.rsi
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/titanium_wall.rsi
+    state: full
+  - type: IconSmooth
+    key: walls
+    base: state
+  - type: Appearance
+  - type: Ricochetable
+    chance: 0.75
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800 # Between reinforced and plastitanium
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Girder:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Tag
+    tags:
+    - Wall
+    - Inedible
+
+- type: entity
+  parent: WallDiagonalBase
+  id: WallTitaniumDiagonal
+  name: titanium wall
+  suffix: reinforced, diagonal
+  description: A diagonal titanium wall. Looks brutalist.
+  components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Sprite
+    drawdepth: Walls
+    sprite: _Starlight/Structures/Walls/titanium_wall_diagonal.rsi
+    state: state0
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/titanium_wall_diagonal.rsi
+    state: state0
+  - type: Appearance
+  - type: Ricochetable
+    chance: 0.75
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          DiagonalGirder:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wall
+    - Inedible
+    - Diagonal
 
 # Xenoborg
 - type: entity
@@ -214,15 +298,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 900
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalSlam
-    - trigger:
-        !type:DamageTrigger
         damage: 450
       behaviors:
       - !type:ChangeConstructionNodeBehavior
@@ -242,15 +317,6 @@
   components:
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 900
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
     - trigger:
         !type:DamageTrigger
         damage: 600
@@ -402,3 +468,44 @@
     - *reinforcedWallSprite
 
 # Honeypots END
+
+
+# Honeycomb
+
+- type: entity
+  parent: BaseWall #Starlight
+  id: HoneyCombWall
+  name: honeycomb wall
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/honeycomb.rsi #Starlight
+    state: honeycomb
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/honeycomb.rsi #Starlight
+    state: honeycomb
+  #Starlight Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Honeycomb:
+            min: 4
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: walls
+    base: honeycomb
+  - type: Construction
+    graph: HoneyCombWall
+    node: honeyCombWall

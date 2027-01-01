@@ -26,11 +26,9 @@ public sealed partial class SpreaderSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    #region Starlight
     [Dependency] private EntityQuery<EdgeSpreaderComponent> _edgeSpreaderQuery = default!;
     [Dependency] private EntityQuery<AirtightComponent> _airtightQuery = default!;
     [Dependency] private EntityQuery<DockingComponent> _dockingQuery = default!;
-    #endregion
 
     /// <summary>
     /// Cached maximum number of updates per spreader prototype. This is applied per-grid.
@@ -124,7 +122,7 @@ public sealed partial class SpreaderSystem : EntitySystem
         foreach (var (uid, comp) in spreaders)
         {
             // Get xform first, as entity may have been deleted due to interactions triggered by other spreaders.
-            if (!TryComp(uid, out TransformComponent? xform)) // Starlight
+            if (!TryComp(uid, out TransformComponent? xform))
                 continue;
 
             if (xform.GridUid == null)
@@ -136,7 +134,7 @@ public sealed partial class SpreaderSystem : EntitySystem
             if (!_gridUpdates.TryGetValue(xform.GridUid.Value, out var groupUpdates))
                 continue;
 
-            if (!_edgeSpreaderQuery.TryGetComponent(uid, out var spreader)) // Starlight
+            if (!_edgeSpreaderQuery.TryGetComponent(uid, out var spreader))
             {
                 RemComp(uid, comp);
                 continue;
@@ -199,13 +197,19 @@ public sealed partial class SpreaderSystem : EntitySystem
         while (ourEnts.MoveNext(out var ent))
         {
             // Spread via docks in a special-case.
-            if (_dockingQuery.TryGetComponent(ent, out var dock) && // Starlight
+            if (_dockingQuery.TryGetComponent(ent, out var dock) &&
                 dock.Docked &&
-                TryComp(ent, out TransformComponent? xform) && // Starlight
-                TryComp(dock.DockedWith, out TransformComponent? dockedXform) && // Starlight
+                TryComp(ent, out TransformComponent? xform) &&
+                TryComp(dock.DockedWith, out TransformComponent? dockedXform) &&
                 TryComp<MapGridComponent>(dockedXform.GridUid, out var dockedGrid))
             {
-                neighborTiles.Add((dockedXform.GridUid.Value, dockedGrid, _map.CoordinatesToTile(dockedXform.GridUid.Value, dockedGrid, dockedXform.Coordinates), xform.LocalRotation.ToAtmosDirection(), dockedXform.LocalRotation.ToAtmosDirection()));
+                neighborTiles.Add((
+                    dockedXform.GridUid.Value, dockedGrid,
+                    _map.CoordinatesToTile(dockedXform.GridUid.Value,
+                        dockedGrid,
+                        dockedXform.Coordinates),
+                    xform.LocalRotation.ToAtmosDirection(),
+                    dockedXform.LocalRotation.ToAtmosDirection()));
             }
 
             // If we're on a blocked tile work out which directions we can go.
@@ -273,7 +277,7 @@ public sealed partial class SpreaderSystem : EntitySystem
 
             while (directionEnumerator.MoveNext(out var ent))
             {
-                if (!_edgeSpreaderQuery.TryGetComponent(ent, out var spreader)) // Starlight
+                if (!_edgeSpreaderQuery.TryGetComponent(ent, out var spreader))
                     continue;
 
                 if (spreader.Id != prototype)
@@ -325,7 +329,7 @@ public sealed partial class SpreaderSystem : EntitySystem
             DebugTools.Assert(Transform(entity.Value).Anchored);
 
             // Activate any edge spreaders that are non-terminating
-            if (_edgeSpreaderQuery.HasComponent(entity) && !TerminatingOrDeleted(entity)) // Starlight
+            if (_edgeSpreaderQuery.HasComponent(entity) && !TerminatingOrDeleted(entity))
                 EnsureComp<ActiveEdgeSpreaderComponent>(entity.Value);
         }
 
@@ -341,7 +345,7 @@ public sealed partial class SpreaderSystem : EntitySystem
                 DebugTools.Assert(Transform(entity.Value).Anchored);
 
                 // Activate any edge spreaders that are non-terminating
-                if (_edgeSpreaderQuery.HasComponent(entity) && !TerminatingOrDeleted(entity)) // Starlight
+                if (_edgeSpreaderQuery.HasComponent(entity) && !TerminatingOrDeleted(entity))
                     EnsureComp<ActiveEdgeSpreaderComponent>(entity.Value);
             }
         }

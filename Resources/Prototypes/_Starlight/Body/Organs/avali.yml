@@ -109,6 +109,7 @@
 - type: entity
   id: OrganAvaliTongue
   parent: OrganHumanTongue
+  name: avali tongue
   suffix: Avali
   components:
   - type: OrganTongue

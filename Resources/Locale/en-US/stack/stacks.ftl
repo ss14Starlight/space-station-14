@@ -68,6 +68,10 @@ stack-artifact-fragment = artifact {$amount ->
     [1] fragment
     *[other] fragments
 }
+stack-conveyor-belt = {$amount ->
+    [1] conveyor belt
+    *[other] conveyor belts
+}
 stack-xenoborg-crystal = xenoborg {$amount ->
     [1] crystal
     *[other] crystals
@@ -98,7 +102,6 @@ stack-pyrotton = pyrotton
 stack-sharkminnow-tooth = sharkminnow tooth
 stack-goliath-hide = goliath hide
 stack-telecrystal = telecrystal
-stack-telebond = telebond
 stack-gold-ore = gold ore
 stack-rough-diamond = rough diamond
 stack-iron-ore = iron ore

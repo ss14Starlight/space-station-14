@@ -279,15 +279,6 @@
     state: medium
 
 - type: marking
-  id: NeoVoxLEDFace
-  bodyPart: FaceCoverCover
-  markingCategory: FaceCoverCover
-  speciesRestriction: [NeoVox]
-  sprites:
-  - sprite: _FarHorizons/Mobs/Customization/proto-vox/led_shapes_face.rsi
-    state: face
-
-- type: marking
   id: NeoVoxLights
   bodyPart: BodyCoverCover
   markingCategory: BodyCoverCover

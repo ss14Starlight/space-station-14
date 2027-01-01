@@ -70,6 +70,7 @@
       useSound:
          path: /Audio/Items/crowbar.ogg
     - type: Damageable
+    - type: Injurable
       damageContainer: Inorganic
     - type: MobThresholds
       thresholds:
@@ -139,6 +140,7 @@
         - DoorBumpOpener
         - CannotSuicide
     - type: Damageable
+    - type: Injurable
       damageContainer: Inorganic
     - type: MobThresholds
       thresholds:

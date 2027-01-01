@@ -4882,7 +4882,6 @@ entities:
   - uid: 690
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 4.5,12.5
       parent: 1
   - uid: 691
@@ -4943,13 +4942,11 @@ entities:
   - uid: 702
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -3.5,-4.5
       parent: 1
   - uid: 703
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -3.5,-6.5
       parent: 1
   - uid: 704
@@ -4960,19 +4957,16 @@ entities:
   - uid: 705
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,12.5
       parent: 1
   - uid: 706
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 5.5,12.5
       parent: 1
   - uid: 707
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: 6.5,-5.5
       parent: 1
   - uid: 708

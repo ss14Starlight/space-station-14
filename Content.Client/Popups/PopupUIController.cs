@@ -49,7 +49,12 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
 
     public void DrawPopup(PopupSystem.PopupLabel popup, DrawingHandleScreen handle, Vector2 position, float scale)
     {
-        var lifetime = PopupSystem.GetPopupLifetime(popup);
+        // Starlight-start
+        if (_popup is not { } popupSystem)
+            return;
+
+        var lifetime = popupSystem.GetPopupLifetime(popup);
+        // Starlight-end
 
         // Keep alpha at 1 until TotalTime passes half its lifetime, then gradually decrease to 0.
         var alpha = MathF.Min(1f, 1f - MathF.Max(0f, popup.TotalTime - lifetime / 2) * 2 / lifetime);

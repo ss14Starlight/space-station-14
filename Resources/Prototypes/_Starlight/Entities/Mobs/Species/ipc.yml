@@ -74,7 +74,6 @@
       Alive: IPCHealth
       Critical: BorgCrit
       Dead: BorgDead
-    showOverlays: false
   - type: HealthExaminable
     examinableTypes:
     - Blunt
@@ -136,8 +135,10 @@
   - type: Stamina
     staminaAlert: "IPCStamina"
   - type: Damageable
-    damageContainer: IPC
     damageModifierSet: IPC
+  - type: Injurable
+    damageContainer: IPC
+    painDamageGroups: []
   - type: SolutionManager
     solutions:
     - SolutionBaseMobIPCBloodstream
@@ -240,6 +241,7 @@
     handheld: false
   # Health
   - type: Blindable
+  - type: DarkenedVision
   - type: IPCRevive
     rebootButton: true
     rebootTime: 6.0

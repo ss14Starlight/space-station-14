@@ -153,7 +153,7 @@ public sealed partial class GameTicker
         if (_statusWebhookIdentifier is null) return;
 
         var mapName = _gameMapManager.GetSelectedMap()?.MapName ?? Loc.GetString("discord-round-notifications-unknown-map");
-        var preset = CurrentPreset?.ModeTitle is string title && title != "????" ? Loc.GetString(title) : "????";
+        var preset = CurrentPreset == null ? "????" : GetPublicGamemodeName() ?? "????";
         var embed = _payload.Embeds![0];
 
         embed.Footer = new WebhookEmbedFooter
