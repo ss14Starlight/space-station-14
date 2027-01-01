@@ -20,4 +20,7 @@ public sealed partial class VespuliTraceActionComponent : Component
 
     [ViewVariables, AutoNetworkedField]
     public EntityUid? ActionEntity;
+
+    [ViewVariables]
+    public ulong UseSequence;
 }
