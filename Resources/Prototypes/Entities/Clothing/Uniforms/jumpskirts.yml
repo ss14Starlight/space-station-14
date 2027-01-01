@@ -916,4 +916,5 @@
     sprite: _DV/Clothing/Uniforms/Jumpskirt/roboneuroticistpurple.rsi
   - type: Clothing
     sprite: _DV/Clothing/Uniforms/Jumpskirt/roboneuroticistpurple.rsi
-  - type: Tag
+  - type: Contraband
+    tier: Tier1
