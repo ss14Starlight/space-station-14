@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Added one of every wheelchair, scooter, and ATV.
-    type: Add
-  id: 411509
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a janicart to janitors closet, alongside some slight adjustments to the room.
-    type: Add
-  id: 411510
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Added another scurret spawn to scurretopia?
     type: Add
   id: 411511
@@ -2799,4 +2785,18 @@ Entries:
   id: 411908
   time: '2027-01-01T01:33:14.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: Lookbehindyou
+  changes:
+  - message: Adding MRE crate to ERT shuttle.
+    type: Add
+  id: 411909
+  time: '2027-01-01T03:31:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8036
+- author: Lookbehindyou
+  changes:
+  - message: Putting the grenades in a box instead of on a counter.
+    type: Tweak
+  id: 411910
+  time: '2027-01-01T03:31:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8036
 Order: -1
