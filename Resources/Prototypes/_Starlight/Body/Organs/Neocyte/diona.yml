@@ -88,6 +88,7 @@
 - type: entity
   id: OrganNeoDionaTongue
   parent: OrganNeocyteTongue
+  name: diona cybernetic tongue
   suffix: Neo-Diona
   components:
   - type: OrganTongue

@@ -86,3 +86,6 @@ loadout-tab-search = Search items
 loadout-tab-antags = Antagonists
 loadout-tab-species = Species
 loadout-tab-folder-tooltip = {$count} items like {$item}. Click to show them all.
+humanoid-profile-editor-signature-label = Signature:
+humanoid-profile-editor-signature-tooltip = Draw the signature this character leaves when signing paperwork. Leave it blank to sign with your name.
+humanoid-profile-editor-signature-clear = Clear

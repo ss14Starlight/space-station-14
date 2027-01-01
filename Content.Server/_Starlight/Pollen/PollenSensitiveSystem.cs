@@ -239,15 +239,20 @@ public sealed partial class PollenSensitiveSystem : EntitySystem
 
         if (stack >= 2f)
         {
-            var darkenedVision = EnsureComp<DarkenedVisionComponent>(ent.Owner);
+            if (!EnsureComp<DarkenedVisionComponent>(ent.Owner, out var darkenedVision))
+                ent.Comp.AddedDarkenedVision = true;
+
             _darkenedVision.UpdateVisionDarkening((ent.Owner, darkenedVision));
         }
         else if (TryComp<DarkenedVisionComponent>(ent.Owner, out var darkenedVision))
         {
             _darkenedVision.UpdateVisionDarkening((ent.Owner, darkenedVision));
 
-            if (darkenedVision.Strength <= 0f)
+            if (ent.Comp.AddedDarkenedVision && darkenedVision.Strength <= 0f)
+            {
                 RemComp<DarkenedVisionComponent>(ent.Owner);
+                ent.Comp.AddedDarkenedVision = false;
+            }
         }
 
         if (ent.Comp.SevereAllergyActive)

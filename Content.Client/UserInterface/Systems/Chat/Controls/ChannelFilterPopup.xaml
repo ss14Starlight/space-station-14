@@ -21,6 +21,7 @@
                 <Button Name="HighlightButton" Text="{Loc 'hud-chatbox-highlights-button'}" ToolTip="{Loc 'hud-chatbox-highlights-tooltip'}"/>
                 <!-- Starlight start -->
                 <CheckBox Name="AutoFillCheckBox" Text="{Loc 'hud-chatbox-auto-fill-toggle'}" Margin="0 4 0 0"/>
+                <CheckBox Name="HighlightPingCheckBox" Text="{Loc 'hud-chatbox-highlight-ping-toggle'}" ToolTip="{Loc 'hud-chatbox-highlight-ping-tooltip'}"/>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <RichTextLabel Name="AutoHighlightsLabel" Visible="False" Margin="2 0" VerticalAlignment="Top"/>
                 </ScrollContainer>

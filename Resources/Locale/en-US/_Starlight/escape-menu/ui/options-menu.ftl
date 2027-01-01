@@ -29,6 +29,18 @@ ui-options-hitscan-prediction-tooltip = Draws your bullets the moment you fire i
 
 ## Accessibility
 
+ui-options-reduced-flashing = Reduce flashing lights (photosensitive epilepsy)
+ui-options-reduced-flashing-tooltip = Holds flickering, blinking and strobing lights steady, and softens flashes from guns, explosions, flashbangs and screen effects.
+                                      Some animated sprites may still flicker, so this cannot rule out every trigger.
+ui-options-colorblind-filter = Color correction
+ui-options-colorblind-filter-desc = Shifts colors that are hard to tell apart in the game view. Does not change the interface.
+ui-options-colorblind-filter-off = Off
+ui-options-colorblind-filter-protanopia = Protanopia (red)
+ui-options-colorblind-filter-deuteranopia = Deuteranopia (green)
+ui-options-colorblind-filter-tritanopia = Tritanopia (blue)
+ui-options-colorblind-filter-strength = Color correction strength
+ui-options-text-duration = Speech bubble and popup duration
+ui-options-text-duration-desc = Keeps text above characters and objects on screen for longer.
 ui-options-arachnophobia = Arachnophobia Mode
 ui-options-disable-job-icon-animation = Disable animation for chat and status icons
 
@@ -120,6 +132,7 @@ ui-starlight = Starlight
 ui-options-auto-punctuate = Automatically punctuate in-character messages
 ui-options-general-ghost-themes = Ghost Themes
 ui-options-general-ghost-themes-force-tester = Force display the Tester tab in the Ghost Themes menu
+ui-options-highlight-ping = Play a sound when a message contains a highlighted word
 ui-options-chat-stacking = Stack repeated chat messages
 ui-options-chat-stacking-tooltip = Collapse identical recent chat messages into one line with a repeat counter.
 ui-options-chat-stacking-history = Chat stacking history
@@ -212,6 +225,7 @@ ui-options-ear-ring-volume = Ear ringing after explosions:
 ui-options-voice-volume = Voices and emotes:
 ui-options-announcement-volume = Announcements and alerts:
 ui-options-admin-sounds-volume = Admin sounds:
+ui-options-highlight-ping-volume = Highlight ping:
 ui-options-show-tippy = Show Tippy
 
 ui-options-atmosphere-label = Lighting and atmosphere

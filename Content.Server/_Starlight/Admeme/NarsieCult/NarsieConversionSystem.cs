@@ -1,17 +1,26 @@
 using Content.Server.Administration.Managers;
+using Content.Server.Antag.Components;
+using Content.Server.Atmos.Components;
+using Content.Server.Body.Components;
 using Content.Server.Chat.Managers;
 using Content.Shared._Starlight.Admeme.NarsieCult;
 using Content.Shared._Starlight.Admeme.Roles.Components;
+using Content.Shared._Starlight.Nutrition.Components;
 using Content.Shared.Administration;
+using Content.Shared.Alert;
 using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Implants;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Systems;
 using Content.Shared.NPC.Systems;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
+using Content.Shared.Temperature.Components;
 using Content.Shared.Verbs;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
@@ -38,13 +47,20 @@ public sealed partial class NarsieConversionSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedRoleSystem _role = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private SharedSubdermalImplantSystem _implant = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     /// <summary>The mind role entity prototype granted on conversion.</summary>
 
     public static readonly EntProtoId CultistMindRole = "MindRoleNarsieCultist";
 
-    private static readonly ProtoId<NpcFactionPrototype> CultistFaction = "MoffNarsianDemon";
+    private static readonly EntProtoId CultistRadioImplant = "RadioImplantNarsie";
 
+    private static readonly EntProtoId ConversionEffect = "AdminInstantEffectRedspace";
+
+    private static readonly ProtoId<NpcFactionPrototype> CultistFaction = "MoffNarsianDemon";
+    private static readonly EntProtoId CultistObjective = "NarsieCultistObjective";
     private static readonly SoundSpecifier DefaultSound =
         new SoundPathSpecifier(NarsieConverterComponent.DefaultSoundPath);
 
@@ -136,8 +152,11 @@ public sealed partial class NarsieConversionSystem : EntitySystem
         }
 
         _role.MindAddRole(mindId, CultistMindRole, mind);
-
+        _mind.TryAddObjective(mindId, mind, CultistObjective);
         _npcFaction.AddFaction((target.Owner, null), CultistFaction);
+        _implant.AddImplant(target.Owner, CultistRadioImplant);
+        ApplyCultistBody(target.Owner);
+        SpawnAttachedTo(ConversionEffect, Transform(target.Owner).Coordinates);
 
         if (mind.UserId is { } userId && _player.TryGetSessionById(userId, out var session))
         {
@@ -147,5 +166,34 @@ public sealed partial class NarsieConversionSystem : EntitySystem
 
         _popup.PopupEntity(Loc.GetString("narsie-cult-convert-success", ("target", name)), target, PopupType.LargeCaution);
         return true;
+    }
+
+    /// <summary>
+    ///     Makes the body antag immune and removes its need to eat, drink and breathe,
+    ///     as well as its vulnerability to pressure and temperature.
+    /// </summary>
+    private void ApplyCultistBody(EntityUid uid)
+    {
+        EnsureComp<AntagImmuneComponent>(uid);
+
+        if (TryComp<ThirstComponent>(uid, out var thirst))
+            _alerts.ClearAlertCategory(uid, thirst.ThirstyCategory);
+
+        _alerts.ClearAlertCategory(uid, "Breathing");
+
+        if (TryComp<BarotraumaComponent>(uid, out var barotrauma))
+            _alerts.ClearAlertCategory(uid, barotrauma.PressureAlertCategory);
+
+        _alerts.ClearAlertCategory(uid, "Temperature");
+
+        RemComp<ThirstComponent>(uid);
+        RemComp<HungerComponent>(uid);
+        RemComp<StarvationComponent>(uid); // otherwise a starving Xeno keeps the vignette
+        RemComp<RespiratorComponent>(uid);
+        RemComp<BarotraumaComponent>(uid);
+        RemComp<TemperatureDamageComponent>(uid);
+        RemComp<TemperatureSpeedComponent>(uid);
+
+        _movement.RefreshMovementSpeedModifiers(uid);
     }
 }

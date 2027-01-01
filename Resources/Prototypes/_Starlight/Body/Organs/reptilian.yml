@@ -25,6 +25,7 @@
 - type: entity
   id: OrganReptilianTongue
   parent: OrganHumanTongue
+  name: reptilian tongue
   suffix: Reptilian
   components:
   - type: OrganTongue
@@ -37,6 +38,7 @@
 - type: entity
   id: OrganReptilianHeart
   parent: OrganAnimalHeart
+  name: reptilian heart
   suffix: Reptilian
   components:
   - type: Metabolizer

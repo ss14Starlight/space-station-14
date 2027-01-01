@@ -45,6 +45,7 @@
 - type: entity
   id: OrganNeoCycloriteTongue
   parent: OrganNeocyteTongue
+  name: cyclorite cybernetic tongue
   suffix: Neo-Cyclorite
   components:
   - type: OrganTongue

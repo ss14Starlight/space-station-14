@@ -92,6 +92,11 @@
     brightness: 1.5
 
 - type: shader
+  id: ColorblindFilter
+  kind: source
+  path: "/Textures/_Starlight/Shaders/colorblind_filter.swsl"
+
+- type: shader
   id: NullSpaceShader
   kind: source
   path: "/Textures/_Starlight/Shaders/nullspace.swsl"

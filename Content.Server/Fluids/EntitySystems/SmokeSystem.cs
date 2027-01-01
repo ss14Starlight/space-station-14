@@ -24,6 +24,7 @@ using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 #region Starlight
 using Content.Server._Starlight.Medical.Body.Systems;
 using Content.Server.Body.Components;
+using Content.Shared._Starlight.Reptilian.Components; // Amphibii shenanigans
 #endregion
 
 namespace Content.Server.Fluids.EntitySystems;
@@ -268,6 +269,10 @@ public sealed partial class SmokeSystem : EntitySystem
 
         if (!HasComp<RespiratorComponent>(entity)) // Starlight - Shadekin does not breathe and "AreInternalsWorking" does not check for that.
             blockIngestion = true;
+
+        if (HasComp<AmphibiiPorousComponent>(entity)){ // Starlight - It's irrelevant if you are able to breathe it in when your skin is porous.
+            blockIngestion = false;
+        }
 
         var cloneSolution = solution.Clone();
         var availableTransfer = FixedPoint2.Min(cloneSolution.Volume, component.TransferRate);

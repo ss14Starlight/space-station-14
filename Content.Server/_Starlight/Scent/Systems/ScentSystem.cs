@@ -41,6 +41,9 @@ using Content.Shared._Starlight.Pollen.Components;
 using Content.Shared.Botany.Items.Components;
 using Robust.Shared.Map;
 using Content.Shared.Botany.Components;
+using Content.Shared.Internals;
+using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared.Body.Components;
 
 namespace Content.Server._Starlight.Scent.Systems;
 
@@ -62,6 +65,7 @@ public sealed partial class ScentSystem : SharedScentSystem
     [Dependency] private StainSystem _stains = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private SharedInternalsSystem _internals = default!;
 
     private const string ScentMarkerPrototype = "ScentMarker";
     private const int ScentIdByteLength = 8;
@@ -75,6 +79,7 @@ public sealed partial class ScentSystem : SharedScentSystem
         SubscribeLocalEvent<ScentComponent, MapInitEvent>(OnScentMapInit);
         SubscribeLocalEvent<ScentComponent, ContactInteractionEvent>(OnContactInteraction);
         SubscribeLocalEvent<SmellerComponent, GetVisMaskEvent>(OnGetVisMask);
+        SubscribeLocalEvent<InternalsComponent, InternalsChangedEvent>(OnInternalsChanged);
 
         SubscribeLocalEvent<SmellerComponent, SniffObjectActionEvent>(OnSniffObjectAction);
         SubscribeLocalEvent<SmellerComponent, SniffObjectDoAfterEvent>(OnSniffObjectDoAfter);
@@ -409,9 +414,15 @@ public sealed partial class ScentSystem : SharedScentSystem
 
     private void OnGetVisMask(Entity<SmellerComponent> ent, ref GetVisMaskEvent args)
     {
-        if (ent.Comp.Sniffing)
-            args.VisibilityMask |= (int)VisibilityFlags.Scent;
+        if (ent.Comp.Sniffing && !IsPartialInternalsBlocked(ent))
+            args.VisibilityMask |= (int)VisibilityFlags.Scent | (int)VisibilityFlags.VespuliTrace;
     }
+
+    private void OnInternalsChanged(Entity<InternalsComponent> ent, ref InternalsChangedEvent args)
+        => _eye.RefreshVisibilityMask(ent.Owner);
+
+    private bool IsPartialInternalsBlocked(Entity<SmellerComponent> ent)
+        => ent.Comp.Perception == ScentPerception.Partial && _internals.AreInternalsWorking(ent.Owner);
 
     // PVS networking decisions can't be predicted client-side.
     public override void SetSniffing(Entity<SmellerComponent> ent, bool sniffing)

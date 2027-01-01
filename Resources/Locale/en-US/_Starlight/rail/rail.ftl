@@ -59,6 +59,7 @@ rr-stew-desc = Space makes a lot of ordinary things feel exotic. Just try not to
 # Metabolize
 
 rail-metabolize-task = Metabolize {INDEFINITE($Target)} {$Target}
+rail-drink-task = Drink {INDEFINITE($Target)} {$Target}
 
 rr-smoke = Smokeables
 rr-smoking-desc = I can always quit, I’m not addicted.

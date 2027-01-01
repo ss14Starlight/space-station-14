@@ -38,6 +38,7 @@
 - type: entity
   id: OrganMothTongue
   parent: OrganHumanTongue
+  name: moth tongue
   suffix: Moth
   components:
   - type: OrganTongue

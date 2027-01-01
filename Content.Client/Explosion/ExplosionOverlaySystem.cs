@@ -75,7 +75,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
             var light = _lights.EnsureLight(lightEntity);
 
             _lights.SetRadius(lightEntity, component.Intensity.Count, light);
-            _lights.SetEnergy(lightEntity, component.Intensity.Count, light);
+            _lights.SetEnergy(lightEntity, _sensitivity.LimitFlashEnergy(component.Intensity.Count), light); // Starlight-edit
             _lights.SetColor(lightEntity, type.LightColor, light);
             textures.LightEntity = lightEntity;
         }

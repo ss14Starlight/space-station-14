@@ -83,6 +83,14 @@
       types:
         Blunt: 10
         Structural: 10
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - AnomalyHost
+    - NotLabelable
+    - CantBecomeRevolutionary # No more communist activity for you
   - type: RandomHumanoidAppearance
   # doesnt breathe
   - type: Respirator
@@ -213,6 +221,7 @@
     # let mind transfer on gib work
     - MindTransferTarget
     - NotLabelable
+    - CantBecomeRevolutionary
   # muh self destruct once complete
   - type: AutoImplant
     implants:

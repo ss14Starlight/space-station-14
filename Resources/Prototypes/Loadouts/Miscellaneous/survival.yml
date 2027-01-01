@@ -41,6 +41,7 @@
     - Neocyte # Far Horizons + Starlight
     - Experiment #🌟Starlight🌟
     - Xeno #🌟Starlight🌟
+    - Vespuli #🌟Starlight🌟
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox
@@ -98,6 +99,7 @@
     - Reptilian
     - Vulpkanin
     - Xeno #Starlight
+    - Vespuli #Starlight
 
 - type: loadoutEffectGroup
   id: OxygenBreatherMimeMoth

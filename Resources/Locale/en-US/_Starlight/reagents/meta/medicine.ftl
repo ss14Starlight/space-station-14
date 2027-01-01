@@ -44,3 +44,6 @@ reagent-desc-salicylic-acid = An advanced brute medication that doubles as a pai
 
 reagent-name-synthol = synthol
 reagent-desc-synthol = A chewable treatment that improves the body's response to burns and extreme temperature. Overdose can cause irritation in the throat.
+
+reagent-name-aurumine = aurumine
+reagent-desc-aurumine = A slightly opaque solution diluted from honey that can heal bloodloss from the dead at cold temperatures. Please thank the bee that made this.

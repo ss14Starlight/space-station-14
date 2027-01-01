@@ -335,6 +335,7 @@ public sealed partial class GunSystem : SharedGunSystem
             _sprite.SetScale(spriteEnt, new Vector2(1f, 0.5f));
 
         _sprite.LayerSetVisible(spriteEnt, EffectLayers.Unshaded, true); // Starlight-edit
+        _sprite.SetColor(spriteEnt, Color.White.WithAlpha(_sensitivity.FlashAlpha)); // Starlight-edit
 
         var despawn = Comp<TimedDespawnComponent>(ent);
         despawn.Lifetime = (time / 1000) + 1000;
@@ -634,7 +635,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(1f), 0),
+                        new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(_sensitivity.FlashAlpha), 0), // Starlight-edit
                         new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(0f), lifetime)
                     }
                 }
@@ -642,6 +643,11 @@ public sealed partial class GunSystem : SharedGunSystem
         };
 
         _animPlayer.Play(ent, anim, "muzzle-flash");
+        // Starlight-start
+        if (_sensitivity.ReducedFlashing)
+            return;
+        // Starlight-end
+
         if (!TryComp(gunUid, out PointLightComponent? light))
         {
             light = Factory.GetComponent<PointLightComponent>();

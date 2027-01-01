@@ -10,3 +10,7 @@
   - !Index:15 SELFAgent
   - !Index:16 TerrorSpiders
   - !Index:17 Vampires
+
+- type: !PartialOnly guideEntry
+  id: Revolutionaries
+  text: "/ServerInfo/_Starlight/Guidebook/Antagonist/Revolutionaries.xml"

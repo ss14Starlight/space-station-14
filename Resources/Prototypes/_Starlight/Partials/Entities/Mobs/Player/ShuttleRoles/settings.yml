@@ -62,3 +62,58 @@
       rules: ghost-role-information-survivor-rules
       mindRoles:
       - MindRoleGhostSurvivorAligned
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorHead
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorSecurity
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorCargonian
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorEngineering
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorMedical
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorScience
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorCivilian
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: VisitorBlackmarketeer
+  components:
+    - type: GhostRole
+      job: Visitor
+
+- type: !PartialOnly randomHumanoidSettings
+  id: Cossack
+  components:
+    - type: GhostRole
+      job: Visitor

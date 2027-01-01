@@ -20,6 +20,7 @@ using Content.Shared.EntityEffects.Effects.Damage;
 using Content.Shared.Mobs.Systems;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared._Starlight.BreathOrgan.Components;
 using Content.Shared._Starlight.Medical.Body.Components;
@@ -37,6 +38,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private AtmosphereSystem _atmosSys = default!;
     [Dependency] private BodySystem _bodySystem = default!;
@@ -69,9 +71,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     }
 
     private void OnMapInit(Entity<RespiratorComponent> ent, ref MapInitEvent args)
-    {
-        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.AdjustedUpdateInterval;
-    }
+        => ent.Comp.NextUpdate = _gameTiming.CurTime + _random.Next(ent.Comp.AdjustedUpdateInterval);
 
     private float GetBreathNeedMultiplier(EntityUid uid) =>
         HasComp<SleepingComponent>(uid) ? SleepingBreathNeedMultiplier : 1f;

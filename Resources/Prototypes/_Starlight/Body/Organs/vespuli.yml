@@ -1,0 +1,62 @@
+- type: entity
+  id: OrganVespuliEyes
+  parent: OrganHumanEyes
+  name: vespuli eyes
+  suffix: Vespuli
+  description: "It's like a giant stress ball..."
+  components:
+  - type: OrganVisualization
+    layer: Eyes
+    prototypes:
+      Default: MobVespuliEyes
+
+- type: entity
+  id: OrganVespuliBrain
+  parent: OrganHumanBrain
+  name: vespuli brain
+  suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganHumanBrain
+
+- type: entity
+  id: OrganVespuliTongue
+  parent: OrganHumanTongue
+  name: vespuli tongue
+  suffix: Vespuli
+
+- type: entity
+  id: OrganVespuliHeart
+  parent: OrganAnimalHeart
+  name: vespuli heart
+  suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganAnimalHeart
+
+- type: entity
+  id: OrganVespuliLungs
+  parent: OrganHumanLungs
+  name: vespuli lungs
+  suffix: Vespuli
+
+- type: entity
+  id: OrganVespuliStomach
+  parent: OrganAnimalStomach
+  name: vespuli stomach
+  suffix: Vespuli
+  components:
+  - type: CookingSubstitute
+    countsAs: OrganAnimalStomach
+
+- type: entity
+  id: OrganVespuliLiver
+  parent: OrganAnimalLiver
+  name: vespuli liver
+  suffix: Vespuli
+
+- type: entity
+  id: OrganVespuliKidneys
+  parent: OrganHumanKidneys
+  name: vespuli kidneys
+  suffix: Vespuli
