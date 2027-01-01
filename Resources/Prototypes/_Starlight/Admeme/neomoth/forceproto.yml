@@ -1,0 +1,8 @@
+- type: entity
+  id: MobSkeletonPersonStatic
+  parent: MobSkeletonPerson
+  components:
+    - type: HumanoidAppearance
+      species: Skeleton
+      allowProfileOverride: false
+      skinColor: '#fff9e2'
