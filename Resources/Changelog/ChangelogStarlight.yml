@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Kiloton) Added a ATV to a new garage type area near cargo.
-    type: Add
-  id: 411489
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Kiloton) Changed a telescreen in reporters room to a television.
     type: Tweak
   id: 411490
@@ -2799,4 +2792,11 @@ Entries:
   id: 411888
   time: '2026-12-31T23:58:27.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8082
+- author: Rinary
+  changes:
+  - message: Fixed bug when action from blindness can disappear from vampire ability.
+    type: Fix
+  id: 411889
+  time: '2027-01-01T00:31:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8087
 Order: -1
