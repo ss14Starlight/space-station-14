@@ -24,7 +24,7 @@ public sealed partial class XenoArtifactAchievementSystem : EntitySystem
 
     private void OnNodeUnlocked(Entity<XenoArtifactComponent> ent, ref ArtifactNodeUnlockedEvent args)
     {
-        if (!IsAkashicFullyResearched(ent))
+        if (!IsAkashicFullyResearched((ent, ent.Comp)))
             return;
 
         _achievements.QueueUnlockAchievementForNearbyJobs(
@@ -36,9 +36,12 @@ public sealed partial class XenoArtifactAchievementSystem : EntitySystem
             "ResearchDirector");
     }
 
-    public bool IsAkashicFullyResearched(Entity<XenoArtifactComponent> ent)
+    public bool IsAkashicFullyResearched(Entity<XenoArtifactComponent?> ent)
     {
-        var nodes = _artifact.GetAllNodes(ent).ToList();
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        var nodes = _artifact.GetAllNodes((ent, ent.Comp)).ToList();
 
         return nodes.All(node => !node.Comp.Locked)
             && nodes.Any(node => _artifact.GetPredecessorNodes((ent, ent.Comp), node).Count + 1 >= AkashicTriggerCount);
