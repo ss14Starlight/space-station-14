@@ -746,9 +746,9 @@
   description: A stylish orange and greyish/black blue lab coat with some fluffy bits providing warmth. Probably not the most sterile, but cybersun's scientists definitely win in the fashion department.
   components:
   - type: Sprite
-    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab.rsi # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
   - type: Clothing
-    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_lab.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -766,14 +766,14 @@
 
 # Cybersun windbreaker
 - type: entity
-  parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSyndicateContraband]
+  parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSyndicateContraband]
   id: ClothingOuterWindbreakerCybersun
-  name: cybsersun windbreaker
+  name: cybersun windbreaker
   description: A stylish windbreaker bearing the colors of the Cybersun Corporation. Probably illegal in NT jurisdictions, but hey, you probably already knew that.
   components:
   - type: Sprite
-    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker.rsi # Uses a sprite from DV, but due to licensing cannot use the YAML from DV, so this is a port of the sprite with our own YAML implementation.
   - type: Clothing
-    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker
+    sprite: _DV/Clothing/OuterClothing/Coats/cybersun_windbreaker.rsi
   - type: Contraband
     tier: Tier1

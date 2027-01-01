@@ -4,6 +4,8 @@
     ClothingBackpackSyndicate: 4
     ClothingBackpackSatchelSyndicate: 4
     ClothingBackpackDuffelSyndicate: 4
+    ClothingOuterWindbreakerCybersun: 4
+    ClothingOuterCybersunLabCoat: 4
   contrabandInventory:
     ClothingUniformJumpskirtTacticalMaid: !Remove
     ClothingHandsTacticalMaidGloves: !Remove
