@@ -1,20 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Changed ai core computers around.
-    type: Tweak
-  id: 411522
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed courtroom slightly.
-    type: Tweak
-  id: 411523
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Changed hop window to no longer bolt.
     type: Tweak
   id: 411524
@@ -2799,4 +2785,18 @@ Entries:
   id: 411921
   time: '2027-01-01T14:47:19.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8095
+- author: Romero/Littlemen
+  changes:
+  - message: redid fireaxe spirtes due to a licensing issue, i hope you like them.
+    type: Tweak
+  id: 411922
+  time: '2027-01-01T18:51:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8006
+- author: Rinary
+  changes:
+  - message: Fixed PA projectile counts nearby entities also as hitted(i.e. going through window it counts also nearby wall or another window as hit so it stops on window).
+    type: Fix
+  id: 411923
+  time: '2027-01-01T21:11:03.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8098
 Order: -1
