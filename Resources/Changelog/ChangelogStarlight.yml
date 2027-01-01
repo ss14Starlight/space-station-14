@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Kiloton) Changed IPC repair bay slightly.
-    type: Tweak
-  id: 411491
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Kiloton) Fixed some missing disposal piping.
     type: Fix
   id: 411492
@@ -2799,4 +2792,11 @@ Entries:
   id: 411890
   time: '2027-01-01T00:54:05.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8064
+- author: Rinary
+  changes:
+  - message: Changed xeno crasher, now it turns organic(organs, except implants, IPC parts and brains) into biomass.
+    type: Tweak
+  id: 411891
+  time: '2027-01-01T00:54:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8088
 Order: -1
