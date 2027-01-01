@@ -1,27 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Added another scurret spawn to scurretopia?
-    type: Add
-  id: 411511
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a new turret to ai upload.
-    type: Add
-  id: 411512
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a new maints location near robotics.
-    type: Add
-  id: 411513
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Added a TON of firelocks all around maints to help with the constant spacing.
     type: Add
   id: 411514
@@ -2799,4 +2778,25 @@ Entries:
   id: 411910
   time: '2027-01-01T03:31:00.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8036
+- author: Mintly-Fresh
+  changes:
+  - message: Vespuli Pheromones can now be activated multiple times by the same person, and can be self-activated.
+    type: Tweak
+  id: 411911
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Mintly-Fresh
+  changes:
+  - message: Vespuli now have survival gear.
+    type: Fix
+  id: 411912
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Mintly-Fresh
+  changes:
+  - message: Apiaries now have a collision box.
+    type: Fix
+  id: 411913
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
 Order: -1
