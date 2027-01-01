@@ -227,7 +227,7 @@ achievement-breaking-good-name = Breaking Good
 achievement-breaking-good-description = We have to cook
 
 achievement-akashic-records-name = Akashic Records
-achievement-akashic-records-description = As a scientist, be present when an artifact with an Akashic node is fully researched.
+achievement-akashic-records-description = As a scientist, research director or research assistent, be present when an artifact with an Akashic node is fully researched.
 
 achievement-window-title = Track your milestones, hidden trophies, and long-term progress
 achievement-window-categories = Categories
