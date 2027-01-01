@@ -128,7 +128,8 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 traceComponent.OwnerUserId = currentActor.PlayerSession.UserId;
                 traceComponent.OwnerName = Name(performer);
                 ResetDespawnTimer(trace);
-            });
+            },
+            () => _actions.ClearCooldown(args.Action.AsNullable()));
 
         args.Handled = true;
     }
@@ -142,9 +143,6 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         var component = entity.Comp;
 
         var target = args.Tripper;
-
-        if (target == component.OwnerUid)
-            return;
 
         var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller)
             && smeller.Sniffing
@@ -177,7 +175,6 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         _adminLogger.Add(LogType.Chat, LogImpact.Low,
             $"Say from {component.OwnerName} (Vespuli trace, user {component.OwnerUserId}): {component.Phrase}.");
 
-        _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
 
         // Play trigger sound
