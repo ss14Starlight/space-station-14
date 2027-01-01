@@ -1,34 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Added a TON of firelocks all around maints to help with the constant spacing.
-    type: Add
-  id: 411514
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a waste output for nuclear reactor.
-    type: Add
-  id: 411515
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added some new ai cameras around station fixing blind spots.
-    type: Add
-  id: 411516
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Removed cameras around ai core.
-    type: Remove
-  id: 411517
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Removed several cameras in maints all over station.
     type: Remove
   id: 411518
@@ -2799,4 +2771,32 @@ Entries:
   id: 411913
   time: '2027-01-01T11:22:47.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added titanium walls.
+    type: Add
+  id: 411914
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added diagonal titanium walls.
+    type: Add
+  id: 411915
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added titanium windows.
+    type: Add
+  id: 411916
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added diagonal titanium windows.
+    type: Add
+  id: 411917
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
 Order: -1
