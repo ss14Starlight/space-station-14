@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Kiloton) Changed a telescreen in reporters room to a television.
-    type: Tweak
-  id: 411490
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Kiloton) Changed IPC repair bay slightly.
     type: Tweak
   id: 411491
@@ -2799,4 +2792,11 @@ Entries:
   id: 411889
   time: '2027-01-01T00:31:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8087
+- author: Rinary
+  changes:
+  - message: Added ability to enable "ping" sound when message with highlighted text appears.
+    type: Add
+  id: 411890
+  time: '2027-01-01T00:54:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8064
 Order: -1
