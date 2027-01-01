@@ -1,4 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Radiation.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 using Content.Shared._Starlight.Genetics.GeneticTraits.Parts;
@@ -44,6 +45,7 @@ public sealed partial class TraitAtmosReactionSystem : EntitySystem
     private void React(Entity<TraitAtmosReactionComponent> ent)
     {
         var mixture = _atmosphere.GetContainingMixture(ent.Owner);
+        var radiation = CompOrNull<RadiationReceiverComponent>(ent)?.CurrentRadiation ?? 0f;
         var seconds = (float) ent.Comp.UpdateInterval.TotalSeconds;
         var mood = 0f;
         var healing = 0f;
@@ -52,7 +54,7 @@ public sealed partial class TraitAtmosReactionSystem : EntitySystem
         foreach (var (part, strength) in ent.Comp.Reactions)
         {
             var scale = strength * seconds;
-            if (InRange(part, mixture))
+            if (InRange(part, mixture, radiation))
             {
                 mood += part.Mood * scale;
                 healing += part.Healing * scale;
@@ -77,10 +79,10 @@ public sealed partial class TraitAtmosReactionSystem : EntitySystem
     /// <summary>
     /// Whether the atmosphere satisfies the trait part. No atmosphere at all counts as a vacuum.
     /// </summary>
-    private static bool InRange(TraitAtmosReactionPart part, GasMixture? mixture)
+    private static bool InRange(TraitAtmosReactionPart part, GasMixture? mixture, float radiation)
     {
-        var value = part.Gas is { } gas ? mixture?.GetMoles(gas) : mixture?.Pressure;
-        return (value ?? 0f) >= part.Min && (value ?? 0f) < part.Max;
+        var value = part.Radiation ? radiation : (part.Gas is { } gas ? mixture?.GetMoles(gas) : mixture?.Pressure) ?? 0f;
+        return value >= part.Min && value < part.Max;
     }
 
     [SubscribeLocalEvent]

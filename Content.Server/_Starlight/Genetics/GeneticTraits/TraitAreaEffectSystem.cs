@@ -84,11 +84,14 @@ public sealed partial class TraitAreaEffectSystem : EntitySystem
         ent.Comp.Effects.Clear();
 
         var bonuses = new Dictionary<ProtoId<GeneticTraitPrototype>, float>();
+        var multipliers = new Dictionary<ProtoId<GeneticTraitPrototype>, float>();
         foreach (var (id, strength) in args.Traits.Traits)
         {
             if (!_prototype.TryIndex(id, out var trait)) continue;
             foreach (var bonus in trait.Parts.OfType<TraitAreaRadiusPart>())
                 bonuses[bonus.Trait] = bonuses.GetValueOrDefault(bonus.Trait) + (bonus.RadiusPerStrength * strength.Float());
+            foreach (var bonus in trait.Parts.OfType<TraitAreaStrengthPart>())
+                multipliers[bonus.Trait] = multipliers.GetValueOrDefault(bonus.Trait, 1f) * bonus.Multiplier;
         }
 
         foreach (var (id, strength) in args.Traits.Traits)
@@ -97,7 +100,7 @@ public sealed partial class TraitAreaEffectSystem : EntitySystem
             foreach (var part in trait.Parts.OfType<TraitAreaEffectPart>())
             {
                 var radius = part.Radius + (part.RadiusPerStrength * strength.Float()) + bonuses.GetValueOrDefault(id);
-                ent.Comp.Effects[part] = (strength.Float(), radius);
+                ent.Comp.Effects[part] = (strength.Float() * multipliers.GetValueOrDefault(id, 1f), radius);
                 ent.Comp.WhenNext.TryAdd(part, _timing.CurTime + part.Cooldown);
             }
         }

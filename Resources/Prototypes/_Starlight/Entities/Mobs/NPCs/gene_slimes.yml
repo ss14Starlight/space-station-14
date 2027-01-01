@@ -100,6 +100,23 @@
         - FarmerMoney
         - FarmerOmnivore
         - FarmerWeedpocalypse
+        - EngineerRadioactive
+        - EngineerOxygen
+        - EngineerNitrogen
+        - EngineerCarbonDioxide
+        - EngineerPlasma
+        - EngineerTritium
+        - EngineerHot
+        - EngineerSuperheating
+        - EngineerHappySteel
+        - EngineerHappyGlass
+        - EngineerHappyPlasteel
+        - EngineerHappyPlasma
+        - EngineerAgitatedEmp
+        - EngineerHeatImmunity
+        - EngineerRadiationImmunity
+        - EngineerEnjoysRadiation
+        - EngineerNeedsRadiation
         - ExtractWaterEpinephrine
         - ExtractBloodMonkeyCubes
         - ExtractPlasmaSlime

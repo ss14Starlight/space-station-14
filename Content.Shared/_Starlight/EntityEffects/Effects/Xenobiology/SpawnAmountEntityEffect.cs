@@ -15,4 +15,10 @@ public sealed partial class SpawnAmount : EntityEffectBase<SpawnAmount>
 
     [DataField]
     public float Amount = 1f;
+
+    /// <summary>
+    /// The amount is rounded down to a multiple of this.
+    /// </summary>
+    [DataField]
+    public int Multiple = 1;
 }

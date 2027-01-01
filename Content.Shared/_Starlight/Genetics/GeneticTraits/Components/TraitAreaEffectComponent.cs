@@ -10,7 +10,8 @@ namespace Content.Shared._Starlight.Genetics.GeneticTraits.Components;
 public sealed partial class TraitAreaEffectComponent : Component
 {
     /// <summary>
-    /// Every area effect from the entity's traits, along with the strength of the trait it came from and its total radius.
+    /// Every area effect from the entity's traits, along with the strength of the trait it came from, after any
+    /// multipliers from other traits, and its total radius.
     /// </summary>
     [ViewVariables]
     public Dictionary<TraitAreaEffectPart, (float Strength, float Radius)> Effects = [];

@@ -179,6 +179,36 @@ public sealed class AtmosTraitTest : GameTest
     }
 
     /// <summary>
+    /// Heat immunity makes no difference in the cold.
+    /// </summary>
+    [Test]
+    public async Task HeatImmunityDoesNotHelpAgainstCold()
+    {
+        EntityUid immune = default, normal = default;
+        await Server.WaitPost(() =>
+        {
+            var ent = Server.EntMan;
+            var coords = CreateAtmosphere();
+            immune = SpawnSlime(coords, ("EngineerHeatImmunity", 5f));
+            normal = SpawnSlime(new MapCoordinates(20f, 0f, coords.MapId));
+
+            var cold = new GasMixture(Atmospherics.CellVolume) { Temperature = 50f };
+            cold.SetMoles(Gas.Nitrogen, Atmospherics.MolesCellStandard);
+            ent.System<AtmosphereSystem>().SetMapAtmosphere(ent.System<SharedMapSystem>().GetMap(coords.MapId), false, cold);
+        });
+
+        for (var i = 0; i < 12 && Damage(normal) <= 0f; i++)
+            await Pair.RunSeconds(10);
+        await Pair.RunSeconds(5);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Damage(normal), Is.GreaterThan(0f));
+            Assert.That(Damage(immune), Is.EqualTo(Damage(normal)).Within(0.1f * Damage(normal)));
+        });
+    }
+
+    /// <summary>
     /// Every gas has a trait for mood and one for health, and slimes can get all of them.
     /// </summary>
     [Test]
@@ -199,7 +229,7 @@ public sealed class AtmosTraitTest : GameTest
                 Assert.That(parts.Count(p => p.Gas == gas && p.Healing > 0f && !p.Damage.Empty), Is.EqualTo(1), $"{gas} health");
             }
 
-            Assert.That(parts.Count(p => p.Gas == null), Is.EqualTo(10));
+            Assert.That(parts.Count(p => p.Gas == null && !p.Radiation), Is.EqualTo(10));
         });
     }
 }

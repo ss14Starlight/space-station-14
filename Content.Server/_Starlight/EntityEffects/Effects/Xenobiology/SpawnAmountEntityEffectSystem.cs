@@ -13,6 +13,7 @@ public sealed partial class SpawnAmountEntityEffectSystem : EntityEffectSystem<T
     {
         // The small addition keeps rounding errors from turning e.g. 2.9999998 into 2.
         var amount = (int) MathF.Floor((args.Effect.Amount * args.Scale) + 0.001f);
+        amount -= amount % args.Effect.Multiple;
         if (amount > 0)
             _stack.SpawnMultipleNextToOrDrop(args.Effect.Entity, amount, entity);
     }

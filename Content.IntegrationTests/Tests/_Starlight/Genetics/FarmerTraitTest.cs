@@ -158,7 +158,8 @@ public sealed class FarmerTraitTest : GameTest
 
     [TestCase("FarmerPestkiller", 2f, 5f, 0f)]
     [TestCase("FarmerWeedkiller", 2f, 0f, 5f)]
-    [TestCase("FarmerWeedpocalypse", 1f, 10f, 5f)]
+    [TestCase("FarmerWeedpocalypse", 1f, 7f, 5f)]
+    [TestCase("FarmerWeedpocalypse", 3f, 10f, 5f)]
     public async Task TraysAreAdjusted(string trait, float strength, float weeds, float pests)
     {
         await Setup(false, (trait, strength));

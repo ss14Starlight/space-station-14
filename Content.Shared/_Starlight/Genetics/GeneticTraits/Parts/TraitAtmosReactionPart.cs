@@ -6,8 +6,8 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Starlight.Genetics.GeneticTraits.Parts;
 
 /// <summary>
-/// Makes the entity react to the atmosphere around it. A measurement of the atmosphere, either the amount of a gas or
-/// the total pressure, must be in a range. The entity benefits while it is, and suffers while it is not.
+/// Makes the entity react to the atmosphere around it. A measurement of the atmosphere, either the amount of a gas, the
+/// total pressure, or the radiation, must be in a range. The entity benefits while it is, and suffers while it is not.
 /// All effects are multiplied by the trait's strength.
 /// </summary>
 [DataDefinition, Serializable, NetSerializable]
@@ -18,6 +18,12 @@ public sealed partial class TraitAtmosReactionPart : IGeneticTraitSetup
     /// </summary>
     [ViewVariables, DataField]
     public Gas? Gas;
+
+    /// <summary>
+    /// If true, the radiation that reaches the entity is measured instead, in rads per second.
+    /// </summary>
+    [ViewVariables, DataField]
+    public bool Radiation;
 
     /// <summary>
     /// The lowest measurement that is in range.

@@ -1,0 +1,293 @@
+# Traits that affect engineering and atmospherics, most of which depend on mood.
+
+- type: geneticTrait
+  id: EngineerRadioactive
+  name: Radioactive
+  description: Emits radiation, but only while satisfied. Scales with trait strength.
+  threshold: 3
+  classes:
+    - Slime
+  parts:
+    - !type:TraitRadioactivePart
+      intensity: 0.4 # A damaged RTG has 2
+      conditions:
+        - !type:MoodCondition
+          moods:
+            - Satisfied
+
+- type: geneticTrait
+  id: EngineerOxygen
+  name: Oxygen Synth.
+  description: Releases oxygen every 10 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      effects:
+        - !type:ReleaseGas
+          gases:
+            Oxygen: 100
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerNitrogen
+  name: Nitrogen Synth.
+  description: Releases nitrogen every 10 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      effects:
+        - !type:ReleaseGas
+          gases:
+            Nitrogen: 100
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerCarbonDioxide
+  name: CO2 Synth.
+  description: Releases carbon dioxide every 10 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      effects:
+        - !type:ReleaseGas
+          gases:
+            CarbonDioxide: 100
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerPlasma
+  name: Plasma Synth.
+  description: Releases plasma every 10 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      effects:
+        - !type:ReleaseGas
+          gases:
+            Plasma: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerTritium
+  name: Tritium Synth.
+  description: Releases tritium every 10 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      effects:
+        - !type:ReleaseGas
+          gases:
+            Tritium: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerHot
+  name: Hot
+  description: Heats the surrounding air every second, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 1
+      effects:
+        - !type:HeatAir
+          amount: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerSuperheating
+  name: Superheating
+  description: Multiplies the heat from the Hot trait by 10000. Does nothing without it.
+  threshold: 3
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaStrengthPart
+      trait: EngineerHot
+      multiplier: 10000
+
+- type: geneticTrait
+  id: EngineerHappySteel
+  name: Happy Steel
+  description: Produces 10 sheets of steel every minute, but only while satisfied. Another 10 for every 2 points of trait strength past the first 2.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 60
+      effects:
+        - !type:SpawnAmount
+          entity: SheetSteel
+          amount: 5
+          multiple: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerHappyGlass
+  name: Happy Glass
+  description: Produces 10 sheets of glass every minute, but only while satisfied. Another 10 for every 2 points of trait strength past the first 2.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 60
+      effects:
+        - !type:SpawnAmount
+          entity: SheetGlass
+          amount: 5
+          multiple: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerHappyPlasteel
+  name: Happy Plasteel
+  description: Produces 10 sheets of plasteel every minute, but only while satisfied. Another 10 for every 2 points of trait strength past the first 2.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 60
+      effects:
+        - !type:SpawnAmount
+          entity: SheetPlasteel
+          amount: 5
+          multiple: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerHappyPlasma
+  name: Happy Plasma
+  description: Produces 10 sheets of plasma every minute, but only while satisfied. Another 10 for every 2 points of trait strength past the first 2.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 60
+      effects:
+        - !type:SpawnAmount
+          entity: SheetPlasma
+          amount: 5
+          multiple: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: EngineerAgitatedEmp
+  name: Agitated EMP
+  description: Releases an electromagnetic pulse every minute, but only while agitated. Scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 60
+      effects:
+        - !type:Emp # Affects 1 more tile for each point of strength, up to 10 tiles
+          rangeModifier: 1
+          maxRange: 10
+          strengthModifier: 0.5
+          maxStrength: 10
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Agitated
+
+- type: geneticTrait
+  id: EngineerHeatImmunity
+  name: Heat Immunity
+  description: Takes no damage from hot air or from being on fire. Does not protect from cold.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitHeatImmunityPart
+
+- type: geneticTrait
+  id: EngineerRadiationImmunity
+  name: Radiation Immunity
+  description: Takes no damage from radiation.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitRadiationImmunityPart
+
+# These work like the traits in atmos_traits.yml. A damaged RTG gives 0.5 rads per second from 3 tiles away.
+
+- type: geneticTrait
+  id: EngineerEnjoysRadiation
+  name: Enjoys Radiation
+  description: Becomes more satisfied around at least 0.5 rads per second of radiation, but more agitated otherwise. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      radiation: true
+      min: 0.5
+      mood: 0.5
+
+- type: geneticTrait
+  id: EngineerNeedsRadiation
+  name: Needs Radiation
+  description: Slowly heals around at least 0.5 rads per second of radiation, but slowly gets hurt otherwise. Does not protect from the radiation itself. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAtmosReactionPart
+      radiation: true
+      min: 0.5
+      healing: 0.2
+      damage:
+        types:
+          Asphyxiation: 0.2
