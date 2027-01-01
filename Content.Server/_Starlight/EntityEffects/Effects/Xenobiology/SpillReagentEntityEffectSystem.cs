@@ -11,6 +11,10 @@ public sealed partial class SpillReagentEntityEffectSystem : EntityEffectSystem<
 {
     [Dependency] private PuddleSystem _puddle = default!;
 
-    protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<SpillReagent> args) =>
-        _puddle.TrySpillAt(entity, new Solution(args.Effect.Reagent, FixedPoint2.New(args.Effect.Quantity * args.Scale)), out _, transformComponent: entity.Comp);
+    protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<SpillReagent> args)
+    {
+        // The small subtraction keeps rounding errors from turning e.g. 16.050001 into 16.06.
+        var quantity = FixedPoint2.NewCeiling((args.Effect.Quantity * args.Scale) - 0.001f);
+        _puddle.TrySpillAt(entity, new Solution(args.Effect.Reagent, quantity), out _, transformComponent: entity.Comp);
+    }
 }

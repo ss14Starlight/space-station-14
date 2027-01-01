@@ -5,7 +5,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Starlight.EntityEffects.Effects.Xenobiology;
 
 /// <summary>
-/// Creates a puddle of a reagent under the entity. The amount is multiplied by the scale.
+/// Creates a puddle of a reagent under the entity. The amount is multiplied by the scale, then rounded up
+/// to the nearest hundredth of a unit.
 /// </summary>
 /// <inheritdoc cref="EntityEffect"/>
 public sealed partial class SpillReagent : EntityEffectBase<SpillReagent>

@@ -1,0 +1,385 @@
+# Traits that make the slime secrete chemicals. There is one for everything that a chemical dispenser has to offer.
+
+# Synthesized by the dispenser
+
+- type: geneticTrait
+  id: ChemistCarbon
+  name: Carbon Secretion
+  description: Leaves a puddle of carbon every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Carbon
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistCopper
+  name: Copper Secretion
+  description: Leaves a puddle of copper every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Copper
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistHydrogen
+  name: Hydrogen Secretion
+  description: Leaves a puddle of hydrogen every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Hydrogen
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistIron
+  name: Iron Secretion
+  description: Leaves a puddle of iron every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Iron
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistOxygen
+  name: Oxygen Secretion
+  description: Leaves a puddle of oxygen every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Oxygen
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistPhosphorus
+  name: Phosphorus Secretion
+  description: Leaves a puddle of phosphorus every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Phosphorus
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistSilicon
+  name: Silicon Secretion
+  description: Leaves a puddle of silicon every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Silicon
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistSugar
+  name: Sugar Secretion
+  description: Leaves a puddle of sugar every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Sugar
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+# Comes with the dispenser in jugs
+
+- type: geneticTrait
+  id: ChemistAluminium
+  name: Aluminium Secretion
+  description: Leaves a puddle of aluminium every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Aluminium
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistChlorine
+  name: Chlorine Secretion
+  description: Leaves a puddle of chlorine every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Chlorine
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistEthanol
+  name: Ethanol Secretion
+  description: Leaves a puddle of ethanol every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Ethanol
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistFluorine
+  name: Fluorine Secretion
+  description: Leaves a puddle of fluorine every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Fluorine
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistIodine
+  name: Iodine Secretion
+  description: Leaves a puddle of iodine every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Iodine
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistLithium
+  name: Lithium Secretion
+  description: Leaves a puddle of lithium every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Lithium
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistMercury
+  name: Mercury Secretion
+  description: Leaves a puddle of mercury every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Mercury
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistNitrogen
+  name: Nitrogen Secretion
+  description: Leaves a puddle of nitrogen every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Nitrogen
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistPotassium
+  name: Potassium Secretion
+  description: Leaves a puddle of potassium every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Potassium
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistRadium
+  name: Radium Secretion
+  description: Leaves a puddle of radium every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Radium
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistSodium
+  name: Sodium Secretion
+  description: Leaves a puddle of sodium every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Sodium
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
+
+- type: geneticTrait
+  id: ChemistSulfur
+  name: Sulfur Secretion
+  description: Leaves a puddle of sulfur every 30 seconds, but only while satisfied. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      effects:
+        - !type:SpillReagent
+          reagent: Sulfur
+          quantity: 15
+          conditions:
+            - !type:MoodCondition
+              moods:
+                - Satisfied
