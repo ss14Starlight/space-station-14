@@ -959,7 +959,7 @@ sealed class Explosion
                     _currentIntensity,
                     Cause,
                     InternalBodies,
-                    _deferredPipeDamage,
+                    _deferredPipeDamage, // Starlight
                     entityList); // Starlight-edit
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
@@ -997,7 +997,7 @@ sealed class Explosion
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
                     Cause,
-                    InternalBodies,
+                    InternalBodies, // Starlight
                     entityList); // Starlight-edit
             }
 
