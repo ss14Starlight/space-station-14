@@ -1075,3 +1075,16 @@
       sprite: _Starlight/Clothing/Uniforms/Jumpskirt/salvagemedic.rsi
     - type: Clothing
       sprite: _Starlight/Clothing/Uniforms/Jumpskirt/salvagemedic.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase,BaseSyndicateContraband]
+  id: ClothingUniformJumpskirtRoboneuroticist
+  name: roboneuroticist jumpskirt
+  description: A jumpskirt designed for syndicate roboneuroticists. Luckily we don't see those in the starlight sector... then again this IS their uniform. You may be about to die.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/roboneuroticistpurple.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/roboneuroticistpurple.rsi
+  - type: Contraband
+    tier: Tier1
