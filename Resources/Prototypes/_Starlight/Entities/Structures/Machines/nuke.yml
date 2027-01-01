@@ -6,10 +6,10 @@
   suffix: Non-round ending
   components:
   - type: Nuke
-    explosionType: Default
+    explosionType: NuclearRoundEnd
     maxIntensity: 100
     intensitySlope: 5
-    totalIntensity: 5000000
+    totalIntensity: 10000000
     diskSlot:
       name: nuke-slot-component-slot-name-disk
       insertSound:
