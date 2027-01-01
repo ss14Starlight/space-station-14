@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Removed several cameras in maints all over station.
-    type: Remove
-  id: 411518
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Removed a bunch of wires under windows in areas that didn't need it. (Sorry botany).
     type: Remove
   id: 411519
@@ -2799,4 +2792,11 @@ Entries:
   id: 411917
   time: '2027-01-01T11:22:50.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Johnny
+  changes:
+  - message: You should go get a hug NOW, like NOW NOW, make sure to buy EVERY HUG in the vendor with your credits NOW.
+    type: Tweak
+  id: 411918
+  time: '2027-01-01T13:38:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8089
 Order: -1
