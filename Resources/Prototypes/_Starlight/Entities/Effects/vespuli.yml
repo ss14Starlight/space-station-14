@@ -23,7 +23,7 @@
     - type: Transform
       anchored: true
     - type: Visibility
-      layer: 128 # VisibilityFlags.VespuliTrace
+      layer: 512 # VisibilityFlags.VespuliTrace
     - type: Sprite
       sprite: /Textures/_Starlight/Effects/vespulitrace.rsi
       state: vespuli_trace

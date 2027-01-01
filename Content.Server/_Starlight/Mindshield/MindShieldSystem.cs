@@ -22,8 +22,17 @@ public sealed partial class MindShieldSystem
 
     private void OnAttemptImplant(EntityUid uid, MindShieldImplantComponent comp, AddImplantAttemptEvent args)
     {
-        if (HasComp<HeadRevolutionaryComponent>(args.Target))
-            _achievements.QueueUnlockAchievement(args.User, "beyond_reasonable_doubt");
+        if (args.User != args.Target) // Prevent that we just Implant ourself for Achivements
+        {
+            if (HasComp<HeadRevolutionaryComponent>(args.Target))
+                _achievements.QueueUnlockAchievement(args.User, "beyond_reasonable_doubt");
+
+            if (HasComp<BrighteyeComponent>(args.Target))
+            {
+                _achievements.QueueUnlockAchievement(args.User, "mindshield_failure");
+                _achievements.QueueUnlockAchievement(args.Target, "lightwalker_enforcement");
+            }
+        }
 
         if (HasComp<MindControlComponent>(args.Target)) // this SHOULD just be a yml blacklist on the implanter, but it refuses to work T-T
         {
