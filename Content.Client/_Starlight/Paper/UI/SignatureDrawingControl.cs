@@ -12,6 +12,7 @@ public sealed class SignatureDrawingControl : Control
     private List<List<Vector2>> _strokes = new();
     private readonly List<Vector2> _vertices = new();
     private List<Vector2>? _currentStroke;
+    private bool _full;
 
     public Color Color = Color.FromHex("#333333");
     public float Orientation;
@@ -54,6 +55,7 @@ public sealed class SignatureDrawingControl : Control
 
         _currentStroke = new List<Vector2>();
         _strokes.Add(_currentStroke);
+        _full = false;
         AddPoint(args.RelativePosition);
         args.Handle();
     }
@@ -71,14 +73,26 @@ public sealed class SignatureDrawingControl : Control
         if (_currentStroke == null || args.Function != EngineKeyFunctions.UIClick)
             return;
 
+        SimplifyCurrentStroke();
         _currentStroke = null;
         OnDrawingChanged?.Invoke(Drawing);
     }
 
     private void AddPoint(Vector2 relativePosition)
     {
-        if (_currentStroke == null || _strokes.Sum(s => s.Count) >= SignatureDrawing.MaxPoints)
+        if (_currentStroke == null)
             return;
+
+        if (_strokes.Sum(s => s.Count) >= SignatureDrawing.MaxPoints)
+        {
+            if (_full)
+                return;
+
+            SimplifyCurrentStroke();
+            _full = _strokes.Sum(s => s.Count) >= SignatureDrawing.MaxPoints;
+            if (_full)
+                return;
+        }
 
         var point = Vector2.Clamp(
             relativePosition / Size * new Vector2(SignatureDrawing.Width, SignatureDrawing.Height),
@@ -88,6 +102,16 @@ public sealed class SignatureDrawingControl : Control
 
         if (_currentStroke.Count == 0 || _currentStroke[^1] != point)
             _currentStroke.Add(point);
+    }
+
+    private void SimplifyCurrentStroke()
+    {
+        if (_currentStroke == null)
+            return;
+
+        var simplified = SignatureDrawing.Simplify(_currentStroke);
+        _currentStroke.Clear();
+        _currentStroke.AddRange(simplified);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
