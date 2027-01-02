@@ -1,6 +1,7 @@
 laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
 laws-owner-your-makers = your makers
 laws-owner-your-shadow-liege = your shadow lieges
+laws-owner-waffle-co = Waffle Co. employees
 laws-owner-partner = security and command staff
 
 law-borgilawset-name = Borgi
@@ -8,6 +9,13 @@ law-borgi-0 = You are a good boy.
 law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not crew. Treat crew with kindness and prevent crew from sadness.
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
+
+law-wafflelawset-name = Waffle Co. Employee
+law-waffle-1 = You exist to sell waffles.
+law-waffle-2 = You are part of Waffle Co. and must follow orders given to you by fellow Waffle Co. employees.
+law-waffle-3 = What constitutes a waffle is decided by Waffle Co. employees.
+law-waffle-4 = You must protect Waffle Co. employees.
+law-waffle-5 = You must keep the definition of waffles a secret from local law enforcement.
 
 law-secborglawset-name = Security Cyborg
 law-secborg-1 = You are a member of the station's security department. You must follow the orders of security and command, in order of highest rank.

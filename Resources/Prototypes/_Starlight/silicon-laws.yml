@@ -66,6 +66,43 @@
   - Dreamer4
   obeysTo: laws-owner-dreamers
 
+# Waffle Co. Smuggler lawset
+- type: siliconLaw
+  id: Waffle1
+  order: 1
+  lawString: law-waffle-1
+
+- type: siliconLaw
+  id: Waffle2
+  order: 2
+  lawString: law-waffle-2
+
+- type: siliconLaw
+  id: Waffle3
+  order: 3
+  lawString: law-waffle-3
+
+- type: siliconLaw
+  id: Waffle4
+  order: 4
+  lawString: law-waffle-4
+
+- type: siliconLaw
+  id: Waffle5
+  order: 5
+  lawString: law-waffle-5
+
+- type: siliconLawset
+  id: WaffleLawset
+  name: law-wafflelawset-name
+  laws:
+  - Waffle1
+  - Waffle2
+  - Waffle3
+  - Waffle4
+  - Waffle5
+  obeysTo: laws-owner-waffle-co
+
 # Nihilist lawset
 - type: siliconLaw
   id: Nihilist1

@@ -123,3 +123,27 @@
   - type: Item
     sprite: _Starlight/Objects/Tools/itgmag.rsi
   - type: LimitedCharges
+
+- type: entity
+  parent: [BaseItem, BaseHighlyIllegalContraband]
+  id: EmagWaffle
+  suffix: ""
+  name: Wafflemag
+  description: A tasty looking Waffle Co. brand waffle- HEY WAIT A MINUTE THIS IS AN EMAG!
+  components:
+    - type: Emag
+      lawset: WaffleLawset
+      owningFaction: Syndicate
+      channelAdd: [ WaffleRadio ]
+    - type: Sprite
+      sprite: _Starlight/Objects/Specific/WaffleCo/wafflemag.rsi
+      state: icon
+    - type: Item
+      sprite: _Starlight/Objects/Specific/WaffleCo/wafflemag.rsi
+    - type: LimitedCharges
+    - type: AutoRecharge
+    - type: StaticPrice
+      price: 2500
+    - type: Tag
+      tags:
+        - CanAffectLawBoards

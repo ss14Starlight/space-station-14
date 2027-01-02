@@ -499,3 +499,12 @@
     state: SyndicateScurret
   jobName: job-name-syndicate-scurret
   isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconWaffleCoEmployee
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: WaffleCoEmployee
+  jobName: job-name-waffle-co-employee
+  isCrewJob: false

@@ -315,3 +315,22 @@
     - state: synd_label
   - type: StaticPrice
     price: 5000
+
+# Waffle Co.
+- type: entity
+  parent: [ EncryptionKey, BaseSyndicateContraband ]
+  id: EncryptionKeyWaffleCo
+  name: Waffle Co. encryption key
+  description: An encryption key used by Waffle Co. employees for business operations.
+  components:
+  - type: EncryptionKey
+    channels:
+    - WaffleRadio
+    defaultChannel: WaffleRadio
+  - type: Sprite
+    layers:
+    - state: crypt_red
+    - sprite: _Starlight/Objects/Devices/encryption_keys.rsi
+      state: waffle_label
+  - type: StaticPrice
+    price: 5000
