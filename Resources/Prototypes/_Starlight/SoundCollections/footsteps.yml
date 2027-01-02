@@ -112,3 +112,9 @@
   - /Audio/_Starlight/Effects/Footsteps/baregravel8.ogg
   - /Audio/_Starlight/Effects/Footsteps/baregravel9.ogg
   - /Audio/_Starlight/Effects/Footsteps/baregravel10.ogg
+
+- type: soundCollection
+  id: SuitMarching
+  files:
+  - /Audio/_Starlight/Effects/Footsteps/suitmarching1.ogg
+  - /Audio/_Starlight/Effects/Footsteps/suitmarching2.ogg
