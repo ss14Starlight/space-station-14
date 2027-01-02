@@ -134,6 +134,7 @@
     slowPrototypes:
     - BaseMobDragon          # space, expedition, and clown dragons
     - MobCosmicColossusBase  # both colossus variants
+    - MobFireDragon          # Just in case an K9 fights one
     damagePerTick:
       types:
         Piercing: 1.5
