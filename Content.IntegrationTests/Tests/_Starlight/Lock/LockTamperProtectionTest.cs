@@ -22,34 +22,34 @@ public sealed class LockTamperProtectionTest : GameTest
 {
     [TestPrototypes] private const string Prototypes = """
         - type: entity
-          id: LockTamperTestNestedContainer
-          components:
-          - type: ContainerContainer
-            containers:
-              contents: !type:Container {}
+            id: LockTamperTestNestedContainer
+            components:
+            - type: ContainerContainer
+                containers:
+                    contents: !type:Container {}
 
         - type: entity
-          id: LockTamperTestActor
-          components:
-          - type: Damageable
-          - type: Injurable
+            id: LockTamperTestActor
+            components:
+            - type: Damageable
+            - type: Injurable
             damageContainer: Inorganic
 
         - type: entity
-          id: LockTamperTestMindHolder
-          components:
-          - type: MindContainer
+            id: LockTamperTestMindHolder
+            components:
+            - type: MindContainer
 
         - type: entity
-          parent: CrateSecgear
-          id: LockTamperTestUnlockedCrate
-          components:
-          - type: Lock
+            parent: CrateSecgear
+            id: LockTamperTestUnlockedCrate
+            components:
+            - type: Lock
             locked: false
 
         - type: entity
-          parent: MobHuman
-          id: LockTamperTestBody
+            parent: MobHuman
+            id: LockTamperTestBody
         """;
 
     [Test]
