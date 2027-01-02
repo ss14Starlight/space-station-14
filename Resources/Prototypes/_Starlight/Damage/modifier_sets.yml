@@ -310,6 +310,7 @@
     Cellular: 0.2
     Bloodloss: 0.4
 
+# Barriers
 - type: damageModifierSet
   id: HardLightBarrier
   coefficients:
@@ -319,6 +320,16 @@
     Piercing: 0.8
     Cold: 0.8
     Shock: 1.6
+
+- type: damageModifierSet
+  id: SandbagBarrier
+  coefficients:
+    Blunt: 0.5
+    Slash: 0.75
+    Piercing: 0.5
+    Structural: 0.5
+  flatReductions:
+    Piercing: 5
 
 - type: damageModifierSet
   id: Malignstone
