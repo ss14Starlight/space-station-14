@@ -1,0 +1,4 @@
+- type: !PartialOnly antagSpecifier
+  id: SpaceNinja
+  tags:
+  - CantBecomeRevolutionary

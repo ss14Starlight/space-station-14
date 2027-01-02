@@ -6,6 +6,7 @@ using Content.Server.Hands.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Temperature.Systems;
+using Content.Shared._Starlight.Kitchen;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
@@ -84,6 +85,7 @@ namespace Content.Server.Kitchen.EntitySystems
             SubscribeLocalEvent<CookingDeviceComponent, EntInsertedIntoContainerMessage>(OnContentUpdate);
             SubscribeLocalEvent<CookingDeviceComponent, EntRemovedFromContainerMessage>(OnContentUpdate);
             SubscribeLocalEvent<CookingDeviceComponent, InteractUsingEvent>(OnInteractUsing, after: new[] { typeof(AnchorableSystem) });
+            SubscribeLocalEvent<CookingDeviceComponent, ActivateInWorldEvent>(OnActivateInWorld);
             SubscribeLocalEvent<CookingDeviceComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
             SubscribeLocalEvent<CookingDeviceComponent, BreakageEventArgs>(OnBreak);
             SubscribeLocalEvent<CookingDeviceComponent, PowerChangedEvent>(OnPowerChanged);
@@ -218,6 +220,17 @@ namespace Content.Server.Kitchen.EntitySystems
             }
         }
 
+        private string? GetIngredientId(EntityUid item, out StackComponent? stack)
+        {
+            if (TryComp(item, out stack))
+                return _prototype.Index(stack.StackTypeId).Spawn;
+
+            if (TryComp<CookingSubstituteComponent>(item, out var substitute))
+                return substitute.CountsAs;
+
+            return MetaData(item).EntityPrototype?.ID;
+        }
+
         private bool SubtractContents(CookingDeviceComponent component, FoodRecipePrototype recipe) // Starlight-edit
         {
             // TODO Turn recipe.IngredientsReagents into a ReagentQuantity[]
@@ -247,22 +260,8 @@ namespace Content.Server.Kitchen.EntitySystems
 
                 foreach (var item in component.Storage.ContainedEntities)
                 {
-                    string? itemID = null;
-
-                    if (TryComp<StackComponent>(item, out var stackComp))
-                        itemID = _prototype.Index<StackPrototype>(stackComp.StackTypeId).Spawn;
-                    else
-                    {
-                        var metaData = MetaData(item);
-                        if (metaData.EntityPrototype == null)
-                            continue;
-                        itemID = metaData.EntityPrototype.ID;
-                    }
-
-                    if (itemID == recipeSolid.Key)
-                    {
+                    if (GetIngredientId(item, out var stackComp) == recipeSolid.Key.Id)
                         available += stackComp?.Count ?? 1;
-                    }
                 }
 
                 if (available < recipeSolid.Value)
@@ -303,22 +302,7 @@ namespace Content.Server.Kitchen.EntitySystems
                 {
                     foreach (var item in component.Storage.ContainedEntities)
                     {
-                        string? itemID = null;
-
-                        // If an entity has a stack component, use the stacktype instead of prototype id
-                        if (TryComp<StackComponent>(item, out var stackComp))
-                        {
-                            itemID = _prototype.Index(stackComp.StackTypeId).Spawn;
-                        }
-                        else
-                        {
-                            var metaData = MetaData(item);
-                            if (metaData.EntityPrototype == null)
-                                continue;
-                            itemID = metaData.EntityPrototype.ID;
-                        }
-
-                        if (itemID != recipeSolid.Key)
+                        if (GetIngredientId(item, out var stackComp) != recipeSolid.Key.Id)
                             continue;
 
                         if (stackComp is not null)
@@ -457,6 +441,15 @@ namespace Content.Server.Kitchen.EntitySystems
             UpdateUserInterfaceState(ent, ent.Comp);
         }
 
+        private void OnActivateInWorld(Entity<CookingDeviceComponent> ent, ref ActivateInWorldEvent args)
+        {
+            if (args.Handled || !args.Complex || !ent.Comp.CanActivateInWorld)
+                return;
+
+            Wzhzhzh(ent.Owner, ent.Comp, args.User);
+            args.Handled = true;
+        }
+
         private void OnBreak(Entity<CookingDeviceComponent> ent, ref BreakageEventArgs args) // Starlight-edit
         {
             ent.Comp.Broken = true;
@@ -587,28 +580,32 @@ namespace Content.Server.Kitchen.EntitySystems
             var solidsDict = new Dictionary<string, int>();
             var reagentDict = new Dictionary<string, FixedPoint2>();
             var malfunctioning = false;
+            var isMicrowave = component.DeviceType == CookingDeviceType.Microwave;
 
             // TODO use lists of Reagent quantities instead of reagent prototype ids.
             foreach (var item in component.Storage.ContainedEntities.ToArray())
             {
-                // special behavior when being microwaved ;)
-                var ev = new BeingMicrowavedEvent(uid, user);
-                RaiseLocalEvent(item, ev);
-
-                // TODO MICROWAVE SPARKS & EFFECTS
-                // Various microwaveable entities should probably spawn a spark, play a sound, and generate a pop=up.
-                // This should probably be handled by the microwave system, with fields in BeingMicrowavedEvent.
-
-                if (ev.Handled)
+                if (isMicrowave)
                 {
-                    UpdateUserInterfaceState(uid, component);
-                    return;
+                    // Special behavior when being microwaved.
+                    var ev = new BeingMicrowavedEvent(uid, user);
+                    RaiseLocalEvent(item, ev);
+
+                    // TODO MICROWAVE SPARKS & EFFECTS
+                    // Various microwaveable entities should probably spawn a spark, play a sound, and generate a pop=up.
+                    // This should probably be handled by the microwave system, with fields in BeingMicrowavedEvent.
+
+                    if (ev.Handled)
+                    {
+                        UpdateUserInterfaceState(uid, component);
+                        return;
+                    }
                 }
 
-                if (_tag.HasTag(item, MetalTag))
+                if (isMicrowave && _tag.HasTag(item, MetalTag))
                     malfunctioning = true;
 
-                if (_tag.HasTag(item, PlasticTag))
+                if (isMicrowave && _tag.HasTag(item, PlasticTag))
                 {
                     var junk = Spawn(component.BadRecipeEntityId, Transform(uid).Coordinates);
                     _container.Insert(junk, component.Storage);
@@ -619,21 +616,8 @@ namespace Content.Server.Kitchen.EntitySystems
                 var microwavedComp = AddComp<ActivelyCookedComponent>(item); // Starlight-edit
                 microwavedComp.Microwave = uid;
 
-                string? solidID = null;
-                int amountToAdd = 1;
-
-                // If a microwave recipe uses a stacked item, use the default stack prototype id instead of prototype id
-                if (TryComp<StackComponent>(item, out var stackComp))
-                {
-                    solidID = _prototype.Index<StackPrototype>(stackComp.StackTypeId).Spawn;
-                    amountToAdd = stackComp.Count;
-                }
-                else
-                {
-                    var metaData = MetaData(item); //this simply begs for cooking refactor
-                    if (metaData.EntityPrototype is not null)
-                        solidID = metaData.EntityPrototype.ID;
-                }
+                var solidID = GetIngredientId(item, out var stackComp);
+                var amountToAdd = stackComp?.Count ?? 1;
 
                 if (solidID is null)
                     continue;

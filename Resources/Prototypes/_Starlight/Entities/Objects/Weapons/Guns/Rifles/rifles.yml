@@ -325,6 +325,8 @@
     selectedMode: Burst
     availableModes:
     - Burst
+    - SemiAuto
+    - FullAuto
     minAngle: 12
     maxAngle: 30
     soundGunshot:

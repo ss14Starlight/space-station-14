@@ -17,6 +17,9 @@ using Robust.Shared.Spawners;
 using System.Numerics;
 using Content.Shared._Funkystation.WallStains; // Funky Wall Stains
 using Content.Shared.Vapor;
+using Content.Shared.Body.Components;
+using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared._Starlight.Reptilian.Components;
 
 namespace Content.Server.Chemistry.EntitySystems
 {
@@ -31,6 +34,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private SharedPhysicsSystem _physics = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
         [Dependency] private SharedTransformSystem _transformSystem = default!;
+        [Dependency] private SharedBloodstreamSystem _bloodstream = default!; // Starlight, used for the amphibii logic. Yay?
 
         public override void Initialize()
         {
@@ -45,6 +49,15 @@ namespace Content.Server.Chemistry.EntitySystems
             var hitWall = (args.OtherFixture.CollisionLayer & (int)CollisionGroup.Impassable) != 0
                     && args.OtherFixture.Hard;
 
+
+            // Starlight Start
+            // Check if an amphibii was hit by a thing not handled within their own component/system (water gun bullets need this
+            // because they delete themselves before amphibii collision with them is detected by amphibiiporoussystem.cs)
+            // This basically only applies to targeted fluid projectiles from water guns however,
+            // so I can use it to create a different path of logic for the solution transfer. (Yay!)
+            var hitAmphibii = (HasComp<AmphibiiPorousComponent>(args.OtherEntity) && !HasComp<PorousAbsorbableVaporComponent>(entity));
+            // starlight End
+
             foreach (var (_, soln) in _solutionContainer.EnumerateSolutions(entity.Owner))
             {
                 var solution = soln.Comp.Solution;
@@ -56,6 +69,15 @@ namespace Content.Server.Chemistry.EntitySystems
                     var splashEv = new SplashOnWallEvent(Transform(entity.Owner).Coordinates, solution.Clone());
                     RaiseLocalEvent(ref splashEv);
                 }
+
+                // Starlight start
+                if(hitAmphibii && solution.Volume > 0 && TryComp<BloodstreamComponent>(args.OtherEntity, out var bloodstream)  && TryComp<AmphibiiPorousComponent>(args.OtherEntity, out var porous) && _solutionContainer.ResolveSolution(args.OtherEntity,bloodstream.BloodSolutionName,ref bloodstream.BloodSolution, out var bloodSolution) && bloodSolution.AvailableVolume > 0){
+                    var transferAmount = FixedPoint2.Min(solution.Volume,bloodSolution.AvailableVolume);
+                    if (transferAmount > 0){
+                        _bloodstream.TryAddToBloodstream((args.OtherEntity, bloodstream), _solutionContainer.SplitSolution(soln,transferAmount));
+                    }
+                }
+                // Starlight end
             }
 
             // Check for collision with a impassable object (e.g. wall) and stop

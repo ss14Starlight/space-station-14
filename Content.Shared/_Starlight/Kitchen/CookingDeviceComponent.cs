@@ -119,6 +119,12 @@ namespace Content.Shared.Kitchen
         [DataField]
         public bool Safe = true; // Starlight-edit
 
+        /// <summary>
+        /// Enables cooking through complex world activation. Disabled by default.
+        /// </summary>
+        [DataField]
+        public bool CanActivateInWorld;
+
         [DataField]
         public CookingDeviceType DeviceType = CookingDeviceType.Microwave;
 

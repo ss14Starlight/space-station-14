@@ -146,6 +146,11 @@ public sealed partial class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
 
     private void UpdateUserInterface(Entity<RoboticsConsoleComponent> ent)
     {
+        // Starlight-start
+        if (!_ui.IsUiOpen(ent.Owner, RoboticsConsoleUiKey.Key))
+            return;
+        // Starlight-end
+
         var state = new RoboticsConsoleState(ent.Comp.Cyborgs, ent.Comp.AllowBorgControl);
         _ui.SetUiState(ent.Owner, RoboticsConsoleUiKey.Key, state);
     }

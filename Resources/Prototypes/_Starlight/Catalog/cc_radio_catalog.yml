@@ -9,13 +9,17 @@
   - WeaponSubMachineGunEnergy
   - MedkitCombatFilled
   - MedkitCombatFilled
+  - CombatKnife
   - SyringeEphedrine
   - AntiPoisonMedipen
   - HoloprojectorField
-  - PowerCellHigh
+  - PowerCellHyper
+  - PillDesoxyephedrine
+  - ChemistryBottleDesoxyephedrine
   - TelescopicShield
   - TelescopicShield
-  - CombatKnife
+  - ClothingShoesBootsJump
+  - PortableRecharger
 
 - type: thiefBackpackSet
   id: ERTLoadoutSecLaserShotgun
@@ -26,14 +30,20 @@
     state: icon
   content:
   - HammerBreachingNT
-  - WeaponEnergyShotgun
-  - BoxDetonator
-  - CableDetStack
-  - CableDetStack
-  - C4
-  - RemoteSignallerCombat
   - MedkitCombatFilled
+  - HoloprojectorSecurity
   - CombatKnife
+  - RemoteSignallerCombat
+  - Multitool
+  - X4
+  - X4
+  - C4
+  - C4
+  - C4
+  - C4
+  - C4
+  - WeaponEnergyShotgun
+  - PortableRecharger
 
 - type: thiefBackpackSet
   id: ERTLoadoutSecLaserSniper
@@ -43,15 +53,17 @@
     sprite: _Starlight/Objects/Weapons/Guns/Battery/energy_sniper.rsi
     state: icon
   content:
-  - SingularityGrenade
-  - WeaponSniperEnergy
   - MaterialSandbag
+  - WeaponSubMachineGunWt550r
+  - MagazinePistolSubMachineGunTopMounted
+  - MagazinePistolSubMachineGunTopMounted
   - MaterialSandbag
+  - MedkitCombatFilled
   - WhiteholeGrenade
   - SmokeGrenade
-  - SmokeGrenade
-  - MedkitCombatFilled
   - CombatKnife
+  - WeaponSniperEnergy
+  - PortableRecharger
 
 - type: thiefBackpackSet
   id: ERTLoadoutSecBallisticRifle
@@ -61,13 +73,15 @@
     sprite: _Starlight/Objects/Weapons/Guns/Rifles/ert.rsi
     state: icon
   content:
-  - MagazineRifleIncendiary
   - WeaponRiflePeacemaker
   - MagazineRifleFMJ
   - MagazineRifleFMJ
   - MagazineRifleFMJ
-  - MagazineRifleFMJ
-  - MaterialSandbag
-  - MedkitCombatFilled
-  - TelescopicShield
+  - MagazineRifleIncendiary
   - CombatKnife
+  - HoloprojectorSecurity
+  - AdvancedMedipen
+  - AdvancedMedipen
+  - PowerCellHigh
+  - MedkitCombatFilled
+  - MedkitCombatFilled

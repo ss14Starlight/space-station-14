@@ -1,4 +1,5 @@
-﻿using Content.Shared.CCVar;
+﻿using Content.Shared._Starlight.CCVar;
+using Content.Shared.CCVar;
 using Robust.Client.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.Reflection;
@@ -14,7 +15,10 @@ public sealed partial class OptionsVisualizerSystem : EntitySystem
     {
         (OptionVisualizerOptions.Test, CCVars.DebugOptionVisualizerTest),
         (OptionVisualizerOptions.ReducedMotion, CCVars.ReducedMotion),
-        (OptionVisualizerOptions.Arachnophobia, CCVars.AccessibilityArachnophobia),// 🌟Starlight🌟
+        // Starlight-start
+        (OptionVisualizerOptions.Arachnophobia, CCVars.AccessibilityArachnophobia),
+        (OptionVisualizerOptions.ReducedFlashing, StarlightCCVars.ReducedFlashing),
+        // Starlight-end
     };
 
     [Dependency] private IConfigurationManager _cfg = default!;

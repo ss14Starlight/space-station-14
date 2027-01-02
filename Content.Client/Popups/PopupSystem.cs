@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.CCVar;
 using System.Linq;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
@@ -99,6 +100,7 @@ namespace Content.Client.Popups
             {
                 Text = message,
                 Type = type,
+                AnchorEntity = entity, // Starlight
             };
 
             _aliveWorldLabels.Add(popupData, label);
@@ -288,12 +290,10 @@ namespace Content.Client.Popups
 
         #endregion
 
-        public static float GetPopupLifetime(PopupLabel label)
-        {
-            return Math.Clamp(PopupLifetimePerCharacter * label.Text.Length,
+        public float GetPopupLifetime(PopupLabel label) // Starlight-edit
+            => Math.Clamp(PopupLifetimePerCharacter * label.Text.Length,
                 MinimumPopupLifetime,
-                MaximumPopupLifetime);
-        }
+                MaximumPopupLifetime) * _configManager.GetCVar(StarlightCCVars.TextDurationMultiplier); // Starlight-edit
 
         public override void FrameUpdate(float frameTime)
         {
@@ -349,6 +349,13 @@ namespace Content.Client.Popups
             /// The original EntityCoordinates of the label.
             /// </summary>
             public EntityCoordinates InitialPos = coordinates;
+
+            // Starlight start
+            /// <summary>
+            /// The entity the popup was anchored on, if any.
+            /// </summary>
+            public EntityUid? AnchorEntity;
+            // Starlight end
         }
 
         public sealed class CursorPopupLabel(ScreenCoordinates screenCoords) : PopupLabel

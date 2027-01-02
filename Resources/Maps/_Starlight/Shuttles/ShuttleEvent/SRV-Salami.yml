@@ -1409,13 +1409,11 @@ entities:
   - uid: 114
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,0.5
       parent: 1
   - uid: 115
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -1.5,0.5
       parent: 1
 - proto: Gyroscope

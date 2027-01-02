@@ -140,7 +140,7 @@ public sealed partial class VampireSystem
     /// <summary>
     /// Check if tile coordinates are valid and not blocked
     /// </summary>
-    internal bool IsValidTile(EntityCoordinates coords, EntityUid? gridUid = null, MapGridComponent? gridComp = null)
+    internal bool IsValidTile(EntityCoordinates coords, EntityUid? gridUid = null, MapGridComponent? gridComp = null, bool ignorePassable = false)
     {
         gridUid ??= _transform.GetGrid(coords);
         if (gridUid == null
@@ -150,7 +150,7 @@ public sealed partial class VampireSystem
 
         return !_turf.IsSpace(tileRef) &&
             !_turf.IsTileBlocked(tileRef, CollisionGroup.Impassable) &&
-            !IsTileBlockedByEntities(coords);
+            !IsTileBlockedByEntities(coords, ignorePassable);
     }
 
     private bool HasChosenClass(EntityUid uid)
@@ -349,13 +349,18 @@ public sealed partial class VampireSystem
     /// <summary>
     /// Checks if a tile position is blocked by solid entities(walls etc.)
     /// </summary>
-    internal bool IsTileBlockedByEntities(EntityCoordinates coords)
+    internal bool IsTileBlockedByEntities(EntityCoordinates coords, bool ignorePassable = false)
     {
         // Check for anchored entities in this position that block movement
         foreach (var ent in _lookup.GetEntitiesIntersecting(_transform.ToMapCoordinates(coords), LookupFlags.Static))
         {
             // Skip non anchored entities
             if (!Transform(ent).Anchored)
+                continue;
+
+            if (ignorePassable &&
+                TryComp<PhysicsComponent>(ent, out var body) &&
+                (body.CollisionLayer & (int)CollisionGroup.MobMask) == 0)
                 continue;
 
             // Check if entity has a physics component with impassable collision

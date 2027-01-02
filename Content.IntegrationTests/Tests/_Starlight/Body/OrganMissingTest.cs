@@ -30,6 +30,8 @@ public sealed class OrganMissingTest : GameTest
     -
         type: Damageable
     -
+        type: Injurable
+    -
         type: MobState
         allowedStates:
         - Alive

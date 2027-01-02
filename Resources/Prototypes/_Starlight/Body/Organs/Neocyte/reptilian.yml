@@ -1,6 +1,7 @@
 - type: entity
   id: OrganNeoReptilianTongue
   parent: OrganNeocyteTongue
+  name: reptilian cybernetic tongue
   suffix: Neo-Reptilian
   components:
   - type: OrganTongue

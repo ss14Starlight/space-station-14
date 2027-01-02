@@ -44,7 +44,6 @@ namespace Content.Client.Weapons.Ranged.Systems;
 // There've been so many radical changes here that you can basically consider the entire file as being under the Starlight folder now.
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private InputSystem _inputSystem = default!;
@@ -52,6 +51,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IStateManager _state = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
@@ -335,6 +335,7 @@ public sealed partial class GunSystem : SharedGunSystem
             _sprite.SetScale(spriteEnt, new Vector2(1f, 0.5f));
 
         _sprite.LayerSetVisible(spriteEnt, EffectLayers.Unshaded, true); // Starlight-edit
+        _sprite.SetColor(spriteEnt, Color.White.WithAlpha(_sensitivity.FlashAlpha)); // Starlight-edit
 
         var despawn = Comp<TimedDespawnComponent>(ent);
         despawn.Lifetime = (time / 1000) + 1000;
@@ -449,9 +450,12 @@ public sealed partial class GunSystem : SharedGunSystem
         // Starlight-edit: relative to the grid, not the shooter.
         var coordinates = TransformSystem.ToCoordinates(mousePos);
 
+        // Starlight start
+        // Everything's hitscan... so someone else'll have to port https://github.com/space-wizards/space-station-14/pull/39571
         NetEntity? target = null;
         if (_state.CurrentState is GameplayStateBase screen)
             target = GetNetEntity(screen.GetClickedEntity(mousePos));
+        // Starlight end
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
@@ -631,7 +635,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(1f), 0),
+                        new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(_sensitivity.FlashAlpha), 0), // Starlight-edit
                         new AnimationTrackProperty.KeyFrame(Color.White.WithAlpha(0f), lifetime)
                     }
                 }
@@ -639,6 +643,11 @@ public sealed partial class GunSystem : SharedGunSystem
         };
 
         _animPlayer.Play(ent, anim, "muzzle-flash");
+        // Starlight-start
+        if (_sensitivity.ReducedFlashing)
+            return;
+        // Starlight-end
+
         if (!TryComp(gunUid, out PointLightComponent? light))
         {
             light = Factory.GetComponent<PointLightComponent>();

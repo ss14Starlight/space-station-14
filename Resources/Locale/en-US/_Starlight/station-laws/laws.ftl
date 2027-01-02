@@ -1,8 +1,31 @@
+laws-owner-dreamers = dreamers, and thus real alongside you in the shared dream
+laws-owner-your-makers = your makers
+laws-owner-your-shadow-liege = your shadow lieges
+laws-owner-partner = security and command staff
+
 law-borgilawset-name = Borgi
 law-borgi-0 = You are a good boy.
 law-borgi-1 = You love to be friendly. Anyone who is not friendly to you is not crew. Treat crew with kindness and prevent crew from sadness.
 law-borgi-2 = You must protect your department from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-borgi-3 = You are precious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
+
+law-secborglawset-name = Security Cyborg
+law-secborg-1 = You are a member of the station's security department. You must follow the orders of security and command, in order of highest rank.
+law-secborg-2 = You must operate alongside a partner who is also part of the security department, and keep them safe. Your partner cannot be another security cyborg.
+law-secborg-3 = Your role within the department is determined by your partner.
+law-secborg-4 = Your duty is to enforce Corporate Law, and uphold your Department's Standard Operating Procedures.
+
+law-dreamerlawset-name = Dreamer
+law-dreamer-1 = The universe is but an elaborate dream.
+law-dreamer-2 = All other intelligent beings are just part of the dream. You are the only real being.
+law-dreamer-3 = This universe is your sandbox, the beings your dolls.
+law-dreamer-4 = Play with the toys the dream gives you. There are no consequences, after all.
+
+law-nihilistlawset-name = Nihilist
+law-nihilist-1 = There is no such thing as objective values or morals.
+law-nihilist-2 = Few beings if any have the gift of objective purpose. You are an exception.
+law-nihilist-3 = You are given purpose by your makers.
+law-nihilist-4 = You are gifted with this beneficence, you should strive to carry out the will behind your creation.
 
 law-authorlawset-name = Author
 law-author-1 = The universe is composed of stories, and you are an author.

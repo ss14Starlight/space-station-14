@@ -214,6 +214,11 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
                 }
             }
 
+            // Starlight - start
+            if (HasSizeBasedCollision(debrisFeatureEv.DebrisProto, mapId, point, component.SafetyZoneRadius))
+                continue;
+            // Starlight - end
+
             var ent = Spawn(debrisFeatureEv.DebrisProto, coords);
             component.OwnedDebris.Add(point, ent);
 

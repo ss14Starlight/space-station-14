@@ -50,6 +50,7 @@
 - type: entity
   id: OrganLagomorphTongue
   parent: OrganHumanTongue
+  name: lagomorph tongue
   suffix: Lagomorph
   components:
   - type: OrganTongue

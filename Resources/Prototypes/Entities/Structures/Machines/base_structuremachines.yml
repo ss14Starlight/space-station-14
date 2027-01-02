@@ -25,16 +25,12 @@
         layer:
         - MachineLayer
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: SparksOnDamage # _Starfall
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 100
@@ -49,7 +45,9 @@
   abstract: true
   id: BaseMachineDestructible
   components:
-  - type: Damageable # Starlight, no injurable
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -74,11 +72,7 @@
   - type: ExtensionCableReceiver
   - type: LightningTarget
     priority: 1
-  # ES Start
-  - type: ESSparkOnHit
-    prob: 0.25
-    count: 2
-  # ES End
+  - type: SparksOnDamage # _Starfall
 
 - type: entity
   abstract: true

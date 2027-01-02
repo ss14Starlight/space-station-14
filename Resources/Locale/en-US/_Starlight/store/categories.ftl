@@ -3,6 +3,7 @@ store-category-plushies = Plushies
 store-category-plushie-toys = Toys
 store-category-plushie-species = Species
 store-category-plushie-crew = Crew
+store-category-plushie-jobs = Jobs
 
 store-category-medical-chemistry = Chemistry
 store-category-medical-medical = Medical
@@ -58,3 +59,4 @@ store-category-salvage-cybernetics = Cybernetics
 store-category-mining-equipment = Equipment
 store-category-mining-consumeables = Consumeables
 store-category-vehicles = Vehicles
+store-category-languages = Languages

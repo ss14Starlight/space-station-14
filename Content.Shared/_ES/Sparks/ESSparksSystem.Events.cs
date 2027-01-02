@@ -22,10 +22,7 @@ public sealed partial class ESSparksSystem
 
     private void OnDamaged(Entity<ESSparkOnHitComponent> ent, ref DamageChangedEvent args)
     {
-        if (args.DamageDelta is null)
-            return;
-
-        if (args.DamageDelta.GetTotal() < ent.Comp.Threshold)
+        if (!MeetsSparkDamageThreshold(args, ent.Comp.Threshold)) // Starlight
             return;
 
         DoSparks(ent, user: args.Origin);

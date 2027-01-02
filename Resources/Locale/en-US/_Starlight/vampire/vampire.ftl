@@ -110,16 +110,21 @@ vampire-shadow-snare-oldest-removed = Your old shadow snare dissipates.
 ent-shadow-snare-ensnare = shadow snare
 
 action-vampire-shadow-anchor-returned = You returned to the shadow anchor
-action-vampire-shadow-anchor-installed = You've secured a spot in the shadows
+action-vampire-shadow-anchor-installed = You've secured a spot in the shadows. It will pull you back in {$seconds} seconds.
 
 action-vampire-shadow-boxing-start = You begin shadow boxing.
 action-vampire-shadow-boxing-stop = Shadow boxing has been stoped.
 action-vampire-shadow-boxing-ends = Shadow boxing ends.
 
-action-vampire-dark-passage-wrong-place = The darkness here is impenetrable...
+action-vampire-dark-passage-wrong-place = Something is blocking that spot.
+action-vampire-dark-passage-no-line-of-sight = You need a clear line of sight to that spot.
 action-vampire-dark-passage-activated = You slipped through the darkness...
 
-action-vampire-extinguish-activated = You absorbed the light around you...({$count})
+action-vampire-extinguish-activated = { $count ->
+    [0] There are no intact lights nearby.
+    [one] You shattered {$count} nearby light.
+    *[other] You shattered {$count} nearby lights.
+}
 
 action-vampire-eternal-darkness-not-enough-blood = You have run out of blood to sustain eternal darkness.
 action-vampire-eternal-darkness-start = You conjured eternal darkness...

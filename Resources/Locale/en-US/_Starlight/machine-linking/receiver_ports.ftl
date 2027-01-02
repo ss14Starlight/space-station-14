@@ -40,3 +40,6 @@ signal-port-name-airlock-cycler-button = Airlock Controller
 signal-port-description-airlock-cycler-button = Asks the airlock controller to cycle towards this button's side.
 signal-port-name-airlock-cycler-device = Airlock Controller
 signal-port-description-airlock-cycler-device = Lets an airlock controller fill or empty the chamber with this vent, scrubber or pump.
+
+signal-port-name-elevator-call = Change floor
+signal-port-description-elevator-call = Sends the elevator to the other floor, or calls it back if it is already there.

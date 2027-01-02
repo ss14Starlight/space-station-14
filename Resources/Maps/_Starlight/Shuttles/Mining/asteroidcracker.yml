@@ -1884,19 +1884,16 @@ entities:
   - uid: 255
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 1.5,0.5
       parent: 1
   - uid: 256
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -0.5,0.5
       parent: 1
   - uid: 257
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,-7.5
       parent: 1
   - uid: 258
@@ -1907,13 +1904,11 @@ entities:
   - uid: 259
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: 0.5,0.5
       parent: 1
   - uid: 260
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: 9.5,-3.5
       parent: 1
 - proto: GrilleDiagonal

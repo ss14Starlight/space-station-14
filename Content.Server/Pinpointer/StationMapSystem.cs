@@ -17,27 +17,26 @@ public sealed partial class StationMapSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        Subs.BuiEvents<StationMapComponent>(StationMapUiKey.Key, subs => subs.Event<BoundUIOpenedEvent>(OnStationMapOpened)); // Starlight-edit
+        SubscribeLocalEvent<StationMapComponent, MapInitEvent>(OnMapInit);
+
+        SubscribeLocalEvent<NukeopsStationMapComponent, ChooseStationMapEvent>(OnNukeOpsStationMap);
+        SubscribeLocalEvent<NukeopsTargetStationSelectedEvent>(OnNukeopsStationSelected);
+
+        Subs.BuiEvents<StationMapComponent>(StationMapUiKey.Key, subs => subs.Event<BoundUIOpenedEvent>(OnStationMapOpened));  // Starlight, keep open across parent changesd
     }
 
-    [SubscribeLocalEvent] // Starlight-edit
     private void OnMapInit(Entity<StationMapComponent> ent, ref MapInitEvent args)
     {
         if (!ent.Comp.InitializeWithStation)
             return;
 
-        // If we ever find a need to make more exceptions like this, just turn this into an event.
-        if (HasComp<NukeopsStationMapComponent>(ent))
+        var ev = new ChooseStationMapEvent();
+        RaiseLocalEvent(ent, ref ev);
+        if (ev.Handled)
         {
-            foreach (var rule in _gameTicker.GetActiveGameRules())
-            {
-                if (TryComp<NukeopsRuleComponent>(rule, out var nukeopsRule) && nukeopsRule.TargetStation != null)
-                {
-                    ent.Comp.TargetGrid = GetMainStationGrid(nukeopsRule.TargetStation.Value); // Starlight
-                    Dirty(ent);
-                    return;
-                }
-            }
+            ent.Comp.TargetGrid = ev.TargetGrid;
+            Dirty(ent);
+            return;
         }
 
         var station = _station.GetStationInMap(_xform.GetMapId(ent.Owner));
@@ -50,34 +49,54 @@ public sealed partial class StationMapSystem : EntitySystem
         }
     }
 
-    private void OnStationMapOpened(EntityUid uid, StationMapComponent component, BoundUIOpenedEvent args)
+    private void OnStationMapOpened(EntityUid uid, StationMapComponent component, BoundUIOpenedEvent args) => _cell.TryUseActivatableCharge(uid); // Starlight
+
+    private void OnNukeOpsStationMap(Entity<NukeopsStationMapComponent> entity, ref ChooseStationMapEvent args)
     {
-        // Starlight - start
-        if (!_cell.TryUseActivatableCharge(uid))
-            return;
-        // Starlight - end
-    }
+        // If we have this component, we don't want a fallback map!
+        args.Handle();
 
-    // Starlight-start
-    [SubscribeLocalEvent]
-    private void OnNukeopsStationSelected(ref NukeopsTargetStationSelectedEvent args)
-    {
-        if (args.TargetStation == null)
-            return;
-
-        if (!TryComp<RuleGridsComponent>(args.RuleEntity, out var ruleGrids))
-            return;
-
-        var targetGrid = GetMainStationGrid(args.TargetStation.Value);
-        var query = EntityQueryEnumerator<NukeopsStationMapComponent, StationMapComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var stationMap, out var xform))
+        // Starlight start, use the active rule and prefer the designated station.
+        foreach (var rule in _gameTicker.GetActiveGameRules())
         {
-            if (xform.MapID != ruleGrids.Map)
+            if (!TryComp<NukeopsRuleComponent>(rule, out var nukeops) || nukeops.TargetStation is not { } station)
                 continue;
 
-            stationMap.TargetGrid = targetGrid;
-            Dirty(uid, stationMap);
+            args.TargetGrid = GetMainStationGrid(station);
+            return;
+        }
+        // Starlight end
+    }
+
+    private void OnNukeopsStationSelected(ref NukeopsTargetStationSelectedEvent args)
+    {
+        if (args.TargetStation == null || !TryComp<RuleGridsComponent>(args.RuleEntity, out var ruleGrids))
+            return;
+
+        var mapquery = EntityQueryEnumerator<NukeopsStationMapComponent, StationMapComponent>();
+        while (mapquery.MoveNext(out var uid, out _, out var map))
+        {
+            if (Transform(uid).MapID != ruleGrids.Map)
+                continue;
+
+            map.TargetGrid = GetMainStationGrid(args.TargetStation.Value); // Starlight
+            Dirty(uid, map);
         }
     }
-    // Starlight-end
+}
+
+/// <summary>
+/// Selects an alternative target for our station map!
+/// If handled, this will not get the map of the current station.
+/// </summary>
+[ByRefEvent]
+public record struct ChooseStationMapEvent
+{
+    public EntityUid? TargetGrid;
+    public bool Handled { get; private set; }
+
+    public void Handle()
+    {
+        Handled = true;
+    }
 }

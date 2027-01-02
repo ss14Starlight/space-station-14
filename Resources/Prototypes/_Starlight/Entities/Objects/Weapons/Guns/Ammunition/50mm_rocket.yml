@@ -7,7 +7,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: RadarBlip
-    color: "#44FFAA"
+    color: "#0FFF67"
     scale: 1
     shape: Circle
     requireInSpace: true

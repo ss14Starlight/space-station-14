@@ -1,5 +1,6 @@
 using Content.Shared._Starlight.Antags.Vampires.Components;
 using Content.Shared._Starlight.Antags.Vampires.Components.Classes;
+using Content.Shared._Starlight.Shadekin;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Components;
 using Content.Shared.Humanoid;
@@ -8,6 +9,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight.Antags.Vampires.Systems;
@@ -20,7 +22,9 @@ public sealed partial class SharedUmbraeSystem : EntitySystem
     [Dependency] private SharedStealthSystem _stealth = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedVampireActionUseSystem _vampireActions = default!;
+    [Dependency] private ShadekinSystem _shadekin = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -46,6 +50,9 @@ public sealed partial class SharedUmbraeSystem : EntitySystem
                 continue;
 
             umbrae.NextCloakOfDarknessVisibilityUpdate = now + umbrae.CloakOfDarknessVisibilityUpdateInterval;
+            if (_net.IsServer)
+                umbrae.CloakOfDarknessLightExposure = _shadekin.GetLightExposure(uid, umbrae.CloakOfDarknessMaxLightExposure, includeAmbient: true);
+
             Dirty(uid, umbrae);
 
             var visibility = GetCloakOfDarknessVisibility(uid, xform, umbrae);
@@ -131,9 +138,20 @@ public sealed partial class SharedUmbraeSystem : EntitySystem
 
     private float GetCloakOfDarknessVisibility(EntityUid uid, TransformComponent xform, UmbraeComponent comp)
     {
+        var reveal = MathF.Max(GetCloakLightReveal(comp), GetCloakProximityReveal(uid, xform, comp));
+        return MathHelper.Lerp(comp.CloakOfDarknessMinVisibility, comp.CloakOfDarknessMaxVisibility, reveal);
+    }
+
+    private static float GetCloakLightReveal(UmbraeComponent comp)
+        => comp.CloakOfDarknessMaxLightExposure <= 0f
+            ? 0f
+            : Math.Clamp(comp.CloakOfDarknessLightExposure / comp.CloakOfDarknessMaxLightExposure, 0f, 1f);
+
+    private float GetCloakProximityReveal(EntityUid uid, TransformComponent xform, UmbraeComponent comp)
+    {
         var range = comp.CloakOfDarknessRevealRange;
         if (range <= 0f)
-            return comp.CloakOfDarknessMinVisibility;
+            return 0f;
 
         var center = _transform.GetWorldPosition(xform);
         var closest = range;
@@ -154,8 +172,7 @@ public sealed partial class SharedUmbraeSystem : EntitySystem
             closest = MathF.Min(closest, dist);
         }
 
-        var t = 1f - Math.Clamp(closest / range, 0f, 1f);
-        return MathHelper.Lerp(comp.CloakOfDarknessMinVisibility, comp.CloakOfDarknessMaxVisibility, t);
+        return 1f - Math.Clamp(closest / range, 0f, 1f);
     }
 
     private void OnShadowBoxing(VampireShadowBoxingActionEvent args)

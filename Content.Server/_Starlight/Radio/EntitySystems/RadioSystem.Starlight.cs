@@ -18,7 +18,7 @@ public sealed partial class RadioSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ISharedPlayerManager _playerManager = default!;
 
-    private EntityQuery<HandheldRadioComponent> _handheldRadioQuery;
+    [Dependency] private EntityQuery<HandheldRadioComponent> _handheldRadioQuery = default!;
 
     private bool IsTunedReceiver(EntityUid receiver, int frequency) =>
         _handheldRadioQuery.TryComp(receiver, out var radio) &&

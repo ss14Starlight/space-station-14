@@ -370,7 +370,8 @@ namespace Content.Server.Database
                 profile.StarLightProfile?.CyberneticIds ?? [], // Starlight
                 profile.Enabled,
                 speciesLoadout // Far Horizons
-            );
+            )
+            { Signature = profile.StarLightProfile?.Signature ?? "" }; // Starlight
             // Cosmatic Drift Record System: Rehydrate saved CD records into the mutable profile copy
             if (profile.CDProfile?.CharacterRecords != null)
             {
@@ -399,20 +400,23 @@ namespace Content.Server.Database
 
             profile.CharacterName = humanoid.Name;
             profile.Voice = humanoid.Voice;
-            profile.SiliconVoice = humanoid.SiliconVoice; // 🌟Starlight🌟
-            profile.FlavorText = string.Empty; //Starlight
-            profile.CharacterInfo ??= new StarLightModel.CharacterInfo();//Starlight
-            profile.CharacterInfo.PhysicalDesc = humanoid.PhysicalDescription;//Starlight
-            profile.CharacterInfo.PersonalityDesc = humanoid.PersonalityDescription;//Starlight
-            profile.CharacterInfo.PersonalNotes = humanoid.PersonalNotes;//Starlight
-            profile.CharacterInfo.OOCNotes = humanoid.OOCNotes;//Starlight
-            profile.CharacterInfo.CharacterSecrets = humanoid.Secrets;//Starlight
-            profile.CharacterInfo.ExploitableInfo = humanoid.ExploitableInfo;//Starlight
+            // Starlight-start
+            profile.SiliconVoice = humanoid.SiliconVoice;
+            profile.FlavorText = string.Empty;
+            profile.CharacterInfo ??= new StarLightModel.CharacterInfo();
+            profile.CharacterInfo.PhysicalDesc = humanoid.PhysicalDescription;
+            profile.CharacterInfo.PersonalityDesc = humanoid.PersonalityDescription;
+            profile.CharacterInfo.PersonalNotes = humanoid.PersonalNotes;
+            profile.CharacterInfo.OOCNotes = humanoid.OOCNotes;
+            profile.CharacterInfo.CharacterSecrets = humanoid.Secrets;
+            profile.CharacterInfo.ExploitableInfo = humanoid.ExploitableInfo;
             profile.Species = humanoid.Species;
-            profile.StarLightProfile ??= new StarLightModel.StarLightProfile(); // Starlight
-            profile.StarLightProfile.CustomSpecieName = humanoid.CustomSpecieName; // Starlight
-            profile.StarLightProfile.ForcedPrototype = humanoid.ForcedPrototype; // Starlight
-            profile.StarLightProfile.CyberneticIds = humanoid.Cybernetics; // Starlight
+            profile.StarLightProfile ??= new StarLightModel.StarLightProfile();
+            profile.StarLightProfile.CustomSpecieName = humanoid.CustomSpecieName;
+            profile.StarLightProfile.ForcedPrototype = humanoid.ForcedPrototype;
+            profile.StarLightProfile.Signature = humanoid.Signature;
+            profile.StarLightProfile.CyberneticIds = humanoid.Cybernetics;
+            // Starlight-end
             profile.Age = humanoid.Age;
             profile.StarLightProfile.Width = appearance.Width; //starlight
             profile.StarLightProfile.Height = appearance.Height; //starlight
@@ -1525,28 +1529,45 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 ban.Unban?.UnbanTime);
         }
 
-        public async Task<List<IAdminRemarksRecord>> GetAllAdminRemarks(Guid player)
-        {
-            await using var db = await GetDb();
-            List<IAdminRemarksRecord> notes = new();
-            notes.AddRange(
-                (await (from note in db.DbContext.AdminNotes
-                        where note.PlayerUserId == player &&
-                              !note.Deleted &&
-                              (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
-                        select note)
-                    .Include(note => note.Round)
-                    .ThenInclude(r => r!.Server)
-                    .Include(note => note.CreatedBy)
-                    .Include(note => note.LastEditedBy)
-                    .Include(note => note.Player)
-                    .ToListAsync()).Select(MakeAdminNoteRecord));
-            notes.AddRange(await GetActiveWatchlistsImpl(db, player));
-            notes.AddRange(await GetMessagesImpl(db, player));
-            notes.AddRange(await GetServerBansAsNotesForUser(db, player));
-            notes.AddRange(await GetGroupedServerRoleBansAsNotesForUser(db, player));
-            return notes;
-        }
+        public async Task<List<IAdminRemarksRecord>> GetAllAdminRemarks(Guid player) => await ParallelCollect<IAdminRemarksRecord>(
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    return (await (from note in db.DbContext.AdminNotes
+                                    where note.PlayerUserId == player &&
+                                        !note.Deleted &&
+                                        (note.ExpirationTime == null || DateTime.UtcNow < note.ExpirationTime)
+                                    select note)
+                        .Include(note => note.Round)
+                        .ThenInclude(r => r!.Server)
+                        .Include(note => note.CreatedBy)
+                        .Include(note => note.LastEditedBy)
+                        .Include(note => note.Player)
+                        .ToListAsync()).Select(MakeAdminNoteRecord);
+                },
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    return await GetActiveWatchlistsImpl(db, player);
+                },
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    return await GetMessagesImpl(db, player);
+                },
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    // Starlight start, no ban db refactor yet
+                    return await GetServerBansAsNotesForUser(db, player);
+                },
+                async () =>
+                {
+                    await using var db = await GetDb();
+                    return await GetGroupedServerRoleBansAsNotesForUser(db, player);
+                    // Starlight end
+                });
+
         public async Task EditAdminNote(int id, string message, NoteSeverity severity, bool secret, Guid editedBy, DateTimeOffset editedAt, DateTimeOffset? expiryTime)
         {
             await using var db = await GetDb();
@@ -1956,6 +1977,68 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         #endregion
 
+        #region Custom vote logging
+
+        public async Task<int> CustomVoteLogAdd(
+            string title,
+            int roundId,
+            Guid? initiator,
+            ImmutableArray<string> options)
+        {
+            await using var db = await GetDb();
+
+            var log = new CustomVoteLog
+            {
+                Title = title,
+                RoundId = roundId,
+                InitiatorId = initiator,
+                State = CustomVoteState.Active,
+                TimeCreated = DateTime.UtcNow,
+                Options = options.Select((o, i) => new CustomVoteLogOption
+                    {
+                        Text = o,
+                        OptionIdx = (short)i,
+                        VoteCount = 0,
+                    })
+                    .ToList(),
+            };
+
+            db.DbContext.CustomVoteLog.Add(log);
+            await db.DbContext.SaveChangesAsync();
+
+            return log.Id;
+        }
+
+        public async Task CustomVoteLogFinish(int voteId, ImmutableArray<int> voteCounts)
+        {
+            await using var db = await GetDb();
+
+            var log = await db.DbContext.CustomVoteLog
+                .Include(cvl => cvl.Options)
+                .SingleAsync(v => v.Id == voteId);
+
+            log.State = CustomVoteState.Finished;
+
+            for (var i = 0; i < log.Options!.Count; i++)
+            {
+                log.Options[i].VoteCount = voteCounts[i];
+            }
+
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task CustomVoteLogCancel(int voteId)
+        {
+            await using var db = await GetDb();
+
+            var log = await db.DbContext.CustomVoteLog.SingleAsync(v => v.Id == voteId);
+            log.State = CustomVoteState.Cancelled;
+
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        #endregion
+
         public abstract Task SendNotification(DatabaseNotification notification);
 
         // SQLite returns DateTime as Kind=Unspecified, Npgsql actually knows for sure it's Kind=Utc.
@@ -1998,6 +2081,27 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         public virtual void Shutdown()
         {
 
+        }
+
+        private static async Task<IEnumerable<TResult>> AsyncSelect<T, TResult>(
+            IEnumerable<T>? enumerable,
+            Func<T, Task<TResult>> selector)
+        {
+            var results = new List<TResult>();
+
+            foreach (var item in enumerable ?? [])
+            {
+                results.Add(await selector(item));
+            }
+
+            return [..results];
+        }
+
+        private static async Task<List<T>> ParallelCollect<T>(params IEnumerable<Func<Task<IEnumerable<T>>>> tasks)
+        {
+            var taskInstances = tasks.Select(a => a());
+            var results = await Task.WhenAll(taskInstances);
+            return results.SelectMany(x => x).ToList();
         }
     }
 }

@@ -55,4 +55,6 @@ public sealed partial class PollenSensitiveComponent : Component
     public bool SneezingActive;
     public bool HistamineActive;
     public bool SevereAllergyActive;
+    [DataField]
+    public bool AddedDarkenedVision;
 }

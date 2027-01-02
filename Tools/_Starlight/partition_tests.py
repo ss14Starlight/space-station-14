@@ -366,18 +366,15 @@ def method_of(test_name):
     return name[dot + 1:] if dot > 0 else name
 
 
-def build_filter(methods, all_methods):
-    """Build a Microsoft test-case filter from NUnit method names."""
-    if not methods:
-        return ""
-    universe = sorted(all_methods)
-    clauses = []
-    for method in sorted(methods):
-        terms = [f"Name~{method}"]
-        terms += [f"Name!~{other}" for other in universe
-                  if other != method and method in other]
-        clauses.append("(" + "&".join(terms) + ")")
-    return "|".join(clauses)
+def full_method_name(uid):
+    """Strip the case arguments from a test uid."""
+    return uid.split("(")[0].strip()
+
+
+def build_filter(methods):
+    """Build a Microsoft test-case filter from '.Class.Method' names.
+    """
+    return "|".join(f"FullyQualifiedName={method}" for method in sorted(methods))
 
 
 def cmd_generate():
@@ -401,7 +398,9 @@ def cmd_generate():
               f"{', '.join(explicit_methods)}", file=sys.stderr)
 
     class_counts = extract_classes(tests)
-    all_methods = set(class_counts) | set(explicit_methods)
+    qualified = {}
+    for test in tests:
+        qualified.setdefault(method_of(test), set()).add(full_method_name(test))
     print(f"Discovered {len(tests)} tests in {len(class_counts)} classes, distributing across {total} shards", file=sys.stderr)
 
     timings = load_timings(timings_path)
@@ -439,7 +438,7 @@ def cmd_generate():
     filters = []
     for shard in range(total):
         my_classes = sorted(shards[shard])
-        filter_expr = build_filter(my_classes, all_methods)
+        filter_expr = build_filter(name for c in my_classes for name in qualified[c])
         filters.append(filter_expr)
         print(f"  Shard {shard}: {len(my_classes)} classes, weight {shard_loads[shard]:.1f} ({sum(class_counts[c] for c in my_classes)} tests)", file=sys.stderr)
         for cls in my_classes:

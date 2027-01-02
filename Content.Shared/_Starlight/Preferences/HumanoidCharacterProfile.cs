@@ -2,6 +2,8 @@
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
+using Content.Shared._Starlight.Traits;
+using System.Linq;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Shared.Preferences;
@@ -27,6 +29,8 @@ public sealed partial class HumanoidCharacterProfile
     [DataField] public string ForcedPrototype { get; set; } = ""; // Starlight
 
     [DataField] public List<string> Cybernetics = [];
+
+    [DataField] public string Signature { get; set; } = "";
 
     [DataField] public string PhysicalDescription { get; set; } = string.Empty;
 
@@ -86,6 +90,8 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { ForcedPrototype = forcedPrototype };
     }
 
+    public HumanoidCharacterProfile WithSignature(string signature) => new(this) { Signature = signature };
+
     public HumanoidCharacterProfile WithCybernetics(List<string> cybernetics)
     {
         return new(this) { Cybernetics = cybernetics, };
@@ -113,4 +119,10 @@ public sealed partial class HumanoidCharacterProfile
 
         return null;
     }
+
+    /// <summary>
+    /// Returns a copy of the profile with a filtered trait list.
+    /// </summary>
+    public HumanoidCharacterProfile WithTraitPreferencesForAntags(IPrototypeManager protoManager) => new(this) { _traitPreferences = _traitPreferences.Where(traitId => protoManager.TryIndex<TraitPrototype>(traitId, out var trait) && trait.ApplyOnAntag).ToHashSet() };
+
 }

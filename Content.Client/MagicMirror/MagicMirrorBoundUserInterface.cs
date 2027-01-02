@@ -39,7 +39,7 @@ public sealed class MagicMirrorBoundUserInterface : BoundUserInterface
 
     private void SelectHair(MagicMirrorCategory category, string marking, int slot)
     {
-        SendMessage(new MagicMirrorSelectMessage(category, marking, slot));
+        SendPredictedMessage(new MagicMirrorSelectMessage(category, marking, slot));
     }
 
     private void ChangeColor(MagicMirrorCategory category, Marking marking, int slot)

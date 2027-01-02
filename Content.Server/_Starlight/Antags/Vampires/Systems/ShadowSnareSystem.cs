@@ -59,11 +59,12 @@ public sealed partial class ShadowSnareSystem : EntitySystem
         var ensnareEnt = Spawn(component.EnsnarePrototype, Transform(target).Coordinates);
         if (TryComp<EnsnaringComponent>(ensnareEnt, out var ensnaring))
         {
-            ensnaring.WalkSpeed = component.WalkSpeed;
-            ensnaring.SprintSpeed = component.SprintSpeed;
-            ensnaring.FreeTime = component.FreeTime;
-            ensnaring.BreakoutTime = component.BreakoutTime;
-            _ensnare.TryEnsnare(target, ensnareEnt, ensnaring);
+            _ensnare.TryEnsnare(target,
+                (ensnareEnt, ensnaring),
+                component.WalkSpeed,
+                component.SprintSpeed,
+                component.FreeTime,
+                component.BreakoutTime);
         }
 
         // Play trigger sound

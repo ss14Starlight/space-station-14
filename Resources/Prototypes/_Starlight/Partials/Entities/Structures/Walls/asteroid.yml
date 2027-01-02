@@ -3,3 +3,7 @@
   components:
   - type: Explosive
     adminLogImpact: Medium
+
+- type: !PartialOnly entity
+  id: WallRockSnow
+  name: loose ice wall

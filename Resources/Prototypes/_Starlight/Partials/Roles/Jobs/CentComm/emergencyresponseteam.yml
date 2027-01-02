@@ -273,7 +273,7 @@
   id: ERTSecurityGearArmedRifle
   equipment:
     back: !Remove
-    suitstorage: PortableRecharger
+    suitstorage: !Remove
     pocket1: LoadoutRadioERTSec
     pocket2: WeaponPistolPDW9
   inhand: !Remove

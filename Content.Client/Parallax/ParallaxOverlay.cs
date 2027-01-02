@@ -69,7 +69,7 @@ public sealed partial class ParallaxOverlay : Overlay
             && !_entManager.HasComponent<MapLightComponent>(_mapSystem.GetMapOrInvalid(args.MapId));
         // Starlight-end
         var layers = _parallax.GetParallaxLayers(args.MapId);
-        var realTime = (float)_timing.RealTime.TotalSeconds;
+        var realTime = HoldStill ? 0f : (float)_timing.RealTime.TotalSeconds; // Starlight-edit
 
         foreach (var layer in layers)
             Render(position, worldHandle, layer, realTime, args);

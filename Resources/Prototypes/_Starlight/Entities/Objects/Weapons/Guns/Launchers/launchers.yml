@@ -193,3 +193,121 @@
     - type: Construction
       graph: GrappleGunImprovised
       node: ImprovisedGrappleGun
+
+
+- type: entity
+  parent: [BaseItem, BaseMajorContraband ]
+  id: WeaponMakeshiftSlicer
+  name: slicer
+  description: A makeshift saw blade launcher for when you need to deal with really big pests. What it lacks in accuracy it makes up for in laceration.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/slicer.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/slicer.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: MultiHandedItem
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: true
+  - type: Item
+    size: Ginormous
+  - type: ClothingSpeedModifier
+    walkModifier: .8
+    sprintModifier: .8
+  - type: HeldSpeedModifier
+    walkModifier: .8
+    sprintModifier: .8
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 1
+    projectileSpeed: 30
+    maxAngle: 35
+    minAngle: 10
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/magnetic_shot.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty_beep.ogg
+  - type: BallisticAmmoInteractLoader
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - SawBlade
+    capacity: 10
+    soundInsert:
+      path: /Audio/_Starlight/Weapons/Guns/MagIn/tile_load.ogg # Starlight, can't use NC sounds
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: StaticPrice
+    price: 500
+  - type: Construction
+    graph: WeaponSlicerGraph
+    node: slicer
+
+- type: entity
+  parent: [BaseItem, BaseMajorContraband, BaseGunWieldable]
+  id: WeaponScienceCrossbow
+  name: science crossbow
+  description: An ingenious heavy crossbow that uses magnetic forces to heat and propel metal rods at high speed.
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/crossbow.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _Starlight/Objects/Weapons/Guns/Launchers/crossbow.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Item
+    size: Large
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 0.6
+    maxAngle: 10
+    minAngle: 0
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+  - type: BallisticAmmoInteractLoader
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - RebarAmmo
+    capacity: 1
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/energycrossbow_reload.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: StaticPrice
+    price: 1500
+  - type: GunRequiresWield
+  - type: Construction
+    graph: WeaponSciCrossbowGraph
+    node: crossbow

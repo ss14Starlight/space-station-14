@@ -38,7 +38,7 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
     [Dependency] private StunSystem _stun = default!;
     [Dependency] private ActionGrantSystem _actionGrant = default!;
 
-    private readonly Color _messageColor = Color.FromSrgb(new Color(201, 22, 94));
+    private readonly Color _messageColor = new(201, 22, 94);
 
     public override void Initialize()
     {

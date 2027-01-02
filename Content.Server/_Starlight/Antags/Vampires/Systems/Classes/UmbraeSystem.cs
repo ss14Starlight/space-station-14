@@ -186,11 +186,16 @@ public sealed partial class UmbraeSystem : EntitySystem
             || !_transform.GetGrid(target).HasValue)
             return;
 
-        if (!_vampire.IsValidTile(target)
-            || (!comp.FullPower
-                && !_interaction.InRangeUnobstructed(uid, target, range: 100, collisionMask: CollisionGroup.Impassable, popup: false)))
+        if (!_vampire.IsValidTile(target, ignorePassable: true))
         {
             _popup.PopupEntity(Loc.GetString("action-vampire-dark-passage-wrong-place"), uid, uid);
+            return;
+        }
+
+        if (!comp.FullPower
+            && !_interaction.InRangeUnobstructed(uid, target, range: 100, collisionMask: CollisionGroup.Impassable, popup: false))
+        {
+            _popup.PopupEntity(Loc.GetString("action-vampire-dark-passage-no-line-of-sight"), uid, uid);
             return;
         }
 
@@ -225,11 +230,8 @@ public sealed partial class UmbraeSystem : EntitySystem
             if (ent == uid)
                 continue;
 
-            if (TryComp<PoweredLightComponent>(ent, out var light))
-            {
-                _poweredLightSystem.TryDestroyBulb(ent, light);
+            if (TryComp<PoweredLightComponent>(ent, out var light) && _poweredLightSystem.TryDestroyBulb(ent, light))
                 count++;
-            }
         }
 
         _popup.PopupEntity(Loc.GetString("action-vampire-extinguish-activated", ("count", count)), uid, uid);
@@ -428,15 +430,13 @@ public sealed partial class UmbraeSystem : EntitySystem
         if (umbrae.SpawnedShadowAnchorBeacon != null && Exists(umbrae.SpawnedShadowAnchorBeacon))
         {
             ReturnToShadowAnchor(uid, umbrae);
+            args.Cooldown = null;
             args.Handled = true;
             return;
         }
 
         if (umbrae.ShadowAnchorPlacementInProgress)
-        {
-            args.Handled = true;
             return;
-        }
 
         if (!TryComp<VampireActionComponent>(args.Action.Owner, out var vac))
             return;
@@ -473,6 +473,7 @@ public sealed partial class UmbraeSystem : EntitySystem
             return;
         }
 
+        args.Cooldown = args.PlaceDelay;
         args.Handled = true;
     }
 
@@ -502,7 +503,7 @@ public sealed partial class UmbraeSystem : EntitySystem
         umbrae.ShadowAnchorAutoReturnTime = _timing.CurTime + args.AutoReturnDelay;
         Dirty(uid, umbrae);
 
-        _popup.PopupEntity(Loc.GetString("action-vampire-shadow-anchor-installed"), uid, uid);
+        _popup.PopupEntity(Loc.GetString("action-vampire-shadow-anchor-installed", ("seconds", (int) args.AutoReturnDelay.TotalSeconds)), uid, uid);
     }
 
     private void ProcessShadowAnchorAutoReturns(TimeSpan now)

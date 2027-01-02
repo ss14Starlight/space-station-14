@@ -56,7 +56,7 @@ internal sealed partial class ConstructionMenuPresenter
 
         try
         {
-            var file = await _fileDialogManager.SaveFile(TemplateFilters);
+            var file = await _fileDialogManager.SaveFile(TemplateFilters, appendExtension: true);
 
             if (file is not { } save)
                 return;

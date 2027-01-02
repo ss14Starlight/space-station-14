@@ -80,6 +80,7 @@ public sealed partial class ChannelFilterPopup : Popup
         AutoFillCheckBox.Pressed = _cfg.GetCVar(CCVars.ChatAutoFillHighlights);
         AutoFillCheckBox.OnToggled += OnAutoFillToggled;
         _cfg.OnValueChanged(CCVars.ChatAutoFillHighlights, OnAutoFillCVarChanged);
+        InitializeHighlightPing();
         // Starlight end
 
         // Starlight start
@@ -100,6 +101,7 @@ public sealed partial class ChannelFilterPopup : Popup
         if (!disposing) return;
 
         _cfg.UnsubValueChanged(CCVars.ChatAutoFillHighlights, OnAutoFillCVarChanged);
+        ShutdownHighlightPing();
     }
 
     /// <summary>

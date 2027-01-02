@@ -65,6 +65,7 @@ public sealed partial class SLMoverController : SharedMoverController
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private EntityQuery<ShuttleComponent> _shuttleQuery = default!;
 
     private HandleMobMovementJob _handleMobMovementJob;
 
@@ -671,7 +672,6 @@ public sealed partial class SLMoverController : SharedMoverController
 
         // We just mark off their movement and the shuttle itself does its own movement
         var activePilotQuery = EntityQueryEnumerator<PilotComponent>();
-        var shuttleQuery = GetEntityQuery<ShuttleComponent>();
         while (activePilotQuery.MoveNext(out var uid, out var pilot))
         {
             var consoleEnt = pilot.Console;
@@ -687,7 +687,7 @@ public sealed partial class SLMoverController : SharedMoverController
             var gridId = xform.GridUid;
             // This tries to see if the grid is a shuttle and if the console should work.
             if (!TryComp<MapGridComponent>(gridId, out var _) ||
-                !shuttleQuery.TryGetComponent(gridId, out var shuttleComponent) ||
+                !_shuttleQuery.TryGetComponent(gridId, out var shuttleComponent) ||
                 !shuttleComponent.Enabled)
                 continue;
 
@@ -713,13 +713,12 @@ public sealed partial class SLMoverController : SharedMoverController
 
         // Collate all of the linear / angular velocites for a shuttle
         // then do the movement input once for it.
-        var xformQuery = GetEntityQuery<TransformComponent>();
         foreach (var (shuttleUid, (shuttle, pilots)) in _shuttlePilots)
         {
             if (Paused(shuttleUid) || CanPilot(shuttleUid) || !TryComp<PhysicsComponent>(shuttleUid, out var body))
                 continue;
 
-            var shuttleNorthAngle = _xformSystem.GetWorldRotation(shuttleUid, xformQuery);
+            var shuttleNorthAngle = _xformSystem.GetWorldRotation(shuttleUid);
 
             // Collate movement linear and angular inputs together
             var linearInput = Vector2.Zero;

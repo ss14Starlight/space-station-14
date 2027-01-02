@@ -19151,19 +19151,16 @@ entities:
   - uid: 2672
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -5.5,37.5
       parent: 1
   - uid: 2673
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -4.5,37.5
       parent: 1
   - uid: 2674
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -3.5,37.5
       parent: 1
   - uid: 2675
@@ -19174,7 +19171,6 @@ entities:
   - uid: 2676
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
       pos: -2.5,37.5
       parent: 1
   - uid: 2677

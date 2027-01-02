@@ -7,25 +7,19 @@ using Content.Shared.Actions;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Implants.Components;
-using Content.Shared.Mind;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.NPC.Systems;
-using Content.Shared.PDA.Ringer;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.UserInterface;
-using Robust.Server.GameObjects;
-using Robust.Shared.Audio;
+using Robust.Shared.Audio; // Starlight
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Statistics;
 using Content.Shared._Starlight.Store.Events;
 using Content.Shared._Starlight.Store.Conditions;
 using Content.Server._Starlight.Revolutionary;
-using Content.Server.GameTicking.Rules;
 
 
 namespace Content.Server.Store.Systems;
@@ -33,18 +27,16 @@ namespace Content.Server.Store.Systems;
 public sealed partial class StoreSystem
 {
     [Dependency] private IAdminLogManager _admin = default!;
-    [Dependency] private RoundStatisticsSystem _roundStatistics = default!; // Starlight
-    [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private ActionUpgradeSystem _actionUpgrade = default!;
-    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private StackSystem _stack = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private RoundStatisticsSystem _roundStatistics = default!; // Starlight
     [Dependency] private RevSupplyRiftSystem _revSupplyRift = default!; // Starlight
     [Dependency] private LanguageSystem _languageSystem = default!; //Starlight
-    [Dependency] private NpcFactionSystem _npcFaction = default!;
 
     private void InitializeUi()
     {
@@ -71,110 +63,6 @@ public sealed partial class StoreSystem
             return;
 
         RaiseLocalEvent(entity.Comp.Store.Value, ev);
-    }
-
-    private void OnRefundEntityDeleted(Entity<StoreComponent> ent, ref RefundEntityDeletedEvent args)
-    {
-        ent.Comp.BoughtEntities.Remove(args.Uid);
-    }
-
-    /// <summary>
-    /// Toggles the store Ui open and closed
-    /// </summary>
-    /// <param name="user">the person doing the toggling</param>
-    /// <param name="storeEnt">the store being toggled</param>
-    /// <param name="component"></param>
-    public override void ToggleUi(EntityUid user, EntityUid storeEnt, StoreComponent? component = null, EntityUid? remoteAccess = null, RemoteStoreComponent? remoteComponent = null)
-    {
-        if (!Resolve(storeEnt, ref component))
-            return;
-
-        // Starlight: reject a remote that is missing or pointed at a different store.
-        if (remoteAccess != null && (!Resolve(remoteAccess.Value, ref remoteComponent, false) || remoteComponent.Store != storeEnt))
-            return;
-
-        if (!TryComp<ActorComponent>(user, out var actor))
-            return;
-
-        var uiEntity = remoteAccess ?? storeEnt;
-        if (!_ui.TryToggleUi(uiEntity, StoreUiKey.Key, actor.PlayerSession))
-            return;
-
-        UpdateUserInterface(user, storeEnt, component);
-    }
-
-    /// <summary>
-    /// STARLIGHT: Updates the user interface for a store and refreshes the listings
-    /// </summary>
-    /// <param name="user">The person who if opening the store ui. Listings are filtered based on this.</param>
-    /// <param name="store">The store entity itself</param>
-    /// <param name="component">The store component being refreshed.</param>
-    public override void UpdateUserInterface(EntityUid? user, EntityUid store, StoreComponent? component = null)
-    {
-        if (!Resolve(store, ref component))
-            return;
-
-        // STARLIGHT: Check if a rift has been destroyed and update the listing accordingly
-        // This ensures the rift listing remains unavailable even when the UI is refreshed
-        _revSupplyRift.CheckRiftDestroyedAndUpdateListing((store, component));
-
-        //this is the person who will be passed into logic for all listing filtering.
-        if (user != null) //if we have no "buyer" for this update, then don't update the listings
-        {
-            component.LastAvailableListings = GetAvailableListings(component.AccountOwner ?? user.Value, store, component)
-                .ToHashSet();
-        }
-
-        //dictionary for all currencies, including 0 values for currencies on the whitelist
-        Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> allCurrency = new();
-        foreach (var supported in component.CurrencyWhitelist)
-        {
-            allCurrency.Add(supported, FixedPoint2.Zero);
-
-            if (component.Balance.TryGetValue(supported, out var value))
-                allCurrency[supported] = value;
-        }
-
-        // TODO: if multiple users are supposed to be able to interact with a single BUI & see different
-        // stores/listings, this needs to use session specific BUI states.
-
-        // only tell operatives to lock their uplink if it can be locked
-        var showFooter = HasComp<RingerUplinkComponent>(store) || RemoteHasRinger(store);
-
-        var state = new StoreUpdateState(component.LastAvailableListings, allCurrency, showFooter, component.RefundAllowed, component.Grid); // Starlight
-        _ui.SetUiState(store, StoreUiKey.Key, state);
-        UpdateRemoteStores(store, state);
-    }
-
-    /// <summary>
-    /// Pushes a store state to remotes that currently have the store UI open.
-    /// </summary>
-    public override void UpdateRemoteStores(EntityUid store, StoreUpdateState state)
-    {
-        var query = EntityQueryEnumerator<RemoteStoreComponent, UserInterfaceComponent>();
-        while (query.MoveNext(out var uid, out var remote, out var ui))
-        {
-            if (remote.Store != store)
-                continue;
-
-            // Starlight: closed remotes do not need a state push.
-            if (!_ui.IsUiOpen((uid, ui), StoreUiKey.Key))
-                continue;
-
-            _ui.SetUiState((uid, ui), StoreUiKey.Key, state);
-        }
-    }
-
-    private bool RemoteHasRinger(EntityUid store)
-    {
-        var query = EntityQueryEnumerator<RemoteStoreComponent, RingerUplinkComponent>();
-        while (query.MoveNext(out _, out var remote, out _))
-        {
-            if (remote.Store == store)
-                return true;
-        }
-
-        return false;
     }
 
     private void OnRequestUpdate(EntityUid uid, StoreComponent component, StoreRequestUpdateInterfaceMessage args)
@@ -252,11 +140,18 @@ public sealed partial class StoreSystem
             component.BalanceSpent[currency] += amount;
         }
 
+        //apply components
+        if (listing.ProductComponents != null)
+        {
+            if (Proto.Resolve(listing.ProductComponents, out var productComponentsEntity))
+                EntityManager.AddComponents(buyer, productComponentsEntity.Components);
+        }
+
         //spawn entity
         if (listing.ProductEntity != null)
         {
             var product = Spawn(listing.ProductEntity, Transform(buyer).Coordinates);
-            LinkPurchasedRemotes(uid, product);
+            LinkPurchasedRemotes(uid, product); // Starlight-edit
             _hands.PickupOrDrop(buyer, product);
 
             HandleRefundComp(uid, component, product);
@@ -279,7 +174,7 @@ public sealed partial class StoreSystem
             EntityUid? actionId;
             // I guess we just allow duplicate actions?
             // Allow duplicate actions and just have a single list buy for the buy-once ones.
-            if (listing.ApplyToMob || !_mind.TryGetMind(buyer, out var mind, out _))
+            if (listing.ApplyToMob || !Mind.TryGetMind(buyer, out var mind, out _))
                 actionId = _actions.AddAction(buyer, listing.ProductAction);
             else
                 actionId = _actionContainer.AddAction(mind, listing.ProductAction);
@@ -346,7 +241,7 @@ public sealed partial class StoreSystem
 
         //log dat shit.
         // Starlight: Get the resolved name without any placeholders
-        var resolvedName = ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto);
+        var resolvedName = ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, Proto);
 
         // Remove any stock count or "Out of Stock" text for the log
         if (resolvedName.Contains(" ("))
@@ -426,37 +321,6 @@ public sealed partial class StoreSystem
     }
 
     /// <summary>
-    /// Updates all USSP uplink UIs to ensure they show the latest stock counts and last purchaser information.
-    /// </summary>
-    public void UpdateAllUSSPUplinkUIs()
-    {
-        foreach (var uid in EntityManager.System<RevolutionaryRuleSystem>().EnumerateHeadStores())
-        {
-            if (!TryComp<StoreComponent>(uid, out var storeComp))
-                continue;
-
-            var buyer = storeComp.AccountOwner ?? uid;
-            UpdateUserInterface(buyer, uid, storeComp);
-        }
-    }
-
-    /// <summary>
-    /// Purchased radios and implanter contents are windows onto the store that sold them.
-    /// </summary>
-    private void LinkPurchasedRemotes(EntityUid store, EntityUid product)
-    {
-        if (TryComp<RemoteStoreComponent>(product, out var remote))
-            SetRemoteStore(product, store);
-
-        if (!TryComp(product, out TransformComponent? xform))
-            return;
-
-        var children = xform.ChildEnumerator;
-        while (children.MoveNext(out var child))
-            LinkPurchasedRemotes(store, child);
-    }
-
-    /// <summary>
     /// Handles dispensing the currency you requested to be withdrawn.
     /// </summary>
     /// <remarks>
@@ -473,7 +337,7 @@ public sealed partial class StoreSystem
             return;
 
         //make sure a malicious client didn't send us random shit
-        if (!_proto.TryIndex<CurrencyPrototype>(msg.Currency, out var proto))
+        if (!Proto.TryIndex<CurrencyPrototype>(msg.Currency, out var proto))
             return;
 
         //we need an actually valid entity to spawn. This check has been done earlier, but just in case.
