@@ -198,3 +198,10 @@
   license: "CC0-1.0"
   copyright: "Starlight: low-passed and softened from congusbongus's 'Footsteps on different surfaces' gravel set (derived from Gravel Footsteps pack by Ali_6868)."
   source: "https://freesound.org/people/Ali_6868/packs/21608/"
+
+- files:
+  - suitmarching1.ogg
+  - suitmarching2.ogg
+  license: "CC0-1.0"
+  copyright: "Starlight: cut down, noise reduced, treble-boosted, normalised, and compressed from stib's 'marching-concrete-loop' (derived from 'boot steps on concrete foley' by fedsmoker and 'footsteps on concrete' by MAJ061785)"
+  source: "https://freesound.org/people/stib/sounds/240732/"

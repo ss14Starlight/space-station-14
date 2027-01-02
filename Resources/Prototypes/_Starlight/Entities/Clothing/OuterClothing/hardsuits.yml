@@ -309,6 +309,12 @@
         params:
           volume: -2
           variation: 0.08
+    - type: FootstepModifier
+      footstepSoundCollection:
+        collection: SuitMarching
+        params:
+          volume: -6
+          variation: 0.1
     - type: ToggleableClothing
       clothingPrototype: ClothingHeadHelmetHardsuitSovietMarine
     - type: Tag
@@ -1236,7 +1242,11 @@
           Caustic: 0
       staminaModifier: 0.0
     - type: FootstepModifier
-      footstepSoundCollection: null
+      footstepSoundCollection:
+        collection: SuitMarching
+        params:
+          volume: -6
+          variation: 0.1
     - type: FootstepLayer
       sound:
         collection: FootstepLayerHeavy
@@ -1535,6 +1545,18 @@
     walkModifier: 0.6
     sprintModifier: 0.6
   - type: HeldSpeedModifier
+  - type: FootstepLayer
+    sound:
+      collection: FootstepLayerHeavy
+      params:
+        volume: -2
+        variation: 0.08
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: SuitMarching
+      params:
+        volume: -6
+        variation: 0.1
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLossPrevention
   - type: Tag
