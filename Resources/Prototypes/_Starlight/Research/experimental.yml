@@ -26,6 +26,7 @@
   cost: 7000
   recipeUnlocks:
     - StationAIStandardCircuitBoard
+    - NTDefaultCircuitBoard
     - AsimovCircuitBoard
     - CorporateCircuitBoard
     - CommandmentCircuitBoard
