@@ -1,5 +1,6 @@
 - type: trait
   id: ForeignerLight
+  applyOnAntag: true
   name: trait-language-foreigner-light-name
   description: trait-language-foreigner-light-desc
   category: LanguageTraits
@@ -20,6 +21,7 @@
 
 - type: trait
   id: Foreigner
+  applyOnAntag: true
   name: trait-language-foreigner-name
   description: trait-language-foreigner-desc
   category: LanguageTraits
@@ -39,6 +41,7 @@
 
 - type: trait
   id: Xenosocialized
+  applyOnAntag: true
   name: trait-language-xenosocialized-name
   description: trait-language-xenosocialized-desc
   category: LanguageTraits
@@ -69,6 +72,7 @@
 
 - type: trait
   id: SignLanguage
+  applyOnAntag: true
   name: trait-language-signlanguage-name
   description: trait-language-signlanguage-desc
   category: LanguageTraits
@@ -86,6 +90,7 @@
 
 - type: trait
   id: ClassicalSignLanguage
+  applyOnAntag: true
   name: trait-language-classicalsign-name
   description: trait-language-classicalsign-desc
   category: LanguageTraits
@@ -104,6 +109,7 @@
 
 - type: trait
   id: Classical
+  applyOnAntag: true
   name: trait-language-classical-name
   description: trait-language-classical-desc
   category: LanguageTraits
@@ -121,6 +127,7 @@
 
 - type: trait
   id: CygniStandard
+  applyOnAntag: true
   name: trait-language-cygnistandard-name
   description: trait-language-cygnistandard-desc
   category: LanguageTraits
@@ -138,6 +145,7 @@
 
 - type: trait
   id: Felyaic
+  applyOnAntag: true
   name: trait-language-felyaic-name
   description: trait-language-felyaic-desc
   category: LanguageTraits
@@ -162,6 +170,7 @@
 
 - type: trait
   id: Nekomimetic
+  applyOnAntag: true
   name: trait-language-nekomimetic-name
   description: trait-language-nekomimetic-desc
   category: LanguageTraits
@@ -186,6 +195,7 @@
 
 - type: trait
   id: Canilunzt
+  applyOnAntag: true
   name: trait-language-canilunzt-name
   description: trait-language-canilunzt-desc
   category: LanguageTraits
@@ -211,6 +221,7 @@
 
 - type: trait
   id: Scratch
+  applyOnAntag: true
   name: trait-language-scratch-name
   description: trait-language-scratch-desc
   category: LanguageTraits
@@ -236,6 +247,7 @@
 
 - type: trait
   id: Aielic
+  applyOnAntag: true
   name: trait-language-aielic-name
   description: trait-language-aielic-desc
   category: LanguageTraits
@@ -258,6 +270,7 @@
 
 - type: trait
   id: Grumbakul
+  applyOnAntag: true
   name: trait-language-grumbakul-name
   description: trait-language-grumbakul-desc
   category: LanguageTraits
@@ -281,6 +294,7 @@
 
 - type: trait
   id: SolCommon
+  applyOnAntag: true
   name: trait-language-solcommon-name
   description: trait-language-solcommon-desc
   category: LanguageTraits
@@ -304,6 +318,7 @@
 
 - type: trait
   id: VoxPidgin
+  applyOnAntag: true
   name: trait-language-voxpidgin-name
   description: trait-language-voxpidgin-desc
   category: LanguageTraits
@@ -327,6 +342,7 @@
 
 - type: trait
   id: Draconic
+  applyOnAntag: true
   name: trait-language-draconic-name
   description: trait-language-draconic-desc
   category: LanguageTraits
@@ -355,6 +371,7 @@
 
 - type: trait
   id: Marish
+  applyOnAntag: true
   name: trait-language-marish-name
   description: trait-language-marish-desc
   category: LanguageTraits
@@ -378,6 +395,7 @@
 
 - type: trait
   id: Bubblish
+  applyOnAntag: true
   name: trait-language-bubblish-name
   description: trait-language-bubblish-desc
   category: LanguageTraits
@@ -401,6 +419,7 @@
 
 - type: trait
   id: Terrum
+  applyOnAntag: true
   name: trait-language-terrum-name
   description: trait-language-terrum-desc
   category: LanguageTraits
@@ -424,6 +443,7 @@
 
 - type: trait
   id: Sylvan
+  applyOnAntag: true
   name: trait-language-sylvan-name
   description: trait-language-sylvan-desc
   category: LanguageTraits
@@ -451,6 +471,7 @@
 
 - type: trait
   id: Moffic
+  applyOnAntag: true
   name: trait-language-moffic-name
   description: trait-language-moffic-desc
   category: LanguageTraits
@@ -475,6 +496,7 @@
 
 - type: trait
   id: Thaveyan
+  applyOnAntag: true
   name: trait-language-thaveyan-name
   description: trait-language-thaveyan-desc
   category: LanguageTraits
@@ -498,6 +520,7 @@
 
 - type: trait
   id: Lagomorphian
+  applyOnAntag: true
   name: trait-language-lagomorphian-name
   description: trait-language-lagomorphian-desc
   category: LanguageTraits
@@ -521,6 +544,7 @@
 
 - type: trait
   id: Squeakish
+  applyOnAntag: true
   name: trait-language-squeakish-name
   description: trait-language-squeakish-desc
   category: LanguageTraits
@@ -543,6 +567,7 @@
 
 - type: trait
   id: NexusIntegrated
+  applyOnAntag: true
   name: trait-language-nexusintegrated-name
   description: trait-language-nexusintegrated-desc
   category: LanguageTraits
@@ -567,6 +592,7 @@
 # Rare species, even rarer languages // Should cost: 3
 - type: trait
   id: Phibia
+  applyOnAntag: true
   name: trait-language-phibia-name
   description: trait-language-phibia-desc
   category: LanguageTraits
@@ -586,6 +612,7 @@
 
 - type: trait
   id: Vespic
+  applyOnAntag: true
   name: trait-language-vespic-name
   description: trait-language-vespic-desc
   category: LanguageTraits
