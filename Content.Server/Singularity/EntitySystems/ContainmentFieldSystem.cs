@@ -44,7 +44,24 @@ public sealed partial class ContainmentFieldSystem : EntitySystem
 
     private void HandleEventHorizon(EntityUid uid, ContainmentFieldComponent component, ref EventHorizonAttemptConsumeEntityEvent args)
     {
-        if(!args.Cancelled && !args.EventHorizon.CanBreachContainment)
+        // Starlight - start
+        if (args.Cancelled)
+            return;
+
+        if (!args.EventHorizon.CanBreachContainment)
+        {
             args.Cancelled = true;
+            return;
+        }
+
+        if (component.GeneratorUid is not { Valid: true } generatorUid)
+            return;
+
+        if (!TryComp<ContainmentFieldGeneratorComponent>(generatorUid, out var generator))
+            return;
+
+        if (generator.IsConnected && generator.PowerBuffer * 2 >= ContainmentFieldGeneratorComponent.MaxPowerBuffer)
+            args.Cancelled = true;
+        // Starlight - end
     }
 }

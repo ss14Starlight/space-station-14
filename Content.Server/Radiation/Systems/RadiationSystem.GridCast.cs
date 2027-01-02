@@ -33,7 +33,16 @@ public partial class RadiationSystem
 
         UpdatePositions(); // Update positions if out of sync.
 
-        var sourcesCount = _sourceDataMap.Count;
+        // Starlight - start
+        _activeSourceDataMap.Clear();
+        foreach (var (uid, source) in _sourceDataMap)
+        {
+            if (ShouldProcessSourceThisTick(uid, source.Entity.Comp1))
+                _activeSourceDataMap.Add(uid, source);
+        }
+        // Starlight - end
+
+        var sourcesCount = _activeSourceDataMap.Count; // Starlight
         if (_activeReceivers.Count == 0 || sourcesCount == 0)
         {
             // ensure that all active radiation receivers have their radiation reset to zero when there are no radiation sources available
@@ -53,7 +62,7 @@ public partial class RadiationSystem
         {
             System = this,
             SourceTree = _sourceTree,
-            SourceDataMap = _sourceDataMap,
+            SourceDataMap = _activeSourceDataMap, // Starlight
             Destinations = _activeReceivers,
             Results = results,
             DebugRays = debugRays,

@@ -79,6 +79,7 @@ namespace Content.Client.Singularity
                 _positions[_count] = tempCoords;
                 _intensities[_count] = distortion.Intensity;
                 _falloffPowers[_count] = distortion.FalloffPower;
+                _distortionDirections[_count] = distortion.InvertDistortion ? -1f : 1f; // Starlight
                 _count++;
 
                 if (_count == MaxCount)
@@ -98,6 +99,7 @@ namespace Content.Client.Singularity
             _shader?.SetParameter("position", _positions);
             _shader?.SetParameter("intensity", _intensities);
             _shader?.SetParameter("falloffPower", _falloffPowers);
+            _shader?.SetParameter("distortionDirection", _distortionDirections); // Starlight
             _shader?.SetParameter("SCREEN_TEXTURE", ScreenTexture);
 
             var worldHandle = args.WorldHandle;
@@ -146,7 +148,7 @@ namespace Content.Client.Singularity
                 if (deformation > 0.8)
                     deformation = MathF.Pow(deformation, 0.3f);
 
-                finalCoords -= delta * deformation;
+                finalCoords -= delta * deformation * _distortionDirections[i]; // Starlight
             }
 
             finalCoords.X -= MathF.Floor(finalCoords.X / (args.Viewport.Size.X * 2)) * args.Viewport.Size.X * 2; // Manually handle the wrapping reflection behaviour used by the viewport texture.

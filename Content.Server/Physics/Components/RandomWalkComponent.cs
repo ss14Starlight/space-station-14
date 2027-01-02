@@ -71,6 +71,6 @@ public sealed partial class RandomWalkComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     [Access(typeof(RandomWalkController))]
     public TimeSpan NextStepTime { get; internal set; } = default!;
-
     #endregion Update Timing
+
 }

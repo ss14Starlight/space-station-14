@@ -26,12 +26,12 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     /// <summary>
     /// The amount of energy singulos accumulate when they eat a tile.
     /// </summary>
-    public const float BaseTileEnergy = 1f;
+    public const float BaseTileEnergy = 3f; // Starlight
 
     /// <summary>
     /// The amount of energy singulos accumulate when they eat an entity.
     /// </summary>
-    public const float BaseEntityEnergy = 1f;
+    public const float BaseEntityEnergy = 2f; // Starlight: doubled to account for half ejection.
 
     public override void Initialize()
     {
@@ -69,6 +69,7 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
         var query = EntityQueryEnumerator<SingularityComponent>();
         while (query.MoveNext(out var uid, out var singularity))
         {
+            UpdateEnergyDrain(uid, singularity); // Starlight
             AdjustEnergy(uid, -singularity.EnergyDrain * frameTime, singularity: singularity);
         }
     }
@@ -149,6 +150,7 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
 
         comp.AmbientSoundStream = _audio.PlayPvs(comp.AmbientSound, uid)?.Entity;
         UpdateSingularityLevel(uid, comp);
+        _whiteHole.EnsureWhiteHoleForSingularity((uid, comp)); // Starlight
     }
 
     /// <summary>
@@ -206,11 +208,13 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     /// <param name="args">The event arguments.</param>
     public void OnConsumedEntity(EntityUid uid, SingularityComponent comp, ref EntityConsumedByEventHorizonEvent args)
     {
+        _whiteHole.EjectConsumedEntity((uid, comp), args.Entity); // Starlight
+
         // Don't double count singulo food
         if (HasComp<SinguloFoodComponent>(args.Entity))
             return;
 
-        AdjustEnergy(uid, BaseEntityEnergy, singularity: comp);
+        AdjustEnergy(uid, GetConsumedEntityEnergy(args.Entity), singularity: comp); // Starlight
     }
 
     /// <summary>
@@ -265,16 +269,22 @@ public sealed partial class SingularitySystem : SharedSingularitySystem
     /// <param name="args">The event arguments.</param>
     public void UpdateEnergyDrain(EntityUid uid, SingularityComponent comp, SingularityLevelChangedEvent args)
     {
-        comp.EnergyDrain = args.NewValue switch
-        {
-            6 => 0,
-            5 => 0,
-            4 => 20,
-            3 => 10,
-            2 => 5,
-            1 => 1,
-            _ => 0
-        };
+        // Starlight - start
+        UpdateEnergyDrain(uid, comp);
+        if (!TryComp<EventHorizonComponent>(uid, out var eventHorizon))
+            return;
+
+        var sizeFraction = Math.Clamp(
+            (args.NewValue - 1f) / (MaxSingularityLevel - 1f),
+            0f,
+            1f);
+        var consumePeriod = MinimumConsumePeriodSeconds +
+                            (MaximumConsumePeriodSeconds - MinimumConsumePeriodSeconds) * sizeFraction;
+        _eventHorizon.SetConsumePeriod(
+            (uid, eventHorizon),
+            TimeSpan.FromSeconds(consumePeriod),
+            updateImmediately: false);
+        // Starlight - end
     }
 
     /// <summary>

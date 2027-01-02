@@ -2,6 +2,7 @@ using System;
 using Content.Server._Starlight.Utility;
 using Content.Server._Starlight.Utility.Events;
 using Content.Shared.Singularity.Components;
+using Robust.Shared.GameObjects;
 
 // ReSharper disable CheckNamespace
 namespace Content.Server.Singularity.EntitySystems;

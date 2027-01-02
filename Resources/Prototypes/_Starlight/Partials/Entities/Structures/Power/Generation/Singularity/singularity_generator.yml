@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: SingularityGenerator
+  components:
+  - type: SingularityGenerator
+    spawnId: SingularityEngineGenerated

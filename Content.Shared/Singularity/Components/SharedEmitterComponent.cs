@@ -12,11 +12,6 @@ public sealed partial class EmitterComponent : Component
 {
     public CancellationTokenSource? TimerCancel;
 
-    // whether the power switch is in "on"
-    [ViewVariables] public bool IsOn;
-    // Whether the power switch is on AND the machine has enough power (so is actively firing)
-    [ViewVariables] public bool IsPowered;
-
     /// <summary>
     /// counts the number of consecutive shots fired.
     /// </summary>
@@ -29,6 +24,9 @@ public sealed partial class EmitterComponent : Component
     [DataField, AutoNetworkedField]
     public EntProtoId BoltType = "EmitterBolt";
 
+    /// <summary>
+    /// Entity types that may be selected as the emitter's projectile.
+    /// </summary>
     [DataField]
     public List<EntProtoId> SelectableTypes = new();
 
