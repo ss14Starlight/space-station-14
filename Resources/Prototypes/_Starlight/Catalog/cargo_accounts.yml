@@ -1,0 +1,12 @@
+- type: cargoAccount
+  id: ITG
+  name: cargo-account-itg-name
+  code: cargo-account-itg-code
+  color: "#43b6a8"
+  radioChannel: Supply
+  acquisitionSlip: PaperAcquisitionSlipCargo
+  tamperSealName: tamper-seal-account-name-itg
+  tamperSealColor: "#43b6a8"
+  tamperSealAccesses:
+    - allOf: [ "Salvage" ]
+      noneOf: [ "Borg" ]

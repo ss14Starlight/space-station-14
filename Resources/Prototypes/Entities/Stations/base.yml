@@ -18,6 +18,7 @@
         Science: [ ]
         Security: [ ]
         Service: [ ]
+        ITG: [ ] # Starlight
     - type: StationCargoBountyDatabase
 
 - type: entity
