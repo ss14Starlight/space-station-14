@@ -848,6 +848,12 @@
     - VinylCathode
 
 - type: loadout
+  id: DiskWavelengthSpectre
+  storage:
+    back:
+    - VinylWavelengthSpectre
+
+- type: loadout
   id: DiskHitEm
   storage:
     back:
