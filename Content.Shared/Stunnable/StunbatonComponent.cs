@@ -30,8 +30,5 @@ public sealed partial class StunbatonComponent : Component
     [DataField]
     public TimeSpan BashDelay = TimeSpan.FromSeconds(1);
 
-    [AutoNetworkedField, AutoPausedField]
-    public TimeSpan LastBashTime = TimeSpan.FromSeconds(0);
-
     #endregion
 }

@@ -15,10 +15,12 @@ using Content.Shared.CombatMode;
 using Content.Shared.Interaction;
 using Content.Shared.Tag;
 using Robust.Shared.Containers;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Timing;
 using Content.Shared._Starlight.Stunnable;
 using Robust.Shared.Prototypes;
+using Content.Shared.Timing;
+using Content.Shared.Weapons.Melee;
 
 namespace Content.Server.Stunnable.Systems
 {
@@ -31,18 +33,20 @@ namespace Content.Server.Stunnable.Systems
         #region Starlight
         [Dependency] private PowerCellSystem _powerCell = default!;
         [Dependency] private SharedCombatModeSystem _combatMode = default!;
-        [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private UseDelaySystem _useDelay = default!;
         private static readonly ProtoId<TagPrototype> _shieldTag = "Shield";
+        private const string ShieldBashDelayId = "ShieldBash";
+        private static readonly TimeSpan _defaultShieldBashDelay = TimeSpan.FromSeconds(1);
         #endregion
 
         public override void Initialize()
         {
             base.Initialize();
 
-            SubscribeLocalEvent<StunbatonComponent, AfterInteractEvent>(OnStunbatonAfterInteract); // Starlight-edit
+            SubscribeLocalEvent<MeleeWeaponComponent, AfterInteractEvent>(OnMeleeWeaponAfterInteract);
             SubscribeLocalEvent<StunbatonComponent, ExaminedEvent>(OnExamined);
             SubscribeLocalEvent<StunbatonComponent, SolutionChangedEvent>(OnSolutionChange);
             SubscribeLocalEvent<StunbatonComponent, StaminaDamageOnHitAttemptEvent>(OnStaminaHitAttempt);
@@ -53,44 +57,44 @@ namespace Content.Server.Stunnable.Systems
 
 
         // 🌟Starlight🌟 start
-        private void OnStunbatonAfterInteract(Entity<StunbatonComponent> entity, ref AfterInteractEvent args) // Handle special interaction when using stunbaton on a riot shield
+        private void OnMeleeWeaponAfterInteract(Entity<MeleeWeaponComponent> entity, ref AfterInteractEvent args)
         {
-            // Only handle interaction if stunbaton is the used item
+            // Only handle interaction if a melee weapon is the used item.
             if (args.Used != entity.Owner)
                 return;
 
-            if (args.Target == null || args.Target == entity.Owner) // Prevent interaction if no target or if user is clicking on themselves
+            if (args.Target == null || args.Target == entity.Owner)
                 return;
 
             var target = args.Target.Value;
-            // Check if target has the Shield tag
             if (!_tagSystem.HasTag(target, _shieldTag))
                 return;
 
-            // Check if user is NOT in combat mode
             if (_combatMode.IsInCombatMode(args.User))
                 return;
 
-            // Check cooldown (3 second delay between interactions)
-            if (_gameTiming.CurTime - entity.Comp.LastBashTime < entity.Comp.BashDelay)
+            if (TryComp(entity.Owner, out
+            StunbatonComponent? stunbaton) && !stunbaton.ShieldBash)
                 return;
 
-            // Check if shield is held in one of the user's hands by comparing transforms
-            // If the shield is held, its parent transform should be the user entity
             var shieldTransform = Transform(target);
             if (shieldTransform.ParentUid != args.User)
                 return;
 
-            // Update cooldown in component
-            entity.Comp.LastBashTime = _gameTiming.CurTime;
+            var useDelay = EnsureComp<UseDelayComponent>(entity.Owner);
+            var bashDelay = stunbaton?.BashDelay ?? _defaultShieldBashDelay;
+            _useDelay.SetLength((entity.Owner, useDelay), bashDelay, ShieldBashDelayId);
+            if (_useDelay.IsDelayed((entity.Owner, useDelay), ShieldBashDelayId))
+                return;
+            _useDelay.TryResetDelay((entity.Owner, useDelay), id: ShieldBashDelayId);
 
-            // Display message
             var userName = MetaData(args.User).EntityName;
-            var emoteMessage = Loc.GetString(entity.Comp.ShieldBashMessage, ("entityName", userName));
-            _popup.PopupEntity(emoteMessage, target, args.User);
+            var messageId = stunbaton?.ShieldBashMessage ?? "shield-bash-message";
+            var emoteMessage = Loc.GetString(messageId, ("entityName", userName));
+            _popup.PopupEntity(emoteMessage, target);
 
-            // Play sound effect for all players in vicinity
-            _audio.PlayPvs(entity.Comp.ShieldBashSound, target);
+            var sound = stunbaton?.ShieldBashSound ?? new SoundPathSpecifier("/Audio/_Starlight/Weapons/shieldbash.ogg");
+            _audio.PlayPvs(sound, target);
         }
         // 🌟Starlight🌟 end
 
