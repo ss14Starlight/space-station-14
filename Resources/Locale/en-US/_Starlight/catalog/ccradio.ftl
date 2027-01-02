@@ -22,4 +22,4 @@ cc-radio-category-ballistic-rifle-name = Rifler
 cc-radio-category-ballistic-rifler-description =
     Ballistics based loadout that is meant to be a basic trooper in the group,
     focused on being a manpower asset that has the flexibility of ballistics.
-    Contains a peacekeeper and medical supplies.
+    Contains a peacemaker and medical supplies.
