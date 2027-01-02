@@ -191,7 +191,7 @@
         - 1473619558211260539 # Senior Prototyper
       flags: [ADMIN, DEBUG, FUN, SPAWN, VAREDIT, MAPPING, LOGS, VIEWNOTES, ADMINCHAT, ADMINWHO, NAMECOLOR]
 
-    - name: Playtester # Only gets perms on Delta
+    - name: Playtester
       roles:
         - 1584926805532352513 # Playtester
       flags: [ADMIN, DEBUG, FUN, SPAWN, VAREDIT, ROUND, QUERY, ADMINCHAT, MODERATOR, NAMECOLOR, EXPLOSION]
