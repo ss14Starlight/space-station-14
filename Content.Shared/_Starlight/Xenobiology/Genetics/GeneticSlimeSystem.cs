@@ -100,7 +100,7 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
 
         if (TryComp<MeleeWeaponComponent>(entity, out var melee))
             _audio.PlayPredicted(melee.HitSound, Transform(entity).Coordinates, entity);
-        PredictedQueueDel(produce);
+        QueueDel(produce);
         _hungerSystem.ModifyHunger(entity.Owner, entity.Comp.BiteNutritionGain);
         TrySplit(entity);
         return true;
@@ -178,6 +178,6 @@ public sealed partial class GeneticSlimeSystem : EntitySystem
             }
             _genesSystem.UpdateTraits((split, newGenesComponent));
         }
-        PredictedQueueDel(entity.Owner);
+        QueueDel(entity.Owner);
     }
 }
