@@ -53,7 +53,7 @@
   - type: IconSmooth
     key: BarricadeSteel
   - type: SmoothDamageStages
-    thresholds: [ 50, 100, 150 ]
+    thresholds: [ 35, 70, 100 ]
   - type: ProjectileCover
     blockChance: 0.75
   - type: Damageable
@@ -62,7 +62,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
+        damage: 150
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -187,14 +187,16 @@
   - type: IconSmooth
     key: BarricadeSandbags
   - type: SmoothDamageStages
-    thresholds: [ 35, 70, 105 ]
+    thresholds: [ 50, 100, 150 ]
   - type: ProjectileCover
     blockChance: 0.85
+  - type: Damageable
+    damageModifierSet: SandbagBarrier
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150
+        damage: 200
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
