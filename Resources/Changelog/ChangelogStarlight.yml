@@ -1,18 +1,4 @@
 Entries:
-- author: Johnny
-  changes:
-  - message: (XM-67 "Progeny") DIAGONAL TILES.
-    type: Tweak
-  id: 411549
-  time: '2026-12-21T18:58:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7916
-- author: Johnny
-  changes:
-  - message: (XM-67 "Progeny") The blast doors are actually connected to buttons, so the borgs arent stuck inside of the core.
-    type: Fix
-  id: 411550
-  time: '2026-12-21T18:58:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7916
 - author: Twinkyeater2000
   changes:
   - message: Moved highly destructive syndicate gear to T4 contraband.
@@ -2799,4 +2785,18 @@ Entries:
   id: 411948
   time: '2027-01-02T20:20:06.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8123
+- author: Johnny
+  changes:
+  - message: Sandbags are now stronger.
+    type: Tweak
+  id: 411949
+  time: '2027-01-02T21:34:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8125
+- author: Johnny
+  changes:
+  - message: Metal barricades are now weaker.
+    type: Tweak
+  id: 411950
+  time: '2027-01-02T21:34:33.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8125
 Order: -1
