@@ -90,6 +90,13 @@ namespace Content.Shared.Verbs
         /// </remarks>
         public bool Disabled;
 
+        #region Starlight
+        /// <summary>
+        ///     Whether this is the current choice out of several.
+        /// </summary>
+        public bool Selected;
+        #endregion
+
         /// <summary>
         ///     Optional informative message.
         /// </summary>
