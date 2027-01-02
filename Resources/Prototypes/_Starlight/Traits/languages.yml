@@ -1,5 +1,6 @@
 - type: trait
   id: ForeignerLight
+  priority: 2
   applyOnAntag: true
   name: trait-language-foreigner-light-name
   description: trait-language-foreigner-light-desc
@@ -21,6 +22,7 @@
 
 - type: trait
   id: Foreigner
+  priority: 2
   applyOnAntag: true
   name: trait-language-foreigner-name
   description: trait-language-foreigner-desc
