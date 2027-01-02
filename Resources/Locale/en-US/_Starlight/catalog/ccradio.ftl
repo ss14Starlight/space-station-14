@@ -1,22 +1,25 @@
 cc-radio-name = Bluespace Loadouts
 
-cc-radio-category-laser-vanguard-name = Laser Vanguard
+cc-radio-category-laser-vanguard-name = Vanguard
 cc-radio-category-laser-vanguard-description =
-    Laser based loadout that contains a Proto-5x, two telescopic shield,
-    combat drugs, forcefield projector, medical supplies, and basic kit supplies.
+    Laser based loadout that is focused on pushing forward and gaining
+    territory for your team to push forward, and denying enemy access.
+    Contains chemical supplies for speed, a proto-5x, and jump boots.
 
-cc-radio-category-laser-shotgun-name = Laser Breacher
+cc-radio-category-laser-shotgun-name = Breacher
 cc-radio-category-laser-shotgun-description =
-    Laser based loadout that contains an energy shotgun, breaching hammer,
-    detonator coords, detonaters, piece of c4, medical supplies, combat signaller,
-    and basic kit supplies.
+    Laser based loadout that is focused on breaching through structures, doors,
+    and enemy skulls using powerful explosives.
+    Contains pounds of explosives and a big hammer.
 
-cc-radio-category-laser-sniper-name = Laser Sniper
+cc-radio-category-laser-sniper-name = Sniper
 cc-radio-category-laser-sniper-description =
-    Laser based loadout that contains a LWAP, multiple supportive grenades,
-    sandbags, medical supplies, and basic kit supplies
+    Laser based loadout meant for long-range engagement and supporting the
+    group from the rear.
+    Contains an LWAP, WT-550 for close-quarters, and sandbags.
 
-cc-radio-category-ballistic-rifle-name = Ballistic Rifler
+cc-radio-category-ballistic-rifle-name = Rifler
 cc-radio-category-ballistic-rifler-description =
-    Ballistics based loadout that contains a peacekeeper, five magazines,
-    medical supplies, telescopic shield, sandbags, and basic kit supplies.
+    Ballistics based loadout that is meant to be a basic trooper in the group,
+    focused on being a manpower asset that has the flexibility of ballistics.
+    Contains a peacekeeper and medical supplies.
