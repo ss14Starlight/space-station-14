@@ -36,6 +36,21 @@ public sealed class LockTamperProtectionTest : GameTest
           - type: Injurable
             damageContainer: Inorganic
 
+        - type: entity
+          id: LockTamperTestMindHolder
+          components:
+          - type: MindContainer
+
+        - type: entity
+          parent: CrateSecgear
+          id: LockTamperTestUnlockedCrate
+          components:
+          - type: Lock
+            locked: false
+
+        - type: entity
+          parent: MobHuman
+          id: LockTamperTestBody
         """;
 
     [Test]
@@ -68,27 +83,39 @@ public sealed class LockTamperProtectionTest : GameTest
         });
     }
 
-    [TestCase(WiresAction.Cut, true)]
-    [TestCase(WiresAction.Pulse, true)]
-    [TestCase(WiresAction.Pulse, false)]
-    public async Task TamperWireFollowsItsConfiguredDetonationChance(WiresAction action, bool shouldDetonate)
+    [TestCase(WiresAction.Cut, true, true)]
+    [TestCase(WiresAction.Pulse, true, true)]
+    [TestCase(WiresAction.Pulse, false, true)]
+    [TestCase(WiresAction.Cut, true, false)]
+    [TestCase(WiresAction.Pulse, true, false)]
+    public async Task TamperWireFollowsItsConfiguredDetonationChance(
+        WiresAction action,
+        bool pulseWouldDetonate,
+        bool locked)
     {
         var pair = Pair;
         var server = pair.Server;
         var map = await pair.CreateTestMap();
-        var pulseSeed = action == WiresAction.Pulse ? FindPulseSeed(shouldDetonate) : 0;
+        var pulseSeed = action == WiresAction.Pulse ? FindPulseSeed(pulseWouldDetonate) : 0;
+        var shouldDetonate = locked && (action == WiresAction.Cut || pulseWouldDetonate);
         var random = server.ResolveDependency<IRobustRandom>();
 
         EntityUid crate = default;
         EntityUid actor = default;
         EntityUid nearbyActor = default;
         EntityUid distantActor = default;
+        EntityUid mindHolder = default;
+        EntityUid brain = default;
+        EntityUid body = default;
+        EntityUid nukeDisk = default;
         EntityUid nestedContainer = default;
         EntityUid nestedItem = default;
 
         await server.WaitPost(() =>
         {
-            crate = server.EntMan.SpawnEntity("CrateSecgear", map.GridCoords);
+            crate = server.EntMan.SpawnEntity(
+                locked ? "CrateSecgear" : "LockTamperTestUnlockedCrate",
+                map.GridCoords);
             actor = server.EntMan.SpawnEntity("LockTamperTestActor", map.GridCoords);
             nearbyActor = server.EntMan.SpawnEntity(
                 "LockTamperTestActor",
@@ -96,6 +123,10 @@ public sealed class LockTamperProtectionTest : GameTest
             distantActor = server.EntMan.SpawnEntity(
                 "LockTamperTestActor",
                 map.GridCoords.Offset(new Vector2(3, 0)));
+            mindHolder = server.EntMan.SpawnEntity("LockTamperTestMindHolder", map.GridCoords);
+            brain = server.EntMan.SpawnEntity("OrganHumanBrain", map.GridCoords);
+            body = server.EntMan.SpawnEntity("LockTamperTestBody", map.GridCoords);
+            nukeDisk = server.EntMan.SpawnEntity("NukeDisk", map.GridCoords);
             nestedContainer = server.EntMan.SpawnEntity("LockTamperTestNestedContainer", map.GridCoords);
             nestedItem = server.EntMan.SpawnEntity("SheetSteel1", map.GridCoords);
         });
@@ -111,6 +142,10 @@ public sealed class LockTamperProtectionTest : GameTest
                 .Containers["contents"];
 
             Assert.That(containers.Insert(nestedItem, nestedContents, force: true), Is.True);
+            Assert.That(containers.Insert(mindHolder, nestedContents, force: true), Is.True);
+            Assert.That(containers.Insert(brain, nestedContents, force: true), Is.True);
+            Assert.That(containers.Insert(body, nestedContents, force: true), Is.True);
+            Assert.That(containers.Insert(nukeDisk, nestedContents, force: true), Is.True);
             Assert.That(containers.Insert(nestedContainer, entityStorage.Contents, force: true), Is.True);
 
             var wires = server.EntMan.GetComponent<WiresComponent>(crate);
@@ -130,6 +165,10 @@ public sealed class LockTamperProtectionTest : GameTest
         Assert.That(server.EntMan.IsQueuedForDeletion(crate), Is.EqualTo(shouldDetonate));
         Assert.That(server.EntMan.IsQueuedForDeletion(nestedContainer), Is.EqualTo(shouldDetonate));
         Assert.That(server.EntMan.IsQueuedForDeletion(nestedItem), Is.EqualTo(shouldDetonate));
+        Assert.That(server.EntMan.IsQueuedForDeletion(mindHolder), Is.False);
+        Assert.That(server.EntMan.IsQueuedForDeletion(brain), Is.False);
+        Assert.That(server.EntMan.IsQueuedForDeletion(body), Is.False);
+        Assert.That(server.EntMan.IsQueuedForDeletion(nukeDisk), Is.False);
 
         if (!shouldDetonate)
         {
@@ -186,6 +225,14 @@ public sealed class LockTamperProtectionTest : GameTest
         Assert.That(server.EntMan.Deleted(crate), Is.True);
         Assert.That(server.EntMan.Deleted(nestedContainer), Is.True);
         Assert.That(server.EntMan.Deleted(nestedItem), Is.True);
+        Assert.That(server.EntMan.Deleted(mindHolder), Is.False);
+        Assert.That(server.EntMan.Deleted(brain), Is.False);
+        Assert.That(server.EntMan.Deleted(body), Is.False);
+        Assert.That(server.EntMan.Deleted(nukeDisk), Is.False);
+        Assert.That(server.System<SharedContainerSystem>().IsEntityInContainer(mindHolder), Is.False);
+        Assert.That(server.System<SharedContainerSystem>().IsEntityInContainer(brain), Is.False);
+        Assert.That(server.System<SharedContainerSystem>().IsEntityInContainer(body), Is.False);
+        Assert.That(server.System<SharedContainerSystem>().IsEntityInContainer(nukeDisk), Is.False);
     }
 
     private static int FindPulseSeed(bool shouldDetonate)

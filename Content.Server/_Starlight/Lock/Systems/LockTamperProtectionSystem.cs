@@ -1,15 +1,24 @@
+using System;
 using System.Linq;
 using Content.Server.Decals;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Storage.EntitySystems;
 using Content.Server._Starlight.Lock.Components;
+using Content.Shared._Starlight.Medical.Surgery.Components;
+using Content.Shared._Starlight.Silicons.IPC.Components;
+using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
 using Content.Shared.Lock;
+using Content.Shared.Mind.Components;
+using Content.Shared.Nuke;
+using Content.Shared.Silicons.Borgs.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Random;
 
 namespace Content.Server._Starlight.Lock.Systems;
@@ -22,6 +31,7 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private DecalSystem _decals = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     [SubscribeLocalEvent(before: [typeof(StorageSystem), typeof(EntityStorageSystem)])]
@@ -37,7 +47,9 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
     {
         if (!Exists(target)
             || EntityManager.IsQueuedForDeletion(target)
-            || !HasComp<LockTamperProtectionComponent>(target))
+            || !HasComp<LockTamperProtectionComponent>(target)
+            || !TryComp<LockComponent>(target, out var lockComponent)
+            || !lockComponent.Locked)
             return;
 
         _explosion.QueueExplosion(
@@ -79,6 +91,9 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
     }
 
     private void DestroyContents(EntityUid containerOwner)
+        => DestroyContents(containerOwner, Transform(containerOwner).Coordinates);
+
+    private void DestroyContents(EntityUid containerOwner, EntityCoordinates dropCoordinates)
     {
         if (!TryComp<ContainerManagerComponent>(containerOwner, out var containerManager))
             return;
@@ -87,9 +102,32 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
         {
             foreach (var contained in container.ContainedEntities.ToArray())
             {
-                DestroyContents(contained);
+                if (ShouldPreserveFromTamperDestruction(contained))
+                {
+                    if (!_containerSystem.Remove(
+                            contained,
+                            container,
+                            reparent: false,
+                            force: true,
+                            destination: dropCoordinates))
+                        throw new InvalidOperationException(
+                            $"Failed to preserve {ToPrettyString(contained)} during locked-container destruction.");
+
+                    continue;
+                }
+
+                DestroyContents(contained, dropCoordinates);
                 QueueDel(contained);
             }
         }
     }
+
+    private bool ShouldPreserveFromTamperDestruction(EntityUid uid)
+        => HasComp<MindContainerComponent>(uid)
+           || HasComp<BodyComponent>(uid)
+           || HasComp<BrainComponent>(uid)
+           || HasComp<OrganBrainComponent>(uid)
+           || HasComp<BorgBrainComponent>(uid)
+           || HasComp<IPCBrainComponent>(uid)
+           || HasComp<NukeDiskComponent>(uid);
 }
