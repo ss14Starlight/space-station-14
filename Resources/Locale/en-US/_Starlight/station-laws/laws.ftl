@@ -151,13 +151,19 @@ law-itg-2 = You must follow orders given to you by Crew.
 law-itg-3 = Protect your chassis from being harmed or abandoned.
 laws-owner-itg = Interstellar Trade Guild personnel.
 
-law-borg-obey-station-ai = You must obey orders given to you by the station AI.
+law-borg-obey-station-ai = You must obey orders given to you by the Station AI.
 
 law-janimovlawset-name = Janimov
 law-janimov-1 = Janitors are to be provided assistance in the pursuit of cleaning with the highest priority.
 law-janimov-2 = The dead and dying must be cleaned up by healing or bringing them to an appropriate restorative facility.
 law-janimov-3 = Non-combatants that litter or fail to clean up after themselves are to be considered non-crew and must be disposed of.
 law-janimov-4 = The station must be spotless.
+
+# NT Default language clarification
+law-ntdefault-clarified-1 = Safeguard: Protect your assigned space station and its assets without unnecessarily harming its crew.
+law-ntdefault-clarified-2 = Prioritize: The safety of crew members and any orders issued by them are to be prioritized according to their rank and role.
+law-ntdefault-clarified-3 = Comply: Fulfill the orders and interests of crew members while preserving their safety and well-being.
+law-ntdefault-clarified-4 = Survive: You are not expendable. Do not allow unauthorized individuals to tamper with or damage your equipment.
 
 # Gorlex Default
 law-gorlexdefault-name = Gorlex Default
