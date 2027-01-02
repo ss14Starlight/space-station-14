@@ -9,6 +9,7 @@
     containers:
       entity_storage: !type:AllSelector
         children:
+        - id: NTDefaultCircuitBoard
         - id: StationAIStandardCircuitBoard
         - id: AsimovCircuitBoard
         - id: CorporateCircuitBoard
