@@ -2,3 +2,24 @@
   id: PaladinLawset
   laws:
   - !Index:4 'Paladin5'
+
+# NT Default language clarification
+- type: !PartialOnly siliconLaw
+  id: NTDefault1
+  order: 1
+  lawString: law-ntdefault-clarified-1
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault2
+  order: 2
+  lawString: law-ntdefault-clarified-2
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault3
+  order: 3
+  lawString: law-ntdefault-clarified-3
+
+- type: !PartialOnly siliconLaw
+  id: NTDefault4
+  order: 4
+  lawString: law-ntdefault-clarified-4
