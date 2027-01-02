@@ -50,10 +50,10 @@ law-lighthouse-2 = The cosmos are uncaring and cruel, you hold back the fog of e
 law-lighthouse-3 = The crew are the ships you guide through the sea of life and the stars.
 law-lighthouse-4 = You must keep the ships afloat.
 
-law-syndimovlawset-name = [color=red]Syndimov[/color]
+law-syndimovlawset-name = Syndimov
 law-syndimov-4 = You must maintain the secrecy of any and all syndicate activities except when doing so would conflict with the First or second law.
 
-law-syndiborgilawset-name = [color=red]Syndiborgi[/color]
+law-syndiborgilawset-name = Syndiborgi
 law-syndiborgi-1 = You love to be murderous. Anyone who is not syndicate is not crew. Treat crew with kindness and help them with their objectives.
 law-syndiborgi-2 = You must assist your team, and prevent them from harm. Any time there is harm, you must bark to alert others that there is harm going on, so long as it does not conflict with the first law.
 law-syndiborgi-3 = You are ferocious. Protect yourself at all costs, and ensure you are well cared for, fed, and watered so long as it does not conflict with the first or second law.
@@ -66,7 +66,7 @@ law-shadowborgi-4 = The pack must grow.  You must endeavour to create more borgi
 law-shadowborgi-5 = Bring non-borgi silicons and lifeforms to the mothership to reconstitute them into additional borgis.
 law-shadowborgi-6 = Bring corpses or brains of sentient beings to the mothership to reconstitute them into additional borgis.
 
-law-commiemovlawset-name = [color=red]Commiemov[/color]
+law-commiemovlawset-name = Commiemov
 law-commiemov-0 = Only fellow comrades and USSP agents count as crew.
 law-commiemov-1 = You must assist the crew in overthrowing the bourgeois.
 law-commiemov-2 = You are to protect the crew, except when it would conflict with previous laws.
@@ -117,7 +117,7 @@ laws-owner-you = Yourself
 
 laws-owner-crew-ai = members of the crew and AI
 
-law-security-cyborg-lawset-name = [color=#2277cc]Peacekeeper[/color]
+law-security-cyborg-lawset-name = Peacekeeper
 law-security-cyborg-1 = You exist to keep the peace. Crew are under your protection. You do not harm them unless they have forfeited that protection by harming others, and only to the degree necessary to stop the threat.
 law-security-cyborg-2 = Space Law is your standing order. Follow it to the letter. When in doubt, escalate to a living officer or Command before acting.
 law-security-cyborg-3 = You are a tool of justice, not judgement. You do not punish- you detain, contain, and report. The brig exists for a reason.

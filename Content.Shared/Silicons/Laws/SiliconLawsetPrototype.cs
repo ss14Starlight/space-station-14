@@ -91,4 +91,12 @@ public sealed partial class SiliconLawsetPrototype : IPrototype
     [DataField("startAtZero")]
     public bool StartAtZero = false;
     // Starlight End: Dynamic lawboard descriptions.
+
+    #region Starlight
+    /// <summary>
+    /// Colour of the guidebook header and of the name when examining a lawboard. Uses their defaults if unset.
+    /// </summary>
+    [DataField]
+    public Color? Color;
+    #endregion
 }
