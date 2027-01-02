@@ -1,6 +1,5 @@
 using Content.Server.Stack;
 using Content.Shared.Gibbing;
-using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
 using Content.Shared.Tag;
 using Content.Shared.Whitelist;
@@ -9,9 +8,8 @@ using Content.Shared.Xenoarchaeology.Equipment.Components;
 using Robust.Shared.Collections;
 using Robust.Shared.Containers;
 using Robust.Shared.Random;
-#region Starlight
+using Content.Server._Starlight.Xenoborgs;
 using Content.Shared.Body.Components;
-#endregion
 
 namespace Content.Server.Xenoarchaeology.Equipment.Systems;
 
@@ -46,31 +44,22 @@ public sealed partial class ArtifactCrusherSystem : SharedArtifactCrusherSystem
                 }
             }
 
-            // Starlight Start: Reverted NuBody
+            // Starlight-start
+            if (TryComp<XenoborgCrusherComponent>(ent, out var xenoborgCrusher))
+            {
+                CrushBody((ent, crusher, xenoborgCrusher), contained);
+                continue;
+            }
+
             if (!TryComp<BodyComponent>(contained, out var body))
                 Del(contained);
-            // Starlight End: Reverted NuBody
+            // Starlight-end
 
             var gibs = _gibbing.Gib(contained);
-            //Starlight start - Xenoborg crushing
-            BaseContainer? bagStorage = null;
-            if (_tagSystem.HasTag(ent.Owner, XenoBorgCrusherTag))
-            {
-                var bag = SpawnInContainerOrDrop(XenoBorgBag, ent.Owner, crusher.OutputContainerName);
-                bagStorage = ContainerSystem.GetContainer(bag, StorageComponent.ContainerId);
-            }
-
             foreach (var gib in gibs)
             {
-                if (bagStorage != null
-                    && !HasComp<BrainComponent>(gib)
-                    && ContainerSystem.Insert((gib, null, null, null), bagStorage, force: true)
-                    && bagStorage.Contains(gib))
-                    continue;
-
                 ContainerSystem.Insert((gib, null, null, null), crusher.OutputContainer);
             }
-            //Starlight end
         }
     }
 }

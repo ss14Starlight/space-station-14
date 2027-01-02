@@ -28,6 +28,12 @@ public sealed partial class UmbraeComponent : VampireClassComponent
     public float CloakOfDarknessMaxVisibility = 0.6f;
 
     [DataField]
+    public float CloakOfDarknessMaxLightExposure = 0.8f;
+
+    [AutoNetworkedField]
+    public float CloakOfDarknessLightExposure;
+
+    [DataField]
     public TimeSpan CloakOfDarknessVisibilityUpdateInterval = TimeSpan.FromSeconds(0.15);
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]

@@ -1,4 +1,5 @@
 using Content.Client._ES.Lighting.Components;
+using Content.Client._Starlight.Accessibility;
 using Content.Shared._ES.Core.Timer.Components;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -11,6 +12,7 @@ public sealed partial class ESTimedDespawnLightFadeSystem : VisualizerSystem<EST
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
+    [Dependency] private VisualSensitivitySystem _sensitivity = default!; // Starlight-edit
 
     private const string FadeTrack = "light-fade";
 
@@ -27,6 +29,7 @@ public sealed partial class ESTimedDespawnLightFadeSystem : VisualizerSystem<EST
 
         var duration = time - _timing.CurTime;
 
+        var energy = _sensitivity.LimitFlashEnergy(light.Energy); // Starlight-edit
         var animation = new Animation
         {
             Length = duration,
@@ -39,8 +42,8 @@ public sealed partial class ESTimedDespawnLightFadeSystem : VisualizerSystem<EST
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(light.Energy, 0f),
-                        new AnimationTrackProperty.KeyFrame(light.Energy, (float) (duration - component.FadeTime).TotalSeconds),
+                        new AnimationTrackProperty.KeyFrame(energy, 0f), // Starlight-edit
+                        new AnimationTrackProperty.KeyFrame(energy, (float) (duration - component.FadeTime).TotalSeconds), // Starlight-edit
                         new AnimationTrackProperty.KeyFrame(0f, (float) component.FadeTime.TotalSeconds, Easings.OutSine),
                     }
                 }

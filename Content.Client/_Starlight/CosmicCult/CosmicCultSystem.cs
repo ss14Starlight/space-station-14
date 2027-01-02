@@ -189,21 +189,22 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 
     #region Colossus sprite
     private void OnColossusAppearanceChange(Entity<CosmicColossusComponent> ent, ref AppearanceChangeEvent args)
+    {
+        if (!_appearance.TryGetData(ent, ColossusVisuals.Health, out ColossusHealth health))
+            return;
+
+        var (baseState, fgState) = health switch
         {
-            if (!_appearance.TryGetData(ent, ColossusVisuals.Health, out ColossusHealth health))
-                return;
+            ColossusHealth.Healthy => ("colossus", "unshaded_fg"),
+            ColossusHealth.Damaged => ("colossus_damaged", "unshaded_fg_damaged"),
+            ColossusHealth.HeavilyDamaged => ("colossus_heavily_damaged", "unshaded_fg_heavily_damaged"),
+            ColossusHealth.Crumbling => ("colossus_crumbling", "unshaded_fg_crumbling"),
+            _ => ("colossus", "unshaded_fg"),
+        };
 
-            var state = health switch
-            {
-                ColossusHealth.Healthy => "colossus",
-                ColossusHealth.Damaged => "colossus_damaged",
-                ColossusHealth.HeavilyDamaged => "colossus_heavily_damaged",
-                ColossusHealth.Crumbling => "colossus_crumbling",
-                _ => "colossus",
-            };
-
-            _sprite.LayerSetRsiState(ent.Owner, "base", state);
-        }
+        _sprite.LayerSetRsiState(ent.Owner, "base", baseState);
+        _sprite.LayerSetRsiState(ent.Owner, "overlay", fgState);
+    }
     #endregion
 }
 

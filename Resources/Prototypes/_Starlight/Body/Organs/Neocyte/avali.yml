@@ -51,6 +51,7 @@
 - type: entity
   id: OrganNeoAvaliTongue
   parent: OrganNeocyteTongueForked
+  name: avali forked cybernetic tongue
   suffix: Neo-Avali
   components:
   - type: OrganTongue

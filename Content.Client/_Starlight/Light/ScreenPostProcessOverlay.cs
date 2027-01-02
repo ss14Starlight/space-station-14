@@ -7,6 +7,7 @@ using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Shared._Starlight.Light;
 using Content.Shared.Parallax;
 using Content.Shared._Starlight.CCVar;
+using Content.Shared.CCVar;
 using Content.Shared.Maps;
 using Robust.Client.Graphics;
 using Robust.Client.GameObjects;
@@ -98,6 +99,9 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
     private bool _nightVisionOn, _bloomOn, _vignetteOn, _grainOn, _dustOn, _hazeOn, _glossOn;
     private float _nightVisionStrength, _bloomStrength, _vignetteStrength, _grainStrength, _dustStrength, _hazeStrength, _glossStrength;
 
+    private bool _reducedFlashing;
+    private bool _reducedMotion;
+
     private bool _giOn;
     private bool _emissionOn;
     private float _emissionThreshold;
@@ -143,6 +147,8 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _cvars.Track(StarlightCCVars.DustMotesStrength, v => { _dustStrength = v; UpdateStrengths(); });
         _cvars.Track(StarlightCCVars.HeatHaze, v => { _hazeOn = v; UpdateStrengths(); });
         _cvars.Track(StarlightCCVars.HeatHazeStrength, v => { _hazeStrength = v; UpdateStrengths(); });
+        _cvars.Track(StarlightCCVars.ReducedFlashing, v => { _reducedFlashing = v; UpdateStrengths(); });
+        _cvars.Track(CCVars.ReducedMotion, v => { _reducedMotion = v; UpdateStrengths(); });
         _cvars.Track(StarlightCCVars.FloorGloss, v => { _glossOn = v; UpdateStrengths(); });
         _cvars.Track(StarlightCCVars.FloorGlossStrength, v => { _glossStrength = v; UpdateStrengths(); });
         _cvars.Track(StarlightCCVars.BloomThreshold, v => _bloomThreshold = Math.Clamp(v, 0f, 1f));
@@ -162,9 +168,9 @@ public sealed partial class ScreenPostProcessOverlay : Robust.Client.Graphics.Ov
         _nightVision = _nightVisionOn ? Math.Clamp(_nightVisionStrength, 0f, 1f) : 0f;
         _bloom = _bloomOn ? Math.Clamp(_bloomStrength, 0f, 3f) : 0f;
         _vignette = _vignetteOn ? Math.Clamp(_vignetteStrength, 0f, 1f) : 0f;
-        _grain = _grainOn ? Math.Clamp(_grainStrength, 0f, 1f) : 0f;
+        _grain = _grainOn && !_reducedFlashing ? Math.Clamp(_grainStrength, 0f, 1f) : 0f;
         _dust = _dustOn ? Math.Clamp(_dustStrength, 0f, 1f) : 0f;
-        _haze = _hazeOn ? Math.Clamp(_hazeStrength, 0f, 1f) : 0f;
+        _haze = _hazeOn && !_reducedMotion ? Math.Clamp(_hazeStrength, 0f, 1f) : 0f;
         _gloss = _glossOn ? Math.Clamp(_glossStrength, 0f, 1f) : 0f;
     }
 

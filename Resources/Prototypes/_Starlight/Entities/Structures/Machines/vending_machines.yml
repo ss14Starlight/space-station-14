@@ -105,6 +105,7 @@
     - SLToys
     - SLSpecies
     - SLCrew
+    - SLJobs
     - SLSecret
 
 - type: entity

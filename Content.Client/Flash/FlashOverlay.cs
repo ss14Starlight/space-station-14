@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Accessibility;
 using Content.Shared.CCVar;
 using Content.Shared.Flash;
 using Content.Shared.StatusEffectNew;
@@ -64,7 +65,7 @@ namespace Content.Client.Flash
                 return;
 
             var worldHandle = args.WorldHandle;
-            if (_reducedMotion)
+            if (_reducedMotion || _entityManager.System<VisualSensitivitySystem>().ReducedFlashing)
             {
                 // TODO: This is a very simple placeholder.
                 // Replace it with a proper shader once we come up with something good.

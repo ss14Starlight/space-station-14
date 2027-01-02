@@ -5,6 +5,7 @@
     # Bipedal, so no quadruped step tuning.
     - type: FootprintOwner
       printState: Paw
+    - type: AlwaysRevolutionaryConvertible
 
 - type: !PartialOnly entity
   id: MobEmotionalSupportScurret

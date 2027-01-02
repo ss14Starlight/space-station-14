@@ -34,7 +34,7 @@ public sealed partial class LightFadeSystem : EntitySystem
                     InterpolationMode = AnimationInterpolationMode.Cubic,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(light.Energy, 0f),
+                        new AnimationTrackProperty.KeyFrame(_sensitivity.LimitFlashEnergy(light.Energy), 0f), // Starlight-edit
                         new AnimationTrackProperty.KeyFrame(0f, component.Duration)
                     }
                 }

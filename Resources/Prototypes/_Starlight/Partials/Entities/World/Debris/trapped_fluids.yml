@@ -1,0 +1,374 @@
+- type: !PartialOnly entity
+  id: BaseIronrockDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 60
+      moles:
+        CarbonDioxide: 194
+        Nitrogen: 90
+    variableMixture:
+      Oxygen:
+        moles: 80
+        prob: 0.1
+      Plasma:
+        moles: 60
+        prob: 0.5
+
+- type: !PartialOnly entity
+  id: BaseIronrockDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 60
+      moles:
+        CarbonDioxide: 194
+        Nitrogen: 90
+    variableMixture:
+      Plasma:
+        moles: 60
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseIronrockDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 60
+      moles:
+        CarbonDioxide: 194
+        Nitrogen: 120
+    variableMixture:
+      Oxygen:
+        moles: 100
+        prob: 0.5
+      Plasma:
+        moles: 80
+        prob: 0.7
+
+- type: !PartialOnly entity
+  id: BaseChromiteDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 60
+      moles:
+        Plasma: 240
+        Ammonia: 100
+    variableMixture:
+      Nitrogen:
+        moles: 60
+        prob: 0.5
+      Plasma:
+        moles: 100
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseChromiteDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 60
+      moles:
+        Plasma: 240
+        Ammonia: 100
+    variableMixture:
+      Nitrogen:
+        moles: 60
+        prob: 0.5
+      Plasma:
+        moles: 100
+        prob: 0.1
+
+- type: !PartialOnly entity
+  id: BaseChromiteDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 60
+      moles:
+        Plasma: 240
+        Ammonia: 100
+    variableMixture:
+      Nitrogen:
+        moles: 60
+        prob: 0.6
+      Plasma:
+        moles: 100
+        prob: 0.8
+      Tritium:
+        moles: 20
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseBasaltDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 125
+      moles:
+        CarbonDioxide: 270
+        Ammonia: 160
+        Plasma: 20
+    variableMixture:
+      Plasma:
+        moles: 160
+        prob: 0.5
+      Ammonia:
+        moles: 130
+        prob: 0.5
+
+- type: !PartialOnly entity
+  id: BaseBasaltDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 125
+      moles:
+        CarbonDioxide: 230
+        Ammonia: 160
+        Plasma: 10
+    variableMixture:
+      Plasma:
+        moles: 160
+        prob: 0.3
+      Ammonia:
+        moles: 100
+        prob: 0.5
+
+- type: !PartialOnly entity
+  id: BaseBasaltDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 125
+      moles:
+        CarbonDioxide: 150
+        Ammonia: 140
+        Plasma: 50
+    variableMixture:
+      Plasma:
+        moles: 180
+        prob: 0.7
+      Ammonia:
+        moles: 90
+        prob: 0.5
+
+- type: !PartialOnly entity
+  id: BaseAndesiteDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 165
+      moles:
+        WaterVapor: 50
+        Ammonia: 75
+    variableMixture:
+      WaterVapor:
+        moles: 120
+        prob: 0.7
+      Plasma:
+        moles: 160
+        prob: 0.5
+      Oxygen:
+        moles: 110
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseAndesiteDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 165
+      moles:
+        WaterVapor: 100
+        Ammonia: 75
+    variableMixture:
+      WaterVapor:
+        moles: 120
+        prob: 0.7
+      Plasma:
+        moles: 160
+        prob: 0.3
+      Oxygen:
+        moles: 110
+        prob: 0.1
+
+- type: !PartialOnly entity
+  id: BaseAndesiteDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 165
+      moles:
+        WaterVapor: 50
+        Ammonia: 75
+    variableMixture:
+      WaterVapor:
+        moles: 70
+        prob: 0.6
+      Plasma:
+        moles: 160
+        prob: 0.7
+      Oxygen:
+        moles: 180
+        prob: 0.5
+
+- type: !PartialOnly entity
+  id: BaseIceDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 30
+      moles:
+        Oxygen: 90
+        WaterVapor: 256
+    variableMixture:
+      Frezon:
+        moles: 10
+        prob: 0.05
+      Plasma:
+        moles: 110
+        prob: 0.5
+      Oxygen:
+        moles: 130
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseIceDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 30
+      moles:
+        Oxygen: 70
+        WaterVapor: 340
+    variableMixture:
+      Frezon:
+        moles: 3
+        prob: 0.1
+      Plasma:
+        moles: 90
+        prob: 0.3
+      Oxygen:
+        moles: 90
+        prob: 0.1
+
+- type: !PartialOnly entity
+  id: BaseIceDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 30
+      moles:
+        Oxygen: 125
+        Frezon: 3
+        WaterVapor: 215
+    variableMixture:
+      Frezon:
+        moles: 10
+        prob: 0.2
+      Plasma:
+        moles: 110
+        prob: 0.7
+      Oxygen:
+        moles: 110
+        prob: 0.5
+      Tritium:
+        moles: 10
+        prob: 0.3
+
+- type: !PartialOnly entity
+  id: BaseConglomerateDebris
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.8
+    seedLowerBound: 0.4
+    staticMixture:
+      temperature: 60
+      moles:
+        Nitrogen: 120
+        Ammonia: 60
+    variableMixture:
+      CarbonDioxide:
+        moles: 210
+        prob: 0.7
+      Oxygen:
+        moles: 120
+        prob: 0.3
+      Nitrogen:
+        moles: 120
+        prob: 0.1
+
+- type: !PartialOnly entity
+  id: BaseConglomerateDebrisBarren
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 0.6
+    seedLowerBound: 0.2
+    staticMixture:
+      temperature: 60
+      moles:
+        Nitrogen: 120
+        Ammonia: 60
+    variableMixture:
+      CarbonDioxide:
+        moles: 200
+        prob: 0.6
+      Nitrogen:
+        moles: 180
+        prob: 0.1
+
+- type: !PartialOnly entity
+  id: BaseConglomerateDebrisRich
+  components:
+  - type: TrappedFluid
+    seedUpperBound: 1
+    seedLowerBound: 0.6
+    staticMixture:
+      temperature: 60
+      moles:
+        Oxygen: 50
+        Nitrogen: 120
+        CarbonDioxide: 100
+        Ammonia: 75
+    variableMixture:
+      CarbonDioxide:
+        moles: 110
+        prob: 0.5
+      Oxygen:
+        moles: 120
+        prob: 0.4
+      Nitrogen:
+        moles: 180
+        prob: 0.4

@@ -43,8 +43,7 @@
     components:
     - AntagImmune
   tags:
-    - Wizard
-    - CantBecomeRevolutionary # Starlight end
+    - Wizard # Starlight end
   components:
   - type: NpcFactionMember
     factions:

@@ -1,0 +1,17 @@
+﻿- type: objectiveIssuer
+  id: NarsieCult
+  name: objective-issuer-narsie-cult
+
+- type: entity
+  parent: BaseObjective
+  id: NarsieCultistObjective
+  name: Follow the Blood Mother's wishes
+  description: Serve Nar'Sie and obey her will.
+  components:
+    - type: Objective
+      issuer: NarsieCult
+      difficulty: 0
+      icon:
+        sprite: Mobs/Demons/narsie.rsi
+        state: narsie
+    - type: FreeObjective
