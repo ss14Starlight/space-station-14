@@ -1628,7 +1628,7 @@
   parent: BaseVinylDisc
   id: VinylDamperII
   name: "vinyl: Damper II"
-  description: "A remix of a very familiar, dramatically fast paced electronic tune. By: Beptol Corporation Acoustics"
+  description: "A remix of a very familiar, dramatically fast paced electronic tune. Now with 90% less intro. By: Beptol Corporation Acoustics"
   components:
   - type: Sprite
     state: default
@@ -1639,7 +1639,7 @@
   - type: Vinyl
     labelColor: "#baa459"
     song:
-      path: /Audio/_Starlight/RadioStation/Vinyls/music/damper_ii.ogg
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/damper_ii_abridged.ogg
 
 - type: entity
   parent: BaseVinylDisc
