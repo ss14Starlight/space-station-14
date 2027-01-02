@@ -226,6 +226,9 @@ achievement-broken-media-description = You surgically removed a nexus implant yo
 achievement-breaking-good-name = Breaking Good
 achievement-breaking-good-description = We have to cook
 
+achievement-akashic-records-name = Akashic Records
+achievement-akashic-records-description = As a Research Director, Scientist, or Research Assistant, be present when an artifact with an Akashic node is fully researched.
+
 achievement-window-title = Track your milestones, hidden trophies, and long-term progress
 achievement-window-categories = Categories
 achievement-window-category-all = All Achievements
