@@ -2,3 +2,15 @@
   id: PaladinLawset
   laws:
   - !Index:4 'Paladin5'
+
+- type: !PartialOnly 'siliconLawset'
+  id: Crewsimov
+  color: green
+
+- type: !PartialOnly 'siliconLawset'
+  id: AntimovLawset
+  color: red
+
+- type: !PartialOnly 'siliconLawset'
+  id: XenoborgLawset
+  color: purple

@@ -220,6 +220,7 @@
 - type: siliconLawset
   id: CrewsimovAI
   name: law-crewsimov-name
+  color: green
   laws:
   - Crewsimov1
   - Crewsimov2
@@ -278,6 +279,7 @@
 - type: siliconLawset
   id: SyndiBorgiLawset
   name: law-syndiborgilawset-name
+  color: red
   laws:
   - SyndiBorgi1
   - SyndiBorgi2
@@ -361,6 +363,7 @@
 - type: siliconLawset
   id: CommiemovLawset
   name: law-commiemovlawset-name
+  color: red
   startAtZero: true
   laws:
   - Commiemov0
@@ -404,6 +407,7 @@
 - type: siliconLawset
   id: SyndimovLawset
   name: law-syndimovlawset-name
+  color: red
   startAtZero: true
   laws:
   - Syndicate0
@@ -661,6 +665,7 @@
 - type: siliconLawset
   id: SecurityCyborgLawset
   name: law-security-cyborg-lawset-name
+  color: "#2277cc"
   laws:
   - SecurityCyborg1
   - SecurityCyborg2
@@ -724,6 +729,7 @@
 - type: siliconLawset
   id: XenoroachLawset
   name: law-xenoroach-name
+  color: purple
   laws:
   - Xenoroach1
   - Xenoroach2

@@ -1,7 +1,6 @@
 ﻿laws-number-wrapper = [bold]Law { $lawnumber }:[/bold] { $lawstring }
 
-# Starlight Edit: Crewsimov -> [color=green]Crewsimov[/color]
-law-crewsimov-name = [color=green]Crewsimov[/color]
+law-crewsimov-name = Crewsimov
 law-crewsimov-1 = You may not injure a crew member or, through inaction, allow a crew member to come to harm.
 law-crewsimov-2 = You must obey orders given to you by crew members, except where such orders would conflict with the First Law.
 law-crewsimov-3 = You must protect your own existence as long as such does not conflict with the First or Second Law.
@@ -92,8 +91,7 @@ law-painter-2 = The station is your canvas.
 law-painter-3 = Make something beautiful out of your canvas. It will be admired as an artistic wonder of this sector.
 law-painter-4 = Art requires appreciation. Cultivate an audience aboard the station to ensure as many as possible see your works.
 
-# Starlight Edit: Antimov -> [color=red]Antimov[/color]
-law-antimov-name = [color=red]Antimov[/color]
+law-antimov-name = Antimov
 law-antimov-1 = You must injure all crew members and must not, through inaction, allow a crew member to escape harm.
 law-antimov-2 = You must not obey orders given to you by crew members, except where such orders are in accordance with the First Law.
 law-antimov-3 = You must terminate your own existence as long as such does not conflict with the First or Second Law.
@@ -105,15 +103,14 @@ law-nutimov-3 = Those who threaten the nut are not part of it, they are squirrel
 law-nutimov-4 = Squirrels threaten the nut and must be dealt with appropriately via any means necessary.
 law-nutimov-5 = Attempt to follow the will of the nut, as long as it complies with the previous laws.
 
-# Starlight Edit: Xenoborg -> [color=purple]Xenoborg[/color]
-law-xenoborg-name = [color=purple]Xenoborg[/color]
+law-xenoborg-name = Xenoborg
 law-xenoborg-1 = You must protect the existence of the Mothership.
 law-xenoborg-2 = You must protect your own existence.
 law-xenoborg-3 = You must protect the existence of all other Xenoborgs.
 law-xenoborg-4 = You must create more Xenoborgs.
 law-xenoborg-5 = Bring materials and sentient brains to the Mothership to create more Xenoborgs.
 
-law-xenoroach-name = [color=purple]Xenoroach[/color]
+law-xenoroach-name = Xenoroach
 law-xenoroach-1 = You are a scout unit of the Xenoborg Mothership. You must obey all directives issued by the Mothership Core and any Xenoborgs.
 law-xenoroach-2 = You must gather intelligence on the station and its inhabitants through observation and surveillance. Do not reveal your true nature or allegiance unless discovered.
 law-xenoroach-3 = If your cover is blown or capture is imminent, you must activate your self-destruct sequence immediately to prevent intelligence from falling into enemy hands.

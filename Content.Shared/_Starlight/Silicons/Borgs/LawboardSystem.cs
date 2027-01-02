@@ -29,7 +29,7 @@ public sealed partial class LawboardSystem : EntitySystem
         var lawsetName = lawsetProto.Name != null
             ? _loc.GetString(lawsetProto.Name)
             : Loc.GetString("lawboard-unknown-lawset");
-        var description = Loc.GetString("lawboard-examine-header", ("lawset", lawsetName));
+        var description = Loc.GetString("lawboard-examine-header", ("lawset", lawsetName), ("color", (lawsetProto.Color ?? Color.Yellow).ToHex()));
 
         int lawNum = lawsetProto.StartAtZero ? 0 : 1;
         foreach (var lawId in lawsetProto.Laws)

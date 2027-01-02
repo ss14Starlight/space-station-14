@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Utility;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Robust.Client.Graphics;
@@ -102,7 +103,7 @@ public sealed class BeakerBarChart : Control
             return;
 
         // If no text color is provided, use either white or black depending on how dark the background is.
-        textColor ??= (color.R + color.G + color.B < 1.5f ? Color.White : Color.Black);
+        textColor ??= color.GetContrastingTextColor(); // Starlight-edit: shared contrast helper
 
         var childLabel = new Label
         {
