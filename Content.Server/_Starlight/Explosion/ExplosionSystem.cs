@@ -13,6 +13,10 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    internal int LastProcessedTiles { get; private set; }
+    internal double LastUpdateMilliseconds { get; private set; }
+    internal bool ReuseEntityListBuffer { get; set; } = true;
+
     private const string NuclearRoundEndExplosionId = "NuclearRoundEnd";
     private static readonly ProtoId<TagPrototype> PlumbingDuctTag = "PlumbingDuct";
 

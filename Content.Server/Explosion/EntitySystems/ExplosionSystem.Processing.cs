@@ -78,6 +78,11 @@ public sealed partial class ExplosionSystem
     {
         UpdateNodeGroupPauseWatchdog(); // Starlight
 
+        // Starlight - start
+        LastProcessedTiles = 0;
+        LastUpdateMilliseconds = 0;
+        // Starlight - end
+
         if (_activeExplosion == null && _explosionQueue.Count == 0)
             // nothing to do
             return;
@@ -168,7 +173,11 @@ public sealed partial class ExplosionSystem
 #endif
         }
 
-        Log.Info($"Processed {TilesPerTick - tilesRemaining} tiles in {Stopwatch.Elapsed.TotalMilliseconds}ms");
+        // Starlight - start
+        LastProcessedTiles = TilesPerTick - tilesRemaining;
+        LastUpdateMilliseconds = Stopwatch.Elapsed.TotalMilliseconds;
+        Log.Debug($"Processed {LastProcessedTiles} tiles in {LastUpdateMilliseconds}ms");
+        // Starlight - end
 
         // we have finished processing our tiles. Is there still an ongoing explosion?
         if (_activeExplosion != null)
@@ -221,15 +230,18 @@ public sealed partial class ExplosionSystem
         float currentIntensity,
         EntityUid? cause, // Starlight
         HashSet<EntityUid> internalBodies, // Starlight
-        Dictionary<EntityUid, DeferredPipeDamageInfo> deferredPipeDamage) // Starlight
+        Dictionary<EntityUid, DeferredPipeDamageInfo> deferredPipeDamage, // Starlight
+        List<(EntityUid, TransformComponent)> entityList) // Starlight-edit
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
 
         // get the entities on a tile. Note that we cannot process them directly, or we get
         // enumerator-changed-while-enumerating errors.
-        List<(EntityUid, TransformComponent)> list = new();
-        var state = (list, processed, EntityManager.TransformQuery);
+        // Starlight - start
+        entityList.Clear();
+        var state = (entityList, processed, EntityManager.TransformQuery);
+        // Starlight - end
 
         // get entities:
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
@@ -238,7 +250,7 @@ public sealed partial class ExplosionSystem
         lookup.StaticSundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
         // process those entities
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList) // Starlight-edit
         {
             // Starlight - start
             if (ShouldDeferPlumbingDuctDamage(uid, id))
@@ -251,6 +263,7 @@ public sealed partial class ExplosionSystem
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear(); // Starlight-edit
 
         // heat the atmosphere
         if (temperature != null)
@@ -284,11 +297,11 @@ public sealed partial class ExplosionSystem
         if (throwForce <= 0)
             return !tileBlocked;
 
-        list.Clear();
+        // Starlight - start
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList)
         {
             // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
             // they should handle their own damage pass-through, with their own damage reduction calculation.
@@ -296,6 +309,8 @@ public sealed partial class ExplosionSystem
             ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, internalBodies);
         }
 
+        entityList.Clear();
+        // Starlight - end
         return !tileBlocked;
     }
 
@@ -331,12 +346,15 @@ public sealed partial class ExplosionSystem
         string id,
         float? fireStacks,
         EntityUid? cause, // Starlight
-        HashSet<EntityUid> internalBodies) // Starlight
+        HashSet<EntityUid> internalBodies, // Starlight
+        List<(EntityUid, TransformComponent)> entityList) // Starlight-edit
     {
         var gridBox = Box2.FromDimensions(tile * DefaultTileSize, new Vector2(DefaultTileSize, DefaultTileSize));
         var worldBox = spaceMatrix.TransformBox(gridBox);
-        var list = new List<(EntityUid, TransformComponent)>();
-        var state = (list, processed, invSpaceMatrix, lookup.Owner, EntityManager.TransformQuery, gridBox, _transformSystem);
+        // Starlight - start
+        entityList.Clear();
+        var state = (entityList, processed, invSpaceMatrix, lookup.Owner, EntityManager.TransformQuery, gridBox, _transformSystem);
+        // Starlight - end
 
         // get entities:
         lookup.Comp.DynamicTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
@@ -344,27 +362,30 @@ public sealed partial class ExplosionSystem
         lookup.Comp.SundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
         lookup.Comp.StaticSundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
 
-        foreach (var (uid, xform) in state.Item1)
+        foreach (var (uid, xform) in entityList) // Starlight-edit
         {
             processed.Add(uid);
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear(); // Starlight-edit
 
         if (throwForce <= 0)
             return;
 
         // Also, throw any entities that were spawned as shrapnel. Compared to entity spawning & destruction, this extra
         // lookup is relatively minor computational cost, and throwing is disabled for nukes anyways.
-        list.Clear();
+        // Starlight - start
         lookup.Comp.DynamicTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
         lookup.Comp.SundriesTree.QueryAabb(ref state, SpaceQueryCallback, worldBox, true);
 
-        foreach (var (uid, xform) in list)
+        foreach (var (uid, xform) in entityList)
         {
             // Starlight: internalBodies
             ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, internalBodies);
         }
+        entityList.Clear();
+        // Starlight - end
     }
 
     private static bool SpaceQueryCallback(
@@ -705,6 +726,7 @@ sealed class Explosion
     /// </summary>
     private readonly Dictionary<Entity<MapGridComponent>, List<(Vector2i, Tile)>> _tileUpdateDict = new();
     private readonly Dictionary<EntityUid, ExplosionSystem.DeferredPipeDamageInfo> _deferredPipeDamage = new(); // Starlight
+    private readonly List<(EntityUid, TransformComponent)> _entityList = new(); // Starlight-edit
 
     /// <summary>
     ///     Total area that the explosion covers.
@@ -905,6 +927,12 @@ sealed class Explosion
                 break;
             }
 
+            // Starlight - start
+            var entityList = _system.ReuseEntityListBuffer
+                ? _entityList
+                : new List<(EntityUid, TransformComponent)>();
+            // Starlight - end
+
             // Is the current tile on a grid (instead of in space)?
             if (_currentGrid is { } currentGrid &&
                 _mapSystem.TryGetTileRef(currentGrid.Owner, currentGrid.Comp1, _currentEnumerator.Current, out var tileRef) &&
@@ -931,7 +959,8 @@ sealed class Explosion
                     _currentIntensity,
                     Cause,
                     InternalBodies,
-                    _deferredPipeDamage); // Starlight
+                    _deferredPipeDamage, // Starlight
+                    entityList); // Starlight-edit
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
@@ -968,7 +997,8 @@ sealed class Explosion
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
                     Cause,
-                    InternalBodies); // Starlight: internalBodies
+                    InternalBodies, // Starlight
+                    entityList); // Starlight-edit
             }
 
             if (!MoveNext())
