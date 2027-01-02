@@ -1,0 +1,20 @@
+﻿## For titanium windows
+- type: entity
+  abstract: true
+  id: BaseDeltaPressureTitanium
+  components:
+  - type: DeltaPressure
+    minPressure: 300000
+    minPressureDelta: 200000
+    scalingType: Linear
+    scalingPower: 0.0001
+
+## For quarter titanium windows
+- type: entity
+  abstract: true
+  id: BaseDeltaPressureTitaniumQuarter
+  components:
+  - type: DeltaPressure
+    minPressure: 75000
+    minPressureDelta: 50000
+    scalingType: Threshold
