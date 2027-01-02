@@ -1,39 +1,4 @@
 Entries:
-- author: cloudzvv
-  changes:
-  - message: added the syndicate fulton briefcase inside the uplink for 2 TC , it comes with 5 fultons and one beacon.
-    type: Add
-  id: 411534
-  time: '2026-12-19T23:16:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7895
-- author: Tjmaxmillion
-  changes:
-  - message: M7s Ventilator.
-    type: Add
-  id: 411535
-  time: '2026-12-20T08:03:36.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7908
-- author: Johnny
-  changes:
-  - message: Fixed a typo with the mistress ship.
-    type: Fix
-  id: 411536
-  time: '2026-12-20T13:32:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7917
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) The Gunnery Sergeant's locker is now filled.
-    type: Fix
-  id: 411537
-  time: '2026-12-20T13:53:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7913
-- author: Rinary
-  changes:
-  - message: Fixed lags in combat mode.
-    type: Fix
-  id: 411538
-  time: '2026-12-20T19:15:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7923
 - author: Rinary
   changes:
   - message: Fixed bug when you can see dead mobs in ghost roles menu.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411933
   time: '2027-01-02T09:38:32.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8097
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions are now consumed when used more than once on the same mob.
+    type: Fix
+  id: 411934
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions now display an application message when used more than once on the same mob.
+    type: Fix
+  id: 411935
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions no longer override the target's existing radio channels.
+    type: Fix
+  id: 411936
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions now show the target's visible identity in the application message.
+    type: Fix
+  id: 411937
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potion's application message is now shown to everyone nearby when used on someone else.
+    type: Fix
+  id: 411938
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
 Order: -1
