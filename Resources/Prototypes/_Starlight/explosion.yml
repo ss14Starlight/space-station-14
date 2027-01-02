@@ -42,6 +42,16 @@
   temperature: 800
 
 - type: explosion
+  id: LockTamper
+  damagePerIntensity:
+    types:
+      Blunt: 10
+      Heat: 10
+  tileBreakChance: [0]
+  tileBreakIntensity: [0]
+  tileBreakRerollReduction: 0
+
+- type: explosion
   id: NuclearRoundEnd
   damagePerIntensity:
     types:

@@ -3,3 +3,12 @@
   components:
   - type: ProjectileCover
     proneOnly: true
+
+- type: !PartialOnly entity
+  id: CrateBaseSecure
+  components:
+  - type: LockTamperProtection
+  - type: Wires
+    layoutId: SecureCrate
+    alwaysRandomize: false
+    randomizeByPrototype: true

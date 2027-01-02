@@ -66,9 +66,10 @@ public sealed partial class WiresSystem : SharedWiresSystem
 
         WireLayout? layout = null;
         List<Wire>? wireSet = null;
+        var layoutCacheId = GetLayoutCacheId(uid, wires); // Starlight-edit
         if (!wires.AlwaysRandomize)
         {
-            TryGetLayout(wires.LayoutId, out layout);
+            TryGetLayout(layoutCacheId, out layout); // Starlight-edit
         }
 
         List<IWireAction> wireActions = new();
@@ -175,10 +176,12 @@ public sealed partial class WiresSystem : SharedWiresSystem
                 wires.WiresList[i] = wireSet[id];
             }
 
-            if (!wires.AlwaysRandomize && !string.IsNullOrEmpty(wires.LayoutId))
+            // Starlight - start
+            if (!wires.AlwaysRandomize && !string.IsNullOrEmpty(layoutCacheId))
             {
-                AddLayout(wires.LayoutId, new WireLayout(data));
+                AddLayout(layoutCacheId, new WireLayout(data));
             }
+            // Starlight - end
         }
     }
 
@@ -202,7 +205,7 @@ public sealed partial class WiresSystem : SharedWiresSystem
 
         for (var i = 1; i <= dummyWires; i++)
         {
-            wireSet.Add(CreateWire(uid, null, wires.Count + i, layout, colors, letters));
+            wireSet.Add(CreateWire(uid, null, wires.Count + i - 1, layout, colors, letters)); // Starlight-edit
         }
 
         return wireSet;
