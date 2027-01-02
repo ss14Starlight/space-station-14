@@ -86,6 +86,7 @@ public sealed partial class TriggerSystem
                     Category = TimerOptions,
                     Text = Loc.GetString("timer-trigger-verb-set-current", ("time", option.TotalSeconds)),
                     Disabled = true,
+                    Selected = true, // Starlight-edit
                     Priority = -100 * (int)option.TotalSeconds
                 });
             }

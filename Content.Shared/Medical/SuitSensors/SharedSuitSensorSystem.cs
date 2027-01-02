@@ -246,6 +246,7 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
             Text = GetModeName(mode),
             Message = GetModeDescription(mode),
             Disabled = ent.Comp.Mode == mode,
+            Selected = ent.Comp.Mode == mode, // Starlight-edit
             Priority = -(int)mode, // sort them in descending order
             Category = VerbCategory.SetSensor,
             Act = () => TrySetSensor(ent.AsNullable(), mode, userUid)

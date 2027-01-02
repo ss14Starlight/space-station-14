@@ -90,6 +90,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
                     Category = VerbCategory.SelectType,
                     Text = label,
                     Disabled = i == component.CurrentFireMode,
+                    Selected = i == component.CurrentFireMode,
                     Impact = LogImpact.Low,
                     DoContactInteraction = true,
                     Act = () =>

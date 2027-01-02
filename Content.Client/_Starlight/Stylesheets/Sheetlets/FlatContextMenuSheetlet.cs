@@ -1,8 +1,10 @@
 using Content.Client.ContextMenu.UI;
 using Content.Client.Stylesheets;
+using Content.Client.Stylesheets.Colorspace;
 using Content.Client.Stylesheets.Palette;
 using Content.Client.Stylesheets.Sheetlets;
 using Content.Client.Stylesheets.Stylesheets;
+using Content.Client.Verbs.UI;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -33,6 +35,7 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
                     .Class(ContextMenuPopup.StyleClassContextMenuPopup)
                     .Panel(menuFrame),
             };
+            AddSelectedVerbRules(rules, theme);
 
             var buttonPalette = new ColorPalette(
                 Base: proto.Surface,
@@ -64,6 +67,7 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
                 .Panel(FlatBox.Bordered(proto.Surface, proto.Border, proto.BorderThickness)
                     .WithContentMargin(StyleBox.Margin.All, ContextMenuElement.ElementMargin)),
         };
+        AddSelectedVerbRules(flatRules, theme);
 
         ButtonSheetlet<NanotrasenStylesheet>.MakeButtonRules<ContextMenuElement>(flatRules,
             flatButtonPalette,
@@ -71,4 +75,15 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
 
         return flatRules.ToArray();
     }
+
+    private static void AddSelectedVerbRules(List<StyleRule> rules, StyleTheme theme)
+        // VerbMenuElement is more derived than ContextMenuElement, so these beat the normal button rules.
+        => ButtonSheetlet<NanotrasenStylesheet>.MakeButtonRules<VerbMenuElement>(rules,
+            theme.Primary with
+            {
+                Element = theme.ElementActive,
+                HoveredElement = theme.ElementActive.OkBlend(theme.Proto.ElementHovered, 0.4f),
+                DisabledElement = theme.ElementActive,
+            },
+            VerbMenuElement.StyleClassSelectedVerb);
 }

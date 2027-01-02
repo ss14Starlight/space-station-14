@@ -104,6 +104,7 @@ public abstract partial class SharedAtmosPipeLayersSystem : EntitySystem
                     Category = VerbCategory.Adjust,
                     Text = label,
                     Disabled = index == (int)ent.Comp.CurrentPipeLayer,
+                    Selected = index == (int)ent.Comp.CurrentPipeLayer, // Starlight-edit
                     Impact = LogImpact.Low,
                     DoContactInteraction = true,
                     // Starlight-start: Act instantly when bypassing
