@@ -361,9 +361,9 @@
           type: [ Avali, Resomi ]
         damage:
           types:
-            Poison: 1.5 #Avali and Resomi blood is ammonia based, so chems made to treat normal bloodloss poison them instead (Lethal Dose: 20u)
+            Poison: 1 #Avali and Resomi blood is ammonia based, so chems made to treat normal bloodloss poison them instead. 5 per u (Lethal Dose: ~25u, including overdose)
             Asphyxiation: 1
-            Bloodloss: 1
+            Bloodloss: 0.5
       # Starlight-Start: Cyclorite Metabolism
       - !type:AdjustReagent
         conditions:
@@ -415,9 +415,9 @@
           type: [ Avali, Resomi ]
         damage:
           types:
-            Poison: 2.5 #Avali and Resomi blood is ammonia based, so chems made to treat normal bloodloss poison them instead. Dex+ is worse. (Lethal Dose: 15u)
-            Asphyxiation: 1.5
-            Bloodloss: 1
+            Poison: 1.5 #Avali and Resomi blood is ammonia based, so chems made to treat normal bloodloss poison them instead. Dex+ is worse. 6 per u, on par with a lacerinol overdose (Lethal Dose: ~26u, including overdose)
+            Asphyxiation: 1
+            Bloodloss: 0.5
       # Starlight-Start: Cyclorite Metabolism
       - !type:AdjustReagent
         conditions:
@@ -943,7 +943,8 @@
     Bloodstream:
       effects:
         - !type:SatiateThirst  # Starlight - thirst effect changed from Drink to Medicine
-           factor: 6           #
+           factor: 6
+        # Starlight-start
         - !type:ModifyBloodLevel
           conditions:
           - !type:MetabolizerTypeCondition
@@ -956,9 +957,8 @@
            type: [ Avali, Resomi ]
           damage:
             types:
-              Caustic: 2 # 30 damage per unit was ridiculous, but I'm leaving some damage to punish mistakes without risking round removal. Adding salt to water shouldn't suddenly make it the strongest toxin in the game by far.
-              Heat: 2
-        # Starlight-Start: Cyclorite Metabolism
+              Caustic: 1.5
+              Heat: 1.5
         - !type:AdjustReagent
           conditions:
           - !type:MetabolizerTypeCondition
