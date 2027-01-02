@@ -232,7 +232,7 @@
       state: pylon
       drawdepth: Effects
     - type: TimedDespawn
-      lifetime: 120
+      lifetime: 130
     - type: Physics
       bodyType: Static
     - type: Fixtures
