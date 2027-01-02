@@ -1160,8 +1160,6 @@
           type: GeneticsConsoleBoundUserInterface
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
-    - type: ApcPowerReceiver
-      powerLoad: 1000
     - type: Computer
       board: GeneticsComputerCircuitboard
     - type: PointLight
