@@ -643,6 +643,9 @@ namespace Content.Server.Kitchen.EntitySystems
             recipes.AddRange(_recipeManager.Recipes);
             var portionedRecipes = recipes.Select(r => CanSatisfyRecipe(component, r, solidsDict, reagentDict)).Where(r => r.Item2 > 0).ToList(); // Starlight-edit
 
+            if (component.Safe)
+                portionedRecipes = portionedRecipes.OrderBy(r => component.CurrentCookTimerTime % r.Item1.CookTime != 0).ToList();
+
             _audio.PlayPvs(component.StartCookingSound, uid);
 
             // Starlight-start
@@ -676,12 +679,6 @@ namespace Content.Server.Kitchen.EntitySystems
         public static (FoodRecipePrototype, int) CanSatisfyRecipe(CookingDeviceComponent component, FoodRecipePrototype recipe, Dictionary<string, int> solids, Dictionary<string, FixedPoint2> reagents) // Starlight-edit
         {
             var portions = 0;
-
-            if (component.Safe && component.CurrentCookTimerTime % recipe.CookTime != 0) // Starlight-edit
-            {
-                //can't be a multiple of this recipe
-                return (recipe, 0);
-            }
 
             if (recipe.DeviceType != component.DeviceType)
                 return (recipe, 0);
