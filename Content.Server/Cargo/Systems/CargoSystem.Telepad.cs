@@ -5,10 +5,12 @@ using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
 using Content.Shared.DeviceLinking;
 using Content.Shared.Power;
 using Content.Shared.Station.Components;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
@@ -31,6 +33,12 @@ public sealed partial class CargoSystem
         // Starlight: Bulk gas orders are delivering to ATS. We don't use telepad for those
         if (args.Order.GasType != null)
             return;
+
+        // Starlight - start
+        // ITG is a hybrid. Not really station, not really seperated. An account of the ITG for salvage, not tied to telepad.
+        if (args.Order.Account == new ProtoId<CargoAccountPrototype>("ITG"))
+            return;
+        // Starlight - end
 
         var query = EntityQueryEnumerator<CargoTelepadComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var tele, out var xform))

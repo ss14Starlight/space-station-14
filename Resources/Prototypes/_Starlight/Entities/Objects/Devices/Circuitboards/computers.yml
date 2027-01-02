@@ -27,6 +27,19 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
+  id: CargoRequestITGComputerCircuitboard
+  name: ITG request computer board
+  description: A computer printed circuit board for an ITG request computer.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerCargoOrdersITG
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: BaseComputerCircuitboard
   id: MassDriverComputerCircuitboard
   name: mass driver computer board
   description: A computer printed circuit board for an mass driver computer.

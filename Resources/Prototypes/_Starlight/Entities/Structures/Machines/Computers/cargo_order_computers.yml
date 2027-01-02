@@ -1,0 +1,13 @@
+- type: entity
+  id: ComputerCargoOrdersITG
+  parent: ComputerCargoOrders
+  name: ITG request computer
+  description: Prints ITG order slips for Cargo approval.
+  components:
+  - type: CargoOrderConsole
+    account: ITG
+    mode: PrintSlip
+  - type: AccessReader
+    access: [["Salvage"]]
+  - type: Computer
+    board: CargoRequestITGComputerCircuitboard

@@ -1,0 +1,10 @@
+- type: entity
+  id: CrateLockBoxITG
+  parent: CrateLockBoxService
+  name: ITG lock box
+  description: A secure lock box whose sale proceeds are credited to the ITG account.
+  components:
+  - type: OverrideSell
+    overrideAccount: ITG
+  - type: AccessReader
+    access: [["Salvage"]]
