@@ -58,15 +58,20 @@
   copyright: "randomcuts"
   source: "https://realrandomcuts.bandcamp.com/track/vade-retro"
 
-- files: ["damper_ii.ogg"]
+- files: ["damper_ii_abridged.ogg"]
   license: "CC-BY-SA-4.0"
   copyright: "Beptol Corporation Acoustics"
-  source: "https://pastebin.com/5wk5SNM0"
+  source: "https://soundcloud.com/beptolacoustics"
 
 - files: ["Cathode.ogg"]
   license: "CC-BY-SA-4.0"
   copyright: "Beptol Corporation Acoustics"
-  source: "https://pastebin.com/tMv0U86J"
+  source: "https://soundcloud.com/beptolacoustics"
+
+- files: ["wavelength_spectre.ogg"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Beptol Corporation Acoustics"
+  source: "https://soundcloud.com/beptolacoustics"
 
 - files: ["hit_em.ogg"]
   license: "CC-BY-4.0" # As confirmed via email

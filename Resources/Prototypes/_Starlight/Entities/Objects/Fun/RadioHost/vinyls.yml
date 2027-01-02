@@ -1628,7 +1628,7 @@
   parent: BaseVinylDisc
   id: VinylDamperII
   name: "vinyl: Damper II"
-  description: "A remix of a very familiar, dramatically fast paced electronic tune. By: Beptol Corporation Acoustics"
+  description: "A remix of a very familiar, dramatically fast paced electronic tune. Now with 90% less intro. By: Beptol Corporation Acoustics"
   components:
   - type: Sprite
     state: default
@@ -1639,7 +1639,7 @@
   - type: Vinyl
     labelColor: "#baa459"
     song:
-      path: /Audio/_Starlight/RadioStation/Vinyls/music/damper_ii.ogg
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/damper_ii_abridged.ogg
 
 - type: entity
   parent: BaseVinylDisc
@@ -1657,6 +1657,23 @@
     labelColor: "#d1382f"
     song:
       path: /Audio/_Starlight/RadioStation/Vinyls/music/Cathode.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylWavelengthSpectre
+  name: "vinyl: Wavelength Spectre"
+  description: "A groovy and danceable electronic track with a touch of déjà vu. By: Beptol Corporation Acoustics"
+  components:
+  - type: Sprite
+    state: default
+    layers:
+    - state: default
+    - state: label
+      color: "#d1382f"
+  - type: Vinyl
+    labelColor: "#d1382f"
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/wavelength_spectre.ogg
 
 - type: entity
   parent: BaseVinylDisc
