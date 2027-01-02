@@ -1,39 +1,4 @@
 Entries:
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Fixed missing wires near paramedic room.
-    type: Fix
-  id: 411528
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added the button that does nothing.
-    type: Add
-  id: 411529
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added motorcycle to gas station.
-    type: Add
-  id: 411530
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added a second service worker to help man the gas station.
-    type: Add
-  id: 411531
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added one of each scooter and wheelchair type.
-    type: Add
-  id: 411532
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
 - author: wonderfulnewworld
   changes:
   - message: Decals can be removed again.
@@ -2799,4 +2764,39 @@ Entries:
   id: 411927
   time: '2027-01-02T07:31:25.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8108
+- author: Rinary
+  changes:
+  - message: Fixed blood drink objective of vampires. Now it will show progress before completing.
+    type: Fix
+  id: 411928
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed bug when dark passage can be blocked by holopads, chairs, etc. I.e. entities without collision. Now it can be blocked only by entities with collision.
+    type: Fix
+  id: 411929
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed cloak of darkness, now you will be more noticeable on lit tiles then dark.
+    type: Fix
+  id: 411930
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Added information about auto-return of shadow anchor(before, there's no mentions about 2 minutes auto-return).
+    type: Add
+  id: 411931
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed bug with extinguish lights when this ability counted already broken lights.
+    type: Fix
+  id: 411932
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
 Order: -1
