@@ -34,7 +34,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 
     private void AfterStateHandler(Entity<BorgSwitchableTypeComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        UpdateEntityAppearance(ent);
+        RefreshAppearance(ent); // Starlight-edit
         _borgSystem.UpdateUI((ent.Owner, null)); // Starlight: refresh the reset-chassis button instead of polling every frame
     }
 
@@ -54,9 +54,9 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
                     out var res))
             {
                 sprite.BaseRSI = res.RSI;
-                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.Body, rsi: null); // Starlight
-                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.Light, rsi: null); // Starlight
-                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.LightStatus, rsi: null); // Starlight
+                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.Body, rsi: null, prototype.SpriteBodyState); // Starlight
+                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.Light, rsi: null, prototype.SpriteNoMindState); // Starlight
+                _sprite.LayerSetRsi((entity.Owner, sprite), BorgVisualLayers.LightStatus, rsi: null, prototype.SpriteToggleLightState); // Starlight
             }
             _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, prototype.SpriteBodyState);
             _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, prototype.SpriteToggleLightState);

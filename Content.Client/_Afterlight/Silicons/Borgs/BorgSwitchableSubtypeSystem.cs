@@ -36,7 +36,7 @@ public sealed partial class BorgSwitchableSubtypeSystem : SharedBorgSwitchableSu
         if (ent.Comp.BorgSubtype == null)
         {
             if (TryComp<BorgSwitchableTypeComponent>(ent, out var borgType))
-                _borgType.UpdateEntityAppearance((ent.Owner, borgType));
+                _borgType.RefreshAppearance((ent.Owner, borgType));
             return;
         }
         // Starlight End
