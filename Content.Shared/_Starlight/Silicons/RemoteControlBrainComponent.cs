@@ -13,6 +13,12 @@ public sealed partial class RemoteControlBrainComponent : Component
 
     [ViewVariables, DataField, AutoNetworkedField]
     public int Channel = -1;
+
+    /// <summary>
+    /// Only a player-controlled station AI may control this interface; other users can still view it.
+    /// </summary>
+    [DataField]
+    public bool StationAiOnly;
 }
 
 public readonly record struct RemoteControlBrainChannelRegisteredEvent(EntityUid Brain, int Channel);

@@ -163,11 +163,12 @@ namespace Content.Shared.Interaction
             // Starlight - start
             var interactionActor = slottedPAI
                 ? ev.Actor
-                : GetPAIRemoteUiInteractionActor(
+                : GetRemoteUiInteractionActor(
                     ev.Actor,
                     ev.Target,
                     ev.UiKey,
-                    ev.Message is OpenBoundInterfaceMessage);
+                    ev.Message is OpenBoundInterfaceMessage,
+                    ev.Message);
             // Starlight - end
 
             if (!_actionBlockerSystem.CanInteract(interactionActor, ev.Target) && !slottedPAI) // Starlight-edit: PAI's can be slotted into and use console BUIs.

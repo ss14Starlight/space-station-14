@@ -172,6 +172,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
 
     public override void Close()
     {
+        _aspectResizeMode = DragMode.None;
         _remoteRadialMenu?.Close();
         SetRemoteTargetAction(null);
         UnregisterCommandBinds();
@@ -1498,21 +1499,6 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         ClearRemoteSpeechBubbles();
         _remoteEntity = entity;
         ClearRemoteStatus();
-    }
-
-    protected override void KeyBindDown(GUIBoundKeyEventArgs args)
-    {
-        if (args.Function == EngineKeyFunctions.UIClick)
-        {
-            var dragMode = GetDragModeFor(args.RelativePosition);
-            if (dragMode != DragMode.None && dragMode != DragMode.Move && SetSize != Size)
-            {
-                // BaseWindow's resize offset is calculated from Size, but its drag math uses SetSize.
-                SetSize = Size;
-            }
-        }
-
-        base.KeyBindDown(args);
     }
 
     protected override DragMode GetDragModeFor(Vector2 relativeMousePos)

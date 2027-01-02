@@ -10,6 +10,7 @@ namespace Content.Shared.Silicons.Borgs;
 
 public abstract partial class SharedBorgSystem
 {
+    // Remote-control brains keep their own identity when installed in a chassis.
     private bool IsRemoteControlBrain(EntityUid brain)
         => HasComp<RemoteControlBrainComponent>(brain);
 
