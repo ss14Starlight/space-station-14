@@ -29,6 +29,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     {
         base.Initialize();
 
+        InitializeShieldBash(); // Starlight: register the shield-bash interaction for melee weapons.
         SubscribeLocalEvent<MeleeSpeechComponent, MeleeHitEvent>(OnSpeechHit);
     }
 

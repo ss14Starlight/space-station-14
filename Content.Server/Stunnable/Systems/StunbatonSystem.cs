@@ -11,16 +11,8 @@ using Content.Shared.Power;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Stunnable;
-using Content.Shared.CombatMode;
-using Content.Shared.Interaction;
-using Content.Shared.Tag;
 using Robust.Shared.Containers;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
 using Content.Shared._Starlight.Stunnable;
-using Robust.Shared.Prototypes;
-using Content.Shared.Timing;
-using Content.Shared.Weapons.Melee;
 
 namespace Content.Server.Stunnable.Systems
 {
@@ -32,21 +24,13 @@ namespace Content.Server.Stunnable.Systems
         [Dependency] private ItemToggleSystem _itemToggle = default!;
         #region Starlight
         [Dependency] private PowerCellSystem _powerCell = default!;
-        [Dependency] private SharedCombatModeSystem _combatMode = default!;
-        [Dependency] private SharedAudioSystem _audio = default!;
-        [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;
-        [Dependency] private UseDelaySystem _useDelay = default!;
-        private static readonly ProtoId<TagPrototype> _shieldTag = "Shield";
-        private const string ShieldBashDelayId = "ShieldBash";
-        private static readonly TimeSpan _defaultShieldBashDelay = TimeSpan.FromSeconds(1);
         #endregion
 
         public override void Initialize()
         {
             base.Initialize();
 
-            SubscribeLocalEvent<MeleeWeaponComponent, AfterInteractEvent>(OnMeleeWeaponAfterInteract);
             SubscribeLocalEvent<StunbatonComponent, ExaminedEvent>(OnExamined);
             SubscribeLocalEvent<StunbatonComponent, SolutionChangedEvent>(OnSolutionChange);
             SubscribeLocalEvent<StunbatonComponent, StaminaDamageOnHitAttemptEvent>(OnStaminaHitAttempt);
@@ -54,49 +38,6 @@ namespace Content.Server.Stunnable.Systems
             SubscribeLocalEvent<StunbatonComponent, EntInsertedIntoContainerMessage>(OnCellSlotInserted); // Starlight-edit
             SubscribeLocalEvent<StunbatonComponent, EntRemovedFromContainerMessage>(OnCellSlotRemoved); // Starlight-edit
         }
-
-
-        // 🌟Starlight🌟 start
-        private void OnMeleeWeaponAfterInteract(Entity<MeleeWeaponComponent> entity, ref AfterInteractEvent args)
-        {
-            // Only handle interaction if a melee weapon is the used item.
-            if (args.Used != entity.Owner)
-                return;
-
-            if (args.Target == null || args.Target == entity.Owner)
-                return;
-
-            var target = args.Target.Value;
-            if (!_tagSystem.HasTag(target, _shieldTag))
-                return;
-
-            if (_combatMode.IsInCombatMode(args.User))
-                return;
-
-            if (TryComp(entity.Owner, out
-            StunbatonComponent? stunbaton) && !stunbaton.ShieldBash)
-                return;
-
-            var shieldTransform = Transform(target);
-            if (shieldTransform.ParentUid != args.User)
-                return;
-
-            var useDelay = EnsureComp<UseDelayComponent>(entity.Owner);
-            var bashDelay = stunbaton?.BashDelay ?? _defaultShieldBashDelay;
-            _useDelay.SetLength((entity.Owner, useDelay), bashDelay, ShieldBashDelayId);
-            if (_useDelay.IsDelayed((entity.Owner, useDelay), ShieldBashDelayId))
-                return;
-            _useDelay.TryResetDelay((entity.Owner, useDelay), id: ShieldBashDelayId);
-
-            var userName = MetaData(args.User).EntityName;
-            var messageId = stunbaton?.ShieldBashMessage ?? "shield-bash-message";
-            var emoteMessage = Loc.GetString(messageId, ("entityName", userName));
-            _popup.PopupEntity(emoteMessage, target);
-
-            var sound = stunbaton?.ShieldBashSound ?? new SoundPathSpecifier("/Audio/_Starlight/Weapons/shieldbash.ogg");
-            _audio.PlayPvs(sound, target);
-        }
-        // 🌟Starlight🌟 end
 
         private void OnStaminaHitAttempt(Entity<StunbatonComponent> entity, ref StaminaDamageOnHitAttemptEvent args)
         {
