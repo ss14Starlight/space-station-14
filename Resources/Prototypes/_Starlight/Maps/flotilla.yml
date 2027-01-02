@@ -2,7 +2,7 @@
   id: StarlightFlotilla
   mapName: 'Flotilla Spaceport'
   mapPath: /Maps/_Starlight/Stations/Flotilla.yml
-  minPlayers: 155
+  minPlayers: 195
   maxPlayers: 350
   stations:
     StarlightFlotilla:
@@ -23,7 +23,7 @@
 
             Bartender: [ 3, 3 ]
             Botanist: [ 3, 3 ]
-            Chef: [ 2, 2 ]
+            Chef: [ 3, 3 ]
             ServiceWorker: [ 4, 4 ]
 
             Janitor: [ 4, 4 ]
@@ -41,8 +41,8 @@
 
             #Engineering
             ChiefEngineer: [ 1, 1 ]
-            AtmosphericTechnician: [ 3, 4 ]
-            StationEngineer: [ 6, 7 ]
+            AtmosphericTechnician: [ 4, 4 ]
+            StationEngineer: [ 7, 7 ]
             TechnicalAssistant: [ 3, 3 ]
 
             #Medical
@@ -97,4 +97,4 @@
             #Representatives
             BlueShield: [ 1, 1 ]
             NanoTrasenRepresentative: [ 1, 1 ]
-            NanotrasenCareerTrainer: [ 1, 2 ]
+            NanotrasenCareerTrainer: [ 2, 2 ]
