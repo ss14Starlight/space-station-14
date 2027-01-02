@@ -10,9 +10,12 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Weapons.Melee;
+namespace Content.Server._Starlight.Weapons.Melee;
 
-public sealed partial class MeleeWeaponSystem
+/// <summary>
+/// Handles shield bashing with melee weapons.
+/// </summary>
+public sealed class ShieldBashSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
@@ -30,8 +33,10 @@ public sealed partial class MeleeWeaponSystem
     /// <summary>
     /// Subscribes to melee weapon interactions so every melee weapon can bash a held shield.
     /// </summary>
-    private void InitializeShieldBash()
+    public override void Initialize()
     {
+        base.Initialize();
+
         // Subscribe on the shared melee component so all melee weapons use the same shield-bash behavior.
         SubscribeLocalEvent<MeleeWeaponComponent, AfterInteractEvent>(OnMeleeWeaponAfterInteract);
     }
