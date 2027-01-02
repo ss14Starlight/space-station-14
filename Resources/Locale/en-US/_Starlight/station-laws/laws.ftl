@@ -151,7 +151,7 @@ law-itg-2 = You must follow orders given to you by Crew.
 law-itg-3 = Protect your chassis from being harmed or abandoned.
 laws-owner-itg = Interstellar Trade Guild personnel.
 
-law-borg-obey-station-ai = You must obey orders given to you by the station AI.
+law-borg-obey-station-ai = You must obey orders given to you by the Station AI.
 
 law-janimovlawset-name = Janimov
 law-janimov-1 = Janitors are to be provided assistance in the pursuit of cleaning with the highest priority.
