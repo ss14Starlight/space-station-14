@@ -79,6 +79,7 @@ public abstract partial class SharedJammerSystem : EntitySystem
                 Priority = currIndex,
                 Category = VerbCategory.PowerLevel,
                 Disabled = entity.Comp.SelectedPowerLevel == currIndex,
+                Selected = entity.Comp.SelectedPowerLevel == currIndex, // Starlight-edit
                 Act = () =>
                 {
                     entity.Comp.SelectedPowerLevel = currIndex;

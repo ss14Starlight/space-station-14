@@ -78,17 +78,14 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
 
     private static void AddSelectedVerbRules(List<StyleRule> rules, StyleTheme theme)
     {
-        // Every state needs its own rule, otherwise the normal button rules for that state win.
-        rules.AddRange([
-            SelectedVerb().PseudoNormal().Modulate(theme.ElementActive),
-            SelectedVerb().PseudoHovered().Modulate(theme.ElementActive.OkBlend(theme.Proto.ElementHovered, 0.4f)),
-            SelectedVerb().PseudoPressed().Modulate(theme.ElementActive),
-            SelectedVerb().PseudoDisabled().Modulate(theme.ElementActive),
-        ]);
+        // VerbMenuElement is more derived than ContextMenuElement, so these beat the normal button rules.
+        ButtonSheetlet<NanotrasenStylesheet>.MakeButtonRules<VerbMenuElement>(rules,
+            theme.Primary with
+            {
+                Element = theme.ElementActive,
+                HoveredElement = theme.ElementActive.OkBlend(theme.Proto.ElementHovered, 0.4f),
+                DisabledElement = theme.ElementActive,
+            },
+            VerbMenuElement.StyleClassSelectedVerb);
     }
-
-    private static MutableSelectorElement SelectedVerb()
-        => E<ContextMenuElement>()
-            .Class(ContextMenuElement.StyleClassContextMenuButton)
-            .Class(VerbMenuElement.StyleClassSelectedVerb);
 }

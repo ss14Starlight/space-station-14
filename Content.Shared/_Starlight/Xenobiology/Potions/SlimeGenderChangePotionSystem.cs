@@ -48,45 +48,20 @@ public sealed partial class SlimeGenderChangePotionSystem : EntitySystem
 
         var setGenderCategory = new VerbCategory(Loc.GetString("comp-gender-change-potion-category"), null, false);
 
-        var setNeuterVerb = new InteractionVerb();
-        setNeuterVerb.Text = Loc.GetString("comp-gender-change-potion-neuter");
-        setNeuterVerb.Act = () => entity.Comp.Gender = Gender.Neuter;
-        setNeuterVerb.Disabled = entity.Comp.Gender == Gender.Neuter;
-        setNeuterVerb.Message = setNeuterVerb.Disabled
-            ? Loc.GetString("comp-gender-change-potion-neuter-set")
-            : Loc.GetString("comp-gender-change-potion-neuter-set-already");
-        setNeuterVerb.Category = setGenderCategory;
+        foreach (var gender in new[] { Gender.Neuter, Gender.Epicene, Gender.Female, Gender.Male })
+        {
+            var key = $"comp-gender-change-potion-{gender.ToString().ToLowerInvariant()}";
+            var selected = entity.Comp.Gender == gender;
 
-        var setEpiceneVerb = new InteractionVerb();
-        setEpiceneVerb.Text = Loc.GetString("comp-gender-change-potion-epicene");
-        setEpiceneVerb.Act = () => entity.Comp.Gender = Gender.Epicene;
-        setEpiceneVerb.Disabled = entity.Comp.Gender == Gender.Epicene;
-        setEpiceneVerb.Message = setEpiceneVerb.Disabled
-            ? Loc.GetString("comp-gender-change-potion-epicene-set")
-            : Loc.GetString("comp-gender-change-potion-epicene-set-already");
-        setEpiceneVerb.Category = setGenderCategory;
-
-        var setFemaleVerb = new InteractionVerb();
-        setFemaleVerb.Text = Loc.GetString("comp-gender-change-potion-female");
-        setFemaleVerb.Act = () => entity.Comp.Gender = Gender.Female;
-        setFemaleVerb.Disabled = entity.Comp.Gender == Gender.Female;
-        setFemaleVerb.Message = setFemaleVerb.Disabled
-            ? Loc.GetString("comp-gender-change-potion-female-set")
-            : Loc.GetString("comp-gender-change-potion-female-set-already");
-        setFemaleVerb.Category = setGenderCategory;
-
-        var setMaleVerb = new InteractionVerb();
-        setMaleVerb.Text = Loc.GetString("comp-gender-change-potion-male");
-        setMaleVerb.Act = () => entity.Comp.Gender = Gender.Male;
-        setMaleVerb.Disabled = entity.Comp.Gender == Gender.Male;
-        setMaleVerb.Message = setMaleVerb.Disabled
-            ? Loc.GetString("comp-gender-change-potion-male-set")
-            : Loc.GetString("comp-gender-change-potion-male-set-already");
-        setMaleVerb.Category = setGenderCategory;
-
-        args.Verbs.Add(setNeuterVerb);
-        args.Verbs.Add(setEpiceneVerb);
-        args.Verbs.Add(setFemaleVerb);
-        args.Verbs.Add(setMaleVerb);
+            args.Verbs.Add(new InteractionVerb
+            {
+                Text = Loc.GetString(key),
+                Act = () => entity.Comp.Gender = gender,
+                Disabled = selected,
+                Selected = selected,
+                Message = Loc.GetString(selected ? $"{key}-set-already" : $"{key}-set"),
+                Category = setGenderCategory,
+            });
+        }
     }
 }

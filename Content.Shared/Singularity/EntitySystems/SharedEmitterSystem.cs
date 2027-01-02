@@ -42,6 +42,7 @@ public abstract partial class SharedEmitterSystem : EntitySystem
                 Category = VerbCategory.SelectType,
                 Text = proto.Name,
                 Disabled = type == ent.Comp.BoltType,
+                Selected = type == ent.Comp.BoltType, // Starlight-edit
                 Impact = LogImpact.Medium,
                 DoContactInteraction = true,
                 Act = () =>

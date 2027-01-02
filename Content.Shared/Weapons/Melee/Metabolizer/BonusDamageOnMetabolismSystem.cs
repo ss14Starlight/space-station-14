@@ -33,6 +33,7 @@ public sealed partial class BonusDamageOnMetabolismSystem : EntitySystem
                 Priority = currIndex,
                 Category = VerbCategory.Metabolizers,
                 Disabled = ent.Comp.SelectedMetabolizer == metabolizer,
+                Selected = ent.Comp.SelectedMetabolizer == metabolizer, // Starlight-edit
                 Act = () =>
                 {
                     ent.Comp.SelectedMetabolizer = metabolizer;

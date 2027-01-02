@@ -88,6 +88,7 @@ public abstract partial class SnapshotCaptureSystem : EntitySystem
                     ("width", dimensions.X),
                     ("height", dimensions.Y)),
                 Disabled = ent.Comp.HalfExtents == halfExtents,
+                Selected = ent.Comp.HalfExtents == halfExtents,
                 Priority = -i,
                 Category = _zoomCategory,
                 Act = () => SetZoom(ent.AsNullable(), dimensions),

@@ -51,6 +51,7 @@ public abstract partial class SharedItgResourceReclaimerSystem : EntitySystem
         {
             Text = Loc.GetString(GetModeLocalization(mode)),
             Disabled = ent.Comp.Mode == mode,
+            Selected = ent.Comp.Mode == mode,
             Priority = -(int) mode,
             Category = _modeCategory,
             Act = () => SetMode(ent.Owner, mode)
