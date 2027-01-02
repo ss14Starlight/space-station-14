@@ -4,8 +4,8 @@ meta:
   engineVersion: 300.0.0
   forkId: ""
   forkVersion: ""
-  time: 01/02/2027 19:13:41
-  entityCount: 36391
+  time: 01/02/2027 19:15:32
+  entityCount: 36390
 maps:
 - 1
 grids:
@@ -210964,12 +210964,6 @@ entities:
       id: Virology
       setupAvailableNetworks:
       - SurveillanceCameraMedical
-  - uid: 15948
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 51.5,-15.5
   - uid: 23482
     components:
     - type: Transform
