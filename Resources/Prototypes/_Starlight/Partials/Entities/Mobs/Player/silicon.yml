@@ -1,3 +1,9 @@
+- type: !PartialOnly entity
+  id: StationAiBrain
+  components:
+  - type: SiliconLawProvider
+    laws: NTDefault # Crewsimov -> NTDefault
+
 - type: !PartialOnly 'entity'
   id: PlayerSyndicateAssaultBorgDerelict
   components:

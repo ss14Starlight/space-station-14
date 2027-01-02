@@ -27,6 +27,7 @@
 - type: latheRecipePack
   id: StarlightLawboards
   recipes:
+    - StationAIStandardCircuitBoard
     - NTDefaultCircuitBoard
     - AsimovCircuitBoard
     - CorporateCircuitBoard

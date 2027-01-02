@@ -605,6 +605,7 @@
     Ninja: 0.25
     MothershipCoreLawset: 0.25
     XenoborgLawset: 0.25
+    StationAIStandard: 1.0 # Starlight
     BorgiLawset: 1.0 # Starlight
     PanicmovLawset: 0.5 # Starlight
     GenieLawset: 0.5 # Starlight

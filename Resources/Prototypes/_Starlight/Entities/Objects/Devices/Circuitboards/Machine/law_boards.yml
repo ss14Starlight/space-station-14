@@ -86,3 +86,17 @@
     IsLawboard: true
   - type: StaticPrice
     price: 1000
+
+- type: entity
+  id: StationAIStandardCircuitBoard
+  parent: [ BaseElectronics, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband ]
+  name: law board (Station AI Standard)
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: std_mod
+  - type: SiliconLawProvider
+    laws: StationAIStandard
+    IsLawboard: true
+  - type: StaticPrice
+    price: 1000
