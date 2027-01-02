@@ -20,8 +20,7 @@ namespace Content.IntegrationTests.Tests._Starlight.Lock;
 [TestOf(typeof(LockTamperProtectionSystem))]
 public sealed class LockTamperProtectionTest : GameTest
 {
-    [TestPrototypes]
-    private const string Prototypes = """
+    [TestPrototypes] private const string Prototypes = """
         - type: entity
           id: LockTamperTestNestedContainer
           components:
@@ -199,7 +198,8 @@ public sealed class LockTamperProtectionTest : GameTest
         Assert.That(actorDamage["Shock"], Is.EqualTo(FixedPoint2.New(10)));
 
         var nearbyDamage = damageSystem.GetAllDamage(nearbyActor);
-        Assert.That(nearbyDamage.DamageDict.TryGetValue("Blunt", out var nearbyBlunt), Is.True, nearbyDamage.ToString());
+        Assert.That(nearbyDamage.DamageDict.TryGetValue("Blunt", out var nearbyBlunt), Is.True,
+            nearbyDamage.ToString());
         Assert.That(nearbyBlunt, Is.GreaterThan(FixedPoint2.Zero));
         Assert.That(nearbyDamage.DamageDict.TryGetValue("Heat", out var nearbyHeat), Is.True, nearbyDamage.ToString());
         Assert.That(nearbyHeat, Is.GreaterThan(FixedPoint2.Zero));
@@ -252,5 +252,4 @@ public sealed class LockTamperProtectionTest : GameTest
         => entityManager.GetComponent<WiresComponent>(uid).WiresList
             .Select(wire => $"{wire.Color}:{wire.Letter}:{wire.Action?.GetType().Name ?? "dummy"}")
             .ToArray();
-
 }

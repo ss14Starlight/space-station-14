@@ -105,11 +105,11 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
                 if (ShouldPreserveFromTamperDestruction(contained))
                 {
                     if (!_containerSystem.Remove(
-                            contained,
-                            container,
-                            reparent: false,
-                            force: true,
-                            destination: dropCoordinates))
+                        contained,
+                        container,
+                        reparent: false,
+                        force: true,
+                        destination: dropCoordinates))
                         throw new InvalidOperationException(
                             $"Failed to preserve {ToPrettyString(contained)} during locked-container destruction.");
 
@@ -124,10 +124,10 @@ public sealed partial class LockTamperProtectionSystem : EntitySystem
 
     private bool ShouldPreserveFromTamperDestruction(EntityUid uid)
         => HasComp<MindContainerComponent>(uid)
-           || HasComp<BodyComponent>(uid)
-           || HasComp<BrainComponent>(uid)
-           || HasComp<OrganBrainComponent>(uid)
-           || HasComp<BorgBrainComponent>(uid)
-           || HasComp<IPCBrainComponent>(uid)
-           || HasComp<NukeDiskComponent>(uid);
+            || HasComp<BodyComponent>(uid)
+            || HasComp<BrainComponent>(uid)
+            || HasComp<OrganBrainComponent>(uid)
+            || HasComp<BorgBrainComponent>(uid)
+            || HasComp<IPCBrainComponent>(uid)
+            || HasComp<NukeDiskComponent>(uid);
 }
