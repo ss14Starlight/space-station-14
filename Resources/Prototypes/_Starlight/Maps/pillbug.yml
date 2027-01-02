@@ -33,7 +33,7 @@
 
             #engineering
             ChiefEngineer: [ 1, 1 ]
-            AtmosphericTechnician: [ 4, 4 ]
+            AtmosphericTechnician: [ 6, 6 ]
             StationEngineer: [ 6, 6 ]
             TechnicalAssistant: [ 4, 4 ]
 
