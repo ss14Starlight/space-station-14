@@ -28,6 +28,7 @@
   id: StarlightLawboards
   recipes:
     - StationAIStandardCircuitBoard
+    - NTDefaultCircuitBoard
     - AsimovCircuitBoard
     - CorporateCircuitBoard
     - CommandmentCircuitBoard
