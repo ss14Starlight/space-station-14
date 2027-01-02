@@ -1,46 +1,4 @@
 Entries:
-- author: RenMeow1
-  changes:
-  - message: Fixed items held by other players sometimes appearing on the floor or stuck to them, and vanishing when picked up.
-    type: Fix
-  id: 411541
-  time: '2026-12-21T18:36:03.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7934
-- author: Teddiousbear, Starverse
-  changes:
-  - message: New job icons for NTNC.
-    type: Add
-  id: 411542
-  time: '2026-12-21T18:36:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7932
-- author: Teddiousbear, Starverse
-  changes:
-  - message: Fixed corpsman loadout.
-    type: Tweak
-  id: 411543
-  time: '2026-12-21T18:36:06.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7932
-- author: Rescue & Floximo
-  changes:
-  - message: Mass scanner are now on-demand, reducing data transfer by more than 4 mb per second.
-    type: Fix
-  id: 411544
-  time: '2026-12-21T18:36:09.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7935
-- author: Johnny
-  changes:
-  - message: (XM-67 "Progeny") There is now a pipe network within the ship that can be used by roaches.
-    type: Add
-  id: 411545
-  time: '2026-12-21T18:58:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7916
-- author: Johnny
-  changes:
-  - message: (XM-67 "Progeny") There is now a cold nitrogen atmosphere within the ship.
-    type: Add
-  id: 411546
-  time: '2026-12-21T18:58:01.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7916
 - author: Johnny
   changes:
   - message: (XM-67 "Progeny") The ship now has a name and IFF signature (yeah you aint ever seeing it ingame because the xeno ship is invisible 90% of the time).
@@ -2799,4 +2757,46 @@ Entries:
   id: 411940
   time: '2027-01-02T20:19:59.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8090
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) Purification supplies crate.
+    type: Add
+  id: 411941
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) shields crate added.
+    type: Add
+  id: 411942
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) body bags and extra air tanks added(extra air tanks for fighting coscult which is likely in spaced areas).
+    type: Add
+  id: 411943
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) coffins removed(to make room).
+    type: Remove
+  id: 411944
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) 1 ert non EVA chaplain->3 ert EVA chaplains.
+    type: Tweak
+  id: 411945
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
+- author: Lookbehindyou
+  changes:
+  - message: (ERT Chaplains) minor makeover of ship decour to reflect three chaplains instead of one.
+    type: Tweak
+  id: 411946
+  time: '2027-01-02T20:20:02.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8113
 Order: -1
