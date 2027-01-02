@@ -324,12 +324,12 @@
   id: Malignstone
   coefficients:
     Blunt: 0.5
-    Slash: 0.25
-    Piercing: 0.5
+    Slash: 0.2
+    Piercing: 0.35
     Cold: 0.1 # Deathcult frozen stone
-    Heat: 0.75
+    Heat: 1 # Deathcult frozen stone
     Shock: 0.1
-    Structural: 0.65 # taking this gives it an weakness.
+    Structural: 0.2 # High resistance as it is still stone, but should not be the main weakness.
     Holy: 1.5 # Both Chaplain and ERT does not oneshot but do solid damage.
   flatReductions:
     Blunt: 5
