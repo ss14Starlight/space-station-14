@@ -2,7 +2,7 @@
   id: StationAiBrain
   components:
   - type: SiliconLawProvider
-    laws: StationAIStandard # Crewsimov -> Station AI Standard
+    laws: NTDefault # Crewsimov -> NTDefault
 
 - type: !PartialOnly 'entity'
   id: PlayerSyndicateAssaultBorgDerelict
