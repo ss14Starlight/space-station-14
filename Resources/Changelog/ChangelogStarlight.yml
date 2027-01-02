@@ -1,13 +1,6 @@
 Entries:
 - author: Cvlancer
   changes:
-  - message: (Refinery) Fixed a redundant APC in cargo.
-    type: Fix
-  id: 411525
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
   - message: (Refinery) Fixed missing disposals piping.
     type: Fix
   id: 411526
@@ -2799,4 +2792,11 @@ Entries:
   id: 411924
   time: '2027-01-01T22:34:31.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8101
+- author: Talirson
+  changes:
+  - message: Gas canisters now have gases in them again.
+    type: Fix
+  id: 411925
+  time: '2027-01-02T06:43:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8104
 Order: -1
