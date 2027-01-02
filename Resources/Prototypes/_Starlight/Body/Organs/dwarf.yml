@@ -39,6 +39,7 @@
 - type: entity
   id: OrganDwarfTongue
   parent: OrganHumanTongue
+  name: dwarf tongue
   suffix: Dwarf
   components:
   - type: OrganTongue

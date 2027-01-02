@@ -11,6 +11,7 @@ public sealed partial class AccessibilityTab
     private void InitializeStarlight()
     {
         Control.AddOptionCheckBox(StarlightCCVars.ReducedFlashing, ReducedFlashingCheckBox);
+        Control.AddOptionCheckBox(StarlightCCVars.ChatHighlightPing, HighlightPingCheckBox);
         Control.AddOptionDropDown(StarlightCCVars.ColorblindFilter, ColorblindFilterDropDown,
         [
             new((int) ColorblindFilterMode.Off, Loc.GetString("ui-options-colorblind-filter-off")),

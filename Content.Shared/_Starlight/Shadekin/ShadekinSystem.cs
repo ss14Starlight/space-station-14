@@ -161,7 +161,7 @@ public sealed partial class ShadekinSystem : EntitySystem
     /// Keeps the shadekin falloff (energy * (1 - (d/r)^2)^2) instead of the shader one,
     /// our thresholds are tuned for it. Lights come from <see cref="SharedIlluminationSystem"/>.
     /// </remarks>
-    public float GetLightExposure(EntityUid uid, float cap = float.MaxValue)
+    public float GetLightExposure(EntityUid uid, float cap = float.MaxValue, bool includeAmbient = false)
     {
         var illumination = 0f;
 
@@ -178,6 +178,13 @@ public sealed partial class ShadekinSystem : EntitySystem
                 continue;
 
             if ((_transform.GetWorldPosition(shadeXform) - targetCoords.Position).LengthSquared() <= shadegen.Range * shadegen.Range)
+                return illumination;
+        }
+
+        if (includeAmbient)
+        {
+            illumination = _illumination.GetAmbientLevel(uid);
+            if (illumination >= cap)
                 return illumination;
         }
 

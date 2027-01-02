@@ -24,6 +24,7 @@
 - type: entity
   id: OrganNeoLagomorphTongue
   parent: OrganNeocyteTongue
+  name: lagomorph cybernetic tongue
   suffix: Neo-Lagomorph
   components:
   - type: OrganTongue

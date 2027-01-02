@@ -15,6 +15,9 @@
     images:
     - /Textures/_Starlight/Railroading/drink.png
     description: rr-alcohol-desc
+  - type: RailroadMetabolizeTask
+    message: rail-drink-task
+    countOnIngestion: true
 
 - type: entity
   id: RRCardMetabolizeAbsinthe

@@ -85,12 +85,14 @@ public sealed partial class VespuliTraceSystem : EntitySystem
     private void OnSpawnTrace(VespuliTraceActionEvent args)
     {
         if (args.Handled
-            || !HasComp<VespuliTraceActionComponent>(args.Performer)
+            || !TryComp<VespuliTraceActionComponent>(args.Performer, out var traceAction)
             || !TryComp<ActorComponent>(args.Performer, out var actor))
             return;
 
         var performer = args.Performer;
         var session = actor.PlayerSession;
+        var action = args.Action;
+        var useSequence = ++traceAction.UseSequence;
         _quickDialog.OpenDialog(
             session,
             Loc.GetString("vespuli-trace-dialog-title"),
@@ -128,6 +130,15 @@ public sealed partial class VespuliTraceSystem : EntitySystem
                 traceComponent.OwnerUserId = currentActor.PlayerSession.UserId;
                 traceComponent.OwnerName = Name(performer);
                 ResetDespawnTimer(trace);
+            },
+            () =>
+            {
+                if (Deleted(performer)
+                    || !TryComp<VespuliTraceActionComponent>(performer, out var currentTraceAction)
+                    || currentTraceAction.UseSequence != useSequence)
+                    return;
+
+                _actions.ClearCooldown(action.AsNullable());
             });
 
         args.Handled = true;
@@ -142,9 +153,6 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         var component = entity.Comp;
 
         var target = args.Tripper;
-
-        if (target == component.OwnerUid)
-            return;
 
         var canSmellTrace = TryComp<SmellerComponent>(target, out var smeller)
             && smeller.Sniffing
@@ -177,7 +185,6 @@ public sealed partial class VespuliTraceSystem : EntitySystem
         _adminLogger.Add(LogType.Chat, LogImpact.Low,
             $"Say from {component.OwnerName} (Vespuli trace, user {component.OwnerUserId}): {component.Phrase}.");
 
-        _stepTrigger.SetActive(uid, false);
         ResetDespawnTimer(uid, TriggeredTraceDespawnTime);
 
         // Play trigger sound

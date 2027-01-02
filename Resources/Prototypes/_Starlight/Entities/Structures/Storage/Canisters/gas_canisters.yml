@@ -22,7 +22,7 @@
   - type: MaxPressureVisuals
     integrityMask: mask-ulnitranium
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         Ulnitranium: 2769.36
@@ -71,7 +71,7 @@
   - type: MaxPressureVisuals
     integrityMask: mask-zxa
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
       moles:
         ZXA: 2769.36
@@ -103,7 +103,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -112,7 +112,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -121,7 +121,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -130,7 +130,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -139,7 +139,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -148,7 +148,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -157,7 +157,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -166,7 +166,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -175,7 +175,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -184,7 +184,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -193,7 +193,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -202,7 +202,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -211,7 +211,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 # Funkystation Empty Canisters
@@ -222,7 +222,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -231,7 +231,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -240,7 +240,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -249,7 +249,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -258,7 +258,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -267,7 +267,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -276,7 +276,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -285,7 +285,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -294,7 +294,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -303,7 +303,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -312,7 +312,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -341,7 +341,7 @@
   - type: MaxPressureVisuals
     integrityMask: mask-rainbow
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 # Starlight gases empty section, after Funky since they require Funky's gases to exist
@@ -351,7 +351,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 - type: entity
@@ -360,7 +360,7 @@
   suffix: Empty
   components:
   - type: GasCanister
-    gasMixture:
+    air:
       volume: 1500
 
 # Broken variants

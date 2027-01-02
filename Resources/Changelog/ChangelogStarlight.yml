@@ -1,375 +1,4 @@
 Entries:
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Fixed gen pop island firelocks.
-    type: Fix
-  id: 411486
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Oasis) Fixed hop line decals.
-    type: Fix
-  id: 411487
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Kiloton) Added one of each scooter and wheelchair type.
-    type: Add
-  id: 411488
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Kiloton) Added a ATV to a new garage type area near cargo.
-    type: Add
-  id: 411489
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Kiloton) Changed a telescreen in reporters room to a television.
-    type: Tweak
-  id: 411490
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Kiloton) Changed IPC repair bay slightly.
-    type: Tweak
-  id: 411491
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Kiloton) Fixed some missing disposal piping.
-    type: Fix
-  id: 411492
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added a ATV to tools room.
-    type: Add
-  id: 411493
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added one of each wheelchair and scooter type.
-    type: Add
-  id: 411494
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Added a sink and stove/oven to gen pop.
-    type: Add
-  id: 411495
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Changed plastitanuim window to reinforced windows near gravity and anchor.
-    type: Tweak
-  id: 411496
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Fixed a spray bottle in gen pop just being water.
-    type: Fix
-  id: 411497
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Lagan) Fixed some missing disposal piping.
-    type: Fix
-  id: 411498
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added all wheelchair and scooter type.
-    type: Add
-  id: 411499
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Manor) Added a garage with an ATV near IAA office.
-    type: Add
-  id: 411500
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Manor) Changed potential room slightly.
-    type: Tweak
-  id: 411501
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added one of every type of wheelchairs and scooters.
-    type: Add
-  id: 411502
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a ATV and motorcycle in a new garage near arrivals.
-    type: Add
-  id: 411503
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a Ripely to cargo.
-    type: Add
-  id: 411504
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Ming) Added a clean bot to gen pop.
-    type: Add
-  id: 411505
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Ming) Fixed a disposal pipe not being connected to disposals near morgue.
-    type: Fix
-  id: 411506
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a detective drobe to detectives office.
-    type: Add
-  id: 411507
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a garage near roboticist.
-    type: Add
-  id: 411508
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added one of every wheelchair, scooter, and ATV.
-    type: Add
-  id: 411509
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a janicart to janitors closet, alongside some slight adjustments to the room.
-    type: Add
-  id: 411510
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added another scurret spawn to scurretopia?
-    type: Add
-  id: 411511
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a new turret to ai upload.
-    type: Add
-  id: 411512
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a new maints location near robotics.
-    type: Add
-  id: 411513
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a TON of firelocks all around maints to help with the constant spacing.
-    type: Add
-  id: 411514
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added a waste output for nuclear reactor.
-    type: Add
-  id: 411515
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Added some new ai cameras around station fixing blind spots.
-    type: Add
-  id: 411516
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Removed cameras around ai core.
-    type: Remove
-  id: 411517
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Removed several cameras in maints all over station.
-    type: Remove
-  id: 411518
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Removed a bunch of wires under windows in areas that didn't need it. (Sorry botany).
-    type: Remove
-  id: 411519
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed roboticist layout quite a bit.
-    type: Tweak
-  id: 411520
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed nuclear reactor input to be two water vapor instead of one carbon and one water vapor.
-    type: Tweak
-  id: 411521
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed ai core computers around.
-    type: Tweak
-  id: 411522
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed courtroom slightly.
-    type: Tweak
-  id: 411523
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Changed hop window to no longer bolt.
-    type: Tweak
-  id: 411524
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Fixed a redundant APC in cargo.
-    type: Fix
-  id: 411525
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Fixed missing disposals piping.
-    type: Fix
-  id: 411526
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Fixed some broken wires near hopline.
-    type: Fix
-  id: 411527
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Refinery) Fixed missing wires near paramedic room.
-    type: Fix
-  id: 411528
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added the button that does nothing.
-    type: Add
-  id: 411529
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added motorcycle to gas station.
-    type: Add
-  id: 411530
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added a second service worker to help man the gas station.
-    type: Add
-  id: 411531
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: Cvlancer
-  changes:
-  - message: (Orwell) Added one of each scooter and wheelchair type.
-    type: Add
-  id: 411532
-  time: '2026-12-19T22:18:15.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7885
-- author: wonderfulnewworld
-  changes:
-  - message: Decals can be removed again.
-    type: Fix
-  id: 411533
-  time: '2026-12-19T22:40:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7911
-- author: cloudzvv
-  changes:
-  - message: added the syndicate fulton briefcase inside the uplink for 2 TC , it comes with 5 fultons and one beacon.
-    type: Add
-  id: 411534
-  time: '2026-12-19T23:16:54.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7895
-- author: Tjmaxmillion
-  changes:
-  - message: M7s Ventilator.
-    type: Add
-  id: 411535
-  time: '2026-12-20T08:03:36.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7908
-- author: Johnny
-  changes:
-  - message: Fixed a typo with the mistress ship.
-    type: Fix
-  id: 411536
-  time: '2026-12-20T13:32:55.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7917
-- author: wonderfulnewworld
-  changes:
-  - message: (Bagel) The Gunnery Sergeant's locker is now filled.
-    type: Fix
-  id: 411537
-  time: '2026-12-20T13:53:44.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7913
-- author: Rinary
-  changes:
-  - message: Fixed lags in combat mode.
-    type: Fix
-  id: 411538
-  time: '2026-12-20T19:15:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7923
 - author: Rinary
   changes:
   - message: Fixed bug when you can see dead mobs in ghost roles menu.
@@ -2799,4 +2428,375 @@ Entries:
   id: 411885
   time: '2026-12-31T12:27:04.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8075
+- author: Rinary
+  changes:
+  - message: Fixed bug when you can't see any overlays as IPC such as welding mask.
+    type: Fix
+  id: 411886
+  time: '2026-12-31T23:31:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8078
+- author: Rinary
+  changes:
+  - message: Added damage state info in organs examine. So know you can understand if it's good idea to insert heart with 1000 damage or not.
+    type: Add
+  id: 411887
+  time: '2026-12-31T23:32:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8079
+- author: Rinary
+  changes:
+  - message: Fixed bug when drinks won't count in railroad metabolize task if they have vomit effect.
+    type: Fix
+  id: 411888
+  time: '2026-12-31T23:58:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8082
+- author: Rinary
+  changes:
+  - message: Fixed bug when action from blindness can disappear from vampire ability.
+    type: Fix
+  id: 411889
+  time: '2027-01-01T00:31:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8087
+- author: Rinary
+  changes:
+  - message: Added ability to enable "ping" sound when message with highlighted text appears.
+    type: Add
+  id: 411890
+  time: '2027-01-01T00:54:05.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8064
+- author: Rinary
+  changes:
+  - message: Changed xeno crasher, now it turns organic(organs, except implants, IPC parts and brains) into biomass.
+    type: Tweak
+  id: 411891
+  time: '2027-01-01T00:54:07.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8088
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added station radios around the station.
+    type: Add
+  id: 411892
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added printer and fax to the detective office.
+    type: Add
+  id: 411893
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed funding allocation computer from QM office.
+    type: Remove
+  id: 411894
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Removed autolathe from Cargo and Engineering.
+    type: Remove
+  id: 411895
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added drains under sinks.
+    type: Tweak
+  id: 411896
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added surgery area to brig medic office.
+    type: Tweak
+  id: 411897
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added some more maint loot.
+    type: Tweak
+  id: 411898
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added some station beacons.
+    type: Tweak
+  id: 411899
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Segmented some of the larger parts of the station with firelocks.
+    type: Tweak
+  id: 411900
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) General decoration pass on some smaller offices.
+    type: Tweak
+  id: 411901
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed some missing tiles issues.
+    type: Fix
+  id: 411902
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed an AI blind spot.
+    type: Fix
+  id: 411903
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Anchored some unanchored Items.
+    type: Fix
+  id: 411904
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Fixed some broken buttons.
+    type: Fix
+  id: 411905
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added distro and waist to the park.
+    type: Fix
+  id: 411906
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added button frames to some frameless buttons.
+    type: Fix
+  id: 411907
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: BarkingPlatypus
+  changes:
+  - message: (Boxcars) Added a waist and distro line to the mining dock.
+    type: Fix
+  id: 411908
+  time: '2027-01-01T01:33:14.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8084
+- author: Lookbehindyou
+  changes:
+  - message: Adding MRE crate to ERT shuttle.
+    type: Add
+  id: 411909
+  time: '2027-01-01T03:31:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8036
+- author: Lookbehindyou
+  changes:
+  - message: Putting the grenades in a box instead of on a counter.
+    type: Tweak
+  id: 411910
+  time: '2027-01-01T03:31:00.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8036
+- author: Mintly-Fresh
+  changes:
+  - message: Vespuli Pheromones can now be activated multiple times by the same person, and can be self-activated.
+    type: Tweak
+  id: 411911
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Mintly-Fresh
+  changes:
+  - message: Vespuli now have survival gear.
+    type: Fix
+  id: 411912
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Mintly-Fresh
+  changes:
+  - message: Apiaries now have a collision box.
+    type: Fix
+  id: 411913
+  time: '2027-01-01T11:22:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8092
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added titanium walls.
+    type: Add
+  id: 411914
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added diagonal titanium walls.
+    type: Add
+  id: 411915
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added titanium windows.
+    type: Add
+  id: 411916
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Phantomcreator42 & Eclipse
+  changes:
+  - message: Added diagonal titanium windows.
+    type: Add
+  id: 411917
+  time: '2027-01-01T11:22:50.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8076
+- author: Johnny
+  changes:
+  - message: You should go get a hug NOW, like NOW NOW, make sure to buy EVERY HUG in the vendor with your credits NOW.
+    type: Tweak
+  id: 411918
+  time: '2027-01-01T13:38:42.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8089
+- author: Vincolan
+  changes:
+  - message: Nar'sie Overtook Tome Buffed.
+    type: Add
+  id: 411919
+  time: '2027-01-01T14:47:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8045
+- author: Vincolan
+  changes:
+  - message: Nar'sie Cultists Objectives.
+    type: Add
+  id: 411920
+  time: '2027-01-01T14:47:17.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8045
+- author: SirLutz
+  changes:
+  - message: Diona splitting to nymph, transfers the mind again!.
+    type: Fix
+  id: 411921
+  time: '2027-01-01T14:47:19.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8095
+- author: Romero/Littlemen
+  changes:
+  - message: redid fireaxe spirtes due to a licensing issue, i hope you like them.
+    type: Tweak
+  id: 411922
+  time: '2027-01-01T18:51:04.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8006
+- author: Rinary
+  changes:
+  - message: Fixed PA projectile counts nearby entities also as hitted(i.e. going through window it counts also nearby wall or another window as hit so it stops on window).
+    type: Fix
+  id: 411923
+  time: '2027-01-01T21:11:03.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8098
+- author: ahandleman, Floximo
+  changes:
+  - message: Grinders can now no longer duplicate reagents.
+    type: Fix
+  id: 411924
+  time: '2027-01-01T22:34:31.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8101
+- author: Talirson
+  changes:
+  - message: Gas canisters now have gases in them again.
+    type: Fix
+  id: 411925
+  time: '2027-01-02T06:43:10.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8104
+- author: Johnny
+  changes:
+  - message: Edited and tweaked the loadouts that ERT security get.
+    type: Tweak
+  id: 411926
+  time: '2027-01-02T07:09:27.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8107
+- author: Johnny
+  changes:
+  - message: The peacemaker is now able to use semi and full auto firemodes.
+    type: Tweak
+  id: 411927
+  time: '2027-01-02T07:31:25.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8108
+- author: Rinary
+  changes:
+  - message: Fixed blood drink objective of vampires. Now it will show progress before completing.
+    type: Fix
+  id: 411928
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed bug when dark passage can be blocked by holopads, chairs, etc. I.e. entities without collision. Now it can be blocked only by entities with collision.
+    type: Fix
+  id: 411929
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed cloak of darkness, now you will be more noticeable on lit tiles then dark.
+    type: Fix
+  id: 411930
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Added information about auto-return of shadow anchor(before, there's no mentions about 2 minutes auto-return).
+    type: Add
+  id: 411931
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Rinary
+  changes:
+  - message: Fixed bug with extinguish lights when this ability counted already broken lights.
+    type: Fix
+  id: 411932
+  time: '2027-01-02T07:57:58.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Phantomcreator42
+  changes:
+  - message: Fixed medtak smart dispensers having the wrong access.
+    type: Fix
+  id: 411933
+  time: '2027-01-02T09:38:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8097
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions are now consumed when used more than once on the same mob.
+    type: Fix
+  id: 411934
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions now display an application message when used more than once on the same mob.
+    type: Fix
+  id: 411935
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions no longer override the target's existing radio channels.
+    type: Fix
+  id: 411936
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potions now show the target's visible identity in the application message.
+    type: Fix
+  id: 411937
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: W0LFB0MB/Fox
+  changes:
+  - message: Slime bluespace radio potion's application message is now shown to everyone nearby when used on someone else.
+    type: Fix
+  id: 411938
+  time: '2027-01-02T10:00:53.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8111
 Order: -1

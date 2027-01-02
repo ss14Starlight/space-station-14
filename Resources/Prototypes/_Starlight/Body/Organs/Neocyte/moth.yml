@@ -33,6 +33,7 @@
 - type: entity
   id: OrganNeoMothTongue
   parent: OrganNeocyteTongue
+  name: moth cybernetic tongue
   suffix: Neo-Moth
   components:
   - type: OrganTongue
