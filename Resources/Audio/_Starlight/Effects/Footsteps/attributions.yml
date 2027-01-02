@@ -203,5 +203,5 @@
   - suitmarching1.ogg
   - suitmarching2.ogg
   license: "CC0-1.0"
-  copyright: "Starlight: cut down, noise reduced, treble-boosted, normalised, compressed, and re-encoded to .ogg format from stib's 'marching-concrete-loop' (derived from 'boot steps on concrete foley' by fedsmoker and 'footsteps on concrete' by MAJ061785)"
+  copyright: "Starlight: modified from 'marching-concrete-loop' by stib (cut down, noise reduced, treble-boosted, normalised, compressed, and re-encoded to .ogg format). Original source: https://freesound.org/people/stib/sounds/240732/"
   source: "https://freesound.org/people/stib/sounds/240732/"
