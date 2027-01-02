@@ -28,7 +28,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NTS 'Jumpstart' Mini-Ingeniator
+      name: ISM 'Jumpstart' Mini-Ingeniator
     - type: Transform
       pos: 5,-13
       parent: invalid
