@@ -591,7 +591,7 @@
     # its crewsimov by default dont be lame
     Crewsimov: 1 # Weight changed by Starlight
     Corporate: 1
-    StationAIStandard: 0.25 # Starlight - NT Default -> Station AI Standard + weight from 1 -> 0.25
+    NTDefault: 0.25 # Weight changed by Starlight
     CommandmentsLawset: 1
     PaladinLawset: 1
     LiveLetLiveLaws: 1
@@ -605,6 +605,7 @@
     Ninja: 0.25
     MothershipCoreLawset: 0.25
     XenoborgLawset: 0.25
+    StationAIStandard: 1.0 # Starlight
     BorgiLawset: 1.0 # Starlight
     PanicmovLawset: 0.5 # Starlight
     GenieLawset: 0.5 # Starlight
