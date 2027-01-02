@@ -1,11 +1,4 @@
 Entries:
-- author: Rinary
-  changes:
-  - message: Fixed bug when you can see dead mobs in ghost roles menu.
-    type: Fix
-  id: 411539
-  time: '2026-12-20T19:15:40.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7923
 - author: Hartlys
   changes:
   - message: Increased minimum age of Experiments to that of Nanotrasen's required minimum age.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411938
   time: '2027-01-02T10:00:53.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8111
+- author: Rinary
+  changes:
+  - message: Fixed "Audio popping".
+    type: Fix
+  id: 411939
+  time: '2027-01-02T19:48:47.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8122
 Order: -1
