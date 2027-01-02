@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Starlight.Sound;
@@ -13,15 +14,18 @@ using Robust.Shared;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Starlight.Audio;
 
 public sealed partial class VacuumHearingSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -32,6 +36,8 @@ public sealed partial class VacuumHearingSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private EntityQuery<OccluderComponent> _occluderQuery = default!;
     [Dependency] private EntityQuery<DoorComponent> _doorQuery = default!;
+    [Dependency] private EntityQuery<MapComponent> _mapQuery = default!;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
     private static readonly ProtoId<TagPrototype> _windowTag = "Window";
 
@@ -62,8 +68,16 @@ public sealed partial class VacuumHearingSystem : EntitySystem
 
     private const int OwnSearchDepth = 4;
 
+    private const float WallCutoffPerSecond = 1f;
+
+    private static readonly TimeSpan _wallCutoffExpiry = TimeSpan.FromSeconds(0.25);
+
+    private readonly record struct WallCutoff(float Value, TimeSpan Time);
+
     private readonly record struct SourceInfo(MapCoordinates Position, bool OpenSpace, EntityUid? Grid);
 
+    private readonly ConcurrentDictionary<EntityUid, WallCutoff> _wallCutoffs = new();
+    private TimeSpan _now;
     private float _maxRayLength;
     private List<SourceInfo> _sources = new();
     private List<SourceInfo> _sourcesNext = new();
@@ -107,6 +121,13 @@ public sealed partial class VacuumHearingSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        _now = _timing.RealTime;
+        foreach (var (uid, cutoff) in _wallCutoffs)
+        {
+            if (_now - cutoff.Time > _wallCutoffExpiry)
+                _wallCutoffs.TryRemove(uid, out _);
+        }
 
         var local = _player.LocalEntity;
 
@@ -177,9 +198,10 @@ public sealed partial class VacuumHearingSystem : EntitySystem
         var walls = 0f;
         if (!own && distance > ContactRange)
         {
-            walls = GetWallOcclusion(listener, delta, distance, ignoredEnt)
-                * (1f - (vacuum * (1f - VacuumWallFactor)));
+            walls = GetWallOcclusion(listener, delta, distance, ignoredEnt);
         }
+
+        walls = SmoothWalls(ignoredEnt, walls) * (1f - (vacuum * (1f - VacuumWallFactor)));
 
         float vacuumOcclusion;
         if (own)
@@ -203,6 +225,24 @@ public sealed partial class VacuumHearingSystem : EntitySystem
         var air = distance * AirAbsorptionPerTile * (1f - vacuum);
 
         return walls + helmet + air + (vacuumOcclusion * vacuum) + ConcussionOcclusion;
+    }
+
+    private float SmoothWalls(EntityUid? parent, float walls)
+    {
+        if (parent is not { } uid || _gridQuery.HasComp(uid) || _mapQuery.HasComp(uid))
+            return walls;
+
+        var target = MathF.Exp(-walls);
+        var value = target;
+
+        if (_wallCutoffs.TryGetValue(uid, out var last))
+        {
+            var step = WallCutoffPerSecond * (float) (_now - last.Time).TotalSeconds;
+            value = Math.Clamp(target, last.Value - step, last.Value + step);
+        }
+
+        _wallCutoffs[uid] = new WallCutoff(value, _now);
+        return value.Equals(target) ? walls : -MathF.Log(value);
     }
 
     private bool CarriesThroughStructure(SourceInfo? source)
