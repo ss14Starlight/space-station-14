@@ -17,6 +17,7 @@
   youngAge: 100
   oldAge: 200
   customName: true
+  playTimeTracker: SpecieShadekin
 
 - type: speciesBaseSprites
   id: MobShadekinSprites
@@ -25,7 +26,8 @@
     UndergarmentTop: MobHumanoidAnyMarking
     UndergarmentBottom: MobHumanoidAnyMarking
     Snout: MobShadekinAnyMarkingFollowSkin
-    Hair: MobHumanoidAnyMarking
+    Hair: MobShadekinAnyMarking
+    FacialHair: MobShadekinAnyMarking
     Chest: MobShadekinTorso
     HeadTop: MobShadekinAnyMarking
     HeadSide: MobShadekinAnyMarkingFollowSkin
@@ -42,6 +44,7 @@
 
 - type: markingPoints
   id: MobShadekinMarkingLimits
+  onlyWhitelisted: true
   points:
     Hair:
       points: 1

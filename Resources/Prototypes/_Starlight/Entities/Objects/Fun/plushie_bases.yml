@@ -217,7 +217,7 @@
   - type: Edible
     requiresSpecialDigestion: true
     useSound:
-      path: /Audio/_Starlight/Voice/Shadekin/scream_f1.ogg
+      path: /Audio/_Starlight/Voice/Shadekin/shadekin_female_scream.ogg
   - type: FoodSequenceElement
     entries:
       CottonBurger: PlushieShadekin

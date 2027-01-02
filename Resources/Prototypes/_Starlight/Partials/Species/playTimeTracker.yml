@@ -1,0 +1,11 @@
+# Same as Weights.yml, all non-starlight species should be listed here for playtime tracking.
+# Grouped so we dont have 500 Files moment.
+
+- { type: !PartialOnly species, id: SlimePerson, playTimeTracker: SpecieSlime }
+- { type: !PartialOnly species, id: Arachnid, playTimeTracker: SpecieArachnid }
+- { type: !PartialOnly species, id: Diona, playTimeTracker: SpecieDiona }
+- { type: !PartialOnly species, id: Dwarf, playTimeTracker: SpecieDwarf }
+- { type: !PartialOnly species, id: Moth, playTimeTracker: SpecieMoth }
+- { type: !PartialOnly species, id: Reptilian, playTimeTracker: SpecieReptilian }
+- { type: !PartialOnly species, id: Vox, playTimeTracker: SpecieVox }
+- { type: !PartialOnly species, id: Vulpkanin, playTimeTracker: SpecieVulpkanin }

@@ -29,6 +29,7 @@
   profileMigration:
     oldSpecies:
     - ProtoLagomorph
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoLagomorphSprites

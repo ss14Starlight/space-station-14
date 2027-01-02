@@ -4,5 +4,6 @@ ui-playtime-search = Search roles
 ui-playtime-section-departments = Departments
 ui-playtime-section-roles = Roles
 ui-playtime-section-antags = Antagonists
+ui-playtime-section-species = Species
 ui-playtime-section-other = Other
 ui-playtime-empty = No playtime here yet.

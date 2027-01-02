@@ -8,8 +8,10 @@
   roleLoadout: [ AntagBrighteye ]
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 172800 # 48h
-  - !type:SpeciesRequirement
+    time: 48h
+  - !type:RoleTimeRequirement
+    role: SpecieShadekin
+    time: 6h
     species:
     - Shadekin
   - !type:TraitsRequirement
@@ -42,10 +44,10 @@
     - CantBecomeRevolutionary
   components:
   - type: Brighteye
-    energy: 200 # THIS IS HARDCODED BULLSHIT... i wish i could set this auto to MaxEnergy.
+    energy: 100 # THIS IS HARDCODED BULLSHIT... i wish i could set this auto to MaxEnergy.
   - type: NpcFactionMember
     factions:
-    - SimpleHostile
+    - TheDark
   - type: CombatMode
     disarmFailChance: 0.5
     canDisarm: true

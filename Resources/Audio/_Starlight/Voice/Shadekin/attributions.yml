@@ -1,4 +1,9 @@
-- files: ["wurble.ogg", "mar.ogg"]
+- files: ["wurble.ogg", "warble.ogg", "mar.ogg", "pain.ogg"]
   license: "CC-BY-SA-3.0"
   copyright: "Taken from CHOMPStation"
   source: "https://github.com/CHOMPStation2/CHOMPStation2"
+
+- files: ["shadekin_male_scream.ogg", "shadekin_female_scream.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Edited and composited by MajorMoth. Re-encoded to Ogg Vorbis."
+  source: "https://freesound.org/people/AlesiaDavina/sounds/722718/"

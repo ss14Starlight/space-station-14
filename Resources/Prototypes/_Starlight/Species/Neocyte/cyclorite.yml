@@ -25,6 +25,7 @@
   profileMigration:
     oldSpecies:
     - ProtoCyclorite
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoCycloriteSprites

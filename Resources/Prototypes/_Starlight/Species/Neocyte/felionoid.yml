@@ -26,6 +26,7 @@
   profileMigration:
     oldSpecies:
     - ProtoFelionoid
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoFelionoidSprites

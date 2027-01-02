@@ -1,4 +1,5 @@
 using Content.Shared.DisplacementMap;
+using Content.Shared.Players.PlayTimeTracking;
 using Robust.Shared.Prototypes;
 
 // Resharper disable once CheckNamespace
@@ -23,6 +24,12 @@ public sealed partial class SpeciesPrototype
     /// </summary>
     [DataField("weight")]
     public double Weight { get; private set; } = 0;
+
+    /// <summary>
+    /// Which playtime tracker this specie should contribute towards.
+    /// </summary>
+    [DataField]
+    public ProtoId<PlayTimeTrackerPrototype>? PlayTimeTracker { get; private set; }
 }
 
 

@@ -27,6 +27,7 @@
   profileMigration:
     oldSpecies:
     - ProtoResomi
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoResomiSprites

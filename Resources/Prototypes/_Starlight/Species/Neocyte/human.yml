@@ -16,6 +16,7 @@
   profileMigration:
     oldSpecies:
     - ProtoHuman
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoHumanSprites

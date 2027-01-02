@@ -21,6 +21,7 @@
   standardSize: 170
   standardWeight: 80
   standardDensity: 110
+  playTimeTracker: SpecieXeno
 
 - type: speciesBaseSprites
   id: MobXenoSprites

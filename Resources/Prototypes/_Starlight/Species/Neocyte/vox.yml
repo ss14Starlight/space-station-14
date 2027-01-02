@@ -21,6 +21,7 @@
   profileMigration:
     oldSpecies:
     - ProtoVox
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoVoxSprites

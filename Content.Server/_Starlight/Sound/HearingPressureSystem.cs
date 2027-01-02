@@ -6,6 +6,7 @@ using Content.Shared.Ghost;
 using Content.Shared.Inventory;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared._Starlight.Atmos.Components;
 
 namespace Content.Server._Starlight.Sound;
 
@@ -46,6 +47,10 @@ public sealed partial class HearingPressureSystem : EntitySystem
 
             pressure = MathF.Min(MathF.Round(pressure / HearingPressureComponent.Step) * HearingPressureComponent.Step,
                 Atmospherics.OneAtmosphere);
+
+            // So maps that are Pressure Immune (Like The Dark) dont always get muffled.
+            if (HasComp<PressureImmunityComponent>(xform.MapUid))
+                pressure = Atmospherics.OneAtmosphere;
 
             var sealedHelmet = _inventory.TryGetSlotEntity(uid, "head", out var helmet)
                 && HasComp<PressureProtectionComponent>(helmet);

@@ -41,7 +41,7 @@ public sealed partial class AdminVerbSystem
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
     private static readonly EntProtoId DefaultVampireRule = "Vampire"; //Starlight
     private static readonly EntProtoId DefaultDevilRule = "Devil"; // starlight
-    private static readonly EntProtoId DefaultBrighteyeRule = "SubBrighteye"; //Starlight
+    private static readonly EntProtoId DefaultBrighteyeRule = "BrighteyeSpawn"; //Starlight
 	private static readonly EntProtoId DefaultSELFRule = "SiliconLiberation"; //Starlight
     private static readonly EntProtoId DefaultBloodBoundRule = "BloodBound"; // Harmony
     private static readonly string _theDarkMap = "TheDarkMap";

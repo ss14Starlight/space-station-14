@@ -1,0 +1,4 @@
+- type: species
+  id: Dwarf
+  subspeciesOf: Human
+  subspeciesName: species-name-dwarf

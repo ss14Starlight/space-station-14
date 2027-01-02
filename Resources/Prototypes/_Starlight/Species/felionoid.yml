@@ -19,6 +19,7 @@
   standardSize: 170
   standardWeight: 48
   standardDensity: 45
+  playTimeTracker: SpecieFelionoid
 
 - type: speciesBaseSprites
   id: MobFelionoidSprites

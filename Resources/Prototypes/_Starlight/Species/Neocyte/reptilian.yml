@@ -19,6 +19,7 @@
   profileMigration:
     oldSpecies:
     - ProtoReptilian
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoReptilianSprites

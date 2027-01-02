@@ -21,6 +21,7 @@
   standardDensity: 60
   maxHeight: 1
   minHeight: 0.85
+  playTimeTracker: SpecieVespuli
 
 - type: speciesBaseSprites
   id: MobVespuliSprites

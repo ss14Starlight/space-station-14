@@ -9,6 +9,8 @@ using Content.Server.Preferences.Managers;
 using Content.Server.Station.Events;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Players;
@@ -84,6 +86,14 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
             return;
 
         trackers.Add(PlayTimeTrackingShared.TrackerOverall);
+
+        // Starlight - This Tracks our current Specie Body, Hell yeah!
+        if (player.AttachedEntity is not null
+        && TryComp<HumanoidAppearanceComponent>(player.AttachedEntity, out var appearance)
+        && _prototypes.TryIndex(appearance.Species, out var specie)
+        && specie.PlayTimeTracker is not null)
+            trackers.Add(specie.PlayTimeTracker);
+
         trackers.UnionWith(GetTimedRoles(player));
     }
 
@@ -175,6 +185,16 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         _tracking.QueueSendTimers(ev.PlayerSession);
     }
 
+    // Starlight
+    [SubscribeLocalEvent]
+    private void OnSpeciesChanged(ref HumanoidSpeciesChangedEvent ev)
+    {
+        if (!TryComp(ev.Entity, out ActorComponent? actor))
+            return;
+
+        _tracking.QueueRefreshTrackers(actor.PlayerSession);
+    }
+
     private void OnStationJobsGetCandidates(ref StationJobsGetCandidatesEvent ev)
     {
         RemoveDisallowedJobs(ev.Player, ev.Jobs);
@@ -183,7 +203,8 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
     private void OnIsRoleAllowed(ref IsRoleAllowedEvent ev)
     {
         // Starlight start
-        if (!ev.IsSpawning) {
+        if (!ev.IsSpawning)
+        {
             if (!IsAllowedNonSpawning(ev.Player, ev.Jobs) || !IsAllowedNonSpawning(ev.Player, ev.Antags))
                 ev.Cancelled = true;
             return;
@@ -362,7 +383,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
 
         foreach (var job in jobs.ShallowClone())
         {
-            if(!_prototypes.Resolve(job, out var jobToRemove))
+            if (!_prototypes.Resolve(job, out var jobToRemove))
                 continue;
             var allProfilesForJob = _preferencesManager.GetPreferences(player.UserId).GetAllEnabledProfilesForJob(job);
             if (allProfilesForJob.Values.All(profile =>

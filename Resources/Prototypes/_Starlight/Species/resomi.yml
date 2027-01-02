@@ -20,6 +20,7 @@
   standardSize: 150
   standardWeight: 40
   standardDensity: 17
+  playTimeTracker: SpecieResomi
 
 - type: speciesBaseSprites
   id: MobResomiSprites

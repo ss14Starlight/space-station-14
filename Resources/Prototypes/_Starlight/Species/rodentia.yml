@@ -22,6 +22,7 @@
   standardDensity: 60
   maxHeight: 1
   minHeight: 0.85
+  playTimeTracker: SpecieRodentia
 
 - type: speciesBaseSprites
   id: MobRodentiaSprites

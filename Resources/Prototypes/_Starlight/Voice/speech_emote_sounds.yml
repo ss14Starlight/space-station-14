@@ -301,7 +301,7 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: ShadekinMaleScreams
+      path: /Audio/_Starlight/Voice/Shadekin/shadekin_male_scream.ogg
     Laugh:
       collection: MaleLaugh
     Sneeze:
@@ -332,6 +332,8 @@
       path: /Audio/_Starlight/Voice/Shadekin/mar.ogg
     Wurble:
       path: /Audio/_Starlight/Voice/Shadekin/wurble.ogg
+    Warble:
+      path: /Audio/_Starlight/Voice/Shadekin/warble.ogg
     Hisses:
       collection: FelionoidHisses
     Purr:
@@ -345,7 +347,7 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: ShadekinFemaleScreams
+      path: /Audio/_Starlight/Voice/Shadekin/shadekin_female_scream.ogg
     Laugh:
       collection: FemaleLaugh
     Sneeze:
@@ -1328,6 +1330,13 @@
       collection: FemaleDeathGasp
     Yawn:
       collection: FemaleYawn
+
+- type: emoteSounds
+  id: Jil
+  sound:
+    path: /Audio/_Starlight/Animals/merp.ogg
+    params:
+      variation: 0.125
 
 - type: emoteSounds
   id: UnisexVespuli

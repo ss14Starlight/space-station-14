@@ -117,6 +117,15 @@
     path: /Audio/_RMC/Voice/Xeno/alien_talk3.ogg
 
 - type: speechSounds
+  id: Merp
+  saySound:
+    path: /Audio/_Starlight/Animals/merp.ogg
+  askSound:
+    path: /Audio/_Starlight/Animals/merp.ogg
+  exclaimSound:
+    path: /Audio/_Starlight/Animals/merp.ogg
+
+- type: speechSounds
   id: UnisexVespuli
   saySound:
     path: /Audio/_Starlight/Voice/Vespuli/vespuli.ogg

@@ -534,11 +534,6 @@
           conditions:
           - !type:HasBudgetCondition
           - !type:MaxRuleOccurenceCondition
-      # Dynamic Multiantag, can spawn at the start, or midround. This is the actual intended purpose of Dynamic. Exciting, no? Run across the sky! Beta edition.
-      - !type:GroupSelector
-        children:
-        - id: TraitorLess
-          weight: 25
           prob: 0.40
           conditions:
           - !type:HasBudgetCondition

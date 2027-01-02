@@ -23,6 +23,7 @@
   profileMigration:
     oldSpecies:
     - ProtoThaven
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoThavenSprites

@@ -653,8 +653,6 @@ WeaponMechMelleDrill: MechEquipmentDrill
 WeaponMechMelleDrillDiamond: null
 WeaponMechSpecialBananaMortar: null
 
-# 2023-12-20 Better tide weapons part 1
-WeaponRevolverMakeshift: WeaponRevolverForged
 WeaponRevolverImprovised: WeaponRevolverForged
 
 # 2026-12-23 - ERT Loadouts, removed the backpacks in exchange for a better system
@@ -666,3 +664,7 @@ ClothingBackpackERTSecurityLaserSniperFilled: ClothingBackpackERTSecurity
 # 2026-12-26
 ClothingOuterHardsuitNtrep: ClothingOuterCommandEMU
 ClothingHeadHelmetHardsuitNtrep: ClothingHeadHelmetEVA
+
+# 2026/01/01 - Dark Station Update
+DarkRandom: DarkTile
+DarkGenerator: GeneratorBasic

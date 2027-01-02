@@ -19,6 +19,7 @@
   profileMigration:
     oldSpecies:
     - ProtoMoth
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoMothSprites

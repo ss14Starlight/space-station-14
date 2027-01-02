@@ -27,6 +27,7 @@
   profileMigration:
     oldSpecies:
     - ProtoDiona
+  playTimeTracker: SpecieNeocyte
 
 - type: speciesBaseSprites
   id: MobNeoDionaSprites
