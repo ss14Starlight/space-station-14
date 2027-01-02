@@ -1660,6 +1660,23 @@
 
 - type: entity
   parent: BaseVinylDisc
+  id: VinylWavelengthSpectre
+  name: "vinyl: Wavelength Spectre"
+  description: "A groovy and danceable electronic track with a touch of déjà vu. By: Beptol Corporation Acoustics"
+  components:
+  - type: Sprite
+    state: default
+    layers:
+    - state: default
+    - state: label
+      color: "#d1382f"
+  - type: Vinyl
+    labelColor: "#d1382f"
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/wavelength_spectre.ogg
+
+- type: entity
+  parent: BaseVinylDisc
   id: VinylHitEm
   name: "vinyl: HIT 'EM!"
   description: "A high energy, high BPM 5/4 breakcore song. By: CrayZ"
