@@ -1,0 +1,44 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+              Orientation="Horizontal" Margin="4" SeparationOverride="4">
+	<!-- Entities with a genome -->
+	<BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="1" SeparationOverride="4">
+		<LineEdit Name="SearchBar" PlaceHolder="{Loc 'genetics-admin-search'}"/>
+		<ItemList Name="GenomeList" VerticalExpand="True" SelectMode="Button"/>
+	</BoxContainer>
+	<cc:VSeparator/>
+	<BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="2.7">
+		<Label Name="Header" StyleClasses="LabelHeading" ClipText="True"/>
+		<BoxContainer Name="Editor" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4" Visible="False">
+			<BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="4">
+				<BoxContainer Orientation="Vertical" HorizontalExpand="True">
+					<Label Name="GenomeHeader"/>
+					<ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+						<BoxContainer Name="GenomeRows" Orientation="Vertical" SeparationOverride="2"/>
+					</ScrollContainer>
+				</BoxContainer>
+				<cc:VSeparator/>
+				<BoxContainer Orientation="Vertical" HorizontalExpand="True">
+					<Label Text="{Loc 'genetics-admin-available-genes'}"/>
+					<LineEdit Name="GeneSearchBar" PlaceHolder="{Loc 'genetics-admin-search'}"/>
+					<ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+						<BoxContainer Name="AvailableRows" Orientation="Vertical" SeparationOverride="2"/>
+					</ScrollContainer>
+				</BoxContainer>
+			</BoxContainer>
+			<cc:HSeparator/>
+			<Label Text="{Loc 'genetics-admin-resulting-traits'}"/>
+			<ScrollContainer MinHeight="130" HScrollEnabled="False">
+				<BoxContainer Name="TraitRows" Orientation="Vertical"/>
+			</ScrollContainer>
+			<cc:HSeparator/>
+			<Label Name="UnsavedLabel" Text="{Loc 'genetics-admin-genome-unsaved'}" StyleClasses="status-warning"/>
+			<BoxContainer Orientation="Horizontal">
+				<Button Name="SetButton" Text="{Loc 'genetics-admin-set-genome'}" HorizontalExpand="True"
+				        StyleClasses="OpenRight" ToolTip="{Loc 'genetics-admin-set-genome-tooltip'}"/>
+				<Button Name="RevertButton" Text="{Loc 'genetics-admin-revert'}" HorizontalExpand="True"
+				        StyleClasses="OpenLeft"/>
+			</BoxContainer>
+		</BoxContainer>
+	</BoxContainer>
+</BoxContainer>

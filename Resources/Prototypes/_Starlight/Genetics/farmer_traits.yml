@@ -1,0 +1,151 @@
+# Traits that affect botany. Most of them use TraitAreaEffectPart, whose effects are scaled by the trait strength.
+
+- type: geneticTrait
+  id: FarmerCropGrowth
+  name: Crop Growth Bonus
+  description: Advances nearby crops by a growth stage every 30 seconds until they are fully grown. The number of stages scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      targets:
+        components:
+          - Plant
+      radius: 2
+      effects:
+        - !type:AdvanceGrowthStage
+
+- type: geneticTrait
+  id: FarmerCropGrowthRadius
+  name: Crop Growth Bonus Radius
+  description: Increases the radius of Crop Growth Bonus. Does nothing without it. Scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaRadiusPart
+      trait: FarmerCropGrowth
+      radiusPerStrength: 0.5
+
+- type: geneticTrait
+  id: FarmerPestkiller
+  name: Pestkiller
+  description: Removes all pests from nearby plant trays every 30 seconds. Radius scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      targets:
+        components:
+          - PlantTray
+      radius: 1
+      radiusPerStrength: 0.5
+      effects:
+        - !type:AdjustTray
+          pests: -100 # More than a tray can have
+
+- type: geneticTrait
+  id: FarmerWeedkiller
+  name: Weedkiller
+  description: Removes all weeds from nearby plant trays every 30 seconds. Radius scales with trait strength.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      targets:
+        components:
+          - PlantTray
+      radius: 1
+      radiusPerStrength: 0.5
+      effects:
+        - !type:AdjustTray
+          weeds: -100 # More than a tray can have
+
+- type: geneticTrait
+  id: FarmerKudzu
+  name: Kudzu Apocalypse
+  description: Leaves kudzu on the floor every 120 seconds.
+  threshold: 4
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 120
+      effects:
+        - !type:SpawnOnTile
+          entity: Kudzu
+
+- type: geneticTrait
+  id: FarmerMutation
+  name: Mutative Radius
+  description: Mutates nearby plants every 30 seconds, much like unstable mutagen. Radius scales with trait strength.
+  threshold: 3
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 30
+      targets:
+        components:
+          - Plant
+      radius: 1
+      radiusPerStrength: 0.5
+      effects:
+        - !type:PlantAdjustMutationLevel
+          amount: 5 # As much as unstable mutagen adds between two growth cycles
+          mutationTable: RandomPlantMutations
+
+- type: geneticTrait
+  id: FarmerMoney
+  name: Money Grows On Trees
+  description: Turns each piece of nearby produce into spesos every 10 seconds. The number of spesos scales with trait strength.
+  threshold: 4
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 10
+      targets:
+        components:
+          - Produce
+      ignored:
+        components:
+          - MobState # Killer tomatoes
+      radius: 1
+      effects:
+        - !type:ConvertInto # Must stay spesos. Anything else would be unbalanced.
+          entity: SpaceCash
+
+- type: geneticTrait
+  id: FarmerOmnivore
+  name: Omnivore
+  description: Can also eat produce for nutrition.
+  threshold: 2
+  classes:
+    - Slime
+  parts:
+    - !type:TraitOmnivorePart
+
+- type: geneticTrait
+  id: FarmerWeedpocalypse
+  name: Weedpocalypse
+  description: Adds weeds to nearby plant trays every 15 seconds. Scales with trait strength.
+  threshold: 1
+  classes:
+    - Slime
+  parts:
+    - !type:TraitAreaEffectPart
+      cooldown: 15
+      targets:
+        components:
+          - PlantTray
+      radius: 2
+      effects:
+        - !type:AdjustTray
+          weeds: 2 # A normal tray is full of weeds at 10

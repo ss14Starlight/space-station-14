@@ -1,0 +1,102 @@
+# Attacks hostiles like SimpleHostileCompound, but also eats produce if omnivorous, and attacks structures while agitated.
+- type: htnCompound
+  id: GeneticSlimeCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: MeleeCombatCompound
+    - preconditions:
+        - !type:HasComponentPrecondition
+          components:
+            - type: TraitOmnivore
+        - !type:InContainerPrecondition
+          isInContainer: false
+      tasks:
+        - !type:HTNCompoundTask
+          task: EatProduceCompound
+    - preconditions:
+        - !type:MoodPrecondition
+          moods:
+            - Agitated
+        - !type:InContainerPrecondition
+          isInContainer: false
+      tasks:
+        - !type:HTNCompoundTask
+          task: AgitatedAttackStructureCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: IdleCompound
+
+- type: htnCompound
+  id: EatProduceCompound
+  branches:
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:PickProduceOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MovementRange
+        - !type:HTNPrimitiveTask
+          operator: !type:EatProduceOperator
+        - !type:HTNPrimitiveTask
+          operator: !type:SetFloatOperator
+            targetKey: IdleTime
+            amount: 1 # As long as between bites
+        - !type:HTNPrimitiveTask
+          operator: !type:WaitOperator
+            key: IdleTime
+          preconditions:
+            - !type:KeyExistsPrecondition
+              key: IdleTime
+
+- type: htnCompound
+  id: AgitatedAttackStructureCompound
+  branches:
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UtilityOperator
+            proto: GeneticSlimeNearbyStructures
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            shutdownState: PlanFinished
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MovementRange # Same as the bite range. MeleeRange is too short to ever arrive at a wall.
+        - !type:HTNPrimitiveTask
+          operator: !type:MoodMeleeOperator
+            targetKey: Target
+            moods:
+              - Agitated
+
+# The closest visible structure that can be damaged.
+- type: utilityQuery
+  id: GeneticSlimeNearbyStructures
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: Destructible
+        - type: Damageable
+    - !type:ComponentFilter
+      components:
+        - type: MobState
+        - type: Item
+        - type: SubFloorHide # Pipes and cables, which are usually under the floor.
+      retainWithComp: false
+  considerations:
+    - !type:TargetDamageableByCon
+      damageType: Structural
+      curve: !type:BoolCurve
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    # Last because it is the most expensive. Anything further away than the best target so far is already skipped.
+    - !type:TargetInLOSOrCurrentCon
+      curve: !type:BoolCurve

@@ -10,10 +10,10 @@ namespace Content.Shared._Starlight.EntityEffects.Effects.EntitySpawning;
 public sealed partial class SpawnEntityFromTable : EntityEffectBase<SpawnEntityFromTable>
 {
     /// <summary>
-    /// Amount of entities we're spawning.
+    /// How many times we're spawning from the table. Multiplied by the scale, then rounded down.
     /// </summary>
     [DataField]
-    public int Number = 1;
+    public float Number = 1f;
 
     /// <summary>
     /// Table from which we're pulling the entity to spawn.

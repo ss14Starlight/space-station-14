@@ -1,0 +1,239 @@
+- type: entity
+  id: GeneticSlime
+  parent: SimpleSpaceMobBase # Does not need air or pressure by itself. That is up to its traits.
+  name: Genetic Slime
+  description: A thing of unlimited potential, much like uranium. And like uranium, it will give you cancer.
+  components:
+    - type: Sprite
+      drawdepth: Mobs
+      sprite: _Starlight/Mobs/XenoSlimes/slimes.rsi
+      layers:
+        - state: eyes_default
+          shader: unshaded
+          color: "#333333"
+        - state: base1
+          map: [ "enum.GenomeColorLayers.Body" ]
+    - type: Appearance
+    - type: GenomeColor
+    - type: RandomSprite
+      available:
+        - 0: #replaces layer 0 (eyes) with a random one and uses the "Black" color pallete
+            eyes_angry: Black
+            eyes_cat: Black
+            eyes_clown: Black
+            eyes_default: Black
+            eyes_freak: Black
+            eyes_mischief: Black
+            eyes_pins: Black
+            eyes_shocked: Black
+            eyes_smug: Black
+            eyes_squint: Black
+    - type: Hunger
+      baseDecayRate: 1
+    - type: Genes
+      classes:
+        - Slime
+      availableTraits:
+        - MoodPeriodicSatisfied
+        - MoodPeriodicAgitated
+        - MoodSatisfiedOnEat
+        - AtmosEnjoysOxygen
+        - AtmosEnjoysNitrogen
+        - AtmosEnjoysCarbonDioxide
+        - AtmosEnjoysWaterVapor
+        - AtmosEnjoysPlasma
+        - AtmosEnjoysNitrousOxide
+        - AtmosEnjoysAmmonia
+        - AtmosEnjoysHydrogen
+        - AtmosEnjoysHelium
+        - AtmosEnjoysPluoxium
+        - AtmosEnjoysTritium
+        - AtmosEnjoysBZ
+        - AtmosEnjoysUlnitranium
+        - AtmosEnjoysZXA
+        - AtmosEnjoysFrezon
+        - AtmosEnjoysProtoNitrate
+        - AtmosEnjoysHealium
+        - AtmosEnjoysNitrium
+        - AtmosEnjoysHalon
+        - AtmosEnjoysHyperNoblium
+        - AtmosEnjoysZauker
+        - AtmosEnjoysAntiNoblium
+        - AtmosEnjoysVeryLowPressure
+        - AtmosEnjoysLowPressure
+        - AtmosEnjoysNormalPressure
+        - AtmosEnjoysHighPressure
+        - AtmosEnjoysVeryHighPressure
+        - AtmosNeedsOxygen
+        - AtmosNeedsNitrogen
+        - AtmosNeedsCarbonDioxide
+        - AtmosNeedsWaterVapor
+        - AtmosNeedsPlasma
+        - AtmosNeedsNitrousOxide
+        - AtmosNeedsAmmonia
+        - AtmosNeedsHydrogen
+        - AtmosNeedsHelium
+        - AtmosNeedsPluoxium
+        - AtmosNeedsTritium
+        - AtmosNeedsBZ
+        - AtmosNeedsUlnitranium
+        - AtmosNeedsZXA
+        - AtmosNeedsFrezon
+        - AtmosNeedsProtoNitrate
+        - AtmosNeedsHealium
+        - AtmosNeedsNitrium
+        - AtmosNeedsHalon
+        - AtmosNeedsHyperNoblium
+        - AtmosNeedsZauker
+        - AtmosNeedsAntiNoblium
+        - AtmosNeedsVeryLowPressure
+        - AtmosNeedsLowPressure
+        - AtmosNeedsNormalPressure
+        - AtmosNeedsHighPressure
+        - AtmosNeedsVeryHighPressure
+        - FarmerCropGrowth
+        - FarmerCropGrowthRadius
+        - FarmerPestkiller
+        - FarmerWeedkiller
+        - FarmerKudzu
+        - FarmerMutation
+        - FarmerMoney
+        - FarmerOmnivore
+        - FarmerWeedpocalypse
+        - EngineerRadioactive
+        - EngineerOxygen
+        - EngineerNitrogen
+        - EngineerCarbonDioxide
+        - EngineerPlasma
+        - EngineerTritium
+        - EngineerHot
+        - EngineerSuperheating
+        - EngineerHappySteel
+        - EngineerHappyGlass
+        - EngineerHappyPlasteel
+        - EngineerHappyPlasma
+        - EngineerAgitatedEmp
+        - EngineerHeatImmunity
+        - EngineerRadiationImmunity
+        - EngineerEnjoysRadiation
+        - EngineerNeedsRadiation
+        - ChemistCarbon
+        - ChemistCopper
+        - ChemistHydrogen
+        - ChemistIron
+        - ChemistOxygen
+        - ChemistPhosphorus
+        - ChemistSilicon
+        - ChemistSugar
+        - ChemistAluminium
+        - ChemistChlorine
+        - ChemistEthanol
+        - ChemistFluorine
+        - ChemistIodine
+        - ChemistLithium
+        - ChemistMercury
+        - ChemistNitrogen
+        - ChemistPotassium
+        - ChemistRadium
+        - ChemistSodium
+        - ChemistSulfur
+        - ExtractWaterEpinephrine
+        - ExtractBloodMonkeyCubes
+        - ExtractPlasmaSlime
+        - ExtractWaterSmoke
+        - ExtractBloodCapsaicin
+        - ExtractPlasmaFire
+        - ExtractBloodOmnizine
+        - ExtractWaterFoam
+        - ExtractPlasmaFrostOil
+        - ExtractWaterGlass
+        - ExtractPlasmaMetal
+        - ExtractWaterEmp
+        - ExtractPlasmaPowerCell
+        - ExtractPlasmaSheets
+        - ExtractPlasmaColdGas
+        - ExtractWaterDrink
+        - ExtractPlasmaFood
+        - ExtractPlasmaBluespace
+        - ExtractBloodCrayon
+        - ExtractPlasmaRainbowCrayon
+        - ExtractWaterCritter
+        - ExtractBloodMonster
+        - ExtractBloodCornOil
+        - ExtractPlasmaExplosion
+        - ExtractPlasmaCognizine
+        - ExtractWaterSeed
+        - ExtractBloodRareSeed
+        - ExtractBloodMutagen
+        - ExtractBloodLeft4Zed
+        - ExtractWaterFlour
+        - ExtractWaterSalt
+        - ExtractWaterPepper
+        - ExtractWaterFiber
+        - ExtractWaterButter
+        - ExtractWaterEgg
+        - ExtractBloodEnzyme
+    - type: Mood
+      driftPerSecond: 0.1
+      levels:
+        - mood: Agitated
+          min: -100
+        - mood: Calm
+          min: -50
+        - mood: Satisfied
+          min: 50
+    - type: GeneticSlime
+      splitEntity: GeneticSlime
+      extractEntity: GeneticSlimeExtract
+      startingGeneIDs:
+        - startingSlimeGene
+    - type: MeleeWeapon
+      altDisarm: false
+      angle: 0
+      soundHit:
+        path: /Audio/Effects/bite.ogg
+      damage:
+        types:
+          Cellular: 10
+          Structural: 20 # Walls and windows ignore the first 5-10
+    - type: HTN
+      rootTask:
+        task: GeneticSlimeCompound
+    - type: NpcFactionMember
+      factions:
+        - SimpleHostile
+    - type: Tag
+      tags:
+        - XenobiologyClawGrabbable
+    - type: Damageable
+      damageContainer: Biological
+      damageModifierSet: XenoSlime
+    - type: ThermalRegulator # Same as MobAtmosStandard. Space mobs keep themselves much warmer, but slimes hate the cold.
+      metabolismHeat: 800
+      radiatedHeat: 100
+      implicitHeatRegulation: 250
+      sweatHeatRegulation: 500
+      shiveringHeatRegulation: 500
+      normalBodyTemperature: 310.15
+      thermalRegulationTemperatureThreshold: 2
+    - type: TemperatureDamage
+      heatDamageThreshold: 325
+      coldDamageThreshold: 260
+      coldDamage:
+        types:
+          Cold: 5 #per second, scales with temperature & other constants
+      heatDamage:
+        types:
+          Heat: 1.5 #per second, scales with temperature & other constants
+
+- type: sampleGene
+  id: startingSlimeGene
+  traits:
+    traits:
+      AtmosNeedsNormalPressure: 1.0
+      AtmosNeedsOxygen: 1.0
+      AtmosNeedsNitrogen: 1.0
+      ExtractBloodMonkeyCubes: 1.0
+      ExtractPlasmaSlime: 1.0
+  technicalName: SLmE1
+  name: Base Slime Gene

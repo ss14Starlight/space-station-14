@@ -188,6 +188,17 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
+  id: GeneticsComputerCircuitboard
+  name: genetics manipulation console board
+  description: A computer printed circuit board for a genetics manipulation console.
+  components:
+    - type: Sprite
+      state: cpu_science
+    - type: ComputerBoard
+      prototype: ComputerGenetics
+
+- type: entity
+  parent: BaseComputerCircuitboard
   id: CombustionTurbineComputerCircuitboard
   name: combustion turbine control computer board
   description: A computer printed circuit board for a combustion turbine control computer.

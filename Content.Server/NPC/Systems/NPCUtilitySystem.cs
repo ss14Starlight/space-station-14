@@ -455,6 +455,10 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 {
                     return _npcFaction.IsMember(targetUid, con.Faction) ? 1f : 0f;
                 }
+            case TargetDamageableByCon con:
+                {
+                    return _damageable.CanBeDamagedBy(targetUid, con.DamageType) ? 1f : 0f;
+                }
             case TargetInCombatModeCon:
                 {
                     return TryComp<CombatModeComponent>(targetUid, out var combat) && combat.IsInCombatMode ? 1f : 0f;

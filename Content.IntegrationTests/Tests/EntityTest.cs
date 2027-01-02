@@ -323,6 +323,9 @@ namespace Content.IntegrationTests.Tests
                 // Most of the filled xenobiology slime cores intentionally spawn an entity
                 "FilledSlimeExtract",
                 "Loadout",
+                // Genes are shared entities in null-space. Unused ones are only cleaned up after a delay.
+                "GeneticSlime",
+                "GeneticsConsole",
                 // Starlight end
                 // ES start
                 "ESTimedDespawn",

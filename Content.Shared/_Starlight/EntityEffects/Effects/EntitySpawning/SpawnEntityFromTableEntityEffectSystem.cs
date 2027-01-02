@@ -22,7 +22,8 @@ public sealed partial class SpawnEntityFromTableEntityEffectSystem : EntityEffec
 
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<SpawnEntityFromTable> args)
     {
-        var quantity = args.Effect.Number * (int)Math.Floor(args.Scale);
+        // The small addition keeps rounding errors from turning e.g. 2.9999998 into 2.
+        var quantity = (int)MathF.Floor((args.Effect.Number * args.Scale) + 0.001f);
         var random = _robustRandom;
 
         if (_net.IsServer)

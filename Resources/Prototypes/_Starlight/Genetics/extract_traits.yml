@@ -1,0 +1,591 @@
+# Traits that make a slime extract react to a reagent, which uses up the extract. All of them use TraitExtractReactionPart.
+# All amounts are for a trait strength of 1, and for each unit of the reagent unless scaleWithReagent is false.
+#
+# These go in the availableTraits of slimes, since slimes are what mutates. They do nothing until the slime is processed.
+
+- type: geneticTrait
+  id: ExtractWaterEpinephrine
+  name: Epinephrine Extract
+  description: Water turns the extract into epinephrine. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Epinephrine
+          quantity: 1
+
+- type: geneticTrait
+  id: ExtractBloodMonkeyCubes
+  name: Monkey Extract
+  description: Blood turns the extract into 3 monkey cubes. Scales with trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      scaleWithReagent: false
+      effects:
+        - !type:SpawnAmount
+          entity: MonkeyCube
+          amount: 3
+
+- type: geneticTrait
+  id: ExtractPlasmaSlime
+  name: Living Extract
+  description: Plasma turns the extract back into a slime with the same genes.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      scaleWithReagent: false
+      effects:
+        - !type:SpawnWithGenome
+          entity: GeneticSlime
+
+- type: geneticTrait
+  id: ExtractWaterSmoke
+  name: Smoke Extract
+  description: At least 5u of water turns the extract into smoke that carries all other reagents in it. Scales with trait strength and up to 15u of water.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 5
+      maximum: 15
+      effects:
+        - !type:SpreadSolution
+          cloud: Smoke
+          excluded: [ Water ]
+          tiles: 2
+          sound:
+            path: /Audio/Effects/smoke.ogg
+
+- type: geneticTrait
+  id: ExtractBloodCapsaicin
+  name: Spicy Extract
+  description: Blood turns the extract into capsaicin oil. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      effects:
+        - !type:SpillReagent
+          reagent: CapsaicinOil
+          quantity: 2
+
+- type: geneticTrait
+  id: ExtractPlasmaFire
+  name: Fire Extract
+  description: Plasma makes the extract burst into flames after 5 seconds. Scales with trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      scaleWithReagent: false
+      delay: 5
+      effects:
+        - !type:ReleaseGas
+          gases: # Brings its own oxygen, so that it does not depend on the room
+            Plasma: 10
+            Oxygen: 10
+          temperature: 1500
+
+- type: geneticTrait
+  id: ExtractBloodOmnizine
+  name: Omnizine Extract
+  description: Blood turns the extract into omnizine. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      effects:
+        - !type:SpillReagent
+          reagent: Omnizine
+          quantity: 0.5
+
+- type: geneticTrait
+  id: ExtractWaterFoam
+  name: Foam Extract
+  description: At least 5u of water turns the extract into foam that carries all other reagents in it. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 5
+      effects:
+        - !type:SpreadSolution
+          cloud: Foam
+          excluded: [ Water ]
+          tiles: 2
+          sound:
+            path: /Audio/Effects/extinguish.ogg
+
+- type: geneticTrait
+  id: ExtractPlasmaFrostOil
+  name: Frosty Extract
+  description: Plasma turns the extract into frost oil. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      effects:
+        - !type:SpillReagent
+          reagent: FrostOil
+          quantity: 2
+
+- type: geneticTrait
+  id: ExtractWaterGlass
+  name: Glass Extract
+  description: Water turns the extract into reinforced glass and glass. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects: # 5 and 15 sheets for 5u
+        - !type:SpawnAmount
+          entity: SheetRGlass
+          amount: 1
+        - !type:SpawnAmount
+          entity: SheetGlass
+          amount: 3
+
+- type: geneticTrait
+  id: ExtractPlasmaMetal
+  name: Metal Extract
+  description: Plasma turns the extract into plasteel and steel. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      effects: # 5 and 15 sheets for 5u
+        - !type:SpawnAmount
+          entity: SheetPlasteel
+          amount: 1
+        - !type:SpawnAmount
+          entity: SheetSteel
+          amount: 3
+
+- type: geneticTrait
+  id: ExtractWaterEmp
+  name: EMP Extract
+  description: Water makes the extract release an electromagnetic pulse. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:Emp # Affects 1 more tile every 2u, up to 10 tiles
+          rangeModifier: 0.5
+          maxRange: 10
+          strengthModifier: 0.5
+          maxStrength: 10
+
+- type: geneticTrait
+  id: ExtractPlasmaPowerCell
+  name: Charged Extract
+  description: Plasma turns the extract into a hyper-capacity power cell.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      scaleWithReagent: false
+      effects:
+        - !type:SpawnAmount
+          entity: PowerCellHyper
+          scaling: false # Always one, whatever the trait strength
+
+- type: geneticTrait
+  id: ExtractPlasmaSheets
+  name: Plasma Extract
+  description: Plasma turns the extract into even more plasma, in solid form. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      minimum: 2 # Less would not be enough for a single sheet
+      effects: # 3 sheets for 5u. This is meant to be a profit
+        - !type:SpawnAmount
+          entity: SheetPlasma
+          amount: 0.6
+
+- type: geneticTrait
+  id: ExtractPlasmaColdGas
+  name: Freezing Extract
+  description: Plasma makes the extract release supercooled nitrogen after 5 seconds. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      delay: 5
+      effects:
+        - !type:ReleaseGas
+          gases:
+            Nitrogen: 10
+          temperature: 2.7
+
+- type: geneticTrait
+  id: ExtractWaterDrink
+  name: Bartender Extract
+  description: At least 6u of water turns the extract into random drinks. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 6 # Less would not be enough for a single drink
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.1667 # 1 for 6u
+          entityTable: !type:NestedSelector
+            tableId: SilverSlimeDrinkTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractPlasmaFood
+  name: Chef Extract
+  description: At least 6u of plasma turns the extract into random food. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      minimum: 6 # Less would not be enough for a single item
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.1667 # 1 for 6u
+          entityTable: !type:NestedSelector
+            tableId: SilverSlimeFoodTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractPlasmaBluespace
+  name: Bluespace Extract
+  description: At least 3u of plasma turns the extract into bluespace crystals. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      minimum: 3
+      effects:
+        - !type:SpawnAmount
+          entity: BluespaceCrystal
+          amount: 0.3334 # 1 for 3u
+
+- type: geneticTrait
+  id: ExtractBloodCrayon
+  name: Crayon Extract
+  description: Blood turns the extract into a random crayon. Scales with trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      scaleWithReagent: false
+      effects:
+        - !type:SpawnEntityFromTable
+          entityTable: !type:NestedSelector
+            tableId: PyriteSlimeCrayonTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractPlasmaRainbowCrayon
+  name: Rainbow Extract
+  description: Plasma turns the extract into a rainbow crayon. Scales with trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      scaleWithReagent: false
+      effects:
+        - !type:SpawnAmount
+          entity: CrayonRainbow
+
+- type: geneticTrait
+  id: ExtractWaterCritter
+  name: Critter Extract
+  description: At least 10u of water turns the extract into random friendly critters. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 10
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.1 # 1 for 10u
+          entityTable: !type:NestedSelector
+            tableId: GoldSlimePeacefulTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodMonster
+  name: Monster Extract
+  description: At least 10u of blood turns the extract into random dangerous creatures. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 10
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.3 # 3 for 10u
+          entityTable: !type:NestedSelector
+            tableId: GoldSlimeHostileTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodCornOil
+  name: Oily Extract
+  description: Blood turns the extract into a lot of corn oil. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      effects:
+        - !type:SpillReagent
+          reagent: Cornoil
+          quantity: 10
+
+- type: geneticTrait
+  id: ExtractPlasmaExplosion
+  name: Explosive Extract
+  description: Plasma makes the extract explode after 5 seconds. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      delay: 5
+      effects:
+        - !type:Explosion # 30u is about as strong as an explosive grenade
+          explosionType: Default
+          intensityPerUnit: 4
+          intensitySlope: 3
+          maxIntensity: 10
+          maxTotalIntensity: 400
+
+- type: geneticTrait
+  id: ExtractPlasmaCognizine
+  name: Cognizine Extract
+  description: At least 15u of plasma turns the extract into cognizine. Scales with plasma and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Plasma
+      minimum: 15
+      effects:
+        - !type:SpillReagent
+          reagent: Cognizine
+          quantity: 0.0667 # 1u for 15u
+
+- type: geneticTrait
+  id: ExtractWaterSeed
+  name: Seed Extract
+  description: At least 5u of water turns the extract into random seeds, which are rarely exotic ones. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      minimum: 5
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.2 # 1 for 5u
+          entityTable: !type:NestedSelector
+            tableId: SlimeSeedTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodRareSeed
+  name: Exotic Seed Extract
+  description: At least 10u of blood turns the extract into random exotic seeds. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 10
+      effects:
+        - !type:SpawnEntityFromTable
+          number: 0.1 # 1 for 10u
+          entityTable: !type:NestedSelector
+            tableId: SlimeRareSeedTable
+          offset: 0.2
+
+- type: geneticTrait
+  id: ExtractBloodMutagen
+  name: Mutagenic Extract
+  description: At least 2u of blood turns the extract into unstable mutagen. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 2
+      effects:
+        - !type:SpillReagent
+          reagent: UnstableMutagen
+          quantity: 0.5 # 1u for 2u
+
+- type: geneticTrait
+  id: ExtractBloodLeft4Zed
+  name: Left-4-Zed Extract
+  description: Blood turns the extract into left-4-zed. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      effects:
+        - !type:SpillReagent
+          reagent: Left4Zed
+
+- type: geneticTrait
+  id: ExtractWaterFlour
+  name: Floury Extract
+  description: Water turns the extract into flour. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Flour
+
+- type: geneticTrait
+  id: ExtractWaterSalt
+  name: Salty Extract
+  description: Water turns the extract into table salt. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: TableSalt
+
+- type: geneticTrait
+  id: ExtractWaterPepper
+  name: Peppery Extract
+  description: Water turns the extract into black pepper. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Blackpepper
+
+- type: geneticTrait
+  id: ExtractWaterFiber
+  name: Fibrous Extract
+  description: Water turns the extract into fiber. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Fiber
+
+- type: geneticTrait
+  id: ExtractWaterButter
+  name: Buttery Extract
+  description: Water turns the extract into butter. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Butter
+
+- type: geneticTrait
+  id: ExtractWaterEgg
+  name: Eggy Extract
+  description: Water turns the extract into raw egg. Scales with water and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Water
+      effects:
+        - !type:SpillReagent
+          reagent: Egg
+
+- type: geneticTrait
+  id: ExtractBloodEnzyme
+  name: Enzyme Extract
+  description: At least 3u of blood turns the extract into universal enzyme. Scales with blood and trait strength.
+  threshold: 1
+  classes:
+    - SlimeExtract
+  parts:
+    - !type:TraitExtractReactionPart
+      reagent: Blood
+      minimum: 3
+      effects:
+        - !type:SpillReagent
+          reagent: Enzyme
+          quantity: 0.3334 # 1u for 3u

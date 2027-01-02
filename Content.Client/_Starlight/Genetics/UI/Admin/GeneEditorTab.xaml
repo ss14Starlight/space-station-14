@@ -1,0 +1,57 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+              Orientation="Horizontal" Margin="4" SeparationOverride="4">
+	<!-- Gene list -->
+	<BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="1" SeparationOverride="4">
+		<LineEdit Name="SearchBar" PlaceHolder="{Loc 'genetics-admin-search'}"/>
+		<ItemList Name="GeneList" VerticalExpand="True" SelectMode="Button"/>
+		<BoxContainer Orientation="Horizontal">
+			<Button Name="NewButton" Text="{Loc 'genetics-admin-new'}" HorizontalExpand="True" StyleClasses="OpenRight"/>
+			<Button Name="DuplicateButton" Text="{Loc 'genetics-admin-duplicate'}" HorizontalExpand="True"
+			        StyleClasses="OpenLeft" ToolTip="{Loc 'genetics-admin-duplicate-tooltip'}"/>
+		</BoxContainer>
+	</BoxContainer>
+	<cc:VSeparator/>
+	<!-- Editor -->
+	<BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="1.5">
+		<Label Name="Header" StyleClasses="LabelHeading" ClipText="True"/>
+		<BoxContainer Name="Editor" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4" Visible="False">
+			<GridContainer Columns="2">
+				<Label Text="{Loc 'genetics-admin-technical-name'}"/>
+				<LineEdit Name="TechnicalNameEdit" HorizontalExpand="True"
+				          PlaceHolder="{Loc 'genetics-admin-random-placeholder'}"/>
+				<Label Text="{Loc 'genetics-admin-name'}"/>
+				<LineEdit Name="NameEdit" HorizontalExpand="True" PlaceHolder="{Loc 'genetics-admin-name-placeholder'}"/>
+				<Label Text="{Loc 'genetics-admin-sequence'}"/>
+				<LineEdit Name="SequenceEdit" HorizontalExpand="True"
+				          PlaceHolder="{Loc 'genetics-admin-random-placeholder'}"/>
+			</GridContainer>
+			<CheckBox Name="PinnedCheckBox" Text="{Loc 'genetics-admin-pinned'}"
+			          ToolTip="{Loc 'genetics-admin-pinned-tooltip'}"/>
+			<cc:HSeparator/>
+			<Label Text="{Loc 'genetics-admin-traits'}"/>
+			<ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+				<BoxContainer Name="TraitRows" Orientation="Vertical" SeparationOverride="2"/>
+			</ScrollContainer>
+			<BoxContainer Orientation="Horizontal">
+				<OptionButton Name="TraitPicker" HorizontalExpand="True" Filterable="True"/>
+				<Button Name="AddTraitButton" Text="{Loc 'genetics-admin-add-trait'}"/>
+			</BoxContainer>
+			<cc:HSeparator/>
+			<Label Name="UnsavedLabel" Text="{Loc 'genetics-admin-unsaved'}" StyleClasses="status-warning"/>
+			<BoxContainer Orientation="Horizontal">
+				<Button Name="SaveButton" HorizontalExpand="True" StyleClasses="OpenRight"/>
+				<Button Name="RevertButton" Text="{Loc 'genetics-admin-revert'}" HorizontalExpand="True"
+				        StyleClasses="OpenLeft"/>
+			</BoxContainer>
+		</BoxContainer>
+	</BoxContainer>
+	<cc:VSeparator/>
+	<!-- Uses -->
+	<BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="1.2">
+		<Label Name="UsesHeader" StyleClasses="LabelHeading" ClipText="True"/>
+		<ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+			<BoxContainer Name="UseRows" Orientation="Vertical" SeparationOverride="4"/>
+		</ScrollContainer>
+	</BoxContainer>
+</BoxContainer>

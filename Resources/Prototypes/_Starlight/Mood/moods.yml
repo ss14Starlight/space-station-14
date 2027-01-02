@@ -1,0 +1,14 @@
+- type: mood
+  id: Agitated
+  name: mood-agitated-name
+  examineText: mood-agitated-examine
+
+- type: mood
+  id: Calm
+  name: mood-calm-name
+  examineText: mood-calm-examine
+
+- type: mood
+  id: Satisfied
+  name: mood-satisfied-name
+  examineText: mood-satisfied-examine
