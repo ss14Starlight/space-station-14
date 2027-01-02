@@ -13,13 +13,6 @@
         - Hybrid
 
 - type: !PartialOnly entity
-  id: ClothingEyesHudMedSec
-  components:
-    - type: Tag
-      tags:
-      - SecBeltEquip
-
-- type: !PartialOnly entity
   id: ClothingEyesHudDiagnostic
   components:
   - type: ShowHealthBars
@@ -173,6 +166,8 @@
         children:
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -195,6 +190,8 @@
         children:
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -239,6 +236,8 @@
         - id: HudModuleShowJobIcons
         - id: HudModuleShowIdAccess
         - id: HudModuleShowAccessReaderSettings
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -268,6 +267,8 @@
         - id: HudModuleShowMindShieldIcons
         - id: HudModuleShowCriminalRecordIcons
         - id: HudModuleShowMedicalIcons
+  - type: StealTarget
+    stealGroup: RareGlassesCollection
   - type: Tag
     tags:
     - ModularHudSingleEye
@@ -312,3 +313,6 @@
     - PetWearable
   - type: Contraband
     tier: Tier2
+  - type: StealTarget
+    stealGroup: MiscGlassesCollection
+
