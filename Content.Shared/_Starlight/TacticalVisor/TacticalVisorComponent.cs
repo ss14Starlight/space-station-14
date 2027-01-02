@@ -6,7 +6,7 @@ namespace Content.Shared._Starlight.TacticalVisor;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class TacticalVisorComponent : Component
 {
-    public const int MaxSquadSize = 8;
+    public int MaxSquadSize => UsesFireteams ? 13 : 8;
 
     /// <summary>Tint of the screen filter and instrument panel.</summary>
     [DataField, AutoNetworkedField]

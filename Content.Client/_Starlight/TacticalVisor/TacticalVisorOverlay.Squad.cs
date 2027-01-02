@@ -48,6 +48,8 @@ public sealed partial class TacticalVisorOverlay
 
         var right = panel.Bottom <= instruments.Top ? args.ViewportBounds.Right : instruments.Left;
         panel.Right = MathF.Max(panel.Right, MathF.Min(panel.Left + _squadLayout.Width, right - (PanelMargin * scale)));
+        if (Visor.Comp.UsesFireteams)
+            panel = _hud.Squad.Place(args.ViewportBounds, panel, scale);
 
         var origin = _hud.GetWearerPosition(Wearer);
         var projection = args.ViewportControl.GetWorldToScreenMatrix();
@@ -74,7 +76,9 @@ public sealed partial class TacticalVisorOverlay
 
         screen.DrawRect(panel, PanelBackground);
         screen.DrawRect(UIBox2.FromDimensions(panel.TopLeft, new Vector2(3 * scale, panel.Height)), tint);
-        screen.DrawString(_bold, panel.TopLeft + (new Vector2(10, 4) * scale), header, scale, tint);
+        var titleInset = 10 + DrawGrip(screen, panel.TopLeft, scale, tint);
+        DrawFitted(screen, _bold, panel.TopLeft + (new Vector2(titleInset, 4) * scale), header,
+            panel.Width - ((titleInset + 10) * scale), scale, tint);
         screen.DrawLine(panel.TopLeft + (new Vector2(10, 24) * scale), panel.TopRight + (new Vector2(-10, 24) * scale), tint.WithAlpha(0.4f));
         if (rows.Length == 0)
         {
@@ -223,10 +227,11 @@ public sealed partial class TacticalVisorOverlay
         TacticalVisorSquadRow row, float scale)
     {
         var roleColor = TacticalVisorColors.ForOutline(row.Contact);
-        var nameWidth = screen.GetDimensions(_font, row.Nameplate, scale).X;
         var roleWidth = screen.GetDimensions(_font, row.RoleName, scale).X;
         var padding = 5 * scale;
-        var width = nameWidth + roleWidth + (4 * padding);
+        var width = roleWidth + (2 * padding);
+        if (row.Nameplate != null)
+            width += screen.GetDimensions(_font, row.Nameplate, scale).X + (2 * padding);
         var size = new Vector2(MathF.Min(bounds.Width, width), 19 * scale);
         if (size.X <= 4 * padding || bounds.Height < size.Y)
             return;
@@ -239,19 +244,24 @@ public sealed partial class TacticalVisorOverlay
         var label = UIBox2.FromDimensions(topLeft, size);
         screen.DrawRect(label, PanelBackground);
         screen.DrawRect(label, roleColor, filled: false);
-        var name = row.Nameplate;
-        var role = row.RoleName;
-        if (width > bounds.Width)
+        var rolePos = label.TopLeft + new Vector2(padding, scale);
+        if (row.Nameplate is { } name)
         {
-            var textWidth = size.X - (4 * padding);
-            roleWidth = MathF.Min(roleWidth, textWidth * 0.55f);
-            name = FitText(screen, name, textWidth - roleWidth, scale);
-            role = FitText(screen, role, roleWidth, scale);
+            if (width > bounds.Width)
+            {
+                var textWidth = size.X - (4 * padding);
+                roleWidth = MathF.Min(roleWidth, textWidth * 0.55f);
+                name = FitText(screen, name, textWidth - roleWidth, scale);
+            }
+            var separator = label.Right - roleWidth - (2 * padding);
+            screen.DrawString(_font, rolePos, name, scale, TacticalVisorColors.ForName(row.Contact));
+            screen.DrawLine(new Vector2(separator, label.Top + (4 * scale)), new Vector2(separator, label.Bottom - (4 * scale)), roleColor);
+            rolePos.X = separator + padding;
         }
-        var separator = label.Right - roleWidth - (2 * padding);
-        screen.DrawString(_font, label.TopLeft + new Vector2(padding, scale), name, scale, TacticalVisorColors.ForName(row.Contact));
-        screen.DrawLine(new Vector2(separator, label.Top + (4 * scale)), new Vector2(separator, label.Bottom - (4 * scale)), roleColor);
-        screen.DrawString(_font, new Vector2(separator + padding, label.Top + scale), role, scale, roleColor);
+        var role = width > bounds.Width
+            ? FitText(screen, row.RoleName, MathF.Min(roleWidth, size.X - (2 * padding)), scale)
+            : row.RoleName;
+        screen.DrawString(_font, rolePos, role, scale, roleColor);
         var below = label.Top > target.Y;
         var tip = new Vector2(target.X, below ? label.Top - (5 * scale) : label.Bottom + (5 * scale));
         var arm = below ? 4 : -4;

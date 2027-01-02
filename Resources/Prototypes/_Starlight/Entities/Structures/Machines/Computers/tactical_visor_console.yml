@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseComputer
   id: ComputerTacticalVisorAdministration
-  name: visor administration console
-  description: Registers field visors and assigns their wearers to squads. Tap the console with a visor to register it.
+  name: Blackstar visor administration console
+  description: Registers Blackstar's red and blue FV-22 visors for squad assignment. Tap a visor against the console to register it. Link the console to a VISR server to share positions with OVERWATCH.
   components:
   - type: Sprite
     layers:
@@ -19,6 +19,8 @@
   - type: Computer
     board: TacticalVisorAdministrationCircuitboard
   - type: TacticalVisorConsole
+  - type: DeviceLinkSink
+    ports: [ TacticalVisorTerminal ]
   - type: ActivatableUI
     key: enum.TacticalVisorUiKey.Administration
   - type: UserInterface

@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseComputerCircuitboard
   id: TacticalVisorAdministrationCircuitboard
-  name: visor administration console board
-  description: A computer circuit board for a visor administration console.
+  name: Blackstar visor administration console board
+  description: A Blackstar circuit board for managing FV-22 visor registrations and squad assignments.
   components:
   - type: ComputerBoard
     prototype: ComputerTacticalVisorAdministration

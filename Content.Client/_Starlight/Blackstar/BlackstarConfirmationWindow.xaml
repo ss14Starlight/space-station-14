@@ -1,0 +1,15 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'blackstar-moab-title'}" MinSize="360 150" Resizable="False">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+        <Label Text="{Loc 'blackstar-moab-danger'}" FontColorOverride="#ff866c" StyleClasses="LabelHeading" />
+        <Label Name="Details" />
+        <Label Text="{Loc 'blackstar-moab-charge'}" />
+        <PanelContainer StyleClasses="LowDivider" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Button Name="CancelButton" Text="{Loc 'blackstar-moab-cancel'}" HorizontalExpand="True" />
+            <Button Name="ConfirmButton" Text="{Loc 'blackstar-moab-confirm'}" StyleClasses="ButtonColorRed"
+                    Disabled="True" HorizontalExpand="True" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

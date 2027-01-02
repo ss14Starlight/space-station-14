@@ -91,6 +91,9 @@ public sealed partial class TacticalVisorOverlay : Robust.Client.Graphics.Overla
 
         DrawSquad(args, panel, uiScale, tint);
 
+        if (Visor.Comp.UsesFireteams)
+            panel = _hud.Instruments.Place(bounds, panel, scale);
+
         var origin = panel.TopLeft;
         screen.DrawRect(panel, PanelBackground);
         screen.DrawRect(UIBox2.FromDimensions(origin, new Vector2(3 * scale, panel.Height)), tint);
@@ -98,8 +101,9 @@ public sealed partial class TacticalVisorOverlay : Robust.Client.Graphics.Overla
 
         var powerWidth = screen.GetDimensions(_font, _readout.Power, scale).X;
         var terminal = _readout.Jammed ? _jammed : _readout.SquadHeader == null ? _terminal : _linked;
-        DrawFitted(screen, _font, origin + (new Vector2(11, 5) * scale), terminal,
-            panel.Width - (29 * scale) - powerWidth, scale, tint);
+        var titleInset = 11 + DrawGrip(screen, origin, scale, tint);
+        DrawFitted(screen, _font, origin + (new Vector2(titleInset, 5) * scale), terminal,
+            panel.Width - ((titleInset + 18) * scale) - powerWidth, scale, tint);
         screen.DrawString(_font, panel.TopRight + new Vector2((-10 * scale) - powerWidth, 5 * scale), _readout.Power, scale, tint);
 
         var bootProgress = (float)(now - _started).TotalSeconds / 0.65f;

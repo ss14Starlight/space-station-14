@@ -1,0 +1,81 @@
+- type: entity
+  abstract: true
+  parent: ActionBlackstarAirstrike
+  id: BaseBlackstarRunAction
+  description: Click to pin the center. Scroll to rotate the arrows, then click to confirm. Right-click to cancel. Move to interrupt transmission.
+  components:
+  - type: BlackstarRunAction
+
+- type: entity
+  parent: BaseBlackstarSupportRadio
+  id: BlackstarRadioCarpetBombing
+  name: Blackstar carpet bombing radio
+  description: Calls a bomber to drop twelve staggered bombs. Use the scroll wheel to rotate the bombing strip.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/carpet.rsi
+  - type: Item
+    sprite: _Starlight/Admeme/Scarlet/blackstar_support/carpet.rsi
+  - type: BlackstarSupportRadio
+    action: ActionBlackstarCarpetBombing
+    pinSound:
+      path: /Audio/_Starlight/Blackstar/pin.ogg
+      params:
+        volume: -4
+
+- type: entity
+  parent: BaseBlackstarRunAction
+  id: ActionBlackstarCarpetBombing
+  name: Designate carpet bombing
+  components:
+  - type: Action
+    icon:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/carpet.rsi
+      state: action
+  - type: WorldTargetAction
+    event: !type:BlackstarAirstrikeActionEvent
+      strike: BlackstarCarpetBombing
+
+- type: entity
+  parent: BlackstarAirstrike
+  id: BlackstarCarpetBombing
+  name: Blackstar bombing run
+  components:
+  - type: BlackstarRun
+    count: 12
+    spacing: 2.5
+    # Two meters either side of the centerline plus the 3.5 m blast radius.
+    width: 11
+    stagger: 2
+  - type: BlackstarAirstrike
+    warning: 8
+    warningMessage: blackstar-carpet-warning
+    speed: 10
+    # Give the trailing bomb room to clear the rack before the next pair releases.
+    releaseDistance: 14
+    # First bomb of each pair. The opposite rack lands one spacing later.
+    fallTime: 0.6
+    visibleFallTime: 0
+    approachTime: 4.5
+    departureTime: 4.5
+    bombScale: 2.25
+    shadowRadius: 0.23
+    aircraftScale: 1
+    aircraft:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/bomber.rsi
+      state: shadow
+    bomb:
+      sprite: _Starlight/Admeme/Scarlet/blackstar_support/carpet.rsi
+      state: bomb
+    flyby:
+      path: /Audio/_Starlight/Blackstar/carpet_flyby.ogg
+      params:
+        volume: -2
+        maxDistance: 48
+        referenceDistance: 11
+    whistle: null
+    radius: 3.5
+    slope: 6
+    maxIntensity: 20
+    tileBreakScale: 0.45
+    maxTileBreak: 1

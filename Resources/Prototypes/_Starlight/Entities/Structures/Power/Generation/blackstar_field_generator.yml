@@ -1,0 +1,34 @@
+- type: entity
+  parent: BaseGenerator
+  id: BlackstarFieldGenerator
+  name: Blackstar field generator
+  description: A 25 kW field generator. Switch to high voltage to feed substations or use medium voltage to power APCs directly.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_arsenal/BlackstarFieldGenerator.rsi
+    state: idle
+  - type: PowerSupplier
+    voltage: Medium
+    supplyRate: 25000
+    supplyRampTolerance: 25000
+  - type: PowerSwitchable
+    examineText: power-switchable-generator-examine
+    switchText: power-switchable-generator-switched
+    cables:
+    - voltage: MV
+      node: output_mv
+    - voltage: HV
+      node: output
+  - type: UseDelay
+    delay: 1
+  - type: NodeContainer
+    nodes:
+      output_mv: !type:CableDeviceNode
+        nodeGroupID: MVPower
+      output: !type:CableDeviceNode
+        nodeGroupID: HVPower
+        enabled: false
+  - type: PowerMonitoringDevice
+    loadNodes: [ output_mv, output ]
+    sprite: _Starlight/Admeme/Scarlet/blackstar_arsenal/BlackstarFieldGenerator.rsi
+    state: idle
