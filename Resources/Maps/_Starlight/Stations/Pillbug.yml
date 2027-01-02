@@ -4,7 +4,7 @@ meta:
   engineVersion: 300.0.0
   forkId: ""
   forkVersion: ""
-  time: 01/02/2027 16:12:52
+  time: 01/02/2027 19:13:41
   entityCount: 36391
 maps:
 - 1
@@ -83796,6 +83796,13 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 58.5,-5.5
+    - type: BodyScanner
+      tableEntity: 26290
+    - type: DeviceLinkSource
+      linkedPorts:
+        26290:
+        - - BodyScannerSender
+          - BodyScannerReceiver
   - uid: 12951
     components:
     - type: Transform
@@ -83815,6 +83822,13 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 54.5,-6.5
+    - type: BodyScanner
+      tableEntity: 26176
+    - type: DeviceLinkSource
+      linkedPorts:
+        26176:
+        - - BodyScannerSender
+          - BodyScannerReceiver
 - proto: ComputerBroken
   entities:
   - uid: 12952
@@ -181198,11 +181212,15 @@ entities:
     - type: Transform
       parent: 2
       pos: 53.5,-6.5
+    - type: OperatingTable
+      scanner: 25606
   - uid: 26290
     components:
     - type: Transform
       parent: 2
       pos: 58.5,-6.5
+    - type: OperatingTable
+      scanner: 12950
   - uid: 26291
     components:
     - type: Transform
@@ -201995,6 +202013,9 @@ entities:
         - - Pressed
           - Open
         36108:
+        - - Pressed
+          - Open
+        16958:
         - - Pressed
           - Open
     - type: Fixtures
