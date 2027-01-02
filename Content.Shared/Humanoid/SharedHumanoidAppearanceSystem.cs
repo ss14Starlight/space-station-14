@@ -482,7 +482,13 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             return;
         }
 
-        if (!humanoid.AllowProfileOverride) return; //Starlight
+        // Starlight begin
+        if (!humanoid.AllowProfileOverride)
+        {
+            Dirty(uid, humanoid);
+            return;
+        }
+        // Starlight end
 
         SaveBaseProfile((uid, humanoid), profile);
 
