@@ -36,7 +36,7 @@
 
 - type: vessel
   id: Ingeniator
-  name: NTS 'Jumpstart' Mini-Ingeniator
+  name: ISM 'Jumpstart' Mini-Ingeniator
   description: A large engineering vessel designed to "Jumpstart" a station without a working Engineering Department.
   price: 85000
   category: Large
@@ -117,7 +117,7 @@
 
 - type: vessel
   id: Bumblebee
-  name: NTS "Bumblebee" Flores
+  name: ISM "Bumblebee" Flores
   description: A medium sized botany shuttle made for advance farming operations, comes with two mutation rooms.
   price: 60000
   category: Medium

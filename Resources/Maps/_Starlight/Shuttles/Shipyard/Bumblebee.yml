@@ -36,7 +36,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NTS "Bumblebee" Flores
+      name: ISM "Bumblebee" Flores
     - type: Transform
       pos: 31,2
       parent: invalid
