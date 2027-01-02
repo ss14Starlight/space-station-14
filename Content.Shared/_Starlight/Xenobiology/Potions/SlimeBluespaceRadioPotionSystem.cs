@@ -1,4 +1,5 @@
 using Content.Shared._Starlight.Language.Components;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
@@ -7,31 +8,36 @@ namespace Content.Shared._Starlight.Xenobiology.Potions;
 
 public sealed partial class SlimeBluespaceRadioPotionSystem : EntitySystem
 {
-    [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private SharedPopupSystem _sharedPopupSystem = default!;
 
-    public override void Initialize()
+    [SubscribeLocalEvent]
+    private void OnAfterInteract(
+        Entity<SlimeBluespaceRadioPotionComponent> ent,
+        ref AfterInteractEvent args)
     {
-        base.Initialize();
-        SubscribeLocalEvent<SlimeBluespaceRadioPotionComponent, AfterInteractEvent>(OnAfterInteract);
-    }
+        if (!args.CanReach || args.Handled || args.Target is not { } target)
+            return;
 
-    private void OnAfterInteract(Entity<SlimeBluespaceRadioPotionComponent> ent, ref AfterInteractEvent args)
-    {
-        if (!args.Target.HasValue || !args.CanReach) return;
-        if (!_entityManager.TryGetComponent<LanguageSpeakerComponent>(args.Target.Value, out _)) return;
-        var activeRadioComponent = _entityManager.EnsureComponent<ActiveRadioComponent>(args.Target.Value);
-        var intrinsicRadioTransmitterComponent = _entityManager.EnsureComponent<IntrinsicRadioTransmitterComponent>(args.Target.Value);
-        foreach (var channel in ent.Comp.Channels)
-        {
-            activeRadioComponent.Channels.Add(channel);
-            intrinsicRadioTransmitterComponent.Channels.Add(channel);
-        }
-        intrinsicRadioTransmitterComponent.Channels = ent.Comp.Channels;
-        Dirty(ent.Owner, intrinsicRadioTransmitterComponent);
-        _entityManager.AddComponent<IntrinsicRadioReceiverComponent>(args.Target.Value);
-        _sharedPopupSystem.PopupPredicted(Loc.GetString("slime-potion-radio-applied", ("target", MetaData(args.Target.Value).EntityName)), args.Target.Value, args.Target.Value);
-        PredictedQueueDel(args.Used);
+        // Don't add the radio component if the target can't speak.
+        if (!HasComp<LanguageSpeakerComponent>(target))
+            return;
+
+        var potionChannels = ent.Comp.Channels;
+
+        // Allow the potion target to receive radio messages.
+        EnsureComp<IntrinsicRadioReceiverComponent>(target);
+        EnsureComp<ActiveRadioComponent>(target).Channels.UnionWith(potionChannels);
+
+        // Allow the potion target to transmit radio messages.
+        var transmitterComponent = EnsureComp<IntrinsicRadioTransmitterComponent>(target);
+        transmitterComponent.Channels.UnionWith(potionChannels);
+        Dirty(target, transmitterComponent);
+
+        var potionAppliedMessage = Loc.GetString("slime-potion-radio-applied",
+            ("target", Identity.Entity(target, EntityManager)));
+        _sharedPopupSystem.PopupPredicted(potionAppliedMessage, target, null);
+
+        QueueDel(ent.Owner);
         args.Handled = true;
     }
 }
