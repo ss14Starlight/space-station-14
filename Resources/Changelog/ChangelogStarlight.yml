@@ -1,11 +1,4 @@
 Entries:
-- author: wonderfulnewworld
-  changes:
-  - message: Decals can be removed again.
-    type: Fix
-  id: 411533
-  time: '2026-12-19T22:40:14.000000+00:00'
-  url: https://github.com/ss14Starlight/space-station-14/pull/7911
 - author: cloudzvv
   changes:
   - message: added the syndicate fulton briefcase inside the uplink for 2 TC , it comes with 5 fultons and one beacon.
@@ -2799,4 +2792,11 @@ Entries:
   id: 411932
   time: '2027-01-02T07:57:58.000000+00:00'
   url: https://github.com/ss14Starlight/space-station-14/pull/8085
+- author: Phantomcreator42
+  changes:
+  - message: Fixed medtak smart dispensers having the wrong access.
+    type: Fix
+  id: 411933
+  time: '2027-01-02T09:38:32.000000+00:00'
+  url: https://github.com/ss14Starlight/space-station-14/pull/8097
 Order: -1
