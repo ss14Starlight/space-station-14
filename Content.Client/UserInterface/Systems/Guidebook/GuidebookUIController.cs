@@ -28,7 +28,8 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
     private const int PlaytimeOpenGuidebook = 60;
 
     private GuidebookWindow? _guideWindow;
-    private bool _poppedOut; // Starlight: true while the guidebook is open as a desktop window instead of in-game
+    private bool _poppedOut; // Starlight
+    private bool _reopenInGame; // Starlight: open in-game once the desktop window finishes closing
     private bool _sidebarCollapsed; // Starlight: carried over to the next window for the rest of the client session
     private Controls.MenuButton? GuidebookButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.GuidebookButton;
     private ProtoId<GuideEntryPrototype>? _lastEntry;
@@ -91,6 +92,7 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         _guideWindow.Dispose();
         _guideWindow = null;
         _poppedOut = false; // Starlight
+        _reopenInGame = false; // Starlight
         CommandBinds.Unregister<GuidebookUIController>();
     }
 
@@ -183,7 +185,16 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
     /// <summary>
     /// Track where the contents of the window exist so we don't lose them.
     /// </summary>
-    private void OnWindowFinalClose() => _poppedOut = false;
+    private void OnWindowFinalClose()
+    {
+        _poppedOut = false;
+
+        if (!_reopenInGame)
+            return;
+
+        _reopenInGame = false;
+        _guideWindow?.OpenCenteredRight();
+    }
     // Starlight end
 
     /// <summary>
@@ -208,11 +219,7 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         if (_guideWindow == null)
             return;
 
-        // Starlight: already open as a desktop window dont open again
-        if (_poppedOut)
-            return;
-
-        if (GuidebookButton != null)
+        if (GuidebookButton != null && !_poppedOut) // Starlight-edit
             GuidebookButton.SetClickPressed(!_guideWindow.IsOpen);
 
         if (guides == null)
@@ -246,6 +253,19 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         // Expand up to depth-2.
         _guideWindow.Tree.SetAllExpanded(false);
         _guideWindow.Tree.SetAllExpanded(true, 1);
+
+        // Starlight-start
+        if (_poppedOut)
+        {
+            if (_guideWindow.IsPopOutMinimized)
+            {
+                _reopenInGame = true;
+                _guideWindow.DisposePopOut();
+            }
+
+            return;
+        }
+        // Starlight-end
 
         _guideWindow.OpenCenteredRight();
     }
