@@ -77,9 +77,8 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
     }
 
     private static void AddSelectedVerbRules(List<StyleRule> rules, StyleTheme theme)
-    {
         // VerbMenuElement is more derived than ContextMenuElement, so these beat the normal button rules.
-        ButtonSheetlet<NanotrasenStylesheet>.MakeButtonRules<VerbMenuElement>(rules,
+        => ButtonSheetlet<NanotrasenStylesheet>.MakeButtonRules<VerbMenuElement>(rules,
             theme.Primary with
             {
                 Element = theme.ElementActive,
@@ -87,5 +86,4 @@ public sealed class FlatContextMenuSheetlet : Sheetlet<NanotrasenStylesheet>
                 DisabledElement = theme.ElementActive,
             },
             VerbMenuElement.StyleClassSelectedVerb);
-    }
 }
