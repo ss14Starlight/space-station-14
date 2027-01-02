@@ -24,7 +24,6 @@ using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Timing;
-using Content.Shared._Starlight.VentCrawl.Components;
 using Content.Shared._Starlight.Medical.Surgery.Components;
 using Content.Shared._Starlight.Antags.Abductor.Components;
 using Content.Shared.Chat.Prototypes;
@@ -77,9 +76,6 @@ public sealed partial class OrganSystem : EntitySystem
 
         SubscribeLocalEvent<OrganTongueComponent, SurgeryOrganImplantationCompleted>(OnTongueImplanted);
         SubscribeLocalEvent<OrganTongueComponent, SurgeryOrganExtracted>(OnTongueExtracted);
-
-        SubscribeLocalEvent<AbductorOrganComponent, SurgeryOrganImplantationCompleted>(OnAbductorOrganImplanted);
-        SubscribeLocalEvent<AbductorOrganComponent, SurgeryOrganExtracted>(OnAbductorOrganExtracted);
 
         SubscribeLocalEvent<DamageableComponent, SurgeryOrganImplantationCompleted>(OnOrganImplanted);
         SubscribeLocalEvent<DamageableComponent, SurgeryOrganExtracted>(OnOrganExtracted);
@@ -360,14 +356,6 @@ public sealed partial class OrganSystem : EntitySystem
 
     //
 
-    private void OnAbductorOrganImplanted(Entity<AbductorOrganComponent> ent, ref SurgeryOrganImplantationCompleted args)
-    {
-        if (TryComp<AbductorVictimComponent>(args.Body, out var victim))
-            victim.Organ = ent.Comp.Organ;
-        if (ent.Comp.Organ == AbductorOrganType.Vent)
-            AddComp<VentCrawlerComponent>(args.Body);
-    }
-
     private static DamageSpecifier GetImplantTransferredDamage(DamageSpecifier organDamage, DamageSpecifier limit)
     {
         var transferredDamage = new DamageSpecifier();
@@ -383,16 +371,6 @@ public sealed partial class OrganSystem : EntitySystem
         }
 
         return transferredDamage;
-    }
-
-    private void OnAbductorOrganExtracted(Entity<AbductorOrganComponent> ent, ref SurgeryOrganExtracted args)
-    {
-        if (TryComp<AbductorVictimComponent>(args.Body, out var victim))
-            if (victim.Organ == ent.Comp.Organ)
-                victim.Organ = AbductorOrganType.None;
-
-        if (ent.Comp.Organ == AbductorOrganType.Vent)
-            RemComp<VentCrawlerComponent>(args.Body);
     }
 
     //
