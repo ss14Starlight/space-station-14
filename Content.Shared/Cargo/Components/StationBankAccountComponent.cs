@@ -56,6 +56,7 @@ public sealed partial class StationBankAccountComponent : Component
         { "Science",     0.20 },
         { "Security",    0.20 },
         { "Service",     0.20 },
+        { "ITG",         0.00 } // Starlight-edit
     };
 
     /// <summary>

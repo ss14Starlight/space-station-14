@@ -30,6 +30,17 @@ public sealed class CargoTest : GameTest
     private const float epsilon = 0.01f; // Starlight - reduce test flakiness
 
     [Test]
+    public void RevenueDistributionIncludesEveryBankAccount()
+    {
+        var bank = new StationBankAccountComponent();
+        Assert.That(
+            bank.Accounts.Keys.All(bank.RevenueDistribution.ContainsKey),
+            Is.True,
+            "Every bank account must have a revenue distribution weight."
+        );
+    }
+
+    [Test]
     public async Task NoCargoOrderArbitrage()
     {
         var pair = Pair;

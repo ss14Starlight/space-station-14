@@ -9,3 +9,5 @@
     mode: PrintSlip
   - type: AccessReader
     access: [["Salvage"]]
+  - type: Computer
+    board: CargoRequestITGComputerCircuitboard
